@@ -5967,5 +5967,173 @@
       "fehlerZaehler": 0,
       "intensiv": false
     }
+  },
+  {
+    "id": 1795460510819,
+    "stammdaten": {
+      "wort": "verfahren",
+      "beispielsatz": "Ohne Karte kann sich Papa im großen Wald leicht verfahren.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🗺️",
+      "strategie": [
+        "Zerlegen: ver + fahren",
+        "Merkwort: ver schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510820,
+    "stammdaten": {
+      "wort": "vorfahren",
+      "beispielsatz": "Das Taxi soll morgen früh direkt vor Omas Haus vorfahren.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🚕",
+      "strategie": [
+        "Zerlegen: vor + fahren",
+        "Merkwort: vor schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510821,
+    "stammdaten": {
+      "wort": "verlesen",
+      "beispielsatz": "Bei dem langen, schwierigen Wort kann sich Momo leicht verlesen.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🤔",
+      "strategie": [
+        "Zerlegen: ver + lesen",
+        "Merkwort: ver schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510822,
+    "stammdaten": {
+      "wort": "versagen",
+      "beispielsatz": "Bei großer Kälte kann die alte Taschenlampe manchmal versagen.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🔦",
+      "strategie": [
+        "Zerlegen: ver + sagen",
+        "Merkwort: ver schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510823,
+    "stammdaten": {
+      "wort": "vorsagen",
+      "beispielsatz": "Beim Test darf Momo seinem Freund die Antwort nicht vorsagen.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🤫",
+      "strategie": [
+        "Zerlegen: vor + sagen",
+        "Merkwort: vor schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510824,
+    "stammdaten": {
+      "wort": "vernehmen",
+      "beispielsatz": "Die Eule kann im dunklen Wald sogar ganz leise Geräusche vernehmen.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🦉",
+      "strategie": [
+        "Zerlegen: ver + nehmen",
+        "Merkwort: ver schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510825,
+    "stammdaten": {
+      "wort": "vornehmen",
+      "beispielsatz": "Momo will sich vornehmen, jeden Abend ein Kapitel im Buch zu lesen.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🎯",
+      "strategie": [
+        "Zerlegen: vor + nehmen",
+        "Merkwort: vor schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510826,
+    "stammdaten": {
+      "wort": "verstellen",
+      "beispielsatz": "Momo kann seine Stimme verstellen und klingt dann wie ein Bär.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🐻",
+      "strategie": [
+        "Zerlegen: ver + stellen",
+        "Merkwort: ver schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
   }
 ]
