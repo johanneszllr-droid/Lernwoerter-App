@@ -2467,8 +2467,10 @@ function revealWord() {
     StorageModule.exportAsJson(state.words);
   }
 
-  function showImportDialog(parsed, sourceName) {
+  // importUserdata: Startwert für „Lernfortschritt übernehmen“ (Backup: an, Web-Import: aus)
+  function showImportDialog(parsed, sourceName, importUserdata = true) {
     state.pendingImportData = parsed;
+    document.getElementById('import-userdata-cb').checked = importUserdata;
     document.getElementById('import-summary').textContent =
       `Es wurden ${parsed.length} Einträge in "${sourceName}" gefunden.`;
     document.getElementById('import-modal').style.display = 'flex';
@@ -2492,7 +2494,7 @@ async function importWords(event) {
   async function importBlankWordsFromWeb() {
     try {
       const parsed = StorageModule.parseJsonText(await StorageModule.fetchBlankWordList());
-      showImportDialog(parsed, 'lernwoerter-blank.json');
+      showImportDialog(parsed, 'lernwoerter-blank.json', false);
     } catch (err) {
       alert('Fehler beim Web-Import: ' + err.message);
     }
