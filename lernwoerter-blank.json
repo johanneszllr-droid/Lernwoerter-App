@@ -70,7 +70,7 @@
       "plural": "Tische",
       "emoji": "🪵",
       "strategie": [
-        "Schwingen: Tisch"
+        "Verlängern: die Tische"
       ]
     },
     "userdaten": {
@@ -451,7 +451,7 @@
       "plural": "Wünsche",
       "emoji": "✨",
       "strategie": [
-        "Schwingen: Wunsch"
+        "Verlängern: die Wünsche"
       ]
     },
     "userdaten": {
@@ -794,7 +794,7 @@
       "plural": "Frauen",
       "emoji": "👩",
       "strategie": [
-        "Schwingen: Frau"
+        "Verlängern: die Frauen"
       ]
     },
     "userdaten": {
@@ -2082,7 +2082,7 @@
       "plural": "Hefte",
       "emoji": "📓",
       "strategie": [
-        "Schwingen: Heft"
+        "Verlängern: die Hefte"
       ]
     },
     "userdaten": {
@@ -2285,7 +2285,7 @@
       "plural": "Dinge",
       "emoji": "📦",
       "strategie": [
-        "Schwingen: Ding"
+        "Verlängern: die Dinge"
       ]
     },
     "userdaten": {
@@ -2305,7 +2305,7 @@
       "plural": "Dächer",
       "emoji": "🏠",
       "strategie": [
-        "Schwingen: Dach"
+        "Verlängern: die Dächer"
       ]
     },
     "userdaten": {
@@ -2325,7 +2325,7 @@
       "plural": "Löcher",
       "emoji": "🕳️",
       "strategie": [
-        "Schwingen: Loch"
+        "Verlängern: die Löcher"
       ]
     },
     "userdaten": {
@@ -2486,7 +2486,7 @@
       "plural": "Bücher",
       "emoji": "📖",
       "strategie": [
-        "Schwingen: Buch"
+        "Verlängern: die Bücher"
       ]
     },
     "userdaten": {
@@ -3715,7 +3715,7 @@
       "plural": "Nester",
       "emoji": "🪺",
       "strategie": [
-        "Schwingen: Nest"
+        "Verlängern: die Nester"
       ]
     },
     "userdaten": {
@@ -3815,7 +3815,7 @@
       "plural": "Salze",
       "emoji": "🧂",
       "strategie": [
-        "Schwingen: Salz"
+        "Verlängern: die Salze"
       ]
     },
     "userdaten": {
@@ -3875,7 +3875,7 @@
       "plural": "Öle",
       "emoji": "🫒",
       "strategie": [
-        "Schwingen: Öl"
+        "Verlängern: die Öle"
       ]
     },
     "userdaten": {
@@ -4035,7 +4035,7 @@
       "plural": "Töpfe",
       "emoji": "🍲",
       "strategie": [
-        "Schwingen: Topf"
+        "Verlängern: die Töpfe"
       ]
     },
     "userdaten": {
@@ -4115,7 +4115,7 @@
       "plural": "Kränze",
       "emoji": "🌿",
       "strategie": [
-        "Schwingen: Kranz"
+        "Verlängern: die Kränze"
       ]
     },
     "userdaten": {
@@ -4537,7 +4537,7 @@
       "plural": "Spiele",
       "emoji": "🎲",
       "strategie": [
-        "Schwingen: Spiel"
+        "Verlängern: die Spiele"
       ]
     },
     "userdaten": {
@@ -4557,7 +4557,7 @@
       "plural": "Tiere",
       "emoji": "🦔",
       "strategie": [
-        "Schwingen: Tier"
+        "Verlängern: die Tiere"
       ]
     },
     "userdaten": {
@@ -4737,7 +4737,7 @@
       "plural": "Lichter",
       "emoji": "🔦",
       "strategie": [
-        "Schwingen: Licht"
+        "Verlängern: die Lichter"
       ]
     },
     "userdaten": {
@@ -4858,7 +4858,7 @@
       "plural": "Künste",
       "emoji": "🖌️",
       "strategie": [
-        "Schwingen: Kunst"
+        "Verlängern: die Künste"
       ]
     },
     "userdaten": {
@@ -5794,6 +5794,563 @@
       "emoji": "🎲",
       "strategie": [
         "Ableiten: ich will"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510811,
+    "stammdaten": {
+      "wort": "Vater",
+      "beispielsatz": "Am Sonntag baut der Vater mit Momo ein großes Vogelhaus im Garten.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Väter",
+      "emoji": "👨‍👦",
+      "strategie": [
+        "Merkwort: Vater schreibt man mit V",
+        "Schwingen: Va-ter"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510812,
+    "stammdaten": {
+      "wort": "Bruder",
+      "beispielsatz": "Momo spielt jeden Nachmittag mit seinem kleinen Bruder im Garten Fangen.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Brüder",
+      "emoji": "👦",
+      "strategie": [
+        "Schwingen: Bru-der"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510813,
+    "stammdaten": {
+      "wort": "vorlesen",
+      "beispielsatz": "Am Abend möchte Mama Momo eine spannende Geschichte vorlesen.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "📖",
+      "strategie": [
+        "Zerlegen: vor + lesen",
+        "Merkwort: vor schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510814,
+    "stammdaten": {
+      "wort": "Text",
+      "beispielsatz": "Momo liest den Text über die Igel ganz laut in der Klasse vor.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Texte",
+      "emoji": "📄",
+      "strategie": [
+        "Merkwort: Text schreibt man mit x",
+        "Verlängern: die Texte"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510815,
+    "stammdaten": {
+      "wort": "Gedicht",
+      "beispielsatz": "Zum Muttertag lernt Momo ein schönes Gedicht auswendig.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Gedichte",
+      "emoji": "💐",
+      "strategie": [
+        "Verlängern: die Gedichte"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510816,
+    "stammdaten": {
+      "wort": "muss",
+      "beispielsatz": "Vor dem Essen muss Momo sich gründlich die Pfoten waschen.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🧼",
+      "strategie": [
+        "Verlängern: wir müssen"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510817,
+    "stammdaten": {
+      "wort": "Ausflug",
+      "beispielsatz": "Die ganze Klasse macht heute einen Ausflug in den Zoo.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Ausflüge",
+      "emoji": "🚌",
+      "strategie": [
+        "Verlängern: die Ausflüge",
+        "Zerlegen: aus + Flug"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510818,
+    "stammdaten": {
+      "wort": "vorstellen",
+      "beispielsatz": "Am ersten Schultag soll sich jedes Kind der Klasse vorstellen.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "👋",
+      "strategie": [
+        "Zerlegen: vor + stellen",
+        "Merkwort: vor schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510819,
+    "stammdaten": {
+      "wort": "verfahren",
+      "beispielsatz": "Ohne Karte kann sich Papa im großen Wald leicht verfahren.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🗺️",
+      "strategie": [
+        "Zerlegen: ver + fahren",
+        "Merkwort: ver schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510820,
+    "stammdaten": {
+      "wort": "vorfahren",
+      "beispielsatz": "Das Taxi soll morgen früh direkt vor Omas Haus vorfahren.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🚕",
+      "strategie": [
+        "Zerlegen: vor + fahren",
+        "Merkwort: vor schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510821,
+    "stammdaten": {
+      "wort": "verlesen",
+      "beispielsatz": "Bei dem langen, schwierigen Wort kann sich Momo leicht verlesen.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🤔",
+      "strategie": [
+        "Zerlegen: ver + lesen",
+        "Merkwort: ver schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510822,
+    "stammdaten": {
+      "wort": "versagen",
+      "beispielsatz": "Bei großer Kälte kann die alte Taschenlampe manchmal versagen.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🔦",
+      "strategie": [
+        "Zerlegen: ver + sagen",
+        "Merkwort: ver schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510823,
+    "stammdaten": {
+      "wort": "vorsagen",
+      "beispielsatz": "Beim Test darf Momo seinem Freund die Antwort nicht vorsagen.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🤫",
+      "strategie": [
+        "Zerlegen: vor + sagen",
+        "Merkwort: vor schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510824,
+    "stammdaten": {
+      "wort": "vernehmen",
+      "beispielsatz": "Die Eule kann im dunklen Wald sogar ganz leise Geräusche vernehmen.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🦉",
+      "strategie": [
+        "Zerlegen: ver + nehmen",
+        "Merkwort: ver schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510825,
+    "stammdaten": {
+      "wort": "vornehmen",
+      "beispielsatz": "Momo will sich vornehmen, jeden Abend ein Kapitel im Buch zu lesen.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🎯",
+      "strategie": [
+        "Zerlegen: vor + nehmen",
+        "Merkwort: vor schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510826,
+    "stammdaten": {
+      "wort": "verstellen",
+      "beispielsatz": "Momo kann seine Stimme verstellen und klingt dann wie ein Bär.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🐻",
+      "strategie": [
+        "Zerlegen: ver + stellen",
+        "Merkwort: ver schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510827,
+    "stammdaten": {
+      "wort": "still",
+      "beispielsatz": "Am Heiligabend ist es im ganzen Haus ganz still und gemütlich.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "🕯️",
+      "strategie": [
+        "Verlängern: stille"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510828,
+    "stammdaten": {
+      "wort": "Röhren",
+      "beispielsatz": "Im Herbst hört Momo im Wald das laute Röhren der Hirsche.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🔊",
+      "strategie": [
+        "Merkwort: Röhren schreibt man mit h"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510829,
+    "stammdaten": {
+      "wort": "Weihnachtsbaum",
+      "beispielsatz": "Am Nachmittag schmückt Momo mit Papa den großen Weihnachtsbaum.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Weihnachtsbäume",
+      "emoji": "🎄",
+      "strategie": [
+        "Zerlegen: Weihnachten + Baum"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510830,
+    "stammdaten": {
+      "wort": "weiß",
+      "beispielsatz": "Über Nacht ist die ganze Wiese hinter dem Haus weiß vom Schnee.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "❄️",
+      "strategie": [
+        "Verlängern: weiße"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510831,
+    "stammdaten": {
+      "wort": "Stern",
+      "beispielsatz": "Ganz oben auf die Spitze des Baums setzt Momo einen goldenen Stern.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Sterne",
+      "emoji": "⭐",
+      "strategie": [
+        "Verlängern: die Sterne"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510832,
+    "stammdaten": {
+      "wort": "Tannennadeln",
+      "beispielsatz": "Unter dem Weihnachtsbaum liegen schon viele kleine, grüne Tannennadeln.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Tannennadeln",
+      "emoji": "🌲",
+      "strategie": [
+        "Zerlegen: Tanne + Nadeln",
+        "Schwingen: Tan-nen-na-deln"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510833,
+    "stammdaten": {
+      "wort": "Engelshaar",
+      "beispielsatz": "Momo hängt glitzerndes Engelshaar an die Zweige des Weihnachtsbaums.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "✨",
+      "strategie": [
+        "Zerlegen: Engel + Haar",
+        "Merkwort: Haar schreibt man mit aa"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510834,
+    "stammdaten": {
+      "wort": "Hirsch",
+      "beispielsatz": "Am Waldrand steht ein großer Hirsch mit einem prächtigen Geweih.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Hirsche",
+      "emoji": "🦌",
+      "strategie": [
+        "Verlängern: die Hirsche"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510835,
+    "stammdaten": {
+      "wort": "unglaublich",
+      "beispielsatz": "Der Schneemann im Garten von Momo ist unglaublich groß.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "☃️",
+      "strategie": [
+        "Ableiten: glauben",
+        "Zerlegen: un + glaub + lich"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510836,
+    "stammdaten": {
+      "wort": "entschuldigt",
+      "beispielsatz": "Nach dem Streit entschuldigt sich Momo bei seiner kleinen Schwester.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🤝",
+      "strategie": [
+        "Ableiten: die Schuld",
+        "Merkwort: ent schreibt man mit t"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510837,
+    "stammdaten": {
+      "wort": "Abend",
+      "beispielsatz": "Am Abend trinkt Momo mit Oma einen warmen Kakao.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Abende",
+      "emoji": "🌙",
+      "strategie": [
+        "Verlängern: die Abende"
       ]
     },
     "userdaten": {
