@@ -6135,5 +6135,229 @@
       "fehlerZaehler": 0,
       "intensiv": false
     }
+  },
+  {
+    "id": 1795460510827,
+    "stammdaten": {
+      "wort": "still",
+      "beispielsatz": "Am Heiligabend ist es im ganzen Haus ganz still und gemütlich.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "🕯️",
+      "strategie": [
+        "Verlängern: stille"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510828,
+    "stammdaten": {
+      "wort": "Röhren",
+      "beispielsatz": "Im Herbst hört Momo im Wald das laute Röhren der Hirsche.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🔊",
+      "strategie": [
+        "Merkwort: Röhren schreibt man mit h"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510829,
+    "stammdaten": {
+      "wort": "Weihnachtsbaum",
+      "beispielsatz": "Am Nachmittag schmückt Momo mit Papa den großen Weihnachtsbaum.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Weihnachtsbäume",
+      "emoji": "🎄",
+      "strategie": [
+        "Zerlegen: Weihnachten + Baum"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510830,
+    "stammdaten": {
+      "wort": "weiß",
+      "beispielsatz": "Über Nacht ist die ganze Wiese hinter dem Haus weiß vom Schnee.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "❄️",
+      "strategie": [
+        "Verlängern: weiße"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510831,
+    "stammdaten": {
+      "wort": "Stern",
+      "beispielsatz": "Ganz oben auf die Spitze des Baums setzt Momo einen goldenen Stern.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Sterne",
+      "emoji": "⭐",
+      "strategie": [
+        "Verlängern: die Sterne"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510832,
+    "stammdaten": {
+      "wort": "Tannennadeln",
+      "beispielsatz": "Unter dem Weihnachtsbaum liegen schon viele kleine, grüne Tannennadeln.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Tannennadeln",
+      "emoji": "🌲",
+      "strategie": [
+        "Zerlegen: Tanne + Nadeln",
+        "Schwingen: Tan-nen-na-deln"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510833,
+    "stammdaten": {
+      "wort": "Engelshaar",
+      "beispielsatz": "Momo hängt glitzerndes Engelshaar an die Zweige des Weihnachtsbaums.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "✨",
+      "strategie": [
+        "Zerlegen: Engel + Haar",
+        "Merkwort: Haar schreibt man mit aa"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510834,
+    "stammdaten": {
+      "wort": "Hirsch",
+      "beispielsatz": "Am Waldrand steht ein großer Hirsch mit einem prächtigen Geweih.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Hirsche",
+      "emoji": "🦌",
+      "strategie": [
+        "Verlängern: die Hirsche"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510835,
+    "stammdaten": {
+      "wort": "unglaublich",
+      "beispielsatz": "Der Schneemann im Garten von Momo ist unglaublich groß.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "☃️",
+      "strategie": [
+        "Ableiten: glauben",
+        "Zerlegen: un + glaub + lich"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510836,
+    "stammdaten": {
+      "wort": "entschuldigt",
+      "beispielsatz": "Nach dem Streit entschuldigt sich Momo bei seiner kleinen Schwester.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🤝",
+      "strategie": [
+        "Ableiten: die Schuld",
+        "Merkwort: ent schreibt man mit t"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510837,
+    "stammdaten": {
+      "wort": "Abend",
+      "beispielsatz": "Am Abend trinkt Momo mit Oma einen warmen Kakao.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Abende",
+      "emoji": "🌙",
+      "strategie": [
+        "Verlängern: die Abende"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
   }
 ]
