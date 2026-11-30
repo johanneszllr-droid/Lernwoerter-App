@@ -5823,5 +5823,149 @@
       "fehlerZaehler": 0,
       "intensiv": false
     }
+  },
+  {
+    "id": 1795460510812,
+    "stammdaten": {
+      "wort": "Bruder",
+      "beispielsatz": "Momo spielt jeden Nachmittag mit seinem kleinen Bruder im Garten Fangen.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Brüder",
+      "emoji": "👦",
+      "strategie": [
+        "Schwingen: Bru-der"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510813,
+    "stammdaten": {
+      "wort": "vorlesen",
+      "beispielsatz": "Am Abend möchte Mama Momo eine spannende Geschichte vorlesen.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "📖",
+      "strategie": [
+        "Zerlegen: vor + lesen",
+        "Merkwort: vor schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510814,
+    "stammdaten": {
+      "wort": "Text",
+      "beispielsatz": "Momo liest den Text über die Igel ganz laut in der Klasse vor.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Texte",
+      "emoji": "📄",
+      "strategie": [
+        "Merkwort: Text schreibt man mit x",
+        "Verlängern: die Texte"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510815,
+    "stammdaten": {
+      "wort": "Gedicht",
+      "beispielsatz": "Zum Muttertag lernt Momo ein schönes Gedicht auswendig.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Gedichte",
+      "emoji": "💐",
+      "strategie": [
+        "Verlängern: die Gedichte"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510816,
+    "stammdaten": {
+      "wort": "muss",
+      "beispielsatz": "Vor dem Essen muss Momo sich gründlich die Pfoten waschen.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🧼",
+      "strategie": [
+        "Verlängern: wir müssen"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510817,
+    "stammdaten": {
+      "wort": "Ausflug",
+      "beispielsatz": "Die ganze Klasse macht heute einen Ausflug in den Zoo.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Ausflüge",
+      "emoji": "🚌",
+      "strategie": [
+        "Verlängern: die Ausflüge",
+        "Zerlegen: aus + Flug"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510818,
+    "stammdaten": {
+      "wort": "vorstellen",
+      "beispielsatz": "Am ersten Schultag soll sich jedes Kind der Klasse vorstellen.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "👋",
+      "strategie": [
+        "Zerlegen: vor + stellen",
+        "Merkwort: vor schreibt man mit v"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
   }
 ]
