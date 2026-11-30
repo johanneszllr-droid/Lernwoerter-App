@@ -5802,5 +5802,26 @@
       "fehlerZaehler": 0,
       "intensiv": false
     }
+  },
+  {
+    "id": 1795460510811,
+    "stammdaten": {
+      "wort": "Vater",
+      "beispielsatz": "Am Sonntag baut der Vater mit Momo ein großes Vogelhaus im Garten.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Väter",
+      "emoji": "👨‍👦",
+      "strategie": [
+        "Merkwort: Vater schreibt man mit V",
+        "Schwingen: Va-ter"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
   }
 ]
