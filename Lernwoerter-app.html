@@ -135,7 +135,9 @@
  .celebration-balloons span { display: inline-block; animation: balloon-float 1.4s ease-in-out infinite alternate; }
  .celebration-balloons span:nth-child(2) { animation-delay: .25s; }
  .celebration-balloons span:nth-child(3) { animation-delay: .5s; }
- .celebration-sparkles { margin-top: 12px; font-size: 28px; letter-spacing: 8px; }
+ .celebration-message p.celebration-result { margin-top: 10px; color: #64748b; font-size: 14px; font-weight: 600; }
+.celebration-message p.celebration-result[hidden] { display: none; }
+.celebration-sparkles { margin-top: 12px; font-size: 28px; letter-spacing: 8px; }
  @keyframes confetti-fall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
  @keyframes balloon-float { from { transform: translateY(4px) rotate(-5deg); } to { transform: translateY(-9px) rotate(5deg); } }
  @keyframes celebration-pop { from { transform: scale(.65); opacity: 0; } to { transform: scale(1); opacity: 1; } }
@@ -398,6 +400,7 @@
      <div class="celebration-balloons" aria-hidden="true"><span>🎈</span><span>🎈</span><span>🎈</span></div>
      <h2 id="celebration-title">Geschafft!</h2>
      <p id="celebration-text">Herzlichen Glückwunsch, du hast deine tägliche Lerneinheit absolviert</p>
+     <p id="celebration-result" class="celebration-result" hidden></p>
      <div class="celebration-sparkles" aria-hidden="true">🎉 ⭐ 🎉</div>
      <div class="celebration-actions">
       <button class="btn btn-secondary" type="button" id="celebration-finish-btn" onclick="UIController.finishForToday()">Für heute fertig</button>
@@ -1400,7 +1403,7 @@ const DailyLearningModule = (() => {
   }
 
   let goal = DEFAULT_GOAL;
-  let progress = { date: getLocalDate(), count: 0, celebrated: false };
+  let progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false };
 
   function persist() {
     try {
@@ -1420,9 +1423,12 @@ const DailyLearningModule = (() => {
       if (!data || typeof data !== 'object') throw new Error('Ungültige Settings-Daten.');
       if (Number.isSafeInteger(data.goal) && data.goal > 0) goal = data.goal;
       if (typeof data.date === 'string' && Number.isSafeInteger(data.count) && data.count >= 0) {
+        const anzahl = value => Number.isSafeInteger(value) && value >= 0 ? value : 0;
         progress = {
           date: data.date,
           count: data.count,
+          correct: anzahl(data.correct),
+          wrong: anzahl(data.wrong),
           celebrated: typeof data.celebrated === 'boolean'
             ? data.celebrated
             : Number.isSafeInteger(data.celebratedGoal) && data.count >= data.celebratedGoal
@@ -1435,7 +1441,7 @@ const DailyLearningModule = (() => {
 
   function ensureToday() {
     if (progress.date === getLocalDate()) return false;
-    progress = { date: getLocalDate(), count: 0, celebrated: false };
+    progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false };
     return true;
   }
 
@@ -1443,7 +1449,9 @@ const DailyLearningModule = (() => {
     if (ensureToday()) persist();
     return {
       goal,
-      count: progress.count
+      count: progress.count,
+      correct: progress.correct,
+      wrong: progress.wrong
     };
   }
 
@@ -1456,9 +1464,11 @@ const DailyLearningModule = (() => {
     return { valid: true, saved: persist(), completedNow };
   }
 
-  function recordCard() {
+  // isCorrect: Antwort richtig oder falsch (für die Übersicht auf dem Geschafft-Bildschirm)
+  function recordCard(isCorrect) {
     ensureToday();
     progress.count++;
+    if (isCorrect) progress.correct++; else progress.wrong++;
     const completedNow = progress.count >= goal && !progress.celebrated;
     if (completedNow) progress.celebrated = true;
     return { saved: persist(), completedNow };
@@ -1667,6 +1677,11 @@ const UIController = (() => {
     // Meldung auf den Ausgangszustand setzen (falls vorher "Für heute fertig" gewählt wurde)
     document.getElementById('celebration-title').textContent = 'Geschafft!';
     document.getElementById('celebration-text').textContent = 'Herzlichen Glückwunsch, du hast deine tägliche Lerneinheit absolviert';
+    // Klein darunter: wie viele Wörter heute richtig und falsch waren
+    const { correct, wrong } = DailyLearningModule.getStatus();
+    const result = document.getElementById('celebration-result');
+    result.textContent = `Heute: ✅ ${correct} richtig · ✏️ ${wrong} falsch`;
+    result.hidden = correct + wrong === 0;
     document.getElementById('celebration-finish-btn').hidden = false;
     document.getElementById('celebration-close-btn').hidden = true;
     const continueButton = document.getElementById('celebration-continue-btn');
@@ -2363,7 +2378,7 @@ function revealWord() {
     if (state.currentWordIndex === -1 || state.answerInProgress) return;
     state.answerInProgress = true;
     try {
-      const dailyProgress = DailyLearningModule.recordCard();
+      const dailyProgress = DailyLearningModule.recordCard(isCorrect);
       updateDailyGoalUI();
       if (!dailyProgress.saved) alert('Der tägliche Lernfortschritt konnte nicht gespeichert werden.');
       if (state.learningMode === 'paper') {
