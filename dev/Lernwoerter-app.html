@@ -135,7 +135,9 @@
  .celebration-balloons span { display: inline-block; animation: balloon-float 1.4s ease-in-out infinite alternate; }
  .celebration-balloons span:nth-child(2) { animation-delay: .25s; }
  .celebration-balloons span:nth-child(3) { animation-delay: .5s; }
- .celebration-sparkles { margin-top: 12px; font-size: 28px; letter-spacing: 8px; }
+ .celebration-message p.celebration-result { margin-top: 10px; color: #64748b; font-size: 14px; font-weight: 600; }
+.celebration-message p.celebration-result[hidden] { display: none; }
+.celebration-sparkles { margin-top: 12px; font-size: 28px; letter-spacing: 8px; }
  @keyframes confetti-fall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
  @keyframes balloon-float { from { transform: translateY(4px) rotate(-5deg); } to { transform: translateY(-9px) rotate(5deg); } }
  @keyframes celebration-pop { from { transform: scale(.65); opacity: 0; } to { transform: scale(1); opacity: 1; } }
@@ -398,6 +400,7 @@
      <div class="celebration-balloons" aria-hidden="true"><span>🎈</span><span>🎈</span><span>🎈</span></div>
      <h2 id="celebration-title">Geschafft!</h2>
      <p id="celebration-text">Herzlichen Glückwunsch, du hast deine tägliche Lerneinheit absolviert</p>
+     <p id="celebration-result" class="celebration-result" hidden></p>
      <div class="celebration-sparkles" aria-hidden="true">🎉 ⭐ 🎉</div>
      <div class="celebration-actions">
       <button class="btn btn-secondary" type="button" id="celebration-finish-btn" onclick="UIController.finishForToday()">Für heute fertig</button>
@@ -803,19 +806,19 @@ const FreschModule = (() => {
 
   // Zwischenspeicher für Wiktionary-Abfragen. Es werden nur die wenigen benötigten Zeilen gespeichert,
   // nicht die ganze Seite – sonst läuft der Browser-Speicher (ca. 5 MB) voll und der Lernstand kann nicht mehr gespeichert werden.
-  const WIKT_CACHE_PREFIX = "wikt_v2_";
+  const WIKT_CACHE_PREFIX = "wikt_v3_";
   try {
-    // Alte Einträge (komplette Wiktionary-Seiten) einmalig entfernen, um Platz freizugeben
+    // Alte Einträge einmalig entfernen (v2 kannte die Grundform von Verben noch nicht)
     Object.keys(localStorage)
-      .filter(key => key.startsWith("wikt_raw_"))
+      .filter(key => key.startsWith("wikt_raw_") || key.startsWith("wikt_v2_"))
       .forEach(key => localStorage.removeItem(key));
   } catch (e) {}
 
-  // Behält nur die Zeilen, die verlaengerung() auswertet (Grundform-Verweis und Plural)
+  // Behält nur die Zeilen, die verlaengerung() auswertet (Grundform-Verweis für Nomen/Verben und Plural)
   function compactWikitext(text) {
     const relevantLines = String(text || "")
       .split("\n")
-      .filter(line => line.includes("Grundformverweis Dt") || line.includes("Nominativ Plural"));
+      .filter(line => line.includes("Grundformverweis Dt") || line.includes("Grundformverweis Konj") || line.includes("Nominativ Plural"));
     return relevantLines.join("\n") || "EXISTS"; // "EXISTS" = Seite gibt es, aber ohne passende Angaben
   }
 
@@ -842,19 +845,33 @@ const FreschModule = (() => {
   }
 
   // Wortarten, die man nicht verlängern kann (z. B. "und", "tausend", "sind")
-  const OHNE_VERLAENGERUNG = ["Konjunktion", "Präposition", "Adverb", "Pronomen", "Zahlwort", "Verb", "Artikel"];
+  const OHNE_VERLAENGERUNG = ["Konjunktion", "Präposition", "Adverb", "Pronomen", "Zahlwort", "Artikel"];
+
+  // Wie man je nach Wortart verlängert:
+  //   Nomen → Mehrzahl bilden ("der Hund" → "die Hunde")
+  //   Verb → Grundform bilden ("lebt" → "leben")
+  //   Adjektiv → vor ein Nomen setzen ("klug" → "die kluge Eule"; das passende Nomen steht in stammdaten.strategie)
+  function verlaengerungsArt(info = {}) {
+    const wortart = String(info.wortart || "").trim();
+    if (wortart === "Substantiv" || wortart === "Nomen") return "mit der Mehrzahl";
+    if (wortart === "Verb") return "mit der Grundform";
+    if (wortart === "Adjektiv") return "– vor ein Nomen setzen";
+    return "";
+  }
+  const verlaengernTitel = info => `<b>Verlängern</b>${verlaengerungsArt(info) ? " " + verlaengerungsArt(info) : ""}`;
 
   // Verlängerte Form aus dem Wörterbuch-Eintrag (ohne Internet):
-  //   "keine"     → Verlängern ergibt keinen Sinn (Wortart, oder Endung -ng)
-  //   { wort, artikel } → Nomen: Mehrzahl, Adjektiv: Wort + "e"
-  //   null        → unbekannt (z. B. Wort ohne Wortart)
+  //   "keine"     → Verlängern ergibt keinen Sinn (Wortart, Endung -ng, Verb schon in der Grundform)
+  //   { wort, artikel, nomen } → Nomen: Mehrzahl, Adjektiv: Wort + "e" + "…" (Platz für ein Nomen)
+  //   null        → unbekannt (z. B. Wort ohne Wortart, gebeugtes Verb → Grundform aus Wiktionary)
   function lokaleVerlaengerung(wort, info = {}) {
     const kernwort = wort.replace(/^(der|die|das|ein|eine)\s+/i, "").trim();
     if (VERLAENGERUNG[kernwort]) return { wort: VERLAENGERUNG[kernwort], artikel: "" };
     if (/ng$/i.test(kernwort)) return "keine";
     const wortart = String(info.wortart || "").trim();
     if (OHNE_VERLAENGERUNG.includes(wortart)) return "keine";
-    if (wortart === "Adjektiv") return { wort: kernwort + "e", artikel: "" };
+    if (wortart === "Verb") return /n$/i.test(kernwort) ? "keine" : null;
+    if (wortart === "Adjektiv") return { wort: kernwort + "e", artikel: "", nomen: "…" };
     const p = String(info.plural || "").replace(/^die\s+/i, "").trim();
     if (p && p.toLowerCase() !== kernwort.toLowerCase()) return { wort: p, artikel: "die" };
     return null;
@@ -878,30 +895,42 @@ const FreschModule = (() => {
     return strategieZeilen(info).some(z => z.regel === regel);
   }
 
-  // Stelle im Hilfswort, die hervorgehoben wird (Start, Länge) oder null
-  function strategieMarke(regel, kernwort, text) {
-    const hilfe = text.split(/\s+/).pop() || "";
-    const start = text.length - hilfe.length;
+  // Stelle im Verlängerungs-Hilfswort (ab Position start im Text), die hervorgehoben wird, oder null
+  function verlaengernMarke(kernwort, hilfe, start) {
     const h = ohneUmlaut(hilfe);
     const w = ohneUmlaut(kernwort);
+    // Längstes Stück vom Ende des Lernworts, mit dem das Hilfswort beginnt ("Fahrrad" → "Räder": "rad")
+    let best = 0;
+    for (let i = 0; i < w.length; i++) {
+      let n = 0;
+      while (n < h.length && i + n < w.length && h[n] === w[i + n]) n++;
+      if (i + n === w.length && n > best) best = n;
+    }
+    if (best < 2) {
+      // Gebeugte Formen ("sagte" → "sagen"): gemeinsamer Anfang
+      let n = 0;
+      while (n < h.length && n < w.length && h[n] === w[n]) n++;
+      best = n >= 2 ? n : 0;
+    }
+    return best >= 2 ? { start: start + best - 1, len: 1, treffer: best } : null;
+  }
+
+  // Stelle im Hilfswort, die hervorgehoben wird (Start, Länge) oder null
+  function strategieMarke(regel, kernwort, text) {
     if (regel === "Verlängern") {
-      // Längstes Stück vom Ende des Lernworts, mit dem das Hilfswort beginnt ("Fahrrad" → "Räder": "rad")
-      let best = 0;
-      for (let i = 0; i < w.length; i++) {
-        let n = 0;
-        while (n < h.length && i + n < w.length && h[n] === w[i + n]) n++;
-        if (i + n === w.length && n > best) best = n;
+      // Das Hilfswort kann irgendwo stehen ("die kluge Eule" → "kluge"): Wort mit der besten Markierung nehmen
+      let beste = null;
+      for (const t of text.matchAll(/\S+/g)) {
+        const m = verlaengernMarke(kernwort, t[0], t.index);
+        if (m && (!beste || m.treffer > beste.treffer)) beste = m;
       }
-      if (best < 2) {
-        // Gebeugte Formen ("sagte" → "sagen"): gemeinsamer Anfang
-        let n = 0;
-        while (n < h.length && n < w.length && h[n] === w[n]) n++;
-        best = n >= 2 ? n : 0;
-      }
-      return best >= 2 ? { start: start + best - 1, len: 1 } : null;
+      return beste;
     }
     if (regel === "Ableiten") {
       // ä/äu im Lernwort → a/au im Hilfswort hervorheben ("Bäcker" → "backen")
+      const hilfe = text.split(/\s+/).pop() || "";
+      const start = text.length - hilfe.length;
+      const h = ohneUmlaut(hilfe);
       const lw = kernwort.toLowerCase();
       const pos = lw.search(/äu|ä/);
       if (pos === -1) return null;
@@ -913,15 +942,21 @@ const FreschModule = (() => {
     return null;
   }
 
-  // Liefert die Strategien als HTML-Hinweise, z. B. "<b>Verlängern:</b> die Hun<b>d</b>e"
+  // Liefert die Strategien als HTML-Hinweise, z. B. "<b>Verlängern</b> mit der Mehrzahl: die Hun<b>d</b>e"
   function strategieHinweise(ziel, info = {}) {
     const kernwort = ziel.replace(/^(der|die|das|ein|eine)\s+/i, "").trim();
+    const wortart = String(info.wortart || "").trim();
     return strategieZeilen(info).map(({ regel, text }) => {
+      // Verben: Grundform statt "wir"-Form zeigen ("wir sagen" → "sagen")
+      if (regel === "Verlängern" && wortart === "Verb") text = text.replace(/^wir\s+/i, "");
       const m = strategieMarke(regel, kernwort, text);
-      const inhalt = m
+      let inhalt = m
         ? `${esc(text.slice(0, m.start))}<b>${esc(text.slice(m.start, m.start + m.len))}</b>${esc(text.slice(m.start + m.len))}`
         : esc(text);
-      return `<b>${esc(regel)}:</b> ${inhalt}`;
+      if (regel !== "Verlängern") return `<b>${esc(regel)}:</b> ${inhalt}`;
+      // Ältere Einträge ohne Nomen ("kluge") → "kluge …"
+      if (wortart === "Adjektiv" && !/\s/.test(text)) inhalt += " …";
+      return `${verlaengernTitel(info)}: ${inhalt}`;
     });
   }
 
@@ -935,8 +970,8 @@ const FreschModule = (() => {
     return [...eigene, ...rest];
   }
 
-  // Baut den Hinweis "Verlängern: die Hän<b>d</b>e"; null, wenn der Buchstabe in der Verlängerung fehlt
-  function verlaengerungsHinweis(v, want, suchStart) {
+  // Baut den Hinweis "Verlängern mit der Mehrzahl: die Hän<b>d</b>e"; null, wenn der Buchstabe in der Verlängerung fehlt
+  function verlaengerungsHinweis(v, want, suchStart, info = {}) {
     const vWort = v?.wort || "";
     const lower = vWort.toLowerCase();
     if (!lower.includes(want)) return null;
@@ -944,7 +979,8 @@ const FreschModule = (() => {
     const start = Math.max(0, suchStart);
     const k = lower.indexOf(want, start) !== -1 ? lower.indexOf(want, start) : lower.indexOf(want);
     const artikel = v.artikel ? `${esc(v.artikel)} ` : "";
-    return `<b>Verlängern:</b> ${artikel}${esc(vWort.slice(0, k))}<b>${esc(vWort[k])}</b>${esc(vWort.slice(k + 1))}`;
+    const nomen = v.nomen ? ` ${esc(v.nomen)}` : "";
+    return `${verlaengernTitel(info)}: ${artikel}${esc(vWort.slice(0, k))}<b>${esc(vWort[k])}</b>${esc(vWort.slice(k + 1))}${nomen}`;
   }
 
   // Liefert eine verlängerte Form des Wortes als { wort, artikel } (artikel nur beim Plural: "die") oder null.
@@ -957,7 +993,7 @@ const FreschModule = (() => {
     if (String(info.plural || "").trim()) return null;
     const text = await wikitext(kernwort) || await wikitext(kernwort.toLowerCase());
     if (text) {
-      let m = text.match(/\{\{Grundformverweis Dt\|([^}|]+)/);
+      let m = text.match(/\{\{Grundformverweis (?:Dt|Konj)\|([^}|]+)/);
       if (m) return { wort: m[1].trim(), artikel: "" };
       m = text.match(/Nominativ Plural(?: 1)?\s*=\s*([^\n|}]+)/);
       if (m) {
@@ -1078,7 +1114,7 @@ const FreschModule = (() => {
         if (!hatStrategie(info, "Verlängern")) {
           let v = null;
           try { v = await verlaengerung(ziel, info); } catch (e) { v = null; }
-          add(verlaengerungsHinweis(v, want, i - offset - 1) || "<b>Verlängern</b>, dann hörst du den Buchstaben");
+          add(verlaengerungsHinweis(v, want, i - offset - 1, info) || `${verlaengernTitel(info)}, dann hörst du den Buchstaben`);
         }
       }
       else if (o.typ === "sub" && want === "ä" && o.got === "e") {
@@ -1145,13 +1181,14 @@ const FreschModule = (() => {
         marks.add(i);
         if (!texte.some(t => t.includes("Dehnungs-h"))) texte.push("<b>Dehnungs-h</b>");
       }
-      // Auslautverhärtung am Wortende (d->t, g->k, b->p)
-      const lokal = (i === l.length - 1 && "gbd".includes(c)) ? lokaleVerlaengerung(ziel, info) : "keine";
+      // Auslautverhärtung am Wortende (d->t, g->k, b->p), bei Verben auch vor der Endung -t/-st ("lebt", "fragst")
+      const amEnde = i === l.length - 1 || (info.wortart === "Verb" && /^s?t$/.test(l.slice(i + 1)));
+      const lokal = (amEnde && "gbd".includes(c)) ? lokaleVerlaengerung(ziel, info) : "keine";
       if (lokal !== "keine") {
         marks.add(i);
         if (!texte.some(t => t.includes("Verlängern"))) {
-          texte.push(verlaengerungsHinweis(lokal, c, i - offset - 1)
-            || "<b>Verlängern</b>, um den Laut zu prüfen");
+          texte.push(verlaengerungsHinweis(lokal, c, i - offset - 1, info)
+            || `${verlaengernTitel(info)}, um den Laut zu prüfen`);
         }
       }
     }
@@ -1366,7 +1403,7 @@ const DailyLearningModule = (() => {
   }
 
   let goal = DEFAULT_GOAL;
-  let progress = { date: getLocalDate(), count: 0, celebrated: false };
+  let progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false };
 
   function persist() {
     try {
@@ -1386,9 +1423,12 @@ const DailyLearningModule = (() => {
       if (!data || typeof data !== 'object') throw new Error('Ungültige Settings-Daten.');
       if (Number.isSafeInteger(data.goal) && data.goal > 0) goal = data.goal;
       if (typeof data.date === 'string' && Number.isSafeInteger(data.count) && data.count >= 0) {
+        const anzahl = value => Number.isSafeInteger(value) && value >= 0 ? value : 0;
         progress = {
           date: data.date,
           count: data.count,
+          correct: anzahl(data.correct),
+          wrong: anzahl(data.wrong),
           celebrated: typeof data.celebrated === 'boolean'
             ? data.celebrated
             : Number.isSafeInteger(data.celebratedGoal) && data.count >= data.celebratedGoal
@@ -1401,7 +1441,7 @@ const DailyLearningModule = (() => {
 
   function ensureToday() {
     if (progress.date === getLocalDate()) return false;
-    progress = { date: getLocalDate(), count: 0, celebrated: false };
+    progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false };
     return true;
   }
 
@@ -1409,7 +1449,9 @@ const DailyLearningModule = (() => {
     if (ensureToday()) persist();
     return {
       goal,
-      count: progress.count
+      count: progress.count,
+      correct: progress.correct,
+      wrong: progress.wrong
     };
   }
 
@@ -1422,9 +1464,11 @@ const DailyLearningModule = (() => {
     return { valid: true, saved: persist(), completedNow };
   }
 
-  function recordCard() {
+  // isCorrect: Antwort richtig oder falsch (für die Übersicht auf dem Geschafft-Bildschirm)
+  function recordCard(isCorrect) {
     ensureToday();
     progress.count++;
+    if (isCorrect) progress.correct++; else progress.wrong++;
     const completedNow = progress.count >= goal && !progress.celebrated;
     if (completedNow) progress.celebrated = true;
     return { saved: persist(), completedNow };
@@ -1633,6 +1677,11 @@ const UIController = (() => {
     // Meldung auf den Ausgangszustand setzen (falls vorher "Für heute fertig" gewählt wurde)
     document.getElementById('celebration-title').textContent = 'Geschafft!';
     document.getElementById('celebration-text').textContent = 'Herzlichen Glückwunsch, du hast deine tägliche Lerneinheit absolviert';
+    // Klein darunter: wie viele Wörter heute richtig und falsch waren
+    const { correct, wrong } = DailyLearningModule.getStatus();
+    const result = document.getElementById('celebration-result');
+    result.textContent = `Heute: ✅ ${correct} richtig · ✏️ ${wrong} falsch`;
+    result.hidden = correct + wrong === 0;
     document.getElementById('celebration-finish-btn').hidden = false;
     document.getElementById('celebration-close-btn').hidden = true;
     const continueButton = document.getElementById('celebration-continue-btn');
@@ -2329,7 +2378,7 @@ function revealWord() {
     if (state.currentWordIndex === -1 || state.answerInProgress) return;
     state.answerInProgress = true;
     try {
-      const dailyProgress = DailyLearningModule.recordCard();
+      const dailyProgress = DailyLearningModule.recordCard(isCorrect);
       updateDailyGoalUI();
       if (!dailyProgress.saved) alert('Der tägliche Lernfortschritt konnte nicht gespeichert werden.');
       if (state.learningMode === 'paper') {
@@ -2467,8 +2516,10 @@ function revealWord() {
     StorageModule.exportAsJson(state.words);
   }
 
-  function showImportDialog(parsed, sourceName) {
+  // importUserdata: Startwert für „Lernfortschritt übernehmen“ (Backup: an, Web-Import: aus)
+  function showImportDialog(parsed, sourceName, importUserdata = true) {
     state.pendingImportData = parsed;
+    document.getElementById('import-userdata-cb').checked = importUserdata;
     document.getElementById('import-summary').textContent =
       `Es wurden ${parsed.length} Einträge in "${sourceName}" gefunden.`;
     document.getElementById('import-modal').style.display = 'flex';
@@ -2492,7 +2543,7 @@ async function importWords(event) {
   async function importBlankWordsFromWeb() {
     try {
       const parsed = StorageModule.parseJsonText(await StorageModule.fetchBlankWordList());
-      showImportDialog(parsed, 'lernwoerter-blank.json');
+      showImportDialog(parsed, 'lernwoerter-blank.json', false);
     } catch (err) {
       alert('Fehler beim Web-Import: ' + err.message);
     }
