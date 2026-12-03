@@ -2419,7 +2419,7 @@ function revealWord() {
     } else {
       state.words.push({
         id: Date.now(),
-        stammdaten: { wort: val, artikel: '', wortart: '', plural: '', emoji: EmojiModule.getForWord(val), beispielsatz: '', strategie: [] },
+        stammdaten: { wort: val, artikel: '', wortart: '', plural: '', emoji: EmojiModule.getForWord(val), beispielsatz: '', strategie: [], tags: [] },
         userdaten: { box: 0, letztePruefung: null, fehlerZaehler: 0 }
       });
     }
@@ -2615,7 +2615,7 @@ async function importWords(event) {
           if (typeof item === 'string') {
             return {
               id: Date.now() + idx,
-              stammdaten: { wort: item.trim(), artikel: '', wortart: '', plural: '', emoji: EmojiModule.getForWord(item), beispielsatz: '', strategie: [] },
+              stammdaten: { wort: item.trim(), artikel: '', wortart: '', plural: '', emoji: EmojiModule.getForWord(item), beispielsatz: '', strategie: [], tags: [] },
               userdaten: { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false }
             };
           }
@@ -2629,7 +2629,8 @@ async function importWords(event) {
               plural: item.stammdaten?.plural || '',
               emoji: item.stammdaten?.emoji || EmojiModule.getForWord(item.stammdaten?.wort || item.word || ''),
               beispielsatz: item.stammdaten?.beispielsatz || '',
-              strategie: item.stammdaten?.strategie || item.stammdaten?.besonderheiten || []
+              strategie: item.stammdaten?.strategie || item.stammdaten?.besonderheiten || [],
+              tags: Array.isArray(item.stammdaten?.tags) ? item.stammdaten.tags.map(String) : []
             },
             userdaten: importUserdata ? {
               box: Number(item.userdaten?.box ?? item.box ?? 0) || 0,
@@ -2672,7 +2673,7 @@ async function importWords(event) {
                   }
                 : {
                     id: Date.now() + idx + Math.floor(Math.random() * 1000),
-                    stammdaten: { wort: wordText, artikel: '', wortart: '', plural: '', emoji: EmojiModule.getForWord(wordText), beispielsatz: '', strategie: [] },
+                    stammdaten: { wort: wordText, artikel: '', wortart: '', plural: '', emoji: EmojiModule.getForWord(wordText), beispielsatz: '', strategie: [], tags: [] },
                     userdaten: {
                       box: Number(item?.userdaten?.box ?? item?.box ?? 0) || 0,
                       letztePruefung: item?.userdaten?.letztePruefung || item?.last_reviewed || null,

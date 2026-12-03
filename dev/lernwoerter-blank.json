@@ -11,6 +11,9 @@
       "strategie": [
         "Zerlegen: fahren + Rad",
         "Verlängern: die Räder"
+      ],
+      "tags": [
+        "Sport"
       ]
     },
     "userdaten": {
@@ -31,7 +34,8 @@
       "emoji": "💌",
       "strategie": [
         "Merkwort: für schreibt man mit ü und ohne h"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 1,
@@ -51,7 +55,8 @@
       "emoji": "✉️",
       "strategie": [
         "Merkwort: von schreibt man mit v"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 1,
@@ -71,7 +76,8 @@
       "emoji": "🪵",
       "strategie": [
         "Verlängern: die Tische"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 1,
@@ -92,7 +98,8 @@
       "strategie": [
         "Merkwort: Straße schreibt man mit ß, weil das a lang ist",
         "Schwingen: Stra-ße"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 1,
@@ -112,7 +119,8 @@
       "emoji": "➕",
       "strategie": [
         "Merkwort: und endet mit d"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 1,
@@ -132,7 +140,8 @@
       "emoji": "☀️",
       "strategie": [
         "Merkwort: viel schreibt man mit v und ie"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 1,
@@ -152,7 +161,8 @@
       "emoji": "🐶",
       "strategie": [
         "Merkwort: sehr schreibt man mit h"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 1,
@@ -172,7 +182,8 @@
       "emoji": "🚆",
       "strategie": [
         "Merkwort: fahren schreibt man mit h"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 1,
@@ -192,7 +203,8 @@
       "emoji": "📐",
       "strategie": [
         "Schwingen: E-cke"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 1,
@@ -212,6 +224,9 @@
       "emoji": "🌱",
       "strategie": [
         "Merkwort: wachsen schreibt man mit chs"
+      ],
+      "tags": [
+        "Natur"
       ]
     },
     "userdaten": {
@@ -232,7 +247,8 @@
       "emoji": "🐝",
       "strategie": [
         "Schwingen: ste-chen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 1,
@@ -252,7 +268,8 @@
       "emoji": "🪵",
       "strategie": [
         "Verlängern: die Bretter"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 1,
@@ -272,6 +289,12 @@
       "emoji": "🏖️",
       "strategie": [
         "Verlängern: sandig"
+      ],
+      "tags": [
+        "Sommer",
+        "Natur",
+        "Urlaub",
+        "Wüste"
       ]
     },
     "userdaten": {
@@ -292,7 +315,8 @@
       "emoji": "🤾",
       "strategie": [
         "Schwingen: fan-gen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 1,
@@ -312,7 +336,8 @@
       "emoji": "🚪",
       "strategie": [
         "Verlängern: die Schränke"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -332,7 +357,8 @@
       "emoji": "❤️",
       "strategie": [
         "Schwingen: Lie-be"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -352,7 +378,8 @@
       "emoji": "👣",
       "strategie": [
         "Schwingen: Schrit-te"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -372,7 +399,8 @@
       "emoji": "🪜",
       "strategie": [
         "Schwingen: Trep-pe"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -392,7 +420,8 @@
       "emoji": "🏫",
       "strategie": [
         "Schwingen: Klas-se"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -412,7 +441,8 @@
       "emoji": "🏫",
       "strategie": [
         "Schwingen: Schu-le"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -432,7 +462,8 @@
       "emoji": "💪",
       "strategie": [
         "Schwingen: Wil-le"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -452,7 +483,8 @@
       "emoji": "✨",
       "strategie": [
         "Verlängern: die Wünsche"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -473,7 +505,8 @@
       "strategie": [
         "Merkwort: ver- schreibt man mit v",
         "Schwingen: ver-lie-ren"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -494,7 +527,8 @@
       "strategie": [
         "Merkwort: ver- schreibt man mit v",
         "Schwingen: ver-su-chen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -514,6 +548,10 @@
       "emoji": "⚽",
       "strategie": [
         "Verlängern: die Bälle"
+      ],
+      "tags": [
+        "Fußball",
+        "Sport"
       ]
     },
     "userdaten": {
@@ -534,6 +572,9 @@
       "emoji": "🍂",
       "strategie": [
         "Merkwort: Herbst schreibt man mit bst"
+      ],
+      "tags": [
+        "Herbst"
       ]
     },
     "userdaten": {
@@ -554,6 +595,10 @@
       "emoji": "🍃",
       "strategie": [
         "Verlängern: die Blätter"
+      ],
+      "tags": [
+        "Herbst",
+        "Natur"
       ]
     },
     "userdaten": {
@@ -574,7 +619,8 @@
       "emoji": "😴",
       "strategie": [
         "Merkwort: sind endet mit d"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -594,7 +640,8 @@
       "emoji": "⏳",
       "strategie": [
         "Merkwort: seit mit t wie bei der Zeit"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -614,7 +661,8 @@
       "emoji": "📅",
       "strategie": [
         "Schwingen: ges-tern"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -634,7 +682,8 @@
       "emoji": "👥",
       "strategie": [
         "Merkwort: ihr seid schreibt man mit d"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -654,7 +703,8 @@
       "emoji": "😊",
       "strategie": [
         "Verlängern: der nette Nachbar"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -674,7 +724,8 @@
       "emoji": "👀",
       "strategie": [
         "Schwingen: gu-cken"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -695,7 +746,8 @@
       "strategie": [
         "Verlängern: der große Elefant",
         "Merkwort: groß schreibt man mit ß, weil das o lang ist"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -715,7 +767,8 @@
       "emoji": "🏠",
       "strategie": [
         "Schwingen: Kel-ler"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -735,7 +788,8 @@
       "emoji": "🐭",
       "strategie": [
         "Schwingen: klein"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -755,7 +809,8 @@
       "emoji": "🤢",
       "strategie": [
         "Ableiten: stinken"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -775,7 +830,8 @@
       "emoji": "👨",
       "strategie": [
         "Verlängern: die Männer"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -795,7 +851,8 @@
       "emoji": "👩",
       "strategie": [
         "Verlängern: die Frauen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -815,7 +872,8 @@
       "emoji": "🎩",
       "strategie": [
         "Verlängern: die Herren"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -835,7 +893,8 @@
       "emoji": "🧼",
       "strategie": [
         "Schwingen: müs-sen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -855,7 +914,8 @@
       "emoji": "🗣️",
       "strategie": [
         "Verlängern: wir sagen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -875,7 +935,8 @@
       "emoji": "🙋‍♂️",
       "strategie": [
         "Verlängern: wir wollen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -895,7 +956,8 @@
       "emoji": "🏖️",
       "strategie": [
         "Schwingen: wol-len"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -916,7 +978,8 @@
       "strategie": [
         "Zerlegen: viel + leicht",
         "Merkwort: vielleicht schreibt man mit v und ll"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -936,7 +999,8 @@
       "emoji": "🚪",
       "strategie": [
         "Schwingen: Zim-mer"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -956,6 +1020,9 @@
       "emoji": "💡",
       "strategie": [
         "Schwingen: Lam-pe"
+      ],
+      "tags": [
+        "Technik"
       ]
     },
     "userdaten": {
@@ -976,7 +1043,8 @@
       "emoji": "🪑",
       "strategie": [
         "Merkwort: Stuhl schreibt man mit h"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -996,7 +1064,8 @@
       "emoji": "😒",
       "strategie": [
         "Merkwort: doof schreibt man mit oo"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1016,7 +1085,8 @@
       "emoji": "✋",
       "strategie": [
         "Verlängern: die Hände"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1036,7 +1106,8 @@
       "emoji": "🦶",
       "strategie": [
         "Verlängern: die Füße"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1056,6 +1127,9 @@
       "emoji": "🐌",
       "strategie": [
         "Schwingen: Schne-cke"
+      ],
+      "tags": [
+        "Tiere"
       ]
     },
     "userdaten": {
@@ -1076,6 +1150,9 @@
       "emoji": "🐅",
       "strategie": [
         "Merkwort: Tiger schreibt man nur mit i, ohne e"
+      ],
+      "tags": [
+        "Tiere"
       ]
     },
     "userdaten": {
@@ -1096,7 +1173,8 @@
       "emoji": "📦",
       "strategie": [
         "Schwingen: brin-gen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1116,6 +1194,10 @@
       "emoji": "🐝",
       "strategie": [
         "Schwingen: Bie-ne"
+      ],
+      "tags": [
+        "Tiere",
+        "Frühling"
       ]
     },
     "userdaten": {
@@ -1136,7 +1218,8 @@
       "emoji": "🔄",
       "strategie": [
         "Merkwort: wieder (noch einmal) schreibt man mit ie"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1156,7 +1239,8 @@
       "emoji": "👀",
       "strategie": [
         "Schwingen: se-hen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1177,7 +1261,8 @@
       "strategie": [
         "Ableiten: die Wahl",
         "Merkwort: wählen schreibt man mit h"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1197,6 +1282,10 @@
       "emoji": "💧",
       "strategie": [
         "Schwingen: Was-ser"
+      ],
+      "tags": [
+        "Essen&Trinken",
+        "Natur"
       ]
     },
     "userdaten": {
@@ -1217,6 +1306,10 @@
       "emoji": "☀️",
       "strategie": [
         "Schwingen: Son-ne"
+      ],
+      "tags": [
+        "Sommer",
+        "Weltall"
       ]
     },
     "userdaten": {
@@ -1237,6 +1330,9 @@
       "emoji": "🍽️",
       "strategie": [
         "Schwingen: Tel-ler"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -1257,6 +1353,9 @@
       "emoji": "🏃",
       "strategie": [
         "Schwingen: ren-nen"
+      ],
+      "tags": [
+        "Sport"
       ]
     },
     "userdaten": {
@@ -1277,6 +1376,10 @@
       "emoji": "🏊",
       "strategie": [
         "Schwingen: schwim-men"
+      ],
+      "tags": [
+        "Sport",
+        "Sommer"
       ]
     },
     "userdaten": {
@@ -1297,7 +1400,8 @@
       "emoji": "🍂",
       "strategie": [
         "Schwingen: fal-len"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1317,7 +1421,8 @@
       "emoji": "💪",
       "strategie": [
         "Schwingen: kön-nen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1337,7 +1442,8 @@
       "emoji": "🏃",
       "strategie": [
         "Schwingen: kam"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1357,7 +1463,8 @@
       "emoji": "➡️",
       "strategie": [
         "Merkwort: nach schreibt man mit ch"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1377,7 +1484,8 @@
       "emoji": "🌅",
       "strategie": [
         "Merkwort: früh schreibt man mit h"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1397,7 +1505,8 @@
       "emoji": "🌙",
       "strategie": [
         "Merkwort: spät schreibt man mit ä"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1417,7 +1526,8 @@
       "emoji": "🌉",
       "strategie": [
         "Schwingen: Brü-cke"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1438,6 +1548,9 @@
       "strategie": [
         "Zerlegen: Ruck + Sack",
         "Verlängern: die Säcke"
+      ],
+      "tags": [
+        "Urlaub"
       ]
     },
     "userdaten": {
@@ -1458,7 +1571,8 @@
       "emoji": "🧥",
       "strategie": [
         "Schwingen: Ja-cke"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1478,6 +1592,9 @@
       "emoji": "🥞",
       "strategie": [
         "Schwingen: schme-cken"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -1498,7 +1615,8 @@
       "emoji": "🦌",
       "strategie": [
         "Schwingen: er-schre-cken"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1518,6 +1636,9 @@
       "emoji": "🐱",
       "strategie": [
         "Schwingen: Kat-ze"
+      ],
+      "tags": [
+        "Tiere"
       ]
     },
     "userdaten": {
@@ -1538,7 +1659,8 @@
       "emoji": "⏱️",
       "strategie": [
         "Merkwort: jetzt schreibt man mit tz"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1558,7 +1680,8 @@
       "emoji": "✉️",
       "strategie": [
         "Verlängern: die Briefe"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1578,7 +1701,8 @@
       "emoji": "🐦",
       "strategie": [
         "Schwingen: flie-gen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1598,7 +1722,8 @@
       "emoji": "👃",
       "strategie": [
         "Schwingen: rie-chen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1618,7 +1743,8 @@
       "emoji": "🤥",
       "strategie": [
         "Schwingen: lü-gen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1638,7 +1764,8 @@
       "emoji": "❌",
       "strategie": [
         "Merkwort: nie schreibt man mit ie"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1658,7 +1785,8 @@
       "emoji": "🚫",
       "strategie": [
         "Merkwort: nicht schreibt man mit ch"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1678,7 +1806,8 @@
       "emoji": "🦷",
       "strategie": [
         "Merkwort: Zahn schreibt man mit h"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1699,7 +1828,8 @@
       "strategie": [
         "Ableiten: lehren",
         "Merkwort: Lehrer schreibt man mit h"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1719,7 +1849,8 @@
       "emoji": "🚶",
       "strategie": [
         "Schwingen: ge-hen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1739,7 +1870,8 @@
       "emoji": "🚶",
       "strategie": [
         "Verlängern: wir gehen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1760,7 +1892,8 @@
       "strategie": [
         "Ableiten: früh",
         "Merkwort: früher schreibt man mit h"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1781,7 +1914,8 @@
       "strategie": [
         "Ableiten: froh",
         "Merkwort: fröhlich schreibt man mit h"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1801,7 +1935,8 @@
       "emoji": "🔢",
       "strategie": [
         "Ableiten: die Zahl"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1821,6 +1956,9 @@
       "emoji": "🐕",
       "strategie": [
         "Verlängern: die Hunde"
+      ],
+      "tags": [
+        "Tiere"
       ]
     },
     "userdaten": {
@@ -1841,6 +1979,9 @@
       "emoji": "🐎",
       "strategie": [
         "Verlängern: die Pferde"
+      ],
+      "tags": [
+        "Tiere"
       ]
     },
     "userdaten": {
@@ -1861,6 +2002,9 @@
       "emoji": "⛰️",
       "strategie": [
         "Verlängern: die Berge"
+      ],
+      "tags": [
+        "Natur"
       ]
     },
     "userdaten": {
@@ -1881,7 +2025,8 @@
       "emoji": "💶",
       "strategie": [
         "Verlängern: die Gelder"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1901,7 +2046,8 @@
       "emoji": "✋",
       "strategie": [
         "Schwingen: las-sen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1921,7 +2067,8 @@
       "emoji": "👉",
       "strategie": [
         "Merkwort: das (der, die, das) schreibt man mit einem s"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1941,7 +2088,8 @@
       "emoji": "⚡",
       "strategie": [
         "Merkwort: plötzlich schreibt man mit tz"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1961,7 +2109,8 @@
       "emoji": "❓",
       "strategie": [
         "Merkwort: wie schreibt man mit ie"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -1981,7 +2130,8 @@
       "emoji": "🏷️",
       "strategie": [
         "Verlängern: wir heißen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2001,7 +2151,8 @@
       "emoji": "🫵",
       "strategie": [
         "Schwingen: du"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2022,7 +2173,8 @@
       "strategie": [
         "Merkwort: heiße schreibt man mit ß, weil ei ein langer Laut ist",
         "Schwingen: hei-ße"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2043,7 +2195,8 @@
       "strategie": [
         "Merkwort: draußen schreibt man mit ß, weil au ein langer Laut ist",
         "Schwingen: drau-ßen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2063,7 +2216,8 @@
       "emoji": "😨",
       "strategie": [
         "Merkwort: Angst schreibt man mit ngst"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2083,7 +2237,8 @@
       "emoji": "📓",
       "strategie": [
         "Verlängern: die Hefte"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2103,7 +2258,8 @@
       "emoji": "👨‍👩‍👧‍👦",
       "strategie": [
         "Schwingen: Fa-mi-li-e"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2123,7 +2279,8 @@
       "emoji": "🥰",
       "strategie": [
         "Ableiten: das Glück"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2144,7 +2301,8 @@
       "strategie": [
         "Merkwort: der Tod mit d, aber tot mit t",
         "Verlängern: die Tode"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2164,6 +2322,9 @@
       "emoji": "🐦",
       "strategie": [
         "Merkwort: Vogel schreibt man mit V"
+      ],
+      "tags": [
+        "Tiere"
       ]
     },
     "userdaten": {
@@ -2184,7 +2345,8 @@
       "emoji": "🟰",
       "strategie": [
         "Merkwort: ist endet mit t"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2205,7 +2367,8 @@
       "strategie": [
         "Verlängern: der tote Vogel",
         "Merkwort: tot mit t, aber der Tod mit d"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2226,6 +2389,9 @@
       "strategie": [
         "Ableiten: die Nacht",
         "Merkwort: Weihnachten schreibt man mit h nach ei"
+      ],
+      "tags": [
+        "Winter"
       ]
     },
     "userdaten": {
@@ -2246,6 +2412,9 @@
       "emoji": "🕯️",
       "strategie": [
         "Schwingen: Ker-ze"
+      ],
+      "tags": [
+        "Winter"
       ]
     },
     "userdaten": {
@@ -2266,6 +2435,9 @@
       "emoji": "🍪",
       "strategie": [
         "Merkwort: Advent schreibt man mit v"
+      ],
+      "tags": [
+        "Winter"
       ]
     },
     "userdaten": {
@@ -2286,7 +2458,8 @@
       "emoji": "📦",
       "strategie": [
         "Verlängern: die Dinge"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2306,7 +2479,8 @@
       "emoji": "🏠",
       "strategie": [
         "Verlängern: die Dächer"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2326,7 +2500,8 @@
       "emoji": "🕳️",
       "strategie": [
         "Verlängern: die Löcher"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2346,6 +2521,9 @@
       "emoji": "😋",
       "strategie": [
         "Schwingen: Hun-ger"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -2366,6 +2544,9 @@
       "emoji": "🍕",
       "strategie": [
         "Schwingen: le-cker"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -2386,6 +2567,9 @@
       "emoji": "🎂",
       "strategie": [
         "Schwingen: Ku-chen"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -2406,7 +2590,8 @@
       "emoji": "👟",
       "strategie": [
         "Verlängern: die Schuhe"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2427,7 +2612,8 @@
       "strategie": [
         "Verlängern: die rechtzeitige Ankunft",
         "Zerlegen: recht + Zeit + ig"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2447,7 +2633,8 @@
       "emoji": "⏱️",
       "strategie": [
         "Schwingen: gleich"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2467,7 +2654,8 @@
       "emoji": "🚨",
       "strategie": [
         "Verlängern: die dringende Frage"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2487,7 +2675,8 @@
       "emoji": "📖",
       "strategie": [
         "Verlängern: die Bücher"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2507,6 +2696,9 @@
       "emoji": "💦",
       "strategie": [
         "Schwingen: Pfüt-ze"
+      ],
+      "tags": [
+        "Natur"
       ]
     },
     "userdaten": {
@@ -2527,6 +2719,9 @@
       "emoji": "💦",
       "strategie": [
         "Schwingen: sprit-zen"
+      ],
+      "tags": [
+        "Sommer"
       ]
     },
     "userdaten": {
@@ -2547,6 +2742,9 @@
       "emoji": "🧢",
       "strategie": [
         "Schwingen: Müt-ze"
+      ],
+      "tags": [
+        "Winter"
       ]
     },
     "userdaten": {
@@ -2567,7 +2765,8 @@
       "emoji": "🪑",
       "strategie": [
         "Verlängern: die Plätze"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2587,7 +2786,8 @@
       "emoji": "📝",
       "strategie": [
         "Verlängern: die Sätze"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2607,7 +2807,8 @@
       "emoji": "😂",
       "strategie": [
         "Verlängern: die witzige Geschichte"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2627,7 +2828,8 @@
       "emoji": "🤡",
       "strategie": [
         "Verlängern: die Witze"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2647,7 +2849,8 @@
       "emoji": "🎁",
       "strategie": [
         "Ableiten: das Band"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2667,7 +2870,8 @@
       "emoji": "🧙‍♂️",
       "strategie": [
         "Verlängern: die Zwerge"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2687,7 +2891,8 @@
       "emoji": "🙈",
       "strategie": [
         "Verlängern: der blinde Maulwurf"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2707,7 +2912,8 @@
       "emoji": "🍏",
       "strategie": [
         "Verlängern: das gesunde Obst"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2727,7 +2933,8 @@
       "emoji": "🦉",
       "strategie": [
         "Verlängern: die kluge Eule"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2747,7 +2954,8 @@
       "emoji": "🤸",
       "strategie": [
         "Verlängern: das wilde Pferd"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2767,7 +2975,8 @@
       "emoji": "☀️",
       "strategie": [
         "Verlängern: die Tage"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2788,7 +2997,8 @@
       "strategie": [
         "Ableiten: der Raum",
         "Zerlegen: auf + räumen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2808,7 +3018,8 @@
       "emoji": "💭",
       "strategie": [
         "Ableiten: der Traum"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2828,7 +3039,8 @@
       "emoji": "⚠️",
       "strategie": [
         "Merkwort: Gefahr schreibt man mit h"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2848,6 +3060,10 @@
       "emoji": "⚡",
       "strategie": [
         "Verlängern: die Blitze"
+      ],
+      "tags": [
+        "Sommer",
+        "Natur"
       ]
     },
     "userdaten": {
@@ -2868,6 +3084,9 @@
       "emoji": "⚡",
       "strategie": [
         "Verlängern: blitzen"
+      ],
+      "tags": [
+        "Natur"
       ]
     },
     "userdaten": {
@@ -2888,7 +3107,8 @@
       "emoji": "🪥",
       "strategie": [
         "Verlängern: wir putzen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2908,7 +3128,8 @@
       "emoji": "❌",
       "strategie": [
         "Merkwort: Fehler schreibt man mit h"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -2928,6 +3149,9 @@
       "emoji": "🛶",
       "strategie": [
         "Merkwort: Boot schreibt man mit oo"
+      ],
+      "tags": [
+        "Urlaub"
       ]
     },
     "userdaten": {
@@ -2948,6 +3172,10 @@
       "emoji": "🌊",
       "strategie": [
         "Merkwort: See schreibt man mit ee"
+      ],
+      "tags": [
+        "Sommer",
+        "Natur"
       ]
     },
     "userdaten": {
@@ -2968,6 +3196,9 @@
       "emoji": "🍵",
       "strategie": [
         "Merkwort: Tee schreibt man mit ee"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -2988,6 +3219,9 @@
       "emoji": "🌿",
       "strategie": [
         "Zerlegen: Pfeffer + Minze"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -3008,6 +3242,11 @@
       "emoji": "🍓",
       "strategie": [
         "Merkwort: Beere schreibt man mit ee"
+      ],
+      "tags": [
+        "Essen&Trinken",
+        "Natur",
+        "Wald"
       ]
     },
     "userdaten": {
@@ -3029,7 +3268,8 @@
       "strategie": [
         "Merkwort: ver- schreibt man mit v",
         "Schwingen: ver-ste-hen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3050,7 +3290,8 @@
       "strategie": [
         "Zerlegen: vor + her",
         "Merkwort: vor schreibt man mit v"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3071,6 +3312,10 @@
       "strategie": [
         "Merkwort: Qualle schreibt man mit Qu",
         "Schwingen: Qual-le"
+      ],
+      "tags": [
+        "Tiere",
+        "Sommer"
       ]
     },
     "userdaten": {
@@ -3091,6 +3336,9 @@
       "emoji": "🐸",
       "strategie": [
         "Merkwort: quaken schreibt man mit qu"
+      ],
+      "tags": [
+        "Tiere"
       ]
     },
     "userdaten": {
@@ -3112,6 +3360,10 @@
       "strategie": [
         "Merkwort: Quelle schreibt man mit Qu",
         "Schwingen: Quel-le"
+      ],
+      "tags": [
+        "Natur",
+        "Wald"
       ]
     },
     "userdaten": {
@@ -3132,7 +3384,8 @@
       "emoji": "↔️",
       "strategie": [
         "Merkwort: quer schreibt man mit qu"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3152,6 +3405,10 @@
       "emoji": "🧙‍♀️",
       "strategie": [
         "Merkwort: Hexe schreibt man mit x"
+      ],
+      "tags": [
+        "Halloween",
+        "Fasching"
       ]
     },
     "userdaten": {
@@ -3173,7 +3430,8 @@
       "strategie": [
         "Merkwort: Quadrat schreibt man mit Qu",
         "Schwingen: Qua-drat"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3193,6 +3451,10 @@
       "emoji": "🗺️",
       "strategie": [
         "Verlängern: die Länder"
+      ],
+      "tags": [
+        "Länder",
+        "Urlaub"
       ]
     },
     "userdaten": {
@@ -3213,6 +3475,9 @@
       "emoji": "🌕",
       "strategie": [
         "Verlängern: die Monde"
+      ],
+      "tags": [
+        "Weltall"
       ]
     },
     "userdaten": {
@@ -3233,6 +3498,10 @@
       "emoji": "🏖️",
       "strategie": [
         "Verlängern: die Urlaube"
+      ],
+      "tags": [
+        "Sommer",
+        "Urlaub"
       ]
     },
     "userdaten": {
@@ -3253,6 +3522,10 @@
       "emoji": "🥅",
       "strategie": [
         "Verlängern: die Schüsse"
+      ],
+      "tags": [
+        "Fußball",
+        "Sport"
       ]
     },
     "userdaten": {
@@ -3273,7 +3546,8 @@
       "emoji": "🏁",
       "strategie": [
         "Verlängern: die Schlüsse"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3293,7 +3567,8 @@
       "emoji": "👓",
       "strategie": [
         "Schwingen: Bril-le"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3314,7 +3589,8 @@
       "strategie": [
         "Schwingen: Rech-nung",
         "Ableiten: rechnen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3334,7 +3610,8 @@
       "emoji": "🔥",
       "strategie": [
         "Schwingen: bren-nen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3354,7 +3631,8 @@
       "emoji": "💇",
       "strategie": [
         "Merkwort: Haare schreibt man mit aa"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3374,7 +3652,8 @@
       "emoji": "🪨",
       "strategie": [
         "Verlängern: der harte Stein"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3394,7 +3673,8 @@
       "emoji": "🧸",
       "strategie": [
         "Schwingen: weich"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3414,7 +3694,8 @@
       "emoji": "🍱",
       "strategie": [
         "Schwingen: fest"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3434,7 +3715,8 @@
       "emoji": "🧊",
       "strategie": [
         "Verlängern: das dünne Eis"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3454,7 +3736,8 @@
       "emoji": "🧥",
       "strategie": [
         "Verlängern: die dicke Jacke"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3474,7 +3757,8 @@
       "emoji": "🐛",
       "strategie": [
         "Verlängern: die fette Raupe"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3494,7 +3778,8 @@
       "emoji": "💨",
       "strategie": [
         "Verlängern: die Fürze"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3514,7 +3799,8 @@
       "emoji": "🤒",
       "strategie": [
         "Zerlegen: krank + heit"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3535,7 +3821,8 @@
       "strategie": [
         "Verlängern: die Erlebnisse",
         "Ableiten: erleben"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3555,7 +3842,8 @@
       "emoji": "📜",
       "strategie": [
         "Verlängern: die Zeugnisse"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3575,7 +3863,8 @@
       "emoji": "📦",
       "strategie": [
         "Schwingen: Pa-ket"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3595,6 +3884,9 @@
       "emoji": "⚙️",
       "strategie": [
         "Schwingen: Ma-schi-ne"
+      ],
+      "tags": [
+        "Technik"
       ]
     },
     "userdaten": {
@@ -3616,6 +3908,9 @@
       "strategie": [
         "Merkwort: Krokodil schreibt man nur mit i, ohne e",
         "Schwingen: Kro-ko-dil"
+      ],
+      "tags": [
+        "Tiere"
       ]
     },
     "userdaten": {
@@ -3636,7 +3931,8 @@
       "emoji": "👃",
       "strategie": [
         "Schwingen: Na-se"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3656,7 +3952,8 @@
       "emoji": "👄",
       "strategie": [
         "Verlängern: die Münder"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3676,7 +3973,8 @@
       "emoji": "🌳",
       "strategie": [
         "Merkwort: außen schreibt man mit ß, weil au ein langer Laut ist"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3696,7 +3994,8 @@
       "emoji": "🏠",
       "strategie": [
         "Schwingen: in-nen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3716,6 +4015,11 @@
       "emoji": "🪺",
       "strategie": [
         "Verlängern: die Nester"
+      ],
+      "tags": [
+        "Tiere",
+        "Frühling",
+        "Natur"
       ]
     },
     "userdaten": {
@@ -3736,6 +4040,10 @@
       "emoji": "🐝",
       "strategie": [
         "Schwingen: Wes-pe"
+      ],
+      "tags": [
+        "Tiere",
+        "Sommer"
       ]
     },
     "userdaten": {
@@ -3756,7 +4064,8 @@
       "emoji": "😘",
       "strategie": [
         "Verlängern: die Küsse"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3776,6 +4085,9 @@
       "emoji": "🍽️",
       "strategie": [
         "Schwingen: es-se"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -3796,6 +4108,9 @@
       "emoji": "🥗",
       "strategie": [
         "Schwingen: Sa-lat"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -3816,6 +4131,9 @@
       "emoji": "🧂",
       "strategie": [
         "Verlängern: die Salze"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -3836,6 +4154,9 @@
       "emoji": "🌶️",
       "strategie": [
         "Schwingen: Pfef-fer"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -3856,6 +4177,9 @@
       "emoji": "🍶",
       "strategie": [
         "Verlängern: die Essige"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -3876,6 +4200,9 @@
       "emoji": "🫒",
       "strategie": [
         "Verlängern: die Öle"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -3896,7 +4223,8 @@
       "emoji": "🛏️",
       "strategie": [
         "Schwingen: Kis-sen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3916,7 +4244,8 @@
       "emoji": "🛌",
       "strategie": [
         "Schwingen: De-cke"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3936,6 +4265,10 @@
       "emoji": "🌰",
       "strategie": [
         "Verlängern: die Nüsse"
+      ],
+      "tags": [
+        "Essen&Trinken",
+        "Herbst"
       ]
     },
     "userdaten": {
@@ -3956,7 +4289,8 @@
       "emoji": "🏰",
       "strategie": [
         "Verlängern: die Schlösser"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -3976,6 +4310,9 @@
       "emoji": "☕",
       "strategie": [
         "Schwingen: Tas-se"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -3996,6 +4333,9 @@
       "emoji": "🔪",
       "strategie": [
         "Schwingen: Mes-ser"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -4016,6 +4356,9 @@
       "emoji": "🍳",
       "strategie": [
         "Schwingen: Pfan-ne"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -4036,6 +4379,9 @@
       "emoji": "🍲",
       "strategie": [
         "Verlängern: die Töpfe"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -4056,6 +4402,9 @@
       "emoji": "🥣",
       "strategie": [
         "Schwingen: Schüs-sel"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -4076,7 +4425,8 @@
       "emoji": "🪟",
       "strategie": [
         "Schwingen: Fens-ter"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4096,6 +4446,9 @@
       "emoji": "🥛",
       "strategie": [
         "Verlängern: die Gläser"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -4116,6 +4469,9 @@
       "emoji": "🌿",
       "strategie": [
         "Verlängern: die Kränze"
+      ],
+      "tags": [
+        "Winter"
       ]
     },
     "userdaten": {
@@ -4136,6 +4492,10 @@
       "emoji": "⚽",
       "strategie": [
         "Zerlegen: elf + Meter"
+      ],
+      "tags": [
+        "Fußball",
+        "Sport"
       ]
     },
     "userdaten": {
@@ -4156,6 +4516,10 @@
       "emoji": "🚩",
       "strategie": [
         "Zerlegen: ab + seits"
+      ],
+      "tags": [
+        "Fußball",
+        "Sport"
       ]
     },
     "userdaten": {
@@ -4177,6 +4541,10 @@
       "strategie": [
         "Zerlegen: frei + Stoß",
         "Verlängern: die Stöße"
+      ],
+      "tags": [
+        "Fußball",
+        "Sport"
       ]
     },
     "userdaten": {
@@ -4197,6 +4565,9 @@
       "emoji": "🏃‍♂️",
       "strategie": [
         "Ableiten: laufen"
+      ],
+      "tags": [
+        "Sport"
       ]
     },
     "userdaten": {
@@ -4217,7 +4588,8 @@
       "emoji": "🧑‍🤝‍🧑",
       "strategie": [
         "Schwingen: Freun-de"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4237,7 +4609,8 @@
       "emoji": "🔊",
       "strategie": [
         "Verlängern: die laute Musik"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4257,7 +4630,8 @@
       "emoji": "📅",
       "strategie": [
         "Schwingen: heu-te"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4277,7 +4651,8 @@
       "emoji": "🗣️",
       "strategie": [
         "Verlängern: wir sagen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4297,7 +4672,8 @@
       "emoji": "⭕",
       "strategie": [
         "Verlängern: der runde Fußball"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4317,7 +4693,8 @@
       "emoji": "🫧",
       "strategie": [
         "Ableiten: waschen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4338,7 +4715,8 @@
       "strategie": [
         "Schwingen: biss-chen",
         "Merkwort: bisschen schreibt man mit ss"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4358,7 +4736,8 @@
       "emoji": "👋",
       "strategie": [
         "Merkwort: ihn schreibt man mit ih"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4378,6 +4757,9 @@
       "emoji": "🥖",
       "strategie": [
         "Ableiten: backen"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -4398,7 +4780,8 @@
       "emoji": "✍️",
       "strategie": [
         "Verlängern: wir üben"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4418,7 +4801,8 @@
       "emoji": "🚦",
       "strategie": [
         "Verlängern: wir bleiben"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4438,6 +4822,9 @@
       "emoji": "☀️",
       "strategie": [
         "Schwingen: Som-mer"
+      ],
+      "tags": [
+        "Sommer"
       ]
     },
     "userdaten": {
@@ -4458,7 +4845,8 @@
       "emoji": "👉",
       "strategie": [
         "Schwingen: die-se"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4478,7 +4866,8 @@
       "emoji": "🚶‍♂️",
       "strategie": [
         "Schwingen: kom-men"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4498,6 +4887,9 @@
       "emoji": "🍲",
       "strategie": [
         "Schwingen: Sup-pe"
+      ],
+      "tags": [
+        "Essen&Trinken"
       ]
     },
     "userdaten": {
@@ -4518,7 +4910,8 @@
       "emoji": "♾️",
       "strategie": [
         "Schwingen: im-mer"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4538,7 +4931,8 @@
       "emoji": "🎲",
       "strategie": [
         "Verlängern: die Spiele"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4558,6 +4952,9 @@
       "emoji": "🦔",
       "strategie": [
         "Verlängern: die Tiere"
+      ],
+      "tags": [
+        "Tiere"
       ]
     },
     "userdaten": {
@@ -4578,7 +4975,8 @@
       "emoji": "🐆",
       "strategie": [
         "Verlängern: der schnelle Gepard"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4598,7 +4996,8 @@
       "emoji": "🧱",
       "strategie": [
         "Verlängern: die Wände"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4618,7 +5017,8 @@
       "emoji": "🪑",
       "strategie": [
         "Verlängern: die Bänke"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4638,7 +5038,8 @@
       "emoji": "🛡️",
       "strategie": [
         "Schwingen: Rit-ter"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4658,6 +5059,9 @@
       "emoji": "👻",
       "strategie": [
         "Schwingen: Ge-spenst"
+      ],
+      "tags": [
+        "Halloween"
       ]
     },
     "userdaten": {
@@ -4678,6 +5082,10 @@
       "emoji": "🤡",
       "strategie": [
         "Merkwort: Clown kommt aus dem Englischen, man spricht es „Klaun“"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Fasching"
       ]
     },
     "userdaten": {
@@ -4698,6 +5106,9 @@
       "emoji": "🐟",
       "strategie": [
         "Merkwort: Aal schreibt man mit aa"
+      ],
+      "tags": [
+        "Tiere"
       ]
     },
     "userdaten": {
@@ -4718,6 +5129,10 @@
       "emoji": "☎️",
       "strategie": [
         "Schwingen: Te-le-fon"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Technik"
       ]
     },
     "userdaten": {
@@ -4738,7 +5153,8 @@
       "emoji": "🔦",
       "strategie": [
         "Verlängern: die Lichter"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4758,6 +5174,10 @@
       "emoji": "⛽",
       "strategie": [
         "Schwingen: Tank"
+      ],
+      "tags": [
+        "Autos",
+        "Urlaub"
       ]
     },
     "userdaten": {
@@ -4778,7 +5198,8 @@
       "emoji": "🛌",
       "strategie": [
         "Verlängern: das kranke Kind"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4798,7 +5219,8 @@
       "emoji": "🤩",
       "strategie": [
         "Ableiten: spannen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4819,7 +5241,8 @@
       "strategie": [
         "Merkwort: verwandt endet mit dt",
         "Merkwort: ver- schreibt man mit v"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4839,7 +5262,8 @@
       "emoji": "🖼️",
       "strategie": [
         "Verlängern: die Bilder"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4859,7 +5283,8 @@
       "emoji": "🖌️",
       "strategie": [
         "Verlängern: die Künste"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4880,7 +5305,8 @@
       "strategie": [
         "Zerlegen: Geburt + s + Tag",
         "Verlängern: die Tage"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4901,7 +5327,8 @@
       "strategie": [
         "Ableiten: der Name",
         "Merkwort: nämlich schreibt man ohne h"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4921,6 +5348,9 @@
       "emoji": "🎉",
       "strategie": [
         "Merkwort: Party kommt aus dem Englischen und endet mit y"
+      ],
+      "tags": [
+        "Fremdwörter"
       ]
     },
     "userdaten": {
@@ -4942,7 +5372,8 @@
       "strategie": [
         "Ableiten: fahren",
         "Merkwort: gefahren schreibt man mit h"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4963,7 +5394,8 @@
       "strategie": [
         "Zerlegen: Sams + Tag",
         "Verlängern: die Tage"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -4984,7 +5416,8 @@
       "strategie": [
         "Zerlegen: Sonn + Tag",
         "Verlängern: die Tage"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5005,7 +5438,8 @@
       "strategie": [
         "Zerlegen: Mon + Tag",
         "Verlängern: die Tage"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5026,7 +5460,8 @@
       "strategie": [
         "Zerlegen: Diens + Tag",
         "Verlängern: die Tage"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5046,7 +5481,8 @@
       "emoji": "🗓️",
       "strategie": [
         "Zerlegen: Mitte + Woche"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5067,7 +5503,8 @@
       "strategie": [
         "Zerlegen: Donners + Tag",
         "Verlängern: die Tage"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5088,7 +5525,8 @@
       "strategie": [
         "Zerlegen: Frei + Tag",
         "Verlängern: die Tage"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5108,7 +5546,8 @@
       "emoji": "👩‍👦",
       "strategie": [
         "Schwingen: Mut-ter"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5128,7 +5567,8 @@
       "emoji": "⭐",
       "strategie": [
         "Schwingen: Mus-ter"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5148,7 +5588,8 @@
       "emoji": "🧶",
       "strategie": [
         "Ableiten: der Haken"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5168,6 +5609,9 @@
       "emoji": "🧶",
       "strategie": [
         "Schwingen: Wol-le"
+      ],
+      "tags": [
+        "Winter"
       ]
     },
     "userdaten": {
@@ -5189,7 +5633,8 @@
       "strategie": [
         "Zerlegen: Baby + Decke",
         "Merkwort: Baby schreibt man mit y"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5209,7 +5654,8 @@
       "emoji": "🧒",
       "strategie": [
         "Verlängern: die Kinder"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5229,6 +5675,10 @@
       "emoji": "🎃",
       "strategie": [
         "Schwingen: Kür-bis-se"
+      ],
+      "tags": [
+        "Herbst",
+        "Halloween"
       ]
     },
     "userdaten": {
@@ -5249,7 +5699,8 @@
       "emoji": "🤝",
       "strategie": [
         "Schwingen: zu-sam-men"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5269,7 +5720,8 @@
       "emoji": "🔢",
       "strategie": [
         "Zerlegen: ins + gesamt"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5290,7 +5742,8 @@
       "strategie": [
         "Merkwort: hundert endet mit t",
         "Schwingen: hun-dert"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5310,7 +5763,8 @@
       "emoji": "🌌",
       "strategie": [
         "Verlängern: tausende"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5330,7 +5784,8 @@
       "emoji": "1️⃣1️⃣",
       "strategie": [
         "Schwingen: elf"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5350,7 +5805,8 @@
       "emoji": "📅",
       "strategie": [
         "Schwingen: zwölf"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5370,7 +5826,8 @@
       "emoji": "👯",
       "strategie": [
         "Schwingen: Zwil-ling"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5390,7 +5847,8 @@
       "emoji": "🍎",
       "strategie": [
         "Schwingen: Men-ge"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5410,6 +5868,11 @@
       "emoji": "🦔",
       "strategie": [
         "Merkwort: Igel schreibt man nur mit I, ohne e"
+      ],
+      "tags": [
+        "Tiere",
+        "Herbst",
+        "Wald"
       ]
     },
     "userdaten": {
@@ -5430,6 +5893,9 @@
       "emoji": "☁️",
       "strategie": [
         "Schwingen: Wol-ke"
+      ],
+      "tags": [
+        "Natur"
       ]
     },
     "userdaten": {
@@ -5450,6 +5916,9 @@
       "emoji": "🐸",
       "strategie": [
         "Schwingen: sprin-gen"
+      ],
+      "tags": [
+        "Sport"
       ]
     },
     "userdaten": {
@@ -5471,6 +5940,9 @@
       "strategie": [
         "Merkwort: Katastrophe schreibt man mit ph",
         "Schwingen: Ka-tas-tro-phe"
+      ],
+      "tags": [
+        "Fremdwörter"
       ]
     },
     "userdaten": {
@@ -5491,7 +5963,8 @@
       "emoji": "☔",
       "strategie": [
         "Zerlegen: des + wegen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5511,6 +5984,9 @@
       "emoji": "🏎️",
       "strategie": [
         "Zerlegen: Sport + Wagen"
+      ],
+      "tags": [
+        "Autos"
       ]
     },
     "userdaten": {
@@ -5531,7 +6007,8 @@
       "emoji": "🐦",
       "strategie": [
         "Schwingen: Schul-ter"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5551,7 +6028,8 @@
       "emoji": "✏️",
       "strategie": [
         "Ableiten: machen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5571,7 +6049,8 @@
       "emoji": "🌷",
       "strategie": [
         "Merkwort: hier schreibt man mit ie"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5591,7 +6070,8 @@
       "emoji": "🌳",
       "strategie": [
         "Schwingen: spa-zie-ren"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5611,6 +6091,9 @@
       "emoji": "👍",
       "strategie": [
         "Merkwort: okay kommt aus dem Englischen und endet mit ay"
+      ],
+      "tags": [
+        "Fremdwörter"
       ]
     },
     "userdaten": {
@@ -5631,7 +6114,8 @@
       "emoji": "🎁",
       "strategie": [
         "Merkwort: schrie schreibt man mit ie"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5651,7 +6135,8 @@
       "emoji": "🍰",
       "strategie": [
         "Verlängern: wir kriegen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5672,6 +6157,9 @@
       "strategie": [
         "Zerlegen: Advents + Kalender",
         "Merkwort: Advent schreibt man mit v"
+      ],
+      "tags": [
+        "Winter"
       ]
     },
     "userdaten": {
@@ -5692,7 +6180,8 @@
       "emoji": "📏",
       "strategie": [
         "Ableiten: groß"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5712,7 +6201,8 @@
       "emoji": "📅",
       "strategie": [
         "Schwingen: Ka-len-der"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5733,7 +6223,8 @@
       "strategie": [
         "Merkwort: voll schreibt man mit v",
         "Verlängern: der volle Korb"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5753,6 +6244,9 @@
       "emoji": "✨",
       "strategie": [
         "Schwingen: Glit-zer"
+      ],
+      "tags": [
+        "Winter"
       ]
     },
     "userdaten": {
@@ -5774,7 +6268,8 @@
       "strategie": [
         "Merkwort: voller schreibt man mit v",
         "Ableiten: voll"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5794,7 +6289,8 @@
       "emoji": "🎲",
       "strategie": [
         "Ableiten: ich will"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5815,7 +6311,8 @@
       "strategie": [
         "Merkwort: Vater schreibt man mit V",
         "Schwingen: Va-ter"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5835,7 +6332,8 @@
       "emoji": "👦",
       "strategie": [
         "Schwingen: Bru-der"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5856,7 +6354,8 @@
       "strategie": [
         "Zerlegen: vor + lesen",
         "Merkwort: vor schreibt man mit v"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5877,7 +6376,8 @@
       "strategie": [
         "Merkwort: Text schreibt man mit x",
         "Verlängern: die Texte"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5897,7 +6397,8 @@
       "emoji": "💐",
       "strategie": [
         "Verlängern: die Gedichte"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5917,7 +6418,8 @@
       "emoji": "🧼",
       "strategie": [
         "Verlängern: wir müssen"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5938,6 +6440,9 @@
       "strategie": [
         "Verlängern: die Ausflüge",
         "Zerlegen: aus + Flug"
+      ],
+      "tags": [
+        "Urlaub"
       ]
     },
     "userdaten": {
@@ -5959,7 +6464,8 @@
       "strategie": [
         "Zerlegen: vor + stellen",
         "Merkwort: vor schreibt man mit v"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -5980,6 +6486,9 @@
       "strategie": [
         "Zerlegen: ver + fahren",
         "Merkwort: ver schreibt man mit v"
+      ],
+      "tags": [
+        "Autos"
       ]
     },
     "userdaten": {
@@ -6001,6 +6510,9 @@
       "strategie": [
         "Zerlegen: vor + fahren",
         "Merkwort: vor schreibt man mit v"
+      ],
+      "tags": [
+        "Autos"
       ]
     },
     "userdaten": {
@@ -6022,7 +6534,8 @@
       "strategie": [
         "Zerlegen: ver + lesen",
         "Merkwort: ver schreibt man mit v"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -6043,7 +6556,8 @@
       "strategie": [
         "Zerlegen: ver + sagen",
         "Merkwort: ver schreibt man mit v"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -6064,7 +6578,8 @@
       "strategie": [
         "Zerlegen: vor + sagen",
         "Merkwort: vor schreibt man mit v"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -6085,7 +6600,8 @@
       "strategie": [
         "Zerlegen: ver + nehmen",
         "Merkwort: ver schreibt man mit v"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -6106,7 +6622,8 @@
       "strategie": [
         "Zerlegen: vor + nehmen",
         "Merkwort: vor schreibt man mit v"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -6127,7 +6644,8 @@
       "strategie": [
         "Zerlegen: ver + stellen",
         "Merkwort: ver schreibt man mit v"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -6147,7 +6665,8 @@
       "emoji": "🕯️",
       "strategie": [
         "Verlängern: die stille Nacht"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -6167,6 +6686,11 @@
       "emoji": "🔊",
       "strategie": [
         "Merkwort: Röhren schreibt man mit h"
+      ],
+      "tags": [
+        "Tiere",
+        "Herbst",
+        "Wald"
       ]
     },
     "userdaten": {
@@ -6187,6 +6711,9 @@
       "emoji": "🎄",
       "strategie": [
         "Zerlegen: Weihnachten + Baum"
+      ],
+      "tags": [
+        "Winter"
       ]
     },
     "userdaten": {
@@ -6207,7 +6734,8 @@
       "emoji": "❄️",
       "strategie": [
         "Verlängern: der weiße Schnee"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -6227,6 +6755,10 @@
       "emoji": "⭐",
       "strategie": [
         "Verlängern: die Sterne"
+      ],
+      "tags": [
+        "Winter",
+        "Weltall"
       ]
     },
     "userdaten": {
@@ -6248,6 +6780,10 @@
       "strategie": [
         "Zerlegen: Tanne + Nadeln",
         "Schwingen: Tan-nen-na-deln"
+      ],
+      "tags": [
+        "Winter",
+        "Wald"
       ]
     },
     "userdaten": {
@@ -6269,6 +6805,9 @@
       "strategie": [
         "Zerlegen: Engel + Haar",
         "Merkwort: Haar schreibt man mit aa"
+      ],
+      "tags": [
+        "Winter"
       ]
     },
     "userdaten": {
@@ -6289,6 +6828,10 @@
       "emoji": "🦌",
       "strategie": [
         "Verlängern: die Hirsche"
+      ],
+      "tags": [
+        "Tiere",
+        "Wald"
       ]
     },
     "userdaten": {
@@ -6310,7 +6853,8 @@
       "strategie": [
         "Ableiten: glauben",
         "Zerlegen: un + glaub + lich"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -6331,7 +6875,8 @@
       "strategie": [
         "Ableiten: die Schuld",
         "Merkwort: ent schreibt man mit t"
-      ]
+      ],
+      "tags": []
     },
     "userdaten": {
       "box": 0,
@@ -6351,6 +6896,194 @@
       "emoji": "🌙",
       "strategie": [
         "Verlängern: die Abende"
+      ],
+      "tags": []
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510838,
+    "stammdaten": {
+      "wort": "Pizza",
+      "beispielsatz": "Am Freitag backt Momo mit Papa eine große Pizza mit viel Käse.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Pizzen",
+      "emoji": "🍕",
+      "strategie": [
+        "Merkwort: Pizza schreibt man mit zz",
+        "Schwingen: Piz-za"
+      ],
+      "tags": [
+        "Essen&Trinken",
+        "Fremdwörter"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510839,
+    "stammdaten": {
+      "wort": "Leopard",
+      "beispielsatz": "Im Zoo schläft ein gefleckter Leopard faul auf einem dicken Ast.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Leoparden",
+      "emoji": "🐆",
+      "strategie": [
+        "Verlängern: die Leoparden"
+      ],
+      "tags": [
+        "Tiere"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510840,
+    "stammdaten": {
+      "wort": "Gepard",
+      "beispielsatz": "Der Gepard rennt so schnell, dass ihn kein anderes Tier einholt.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Geparde",
+      "emoji": "💨",
+      "strategie": [
+        "Verlängern: die Geparde"
+      ],
+      "tags": [
+        "Tiere"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510841,
+    "stammdaten": {
+      "wort": "Stachel",
+      "beispielsatz": "Am Kaktus sitzt ein langer, spitzer Stachel, den Momo lieber nicht anfasst.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Stacheln",
+      "emoji": "🌵",
+      "strategie": [
+        "Schwingen: Sta-chel"
+      ],
+      "tags": [
+        "Wüste"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510842,
+    "stammdaten": {
+      "wort": "Lachs",
+      "beispielsatz": "Im wilden Fluss springt ein großer Lachs mutig über die Steine.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Lachse",
+      "emoji": "🐟",
+      "strategie": [
+        "Merkwort: Lachs schreibt man mit chs"
+      ],
+      "tags": [
+        "Essen&Trinken",
+        "Tiere"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510843,
+    "stammdaten": {
+      "wort": "Wachs",
+      "beispielsatz": "Aus dem weichen Wachs bastelt Momo mit Oma eine bunte Kerze.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🕯️",
+      "strategie": [
+        "Merkwort: Wachs schreibt man mit chs"
+      ],
+      "tags": []
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510844,
+    "stammdaten": {
+      "wort": "Fuchs",
+      "beispielsatz": "Am Waldrand schleicht ein schlauer Fuchs leise durch das hohe Gras.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Füchse",
+      "emoji": "🦊",
+      "strategie": [
+        "Merkwort: Fuchs schreibt man mit chs"
+      ],
+      "tags": [
+        "Tiere",
+        "Wald"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510845,
+    "stammdaten": {
+      "wort": "Dachs",
+      "beispielsatz": "Der Dachs schläft am Tag tief in seinem Bau unter der Erde.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Dachse",
+      "emoji": "🦡",
+      "strategie": [
+        "Merkwort: Dachs schreibt man mit chs"
+      ],
+      "tags": [
+        "Tiere",
+        "Wald"
       ]
     },
     "userdaten": {
