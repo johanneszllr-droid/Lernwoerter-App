@@ -9,27 +9,28 @@ Die App ist ein kostenloses, nicht kommerzielles Lernprojekt für private und sc
 1. [Schnellstart für Eltern](#schnellstart-für-eltern)
 2. [So läuft eine Lerneinheit ab](#so-läuft-eine-lerneinheit-ab)
 3. [Wörter verwalten](#wörter-verwalten)
-4. [Einstellungen](#einstellungen)
-5. [Lernstand sichern – wichtig!](#lernstand-sichern--wichtig)
-6. [Für Interessierte: Die Lernsystematik](#für-interessierte-die-lernsystematik)
-7. [Symbolverzeichnis](#symbolverzeichnis)
-8. [Technische Hinweise](#technische-hinweise)
-9. [Rechtlicher Hinweis](#rechtlicher-hinweis)
+4. [Profile: mehrere Kinder](#profile-mehrere-kinder)
+5. [Einstellungen](#einstellungen)
+6. [Lernstand sichern – wichtig!](#lernstand-sichern--wichtig)
+7. [Für Interessierte: Die Lernsystematik](#für-interessierte-die-lernsystematik)
+8. [Symbolverzeichnis](#symbolverzeichnis)
+9. [Technische Hinweise](#technische-hinweise)
+10. [Rechtlicher Hinweis](#rechtlicher-hinweis)
 
 ---
 
 ## Schnellstart für Eltern
 
 1. **App öffnen:** `https://johanneszllr-droid.github.io/Lernwoerter-App/Lernwoerter-app.html`
-2. **Wörterliste laden:** Menü **☰** → **⚙️ Settings** → **Web-Import: aktuellste Wörterliste vom Server abrufen** → **Importieren**.
-   Beim ersten Start enthält die App nur drei Beispielwörter.
-3. **Lernmodus wählen:** Im Bereich **🎯 Lernen** oben zwischen **✍️ Stift & Papier** und **⌨️ Digital** wählen (siehe unten).
-4. **Tagesziel festlegen** (optional): In **⚙️ Settings** unter *Tägliche Lerneinheit*, z. B. 5 oder 10 Karten pro Tag.
-5. **Auf dem Handy oder Tablet** kann die App wie eine normale App auf den Startbildschirm gelegt werden:
+2. **Wörterliste:** Beim ersten Start lädt die App die aktuelle Wörterliste automatisch. Neue Wörter holen Sie später über Menü **☰** → **⚙️ Settings** → **Web-Import: aktuellste Wörterliste abrufen**.
+3. **Mehrere Kinder?** Menü **☰** → **👤 Profile** → **➕ Neues Profil**. Jedes Kind hat dann seinen eigenen Lernstand (siehe [Profile](#profile-mehrere-kinder)).
+4. **Lernmodus wählen:** Im Bereich **🎯 Lernen** oben zwischen **✍️ Stift & Papier** und **⌨️ Digital** wählen (siehe unten).
+5. **Tagesziel festlegen** (optional): In **⚙️ Settings** unter *Tägliche Lerneinheit*, z. B. 5 oder 10 Karten pro Tag.
+6. **Auf dem Handy oder Tablet** kann die App wie eine normale App auf den Startbildschirm gelegt werden:
    - iPhone/iPad: in Safari **Teilen** → **Zum Home-Bildschirm**
    - Android: im Browser-Menü **App installieren** bzw. **Zum Startbildschirm hinzufügen**
 
-> **Gut zu wissen:** Der Lernstand wird nur in dem Browser gespeichert, in dem die App benutzt wird. Lernt Ihr Kind auf mehreren Geräten, hat jedes Gerät einen eigenen Lernstand. Machen Sie regelmäßig ein Backup (siehe [Lernstand sichern](#lernstand-sichern--wichtig)).
+> **Gut zu wissen:** Der Lernstand wird nur in dem Browser gespeichert, in dem die App benutzt wird. Lernt Ihr Kind auf mehreren Geräten, hat jedes Gerät einen eigenen Lernstand. Machen Sie regelmäßig eine Sicherung (siehe [Lernstand sichern](#lernstand-sichern--wichtig)).
 
 ---
 
@@ -114,7 +115,25 @@ Hier sehen Sie alle Wörter, alphabetisch oder nach Box sortiert, mit Suchfeld.
 
 Der Wörterspeicher ist die **Warteschlange** für neue Wörter. Damit Ihr Kind nicht mit zu vielen neuen Wörtern gleichzeitig überfordert wird, sind höchstens **15 Wörter in Box 1** aktiv. Sobald dort Platz frei wird, rückt automatisch das oberste Wort aus dem Wörterspeicher nach.
 
-Mit **↑**, **↓** und **↑1** legen Sie fest, in welcher Reihenfolge die Wörter nachrücken – praktisch, wenn z. B. die Wörter der aktuellen Schulwoche zuerst drankommen sollen.
+Mit **↑**, **↓** und **↑1** legen Sie fest, in welcher Reihenfolge die Wörter nachrücken – praktisch, wenn z. B. die Wörter der aktuellen Schulwoche zuerst drankommen sollen. Jedes Profil hat seine eigene Reihenfolge.
+
+### 💎 Schatztruhe
+
+Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch sortiert. Zum Wiederholen wählen Sie beim Lernen den Filter **Schatztruhe**.
+
+---
+
+## Profile: mehrere Kinder
+
+Lernen mehrere Kinder am selben Gerät, bekommt jedes ein eigenes **Profil** mit Namen und Bild (z. B. 🦊 Lena, 🐻 Max). Ein Passwort gibt es nicht.
+
+- **Eigener Lernstand pro Profil:** Boxen, Wörterspeicher-Reihenfolge, Fehlerzähler, Intensiv-Markierungen, Tagesziel, Ton und das Tagesprotokoll gehören zum Profil. Profile sehen sich gegenseitig nicht und werden nie miteinander verglichen.
+- **Eine Wortliste für alle:** Ein neues Wort erscheint in allen Profilen im Wörterspeicher. Ändern Sie ein Wort (z. B. den Beispielsatz), gilt das für alle.
+- **Profil wählen:** Gibt es mehr als ein Profil, fragt die App beim Start *„Wer lernt heute?“*. Das aktive Profil steht oben in der Kopfzeile; ein Tipp darauf öffnet die Profilverwaltung.
+- **Verwalten:** Menü **☰** → **👤 Profile**: wechseln, **➕ Neues Profil**, **✏️** umbenennen (Name und Bild), **🗑️** löschen (mit Rückfrage; das letzte Profil bleibt immer erhalten).
+- Beim ersten Start nach dem Update wird der bisherige Lernstand automatisch zu **„Profil 1“** – nichts geht verloren.
+
+Profile gibt es nur im Lokal-Modus. Im Server-Modus teilen sich alle Geräte weiterhin einen gemeinsamen Lernstand.
 
 ---
 
@@ -126,17 +145,18 @@ Unter **☰** → **⚙️ Settings**:
 | --- | --- |
 | **Ton an/aus** | Schaltet die Erfolgs- und Fehlertöne ein oder aus. Das Vorlesen ist davon nicht betroffen. |
 | **Tägliche Lerneinheit** | Anzahl der Karten pro Tag (Standard: 5). |
-| **JSON herunterladen** | Backup des gesamten Wörterbuchs mit Lernstand (siehe unten). |
-| **Lokale JSON-Datei importieren** | Ein Backup oder eine eigene Wortliste laden. |
-| **Web-Import** | Die aktuelle Start-Wörterliste laden. |
-| **Lernstände zurücksetzen** | Alle Wörter fangen wieder von vorn an (die ersten 15 in Box 1, der Rest im Wörterspeicher). Die Wörter selbst und die Intensiv-Markierungen bleiben erhalten. |
-| **Lokales Wörterbuch leeren** | Löscht alle Wörter in diesem Browser. Kann nicht rückgängig gemacht werden! |
+| **📚 Wortliste** | **herunterladen**, **aus Datei importieren** oder per **Web-Import** die aktuelle Start-Wörterliste holen. Enthält nur die Wörter (mit Bild, Beispielsatz, Lernregel), keinen Lernstand. |
+| **📈 Lernstand** | Lernstand des **aktiven Profils** herunterladen oder importieren (ersetzt dessen bisherigen Lernstand, andere Profile bleiben unverändert). |
+| **🛟 Komplettsicherung** | Wortliste und **alle** Profile in einer Datei herunterladen bzw. wiederherstellen (siehe unten). |
+| **Lernstände zurücksetzen** | Alle Wörter des aktiven Profils fangen wieder von vorn an (die ersten 15 in Box 1, der Rest im Wörterspeicher). Die Wörter selbst und die Intensiv-Markierungen bleiben erhalten. |
+| **Lokales Wörterbuch leeren** | Leert die Wortliste in diesem Browser für alle Profile. Die Lernstände bleiben gespeichert und sind wieder da, wenn die Wörter erneut importiert werden. |
 
-Beim **Import** fragt die App nach:
+Beim **Import einer Wortliste** (Datei oder Web-Import) vergleicht die App die Datei mit der vorhandenen Liste:
 
-- **Hinzufügen / Aktualisieren:** Neue Wörter werden ergänzt, vorhandene Wörter behalten ihren Lernstand (außer die Datei bringt einen mit und *Lernfortschritt übernehmen* ist angehakt).
-- **Komplett ersetzen:** Das bisherige Wörterbuch wird vollständig durch die Datei ersetzt.
-- **Lernfortschritt übernehmen:** Angehakt = Boxen und Markierungen aus der Datei werden übernommen (z. B. beim Wiederherstellen eines Backups). Nicht angehakt = alle importierten Wörter starten im Wörterspeicher.
+- **Neue Wörter** werden ergänzt und landen in allen Profilen im Wörterspeicher.
+- **Gleiche Wörter** (gleiche ID oder gleiches Wort ohne Artikel) werden nie doppelt angelegt.
+- Haben gleiche Wörter **unterschiedliche Stammdaten** (z. B. ein anderes Bild oder einen anderen Beispielsatz), fragt die App einmal gesammelt: *„8 gleiche Wörter mit unterschiedlichen Stammdaten gefunden (Bild, Beispielsatz, Lernregel). Sollen diese aus der Datei übernommen werden?“* Unter **Welche Wörter?** sehen Sie die Liste. **Ja** übernimmt die Daten aus der Datei, **Nein** ergänzt nur die neuen Wörter. Die Lernstände bleiben in beiden Fällen unberührt.
+- Eine **Datei im alten Format** (frühere Backups mit Boxen) lässt sich weiter importieren. Mit dem Haken *Lernstand aus der Datei übernehmen* kommen ihre Boxen ins aktive Profil.
 
 ---
 
@@ -148,9 +168,13 @@ Der Lernstand wird **im Browser des Geräts** gespeichert. Er geht verloren, wen
 - ein anderer Browser oder ein anderes Gerät benutzt wird,
 - das Gerät zurückgesetzt wird.
 
-**Darum:** Machen Sie regelmäßig – z. B. einmal pro Woche – ein Backup: **⚙️ Settings** → **JSON herunterladen**. Die Datei heißt `Lernwoerter-Export-JJJJ-MM-TT.json`.
+**Darum:** Machen Sie regelmäßig – z. B. einmal pro Woche – eine Sicherung: **⚙️ Settings** → **🛟 Komplettsicherung** → **Sicherung herunterladen**. Die Datei heißt `Lernwoerter-Sicherung-JJJJ-MM-TT.json` und enthält die Wortliste und alle Profile.
 
-**Wiederherstellen oder auf ein anderes Gerät übertragen:** Datei auf das Gerät kopieren → **⚙️ Settings** → **Lokale JSON-Datei importieren** → *Komplett ersetzen* und *Lernfortschritt übernehmen* wählen → **Importieren**.
+**Wiederherstellen oder auf ein anderes Gerät übertragen:** Datei auf das Gerät kopieren → **⚙️ Settings** → **Sicherung wiederherstellen**. Achtung: Wortliste und alle Profile auf diesem Gerät werden durch die Sicherung ersetzt. Der vorherige Stand wird zur Sicherheit im Browser aufbewahrt.
+
+**Nur ein Kind übertragen:** Im Profil des Kindes **Lernstand herunterladen**, auf dem anderen Gerät das passende Profil wählen und **Lernstand importieren**.
+
+Beim Start bittet die App den Browser außerdem, ihre Daten dauerhaft aufzubewahren (`navigator.storage.persist()`). Ob der Browser das zusagt, entscheidet er selbst – eine Sicherung ersetzt das nicht.
 
 Kann die App den Lernstand einmal nicht speichern (z. B. weil der Browser-Speicher voll ist), erscheint eine Warnung und der Hinweis **💾 Lernstand** unter der Karte wird **rot**. Erstellen Sie dann sofort ein Backup.
 
@@ -214,6 +238,8 @@ Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort
 | **🎯** | Lernen |
 | **📖** | Wörterbuch |
 | **📦** | Wörterspeicher |
+| **💎** | Schatztruhe (sicher gekonnte Wörter) |
+| **👤** | Profile verwalten (im Menü ☰) |
 | **⚙️** | Settings |
 | **📘** | Diese Anleitung öffnen (im Menü ☰) |
 | **✍️ / ⌨️** | Modus Stift & Papier / Digital |
@@ -222,7 +248,7 @@ Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort
 | **🔊** | Beispielsatz kann angetippt und vorgelesen werden |
 | **↑ / ↓ / ↑1** | Wort im Wörterspeicher nach oben / unten / an die erste Stelle |
 | **📥** | Wort in den Wörterspeicher verschieben |
-| **📤** | Backup herunterladen |
+| **📚 / 📈 / 🛟** | Wortliste / Lernstand / Komplettsicherung (in den Settings) |
 | **💾** | Hinweis zum Lernstand (rot = Speichern fehlgeschlagen) |
 | **🟢 / 🟡** | Server-Modus / Lokal-Modus (Speicherung im Browser) |
 | **✅ / ❌** | Richtige / falsche Antwort |
@@ -238,40 +264,70 @@ Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort
 
 Beim Start ruft die App `GET /api/words` auf.
 
-- **Server-Modus (🟢):** Ist der Endpunkt erreichbar (z. B. eigener Server auf einem Raspberry Pi), werden Wörter und Lernstände per `POST /api/words` zentral gespeichert und gelten für alle Geräte, die diesen Server nutzen.
-- **Lokal-Modus (🟡):** Ohne Server speichert die App im `localStorage` des Browsers unter dem Schlüssel `leitner_words`. Das ist der Normalfall bei GitHub Pages.
+- **Server-Modus (🟢):** Ist der Endpunkt erreichbar (z. B. eigener Server auf einem Raspberry Pi), werden Wörter und Lernstände wie bisher als **eine** Liste im alten Format (`id`, `stammdaten`, `userdaten`) per `POST /api/words` zentral gespeichert und gelten für alle Geräte. Profile gibt es im Server-Modus nicht.
+- **Lokal-Modus (🟡):** Ohne Server speichert die App im `localStorage` des Browsers – das ist der Normalfall bei GitHub Pages.
 
-Tagesziel, Ton-Einstellung und Wiktionary-Zwischenspeicher liegen immer im `localStorage` des Browsers. Der Wiktionary-Zwischenspeicher enthält nur die benötigten Zeilen (Grundform, Plural), damit der Browser-Speicher nicht vollläuft.
+Alle Zugriffe auf den Browser-Speicher laufen über das `StorageModule` (Objekt `kv`), damit sich der Speicher später austauschen lässt (z. B. IndexedDB). Schlüssel im Lokal-Modus:
 
-### Datenformat (Backup / Import)
+| Schlüssel | Inhalt |
+| --- | --- |
+| `lw_wortliste` | `{ woerter: [{ id, stammdaten }] }` – die Wortliste für alle Profile |
+| `lw_profile` | `{ aktiv, profile: [{ id, name, avatar }] }` – Profilliste und aktives Profil |
+| `lw_profil_<id>` | Daten eines Profils (siehe unten) |
+| `lw_vor_wiederherstellung` | Stand vor dem letzten Wiederherstellen einer Komplettsicherung |
+| `wikt_v3_…` | Zwischenspeicher für Wiktionary (nur die benötigten Zeilen) |
+| `leitner_words`, `leitner_daily_learning`, `leitner_sound_enabled` | Daten der alten Fassung. Sie werden nur noch gelesen (Migration) und **nie gelöscht** – sie bleiben als Sicherung erhalten. |
 
-Die Datei ist ein JSON-Array (alternativ ein Objekt mit `words`-Array). Ein Eintrag:
+Jeder Datensatz enthält `schemaVersion` (derzeit `1`). Ein Profil-Datensatz:
 
 ```json
 {
-  "id": 1794588630940,
-  "stammdaten": {
-    "wort": "der Schrank",
-    "artikel": "der",
-    "wortart": "Substantiv",
-    "plural": "Schränke",
-    "emoji": "🗄️",
-    "beispielsatz": "Die Jacke hängt im Schrank.",
-    "strategie": ["Verlängern: die Schränke"]
-  },
-  "userdaten": {
-    "box": 1,
-    "letztePruefung": null,
-    "fehlerZaehler": 0,
-    "intensiv": false
-  }
+  "lernstand": { "1794588630940": { "box": 2, "letztePruefung": "2026-12-01T16:20:00.000Z", "fehlerZaehler": 1, "intensiv": false } },
+  "speicherReihenfolge": [1794588630941, "w-9f2c4a1b7e03"],
+  "einstellungen": { "tagesziel": 5, "ton": true },
+  "tagesfortschritt": { "date": "2026-12-03", "count": 3, "correct": 2, "wrong": 1, "celebrated": false },
+  "protokoll": { "2026-12-03": { "beantwortet": 3, "falsch": 1 } },
+  "schemaVersion": 1
 }
 ```
 
-- `id` muss eindeutig sein. Fehlende, doppelte oder ungültige IDs sowie ungültige Box-Werte werden beim Import und beim Start automatisch repariert.
-- `fehlerZaehler` wird mitgeführt und beim Zurücksetzen geleert, aktuell aber nicht hochgezählt.
-- `strategie` enthält 1–2 Rechtschreib-Hilfen nach FRESCH im Format `Regel: Text`. Erlaubte Regeln: `Schwingen`, `Verlängern`, `Ableiten`, `Zerlegen`, `Merkwort` (z. B. `Ableiten: backen` bei „Bäcker“). Ältere Dateien mit dem früheren Feld `besonderheiten` werden beim Import automatisch umgestellt.
-- Ein Import darf auch eine einfache Liste von Wörtern als Text enthalten (`["Haus", "Baum"]`).
+- **Lernstand ruht:** Wird ein Wort aus der Wortliste entfernt, bleibt sein Eintrag im `lernstand` stehen. Kommt das Wort (mit derselben ID) zurück, ist der Fortschritt wieder da.
+- **Migration:** Gibt es `leitner_words`, aber noch keine `lw_wortliste`, werden beim Start die Stammdaten zur Wortliste, die `userdaten` und die Wörterspeicher-Reihenfolge zum Lernstand von „Profil 1“ und Tagesziel/Ton zu dessen Einstellungen. Bestehende IDs bleiben unverändert.
+- **Testversion geschützt:** Läuft die App unter einem Pfad mit `/dev/`, beginnen alle Schlüssel mit `dev_` (z. B. `dev_lw_wortliste`). Die Testversion liest und verändert so nie den echten Lernstand; sie startet mit einem eigenen, leeren Lernstand.
+
+### Wort-IDs
+
+Bisherige Wörter behalten ihre Zahlen-ID. Neue Wörter (selbst angelegt oder ohne ID importiert) bekommen `"w-"` + die ersten 12 Zeichen von SHA-256 über das Wort ohne Artikel (getrimmt, exakte Groß-/Kleinschreibung), z. B. `w-9f2c4a1b7e03`. Die ID wird nur einmal beim Anlegen berechnet und bleibt auch bei späteren Korrekturen des Worts gleich. Ist sie schon mit einem anderen Wort belegt, wird `-2`, `-3` … angehängt.
+
+### Datenformat (Export / Import)
+
+Es gibt drei Dateiarten. Jede trägt ein Feld `format` und `schemaVersion`:
+
+| Datei | `format` | Inhalt |
+| --- | --- | --- |
+| `Lernwoerter-Wortliste-JJJJ-MM-TT.json` | `lernwoerter-wortliste` | `woerter: [{ id, stammdaten }]` |
+| `Lernwoerter-Lernstand-<Profil>-JJJJ-MM-TT.json` | `lernwoerter-lernstand` | `profil {name, avatar}`, `lernstand`, `speicherReihenfolge`, `einstellungen`, `tagesfortschritt`, `protokoll` |
+| `Lernwoerter-Sicherung-JJJJ-MM-TT.json` | `lernwoerter-sicherung` | `wortliste`, `profile`, `profilDaten: { <Profil-id>: … }` |
+
+Die `stammdaten` eines Worts:
+
+```json
+{
+  "wort": "der Schrank",
+  "artikel": "der",
+  "wortart": "Substantiv",
+  "plural": "Schränke",
+  "emoji": "🗄️",
+  "beispielsatz": "Die Jacke hängt im Schrank.",
+  "strategie": ["Verlängern: die Schränke"],
+  "tags": []
+}
+```
+
+- `strategie` enthält 1–2 Rechtschreib-Hilfen nach FRESCH im Format `Regel: Text`. Erlaubte Regeln: `Schwingen`, `Verlängern`, `Ableiten`, `Zerlegen`, `Merkwort`. Ältere Dateien mit dem früheren Feld `besonderheiten` werden beim Import automatisch umgestellt.
+- `tags` enthält Themen (z. B. `Tiere`, `Winter`); die Liste darf leer sein.
+- `fehlerZaehler` (im Lernstand) zählt bei jeder falschen Antwort hoch und wird beim Zurücksetzen geleert.
+- **Weiter importierbar** über „Wortliste aus Datei importieren“: das alte Format (JSON-Array oder Objekt mit `words`-Array, pro Eintrag `id`, `stammdaten`, `userdaten`), `lernwoerter-blank.json` und eine einfache Liste von Wörtern als Text (`["Haus", "Baum"]`). Fehlende, doppelte oder ungültige IDs sowie ungültige Box-Werte werden automatisch repariert.
 
 Die Start-Wörterliste für den **Web-Import** liegt als `lernwoerter-blank.json` im selben Verzeichnis wie die App (Groß-/Kleinschreibung des Dateinamens beachten).
 
@@ -288,7 +344,7 @@ Dann `http://localhost:8000/Lernwoerter-app.html` öffnen.
 ### Branches, Testversion und Versionierung
 
 - **`main`** enthält die veröffentlichte Version (GitHub Pages).
-- **`dev`** ist der Entwicklungsstand. Ein GitHub-Workflow kopiert jeden Push auf `dev` nach `main/dev/` – die Testversion ist unter `…/Lernwoerter-App/dev/Lernwoerter-app.html` erreichbar. Testversion und veröffentlichte Version liegen auf derselben Domain und teilen sich deshalb im selben Browser denselben Lernstand.
+- **`dev`** ist der Entwicklungsstand. Ein GitHub-Workflow kopiert jeden Push auf `dev` nach `main/dev/` – die Testversion ist unter `…/Lernwoerter-App/dev/Lernwoerter-app.html` erreichbar. Testversion und veröffentlichte Version liegen auf derselben Domain; die Testversion speichert aber nur unter Schlüsseln mit dem Präfix `dev_` und verändert den echten Lernstand deshalb nie.
 - Der Workflow erzeugt dabei `build-info.json` mit Commit-Titel, Kurz-Hash und Build-Zeit. Die App zeigt Version und Commit-Titel unter **Settings** an.
 - Die Versionsnummer wird von Hand im Meta-Feld `app-version` am Anfang von `Lernwoerter-app.html` gepflegt: Fehlerkorrektur → letzte Zahl, neue Funktion → mittlere Zahl, inkompatible Änderung → erste Zahl.
 
