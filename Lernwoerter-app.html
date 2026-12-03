@@ -627,12 +627,10 @@ const StorageModule = (() => {
     return kv.set(key, JSON.stringify({ ...data, schemaVersion: SCHEMA_VERSION }));
   }
 
-  // Alte Schlüssel lesen. Die Testversion darf die echten alten Daten lesen (nur lesen!),
-  // damit sich die Migration dort ausprobieren lässt.
+  // Alte Schlüssel lesen. Die Testversion liest nur ihre eigenen (dev_-)Schlüssel und
+  // übernimmt nichts aus der echten Version: Lernstand von dev und main bleibt komplett getrennt.
   function readLegacy(name) {
-    const own = kv.get(name);
-    if (own !== null || !IS_DEV) return own;
-    try { return localStorage.getItem(name); } catch (e) { return null; }
+    return kv.get(name);
   }
 
   function parseOrNull(text) {
