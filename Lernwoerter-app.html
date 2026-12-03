@@ -178,6 +178,9 @@
  #sort-select { min-height: 38px; padding: 7px 10px; border: 1px solid #e2e8f0; border-radius: 11px; background: white; color: #475569; font-size: 12px; }
  #storage-word-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
  #storage-word-list .word-list-entry { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 12px; background: white; }
+ #treasure-word-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+ #treasure-word-list .word-list-entry { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border: 1px solid #fde68a; border-radius: 12px; background: #fffbeb; }
+ .treasure-count { margin: 0 0 12px; color: #92400e; font-size: 14px; font-weight: 700; }
  .storage-word-text { flex: 1; min-width: 0; color: #1e293b; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
  .storage-order-actions { display: flex; gap: 5px; }
  .storage-order-actions .btn { min-width: 38px; min-height: 36px; padding: 5px 9px; border-radius: 9px; font-size: 17px; }
@@ -334,6 +337,7 @@
    <button class="nav-tab active" id="nav-learn" data-tab="learn" aria-current="page" onclick="showTab('learn')">🎯 <span>Lernen</span></button>
    <button class="nav-tab" id="nav-manage" data-tab="manage" onclick="showTab('manage')">📖 <span>Wörterbuch</span></button>
    <button class="nav-tab" id="nav-storage" data-tab="storage" onclick="showTab('storage')">📦 <span>Wörterspeicher</span></button>
+   <button class="nav-tab" id="nav-treasure" data-tab="treasure" onclick="showTab('treasure')">💎 <span>Schatztruhe</span></button>
    <button class="nav-tab" id="nav-data" data-tab="data" onclick="showTab('data')">⚙️ <span>Settings</span></button>
    <button class="nav-tab" id="nav-guide" type="button" onclick="UIController.openGuide()">📘 <span>Anleitung</span></button>
   </nav>
@@ -457,6 +461,16 @@
      <input type="search" id="storage-search" placeholder="Wort, Artikel oder Plural eingeben..." autocomplete="off" oninput="UIController.renderStorageWordList()">
     </div>
     <ul id="storage-word-list" aria-label="Reihenfolge der Wörter im Wörterspeicher"></ul>
+   </div>
+  </section>
+
+  <section id="treasure-tab" class="app-view" style="display: none;">
+   <div class="bento-panel">
+    <div class="panel-heading">
+     <div><h2>💎 Schatztruhe</h2><p>Diese Wörter kannst du schon sicher schreiben. Zum Wiederholen wählst du beim Lernen den Filter „Schatztruhe“.</p></div>
+    </div>
+    <p id="treasure-count" class="treasure-count" aria-live="polite"></p>
+    <ul id="treasure-word-list" aria-label="Wörter in der Schatztruhe"></ul>
    </div>
   </section>
 
@@ -1941,6 +1955,7 @@ const UIController = (() => {
       learn: { id: 'learn-tab', title: 'Lernen' },
       manage: { id: 'manage-tab', title: 'Wörterbuch' },
       storage: { id: 'storage-tab', title: 'Wörterspeicher' },
+      treasure: { id: 'treasure-tab', title: 'Schatztruhe' },
       data: { id: 'data-tab', title: 'Settings' }
     };
     Object.entries(views).forEach(([name, view]) => {
@@ -1955,6 +1970,7 @@ const UIController = (() => {
     });
     if (tab === 'manage') resetWordListView();
     if (tab === 'storage') renderStorageWordList();
+    if (tab === 'treasure') renderTreasureList();
     if (tab === 'data') updateDailyGoalUI();
     if (tab === 'learn') {
       const promotedWords = LeitnerModule.refillBoxOneFromStorage(state.words);
@@ -2936,6 +2952,26 @@ async function importWords(event) {
         <button class="btn btn-secondary" id="storage-move-first-${index}" type="button" aria-label="${escapeHtml(`„${word.stammdaten.wort}“ an die erste Stelle verschieben`)}" title="An die erste Stelle" onclick="UIController.moveStorageWordToFirst(${index})" ${index === 0 ? 'disabled' : ''}>↑1</button>
        </div>
       </li>`;
+    }).join('');
+  }
+
+  // Zeigt alle Wörter aus Box 6 (Schatztruhe), alphabetisch ohne Artikel
+  function renderTreasureList() {
+    const ul = document.getElementById('treasure-word-list');
+    const countText = document.getElementById('treasure-count');
+    const ohneArtikel = text => String(text || '').replace(/^(der|die|das)\s+/i, '');
+    const words = state.words
+      .filter(word => word.userdaten?.box === 6)
+      .sort((a, b) => ohneArtikel(a.stammdaten.wort).localeCompare(ohneArtikel(b.stammdaten.wort), 'de'));
+    if (words.length === 0) {
+      countText.textContent = '';
+      ul.innerHTML = '<li class="data-status">Deine Schatztruhe ist noch leer. Ein Wort kommt hierher, wenn du es in Box 5 richtig schreibst.</li>';
+      return;
+    }
+    countText.textContent = words.length === 1 ? '1 Wort in deiner Schatztruhe' : `${words.length} Wörter in deiner Schatztruhe`;
+    ul.innerHTML = words.map(word => {
+      const emoji = escapeHtml(word.stammdaten?.emoji || EmojiModule.getForWord(word.stammdaten.wort));
+      return `<li class="word-list-entry"><span class="word-list-emoji" aria-hidden="true">${emoji}</span><span class="storage-word-text">${escapeHtml(word.stammdaten.wort)}</span></li>`;
     }).join('');
   }
 
