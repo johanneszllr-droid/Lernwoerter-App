@@ -12,7 +12,9 @@
         "Zerlegen: fahren + Rad",
         "Verlängern: die Räder"
       ],
-      "tags": []
+      "tags": [
+        "Sport"
+      ]
     },
     "userdaten": {
       "box": 1,
@@ -223,7 +225,9 @@
       "strategie": [
         "Merkwort: wachsen schreibt man mit chs"
       ],
-      "tags": []
+      "tags": [
+        "Natur"
+      ]
     },
     "userdaten": {
       "box": 1,
@@ -286,7 +290,12 @@
       "strategie": [
         "Verlängern: sandig"
       ],
-      "tags": []
+      "tags": [
+        "Sommer",
+        "Natur",
+        "Urlaub",
+        "Wüste"
+      ]
     },
     "userdaten": {
       "box": 1,
@@ -540,7 +549,10 @@
       "strategie": [
         "Verlängern: die Bälle"
       ],
-      "tags": []
+      "tags": [
+        "Fußball",
+        "Sport"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -561,7 +573,9 @@
       "strategie": [
         "Merkwort: Herbst schreibt man mit bst"
       ],
-      "tags": []
+      "tags": [
+        "Herbst"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -582,7 +596,10 @@
       "strategie": [
         "Verlängern: die Blätter"
       ],
-      "tags": []
+      "tags": [
+        "Herbst",
+        "Natur"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -1004,7 +1021,9 @@
       "strategie": [
         "Schwingen: Lam-pe"
       ],
-      "tags": []
+      "tags": [
+        "Technik"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -1109,7 +1128,9 @@
       "strategie": [
         "Schwingen: Schne-cke"
       ],
-      "tags": []
+      "tags": [
+        "Tiere"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -1130,7 +1151,9 @@
       "strategie": [
         "Merkwort: Tiger schreibt man nur mit i, ohne e"
       ],
-      "tags": []
+      "tags": [
+        "Tiere"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -1172,7 +1195,10 @@
       "strategie": [
         "Schwingen: Bie-ne"
       ],
-      "tags": []
+      "tags": [
+        "Tiere",
+        "Frühling"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -1257,7 +1283,10 @@
       "strategie": [
         "Schwingen: Was-ser"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken",
+        "Natur"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -1278,7 +1307,10 @@
       "strategie": [
         "Schwingen: Son-ne"
       ],
-      "tags": []
+      "tags": [
+        "Sommer",
+        "Weltall"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -1299,7 +1331,9 @@
       "strategie": [
         "Schwingen: Tel-ler"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -1320,7 +1354,9 @@
       "strategie": [
         "Schwingen: ren-nen"
       ],
-      "tags": []
+      "tags": [
+        "Sport"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -1341,7 +1377,10 @@
       "strategie": [
         "Schwingen: schwim-men"
       ],
-      "tags": []
+      "tags": [
+        "Sport",
+        "Sommer"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -1510,7 +1549,9 @@
         "Zerlegen: Ruck + Sack",
         "Verlängern: die Säcke"
       ],
-      "tags": []
+      "tags": [
+        "Urlaub"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -1552,7 +1593,9 @@
       "strategie": [
         "Schwingen: schme-cken"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -1594,7 +1637,9 @@
       "strategie": [
         "Schwingen: Kat-ze"
       ],
-      "tags": []
+      "tags": [
+        "Tiere"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -1912,7 +1957,9 @@
       "strategie": [
         "Verlängern: die Hunde"
       ],
-      "tags": []
+      "tags": [
+        "Tiere"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -1933,7 +1980,9 @@
       "strategie": [
         "Verlängern: die Pferde"
       ],
-      "tags": []
+      "tags": [
+        "Tiere"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -1954,7 +2003,9 @@
       "strategie": [
         "Verlängern: die Berge"
       ],
-      "tags": []
+      "tags": [
+        "Natur"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -2272,7 +2323,9 @@
       "strategie": [
         "Merkwort: Vogel schreibt man mit V"
       ],
-      "tags": []
+      "tags": [
+        "Tiere"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -2337,7 +2390,9 @@
         "Ableiten: die Nacht",
         "Merkwort: Weihnachten schreibt man mit h nach ei"
       ],
-      "tags": []
+      "tags": [
+        "Winter"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -2358,7 +2413,9 @@
       "strategie": [
         "Schwingen: Ker-ze"
       ],
-      "tags": []
+      "tags": [
+        "Winter"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -2379,7 +2436,9 @@
       "strategie": [
         "Merkwort: Advent schreibt man mit v"
       ],
-      "tags": []
+      "tags": [
+        "Winter"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -2463,7 +2522,9 @@
       "strategie": [
         "Schwingen: Hun-ger"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -2484,7 +2545,9 @@
       "strategie": [
         "Schwingen: le-cker"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -2505,7 +2568,9 @@
       "strategie": [
         "Schwingen: Ku-chen"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -2632,7 +2697,9 @@
       "strategie": [
         "Schwingen: Pfüt-ze"
       ],
-      "tags": []
+      "tags": [
+        "Natur"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -2653,7 +2720,9 @@
       "strategie": [
         "Schwingen: sprit-zen"
       ],
-      "tags": []
+      "tags": [
+        "Sommer"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -2674,7 +2743,9 @@
       "strategie": [
         "Schwingen: Müt-ze"
       ],
-      "tags": []
+      "tags": [
+        "Winter"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -2990,7 +3061,10 @@
       "strategie": [
         "Verlängern: die Blitze"
       ],
-      "tags": []
+      "tags": [
+        "Sommer",
+        "Natur"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3011,7 +3085,9 @@
       "strategie": [
         "Verlängern: blitzen"
       ],
-      "tags": []
+      "tags": [
+        "Natur"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3074,7 +3150,9 @@
       "strategie": [
         "Merkwort: Boot schreibt man mit oo"
       ],
-      "tags": []
+      "tags": [
+        "Urlaub"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3095,7 +3173,10 @@
       "strategie": [
         "Merkwort: See schreibt man mit ee"
       ],
-      "tags": []
+      "tags": [
+        "Sommer",
+        "Natur"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3116,7 +3197,9 @@
       "strategie": [
         "Merkwort: Tee schreibt man mit ee"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3137,7 +3220,9 @@
       "strategie": [
         "Zerlegen: Pfeffer + Minze"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3158,7 +3243,11 @@
       "strategie": [
         "Merkwort: Beere schreibt man mit ee"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken",
+        "Natur",
+        "Wald"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3224,7 +3313,10 @@
         "Merkwort: Qualle schreibt man mit Qu",
         "Schwingen: Qual-le"
       ],
-      "tags": []
+      "tags": [
+        "Tiere",
+        "Sommer"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3245,7 +3337,9 @@
       "strategie": [
         "Merkwort: quaken schreibt man mit qu"
       ],
-      "tags": []
+      "tags": [
+        "Tiere"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3267,7 +3361,10 @@
         "Merkwort: Quelle schreibt man mit Qu",
         "Schwingen: Quel-le"
       ],
-      "tags": []
+      "tags": [
+        "Natur",
+        "Wald"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3309,7 +3406,10 @@
       "strategie": [
         "Merkwort: Hexe schreibt man mit x"
       ],
-      "tags": []
+      "tags": [
+        "Halloween",
+        "Fasching"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3352,7 +3452,10 @@
       "strategie": [
         "Verlängern: die Länder"
       ],
-      "tags": []
+      "tags": [
+        "Länder",
+        "Urlaub"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3373,7 +3476,9 @@
       "strategie": [
         "Verlängern: die Monde"
       ],
-      "tags": []
+      "tags": [
+        "Weltall"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3394,7 +3499,10 @@
       "strategie": [
         "Verlängern: die Urlaube"
       ],
-      "tags": []
+      "tags": [
+        "Sommer",
+        "Urlaub"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3415,7 +3523,10 @@
       "strategie": [
         "Verlängern: die Schüsse"
       ],
-      "tags": []
+      "tags": [
+        "Fußball",
+        "Sport"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3774,7 +3885,9 @@
       "strategie": [
         "Schwingen: Ma-schi-ne"
       ],
-      "tags": []
+      "tags": [
+        "Technik"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3796,7 +3909,9 @@
         "Merkwort: Krokodil schreibt man nur mit i, ohne e",
         "Schwingen: Kro-ko-dil"
       ],
-      "tags": []
+      "tags": [
+        "Tiere"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3901,7 +4016,11 @@
       "strategie": [
         "Verlängern: die Nester"
       ],
-      "tags": []
+      "tags": [
+        "Tiere",
+        "Frühling",
+        "Natur"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3922,7 +4041,10 @@
       "strategie": [
         "Schwingen: Wes-pe"
       ],
-      "tags": []
+      "tags": [
+        "Tiere",
+        "Sommer"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3964,7 +4086,9 @@
       "strategie": [
         "Schwingen: es-se"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -3985,7 +4109,9 @@
       "strategie": [
         "Schwingen: Sa-lat"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4006,7 +4132,9 @@
       "strategie": [
         "Verlängern: die Salze"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4027,7 +4155,9 @@
       "strategie": [
         "Schwingen: Pfef-fer"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4048,7 +4178,9 @@
       "strategie": [
         "Verlängern: die Essige"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4069,7 +4201,9 @@
       "strategie": [
         "Verlängern: die Öle"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4132,7 +4266,10 @@
       "strategie": [
         "Verlängern: die Nüsse"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken",
+        "Herbst"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4174,7 +4311,9 @@
       "strategie": [
         "Schwingen: Tas-se"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4195,7 +4334,9 @@
       "strategie": [
         "Schwingen: Mes-ser"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4216,7 +4357,9 @@
       "strategie": [
         "Schwingen: Pfan-ne"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4237,7 +4380,9 @@
       "strategie": [
         "Verlängern: die Töpfe"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4258,7 +4403,9 @@
       "strategie": [
         "Schwingen: Schüs-sel"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4300,7 +4447,9 @@
       "strategie": [
         "Verlängern: die Gläser"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4321,7 +4470,9 @@
       "strategie": [
         "Verlängern: die Kränze"
       ],
-      "tags": []
+      "tags": [
+        "Winter"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4342,7 +4493,10 @@
       "strategie": [
         "Zerlegen: elf + Meter"
       ],
-      "tags": []
+      "tags": [
+        "Fußball",
+        "Sport"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4363,7 +4517,10 @@
       "strategie": [
         "Zerlegen: ab + seits"
       ],
-      "tags": []
+      "tags": [
+        "Fußball",
+        "Sport"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4385,7 +4542,10 @@
         "Zerlegen: frei + Stoß",
         "Verlängern: die Stöße"
       ],
-      "tags": []
+      "tags": [
+        "Fußball",
+        "Sport"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4406,7 +4566,9 @@
       "strategie": [
         "Ableiten: laufen"
       ],
-      "tags": []
+      "tags": [
+        "Sport"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4596,7 +4758,9 @@
       "strategie": [
         "Ableiten: backen"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4659,7 +4823,9 @@
       "strategie": [
         "Schwingen: Som-mer"
       ],
-      "tags": []
+      "tags": [
+        "Sommer"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4722,7 +4888,9 @@
       "strategie": [
         "Schwingen: Sup-pe"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4785,7 +4953,9 @@
       "strategie": [
         "Verlängern: die Tiere"
       ],
-      "tags": []
+      "tags": [
+        "Tiere"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4890,7 +5060,9 @@
       "strategie": [
         "Schwingen: Ge-spenst"
       ],
-      "tags": []
+      "tags": [
+        "Halloween"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4911,7 +5083,10 @@
       "strategie": [
         "Merkwort: Clown kommt aus dem Englischen, man spricht es „Klaun“"
       ],
-      "tags": []
+      "tags": [
+        "Fremdwörter",
+        "Fasching"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4932,7 +5107,9 @@
       "strategie": [
         "Merkwort: Aal schreibt man mit aa"
       ],
-      "tags": []
+      "tags": [
+        "Tiere"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4953,7 +5130,10 @@
       "strategie": [
         "Schwingen: Te-le-fon"
       ],
-      "tags": []
+      "tags": [
+        "Fremdwörter",
+        "Technik"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4995,7 +5175,10 @@
       "strategie": [
         "Schwingen: Tank"
       ],
-      "tags": []
+      "tags": [
+        "Autos",
+        "Urlaub"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -5166,7 +5349,9 @@
       "strategie": [
         "Merkwort: Party kommt aus dem Englischen und endet mit y"
       ],
-      "tags": []
+      "tags": [
+        "Fremdwörter"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -5425,7 +5610,9 @@
       "strategie": [
         "Schwingen: Wol-le"
       ],
-      "tags": []
+      "tags": [
+        "Winter"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -5489,7 +5676,10 @@
       "strategie": [
         "Schwingen: Kür-bis-se"
       ],
-      "tags": []
+      "tags": [
+        "Herbst",
+        "Halloween"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -5679,7 +5869,11 @@
       "strategie": [
         "Merkwort: Igel schreibt man nur mit I, ohne e"
       ],
-      "tags": []
+      "tags": [
+        "Tiere",
+        "Herbst",
+        "Wald"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -5700,7 +5894,9 @@
       "strategie": [
         "Schwingen: Wol-ke"
       ],
-      "tags": []
+      "tags": [
+        "Natur"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -5721,7 +5917,9 @@
       "strategie": [
         "Schwingen: sprin-gen"
       ],
-      "tags": []
+      "tags": [
+        "Sport"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -5743,7 +5941,9 @@
         "Merkwort: Katastrophe schreibt man mit ph",
         "Schwingen: Ka-tas-tro-phe"
       ],
-      "tags": []
+      "tags": [
+        "Fremdwörter"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -5785,7 +5985,9 @@
       "strategie": [
         "Zerlegen: Sport + Wagen"
       ],
-      "tags": []
+      "tags": [
+        "Autos"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -5890,7 +6092,9 @@
       "strategie": [
         "Merkwort: okay kommt aus dem Englischen und endet mit ay"
       ],
-      "tags": []
+      "tags": [
+        "Fremdwörter"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -5954,7 +6158,9 @@
         "Zerlegen: Advents + Kalender",
         "Merkwort: Advent schreibt man mit v"
       ],
-      "tags": []
+      "tags": [
+        "Winter"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -6039,7 +6245,9 @@
       "strategie": [
         "Schwingen: Glit-zer"
       ],
-      "tags": []
+      "tags": [
+        "Winter"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -6233,7 +6441,9 @@
         "Verlängern: die Ausflüge",
         "Zerlegen: aus + Flug"
       ],
-      "tags": []
+      "tags": [
+        "Urlaub"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -6277,7 +6487,9 @@
         "Zerlegen: ver + fahren",
         "Merkwort: ver schreibt man mit v"
       ],
-      "tags": []
+      "tags": [
+        "Autos"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -6299,7 +6511,9 @@
         "Zerlegen: vor + fahren",
         "Merkwort: vor schreibt man mit v"
       ],
-      "tags": []
+      "tags": [
+        "Autos"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -6473,7 +6687,11 @@
       "strategie": [
         "Merkwort: Röhren schreibt man mit h"
       ],
-      "tags": []
+      "tags": [
+        "Tiere",
+        "Herbst",
+        "Wald"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -6494,7 +6712,9 @@
       "strategie": [
         "Zerlegen: Weihnachten + Baum"
       ],
-      "tags": []
+      "tags": [
+        "Winter"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -6536,7 +6756,10 @@
       "strategie": [
         "Verlängern: die Sterne"
       ],
-      "tags": []
+      "tags": [
+        "Winter",
+        "Weltall"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -6558,7 +6781,10 @@
         "Zerlegen: Tanne + Nadeln",
         "Schwingen: Tan-nen-na-deln"
       ],
-      "tags": []
+      "tags": [
+        "Winter",
+        "Wald"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -6580,7 +6806,9 @@
         "Zerlegen: Engel + Haar",
         "Merkwort: Haar schreibt man mit aa"
       ],
-      "tags": []
+      "tags": [
+        "Winter"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -6601,7 +6829,10 @@
       "strategie": [
         "Verlängern: die Hirsche"
       ],
-      "tags": []
+      "tags": [
+        "Tiere",
+        "Wald"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -6688,7 +6919,10 @@
         "Merkwort: Pizza schreibt man mit zz",
         "Schwingen: Piz-za"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken",
+        "Fremdwörter"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -6709,7 +6943,9 @@
       "strategie": [
         "Verlängern: die Leoparden"
       ],
-      "tags": []
+      "tags": [
+        "Tiere"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -6730,7 +6966,9 @@
       "strategie": [
         "Verlängern: die Geparde"
       ],
-      "tags": []
+      "tags": [
+        "Tiere"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -6751,7 +6989,9 @@
       "strategie": [
         "Schwingen: Sta-chel"
       ],
-      "tags": []
+      "tags": [
+        "Wüste"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -6772,7 +7012,10 @@
       "strategie": [
         "Merkwort: Lachs schreibt man mit chs"
       ],
-      "tags": []
+      "tags": [
+        "Essen&Trinken",
+        "Tiere"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -6814,7 +7057,10 @@
       "strategie": [
         "Merkwort: Fuchs schreibt man mit chs"
       ],
-      "tags": []
+      "tags": [
+        "Tiere",
+        "Wald"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -6835,7 +7081,10 @@
       "strategie": [
         "Merkwort: Dachs schreibt man mit chs"
       ],
-      "tags": []
+      "tags": [
+        "Tiere",
+        "Wald"
+      ]
     },
     "userdaten": {
       "box": 0,
