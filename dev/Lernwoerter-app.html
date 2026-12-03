@@ -178,6 +178,9 @@
  #sort-select { min-height: 38px; padding: 7px 10px; border: 1px solid #e2e8f0; border-radius: 11px; background: white; color: #475569; font-size: 12px; }
  #storage-word-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
  #storage-word-list .word-list-entry { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 12px; background: white; }
+ #treasure-word-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+ #treasure-word-list .word-list-entry { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border: 1px solid #fde68a; border-radius: 12px; background: #fffbeb; }
+ .treasure-count { margin: 0 0 12px; color: #92400e; font-size: 14px; font-weight: 700; }
  .storage-word-text { flex: 1; min-width: 0; color: #1e293b; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
  .storage-order-actions { display: flex; gap: 5px; }
  .storage-order-actions .btn { min-width: 38px; min-height: 36px; padding: 5px 9px; border-radius: 9px; font-size: 17px; }
@@ -334,6 +337,7 @@
    <button class="nav-tab active" id="nav-learn" data-tab="learn" aria-current="page" onclick="showTab('learn')">🎯 <span>Lernen</span></button>
    <button class="nav-tab" id="nav-manage" data-tab="manage" onclick="showTab('manage')">📖 <span>Wörterbuch</span></button>
    <button class="nav-tab" id="nav-storage" data-tab="storage" onclick="showTab('storage')">📦 <span>Wörterspeicher</span></button>
+   <button class="nav-tab" id="nav-treasure" data-tab="treasure" onclick="showTab('treasure')">💎 <span>Schatztruhe</span></button>
    <button class="nav-tab" id="nav-data" data-tab="data" onclick="showTab('data')">⚙️ <span>Settings</span></button>
    <button class="nav-tab" id="nav-guide" type="button" onclick="UIController.openGuide()">📘 <span>Anleitung</span></button>
   </nav>
@@ -460,6 +464,16 @@
    </div>
   </section>
 
+  <section id="treasure-tab" class="app-view" style="display: none;">
+   <div class="bento-panel">
+    <div class="panel-heading">
+     <div><h2>💎 Schatztruhe</h2><p>Diese Wörter kannst du schon sicher schreiben. Zum Wiederholen wählst du beim Lernen den Filter „Schatztruhe“.</p></div>
+    </div>
+    <p id="treasure-count" class="treasure-count" aria-live="polite"></p>
+    <ul id="treasure-word-list" aria-label="Wörter in der Schatztruhe"></ul>
+   </div>
+  </section>
+
   <section id="data-tab" class="app-view" style="display: none;">
    <div class="data-warning">
     <div class="data-warning-icon">🛡️</div>
@@ -563,25 +577,184 @@
 const StorageModule = (() => {
   let serverAvailable = false;
 
+  // ---------------------------------------------------------------------------
+  // Grundlage: Schlüssel/Wert-Speicher
+  // Alle Zugriffe auf den Browser-Speicher laufen über "kv". Für einen späteren Wechsel
+  // (z. B. auf IndexedDB) muss nur dieses Objekt ausgetauscht werden.
+  // Die Testversion (Pfad mit /dev/) schreibt nur Schlüssel mit dem Präfix "dev_",
+  // damit sie den echten Lernstand nie verändert.
+  // ---------------------------------------------------------------------------
+  const SCHEMA_VERSION = 1;
+  const IS_DEV = /\/dev\//.test(window.location.pathname);
+  const PREFIX = IS_DEV ? 'dev_' : '';
+
+  const kv = {
+    get(key) {
+      try { return localStorage.getItem(PREFIX + key); } catch (e) { return null; }
+    },
+    set(key, value) {
+      try { localStorage.setItem(PREFIX + key, value); return true; } catch (e) { return false; }
+    },
+    remove(key) {
+      try { localStorage.removeItem(PREFIX + key); } catch (e) {}
+    },
+    // Alle Schlüssel dieser Fassung (ohne Präfix); die echte Version sieht keine dev_-Schlüssel
+    keys() {
+      try {
+        return Object.keys(localStorage)
+          .filter(key => key.startsWith(PREFIX) && (PREFIX || !key.startsWith('dev_')))
+          .map(key => key.slice(PREFIX.length));
+      } catch (e) { return []; }
+    }
+  };
+
+  const KEYS = {
+    wortliste: 'lw_wortliste',
+    profile: 'lw_profile',
+    profil: id => 'lw_profil_' + id
+  };
+  // Schlüssel der alten Fassung (vor den Profilen). Sie werden nur gelesen, nie gelöscht.
+  const LEGACY = { words: 'leitner_words', daily: 'leitner_daily_learning', sound: 'leitner_sound_enabled' };
+
+  function readJson(key) {
+    const raw = kv.get(key);
+    if (raw === null) return null;
+    try { return JSON.parse(raw); } catch (e) { return null; }
+  }
+
+  // Jeder gespeicherte Datensatz bekommt eine schemaVersion
+  function writeJson(key, data) {
+    return kv.set(key, JSON.stringify({ ...data, schemaVersion: SCHEMA_VERSION }));
+  }
+
+  // Alte Schlüssel lesen. Die Testversion liest nur ihre eigenen (dev_-)Schlüssel und
+  // übernimmt nichts aus der echten Version: Lernstand von dev und main bleibt komplett getrennt.
+  function readLegacy(name) {
+    return kv.get(name);
+  }
+
+  function parseOrNull(text) {
+    if (text === null) return null;
+    try { return JSON.parse(text); } catch (e) { return null; }
+  }
+
+  // ---------------------------------------------------------------------------
+  // Profile
+  // lw_profile:          { aktiv, profile: [{ id, name, avatar }] }
+  // lw_profil_<id>:      { lernstand: { <Wort-id>: userdaten }, speicherReihenfolge: [Wort-ids],
+  //                        einstellungen: { tagesziel, ton }, tagesfortschritt, protokoll: { Datum: { beantwortet, falsch } } }
+  // ---------------------------------------------------------------------------
+  const DEFAULT_USERDATEN = { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false };
+  let registry = null;
+  let profil = null;
+
+  function neueProfilId() {
+    return 'p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  function leeresProfil() {
+    return {
+      lernstand: {},
+      speicherReihenfolge: [],
+      einstellungen: { tagesziel: 5, ton: true },
+      tagesfortschritt: null,
+      protokoll: {}
+    };
+  }
+
+  // Liest Profilliste und aktives Profil. Gibt es noch keine, entsteht "Profil 1"
+  // mit Tagesziel und Ton aus der alten Fassung.
+  function ladeProfile() {
+    registry = readJson(KEYS.profile);
+    if (!registry || !Array.isArray(registry.profile) || registry.profile.length === 0) {
+      const id = neueProfilId();
+      registry = { aktiv: id, profile: [{ id, name: 'Profil 1', avatar: '🐭' }] };
+      const neu = leeresProfil();
+      const altTon = readLegacy(LEGACY.sound);
+      if (altTon !== null) neu.einstellungen.ton = altTon !== 'false';
+      const altTag = parseOrNull(readLegacy(LEGACY.daily));
+      if (altTag && typeof altTag === 'object') {
+        if (Number.isSafeInteger(altTag.goal) && altTag.goal > 0) neu.einstellungen.tagesziel = altTag.goal;
+        const { goal, ...fortschritt } = altTag;
+        neu.tagesfortschritt = fortschritt;
+      }
+      writeJson(KEYS.profil(id), neu);
+      writeJson(KEYS.profile, registry);
+    }
+    if (!registry.profile.some(p => p.id === registry.aktiv)) registry.aktiv = registry.profile[0].id;
+    const gespeichert = readJson(KEYS.profil(registry.aktiv)) || {};
+    profil = { ...leeresProfil(), ...gespeichert };
+    profil.einstellungen = { ...leeresProfil().einstellungen, ...(gespeichert.einstellungen || {}) };
+  }
+
+  function speichereProfil() {
+    return writeJson(KEYS.profil(registry.aktiv), profil);
+  }
+
+  function getProfilDaten(feld) {
+    return profil ? profil[feld] : undefined;
+  }
+
+  // Schreibt einzelne Felder des aktiven Profils (z. B. tagesfortschritt, protokoll)
+  function setProfilDaten(felder) {
+    profil = { ...profil, ...felder };
+    return speichereProfil();
+  }
+
+  function setEinstellung(name, wert) {
+    return setProfilDaten({ einstellungen: { ...profil.einstellungen, [name]: wert } });
+  }
+
+  function getAktivesProfil() {
+    return registry ? registry.profile.find(p => p.id === registry.aktiv) : null;
+  }
+
+  // ---------------------------------------------------------------------------
+  // Wörter: Wortliste (für alle) + Lernstand (pro Profil)
+  // Die Oberfläche arbeitet weiter mit einer Liste { id, stammdaten, userdaten }.
+  // Beim Laden wird zusammengesteckt, beim Speichern wieder getrennt.
+  // ---------------------------------------------------------------------------
+  function zusammenstecken(woerter, profilDaten) {
+    const words = woerter.map(w => ({
+      id: w.id,
+      stammdaten: { ...w.stammdaten },
+      userdaten: { ...DEFAULT_USERDATEN, ...(profilDaten.lernstand[String(w.id)] || {}) }
+    }));
+    // Reihenfolge im Wörterspeicher aus dem Profil; Wörter ohne Platz (z. B. neu) kommen ans Ende
+    const rang = new Map((profilDaten.speicherReihenfolge || []).map((id, i) => [String(id), i]));
+    const sortiert = words
+      .map((word, index) => ({ word, index }))
+      .filter(({ word }) => word.userdaten.box === 0)
+      .sort((a, b) => ((rang.get(String(a.word.id)) ?? Infinity) - (rang.get(String(b.word.id)) ?? Infinity)) || a.index - b.index)
+      .map(({ word }) => word);
+    let k = 0;
+    return words.map(word => word.userdaten.box === 0 ? sortiert[k++] : word);
+  }
+
+  function speichereLokal(wordList) {
+    const woerter = wordList.map(w => ({ id: w.id, stammdaten: w.stammdaten }));
+    // Lernstände von Wörtern, die nicht mehr in der Liste stehen, bleiben erhalten ("ruhen")
+    const lernstand = { ...profil.lernstand };
+    wordList.forEach(w => { lernstand[String(w.id)] = { ...DEFAULT_USERDATEN, ...w.userdaten }; });
+    const speicherReihenfolge = wordList.filter(w => (w.userdaten?.box ?? 0) === 0).map(w => w.id);
+    const okListe = writeJson(KEYS.wortliste, { woerter });
+    profil = { ...profil, lernstand, speicherReihenfolge };
+    const okProfil = speichereProfil();
+    return okListe && okProfil;
+  }
+
+  function requestPersistence() {
+    try {
+      navigator.storage?.persist?.().catch(() => {});
+    } catch (e) {}
+  }
+
   const DEFAULT_WORDS = [
     { id: 1, stammdaten: { wort: 'der Apfel', artikel: 'der', wortart: 'Substantiv', plural: 'Äpfel', emoji: '🍎', strategie: [] }, userdaten: { box: 1, letztePruefung: null, fehlerZaehler: 0 } },
     { id: 2, stammdaten: { wort: 'die Hand', artikel: 'die', wortart: 'Substantiv', plural: 'Hände', emoji: '✋', strategie: [] }, userdaten: { box: 1, letztePruefung: null, fehlerZaehler: 0 } },
     { id: 3, stammdaten: { wort: 'das Buch', artikel: 'das', wortart: 'Substantiv', plural: 'Bücher', emoji: '📖', strategie: [] }, userdaten: { box: 1, letztePruefung: null, fehlerZaehler: 0 } }
   ];
-  //Ergänzt fehlende Felder bei bestehenden Speicherständen
-  
-  function migrate(list) {
-    return list.map(w => ({
-      ...w,
-      userdaten: {
-        box: 0,
-        letztePruefung: null,
-        fehlerZaehler: 0,
-        intensiv: false,
-        ...w.userdaten
-      }
-    }));
-  }
+
   // Erst die Liste neben der App suchen; fehlt sie (z. B. auf einem eigenen Server),
   // die veröffentlichte Liste von GitHub Pages (Branch main) verwenden.
   const ONLINE_WORDLIST_URL = 'https://johanneszllr-droid.github.io/Lernwoerter-App/lernwoerter-blank.json';
@@ -601,48 +774,59 @@ const StorageModule = (() => {
     throw new Error('Wörterliste konnte weder lokal noch online geladen werden.\n' + errors.join('\n'));
   }
 
-  // Lädt Daten und gibt { words, isServer } zurück
+  // Lädt Daten und gibt { words, isServer, migriert } zurück
   async function load() {
+    requestPersistence();
+    ladeProfile();
+
+    // Server-Modus: unverändert, eine gemeinsame Liste mit Lernstand im alten Format
     try {
       const response = await fetch('/api/words');
       if (response.ok) {
         const data = await response.json();
         serverAvailable = true;
-        return { words: data, isServer: true };
+        return { words: data, isServer: true, migriert: false };
       }
     } catch (e) {}
-
     serverAvailable = false;
-    try {
-      const stored = localStorage.getItem('leitner_words');
-      if (stored) {
-        return { words: JSON.parse(stored), isServer: false };
-      }
-    } catch (e) {}
+
+    // Neue Struktur vorhanden
+    const gespeichert = readJson(KEYS.wortliste);
+    if (gespeichert && Array.isArray(gespeichert.woerter)) {
+      return { words: zusammenstecken(gespeichert.woerter, profil), isServer: false, migriert: false };
+    }
+
+    // Migration: alter Datenbestand → Wortliste + Lernstand von "Profil 1".
+    // Der alte Schlüssel bleibt als Sicherung erhalten.
+    const alt = parseOrNull(readLegacy(LEGACY.words));
+    if (Array.isArray(alt) && alt.length > 0) {
+      const words = alt
+        .filter(item => item && typeof item === 'object' && item.stammdaten)
+        .map(item => ({ ...item, userdaten: { ...DEFAULT_USERDATEN, ...(item.userdaten || {}) } }));
+      speichereLokal(words);
+      return { words, isServer: false, migriert: true };
+    }
 
     // Erster Start: einmalig die aktuelle Wörterliste laden (Lernstand beginnt bei null)
     try {
       const words = parseJsonText(await fetchBlankWordList())
         .filter(item => item && typeof item === 'object' && item.stammdaten?.wort)
-        .map(item => ({
-          id: item.id,
-          stammdaten: { ...item.stammdaten },
-          userdaten: { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false }
-        }));
+        .map(item => ({ id: item.id, stammdaten: { ...item.stammdaten }, userdaten: { ...DEFAULT_USERDATEN } }));
       if (words.length > 0) {
-        await save(words);
-        return { words, isServer: false };
+        speichereLokal(words);
+        return { words, isServer: false, migriert: false };
       }
     } catch (e) {
       console.warn('Start-Wörterliste konnte nicht geladen werden:', e);
     }
 
-    // Fallback: Standardwörter initial speichern und zurückgeben
-    await save(DEFAULT_WORDS);
-    return { words: DEFAULT_WORDS, isServer: false };
+    // Fallback: Standardwörter
+    speichereLokal(DEFAULT_WORDS);
+    return { words: DEFAULT_WORDS, isServer: false, migriert: false };
   }
 
-  // Nimmt die Wortliste explizit als Parameter entgegen
+  // Speichert die Liste: im Server-Modus wie bisher komplett an den Server,
+  // sonst getrennt in Wortliste und Lernstand des aktiven Profils.
   async function save(wordList) {
     if (serverAvailable) {
       try {
@@ -657,14 +841,8 @@ const StorageModule = (() => {
         alert('Fehler beim Speichern auf dem Server! Ist der Server noch erreichbar?');
         return false;
       }
-    } else {
-      try {
-        localStorage.setItem('leitner_words', JSON.stringify(wordList));
-        return true;
-      } catch (e) {
-        return false;
-      }
     }
+    return speichereLokal(wordList);
   }
 
   // Exportiert die übergebene Liste als JSON-Download
@@ -709,7 +887,10 @@ const StorageModule = (() => {
   }
 
   // Öffentliche Schnittstelle des Moduls
-  return { load, save, exportAsJson, parseJsonFile, parseJsonText, fetchBlankWordList };
+  return {
+    load, save, exportAsJson, parseJsonFile, parseJsonText, fetchBlankWordList,
+    kv, isDev: IS_DEV, getProfilDaten, setProfilDaten, setEinstellung, getAktivesProfil
+  };
 })();
 
 // ============================================================================
@@ -807,12 +988,10 @@ const FreschModule = (() => {
   // Zwischenspeicher für Wiktionary-Abfragen. Es werden nur die wenigen benötigten Zeilen gespeichert,
   // nicht die ganze Seite – sonst läuft der Browser-Speicher (ca. 5 MB) voll und der Lernstand kann nicht mehr gespeichert werden.
   const WIKT_CACHE_PREFIX = "wikt_v3_";
-  try {
-    // Alte Einträge einmalig entfernen (v2 kannte die Grundform von Verben noch nicht)
-    Object.keys(localStorage)
-      .filter(key => key.startsWith("wikt_raw_") || key.startsWith("wikt_v2_"))
-      .forEach(key => localStorage.removeItem(key));
-  } catch (e) {}
+  // Alte Einträge einmalig entfernen (v2 kannte die Grundform von Verben noch nicht)
+  StorageModule.kv.keys()
+    .filter(key => key.startsWith("wikt_raw_") || key.startsWith("wikt_v2_"))
+    .forEach(key => StorageModule.kv.remove(key));
 
   // Behält nur die Zeilen, die verlaengerung() auswertet (Grundform-Verweis für Nomen/Verben und Plural)
   function compactWikitext(text) {
@@ -824,10 +1003,8 @@ const FreschModule = (() => {
 
   async function wikitext(seite) {
     const cacheKey = WIKT_CACHE_PREFIX + seite;
-    try {
-      const cached = localStorage.getItem(cacheKey);
-      if (cached !== null) return cached === "NONE" ? null : cached;
-    } catch (e) {}
+    const cached = StorageModule.kv.get(cacheKey);
+    if (cached !== null) return cached === "NONE" ? null : cached;
 
     try {
       const url = "https://de.wiktionary.org/w/api.php?action=parse&prop=wikitext&format=json&origin=*&page=" + encodeURIComponent(seite);
@@ -835,9 +1012,7 @@ const FreschModule = (() => {
       if (!r.ok) return null; // Netzwerk-/Serverfehler nicht zwischenspeichern
       const j = await r.json();
       const res = j.parse ? compactWikitext(j.parse.wikitext["*"]) : null;
-      try {
-        localStorage.setItem(cacheKey, res || "NONE");
-      } catch (e) {} // Zwischenspeicher ist optional; Ergebnis trotzdem verwenden
+      StorageModule.kv.set(cacheKey, res || "NONE"); // Zwischenspeicher ist optional; Ergebnis trotzdem verwenden
       return res;
     } catch (e) {
       return null;
@@ -1270,6 +1445,8 @@ const LeitnerModule = (() => {
       wordObj.userdaten = { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false };
     }
     wordObj.userdaten.letztePruefung = new Date().toISOString();
+    // Jede falsche Antwort zählt, auch im Intensiv-Training und im Wörterspeicher
+    if (!isCorrect) wordObj.userdaten.fehlerZaehler = (Number(wordObj.userdaten.fehlerZaehler) || 0) + 1;
 
     const currentBox = wordObj.userdaten.box ?? 0;
     if (isCorrect) {
@@ -1303,17 +1480,12 @@ const LeitnerModule = (() => {
 // MODUL 6: AUDIO-FEEDBACK-MODUL (Web Audio API ohne externe Dateien)
 // ============================================================================
 const AudioModule = (() => {
-  const STORAGE_KEY = 'leitner_sound_enabled';
   let ctx = null;
-  let enabled = readEnabled();
+  let enabled = true;
 
-  function readEnabled() {
-    try {
-      return localStorage.getItem(STORAGE_KEY) !== 'false';
-    } catch (error) {
-      console.warn('Die Ton-Einstellung konnte nicht geladen werden:', error);
-      return true;
-    }
+  // Ton-Einstellung des aktiven Profils lesen (nach StorageModule.load aufrufen)
+  function load() {
+    enabled = StorageModule.getProfilDaten('einstellungen')?.ton !== false;
   }
 
   function getContext() {
@@ -1378,21 +1550,18 @@ const AudioModule = (() => {
 
   function toggle() {
     const nextEnabled = !enabled;
-    try {
-      localStorage.setItem(STORAGE_KEY, String(nextEnabled));
-      enabled = nextEnabled;
-      return { enabled, saved: true };
-    } catch (error) {
-      console.warn('Die Ton-Einstellung konnte nicht gespeichert werden:', error);
+    if (!StorageModule.setEinstellung('ton', nextEnabled)) {
+      console.warn('Die Ton-Einstellung konnte nicht gespeichert werden.');
       return { enabled, saved: false };
     }
+    enabled = nextEnabled;
+    return { enabled, saved: true };
   }
 
-  return { playSuccess, playDailyGoalSuccess, playError, toggle, isEnabled: () => enabled };
+  return { load, playSuccess, playDailyGoalSuccess, playError, toggle, isEnabled: () => enabled };
 })();
 
 const DailyLearningModule = (() => {
-  const STORAGE_KEY = 'leitner_daily_learning';
   const DEFAULT_GOAL = 5;
 
   function getLocalDate() {
@@ -1405,23 +1574,27 @@ const DailyLearningModule = (() => {
   let goal = DEFAULT_GOAL;
   let progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false };
 
+  // Speichert Tagesziel und Fortschritt im aktiven Profil
   function persist() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify({ goal, ...progress }));
-      return true;
-    } catch (error) {
-      console.warn('Der tägliche Lernfortschritt konnte nicht gespeichert werden:', error);
-      return false;
-    }
+    const einstellungen = StorageModule.getProfilDaten('einstellungen') || {};
+    const saved = StorageModule.setProfilDaten({
+      einstellungen: { ...einstellungen, tagesziel: goal },
+      tagesfortschritt: { ...progress }
+    });
+    if (!saved) console.warn('Der tägliche Lernfortschritt konnte nicht gespeichert werden.');
+    return saved;
   }
 
+  // Liest Tagesziel und Fortschritt des aktiven Profils (nach StorageModule.load aufrufen)
   function load() {
+    goal = DEFAULT_GOAL;
+    progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false };
     try {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (!saved) return;
-      const data = JSON.parse(saved);
-      if (!data || typeof data !== 'object') throw new Error('Ungültige Settings-Daten.');
-      if (Number.isSafeInteger(data.goal) && data.goal > 0) goal = data.goal;
+      const zielWert = StorageModule.getProfilDaten('einstellungen')?.tagesziel;
+      if (Number.isSafeInteger(zielWert) && zielWert > 0) goal = zielWert;
+      const data = StorageModule.getProfilDaten('tagesfortschritt');
+      if (!data) return;
+      if (typeof data !== 'object') throw new Error('Ungültige Settings-Daten.');
       if (typeof data.date === 'string' && Number.isSafeInteger(data.count) && data.count >= 0) {
         const anzahl = value => Number.isSafeInteger(value) && value >= 0 ? value : 0;
         progress = {
@@ -1471,11 +1644,15 @@ const DailyLearningModule = (() => {
     if (isCorrect) progress.correct++; else progress.wrong++;
     const completedNow = progress.count >= goal && !progress.celebrated;
     if (completedNow) progress.celebrated = true;
+    // Tagesprotokoll: pro Tag (lokale Zeit) beantwortete und falsche Karten
+    const protokoll = { ...(StorageModule.getProfilDaten('protokoll') || {}) };
+    const heute = protokoll[progress.date] || { beantwortet: 0, falsch: 0 };
+    protokoll[progress.date] = { beantwortet: heute.beantwortet + 1, falsch: heute.falsch + (isCorrect ? 0 : 1) };
+    StorageModule.setProfilDaten({ protokoll });
     return { saved: persist(), completedNow };
   }
 
-  load();
-  return { getStatus, setGoal, recordCard };
+  return { load, getStatus, setGoal, recordCard };
 })();
 
 const UIController = (() => {
@@ -1588,6 +1765,8 @@ const UIController = (() => {
     void loadBuildInfo();
     const statusEl = document.getElementById('connection-status');
     const result = await StorageModule.load();
+    DailyLearningModule.load();
+    AudioModule.load();
     
     state.words = result.words;
     state.words.forEach(word => {
@@ -1774,6 +1953,7 @@ const UIController = (() => {
       learn: { id: 'learn-tab', title: 'Lernen' },
       manage: { id: 'manage-tab', title: 'Wörterbuch' },
       storage: { id: 'storage-tab', title: 'Wörterspeicher' },
+      treasure: { id: 'treasure-tab', title: 'Schatztruhe' },
       data: { id: 'data-tab', title: 'Settings' }
     };
     Object.entries(views).forEach(([name, view]) => {
@@ -1788,6 +1968,7 @@ const UIController = (() => {
     });
     if (tab === 'manage') resetWordListView();
     if (tab === 'storage') renderStorageWordList();
+    if (tab === 'treasure') renderTreasureList();
     if (tab === 'data') updateDailyGoalUI();
     if (tab === 'learn') {
       const promotedWords = LeitnerModule.refillBoxOneFromStorage(state.words);
@@ -2769,6 +2950,26 @@ async function importWords(event) {
         <button class="btn btn-secondary" id="storage-move-first-${index}" type="button" aria-label="${escapeHtml(`„${word.stammdaten.wort}“ an die erste Stelle verschieben`)}" title="An die erste Stelle" onclick="UIController.moveStorageWordToFirst(${index})" ${index === 0 ? 'disabled' : ''}>↑1</button>
        </div>
       </li>`;
+    }).join('');
+  }
+
+  // Zeigt alle Wörter aus Box 6 (Schatztruhe), alphabetisch ohne Artikel
+  function renderTreasureList() {
+    const ul = document.getElementById('treasure-word-list');
+    const countText = document.getElementById('treasure-count');
+    const ohneArtikel = text => String(text || '').replace(/^(der|die|das)\s+/i, '');
+    const words = state.words
+      .filter(word => word.userdaten?.box === 6)
+      .sort((a, b) => ohneArtikel(a.stammdaten.wort).localeCompare(ohneArtikel(b.stammdaten.wort), 'de'));
+    if (words.length === 0) {
+      countText.textContent = '';
+      ul.innerHTML = '<li class="data-status">Deine Schatztruhe ist noch leer. Ein Wort kommt hierher, wenn du es in Box 5 richtig schreibst.</li>';
+      return;
+    }
+    countText.textContent = words.length === 1 ? '1 Wort in deiner Schatztruhe' : `${words.length} Wörter in deiner Schatztruhe`;
+    ul.innerHTML = words.map(word => {
+      const emoji = escapeHtml(word.stammdaten?.emoji || EmojiModule.getForWord(word.stammdaten.wort));
+      return `<li class="word-list-entry"><span class="word-list-emoji" aria-hidden="true">${emoji}</span><span class="storage-word-text">${escapeHtml(word.stammdaten.wort)}</span></li>`;
     }).join('');
   }
 

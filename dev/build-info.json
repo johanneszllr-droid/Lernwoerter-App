@@ -1,5 +1,5 @@
 {
-  "commitName": "Wörterliste: Themen-Tags vergeben",
-  "commitHash": "084417778f9a",
-  "builtAt": "2026-12-03T14:07:58Z"
+  "commitName": "Fix: Testversion übernimmt keinen Lernstand mehr aus der echten Version",
+  "commitHash": "6c01341a2363",
+  "builtAt": "2026-12-03T21:24:14Z"
 }
