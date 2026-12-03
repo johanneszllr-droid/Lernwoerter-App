@@ -6359,5 +6359,166 @@
       "fehlerZaehler": 0,
       "intensiv": false
     }
+  },
+  {
+    "id": 1795460510838,
+    "stammdaten": {
+      "wort": "Pizza",
+      "beispielsatz": "Am Freitag backt Momo mit Papa eine große Pizza mit viel Käse.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Pizzen",
+      "emoji": "🍕",
+      "strategie": [
+        "Merkwort: Pizza schreibt man mit zz",
+        "Schwingen: Piz-za"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510839,
+    "stammdaten": {
+      "wort": "Leopard",
+      "beispielsatz": "Im Zoo schläft ein gefleckter Leopard faul auf einem dicken Ast.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Leoparden",
+      "emoji": "🐆",
+      "strategie": [
+        "Verlängern: die Leoparden"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510840,
+    "stammdaten": {
+      "wort": "Gepard",
+      "beispielsatz": "Der Gepard rennt so schnell, dass ihn kein anderes Tier einholt.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Geparde",
+      "emoji": "💨",
+      "strategie": [
+        "Verlängern: die Geparde"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510841,
+    "stammdaten": {
+      "wort": "Stachel",
+      "beispielsatz": "Am Kaktus sitzt ein langer, spitzer Stachel, den Momo lieber nicht anfasst.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Stacheln",
+      "emoji": "🌵",
+      "strategie": [
+        "Schwingen: Sta-chel"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510842,
+    "stammdaten": {
+      "wort": "Lachs",
+      "beispielsatz": "Im wilden Fluss springt ein großer Lachs mutig über die Steine.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Lachse",
+      "emoji": "🐟",
+      "strategie": [
+        "Merkwort: Lachs schreibt man mit chs"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510843,
+    "stammdaten": {
+      "wort": "Wachs",
+      "beispielsatz": "Aus dem weichen Wachs bastelt Momo mit Oma eine bunte Kerze.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🕯️",
+      "strategie": [
+        "Merkwort: Wachs schreibt man mit chs"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510844,
+    "stammdaten": {
+      "wort": "Fuchs",
+      "beispielsatz": "Am Waldrand schleicht ein schlauer Fuchs leise durch das hohe Gras.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Füchse",
+      "emoji": "🦊",
+      "strategie": [
+        "Merkwort: Fuchs schreibt man mit chs"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510845,
+    "stammdaten": {
+      "wort": "Dachs",
+      "beispielsatz": "Der Dachs schläft am Tag tief in seinem Bau unter der Erde.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Dachse",
+      "emoji": "🦡",
+      "strategie": [
+        "Merkwort: Dachs schreibt man mit chs"
+      ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
   }
 ]
