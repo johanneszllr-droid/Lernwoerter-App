@@ -1270,6 +1270,8 @@ const LeitnerModule = (() => {
       wordObj.userdaten = { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false };
     }
     wordObj.userdaten.letztePruefung = new Date().toISOString();
+    // Jede falsche Antwort zählt, auch im Intensiv-Training und im Wörterspeicher
+    if (!isCorrect) wordObj.userdaten.fehlerZaehler = (Number(wordObj.userdaten.fehlerZaehler) || 0) + 1;
 
     const currentBox = wordObj.userdaten.box ?? 0;
     if (isCorrect) {
