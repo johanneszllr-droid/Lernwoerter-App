@@ -1780,6 +1780,77 @@ const WortIdModule = (() => {
     const W = new Uint32Array(64);
     for (let offset = 0; offset < padded.length; offset += 64) {
       for (let i = 0; i < 16; i++) W[i] = view.getUint32(offset + i * 4);
+// ============================================================================
+// MODUL 4c: SCHWIERIGKEIT (D1–D4)
+// Kopie der Regeln aus .claude/skills/lernwort/schwierigkeit.md (Werkstatt, Stand 04.12.2026).
+// Nur für die Wortauswahl der Münz-Challenges; Kinder sehen den Wert nie (F-09).
+// Ändern sich die Regeln, hier PUNKTE/STUFEN/erkenneMerkmale nachziehen – die Testfälle melden Abweichungen.
+// ============================================================================
+const SchwierigkeitModule = (() => {
+  const PUNKTE = { 'ie': 1, 'Umlaut': 1, 'Doppelkonsonant': 1, 'ck/tz': 1, 'Auslautverhärtung': 1, 'Dehnungs-h': 2,
+    'Doppelvokal': 2, 'ß/ss': 2, 'v/ph/chs/qu': 1, 'Zusammensetzung/3+ Silben': 1, 'Fremdwort': 3 };
+  const STUFEN = [[0, 1], [1, 2], [2, 3], [3, 4]];
+  const SELBSTLAUTE = 'aeiouäöüy';
+  const EINE_GRUPPE = ['äu', 'ei', 'ie', 'au', 'eu', 'aa', 'ee', 'oo'];
+  const DOPPELKONSONANTEN = ['bb', 'dd', 'ff', 'gg', 'kk', 'll', 'mm', 'nn', 'pp', 'rr', 'tt', 'zz'];
+  const TESTFAELLE = [[{ wort: 'Haus' }, 1], [{ wort: 'Biene' }, 2], [{ wort: 'Fluss' }, 3], [{ wort: 'Schnee' }, 3],
+    [{ wort: 'Weihnachten' }, 2], [{ wort: 'Fahrrad', strategie: ['Zerlegen: fahren + Rad'] }, 4],
+    [{ wort: 'Computer', tags: ['Fremdwörter'] }, 4]];
+
+  const grundwort = w => String(w || '').trim().replace(/^(der|die|das)\s+/i, '').trim().toLowerCase();
+  function silben(w) {
+    let n = 0, i = 0;
+    while (i < w.length) {
+      if (EINE_GRUPPE.includes(w.slice(i, i + 2))) { n++; i += 2; }
+      else if (SELBSTLAUTE.includes(w[i])) { n++; i++; }
+      else i++;
+    }
+    return n;
+  }
+  function hatDehnungsH(w) {
+    const re = /(?<=[aeiouäöü])h(?=[lmnr]|$)/g;
+    let m;
+    while ((m = re.exec(w))) {
+      if (['ei', 'au', 'eu', 'äu'].some(e => w.slice(0, m.index).endsWith(e))) continue;
+      return true;
+    }
+    return false;
+  }
+  function erkenneMerkmale(sd) {
+    const w = grundwort(sd.wort), m = [];
+    if (w.includes('ie')) m.push('ie');
+    if (w.includes('ä')) m.push('Umlaut');
+    if (DOPPELKONSONANTEN.some(d => w.includes(d))) m.push('Doppelkonsonant');
+    if (w.includes('ck') || w.includes('tz')) m.push('ck/tz');
+    if (/(b|d|(?<!n)g)(s|t|st)?$/.test(w)) m.push('Auslautverhärtung');
+    if (hatDehnungsH(w)) m.push('Dehnungs-h');
+    if (['aa', 'ee', 'oo'].some(d => w.includes(d))) m.push('Doppelvokal');
+    if (w.includes('ß') || w.includes('ss')) m.push('ß/ss');
+    if (['v', 'ph', 'chs', 'qu'].some(d => w.includes(d))) m.push('v/ph/chs/qu');
+    const zerlegen = (sd.strategie || []).some(s => String(s).startsWith('Zerlegen'));
+    if (zerlegen || silben(w) >= 3) m.push('Zusammensetzung/3+ Silben');
+    if ((sd.tags || []).includes('Fremdwörter')) m.push('Fremdwort');
+    return m;
+  }
+  // Berechneter D-Wert (1–4) nach den Regeln
+  function berechne(sd) {
+    const punkte = erkenneMerkmale(sd || {}).reduce((s, n) => s + PUNKTE[n], 0);
+    let stufe = STUFEN[0][1];
+    for (const [ab, s] of STUFEN) if (punkte >= ab) stufe = s;
+    return stufe;
+  }
+  // Gültiger D-Wert eines Worts: manuell vor gespeichert vor berechnet
+  function wert(sd) {
+    if (Number.isInteger(sd?.schwierigkeitManuell)) return sd.schwierigkeitManuell;
+    if (Number.isInteger(sd?.schwierigkeit)) return sd.schwierigkeit;
+    return berechne(sd);
+  }
+  const fehler = TESTFAELLE.filter(([sd, erw]) => berechne(sd) !== erw);
+  if (fehler.length) console.warn('Schwierigkeit: Testfälle falsch:', fehler.map(([sd]) => sd.wort).join(', '));
+
+  return { berechne, wert };
+})();
+
       for (let i = 16; i < 64; i++) {
         const s0 = ror(W[i - 15], 7) ^ ror(W[i - 15], 18) ^ (W[i - 15] >>> 3);
         const s1 = ror(W[i - 2], 17) ^ ror(W[i - 2], 19) ^ (W[i - 2] >>> 10);
@@ -2364,6 +2435,16 @@ const UIController = (() => {
   }
 
   function renderAvatarPicker() {
+      // Schwierigkeit (D1–D4) ergänzen, wenn sie fehlt (z. B. neues oder altes Wort)
+      if (word.stammdaten && !Number.isInteger(word.stammdaten.schwierigkeit)) {
+        word.stammdaten.schwierigkeit = SchwierigkeitModule.berechne(word.stammdaten);
+        changed = true;
+      }
+      if (word.stammdaten && !('schwierigkeitManuell' in word.stammdaten)) {
+        word.stammdaten.schwierigkeitManuell = null;
+        changed = true;
+      }
+
     document.getElementById('avatar-picker').innerHTML = AVATARE.map(avatar =>
       `<button type="button" class="avatar-choice" role="radio" aria-checked="${avatar === selectedAvatar}" aria-label="Bild ${avatar}" onclick="UIController.selectAvatar('${avatar}')">${avatar}</button>`
     ).join('');
@@ -3405,7 +3486,7 @@ function revealWord() {
   // Export / Import: 1. Wortliste  2. Lernstand des aktiven Profils  3. Komplettsicherung
   // ---------------------------------------------------------------------------
   const DEFAULT_USERDATEN = { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false };
-  const VERGLEICHSFELDER = { wort: 'Schreibweise', artikel: 'Artikel', wortart: 'Wortart', plural: 'Mehrzahl', emoji: 'Bild', beispielsatz: 'Beispielsatz', strategie: 'Lernregel', tags: 'Themen' };
+  const VERGLEICHSFELDER = { wort: 'Schreibweise', artikel: 'Artikel', wortart: 'Wortart', plural: 'Mehrzahl', emoji: 'Bild', beispielsatz: 'Beispielsatz', strategie: 'Lernregel', tags: 'Themen', schwierigkeit: 'Schwierigkeit', schwierigkeitManuell: 'Schwierigkeit (manuell)' };
 
   const heuteText = () => DailyLearningModule.getLocalDate();
   const dateiName = text => String(text || '').replace(/[^0-9A-Za-zÄÖÜäöüß_-]+/g, '_').slice(0, 30) || 'Profil';
@@ -3581,6 +3662,8 @@ function revealWord() {
     document.getElementById('import-modal').style.display = 'flex';
   }
 
+        // Wort oder Lernregel geändert: Schwierigkeit neu berechnen (eine manuelle Stufe bleibt)
+        w.stammdaten.schwierigkeit = SchwierigkeitModule.berechne(w.stammdaten);
   async function importWortlisteDatei(event) {
     const datei = await leseDatei(event);
     if (!datei || falschesFormat(datei, 'wortliste')) return;
