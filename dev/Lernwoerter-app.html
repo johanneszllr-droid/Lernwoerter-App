@@ -557,6 +557,7 @@
      <p id="celebration-text">Herzlichen Glückwunsch, du hast deine tägliche Lerneinheit absolviert</p>
      <p id="celebration-result" class="celebration-result" hidden></p>
      <p id="celebration-taler" class="celebration-taler" hidden></p>
+     <p id="celebration-bonus" class="celebration-taler" hidden></p>
      <p id="celebration-streak" class="celebration-result" hidden></p>
      <div class="celebration-sparkles" aria-hidden="true">🎉 ⭐ 🎉</div>
      <div class="celebration-actions">
@@ -865,7 +866,8 @@ const StorageModule = (() => {
       tagesfortschritt: null,
       protokoll: {},
       expeditionen: { laufend: {}, verdient: [] },
-      hoechststand: null      // höchster je erreichter Gesamtwert (Rang), sinkt nie
+      hoechststand: null,     // höchster je erreichter Gesamtwert (Rang), sinkt nie
+      bonus: []               // Bonus-Taler, z. B. [{ art: 'streak', datum, tage, taler }]
     };
   }
 
@@ -3097,6 +3099,7 @@ const UIController = (() => {
     const streakMeldung = streakText(streakEreignis);
     if (art === 'streak' && streakMeldung) ({ titel, text } = streakMeldung);
     document.getElementById('celebration-muenze').hidden = true;
+    document.getElementById('celebration-bonus').hidden = true;
     document.getElementById('celebration-title').textContent = titel;
     document.getElementById('celebration-text').textContent = text;
     // Taler: Veränderung seit der letzten Erfolgsmeldung (heute) und neuer Stand
@@ -3881,6 +3884,7 @@ function revealWord() {
     state.answerInProgress = true;
     try {
       const dailyProgress = DailyLearningModule.recordCard(isCorrect);
+      const streakBonus = pruefeStreakBonus();
       // Taler-Stand vor der Bewertung merken (nur vor der ersten Karte des Tages)
       DailyLearningModule.merkeTalerBasis(TalerModule.berechne(state.words).gesamt);
       updateDailyGoalUI();
@@ -3922,6 +3926,7 @@ function revealWord() {
         AudioModule.playDailyGoalSuccess();
         showMuenzGewinn(ziel.insel, ziel.muenze);
         if (aufstieg) zeigeAufstiegZeile(aufstieg);
+        if (streakBonus) zeigeBonusZeile(streakBonus);
         return;
       }
       if (aufstieg) {
@@ -3934,6 +3939,7 @@ function revealWord() {
         document.getElementById('celebration-result').hidden = true;
         document.getElementById('celebration-finish-btn').hidden = true;
         document.getElementById('celebration-continue-btn').textContent = 'Weiter';
+        if (streakBonus) zeigeBonusZeile(streakBonus);
         return;
       }
       // Tagesziel erreicht oder 10 Karten seit der letzten Erfolgsmeldung:
@@ -3943,10 +3949,19 @@ function revealWord() {
         : dailyProgress.streak ? 'streak'
         : dailyProgress.zwischenbilanz ? 'zwischenbilanz' : null;
       updateStreakUI();
-      nextWord(!meldung);
+      nextWord(!meldung && !streakBonus);
       if (meldung) {
         AudioModule.playDailyGoalSuccess();
         showDailyGoalCelebration(meldung, dailyProgress.streak);
+        if (streakBonus) zeigeBonusZeile(streakBonus);
+      } else if (streakBonus) {
+        AudioModule.playDailyGoalSuccess();
+        showDailyGoalCelebration('zwischenbilanz');
+        document.getElementById('celebration-title').textContent = 'Streak-Bonus! 🔥';
+        document.getElementById('celebration-text').textContent = `${streakBonus.tage} Tage am Stück geübt. Dafür bekommst du ${streakBonus.taler} Bonus-Taler für deinen Rang.`;
+        document.getElementById('celebration-result').hidden = true;
+        document.getElementById('celebration-finish-btn').hidden = true;
+        document.getElementById('celebration-continue-btn').textContent = 'Weiter';
       }
     } finally {
       state.answerInProgress = false;
@@ -4104,7 +4119,8 @@ function revealWord() {
       tagesfortschritt: StorageModule.getProfilDaten('tagesfortschritt'),
       protokoll: StorageModule.getProfilDaten('protokoll') || {},
       expeditionen: StorageModule.getProfilDaten('expeditionen') || { laufend: {}, verdient: [] },
-      hoechststand: StorageModule.getProfilDaten('hoechststand') ?? null
+      hoechststand: StorageModule.getProfilDaten('hoechststand') ?? null,
+      bonus: StorageModule.getProfilDaten('bonus') || []
     }, `Lernwoerter-Lernstand-${dateiName(profil?.name)}-${heuteText()}.json`);
   }
 
@@ -4329,7 +4345,8 @@ function revealWord() {
     const einstellungen = { ...(StorageModule.getProfilDaten('einstellungen') || {}), ...(daten.einstellungen && typeof daten.einstellungen === 'object' ? daten.einstellungen : {}) };
     const felder = { einstellungen, tagesfortschritt: daten.tagesfortschritt || null, protokoll: daten.protokoll && typeof daten.protokoll === 'object' ? daten.protokoll : {},
       expeditionen: ExpeditionModule.normalisiere(daten.expeditionen, daten.muenzen, daten.expedition),
-      hoechststand: Number.isFinite(daten.hoechststand) ? daten.hoechststand : null };
+      hoechststand: Number.isFinite(daten.hoechststand) ? daten.hoechststand : null,
+      bonus: Array.isArray(daten.bonus) ? daten.bonus : [] };
     if (!serverMode) felder.lernstand = lernstand; // ruhende Einträge aus der Datei bleiben erhalten
     StorageModule.setProfilDaten(felder);
     const words = StorageModule.zusammenstecken(
@@ -4692,10 +4709,32 @@ function revealWord() {
   }
 
   // Taler-Stand oben in der Schatztruhe: Summe und Aufschlüsselung je Box
-  // Gesamtwert = Taler aus den Boxen + Wert der Münzen (F-12)
+  // Streak-Bonus (entschieden 04.12.2026): jede volle 7-Tage-Streak bringt 20 Bonus-Taler.
+  // Bonus-Taler werden gespeichert (anders als die Box-Taler) und zählen zum Gesamtwert und Rang.
+  const STREAK_BONUS_TAGE = 7;
+  const STREAK_BONUS_TALER = 20;
+  const bonusTaler = () => (StorageModule.getProfilDaten('bonus') || []).reduce((s, b) => s + (Number(b.taler) || 0), 0);
+  function pruefeStreakBonus() {
+    if (serverMode) return null;
+    const { aktuell } = DailyLearningModule.getStreak();
+    if (!aktuell || aktuell % STREAK_BONUS_TAGE !== 0) return null;
+    const heute = DailyLearningModule.getLocalDate();
+    const liste = StorageModule.getProfilDaten('bonus') || [];
+    if (liste.some(b => b.art === 'streak' && b.datum === heute)) return null;
+    const eintrag = { art: 'streak', datum: heute, tage: aktuell, taler: STREAK_BONUS_TALER };
+    StorageModule.setProfilDaten({ bonus: [...liste, eintrag] });
+    return eintrag;
+  }
+  function zeigeBonusZeile(b) {
+    const zeile = document.getElementById('celebration-bonus');
+    zeile.textContent = `🔥 ${b.tage} Tage am Stück! Streak-Bonus: +${b.taler} Taler`;
+    zeile.hidden = false;
+  }
+
+  // Gesamtwert = Taler aus den Boxen + Wert der Münzen (F-12) + Bonus-Taler
   function gesamtwert() {
     const taler = TalerModule.berechne(state.words).gesamt;
-    return taler + (serverMode ? 0 : ExpeditionModule.wertDerMuenzen(ladeExpeditionen()));
+    return taler + (serverMode ? 0 : ExpeditionModule.wertDerMuenzen(ladeExpeditionen()) + bonusTaler());
   }
   // Höchststand nachführen; gibt den neuen Rang zurück, wenn er gerade gestiegen ist
   function aktualisiereHoechststand() {
@@ -4722,7 +4761,7 @@ function revealWord() {
     panel.innerHTML = `<div class="rang-kopf"><span class="rang-emoji" aria-hidden="true">${rang.emoji}</span>
       <div><p class="rang-name">${rang.name}</p><p class="rang-sub">${naechster ? `Nächster Rang: ${naechster.emoji} ${naechster.name}` : 'Höchster Rang erreicht!'}</p></div></div>
       <div class="rang-balken" role="progressbar" aria-label="Fortschritt bis zum nächsten Rang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${prozent}" style="--rang:${prozent}%"><i></i><span>${naechster ? `${zahl(hoechst)} / ${zahl(naechster.ab)} Taler` : `${zahl(hoechst)} Taler`}</span></div>
-      <p class="rang-hinweis">${naechster ? `Noch ${zahl(fehlt)} Taler bis zum ${naechster.name}. ` : ''}Taler bekommst du für Wörter in deinen Boxen und für Münzen. Dein Rang geht nie verloren.</p>`;
+      <p class="rang-hinweis">${naechster ? `Noch ${zahl(fehlt)} Taler bis zum ${naechster.name}. ` : ''}Taler bekommst du für Wörter in deinen Boxen, für Münzen und alle 7 Tage am Stück als Streak-Bonus. Dein Rang geht nie verloren.</p>`;
   }
 
   function renderTaler() {
@@ -4730,7 +4769,8 @@ function revealWord() {
     const { gesamt, jeBox } = TalerModule.berechne(state.words);
     const zahl = n => n.toLocaleString('de-DE');
     const muenzWert = serverMode ? 0 : ExpeditionModule.wertDerMuenzen(ladeExpeditionen());
-    document.getElementById('taler-total').textContent = zahl(gesamt + muenzWert);
+    const bonus = serverMode ? 0 : bonusTaler();
+    document.getElementById('taler-total').textContent = zahl(gesamt + muenzWert + bonus);
     // Schätze: verdiente Münzen aus Expeditionen, werden nie weggenommen (F-12)
     const verdient = serverMode ? [] : ladeExpeditionen().verdient;
     document.getElementById('muenz-liste').innerHTML = verdient.map(v => {
@@ -4743,7 +4783,8 @@ function revealWord() {
       `<tr${anzahl === 0 ? ' class="leer"' : ''}><td${anzahl === 0 ? ' class="leer"' : ''}>${box === 6 ? 'Schatztruhe' : `Box ${box}`}</td>`
       + `<td${anzahl === 0 ? ' class="leer"' : ''}>${zahl(anzahl)}</td><td${anzahl === 0 ? ' class="leer"' : ''}>× ${zahl(jeWort)}</td>`
       + `<td${anzahl === 0 ? ' class="leer"' : ''}><strong>${zahl(taler)}</strong></td></tr>`
-    ).join('') + (muenzWert ? `<tr><td>Münzen</td><td>${zahl(ladeExpeditionen().verdient.length)}</td><td></td><td><strong>${zahl(muenzWert)}</strong></td></tr>` : '');
+    ).join('') + (muenzWert ? `<tr><td>Münzen</td><td>${zahl(ladeExpeditionen().verdient.length)}</td><td></td><td><strong>${zahl(muenzWert)}</strong></td></tr>` : '')
+      + (bonus ? `<tr><td>Streak-Bonus</td><td>${zahl((StorageModule.getProfilDaten('bonus') || []).length)}</td><td></td><td><strong>${zahl(bonus)}</strong></td></tr>` : '');
   }
 
   // Zeigt alle Wörter aus Box 6 (Schatztruhe), alphabetisch ohne Artikel
