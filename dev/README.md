@@ -24,7 +24,7 @@ Die App ist ein kostenloses, nicht kommerzielles Lernprojekt für private und sc
 1. **App öffnen:** `https://johanneszllr-droid.github.io/Lernwoerter-App/Lernwoerter-app.html`
 2. **Wörterliste:** Beim ersten Start lädt die App die aktuelle Wörterliste automatisch. Neue Wörter holen Sie später über Menü **☰** → **⚙️ Settings** → **Web-Import: aktuellste Wörterliste abrufen**.
 3. **Mehrere Kinder?** Menü **☰** → **👤 Profile** → **➕ Neues Profil**. Jedes Kind hat dann seinen eigenen Lernstand (siehe [Profile](#profile-mehrere-kinder)).
-4. **Lernmodus wählen:** Im Bereich **🎯 Lernen** oben zwischen **✍️ Stift & Papier** und **⌨️ Digital** wählen (siehe unten).
+4. **Lernmodus wählen:** Im Bereich **🧭 Entdecken** oben zwischen **✍️ Stift & Papier** und **⌨️ Digital** wählen (siehe unten).
 5. **Tagesziel festlegen** (optional): In **⚙️ Settings** unter *Tägliche Lerneinheit*, z. B. 5 oder 10 Karten pro Tag.
 6. **Auf dem Handy oder Tablet** kann die App wie eine normale App auf den Startbildschirm gelegt werden:
    - iPhone/iPad: in Safari **Teilen** → **Zum Home-Bildschirm**
@@ -33,6 +33,18 @@ Die App ist ein kostenloses, nicht kommerzielles Lernprojekt für private und sc
 > **Gut zu wissen:** Der Lernstand wird nur in dem Browser gespeichert, in dem die App benutzt wird. Lernt Ihr Kind auf mehreren Geräten, hat jedes Gerät einen eigenen Lernstand. Machen Sie regelmäßig eine Sicherung (siehe [Lernstand sichern](#lernstand-sichern--wichtig)).
 
 ---
+
+## Die drei Orte für Ihr Kind
+
+Oben (auf dem Handy unten) stehen drei große Knöpfe. Mehr braucht Ihr Kind nicht:
+
+| Ort | Was dort passiert |
+| --- | --- |
+| **🧭 Entdecken** | Hier wird geübt (die Lernkarte, siehe unten). |
+| **⚓ Hafen** | Alle Aufträge (Wörter) auf einen Blick: aktive Aufträge, laufende Entdeckungen und wartende Aufträge, siehe [Hafen](#-hafen). |
+| **Schatztruhe** (Bild) | Gemeisterte Wörter und der Taler-Stand, siehe [Schatztruhe](#schatztruhe). |
+
+Alles für Eltern liegt im Menü **☰** (*Hafenmeister*): Wörterbuch, Reihenfolge der Aufträge, Settings, Profile und diese Anleitung.
 
 ## So läuft eine Lerneinheit ab
 
@@ -121,15 +133,29 @@ Hier sehen Sie alle Wörter, alphabetisch oder nach Box sortiert, mit Suchfeld.
 
 **Tipp für gute Beispielsätze:** Das Lernwort sollte genau in der eingetragenen Form oder im Plural im Satz vorkommen. Nur dann kann die App es im Satz ausblenden. Sonst erscheint *„Dieser Satz wird ausgeblendet …“*.
 
-### 📦 Wörterspeicher
+### ⚓ Hafen
 
-Der Wörterspeicher ist die **Warteschlange** für neue Wörter. Damit Ihr Kind nicht mit zu vielen neuen Wörtern gleichzeitig überfordert wird, sind höchstens **15 Wörter in Box 1** aktiv. Sobald dort Platz frei wird, rückt automatisch das oberste Wort aus dem Wörterspeicher nach.
+Im Hafen sieht Ihr Kind alle seine Wörter als **Aufträge**:
 
-Mit **↑**, **↓** und **↑1** legen Sie fest, in welcher Reihenfolge die Wörter nachrücken – praktisch, wenn z. B. die Wörter der aktuellen Schulwoche zuerst drankommen sollen. Jedes Profil hat seine eigene Reihenfolge.
+| Bereich | Box | Bedeutung |
+| --- | --- | --- |
+| **🧭 Aktive Aufträge** | Box 1 | Wörter, die gerade geübt werden (höchstens 15). |
+| **⛵ Laufende Entdeckungen** | Box 2–5 | Wörter auf dem Weg in die Schatztruhe, mit Fortschritt „1 von 5“ bis „4 von 5“ und wann sie wieder dran sind. |
+| **📦 Wartende Aufträge** | Box 0 (Wörterspeicher) | Neue Wörter, nach Inseln (Themen) sortiert. |
+
+**Aufträge selbst wählen:** Ist in Box 1 ein Platz frei, kann Ihr Kind einen wartenden Auftrag mit **Annehmen** aktivieren – zum Beispiel Wörter seiner Lieblingsinsel. Freie Plätze bleiben frei, solange es beim Entdecken noch etwas zu üben gibt. Erst wenn nichts mehr dran wäre, rücken automatisch wartende Aufträge in Ihrer Reihenfolge nach. So läuft das Üben nie leer.
+
+**Aufträge des Hafenmeisters ⚓:** Die ersten 5 Wörter Ihrer Reihenfolge stehen oben und sind blau markiert. Sie sind eine Empfehlung, keine Pflicht.
+
+### 📋 Reihenfolge der Aufträge (Wörterspeicher)
+
+Der Wörterspeicher ist die **Warteschlange** für neue Wörter. Damit Ihr Kind nicht mit zu vielen neuen Wörtern gleichzeitig überfordert wird, sind höchstens **15 Wörter in Box 1** aktiv.
+
+Unter **☰** → **📋 Reihenfolge der Aufträge** legen Sie mit **↑**, **↓** und **↑1** fest, welche Wörter zuerst nachrücken – praktisch, wenn z. B. die Wörter der aktuellen Schulwoche zuerst drankommen sollen. Die ersten 5 erscheinen im Hafen als *Aufträge des Hafenmeisters*. Jedes Profil hat seine eigene Reihenfolge.
 
 ### Schatztruhe
 
-Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch sortiert. Zum Wiederholen wählen Sie beim Lernen den Filter **Schatztruhe**.
+Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch sortiert. Zum Wiederholen wählen Sie beim Entdecken den Filter **Schatztruhe**.
 
 Oben in der Schatztruhe stehen eine Truhe und der **Taler-Stand**; wie er zustande kommt, zeigt ein Klick auf *So wird gerechnet*. Jedes Wort ist je nach Box so viele Taler wert:
 
@@ -209,7 +235,7 @@ Die App arbeitet wie ein Karteikasten mit mehreren Fächern („Boxen“). Jedes
 | Box | Bedeutung | Wann wird wieder abgefragt? |
 | --- | --- | --- |
 | **Wörterspeicher (Box 0)** | Warteschlange für neue Wörter | noch gar nicht |
-| **Box 1** | Neue oder noch unsichere Wörter (max. 15 aus dem Wörterspeicher) | sofort, immer wieder |
+| **Box 1** | Neue oder noch unsichere Wörter (max. 15; das Kind nimmt sie im Hafen an, sonst rücken sie automatisch nach) | sofort, immer wieder |
 | **Box 2** | Einmal richtig geschrieben | nach 2 Tagen |
 | **Box 3** | Zweimal richtig | nach 7 Tagen |
 | **Box 4** | Dreimal richtig | nach 14 Tagen |
@@ -254,10 +280,14 @@ Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort
 
 | Symbol | Bedeutung |
 | --- | --- |
-| **☰ / ×** | Menü öffnen / schließen |
-| **🎯** | Lernen |
-| **📖** | Wörterbuch |
-| **📦** | Wörterspeicher |
+| **☰ / ×** | Menü für Eltern (Hafenmeister) öffnen / schließen |
+| **🧭** | Entdecken (üben) bzw. aktive Aufträge im Hafen |
+| **⚓** | Hafen; im Hafen: Auftrag des Hafenmeisters |
+| **⛵** | Laufende Entdeckungen (Box 2–5) im Hafen |
+| **📦** | Wartende Aufträge (Wörterspeicher) im Hafen |
+| **🏝️** | Insel (Thema) im Hafen |
+| **📖** | Wörterbuch (im Menü ☰) |
+| **📋** | Reihenfolge der Aufträge (im Menü ☰) |
 | **Truhe** (Bild) | Schatztruhe (sicher gekonnte Wörter, Taler-Stand) |
 | **👤** | Profile verwalten (im Menü ☰) |
 | **⚙️** | Settings |
