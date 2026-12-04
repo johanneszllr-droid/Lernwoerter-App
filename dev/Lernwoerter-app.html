@@ -220,6 +220,41 @@
 .hafen-chip .hafen-wort, .hafen-zeile .hafen-wort, .hafen-warten .hafen-wort { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; color: #1e293b; }
 .hafen-liste { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .hafen-zeile { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 12px; background: white; }
+.schatzkarte { position: relative; padding: 18px 20px 20px; border-radius: 6px 14px 8px 16px; color: #4a3417;
+  background: radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.35), transparent 55%), radial-gradient(ellipse at 85% 90%, rgba(120,72,20,.18), transparent 60%), linear-gradient(135deg, #f6e7c1, #ecd49c);
+  border: 1px solid #c9a865; box-shadow: 0 2px 0 #d8bc80, 0 6px 16px rgba(90,60,20,.18), inset 0 0 28px rgba(140,90,30,.25); font-family: Georgia, "Times New Roman", serif; }
+.schatzkarte h3 { margin: 0 0 4px; font-size: 20px; color: #5b3a12; }
+.schatzkarte-hinweis { margin: 0 0 12px; font-size: 13px; font-style: italic; color: #7a5a2c; }
+.schatzkarte-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 14px; }
+.schatzkarte-liste li { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px dashed rgba(122,90,44,.35); font-size: 17px; }
+.schatzkarte-liste .word-list-emoji { background: rgba(255,255,255,.45); border-color: rgba(122,90,44,.3); }
+.schatzkarte-leer { margin: 0; font-style: italic; }
+.schaetze-bereich { margin-top: 14px; }
+.schaetze-bereich h3 { margin: 0; font-size: 17px; }
+.insel-liste { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }
+.insel-zeile { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 12px; background: white; flex-wrap: wrap; }
+.insel-name { font-weight: 800; color: #334155; }
+.insel-leiter { display: flex; gap: 6px; align-items: center; }
+.leiter-stufe { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; min-width: 34px; height: 34px; font-size: 20px; border-radius: 10px; }
+.leiter-stufe.gesperrt { filter: grayscale(1); opacity: .35; }
+.leiter-stufe.verdient { background: #fef3c7; }
+.leiter-stufe.laeuft { background: #dbeafe; box-shadow: inset 0 0 0 2px #3b82f6; }
+button.leiter-stufe.naechste { height: auto; padding: 4px 8px; border: 2px solid #3b82f6; background: #eff6ff; cursor: pointer; font: inherit; font-size: 20px; }
+button.leiter-stufe.naechste small { font-size: 11px; font-weight: 700; color: #1d4ed8; }
+button.leiter-stufe.naechste:disabled { border-color: #cbd5e1; background: #f8fafc; cursor: not-allowed; opacity: .6; }
+.expedition-laufend { border: 2px solid #3b82f6; background: #eff6ff; border-radius: 14px; padding: 12px; margin: 8px 0; }
+.expedition-titel { margin: 0 0 8px; font-weight: 800; color: #1e3a8a; display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.expedition-muenze { font-weight: 700; }
+.expedition-balken { height: 10px; background: #dbeafe; border-radius: 999px; overflow: hidden; }
+.expedition-balken span { display: block; height: 100%; background: #3b82f6; border-radius: 999px; }
+.expedition-woerter { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-wrap: wrap; gap: 6px 12px; font-size: 14px; }
+.expedition-woerter li.geschafft { color: #15803d; }
+.muenz-liste { list-style: none; padding: 0; margin: 8px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.muenz-liste li { display: flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 999px; background: #fef3c7; border: 1px solid #fcd34d; font-weight: 700; color: #78350f; font-size: 14px; }
+.hafen-zahlen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hafen-zahlen div { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; text-align: center; }
+.hafen-zahlen b { display: block; font-size: 24px; color: #1e293b; }
+.hafen-zahlen span { font-size: 12px; color: #64748b; }
 .hafen-punkte { display: inline-flex; gap: 3px; }
 .hafen-punkte i { width: 10px; height: 10px; border-radius: 50%; background: #e2e8f0; }
 .hafen-punkte i.voll { background: #f59e0b; }
@@ -585,6 +620,11 @@
      </table>
      <p class="taler-hinweis">Steigt ein Wort in eine höhere Box, ist es mehr wert. Fällt es zurück, sinkt der Wert wieder.</p>
     </details>
+    <div class="schaetze-bereich">
+     <h3>🏅 Schätze</h3>
+     <ul id="muenz-liste" class="muenz-liste"></ul>
+     <p id="muenz-leer" class="taler-hinweis">Noch keine Münze. Starte im Hafen eine Expedition zu einer Insel.</p>
+    </div>
     <p id="treasure-count" class="treasure-count" aria-live="polite"></p>
     <ul id="treasure-word-list" aria-label="Wörter in der Schatztruhe"></ul>
    </div>
@@ -799,7 +839,9 @@ const StorageModule = (() => {
       speicherReihenfolge: [],
       einstellungen: { tagesziel: 5, ton: true },
       tagesfortschritt: null,
-      protokoll: {}
+      protokoll: {},
+      expedition: null,   // laufende Expedition { etikett, muenze, gestartet, woerter: [ids], geschafft: [ids] }
+      muenzen: []         // verdiente Münzen [{ etikett, muenze, am }]
     };
   }
 
@@ -1750,6 +1792,105 @@ const TalerModule = (() => {
 })();
 
 // ============================================================================
+// MODUL 4b: EXPEDITIONEN (Münz-Challenges, F-06, F-16 bis F-18)
+// Eine Expedition führt zu einer Insel (= Etikett) und verlangt eine Anzahl Wörter.
+// Sind alle Wörter einmal richtig (ohne Tipp) geschrieben, gibt es die Münze.
+// Die Münzleiter wird der Reihe nach gespielt, es läuft höchstens eine Expedition.
+// ============================================================================
+const ExpeditionModule = (() => {
+  const MUENZEN = [
+    { key: 'bronze',  name: 'Bronze',  emoji: '🥉', woerter: 3,  stufe: 1, wert: 25,  pflichtD4: 0 },
+    { key: 'silber',  name: 'Silber',  emoji: '🥈', woerter: 5,  stufe: 1, wert: 50,  pflichtD4: 0 },
+    { key: 'gold',    name: 'Gold',    emoji: '🥇', woerter: 5,  stufe: 3, wert: 100, pflichtD4: 0 },
+    { key: 'diamant', name: 'Diamant', emoji: '💎', woerter: 15, stufe: 4, wert: 250, pflichtD4: 5 },
+    { key: 'atomic',  name: 'Atomic',  emoji: '☢️', woerter: 30, stufe: 4, wert: 500, pflichtD4: 10 }
+  ];
+  const muenze = key => MUENZEN.find(m => m.key === key);
+  const box = w => w.userdaten?.box ?? 0;
+
+  function stufe(word) {
+    const m = word.stammdaten?.schwierigkeitManuell;
+    const s = Number.isInteger(m) ? m : word.stammdaten?.schwierigkeit;
+    return Number.isInteger(s) && s >= 1 && s <= 4 ? s : 1;
+  }
+
+  // Inseln: Etikett → Wörter (nur Etiketten mit mindestens so vielen Wörtern wie Bronze verlangt)
+  function inseln(wordList) {
+    const map = new Map();
+    (wordList || []).forEach(w => (w.stammdaten?.tags || []).forEach(t => {
+      if (!map.has(t)) map.set(t, []);
+      map.get(t).push(w);
+    }));
+    return [...map.entries()].filter(([, ws]) => ws.length >= MUENZEN[0].woerter)
+      .sort((a, b) => a[0].localeCompare(b[0], 'de'));
+  }
+
+  // Wird eine Münze für diese Insel überhaupt angeboten? (F-16: Wortzahl und Pflicht schwerer Wörter)
+  function angeboten(inselWoerter, m) {
+    return inselWoerter.length >= m.woerter && inselWoerter.filter(w => stufe(w) === 4).length >= m.pflichtD4;
+  }
+
+  const mischen = liste => {
+    const a = liste.slice();
+    for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+    return a;
+  };
+
+  // Wortauswahl (F-16, F-17): zuerst Wörter ab der Stufe der Münze (zufällig), dann von oben nach unten
+  // mit leichteren auffüllen, innerhalb einer Stufe zufällig. Truhen-Wörter (B6) nur, wenn sonst Wörter fehlen.
+  function auswahl(inselWoerter, m) {
+    const pool = inselWoerter.filter(w => box(w) !== 6);
+    const gewaehlt = mischen(pool.filter(w => stufe(w) >= m.stufe)).slice(0, m.woerter);
+    for (let s = m.stufe - 1; s >= 1 && gewaehlt.length < m.woerter; s--) {
+      gewaehlt.push(...mischen(pool.filter(w => stufe(w) === s)).slice(0, m.woerter - gewaehlt.length));
+    }
+    if (gewaehlt.length < m.woerter) {
+      const truhe = mischen(inselWoerter.filter(w => box(w) === 6)).sort((a, b) => stufe(b) - stufe(a));
+      gewaehlt.push(...truhe.slice(0, m.woerter - gewaehlt.length));
+    }
+    return gewaehlt;
+  }
+
+  // Nächste Münze der Leiter für eine Insel: die erste noch nicht verdiente.
+  // Wird sie nicht angeboten, ist die Leiter für diese Insel (vorerst) zu Ende.
+  function naechste(insel, inselWoerter, verdient) {
+    const hat = new Set((verdient || []).filter(v => v.etikett === insel).map(v => v.muenze));
+    const m = MUENZEN.find(x => !hat.has(x.key));
+    if (!m) return { m: null, grund: 'alle' };
+    return angeboten(inselWoerter, m) ? { m, grund: '' } : { m, grund: 'zu wenig Wörter' };
+  }
+
+  function starten(insel, inselWoerter, m) {
+    const woerter = auswahl(inselWoerter, m);
+    return {
+      etikett: insel,
+      muenze: m.key,
+      gestartet: new Date().toISOString(),
+      woerter: woerter.map(w => String(w.id)),
+      // Truhen-Wörter zählen sofort als geschafft (F-17)
+      geschafft: woerter.filter(w => box(w) === 6).map(w => String(w.id))
+    };
+  }
+
+  // Noch offene Wörter einer Expedition, die heute dran sind (B0 immer, B1–B5 nach Leitner)
+  function faelligeWoerter(expedition, wordList) {
+    if (!expedition) return [];
+    const offen = new Set(expedition.woerter.filter(id => !expedition.geschafft.includes(id)));
+    return (wordList || []).filter(w => offen.has(String(w.id)) && box(w) < 6 && LeitnerModule.isDue(w));
+  }
+
+  function gehoertDazu(expedition, word) {
+    return !!expedition && expedition.woerter.includes(String(word.id)) && !expedition.geschafft.includes(String(word.id));
+  }
+
+  function wertDerMuenzen(verdient) {
+    return (verdient || []).reduce((summe, v) => summe + (muenze(v.muenze)?.wert || 0), 0);
+  }
+
+  return { MUENZEN, muenze, stufe, inseln, angeboten, naechste, starten, faelligeWoerter, gehoertDazu, wertDerMuenzen };
+})();
+
+// ============================================================================
 // MODUL 4b: WORT-IDS
 // Neue Wörter bekommen "w-" + die ersten 12 Zeichen von SHA-256 über das Wort ohne Artikel
 // (getrimmt, exakte Groß-/Kleinschreibung). Die id wird nur einmal beim Anlegen berechnet.
@@ -2481,7 +2622,7 @@ const UIController = (() => {
 
   // art: 'tagesziel' (Tagesziel erreicht), 'zwischenbilanz' (10 Karten seit der letzten Erfolgsmeldung)
   // oder 'streak' (neuer Rekord / Willkommen zurück). streakEreignis wird bei 'tagesziel' als Zusatzzeile gezeigt.
-  function showDailyGoalCelebration(art = 'tagesziel', streakEreignis = null) {
+  function showDailyGoalCelebration(art = 'tagesziel', streakEreignis = null, expedition = null) {
     const celebration = document.getElementById('daily-goal-celebration');
     const confetti = document.getElementById('celebration-confetti');
     const colors = ['#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6'];
@@ -2507,6 +2648,11 @@ const UIController = (() => {
     }
     const streakMeldung = streakText(streakEreignis);
     if (art === 'streak' && streakMeldung) ({ titel, text } = streakMeldung);
+    if (art === 'expedition' && expedition) {
+      const m = ExpeditionModule.muenze(expedition.muenze);
+      titel = `${m.emoji} ${m.name}-Münze erbeutet!`;
+      text = `Deine Expedition zur ${expedition.etikett}-Insel ist geschafft. Die Münze liegt jetzt in deiner Schatztruhe und ist ${m.wert} Taler wert.`;
+    }
     document.getElementById('celebration-title').textContent = titel;
     document.getElementById('celebration-text').textContent = text;
     // Taler: Veränderung seit der letzten Erfolgsmeldung (heute) und neuer Stand
@@ -2740,6 +2886,11 @@ const UIController = (() => {
   }
 
   function pickNextWordIndex() {
+    // Laufende Expedition: ihre fälligen Wörter kommen beim Entdecken (Filter „Alle“) zuerst dran
+    if (state.selectedBoxFilter === 'all') {
+      const faellig = ExpeditionModule.faelligeWoerter(StorageModule.getProfilDaten('expedition'), state.words);
+      if (faellig.length) return state.words.indexOf(faellig[Math.floor(Math.random() * faellig.length)]);
+    }
     if (state.selectedBoxFilter !== 'intensiv') {
       return LeitnerModule.pickNextIndex(state.words, state.selectedBoxFilter);
     }
@@ -2964,7 +3115,10 @@ const UIController = (() => {
     const current = state.words[state.currentWordIndex];
     const currentBox = current.userdaten?.box ?? 0;
     updateExampleSentence(current);
-    document.getElementById('box-info').innerText = LeitnerModule.getBoxLabel(currentBox);
+    const laufendeExpedition = StorageModule.getProfilDaten('expedition');
+    document.getElementById('box-info').innerText = ExpeditionModule.gehoertDazu(laufendeExpedition, state.words[state.currentWordIndex])
+      ? `🏝️ Expedition ${laufendeExpedition.etikett}-Insel`
+      : LeitnerModule.getBoxLabel(currentBox);
     document.getElementById('word-emoji').innerText = current.stammdaten?.emoji || EmojiModule.getForWord(current.stammdaten.wort);
     document.getElementById('digital-feedback').style.display = 'none';
     document.getElementById('digital-next-area').style.display = 'none';
@@ -3266,19 +3420,36 @@ function revealWord() {
         state.intensiveRoundReviewedIds.add(answeredWord.id);
         state.lastIntensiveWordId = answeredWord.id;
       }
+      const expedition = StorageModule.getProfilDaten('expedition');
+      const imExpedition = !inIntensiveFilter && ExpeditionModule.gehoertDazu(expedition, answeredWord);
+      const boxVorher = answeredWord.userdaten?.box ?? 0;
       LeitnerModule.evaluateAnswer(answeredWord, isCorrect, state.words, skipPromotion, inIntensiveFilter);
+      let expeditionGeschafft = null;
+      if (imExpedition && isCorrect && !state.helpUsed) {
+        // Wort aus dem Speicher auf Expedition richtig: direkt entdeckt und geborgen (B0 → B2, F-06)
+        if (boxVorher === 0) answeredWord.userdaten.box = 2;
+        const neu = { ...expedition, geschafft: [...expedition.geschafft, String(answeredWord.id)] };
+        if (neu.woerter.every(id => neu.geschafft.includes(id))) {
+          expeditionGeschafft = neu;
+          const muenzen = [...(StorageModule.getProfilDaten('muenzen') || []), { etikett: neu.etikett, muenze: neu.muenze, am: new Date().toISOString() }];
+          StorageModule.setProfilDaten({ expedition: null, muenzen });
+        } else {
+          StorageModule.setProfilDaten({ expedition: neu });
+        }
+      }
       await saveAndRefresh();
       // Tagesziel erreicht oder 10 Karten seit der letzten Erfolgsmeldung:
       // nächste Karte still vorbereiten, Erfolgsmeldung zeigen und auf die Entscheidung warten
       // Streak-Ereignis (neuer Rekord / Willkommen zurück) bei der ersten Karte des Tages
-      const meldung = dailyProgress.completedNow ? 'tagesziel'
+      const meldung = expeditionGeschafft ? 'expedition'
+        : dailyProgress.completedNow ? 'tagesziel'
         : dailyProgress.streak ? 'streak'
         : dailyProgress.zwischenbilanz ? 'zwischenbilanz' : null;
       updateStreakUI();
       nextWord(!meldung);
       if (meldung) {
         AudioModule.playDailyGoalSuccess();
-        showDailyGoalCelebration(meldung, dailyProgress.streak);
+        showDailyGoalCelebration(meldung, dailyProgress.streak, expeditionGeschafft);
       }
     } finally {
       state.answerInProgress = false;
@@ -3432,7 +3603,9 @@ function revealWord() {
       speicherReihenfolge: state.words.filter(w => (w.userdaten?.box ?? 0) === 0).map(w => w.id),
       einstellungen: StorageModule.getProfilDaten('einstellungen'),
       tagesfortschritt: StorageModule.getProfilDaten('tagesfortschritt'),
-      protokoll: StorageModule.getProfilDaten('protokoll') || {}
+      protokoll: StorageModule.getProfilDaten('protokoll') || {},
+      expedition: StorageModule.getProfilDaten('expedition') || null,
+      muenzen: StorageModule.getProfilDaten('muenzen') || []
     }, `Lernwoerter-Lernstand-${dateiName(profil?.name)}-${heuteText()}.json`);
   }
 
@@ -3655,7 +3828,9 @@ function revealWord() {
       };
     });
     const einstellungen = { ...(StorageModule.getProfilDaten('einstellungen') || {}), ...(daten.einstellungen && typeof daten.einstellungen === 'object' ? daten.einstellungen : {}) };
-    const felder = { einstellungen, tagesfortschritt: daten.tagesfortschritt || null, protokoll: daten.protokoll && typeof daten.protokoll === 'object' ? daten.protokoll : {} };
+    const felder = { einstellungen, tagesfortschritt: daten.tagesfortschritt || null, protokoll: daten.protokoll && typeof daten.protokoll === 'object' ? daten.protokoll : {},
+      expedition: daten.expedition && Array.isArray(daten.expedition.woerter) ? daten.expedition : null,
+      muenzen: Array.isArray(daten.muenzen) ? daten.muenzen : [] };
     if (!serverMode) felder.lernstand = lernstand; // ruhende Einträge aus der Datei bleiben erhalten
     StorageModule.setProfilDaten(felder);
     const words = StorageModule.zusammenstecken(
@@ -3834,56 +4009,108 @@ function revealWord() {
     const aktiv = state.words.filter(w => box(w) === 1).sort(sortiereAlpha);
     const laufend = state.words.filter(w => box(w) >= 2 && box(w) <= 5);
     const wartend = state.words.filter(w => box(w) === 0); // in Eltern-Reihenfolge
-    const frei = Math.max(0, LeitnerModule.MAX_BOX_ONE_WORDS - aktiv.length);
     const teile = [];
 
-    // Aktive Aufträge: fünf Schiffe (B1–B5), jedes aufklappbar
-    const naechstText = tage => tage === 0 ? 'heute dran' : tage === 1 ? 'morgen' : `in ${tage} Tagen`;
-    const unterwegs = aktiv.length + laufend.length;
-    const schiffe = [1, 2, 3, 4, 5].map(nr => {
-      const ws = state.words.filter(w => box(w) === nr)
-        .map(w => ({ w, tage: nr === 1 ? 0 : LeitnerModule.tageBisFaellig(w) }))
-        .sort((a, b) => a.tage - b.tage || sortiereAlpha(a.w, b.w));
-      const heute = ws.filter(x => x.tage === 0).length;
-      const punkte = [1, 2, 3, 4, 5].map(i => `<i class="${i <= nr - 1 ? 'voll' : ''}"></i>`).join('');
-      const zahl = nr === 1 ? `${ws.length} von ${LeitnerModule.MAX_BOX_ONE_WORDS} Plätzen` : `${ws.length} ${ws.length === 1 ? 'Wort' : 'Wörter'}`;
-      const heuteText = nr > 1 && heute ? ` <span class="hafen-naechst heute">${heute} heute dran</span>` : '';
-      const liste = ws.length
-        ? `<ul class="hafen-liste">${ws.map(({ w, tage }) => `<li class="hafen-zeile">${hafenWortHtml(w)}${nr > 1 ? `<span class="hafen-naechst${tage === 0 ? ' heute' : ''}">${naechstText(tage)}</span>` : ''}</li>`).join('')}</ul>`
-        : `<p class="hafen-hinweis">${nr === 1 ? 'Gerade kein Auftrag an Bord. Nimm unten einen wartenden Auftrag an.' : 'Dieses Schiff ist gerade leer.'}</p>`;
-      return `<details class="hafen-insel hafen-schiff"><summary>⛵ Schiff ${nr} <span class="hafen-punkte" aria-label="${nr - 1} von 5 Schritten">${punkte}</span> <span class="hafen-zahl">${zahl}</span>${heuteText}</summary>${liste}</details>`;
-    }).join('');
-    teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-aktiv-titel">
-      <h3 id="hafen-aktiv-titel">🧭 Aktive Aufträge <span class="hafen-zahl">${unterwegs}</span></h3>
-      <p class="hafen-hinweis">Deine Wörter sind auf fünf Schiffen unterwegs. Mit jedem richtigen Wort fährt es ein Schiff weiter, nach Schiff 5 liegt es als Schatz in deiner Schatztruhe. Tippe ein Schiff an, um seine Wörter zu sehen.</p>
-      ${schiffe}
+    // Schatzkarte: die gerade entdeckten Wörter (B1, höchstens 15) als Pergament
+    const karte = aktiv.length
+      ? `<ul class="schatzkarte-liste">${aktiv.map(w => `<li>${hafenWortHtml(w)}</li>`).join('')}</ul>`
+      : '<p class="schatzkarte-leer">Noch leer. Nimm unten einen wartenden Auftrag an.</p>';
+    teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-karte-titel">
+      <div class="schatzkarte">
+        <h3 id="hafen-karte-titel">📜 Deine Schatzkarte</h3>
+        <p class="schatzkarte-hinweis">Diese Wörter hast du gerade entdeckt. ${aktiv.length} von ${LeitnerModule.MAX_BOX_ONE_WORDS} Plätzen</p>
+        ${karte}
+      </div>
     </section>`);
 
-    // Wartende Aufträge: Hafenmeister zuerst, dann nach Inseln
+    // Unterwegs (B2–B5): nur Zahlen, keine Wortlisten
+    const heuteZurueck = laufend.filter(w => LeitnerModule.tageBisFaellig(w) === 0).length;
+    const kurzVorZiel = laufend.filter(w => box(w) === 5).length;
+    teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-unterwegs-titel">
+      <h3 id="hafen-unterwegs-titel">⛵ Unterwegs</h3>
+      ${laufend.length ? `<div class="hafen-zahlen">
+        <div><b>${laufend.length}</b><span>${laufend.length === 1 ? 'Schiff' : 'Schiffe'} unterwegs</span></div>
+        <div><b>${heuteZurueck}</b><span>kommen heute zurück</span></div>
+        <div><b>${kurzVorZiel}</b><span>kurz vor dem Ziel</span></div>
+      </div>` : '<p class="hafen-hinweis">Noch kein Schiff unterwegs. Sobald du ein Wort von der Schatzkarte richtig schreibst, läuft sein Schiff aus.</p>'}
+    </section>`);
+
+    // Expeditionen: Inseln (Etiketten) mit ihrer Münzleiter, der Reihe nach
+    const expedition = StorageModule.getProfilDaten('expedition');
+    const verdient = StorageModule.getProfilDaten('muenzen') || [];
+    const inselListe = ExpeditionModule.inseln(state.words);
+    let laufendHtml = '';
+    if (expedition) {
+      const m = ExpeditionModule.muenze(expedition.muenze);
+      const nachId = new Map(state.words.map(w => [String(w.id), w]));
+      const fertig = expedition.geschafft.length, gesamt = expedition.woerter.length;
+      const heute = ExpeditionModule.faelligeWoerter(expedition, state.words).length;
+      laufendHtml = `<div class="expedition-laufend">
+        <p class="expedition-titel">🏝️ Expedition zur ${escapeHtml(expedition.etikett)}-Insel <span class="expedition-muenze">${m.emoji} ${m.name}</span></p>
+        <div class="expedition-balken" role="progressbar" aria-valuemin="0" aria-valuemax="${gesamt}" aria-valuenow="${fertig}"><span style="width:${Math.round(100 * fertig / gesamt)}%"></span></div>
+        <p class="hafen-hinweis">${fertig} von ${gesamt} Wörtern geschafft · ${heute ? `${heute} heute dran – los geht's beim Entdecken!` : 'Heute ist kein Wort mehr dran.'}</p>
+        <ul class="expedition-woerter">${expedition.woerter.map(id => {
+          const w = nachId.get(id); if (!w) return '';
+          return `<li class="${expedition.geschafft.includes(id) ? 'geschafft' : ''}">${expedition.geschafft.includes(id) ? '✅' : '⬜'} ${escapeHtml(w.stammdaten.wort)}</li>`;
+        }).join('')}</ul>
+        <button class="btn btn-secondary" type="button" onclick="UIController.expeditionAbbrechen()">Expedition abbrechen</button>
+      </div>`;
+    }
+    const inselZeilen = inselListe.map(([insel, ws]) => {
+      const { m: naechsteM, grund } = ExpeditionModule.naechste(insel, ws, verdient);
+      const hat = new Set(verdient.filter(v => v.etikett === insel).map(v => v.muenze));
+      const leiter = ExpeditionModule.MUENZEN.map(m => {
+        if (hat.has(m.key)) return `<span class="leiter-stufe verdient" title="${m.name}: verdient">${m.emoji}</span>`;
+        if (naechsteM && m.key === naechsteM.key && !grund) {
+          const aktiv = expedition && expedition.etikett === insel && expedition.muenze === m.key;
+          return aktiv
+            ? `<span class="leiter-stufe laeuft" title="${m.name}: Expedition läuft">${m.emoji}</span>`
+            : `<button class="leiter-stufe naechste" type="button" ${expedition ? 'disabled' : ''} onclick="UIController.expeditionStarten(${JSON.stringify(insel).replace(/"/g, '&quot;')})" aria-label="${escapeHtml(`${m.name}-Expedition zur ${insel}-Insel starten`)}">${m.emoji}<small>${m.name}</small></button>`;
+        }
+        return `<span class="leiter-stufe gesperrt" title="${m.name}: ${ExpeditionModule.angeboten(ws, m) ? 'erst die Münze davor holen' : 'zu wenig Wörter'}">${m.emoji}</span>`;
+      }).join('');
+      return `<li class="insel-zeile"><span class="insel-name">🏝️ ${escapeHtml(insel)}-Insel</span><span class="insel-leiter">${leiter}</span></li>`;
+    }).join('');
+    teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-expedition-titel">
+      <h3 id="hafen-expedition-titel">🏝️ Expeditionen</h3>
+      <p class="hafen-hinweis">${expedition ? 'Erst wenn diese Expedition geschafft ist, kannst du eine neue starten.' : 'Fahr zu einer Insel, um dort neue Wörter zu entdecken. Schaffst du alle Wörter, bekommst du eine Münze für deine Schatztruhe.'}</p>
+      ${laufendHtml}
+      ${inselZeilen ? `<ul class="insel-liste">${inselZeilen}</ul>` : '<p class="hafen-hinweis">Noch keine Insel mit genug Wörtern.</p>'}
+    </section>`);
+
+    // Wartende Aufträge: nur Zahl und die nächsten Aufträge des Hafenmeisters
     const meister = wartend.slice(0, HAFENMEISTER_AUFTRAEGE);
-    const meisterIds = new Set(meister.map(w => String(w.id)));
-    const knopf = w => frei > 0
-      ? `<button class="btn btn-primary" type="button" onclick="UIController.hafenAuftragAnnehmen(${JSON.stringify(String(w.id)).replace(/"/g, '&quot;')})" aria-label="${escapeHtml(`Auftrag „${w.stammdaten.wort}“ annehmen`)}">Annehmen</button>`
-      : '';
-    const zeile = (w, istMeister) => `<li class="hafen-warten${istMeister ? ' meister' : ''}">${hafenWortHtml(w)}${knopf(w)}</li>`;
-    const inseln = new Map();
-    wartend.filter(w => !meisterIds.has(String(w.id))).forEach(w => {
-      const tags = (w.stammdaten.tags || []).length ? w.stammdaten.tags : [OHNE_INSEL];
-      tags.forEach(tag => { if (!inseln.has(tag)) inseln.set(tag, []); inseln.get(tag).push(w); });
-    });
-    const inselListe = [...inseln.entries()].sort((a, b) => (a[0] === OHNE_INSEL) - (b[0] === OHNE_INSEL) || a[0].localeCompare(b[0], 'de'));
     teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-warten-titel">
       <h3 id="hafen-warten-titel">📦 Wartende Aufträge <span class="hafen-zahl">${wartend.length}</span></h3>
-      <p class="hafen-hinweis">${frei > 0
-        ? `${frei === 1 ? 'Ein Platz ist' : `${frei} Plätze sind`} frei. Nimm einen Auftrag an, oder beim Entdecken rückt automatisch der nächste Auftrag des Hafenmeisters nach.`
-        : 'Alle Plätze sind belegt. Sobald ein aktiver Auftrag weiterkommt, wird ein Platz frei.'}</p>
-      ${meister.length ? `<p class="hafen-anker">⚓ Aufträge des Hafenmeisters</p><ul class="hafen-liste">${meister.map(w => zeile(w, true)).join('')}</ul>` : ''}
-      ${inselListe.map(([insel, ws]) => `<details class="hafen-insel"><summary>🏝️ ${escapeHtml(insel === OHNE_INSEL ? insel : insel + '-Insel')} <span class="hafen-zahl">${ws.length}</span></summary>
-        <ul class="hafen-liste">${ws.slice().sort(sortiereAlpha).map(w => zeile(w, false)).join('')}</ul></details>`).join('')}
-      ${wartend.length ? '' : '<p class="hafen-hinweis">Keine wartenden Aufträge.</p>'}
+      ${meister.length ? `<p class="hafen-hinweis">Als Nächstes vom Hafenmeister: ${meister.map(w => escapeHtml(w.stammdaten.wort)).join(', ')}</p>`
+        : '<p class="hafen-hinweis">Keine wartenden Aufträge.</p>'}
     </section>`);
 
     document.getElementById('hafen-inhalt').innerHTML = teile.join('');
+  }
+
+  // Expedition zur nächsten Münze einer Insel starten (eine zur Zeit, Leiter der Reihe nach)
+  async function expeditionStarten(insel) {
+    if (serverMode) { alert('Expeditionen gibt es nur im Lokal-Modus mit Profilen.'); return; }
+    if (StorageModule.getProfilDaten('expedition')) return;
+    const ws = state.words.filter(w => (w.stammdaten?.tags || []).includes(insel));
+    const { m, grund } = ExpeditionModule.naechste(insel, ws, StorageModule.getProfilDaten('muenzen') || []);
+    if (!m || grund) return;
+    if (!confirm(`Expedition zur ${insel}-Insel starten?\n\nZiel: ${m.emoji} ${m.name}-Münze. Dafür musst du ${m.woerter} Wörter richtig schreiben.`)) return;
+    if (!StorageModule.setProfilDaten({ expedition: ExpeditionModule.starten(insel, ws, m) })) {
+      alert('Die Expedition konnte nicht gespeichert werden.');
+    }
+    renderHafen();
+    nextWord(false);
+  }
+
+  function expeditionAbbrechen() {
+    const e = StorageModule.getProfilDaten('expedition');
+    if (!e) return;
+    if (!confirm(`Expedition zur ${e.etikett}-Insel wirklich abbrechen? Der Fortschritt geht verloren. Deine Wörter behalten ihren Stand.`)) return;
+    StorageModule.setProfilDaten({ expedition: null });
+    renderHafen();
+    nextWord(false);
   }
 
   // Kind nimmt einen wartenden Auftrag an: Wort wandert vom Wörterspeicher in Box 1
@@ -3908,6 +4135,13 @@ function revealWord() {
     const { gesamt, jeBox } = TalerModule.berechne(state.words);
     const zahl = n => n.toLocaleString('de-DE');
     document.getElementById('taler-total').textContent = zahl(gesamt);
+    // Münzen aus Expeditionen: werden nie weggenommen (F-12)
+    const muenzen = StorageModule.getProfilDaten('muenzen') || [];
+    document.getElementById('muenz-liste').innerHTML = muenzen.map(v => {
+      const m = ExpeditionModule.muenze(v.muenze);
+      return m ? `<li title="${m.wert} Taler wert">${m.emoji} ${m.name} · ${escapeHtml(v.etikett)}-Insel</li>` : '';
+    }).join('');
+    document.getElementById('muenz-leer').hidden = muenzen.length > 0;
     document.getElementById('taler-tabelle').innerHTML = jeBox.map(({ box, anzahl, jeWort, taler }) =>
       `<tr${anzahl === 0 ? ' class="leer"' : ''}><td${anzahl === 0 ? ' class="leer"' : ''}>${box === 6 ? 'Schatztruhe' : `Box ${box}`}</td>`
       + `<td${anzahl === 0 ? ' class="leer"' : ''}>${zahl(anzahl)}</td><td${anzahl === 0 ? ' class="leer"' : ''}>× ${zahl(jeWort)}</td>`
@@ -4172,6 +4406,8 @@ function revealWord() {
     setWordGroupsCollapsed,
     exportWortliste,
     exportLernstand,
+    expeditionStarten,
+    expeditionAbbrechen,
     exportKomplett,
     importWortlisteDatei,
     importLernstandDatei,
