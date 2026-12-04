@@ -243,6 +243,9 @@
  .modal-box { width: 100%; max-width: 440px; padding: 22px; border: 1px solid #e2e8f0; border-radius: 26px; background: white; box-shadow: 0 20px 50px rgba(15,23,42,.2); }
  .modal-box h3 { margin: 0 0 12px; color: #1e293b; font-size: 18px; font-weight: 800; }
  .modal-option { display: flex; align-items: flex-start; gap: 10px; margin: 12px 0; cursor: pointer; }
+ .streak-chip { display: inline-flex; align-items: center; gap: 4px; margin: 4px 0 0 6px; padding: 3px 9px; border: 1px solid #fed7aa; border-radius: 999px; background: #fff7ed; color: #9a3412; font-size: 11px; font-weight: 800; line-height: 1.25; vertical-align: top; }
+ .streak-chip.heute-offen { opacity: .6; }
+ .streak-chip[hidden] { display: none; }
  .profile-chip { display: inline-flex; align-items: center; gap: 5px; margin: 4px 0 0 6px; padding: 3px 9px 3px 6px; border: 1px solid #c7d2fe; border-radius: 999px; background: #eef2ff; color: #3730a3; font-size: 11px; font-weight: 800; line-height: 1.25; cursor: pointer; vertical-align: top; }
  .profile-chip:focus-visible, .profile-pick:focus-visible, .avatar-choice:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
  .profile-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
@@ -347,7 +350,7 @@
     <img class="brand-icon" src="./Momo_Maus.png" alt="Momo, das Logo der Lernwörter-App">
     <div class="brand-copy">
      <h1>Lernwörter-App</h1>
-     <span id="connection-status" class="status-badge status-local">Verbindung wird geprüft...</span><button class="profile-chip" id="profile-chip" type="button" hidden onclick="UIController.openProfileDialog('verwalten')" aria-label="Aktives Profil, Profile verwalten"><span id="profile-chip-avatar" aria-hidden="true"></span><span id="profile-chip-name"></span></button>
+     <span id="connection-status" class="status-badge status-local">Verbindung wird geprüft...</span><button class="profile-chip" id="profile-chip" type="button" hidden onclick="UIController.openProfileDialog('verwalten')" aria-label="Aktives Profil, Profile verwalten"><span id="profile-chip-avatar" aria-hidden="true"></span><span id="profile-chip-name"></span></button><span class="streak-chip" id="streak-chip" hidden></span>
     </div>
    </div>
   </header>
@@ -429,6 +432,7 @@
      <h2 id="celebration-title">Geschafft!</h2>
      <p id="celebration-text">Herzlichen Glückwunsch, du hast deine tägliche Lerneinheit absolviert</p>
      <p id="celebration-result" class="celebration-result" hidden></p>
+     <p id="celebration-streak" class="celebration-result" hidden></p>
      <div class="celebration-sparkles" aria-hidden="true">🎉 ⭐ 🎉</div>
      <div class="celebration-actions">
       <button class="btn btn-secondary" type="button" id="celebration-finish-btn" onclick="UIController.finishForToday()">Für heute fertig</button>
@@ -519,6 +523,7 @@
       <div class="setting-copy">
        <label class="setting-label" for="daily-goal-input">Tägliche Lerneinheit (Karten)</label>
        <p id="daily-goal-progress" class="setting-description" aria-live="polite"></p>
+       <p id="streak-info" class="setting-description"></p>
       </div>
       <input class="setting-number-input" id="daily-goal-input" type="number" min="1" step="1" value="5" onchange="UIController.setDailyGoal(this.value)">
      </div>
@@ -1784,6 +1789,86 @@ const AudioModule = (() => {
   return { load, playSuccess, playDailyGoalSuccess, playError, toggle, isEnabled: () => enabled };
 })();
 
+// ============================================================================
+// MODUL 6b: STREAK (Tage am Stück)
+// Wird nur aus dem Tagesprotokoll des Profils berechnet ({ "JJJJ-MM-TT": { beantwortet, falsch } }),
+// es wird nichts zusätzlich gespeichert.
+// - Ein Tag zählt, wenn mindestens 1 Karte beantwortet wurde.
+// - Joker: Pro Kalenderwoche (Mo–So) überbrückt ein verpasster Tag den Streak automatisch.
+//   Der Joker-Tag selbst zählt nicht mit.
+// - Heute zählt erst ab der ersten Karte, bricht den Streak aber vorher auch nicht ab.
+// ============================================================================
+const StreakModule = (() => {
+  const JOKER_PRO_WOCHE = 1;
+  const REKORD_MELDUNG_AB = 3;      // "Neuer Rekord" erst ab so vielen Tagen
+  const COMEBACK_AB_PAUSENTAGEN = 2; // "Schön, dass du wieder da bist" erst nach so vielen Tagen Pause
+
+  const alsDatum = text => { const [j, m, t] = text.split('-').map(Number); return new Date(j, m - 1, t); };
+  const alsText = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  const plusTage = (d, n) => new Date(d.getFullYear(), d.getMonth(), d.getDate() + n);
+  const wochenStart = d => alsText(plusTage(d, -((d.getDay() + 6) % 7))); // Montag der Woche
+
+  // Geht vom ersten Übungstag bis heute durch und sammelt die Serien
+  function berechne(protokoll, heute) {
+    const aktiv = new Set(Object.keys(protokoll || {}).filter(tag => (protokoll[tag]?.beantwortet || 0) > 0 && tag <= heute));
+    const ergebnis = { aktuell: 0, rekord: 0, besteFruehere: 0, jokerDieseWoche: 0, jokerFrei: true, pausentage: 0, heuteGeuebt: aktiv.has(heute) };
+    if (aktiv.size === 0) return ergebnis;
+    const jokerWochen = new Map();
+    const heuteDatum = alsDatum(heute);
+    let laenge = 0;
+    let letzterAktiv = null;
+    let jokerInDieserLuecke = []; // Wochen, deren Joker in der aktuellen Lücke eingesetzt wurden
+    for (let d = alsDatum([...aktiv].sort()[0]); d <= heuteDatum; d = plusTage(d, 1)) {
+      const tag = alsText(d);
+      if (aktiv.has(tag)) {
+        laenge++;
+        letzterAktiv = d;
+        jokerInDieserLuecke = [];
+        continue;
+      }
+      if (tag === heute) break; // heute noch nicht geübt: Streak läuft weiter
+      const woche = wochenStart(d);
+      if (laenge > 0 && (jokerWochen.get(woche) || 0) < JOKER_PRO_WOCHE) {
+        jokerWochen.set(woche, (jokerWochen.get(woche) || 0) + 1);
+        jokerInDieserLuecke.push(woche);
+        continue; // Joker überbrückt den Tag
+      }
+      // Streak reißt: Joker, die in dieser Lücke eingesetzt wurden, haben nichts gerettet → zurückgeben
+      jokerInDieserLuecke.forEach(w => jokerWochen.set(w, jokerWochen.get(w) - 1));
+      jokerInDieserLuecke = [];
+      if (laenge > 0) ergebnis.besteFruehere = Math.max(ergebnis.besteFruehere, laenge);
+      laenge = 0;
+    }
+    ergebnis.aktuell = laenge;
+    // Verpasste Tage zwischen dem letzten Übungstag und heute (heute selbst zählt nicht)
+    if (letzterAktiv && !aktiv.has(heute)) ergebnis.pausentage = Math.round((heuteDatum - letzterAktiv) / 86400000) - 1;
+    ergebnis.rekord = Math.max(ergebnis.besteFruehere, laenge);
+    ergebnis.jokerDieseWoche = jokerWochen.get(wochenStart(heuteDatum)) || 0;
+    ergebnis.jokerFrei = ergebnis.jokerDieseWoche < JOKER_PRO_WOCHE;
+    return ergebnis;
+  }
+
+  // Nach der ersten Karte des Tages: gibt es etwas zu feiern?
+  // vorher = Protokoll ohne die heutige Karte, nachher = mit ihr
+  function ereignis(protokollVorher, protokollNachher, heute) {
+    const vorher = berechne(protokollVorher, heute);
+    const nachher = berechne(protokollNachher, heute);
+    if (vorher.heuteGeuebt || !nachher.heuteGeuebt) return null; // nur bei der ersten Karte des Tages
+    // Neuer Rekord: genau an dem Tag, an dem die laufende Serie die beste frühere übertrifft
+    if (nachher.besteFruehere > 0 && nachher.aktuell === nachher.besteFruehere + 1 && nachher.aktuell >= REKORD_MELDUNG_AB) {
+      return { art: 'rekord', tage: nachher.aktuell };
+    }
+    // Wiederaufnahme nach einer Pause (Streak war gerissen, es gab schon früher Übungstage)
+    const fruehereTage = Object.keys(protokollVorher || {}).some(tag => tag < heute && (protokollVorher[tag]?.beantwortet || 0) > 0);
+    if (fruehereTage && nachher.aktuell === 1 && vorher.pausentage >= COMEBACK_AB_PAUSENTAGEN) {
+      return { art: 'comeback', pausentage: vorher.pausentage };
+    }
+    return null;
+  }
+
+  return { berechne, ereignis, JOKER_PRO_WOCHE };
+})();
+
 const DailyLearningModule = (() => {
   const DEFAULT_GOAL = 5;
   // Spätestens nach so vielen Karten kommt wieder eine Erfolgsmeldung (Zwischenbilanz)
@@ -1878,14 +1963,21 @@ const DailyLearningModule = (() => {
     const zwischenbilanz = !completedNow && progress.count - progress.letzteMeldungBei >= ZWISCHENBILANZ_NACH;
     if (completedNow || zwischenbilanz) progress.letzteMeldungBei = progress.count;
     // Tagesprotokoll: pro Tag (lokale Zeit) beantwortete und falsche Karten
-    const protokoll = { ...(StorageModule.getProfilDaten('protokoll') || {}) };
+    const protokollVorher = StorageModule.getProfilDaten('protokoll') || {};
+    const protokoll = { ...protokollVorher };
     const heute = protokoll[progress.date] || { beantwortet: 0, falsch: 0 };
     protokoll[progress.date] = { beantwortet: heute.beantwortet + 1, falsch: heute.falsch + (isCorrect ? 0 : 1) };
     StorageModule.setProfilDaten({ protokoll });
-    return { saved: persist(), completedNow, zwischenbilanz };
+    // Streak: Bei der ersten Karte des Tages kann es einen neuen Rekord oder ein Willkommen geben
+    const streak = StreakModule.ereignis(protokollVorher, protokoll, progress.date);
+    return { saved: persist(), completedNow, zwischenbilanz, streak };
   }
 
-  return { load, getStatus, setGoal, recordCard, getLocalDate };
+  function getStreak() {
+    return StreakModule.berechne(StorageModule.getProfilDaten('protokoll') || {}, getLocalDate());
+  }
+
+  return { load, getStatus, setGoal, recordCard, getLocalDate, getStreak };
 })();
 
 const UIController = (() => {
@@ -2222,10 +2314,38 @@ const UIController = (() => {
     if (goalInput && document.activeElement !== goalInput) goalInput.value = String(status.goal);
     const progressText = document.getElementById('daily-goal-progress');
     if (progressText) progressText.textContent = `Heute: ${status.count} von ${status.goal} beantworteten Karten`;
+    updateStreakUI();
   }
 
-  // art: 'tagesziel' (Tagesziel erreicht) oder 'zwischenbilanz' (10 Karten seit der letzten Erfolgsmeldung)
-  function showDailyGoalCelebration(art = 'tagesziel') {
+  // Streak in der Kopfzeile (🔥 5) und in den Settings (mit Rekord und Joker)
+  function updateStreakUI() {
+    const streak = DailyLearningModule.getStreak();
+    const chip = document.getElementById('streak-chip');
+    chip.hidden = streak.aktuell === 0;
+    chip.classList.toggle('heute-offen', !streak.heuteGeuebt);
+    chip.textContent = `🔥 ${streak.aktuell}`;
+    const titel = `${streak.aktuell} ${streak.aktuell === 1 ? 'Tag' : 'Tage'} am Stück geübt · Rekord: ${streak.rekord}`
+      + (streak.heuteGeuebt ? '' : ' · Heute noch eine Karte üben, dann geht es weiter!');
+    chip.title = titel;
+    chip.setAttribute('aria-label', titel);
+    const info = document.getElementById('streak-info');
+    if (info) {
+      info.textContent = `🔥 Streak: ${streak.aktuell} ${streak.aktuell === 1 ? 'Tag' : 'Tage'} · 🏆 Rekord: ${streak.rekord} · `
+        + `🃏 Joker diese Woche: ${streak.jokerFrei ? 'noch frei' : 'schon eingesetzt'}`;
+    }
+  }
+
+  // Text für ein Streak-Ereignis ({ art: 'rekord', tage } oder { art: 'comeback' })
+  function streakText(ereignis) {
+    if (!ereignis) return null;
+    return ereignis.art === 'rekord'
+      ? { titel: 'Neuer Rekord! 🏆', text: `${ereignis.tage} Tage am Stück geübt. So lange wie noch nie!` }
+      : { titel: 'Schön, dass du wieder da bist! 🎉', text: 'Heute beginnt dein neuer Streak. 🔥' };
+  }
+
+  // art: 'tagesziel' (Tagesziel erreicht), 'zwischenbilanz' (10 Karten seit der letzten Erfolgsmeldung)
+  // oder 'streak' (neuer Rekord / Willkommen zurück). streakEreignis wird bei 'tagesziel' als Zusatzzeile gezeigt.
+  function showDailyGoalCelebration(art = 'tagesziel', streakEreignis = null) {
     const celebration = document.getElementById('daily-goal-celebration');
     const confetti = document.getElementById('celebration-confetti');
     const colors = ['#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6'];
@@ -2249,13 +2369,23 @@ const UIController = (() => {
         ? `Schon ${count} Karten geschafft. Noch ${goal - count} bis zu deinem Tagesziel.`
         : `Schon ${count} Karten heute. Das ist mehr als dein Tagesziel von ${goal}!`;
     }
+    const streakMeldung = streakText(streakEreignis);
+    if (art === 'streak' && streakMeldung) ({ titel, text } = streakMeldung);
     document.getElementById('celebration-title').textContent = titel;
     document.getElementById('celebration-text').textContent = text;
+    // Zusatzzeile: Streak-Ereignis (wenn es mit dem Tagesziel zusammenfällt), sonst der laufende Streak
+    const streakZeile = document.getElementById('celebration-streak');
+    const laufend = DailyLearningModule.getStreak().aktuell;
+    streakZeile.textContent = art !== 'streak' && streakMeldung
+      ? `${streakMeldung.titel} ${streakMeldung.text}`
+      : laufend >= 2 ? `🔥 ${laufend} Tage am Stück` : '';
+    streakZeile.hidden = !streakZeile.textContent;
     // Klein darunter: wie viele Wörter heute richtig und falsch waren
     const result = document.getElementById('celebration-result');
     result.textContent = `Heute: ✅ ${correct} richtig · ✏️ ${wrong} falsch`;
-    result.hidden = correct + wrong === 0;
-    document.getElementById('celebration-finish-btn').hidden = false;
+    result.hidden = correct + wrong === 0 || art === 'streak';
+    // Nach der ersten Karte des Tages passt "Für heute fertig" nicht
+    document.getElementById('celebration-finish-btn').hidden = art === 'streak';
     document.getElementById('celebration-close-btn').hidden = true;
     const continueButton = document.getElementById('celebration-continue-btn');
     continueButton.textContent = 'Weiterlernen';
@@ -2970,11 +3100,15 @@ function revealWord() {
       await saveAndRefresh();
       // Tagesziel erreicht oder 10 Karten seit der letzten Erfolgsmeldung:
       // nächste Karte still vorbereiten, Erfolgsmeldung zeigen und auf die Entscheidung warten
-      const meldung = dailyProgress.completedNow ? 'tagesziel' : dailyProgress.zwischenbilanz ? 'zwischenbilanz' : null;
+      // Streak-Ereignis (neuer Rekord / Willkommen zurück) bei der ersten Karte des Tages
+      const meldung = dailyProgress.completedNow ? 'tagesziel'
+        : dailyProgress.streak ? 'streak'
+        : dailyProgress.zwischenbilanz ? 'zwischenbilanz' : null;
+      updateStreakUI();
       nextWord(!meldung);
       if (meldung) {
         AudioModule.playDailyGoalSuccess();
-        showDailyGoalCelebration(meldung);
+        showDailyGoalCelebration(meldung, dailyProgress.streak);
       }
     } finally {
       state.answerInProgress = false;
