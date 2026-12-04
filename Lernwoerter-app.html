@@ -1709,9 +1709,8 @@ const LeitnerModule = (() => {
     if (isCorrect) {
       if (skipPromotion || currentBox === 0) return false;
       wordObj.userdaten.box = currentBox === 5 ? 6 : Math.min(6, currentBox + 1);
-      if (currentBox === 1) {
-        refillBoxOneFromStorage(wordList);
-      }
+      // Kein sofortiges Nachrücken: Der freie Platz bleibt frei, damit das Kind im Hafen
+      // selbst einen Auftrag wählen kann (O-13). Nachgerückt wird erst, wenn nichts mehr dran ist.
     } else if (!preserveBox) {
       wordObj.userdaten.box = currentBox > 1 ? 1 : currentBox;
     }
@@ -2263,8 +2262,8 @@ const UIController = (() => {
     state.lastIntensiveWordId = null;
     // Bereits gespeicherte, fehlerhafte Daten (z. B. doppelte IDs aus früheren Importen) einmalig reparieren
     let changed = normalizeWords(state.words);
-    // Box 1 aus dem Wörterspeicher auffüllen, z. B. beim ersten Start mit frisch geladener Liste
-    if (LeitnerModule.refillBoxOneFromStorage(state.words).length > 0) changed = true;
+    // Box 1 nur auffüllen, wenn sonst nichts dran wäre (z. B. beim ersten Start mit frisch geladener Liste)
+    if (nachrueckenWennLeer().length > 0) changed = true;
     if (changed) await StorageModule.save(state.words);
     updateSoundControls(AudioModule.isEnabled());
     updateProfileUI();
@@ -2642,11 +2641,11 @@ const UIController = (() => {
     });
     if (tab === 'manage') resetWordListView();
     if (tab === 'storage') renderStorageWordList();
-    if (tab === 'hafen') renderHafen();
     if (tab === 'treasure') renderTreasureList();
+    if (tab === 'hafen') renderHafen();
     if (tab === 'data') updateDailyGoalUI();
     if (tab === 'learn') {
-      const promotedWords = LeitnerModule.refillBoxOneFromStorage(state.words);
+      const promotedWords = nachrueckenWennLeer();
       if (promotedWords.length > 0) {
         if (!await saveAndRefresh()) {
           promotedWords.forEach(word => { word.userdaten.box = 0; });
@@ -2871,6 +2870,14 @@ const UIController = (() => {
     speakExampleSentence();
   }
 
+  // O-13: Freie Plätze in Box 1 bleiben frei, solange es beim Entdecken noch etwas zu tun gibt.
+  // Erst wenn mit dem Filter „Alle“ kein Wort mehr dran wäre, rücken wartende Aufträge
+  // in Eltern-Reihenfolge nach. So kann das Kind im Hafen wählen, und Entdecken läuft nie leer.
+  function nachrueckenWennLeer() {
+    if (LeitnerModule.pickNextIndex(state.words, 'all') !== -1) return [];
+    return LeitnerModule.refillBoxOneFromStorage(state.words);
+  }
+
   function nextWord(autoSpeak = true) {
     state.cardToken++;
     state.checkInProgress = false;
@@ -2919,6 +2926,16 @@ const UIController = (() => {
     }
 
     state.currentWordIndex = pickNextWordIndex();
+
+    if (state.currentWordIndex === -1 && state.selectedBoxFilter === 'all') {
+      const nachgerueckt = nachrueckenWennLeer();
+      if (nachgerueckt.length > 0) {
+        saveAndRefresh().then(ok => {
+          if (!ok) alert('Die Wörter konnten nicht aus dem Wörterspeicher nach Box 1 verschoben werden.');
+        });
+        state.currentWordIndex = pickNextWordIndex();
+      }
+    }
 
     if (state.currentWordIndex === -1) {
       document.getElementById('box-info').innerText = state.selectedBoxFilter === 'all'
@@ -3798,23 +3815,6 @@ function revealWord() {
     }).join('');
   }
 
-  // Taler-Stand oben in der Schatztruhe: Summe und Aufschlüsselung je Box
-  function renderTaler() {
-    const { gesamt, jeBox } = TalerModule.berechne(state.words);
-    const zahl = n => n.toLocaleString('de-DE');
-    document.getElementById('taler-total').textContent = zahl(gesamt);
-    document.getElementById('taler-tabelle').innerHTML = jeBox.map(({ box, anzahl, jeWort, taler }) =>
-      `<tr${anzahl === 0 ? ' class="leer"' : ''}><td${anzahl === 0 ? ' class="leer"' : ''}>${box === 6 ? 'Schatztruhe' : `Box ${box}`}</td>`
-      + `<td${anzahl === 0 ? ' class="leer"' : ''}>${zahl(anzahl)}</td><td${anzahl === 0 ? ' class="leer"' : ''}>× ${zahl(jeWort)}</td>`
-      + `<td${anzahl === 0 ? ' class="leer"' : ''}><strong>${zahl(taler)}</strong></td></tr>`
-    ).join('');
-  }
-
-  // Zeigt alle Wörter aus Box 6 (Schatztruhe), alphabetisch ohne Artikel
-  function renderTreasureList() {
-    renderTaler();
-    const ul = document.getElementById('treasure-word-list');
-    const countText = document.getElementById('treasure-count');
   // ---------------------------------------------------------------------------
   // HAFEN: alle Aufträge des Kindes (nur ansehen, wartende Aufträge annehmen)
   // B1 = aktiver Auftrag · B2–B5 = laufende Entdeckung (1–4 von 5) · B0 = wartender Auftrag
@@ -3909,6 +3909,23 @@ function revealWord() {
     renderHafen();
   }
 
+  // Taler-Stand oben in der Schatztruhe: Summe und Aufschlüsselung je Box
+  function renderTaler() {
+    const { gesamt, jeBox } = TalerModule.berechne(state.words);
+    const zahl = n => n.toLocaleString('de-DE');
+    document.getElementById('taler-total').textContent = zahl(gesamt);
+    document.getElementById('taler-tabelle').innerHTML = jeBox.map(({ box, anzahl, jeWort, taler }) =>
+      `<tr${anzahl === 0 ? ' class="leer"' : ''}><td${anzahl === 0 ? ' class="leer"' : ''}>${box === 6 ? 'Schatztruhe' : `Box ${box}`}</td>`
+      + `<td${anzahl === 0 ? ' class="leer"' : ''}>${zahl(anzahl)}</td><td${anzahl === 0 ? ' class="leer"' : ''}>× ${zahl(jeWort)}</td>`
+      + `<td${anzahl === 0 ? ' class="leer"' : ''}><strong>${zahl(taler)}</strong></td></tr>`
+    ).join('');
+  }
+
+  // Zeigt alle Wörter aus Box 6 (Schatztruhe), alphabetisch ohne Artikel
+  function renderTreasureList() {
+    renderTaler();
+    const ul = document.getElementById('treasure-word-list');
+    const countText = document.getElementById('treasure-count');
     const ohneArtikel = text => String(text || '').replace(/^(der|die|das)\s+/i, '');
     const words = state.words
       .filter(word => word.userdaten?.box === 6)
@@ -4172,6 +4189,8 @@ function revealWord() {
     executeImport,
     renderWordList,
     renderStorageWordList,
+    renderHafen,
+    hafenAuftragAnnehmen,
     openProfileDialog,
     closeProfileDialog,
     chooseProfile,
@@ -4189,8 +4208,6 @@ window.toggleBoxFilter = (b, e) => UIController.toggleBoxFilter(b, e);
 window.speakCurrentWord = () => UIController.speakCurrentWord();
 window.speakExampleSentence = () => UIController.speakExampleSentence();
 window.handleExampleSentenceKey = (e) => UIController.handleExampleSentenceKey(e);
-    renderHafen,
-    hafenAuftragAnnehmen,
 window.peekWord = () => UIController.peekWord();
 window.revealWord = () => UIController.revealWord();
 window.handleInputKey = (e) => UIController.handleInputKey(e);
