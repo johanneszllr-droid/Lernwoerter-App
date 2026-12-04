@@ -141,12 +141,8 @@ Im Hafen sieht Ihr Kind seine Expeditionen und alle seine Wörter als **Aufträg
 | --- | --- | --- |
 | **🏝️ Expeditionen** | – | Pro Insel (Thema) ein Rechteck, siehe unten. |
 | **📜 Schatzkarte** | Box 1 | Wörter, die gerade geübt werden (höchstens 15). |
-| **⛵ Laufende Entdeckungen** | Box 2–5 | Wörter auf dem Weg in die Schatztruhe, mit Fortschritt „1 von 5“ bis „4 von 5“ und wann sie wieder dran sind. |
-| **📦 Wartende Aufträge** | Box 0 (Wörterspeicher) | Anzahl der neuen Wörter und die nächsten 5 aus Ihrer Reihenfolge. |
 
-**Neue Aufträge** kommen automatisch: Freie Plätze in Box 1 bleiben frei, solange es beim Entdecken noch etwas zu üben gibt. Erst wenn nichts mehr dran wäre, rücken wartende Aufträge in Ihrer Reihenfolge nach. So läuft das Üben nie leer. Über **Expeditionen** (siehe unten) kommen außerdem Wörter einer bestimmten Insel dazu.
-
-**Aufträge des Hafenmeisters ⚓:** Die nächsten 5 Wörter Ihrer Reihenfolge sind blau markiert – sie kommen als Nächstes dran.
+**Neue Wörter** kommen automatisch aus dem Wörterspeicher: Freie Plätze in Box 1 bleiben frei, solange es beim Entdecken noch etwas zu üben gibt. Erst wenn nichts mehr dran wäre, rücken Wörter in Ihrer Reihenfolge nach. So läuft das Üben nie leer. Welche Wörter neu dazugekommen sind, erfährt Ihr Kind bei der nächsten Erfolgsmeldung: „🗺️ Neu entdeckt: Schal, Mütze, Frost – sie stehen jetzt auf deiner Schatzkarte.“ Über **Expeditionen** (siehe unten) kommen außerdem Wörter einer bestimmten Insel dazu.
 
 #### 🏝️ Expeditionen (Münz-Challenges)
 
@@ -160,9 +156,9 @@ Jede Insel (Thema, z. B. Winter) hat eine **Münzleiter**, die der Reihe nach er
 | Diamant | 15 (davon mind. 5 sehr schwere) | 250 Taler |
 | Atomic | 30 (davon mind. 10 sehr schwere) | 500 Taler |
 
-- Jede Insel ist ein gleich großes **Rechteck in der Farbe der nächsten Münze**. Es ist grau; mit jedem richtig geschriebenen Wort wird mehr glänzende Münzfarbe frei, dazu ein Balken wie „2 von 5 Wörtern · 40 %“. Hat eine Insel zu wenige passende Wörter, ist das Rechteck gestrichelt und zeigt, was fehlt.
+- Jede Insel ist ein gleich großes **Rechteck in der Farbe der nächsten Münze**. Es ist grau; mit jedem richtig geschriebenen Wort wird mehr glänzende Münzfarbe frei, dazu steht z. B. „2 von 5 Wörtern · 40 %“. Ist heute kein Wort der Expedition mehr dran, steht dort, wann es weitergeht (z. B. „weiter morgen“). Hat eine Insel zu wenige passende Wörter, ist das Rechteck gestrichelt und zeigt, was fehlt.
 - **Antippen** startet die Expedition nach einer kurzen Rückfrage und wechselt zu **Entdecken im Expeditions-Look** (Münzfarbe, Münzsymbol, Knopf *Beenden*). Mehrere Inseln dürfen gleichzeitig laufen.
-- Abgefragt werden nur Wörter, die nach dem Leitner-System dran sind. Ein richtig geschriebenes Wort kommt in der Expedition nie wieder; ein falsches kommt später nochmal. Sind alle Wörter einmal richtig (ohne Tipp), gibt es die Münze – sie liegt dann in der Schatztruhe und bleibt für immer.
+- Beim Start werden zuerst Wörter ausgelost, die heute dran sind. Abgefragt werden nur Wörter, die nach dem Leitner-System dran sind; ein heute falsch oder mit Tipp geschriebenes Wort kommt erst morgen wieder. Ein richtig geschriebenes Wort kommt in der Expedition nie wieder; ein falsches kommt später nochmal. Sind alle Wörter einmal richtig (ohne Tipp), gibt es die Münze – sie liegt dann in der Schatztruhe und bleibt für immer.
 - Wörter aus dem Wörterspeicher dürfen dabei sein: richtig → direkt Box 2. Wörter aus der Schatztruhe werden nur genommen, wenn sonst Wörter fehlen, und zählen sofort als geschafft.
 - Welche Wörter „schwer“ sind, berechnet die App aus den Rechtschreib-Stolpersteinen (Feld `schwierigkeit` in der Wortliste, D1–D4). Ihr Kind sieht diese Einstufung nicht; sie dient nur der Wortauswahl der Expeditionen.
 
@@ -170,7 +166,7 @@ Jede Insel (Thema, z. B. Winter) hat eine **Münzleiter**, die der Reihe nach er
 
 Der Wörterspeicher ist die **Warteschlange** für neue Wörter. Damit Ihr Kind nicht mit zu vielen neuen Wörtern gleichzeitig überfordert wird, sind höchstens **15 Wörter in Box 1** aktiv.
 
-Unter **☰** → **📋 Reihenfolge der Aufträge** legen Sie mit **↑**, **↓** und **↑1** fest, welche Wörter zuerst nachrücken – praktisch, wenn z. B. die Wörter der aktuellen Schulwoche zuerst drankommen sollen. Die ersten 5 erscheinen im Hafen als *Aufträge des Hafenmeisters*. Jedes Profil hat seine eigene Reihenfolge.
+Unter **☰** → **📋 Reihenfolge der Aufträge** legen Sie mit **↑**, **↓** und **↑1** fest, welche Wörter zuerst nachrücken – praktisch, wenn z. B. die Wörter der aktuellen Schulwoche zuerst drankommen sollen. Jedes Profil hat seine eigene Reihenfolge.
 
 ### Schatztruhe
 
@@ -316,9 +312,7 @@ Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort
 | --- | --- |
 | **☰ / ×** | Menü für Eltern (Hafenmeister) öffnen / schließen |
 | **🧭** | Entdecken (üben) bzw. aktive Aufträge im Hafen |
-| **⚓** | Hafen; im Hafen: Auftrag des Hafenmeisters |
-| **⛵** | Laufende Entdeckungen (Box 2–5) im Hafen |
-| **📦** | Wartende Aufträge (Wörterspeicher) im Hafen |
+| **⚓** | Hafen |
 | **🏝️** | Insel (Thema) im Hafen |
 | **📖** | Wörterbuch (im Menü ☰) |
 | **📋** | Reihenfolge der Aufträge (im Menü ☰) |
