@@ -90,7 +90,17 @@ Steht auf der Karte *„Alles gelernt (keine fällig)“*, hat Ihr Kind für heu
 - Ist das Tagesziel erreicht, erscheint eine **Erfolgsmeldung mit Ballons und Konfetti**. Die App liest dann nichts mehr vor und wartet, bis Ihr Kind sich entscheidet:
   - **Weiterlernen** – die Meldung verschwindet und die nächste Karte wird vorgelesen.
   - **Für heute fertig** – die App verabschiedet sich mit „Bis morgen!“. Über **Doch weiterlernen** geht es trotzdem weiter.
+- **Spätestens alle 10 Karten** kommt eine Erfolgsmeldung: Ist das Tagesziel noch nicht erreicht, eine **Zwischenbilanz** („Stark, weiter so! 💪 Schon 10 Karten geschafft. Noch 20 bis zu deinem Tagesziel.“), danach alle 10 Karten ein Lob fürs Weiterlernen („Wow, bist du fleißig! 🌟“). Gezählt wird ab der letzten Erfolgsmeldung. Beispiel Tagesziel 30: Meldungen nach 10, 20, 30 (Tagesziel), 40 … Karten; Tagesziel 5: nach 5 (Tagesziel), 15, 25 …
 - Am nächsten Tag beginnt der Zähler wieder bei null. Den Stand („Heute: 3 von 5“) sehen Sie in **⚙️ Settings**.
+
+### Der Streak 🔥 (Tage am Stück)
+
+- Ein Tag zählt für den Streak, sobald **mindestens eine Karte** beantwortet wurde. Oben in der Kopfzeile steht z. B. **🔥 5**. Ist heute noch nicht geübt, ist die Anzeige blass – der Streak reißt aber erst, wenn der Tag vorbei ist.
+- **Joker 🃏:** Pro Kalenderwoche (Montag bis Sonntag) rettet ein verpasster Tag den Streak automatisch, z. B. bei Krankheit. Der Joker-Tag selbst zählt nicht mit. Reißt der Streak trotzdem (zweiter verpasster Tag), gilt der Joker als nicht verbraucht.
+- **Neuer Rekord 🏆:** Übertrifft die laufende Serie die bisher längste (frühere) Serie, erscheint einmal die Meldung „Neuer Rekord! 🏆 8 Tage am Stück geübt“ – ab 3 Tagen. An den Folgetagen wächst nur still die Zahl.
+- **Willkommen zurück 🎉:** Nach einer Pause von mindestens 2 Tagen begrüßt die App Ihr Kind bei der ersten Karte mit „Schön, dass du wieder da bist! 🎉 Heute beginnt dein neuer Streak.“ – ohne Hinweis auf den verlorenen Streak.
+- Fällt eine Streak-Meldung mit dem Tagesziel zusammen, steht sie als Zusatzzeile in der „Geschafft!“-Meldung.
+- Streak, Rekord und Joker-Stand stehen in **⚙️ Settings** unter *Tägliche Lerneinheit*. Jedes Profil hat seinen eigenen Streak. Berechnet wird er aus dem Tagesprotokoll; es wird nichts zusätzlich gespeichert. Übungstage vor Einführung der Profile kennt die App nicht.
 
 ---
 
