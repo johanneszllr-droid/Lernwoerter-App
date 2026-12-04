@@ -3837,32 +3837,26 @@ function revealWord() {
     const frei = Math.max(0, LeitnerModule.MAX_BOX_ONE_WORDS - aktiv.length);
     const teile = [];
 
-    // Aktive Aufträge
-    teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-aktiv-titel">
-      <h3 id="hafen-aktiv-titel">🧭 Aktive Aufträge <span class="hafen-zahl">${aktiv.length} von ${LeitnerModule.MAX_BOX_ONE_WORDS} Plätzen</span></h3>
-      <p class="hafen-hinweis">Diese Wörter übst du gerade beim Entdecken.</p>
-      ${aktiv.length ? `<ul class="hafen-chips">${aktiv.map(w => `<li class="hafen-chip">${hafenWortHtml(w)}</li>`).join('')}</ul>`
-        : '<p class="hafen-hinweis">Gerade kein aktiver Auftrag. Nimm unten einen wartenden Auftrag an.</p>'}
-    </section>`);
-
-    // Laufende Entdeckungen: zuerst die, die heute dran sind
-    const mitTagen = laufend.map(w => ({ w, tage: LeitnerModule.tageBisFaellig(w) }))
-      .sort((a, b) => a.tage - b.tage || box(b.w) - box(a.w) || sortiereAlpha(a.w, b.w));
+    // Aktive Aufträge: fünf Schiffe (B1–B5), jedes aufklappbar
     const naechstText = tage => tage === 0 ? 'heute dran' : tage === 1 ? 'morgen' : `in ${tage} Tagen`;
-    teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-laufend-titel">
-      <h3 id="hafen-laufend-titel">⛵ Laufende Entdeckungen <span class="hafen-zahl">${laufend.length}</span></h3>
-      <p class="hafen-hinweis">Nach 5 Schritten liegt das Wort als Schatz in deiner Schatztruhe.</p>
-      ${laufend.length ? (() => {
-        const zeileLaufend = ({ w, tage }) => {
-          const schritt = box(w) - 1;
-          const punkte = [1, 2, 3, 4, 5].map(i => `<i class="${i <= schritt ? 'voll' : ''}"></i>`).join('');
-          return `<li class="hafen-zeile">${hafenWortHtml(w)}<span class="hafen-stand"><span class="hafen-punkte" aria-hidden="true">${punkte}</span> ${schritt} von 5</span><span class="hafen-naechst${tage === 0 ? ' heute' : ''}">${naechstText(tage)}</span></li>`;
-        };
-        const heute = mitTagen.filter(x => x.tage === 0);
-        const spaeter = mitTagen.filter(x => x.tage > 0);
-        return (heute.length ? `<p class="hafen-anker hafen-heute">Heute dran: ${heute.length}</p><ul class="hafen-liste">${heute.map(zeileLaufend).join('')}</ul>` : '<p class="hafen-hinweis">Heute ist keine Entdeckung dran.</p>')
-          + (spaeter.length ? `<details class="hafen-insel hafen-spaeter"><summary>Später dran <span class="hafen-zahl">${spaeter.length}</span></summary><ul class="hafen-liste">${spaeter.map(zeileLaufend).join('')}</ul></details>` : '');
-      })() : '<p class="hafen-hinweis">Noch keine. Sobald du einen aktiven Auftrag richtig schreibst, startet seine Entdeckung.</p>'}
+    const unterwegs = aktiv.length + laufend.length;
+    const schiffe = [1, 2, 3, 4, 5].map(nr => {
+      const ws = state.words.filter(w => box(w) === nr)
+        .map(w => ({ w, tage: nr === 1 ? 0 : LeitnerModule.tageBisFaellig(w) }))
+        .sort((a, b) => a.tage - b.tage || sortiereAlpha(a.w, b.w));
+      const heute = ws.filter(x => x.tage === 0).length;
+      const punkte = [1, 2, 3, 4, 5].map(i => `<i class="${i <= nr - 1 ? 'voll' : ''}"></i>`).join('');
+      const zahl = nr === 1 ? `${ws.length} von ${LeitnerModule.MAX_BOX_ONE_WORDS} Plätzen` : `${ws.length} ${ws.length === 1 ? 'Wort' : 'Wörter'}`;
+      const heuteText = nr > 1 && heute ? ` <span class="hafen-naechst heute">${heute} heute dran</span>` : '';
+      const liste = ws.length
+        ? `<ul class="hafen-liste">${ws.map(({ w, tage }) => `<li class="hafen-zeile">${hafenWortHtml(w)}${nr > 1 ? `<span class="hafen-naechst${tage === 0 ? ' heute' : ''}">${naechstText(tage)}</span>` : ''}</li>`).join('')}</ul>`
+        : `<p class="hafen-hinweis">${nr === 1 ? 'Gerade kein Auftrag an Bord. Nimm unten einen wartenden Auftrag an.' : 'Dieses Schiff ist gerade leer.'}</p>`;
+      return `<details class="hafen-insel hafen-schiff"><summary>⛵ Schiff ${nr} <span class="hafen-punkte" aria-label="${nr - 1} von 5 Schritten">${punkte}</span> <span class="hafen-zahl">${zahl}</span>${heuteText}</summary>${liste}</details>`;
+    }).join('');
+    teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-aktiv-titel">
+      <h3 id="hafen-aktiv-titel">🧭 Aktive Aufträge <span class="hafen-zahl">${unterwegs}</span></h3>
+      <p class="hafen-hinweis">Deine Wörter sind auf fünf Schiffen unterwegs. Mit jedem richtigen Wort fährt es ein Schiff weiter, nach Schiff 5 liegt es als Schatz in deiner Schatztruhe. Tippe ein Schiff an, um seine Wörter zu sehen.</p>
+      ${schiffe}
     </section>`);
 
     // Wartende Aufträge: Hafenmeister zuerst, dann nach Inseln
