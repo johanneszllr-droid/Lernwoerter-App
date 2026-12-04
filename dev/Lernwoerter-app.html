@@ -244,6 +244,7 @@
 .hafen-insel .hafen-liste { padding: 0 10px 10px; }
 .hafen-warten { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 8px 6px 12px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
 .hafen-warten.meister { border-color: #93c5fd; background: #eff6ff; }
+.hafen-chip.hafen-meister { border-color: #93c5fd; background: #eff6ff; }
 .hafen-warten .btn { min-height: 38px; padding: 6px 12px; font-size: 13px; }
 .hafen-anker { color: #1d4ed8; font-size: 12px; font-weight: 800; }
 .schatzkarte { position: relative; padding: 18px 20px 20px; border-radius: 6px 14px 8px 16px; color: #4a3417;
@@ -4507,12 +4508,11 @@ function revealWord() {
   }
 
   // ---------------------------------------------------------------------------
-  // HAFEN: alle Aufträge des Kindes (nur ansehen, wartende Aufträge annehmen)
+  // HAFEN: Expeditionen und alle Aufträge des Kindes (nur ansehen; Aufträge rücken automatisch nach, F-20)
   // B1 = aktiver Auftrag · B2–B5 = laufende Entdeckung (1–4 von 5) · B0 = wartender Auftrag
   // Die ersten Wörter der Eltern-Reihenfolge sind „Aufträge des Hafenmeisters“ (empfohlen, keine Pflicht).
   // ---------------------------------------------------------------------------
   const HAFENMEISTER_AUFTRAEGE = 5;
-  const OHNE_INSEL = 'Weitere Aufträge';
 
   function hafenWortHtml(word) {
     const emoji = escapeHtml(word.stammdaten?.emoji || EmojiModule.getForWord(word.stammdaten.wort));
@@ -4525,7 +4525,6 @@ function revealWord() {
     const aktiv = state.words.filter(w => box(w) === 1).sort(sortiereAlpha);
     const laufend = state.words.filter(w => box(w) >= 2 && box(w) <= 5);
     const wartend = state.words.filter(w => box(w) === 0); // in Eltern-Reihenfolge
-    const frei = Math.max(0, LeitnerModule.MAX_BOX_ONE_WORDS - aktiv.length);
     const teile = [];
     teile.push(expeditionenHtml());
 
@@ -4535,7 +4534,7 @@ function revealWord() {
         <h3 id="hafen-aktiv-titel">📜 Deine Schatzkarte</h3>
         <p class="schatzkarte-hinweis">Diese Wörter hast du gerade entdeckt. ${aktiv.length} von ${LeitnerModule.MAX_BOX_ONE_WORDS} Plätzen</p>
         ${aktiv.length ? `<ul class="schatzkarte-liste">${aktiv.map(w => `<li>${hafenWortHtml(w)}</li>`).join('')}</ul>`
-          : '<p class="schatzkarte-leer">Noch leer. Nimm unten einen wartenden Auftrag an.</p>'}
+          : '<p class="schatzkarte-leer">Noch leer. Beim Entdecken kommen gleich neue Wörter dazu.</p>'}
       </div>
     </section>`);
 
@@ -4559,28 +4558,14 @@ function revealWord() {
       })() : '<p class="hafen-hinweis">Noch keine. Sobald du einen aktiven Auftrag richtig schreibst, startet seine Entdeckung.</p>'}
     </section>`);
 
-    // Wartende Aufträge: Hafenmeister zuerst, dann nach Inseln
+    // Wartende Aufträge: nur Zahl und die nächsten Aufträge des Hafenmeisters.
+    // Das Kind nimmt keine Aufträge selbst an (F-20); sie rücken automatisch nach oder kommen über Expeditionen.
     const meister = wartend.slice(0, HAFENMEISTER_AUFTRAEGE);
-    const meisterIds = new Set(meister.map(w => String(w.id)));
-    const knopf = w => frei > 0
-      ? `<button class="btn btn-primary" type="button" onclick="UIController.hafenAuftragAnnehmen(${JSON.stringify(String(w.id)).replace(/"/g, '&quot;')})" aria-label="${escapeHtml(`Auftrag „${w.stammdaten.wort}“ annehmen`)}">Annehmen</button>`
-      : '';
-    const zeile = (w, istMeister) => `<li class="hafen-warten${istMeister ? ' meister' : ''}">${hafenWortHtml(w)}${knopf(w)}</li>`;
-    const inseln = new Map();
-    wartend.filter(w => !meisterIds.has(String(w.id))).forEach(w => {
-      const tags = (w.stammdaten.tags || []).length ? w.stammdaten.tags : [OHNE_INSEL];
-      tags.forEach(tag => { if (!inseln.has(tag)) inseln.set(tag, []); inseln.get(tag).push(w); });
-    });
-    const inselListe = [...inseln.entries()].sort((a, b) => (a[0] === OHNE_INSEL) - (b[0] === OHNE_INSEL) || a[0].localeCompare(b[0], 'de'));
     teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-warten-titel">
       <h3 id="hafen-warten-titel">📦 Wartende Aufträge <span class="hafen-zahl">${wartend.length}</span></h3>
-      <p class="hafen-hinweis">${frei > 0
-        ? `${frei === 1 ? 'Ein Platz ist' : `${frei} Plätze sind`} frei. Nimm einen Auftrag an, oder beim Entdecken rückt automatisch der nächste Auftrag des Hafenmeisters nach.`
-        : 'Alle Plätze sind belegt. Sobald ein aktiver Auftrag weiterkommt, wird ein Platz frei.'}</p>
-      ${meister.length ? `<p class="hafen-anker">⚓ Aufträge des Hafenmeisters</p><ul class="hafen-liste">${meister.map(w => zeile(w, true)).join('')}</ul>` : ''}
-      ${inselListe.map(([insel, ws]) => `<details class="hafen-insel"><summary>🏝️ ${escapeHtml(insel === OHNE_INSEL ? insel : insel + '-Insel')} <span class="hafen-zahl">${ws.length}</span></summary>
-        <ul class="hafen-liste">${ws.slice().sort(sortiereAlpha).map(w => zeile(w, false)).join('')}</ul></details>`).join('')}
-      ${wartend.length ? '' : '<p class="hafen-hinweis">Keine wartenden Aufträge.</p>'}
+      ${meister.length ? `<p class="hafen-anker">⚓ Als Nächstes vom Hafenmeister</p><ul class="hafen-chips">${meister.map(w => `<li class="hafen-chip hafen-meister">${hafenWortHtml(w)}</li>`).join('')}</ul>
+        <p class="hafen-hinweis">Sobald auf deiner Schatzkarte nichts mehr zu tun ist, kommen neue Aufträge automatisch dazu. Auf einer Expedition entdeckst du Wörter deiner Lieblingsinsel.</p>`
+        : '<p class="hafen-hinweis">Keine wartenden Aufträge.</p>'}
     </section>`);
 
     document.getElementById('hafen-inhalt').innerHTML = teile.join('');
@@ -4689,23 +4674,6 @@ function revealWord() {
     karte.classList.add('expedition-modus', 'muenze-' + muenze.key);
     banner.innerHTML = `${muenzSymbol(muenze.key)}<span class="expedition-text">Expedition ${escapeHtml(state.expeditionInsel)}-Insel<small>Ziel: ${muenze.name} · ${f.fertig} von ${f.gesamt} Wörtern</small></span><button class="btn btn-secondary" type="button" onclick="UIController.expeditionVerlassen()">Beenden</button>`;
     banner.hidden = false;
-  }
-
-  // Kind nimmt einen wartenden Auftrag an: Wort wandert vom Wörterspeicher in Box 1
-  async function hafenAuftragAnnehmen(id) {
-    const word = state.words.find(w => String(w.id) === String(id));
-    if (!word || (word.userdaten?.box ?? 0) !== 0) return;
-    const aktiv = state.words.filter(w => w.userdaten?.box === 1).length;
-    if (aktiv >= LeitnerModule.MAX_BOX_ONE_WORDS) {
-      alert('Alle Plätze sind belegt. Sobald ein aktiver Auftrag weiterkommt, wird ein Platz frei.');
-      return;
-    }
-    word.userdaten.box = 1;
-    if (!await saveAndRefresh()) {
-      word.userdaten.box = 0;
-      alert('Der Auftrag konnte nicht angenommen werden.');
-    }
-    renderHafen();
   }
 
   // Taler-Stand oben in der Schatztruhe: Summe und Aufschlüsselung je Box
@@ -5056,7 +5024,6 @@ function revealWord() {
     renderWordList,
     renderStorageWordList,
     renderHafen,
-    hafenAuftragAnnehmen,
     expeditionAntippen,
     expeditionVerlassen,
     openProfileDialog,
