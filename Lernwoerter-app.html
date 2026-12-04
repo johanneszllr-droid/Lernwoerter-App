@@ -1937,6 +1937,10 @@ const ExpeditionModule = (() => {
 
   // Nächste noch nicht verdiente Münze der Insel (der Reihe nach); null = alle verdient
   function naechsteMuenze(daten, insel) {
+    // Vorrang innerhalb einer Gruppe: heute fällige Wörter zuerst (sonst ist die Expedition sofort blockiert),
+    // dann Wörter, die in früheren Münzen der Insel noch nicht dran waren (O-24); sonst zufällig.
+    const vorrang = w => (LeitnerModule.isDue(w) ? 0 : 2) + (schonDran.has(String(w.id)) ? 1 : 0);
+    const sortiert = liste => mische(liste).sort((x, y) => vorrang(x) - vorrang(y));
     const verdient = new Set(daten.verdient.filter(v => v.insel === insel).map(v => v.muenze));
     return LEITER.find(m => !verdient.has(m.key)) || null;
   }
@@ -1956,21 +1960,16 @@ const ExpeditionModule = (() => {
   }
   // Wörter für die Münze auswählen (beim Start festgelegt):
   // erst Wörter ab der bevorzugten Stufe (schwerere immer erlaubt), dann von oben nach unten auffüllen;
-  // innerhalb einer Stufe zufällig, aber zuerst Wörter, die in früheren Münzen der Insel noch nicht dran waren (O-24);
+  // innerhalb einer Gruppe heute fällige zuerst, dann noch nicht in früheren Münzen gewesene (O-24), sonst zufällig;
   // Truhen-Wörter (B6) nur zum Auffüllen (F-17).
   function auswahl(words, daten, insel, muenze) {
     const schonDran = new Set(daten.verdient.filter(v => v.insel === insel).flatMap(v => v.woerter || []).map(String));
     const ws = inselWoerter(words, insel);
     const ordne = liste => {
-      const gruppen = [];
-      for (let d = 4; d >= 1; d--) {
-        const inStufe = liste.filter(w => dWert(w) === d);
-        gruppen.push(...mische(inStufe.filter(w => !schonDran.has(String(w.id)))), ...mische(inStufe.filter(w => schonDran.has(String(w.id)))));
-      }
-      // Bevorzugte Stufe (und schwerer) zuerst, unabhängig von der Reihenfolge innerhalb von „schwerer“
-      const bevorzugt = mische(gruppen.filter(w => dWert(w) >= muenze.stufe));
-      const neuZuerst = [...bevorzugt.filter(w => !schonDran.has(String(w.id))), ...bevorzugt.filter(w => schonDran.has(String(w.id)))];
-      return [...neuZuerst, ...gruppen.filter(w => dWert(w) < muenze.stufe)];
+      const bevorzugt = sortiert(liste.filter(w => dWert(w) >= muenze.stufe));
+      const auffuellen = [];
+      for (let d = muenze.stufe - 1; d >= 1; d--) auffuellen.push(...sortiert(liste.filter(w => dWert(w) === d)));
+      return [...bevorzugt, ...auffuellen];
     };
     const reihenfolge = [...ordne(ws.filter(w => box(w) !== 6)), ...ordne(ws.filter(w => box(w) === 6))];
     return reihenfolge.slice(0, muenze.woerter).map(w => w.id);
