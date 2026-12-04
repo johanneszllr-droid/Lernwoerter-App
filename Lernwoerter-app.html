@@ -2827,6 +2827,14 @@ const UIController = (() => {
       : '🟡 Lokal-Modus (Browser-Speicher)';
     statusEl.className = result.isServer 
       ? 'status-badge status-server' 
+    state.neuEntdeckt = [];
+    // Expeditionsmodus gehört zum Profil: bei jedem Profilwechsel und Import beenden
+    if (state.selectedBoxFilter === 'expedition') {
+      state.selectedBoxFilter = 'all';
+      document.querySelectorAll('.btn-filter').forEach((btn, i) => btn.classList.toggle('active', i === 0));
+    }
+    state.expeditionInsel = null;
+    state.lastExpeditionWordId = null;
       : 'status-badge status-local';
     document.getElementById('storage-description').textContent = result.isServer
       ? 'Deine Wörter und Lernfortschritte werden auf dem Server gespeichert.'
