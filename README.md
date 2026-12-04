@@ -131,6 +131,16 @@ Mit **↑**, **↓** und **↑1** legen Sie fest, in welcher Reihenfolge die Wö
 
 Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch sortiert. Zum Wiederholen wählen Sie beim Lernen den Filter **Schatztruhe**.
 
+Oben in der Schatztruhe steht der **Taler-Stand 🪙**. Jedes Wort ist je nach Box so viele Taler wert:
+
+| Box 1 | Box 2 | Box 3 | Box 4 | Box 5 | Schatztruhe |
+|---|---|---|---|---|---|
+| 1 | 2 | 7 | 15 | 25 | 50 |
+
+Beispiel: 15 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 15 + 10 + 300 = 325 Taler. Wörter im Wörterspeicher bringen noch nichts. Der Stand wird jedes Mal aus den aktuellen Boxen berechnet: Steigt ein Wort auf, ist es mehr wert; fällt es nach einem Fehler zurück, sinkt der Stand wieder. Die Schwierigkeit eines Worts spielt für die Taler keine Rolle. Jedes Profil hat seinen eigenen Taler-Stand.
+
+Bei jeder **Erfolgsmeldung** (Tagesziel, Zwischenbilanz, Streak) sieht Ihr Kind, wie sich der Stand seit der letzten Erfolgsmeldung verändert hat – bei der ersten Meldung des Tages seit Tagesbeginn: „🪙 +32 Taler! Jetzt hast du 117.“ Sind Wörter zurückgefallen, steht dort freundlich „🪙 6 Taler weniger (jetzt 111). Übe die Wörter weiter, dann kommen sie zurück!“
+
 ---
 
 ## Profile: mehrere Kinder

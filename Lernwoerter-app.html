@@ -137,6 +137,9 @@
  .celebration-balloons span:nth-child(3) { animation-delay: .5s; }
  .celebration-message p.celebration-result { margin-top: 10px; color: #64748b; font-size: 14px; font-weight: 600; }
 .celebration-message p.celebration-result[hidden] { display: none; }
+.celebration-message p.celebration-taler { margin-top: 12px; color: #92400e; font-size: 16px; font-weight: 800; }
+.celebration-message p.celebration-taler.weniger { color: #64748b; font-size: 15px; font-weight: 700; }
+.celebration-message p.celebration-taler[hidden] { display: none; }
 .celebration-sparkles { margin-top: 12px; font-size: 28px; letter-spacing: 8px; }
  @keyframes confetti-fall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
  @keyframes balloon-float { from { transform: translateY(4px) rotate(-5deg); } to { transform: translateY(-9px) rotate(5deg); } }
@@ -180,7 +183,16 @@
  #storage-word-list .word-list-entry { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 12px; background: white; }
  #treasure-word-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
  #treasure-word-list .word-list-entry { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border: 1px solid #fde68a; border-radius: 12px; background: #fffbeb; }
- .treasure-count { margin: 0 0 12px; color: #92400e; font-size: 14px; font-weight: 700; }
+ .taler-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 0 0 16px; padding: 14px 16px; border: 2px solid #fcd34d; border-radius: 18px; background: linear-gradient(135deg, #fffbeb, #fef3c7); }
+.taler-total { display: flex; align-items: baseline; gap: 8px; color: #92400e; font-size: 18px; font-weight: 800; }
+.taler-total strong { font-size: clamp(30px, 8vw, 40px); color: #b45309; }
+.taler-table { border-collapse: collapse; font-size: 13px; color: #78350f; }
+.taler-table th, .taler-table td { padding: 2px 8px; text-align: right; }
+.taler-table th:first-child, .taler-table td:first-child { text-align: left; }
+.taler-table thead th { font-weight: 700; color: #a16207; border-bottom: 1px solid #fcd34d; }
+.taler-table td.leer { color: #b9a37a; }
+.taler-hinweis { margin: 4px 0 0; color: #a16207; font-size: 12px; }
+.treasure-count { margin: 0 0 12px; color: #92400e; font-size: 14px; font-weight: 700; }
  .storage-word-text { flex: 1; min-width: 0; color: #1e293b; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
  .storage-order-actions { display: flex; gap: 5px; }
  .storage-order-actions .btn { min-width: 38px; min-height: 36px; padding: 5px 9px; border-radius: 9px; font-size: 17px; }
@@ -432,6 +444,7 @@
      <h2 id="celebration-title">Geschafft!</h2>
      <p id="celebration-text">Herzlichen Glückwunsch, du hast deine tägliche Lerneinheit absolviert</p>
      <p id="celebration-result" class="celebration-result" hidden></p>
+     <p id="celebration-taler" class="celebration-taler" hidden></p>
      <p id="celebration-streak" class="celebration-result" hidden></p>
      <div class="celebration-sparkles" aria-hidden="true">🎉 ⭐ 🎉</div>
      <div class="celebration-actions">
@@ -496,6 +509,16 @@
    <div class="bento-panel">
     <div class="panel-heading">
      <div><h2>💎 Schatztruhe</h2><p>Diese Wörter kannst du schon sicher schreiben. Zum Wiederholen wählst du beim Lernen den Filter „Schatztruhe“.</p></div>
+    </div>
+    <div class="taler-panel" aria-label="Deine Taler">
+     <div class="taler-total">🪙 <strong id="taler-total">0</strong> Taler</div>
+     <div>
+      <table class="taler-table">
+       <thead><tr><th scope="col">Box</th><th scope="col">Wörter</th><th scope="col">je Wort</th><th scope="col">Taler</th></tr></thead>
+       <tbody id="taler-tabelle"></tbody>
+      </table>
+      <p class="taler-hinweis">Steigt ein Wort in eine höhere Box, ist es mehr wert. Fällt es zurück, sinkt der Wert wieder.</p>
+     </div>
     </div>
     <p id="treasure-count" class="treasure-count" aria-live="polite"></p>
     <ul id="treasure-word-list" aria-label="Wörter in der Schatztruhe"></ul>
@@ -1633,6 +1656,26 @@ const LeitnerModule = (() => {
 })();
 
 // ============================================================================
+// MODUL 4a: TALER
+// Der Taler-Stand wird immer aus den aktuellen Boxen berechnet (nichts gespeichert):
+// Fällt ein Wort zurück, sinkt der Stand. Die Schwierigkeit spielt keine Rolle.
+// ============================================================================
+const TalerModule = (() => {
+  // Taler pro Wort je Box (0 = Wörterspeicher, 6 = Schatztruhe)
+  const TALER_JE_BOX = { 0: 0, 1: 1, 2: 2, 3: 7, 4: 15, 5: 25, 6: 50 };
+
+  function berechne(wordList) {
+    const jeBox = [1, 2, 3, 4, 5, 6].map(box => {
+      const anzahl = (wordList || []).filter(w => (w.userdaten?.box ?? 0) === box).length;
+      return { box, anzahl, jeWort: TALER_JE_BOX[box], taler: anzahl * TALER_JE_BOX[box] };
+    });
+    return { gesamt: jeBox.reduce((summe, zeile) => summe + zeile.taler, 0), jeBox };
+  }
+
+  return { berechne, TALER_JE_BOX };
+})();
+
+// ============================================================================
 // MODUL 4b: WORT-IDS
 // Neue Wörter bekommen "w-" + die ersten 12 Zeichen von SHA-256 über das Wort ohne Artikel
 // (getrimmt, exakte Groß-/Kleinschreibung). Die id wird nur einmal beim Anlegen berechnet.
@@ -1882,7 +1925,7 @@ const DailyLearningModule = (() => {
   }
 
   let goal = DEFAULT_GOAL;
-  let progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false, letzteMeldungBei: 0 };
+  let progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false, letzteMeldungBei: 0, talerBasis: null };
 
   // Speichert Tagesziel und Fortschritt im aktiven Profil
   function persist() {
@@ -1898,7 +1941,7 @@ const DailyLearningModule = (() => {
   // Liest Tagesziel und Fortschritt des aktiven Profils (nach StorageModule.load aufrufen)
   function load() {
     goal = DEFAULT_GOAL;
-    progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false, letzteMeldungBei: 0 };
+    progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false, letzteMeldungBei: 0, talerBasis: null };
     try {
       const zielWert = StorageModule.getProfilDaten('einstellungen')?.tagesziel;
       if (Number.isSafeInteger(zielWert) && zielWert > 0) goal = zielWert;
@@ -1916,7 +1959,9 @@ const DailyLearningModule = (() => {
             ? data.celebrated
             : Number.isSafeInteger(data.celebratedGoal) && data.count >= data.celebratedGoal,
           // Kartenzahl bei der letzten Erfolgsmeldung (fehlt in älteren Daten: dann zählt der Tagesstand)
-          letzteMeldungBei: Math.min(data.count, Number.isSafeInteger(data.letzteMeldungBei) && data.letzteMeldungBei >= 0 ? data.letzteMeldungBei : data.count)
+          letzteMeldungBei: Math.min(data.count, Number.isSafeInteger(data.letzteMeldungBei) && data.letzteMeldungBei >= 0 ? data.letzteMeldungBei : data.count),
+          // Taler-Stand bei der letzten Erfolgsmeldung (bzw. vor der ersten Karte des Tages)
+          talerBasis: Number.isSafeInteger(data.talerBasis) ? data.talerBasis : null
         };
       }
     } catch (error) {
@@ -1926,7 +1971,7 @@ const DailyLearningModule = (() => {
 
   function ensureToday() {
     if (progress.date === getLocalDate()) return false;
-    progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false, letzteMeldungBei: 0 };
+    progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false, letzteMeldungBei: 0, talerBasis: null };
     return true;
   }
 
@@ -1973,11 +2018,28 @@ const DailyLearningModule = (() => {
     return { saved: persist(), completedNow, zwischenbilanz, streak };
   }
 
+  // Merkt sich den Taler-Stand vor der ersten Karte des Tages (nur, wenn noch keiner gemerkt ist)
+  function merkeTalerBasis(taler) {
+    ensureToday();
+    if (progress.talerBasis !== null) return;
+    progress.talerBasis = taler;
+    persist();
+  }
+
+  // Bei einer Erfolgsmeldung: Veränderung seit der letzten Meldung; danach zählt der neue Stand als Basis
+  function talerAbrechnen(talerJetzt) {
+    ensureToday();
+    const differenz = progress.talerBasis === null ? 0 : talerJetzt - progress.talerBasis;
+    progress.talerBasis = talerJetzt;
+    persist();
+    return differenz;
+  }
+
   function getStreak() {
     return StreakModule.berechne(StorageModule.getProfilDaten('protokoll') || {}, getLocalDate());
   }
 
-  return { load, getStatus, setGoal, recordCard, getLocalDate, getStreak };
+  return { load, getStatus, setGoal, recordCard, getLocalDate, getStreak, merkeTalerBasis, talerAbrechnen };
 })();
 
 const UIController = (() => {
@@ -2373,6 +2435,18 @@ const UIController = (() => {
     if (art === 'streak' && streakMeldung) ({ titel, text } = streakMeldung);
     document.getElementById('celebration-title').textContent = titel;
     document.getElementById('celebration-text').textContent = text;
+    // Taler: Veränderung seit der letzten Erfolgsmeldung (heute) und neuer Stand
+    const talerJetzt = TalerModule.berechne(state.words).gesamt;
+    const talerPlus = DailyLearningModule.talerAbrechnen(talerJetzt);
+    const zahl = n => n.toLocaleString('de-DE');
+    const talerZeile = document.getElementById('celebration-taler');
+    talerZeile.textContent = talerPlus > 0
+      ? `🪙 +${zahl(talerPlus)} Taler! Jetzt hast du ${zahl(talerJetzt)}.`
+      : talerPlus < 0
+        ? `🪙 ${zahl(-talerPlus)} Taler weniger (jetzt ${zahl(talerJetzt)}). Übe die Wörter weiter, dann kommen sie zurück!`
+        : `🪙 Du hast ${zahl(talerJetzt)} Taler.`;
+    talerZeile.classList.toggle('weniger', talerPlus < 0);
+    talerZeile.hidden = false;
     // Zusatzzeile: Streak-Ereignis (wenn es mit dem Tagesziel zusammenfällt), sonst der laufende Streak
     const streakZeile = document.getElementById('celebration-streak');
     const laufend = DailyLearningModule.getStreak().aktuell;
@@ -3084,6 +3158,8 @@ function revealWord() {
     state.answerInProgress = true;
     try {
       const dailyProgress = DailyLearningModule.recordCard(isCorrect);
+      // Taler-Stand vor der Bewertung merken (nur vor der ersten Karte des Tages)
+      DailyLearningModule.merkeTalerBasis(TalerModule.berechne(state.words).gesamt);
       updateDailyGoalUI();
       if (!dailyProgress.saved) alert('Der tägliche Lernfortschritt konnte nicht gespeichert werden.');
       if (state.learningMode === 'paper') {
@@ -3645,8 +3721,21 @@ function revealWord() {
     }).join('');
   }
 
+  // Taler-Stand oben in der Schatztruhe: Summe und Aufschlüsselung je Box
+  function renderTaler() {
+    const { gesamt, jeBox } = TalerModule.berechne(state.words);
+    const zahl = n => n.toLocaleString('de-DE');
+    document.getElementById('taler-total').textContent = zahl(gesamt);
+    document.getElementById('taler-tabelle').innerHTML = jeBox.map(({ box, anzahl, jeWort, taler }) =>
+      `<tr${anzahl === 0 ? ' class="leer"' : ''}><td${anzahl === 0 ? ' class="leer"' : ''}>${box === 6 ? '💎 Schatztruhe' : `Box ${box}`}</td>`
+      + `<td${anzahl === 0 ? ' class="leer"' : ''}>${zahl(anzahl)}</td><td${anzahl === 0 ? ' class="leer"' : ''}>× ${zahl(jeWort)}</td>`
+      + `<td${anzahl === 0 ? ' class="leer"' : ''}><strong>${zahl(taler)}</strong></td></tr>`
+    ).join('');
+  }
+
   // Zeigt alle Wörter aus Box 6 (Schatztruhe), alphabetisch ohne Artikel
   function renderTreasureList() {
+    renderTaler();
     const ul = document.getElementById('treasure-word-list');
     const countText = document.getElementById('treasure-count');
     const ohneArtikel = text => String(text || '').replace(/^(der|die|das)\s+/i, '');
