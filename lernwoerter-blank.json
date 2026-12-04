@@ -1572,7 +1572,9 @@
       "strategie": [
         "Schwingen: Ja-cke"
       ],
-      "tags": []
+      "tags": [
+        "Winter"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -4245,7 +4247,9 @@
       "strategie": [
         "Schwingen: De-cke"
       ],
-      "tags": []
+      "tags": [
+        "Winter"
+      ]
     },
     "userdaten": {
       "box": 0,
@@ -7085,6 +7089,591 @@
         "Tiere",
         "Wald"
       ]
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510846,
+    "stammdaten": {
+      "wort": "Schneemann",
+      "beispielsatz": "Momo baut mit seinen Freunden im Garten einen großen Schneemann.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Schneemänner",
+      "emoji": "⛄",
+      "strategie": [
+        "Zerlegen: Schnee + Mann"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510847,
+    "stammdaten": {
+      "wort": "Schneeball",
+      "beispielsatz": "Momo formt einen runden Schneeball und wirft ihn lachend zu seinem Freund.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Schneebälle",
+      "emoji": "❄️",
+      "strategie": [
+        "Zerlegen: Schnee + Ball",
+        "Verlängern: die Bälle"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510848,
+    "stammdaten": {
+      "wort": "Schneeflocke",
+      "beispielsatz": "Eine glitzernde Schneeflocke landet sanft auf Momos kleiner Nase.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Schneeflocken",
+      "emoji": "❄️",
+      "strategie": [
+        "Zerlegen: Schnee + Flocke"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510849,
+    "stammdaten": {
+      "wort": "Schlittschuh",
+      "beispielsatz": "Momo zieht vorsichtig den linken Schlittschuh an und gleitet los.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Schlittschuhe",
+      "emoji": "⛸️",
+      "strategie": [
+        "Zerlegen: schlittern + Schuh"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510850,
+    "stammdaten": {
+      "wort": "Handschuh",
+      "beispielsatz": "Im Schnee verliert Momo einen Handschuh, doch sein Freund findet ihn wieder.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Handschuhe",
+      "emoji": "🧤",
+      "strategie": [
+        "Zerlegen: Hand + Schuh",
+        "Verlängern: die Hände"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510851,
+    "stammdaten": {
+      "wort": "Rodelbahn",
+      "beispielsatz": "Die lange Rodelbahn am Hügel ist heute voller fröhlicher Kinder.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Rodelbahnen",
+      "emoji": "🛷",
+      "strategie": [
+        "Zerlegen: rodeln + Bahn",
+        "Merkwort: Bahn schreibt man mit h"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510852,
+    "stammdaten": {
+      "wort": "Schneeschaufel",
+      "beispielsatz": "Papa räumt mit der Schneeschaufel den Weg vor dem Haus frei.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Schneeschaufeln",
+      "emoji": "❄️",
+      "strategie": [
+        "Zerlegen: Schnee + Schaufel"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510853,
+    "stammdaten": {
+      "wort": "Ski",
+      "beispielsatz": "Im Winter fährt Momo mit seinem Vater Ski in den Bergen.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Skier",
+      "emoji": "🎿",
+      "strategie": [
+        "Merkwort: Ski schreibt man mit k, gesprochen wird es wie Schi"
+      ],
+      "tags": [
+        "Sport",
+        "Winter",
+        "Fremdwörter"
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510854,
+    "stammdaten": {
+      "wort": "Schnee",
+      "beispielsatz": "Über Nacht fällt so viel Schnee, dass draußen alles weiß ist.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🌨️",
+      "strategie": [
+        "Merkwort: Schnee schreibt man mit ee"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510855,
+    "stammdaten": {
+      "wort": "Eisbär",
+      "beispielsatz": "Der Eisbär hat ein dickes weißes Fell gegen die Kälte.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Eisbären",
+      "emoji": "🐻‍❄️",
+      "strategie": [
+        "Zerlegen: Eis + Bär"
+      ],
+      "tags": [
+        "Tiere",
+        "Winter"
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510856,
+    "stammdaten": {
+      "wort": "Eiskristall",
+      "beispielsatz": "Am Fenster glitzert ein feiner Eiskristall in der Morgensonne.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Eiskristalle",
+      "emoji": "❄️",
+      "strategie": [
+        "Zerlegen: Eis + Kristall",
+        "Verlängern: die Kristalle"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510857,
+    "stammdaten": {
+      "wort": "Polarfuchs",
+      "beispielsatz": "Der Polarfuchs bekommt im Winter ein schneeweißes, dichtes Fell.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Polarfüchse",
+      "emoji": "🦊",
+      "strategie": [
+        "Zerlegen: Polar + Fuchs",
+        "Merkwort: Fuchs schreibt man mit chs"
+      ],
+      "tags": [
+        "Tiere",
+        "Winter"
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510858,
+    "stammdaten": {
+      "wort": "Winterjacke",
+      "beispielsatz": "Momo zieht seine warme Winterjacke an, bevor er nach draußen geht.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Winterjacken",
+      "emoji": "🧥",
+      "strategie": [
+        "Zerlegen: Winter + Jacke"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510859,
+    "stammdaten": {
+      "wort": "Schlitten",
+      "beispielsatz": "Momo und seine Freunde sausen mit dem Schlitten den Hügel hinunter.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Schlitten",
+      "emoji": "🛷",
+      "strategie": [
+        "Schwingen: Schlit-ten"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510860,
+    "stammdaten": {
+      "wort": "frieren",
+      "beispielsatz": "Ohne Mütze und Schal frieren Momos Ohren ganz schnell.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🥶",
+      "strategie": [
+        "Schwingen: frie-ren"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510861,
+    "stammdaten": {
+      "wort": "Stiefel",
+      "beispielsatz": "Momo stellt seine nassen Stiefel zum Trocknen neben die Heizung.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Stiefel",
+      "emoji": "👢",
+      "strategie": [
+        "Schwingen: Stie-fel"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510862,
+    "stammdaten": {
+      "wort": "schneien",
+      "beispielsatz": "Momo schaut aus dem Fenster und sieht es draußen dicht schneien.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🌨️",
+      "strategie": [
+        "Schwingen: schnei-en"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510863,
+    "stammdaten": {
+      "wort": "Eiszapfen",
+      "beispielsatz": "Am Dach hängt ein langer Eiszapfen, der in der Sonne glitzert.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Eiszapfen",
+      "emoji": "🧊",
+      "strategie": [
+        "Zerlegen: Eis + Zapfen"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510864,
+    "stammdaten": {
+      "wort": "Pinguin",
+      "beispielsatz": "Der Pinguin watschelt fröhlich über das Eis zum Wasser.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Pinguine",
+      "emoji": "🐧",
+      "strategie": [
+        "Schwingen: Pin-gu-in"
+      ],
+      "tags": [
+        "Tiere",
+        "Winter"
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510865,
+    "stammdaten": {
+      "wort": "Eis",
+      "beispielsatz": "Im Winter ist die Pfütze vor unserem Haus mit Eis bedeckt.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🧊",
+      "strategie": [
+        "Merkwort: Eis schreibt man mit ei und s am Ende"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510866,
+    "stammdaten": {
+      "wort": "kalt",
+      "beispielsatz": "Das Thermometer zeigt minus fünf Grad, heute ist es richtig kalt.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "🌡️",
+      "strategie": [
+        "Verlängern: der kalte Tag"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510867,
+    "stammdaten": {
+      "wort": "Schal",
+      "beispielsatz": "Oma strickt Momo einen bunten Schal für den Winter.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Schals",
+      "emoji": "🧣",
+      "strategie": [
+        "Merkwort: Schal schreibt man ohne h"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510868,
+    "stammdaten": {
+      "wort": "Frost",
+      "beispielsatz": "In der Nacht kommt der Frost und malt Muster an die Fensterscheiben.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Fröste",
+      "emoji": "❄️",
+      "strategie": [
+        "Verlängern: die Fröste"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
