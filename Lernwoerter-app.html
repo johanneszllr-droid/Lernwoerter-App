@@ -1786,6 +1786,8 @@ const AudioModule = (() => {
 
 const DailyLearningModule = (() => {
   const DEFAULT_GOAL = 5;
+  // Spätestens nach so vielen Karten kommt wieder eine Erfolgsmeldung (Zwischenbilanz)
+  const ZWISCHENBILANZ_NACH = 10;
 
   function getLocalDate() {
     const now = new Date();
@@ -1795,7 +1797,7 @@ const DailyLearningModule = (() => {
   }
 
   let goal = DEFAULT_GOAL;
-  let progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false };
+  let progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false, letzteMeldungBei: 0 };
 
   // Speichert Tagesziel und Fortschritt im aktiven Profil
   function persist() {
@@ -1811,7 +1813,7 @@ const DailyLearningModule = (() => {
   // Liest Tagesziel und Fortschritt des aktiven Profils (nach StorageModule.load aufrufen)
   function load() {
     goal = DEFAULT_GOAL;
-    progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false };
+    progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false, letzteMeldungBei: 0 };
     try {
       const zielWert = StorageModule.getProfilDaten('einstellungen')?.tagesziel;
       if (Number.isSafeInteger(zielWert) && zielWert > 0) goal = zielWert;
@@ -1827,7 +1829,9 @@ const DailyLearningModule = (() => {
           wrong: anzahl(data.wrong),
           celebrated: typeof data.celebrated === 'boolean'
             ? data.celebrated
-            : Number.isSafeInteger(data.celebratedGoal) && data.count >= data.celebratedGoal
+            : Number.isSafeInteger(data.celebratedGoal) && data.count >= data.celebratedGoal,
+          // Kartenzahl bei der letzten Erfolgsmeldung (fehlt in älteren Daten: dann zählt der Tagesstand)
+          letzteMeldungBei: Math.min(data.count, Number.isSafeInteger(data.letzteMeldungBei) && data.letzteMeldungBei >= 0 ? data.letzteMeldungBei : data.count)
         };
       }
     } catch (error) {
@@ -1837,7 +1841,7 @@ const DailyLearningModule = (() => {
 
   function ensureToday() {
     if (progress.date === getLocalDate()) return false;
-    progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false };
+    progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false, letzteMeldungBei: 0 };
     return true;
   }
 
@@ -1856,23 +1860,29 @@ const DailyLearningModule = (() => {
     ensureToday();
     goal = value;
     const completedNow = progress.count >= goal && !progress.celebrated;
-    if (completedNow) progress.celebrated = true;
+    if (completedNow) {
+      progress.celebrated = true;
+      progress.letzteMeldungBei = progress.count;
+    }
     return { valid: true, saved: persist(), completedNow };
   }
 
   // isCorrect: Antwort richtig oder falsch (für die Übersicht auf dem Geschafft-Bildschirm)
+  // Ergebnis: completedNow = Tagesziel gerade erreicht; zwischenbilanz = 10 Karten seit der letzten Erfolgsmeldung
   function recordCard(isCorrect) {
     ensureToday();
     progress.count++;
     if (isCorrect) progress.correct++; else progress.wrong++;
     const completedNow = progress.count >= goal && !progress.celebrated;
     if (completedNow) progress.celebrated = true;
+    const zwischenbilanz = !completedNow && progress.count - progress.letzteMeldungBei >= ZWISCHENBILANZ_NACH;
+    if (completedNow || zwischenbilanz) progress.letzteMeldungBei = progress.count;
     // Tagesprotokoll: pro Tag (lokale Zeit) beantwortete und falsche Karten
     const protokoll = { ...(StorageModule.getProfilDaten('protokoll') || {}) };
     const heute = protokoll[progress.date] || { beantwortet: 0, falsch: 0 };
     protokoll[progress.date] = { beantwortet: heute.beantwortet + 1, falsch: heute.falsch + (isCorrect ? 0 : 1) };
     StorageModule.setProfilDaten({ protokoll });
-    return { saved: persist(), completedNow };
+    return { saved: persist(), completedNow, zwischenbilanz };
   }
 
   return { load, getStatus, setGoal, recordCard, getLocalDate };
@@ -2214,7 +2224,8 @@ const UIController = (() => {
     if (progressText) progressText.textContent = `Heute: ${status.count} von ${status.goal} beantworteten Karten`;
   }
 
-  function showDailyGoalCelebration() {
+  // art: 'tagesziel' (Tagesziel erreicht) oder 'zwischenbilanz' (10 Karten seit der letzten Erfolgsmeldung)
+  function showDailyGoalCelebration(art = 'tagesziel') {
     const celebration = document.getElementById('daily-goal-celebration');
     const confetti = document.getElementById('celebration-confetti');
     const colors = ['#f43f5e', '#f59e0b', '#10b981', '#3b82f6', '#8b5cf6'];
@@ -2229,10 +2240,18 @@ const UIController = (() => {
       confetti.appendChild(piece);
     }
     // Meldung auf den Ausgangszustand setzen (falls vorher "Für heute fertig" gewählt wurde)
-    document.getElementById('celebration-title').textContent = 'Geschafft!';
-    document.getElementById('celebration-text').textContent = 'Herzlichen Glückwunsch, du hast deine tägliche Lerneinheit absolviert';
+    const { correct, wrong, count, goal } = DailyLearningModule.getStatus();
+    let titel = 'Geschafft!';
+    let text = 'Herzlichen Glückwunsch, du hast deine tägliche Lerneinheit absolviert';
+    if (art === 'zwischenbilanz') {
+      titel = count < goal ? 'Stark, weiter so! 💪' : 'Wow, bist du fleißig! 🌟';
+      text = count < goal
+        ? `Schon ${count} Karten geschafft. Noch ${goal - count} bis zu deinem Tagesziel.`
+        : `Schon ${count} Karten heute. Das ist mehr als dein Tagesziel von ${goal}!`;
+    }
+    document.getElementById('celebration-title').textContent = titel;
+    document.getElementById('celebration-text').textContent = text;
     // Klein darunter: wie viele Wörter heute richtig und falsch waren
-    const { correct, wrong } = DailyLearningModule.getStatus();
     const result = document.getElementById('celebration-result');
     result.textContent = `Heute: ✅ ${correct} richtig · ✏️ ${wrong} falsch`;
     result.hidden = correct + wrong === 0;
@@ -2949,11 +2968,13 @@ function revealWord() {
       }
       LeitnerModule.evaluateAnswer(answeredWord, isCorrect, state.words, skipPromotion, inIntensiveFilter);
       await saveAndRefresh();
-      // Tagesziel erreicht: nächste Karte still vorbereiten, Erfolgsmeldung zeigen und auf die Entscheidung warten
-      nextWord(!dailyProgress.completedNow);
-      if (dailyProgress.completedNow) {
+      // Tagesziel erreicht oder 10 Karten seit der letzten Erfolgsmeldung:
+      // nächste Karte still vorbereiten, Erfolgsmeldung zeigen und auf die Entscheidung warten
+      const meldung = dailyProgress.completedNow ? 'tagesziel' : dailyProgress.zwischenbilanz ? 'zwischenbilanz' : null;
+      nextWord(!meldung);
+      if (meldung) {
         AudioModule.playDailyGoalSuccess();
-        showDailyGoalCelebration();
+        showDailyGoalCelebration(meldung);
       }
     } finally {
       state.answerInProgress = false;
