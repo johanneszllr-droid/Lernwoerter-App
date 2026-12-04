@@ -8327,5 +8327,109 @@
       "fehlerZaehler": 0,
       "intensiv": false
     }
+  },
+  {
+    "id": 1795460510869,
+    "stammdaten": {
+      "wort": "Schneeballschlacht",
+      "beispielsatz": "Nach der Schule machen Momo und seine Freunde eine Schneeballschlacht im Park.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Schneeballschlachten",
+      "emoji": "☃️",
+      "strategie": [
+        "Zerlegen: Schneeball + Schlacht",
+        "Merkwort: Schnee schreibt man mit ee"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510870,
+    "stammdaten": {
+      "wort": "Schlittenfahrt",
+      "beispielsatz": "Momo und Opa machen eine lustige Schlittenfahrt den Hügel hinunter.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Schlittenfahrten",
+      "emoji": "🛷",
+      "strategie": [
+        "Zerlegen: Schlitten + Fahrt",
+        "Ableiten: fahren"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510871,
+    "stammdaten": {
+      "wort": "Ohrenschützer",
+      "beispielsatz": "Bei Eis und kaltem Wind trägt Momo seine flauschigen Ohrenschützer.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Ohrenschützer",
+      "emoji": "👂",
+      "strategie": [
+        "Zerlegen: Ohren + Schützer",
+        "Ableiten: schützen"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
+  },
+  {
+    "id": 1795460510872,
+    "stammdaten": {
+      "wort": "Schneepflug",
+      "beispielsatz": "Am Morgen räumt der Schneepflug die Straße vor Momos Haus frei.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Schneepflüge",
+      "emoji": "🚜",
+      "strategie": [
+        "Zerlegen: Schnee + Pflug",
+        "Verlängern: die Pflüge"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    },
+    "userdaten": {
+      "box": 0,
+      "letztePruefung": null,
+      "fehlerZaehler": 0,
+      "intensiv": false
+    }
   }
 ]
