@@ -220,6 +220,19 @@
 .hafen-chip .hafen-wort, .hafen-zeile .hafen-wort, .hafen-warten .hafen-wort { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; color: #1e293b; }
 .hafen-liste { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
 .hafen-zeile { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 12px; background: white; }
+.schatzkarte { position: relative; padding: 18px 20px 20px; border-radius: 6px 14px 8px 16px; color: #4a3417;
+  background: radial-gradient(ellipse at 20% 15%, rgba(255,255,255,.35), transparent 55%), radial-gradient(ellipse at 85% 90%, rgba(120,72,20,.18), transparent 60%), linear-gradient(135deg, #f6e7c1, #ecd49c);
+  border: 1px solid #c9a865; box-shadow: 0 2px 0 #d8bc80, 0 6px 16px rgba(90,60,20,.18), inset 0 0 28px rgba(140,90,30,.25); font-family: Georgia, "Times New Roman", serif; }
+.schatzkarte h3 { margin: 0 0 4px; font-size: 20px; color: #5b3a12; }
+.schatzkarte-hinweis { margin: 0 0 12px; font-size: 13px; font-style: italic; color: #7a5a2c; }
+.schatzkarte-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 14px; }
+.schatzkarte-liste li { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px dashed rgba(122,90,44,.35); font-size: 17px; }
+.schatzkarte-liste .word-list-emoji { background: rgba(255,255,255,.45); border-color: rgba(122,90,44,.3); }
+.schatzkarte-leer { margin: 0; font-style: italic; }
+.hafen-zahlen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.hafen-zahlen div { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px; text-align: center; }
+.hafen-zahlen b { display: block; font-size: 24px; color: #1e293b; }
+.hafen-zahlen span { font-size: 12px; color: #64748b; }
 .hafen-punkte { display: inline-flex; gap: 3px; }
 .hafen-punkte i { width: 10px; height: 10px; border-radius: 50%; background: #e2e8f0; }
 .hafen-punkte i.voll { background: #f59e0b; }
@@ -3837,26 +3850,28 @@ function revealWord() {
     const frei = Math.max(0, LeitnerModule.MAX_BOX_ONE_WORDS - aktiv.length);
     const teile = [];
 
-    // Aktive Aufträge: fünf Schiffe (B1–B5), jedes aufklappbar
-    const naechstText = tage => tage === 0 ? 'heute dran' : tage === 1 ? 'morgen' : `in ${tage} Tagen`;
-    const unterwegs = aktiv.length + laufend.length;
-    const schiffe = [1, 2, 3, 4, 5].map(nr => {
-      const ws = state.words.filter(w => box(w) === nr)
-        .map(w => ({ w, tage: nr === 1 ? 0 : LeitnerModule.tageBisFaellig(w) }))
-        .sort((a, b) => a.tage - b.tage || sortiereAlpha(a.w, b.w));
-      const heute = ws.filter(x => x.tage === 0).length;
-      const punkte = [1, 2, 3, 4, 5].map(i => `<i class="${i <= nr - 1 ? 'voll' : ''}"></i>`).join('');
-      const zahl = nr === 1 ? `${ws.length} von ${LeitnerModule.MAX_BOX_ONE_WORDS} Plätzen` : `${ws.length} ${ws.length === 1 ? 'Wort' : 'Wörter'}`;
-      const heuteText = nr > 1 && heute ? ` <span class="hafen-naechst heute">${heute} heute dran</span>` : '';
-      const liste = ws.length
-        ? `<ul class="hafen-liste">${ws.map(({ w, tage }) => `<li class="hafen-zeile">${hafenWortHtml(w)}${nr > 1 ? `<span class="hafen-naechst${tage === 0 ? ' heute' : ''}">${naechstText(tage)}</span>` : ''}</li>`).join('')}</ul>`
-        : `<p class="hafen-hinweis">${nr === 1 ? 'Gerade kein Auftrag an Bord. Nimm unten einen wartenden Auftrag an.' : 'Dieses Schiff ist gerade leer.'}</p>`;
-      return `<details class="hafen-insel hafen-schiff"><summary>⛵ Schiff ${nr} <span class="hafen-punkte" aria-label="${nr - 1} von 5 Schritten">${punkte}</span> <span class="hafen-zahl">${zahl}</span>${heuteText}</summary>${liste}</details>`;
-    }).join('');
-    teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-aktiv-titel">
-      <h3 id="hafen-aktiv-titel">🧭 Aktive Aufträge <span class="hafen-zahl">${unterwegs}</span></h3>
-      <p class="hafen-hinweis">Deine Wörter sind auf fünf Schiffen unterwegs. Mit jedem richtigen Wort fährt es ein Schiff weiter, nach Schiff 5 liegt es als Schatz in deiner Schatztruhe. Tippe ein Schiff an, um seine Wörter zu sehen.</p>
-      ${schiffe}
+    // Schatzkarte: die gerade entdeckten Wörter (B1, höchstens 15) als Pergament
+    const karte = aktiv.length
+      ? `<ul class="schatzkarte-liste">${aktiv.map(w => `<li>${hafenWortHtml(w)}</li>`).join('')}</ul>`
+      : '<p class="schatzkarte-leer">Noch leer. Nimm unten einen wartenden Auftrag an.</p>';
+    teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-karte-titel">
+      <div class="schatzkarte">
+        <h3 id="hafen-karte-titel">📜 Deine Schatzkarte</h3>
+        <p class="schatzkarte-hinweis">Diese Wörter hast du gerade entdeckt. ${aktiv.length} von ${LeitnerModule.MAX_BOX_ONE_WORDS} Plätzen</p>
+        ${karte}
+      </div>
+    </section>`);
+
+    // Unterwegs (B2–B5): nur Zahlen, keine Wortlisten
+    const heuteZurueck = laufend.filter(w => LeitnerModule.tageBisFaellig(w) === 0).length;
+    const kurzVorZiel = laufend.filter(w => box(w) === 5).length;
+    teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-unterwegs-titel">
+      <h3 id="hafen-unterwegs-titel">⛵ Unterwegs</h3>
+      ${laufend.length ? `<div class="hafen-zahlen">
+        <div><b>${laufend.length}</b><span>${laufend.length === 1 ? 'Schiff' : 'Schiffe'} unterwegs</span></div>
+        <div><b>${heuteZurueck}</b><span>kommen heute zurück</span></div>
+        <div><b>${kurzVorZiel}</b><span>kurz vor dem Ziel</span></div>
+      </div>` : '<p class="hafen-hinweis">Noch kein Schiff unterwegs. Sobald du ein Wort von der Schatzkarte richtig schreibst, läuft sein Schiff aus.</p>'}
     </section>`);
 
     // Wartende Aufträge: Hafenmeister zuerst, dann nach Inseln
