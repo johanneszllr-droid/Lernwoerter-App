@@ -14,7 +14,9 @@
       ],
       "tags": [
         "Sport"
-      ]
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 1,
@@ -35,7 +37,9 @@
       "strategie": [
         "Merkwort: für schreibt man mit ü und ohne h"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 1,
@@ -56,7 +60,9 @@
       "strategie": [
         "Merkwort: von schreibt man mit v"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 1,
@@ -77,7 +83,9 @@
       "strategie": [
         "Verlängern: die Tische"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 1,
@@ -99,7 +107,9 @@
         "Merkwort: Straße schreibt man mit ß, weil das a lang ist",
         "Schwingen: Stra-ße"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 1,
@@ -120,7 +130,9 @@
       "strategie": [
         "Merkwort: und endet mit d"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 1,
@@ -141,7 +153,9 @@
       "strategie": [
         "Merkwort: viel schreibt man mit v und ie"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 1,
@@ -162,7 +176,9 @@
       "strategie": [
         "Merkwort: sehr schreibt man mit h"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 1,
@@ -183,7 +199,9 @@
       "strategie": [
         "Merkwort: fahren schreibt man mit h"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 1,
@@ -204,7 +222,9 @@
       "strategie": [
         "Schwingen: E-cke"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 1,
@@ -227,7 +247,9 @@
       ],
       "tags": [
         "Natur"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 1,
@@ -248,7 +270,9 @@
       "strategie": [
         "Schwingen: ste-chen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 1,
@@ -269,7 +293,9 @@
       "strategie": [
         "Verlängern: die Bretter"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 1,
@@ -295,7 +321,9 @@
         "Natur",
         "Urlaub",
         "Wüste"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 1,
@@ -316,7 +344,9 @@
       "strategie": [
         "Schwingen: fan-gen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 1,
@@ -337,7 +367,9 @@
       "strategie": [
         "Verlängern: die Schränke"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -358,7 +390,9 @@
       "strategie": [
         "Schwingen: Lie-be"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -379,7 +413,9 @@
       "strategie": [
         "Schwingen: Schrit-te"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -400,7 +436,9 @@
       "strategie": [
         "Schwingen: Trep-pe"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -421,7 +459,9 @@
       "strategie": [
         "Schwingen: Klas-se"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -442,7 +482,9 @@
       "strategie": [
         "Schwingen: Schu-le"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -463,7 +505,9 @@
       "strategie": [
         "Schwingen: Wil-le"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -484,7 +528,9 @@
       "strategie": [
         "Verlängern: die Wünsche"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -506,7 +552,9 @@
         "Merkwort: ver- schreibt man mit v",
         "Schwingen: ver-lie-ren"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -528,7 +576,9 @@
         "Merkwort: ver- schreibt man mit v",
         "Schwingen: ver-su-chen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -552,7 +602,9 @@
       "tags": [
         "Fußball",
         "Sport"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -575,7 +627,9 @@
       ],
       "tags": [
         "Herbst"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -599,7 +653,9 @@
       "tags": [
         "Herbst",
         "Natur"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -620,7 +676,9 @@
       "strategie": [
         "Merkwort: sind endet mit d"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -641,7 +699,9 @@
       "strategie": [
         "Merkwort: seit mit t wie bei der Zeit"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -662,7 +722,9 @@
       "strategie": [
         "Schwingen: ges-tern"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -683,7 +745,9 @@
       "strategie": [
         "Merkwort: ihr seid schreibt man mit d"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -704,7 +768,9 @@
       "strategie": [
         "Verlängern: der nette Nachbar"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -725,7 +791,9 @@
       "strategie": [
         "Schwingen: gu-cken"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -747,7 +815,9 @@
         "Verlängern: der große Elefant",
         "Merkwort: groß schreibt man mit ß, weil das o lang ist"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -768,7 +838,9 @@
       "strategie": [
         "Schwingen: Kel-ler"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -789,7 +861,9 @@
       "strategie": [
         "Schwingen: klein"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -810,7 +884,9 @@
       "strategie": [
         "Ableiten: stinken"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -831,7 +907,9 @@
       "strategie": [
         "Verlängern: die Männer"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -852,7 +930,9 @@
       "strategie": [
         "Verlängern: die Frauen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -873,7 +953,9 @@
       "strategie": [
         "Verlängern: die Herren"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -894,7 +976,9 @@
       "strategie": [
         "Schwingen: müs-sen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -915,7 +999,9 @@
       "strategie": [
         "Verlängern: wir sagen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -936,7 +1022,9 @@
       "strategie": [
         "Verlängern: wir wollen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -957,7 +1045,9 @@
       "strategie": [
         "Schwingen: wol-len"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -979,7 +1069,9 @@
         "Zerlegen: viel + leicht",
         "Merkwort: vielleicht schreibt man mit v und ll"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1000,7 +1092,9 @@
       "strategie": [
         "Schwingen: Zim-mer"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1023,7 +1117,9 @@
       ],
       "tags": [
         "Technik"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1044,7 +1140,9 @@
       "strategie": [
         "Merkwort: Stuhl schreibt man mit h"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1065,7 +1163,9 @@
       "strategie": [
         "Merkwort: doof schreibt man mit oo"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1086,7 +1186,9 @@
       "strategie": [
         "Verlängern: die Hände"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1107,7 +1209,9 @@
       "strategie": [
         "Verlängern: die Füße"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1130,7 +1234,9 @@
       ],
       "tags": [
         "Tiere"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1153,7 +1259,9 @@
       ],
       "tags": [
         "Tiere"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1174,7 +1282,9 @@
       "strategie": [
         "Schwingen: brin-gen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1198,7 +1308,9 @@
       "tags": [
         "Tiere",
         "Frühling"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1219,7 +1331,9 @@
       "strategie": [
         "Merkwort: wieder (noch einmal) schreibt man mit ie"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1240,7 +1354,9 @@
       "strategie": [
         "Schwingen: se-hen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1262,7 +1378,9 @@
         "Ableiten: die Wahl",
         "Merkwort: wählen schreibt man mit h"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1286,7 +1404,9 @@
       "tags": [
         "Essen&Trinken",
         "Natur"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1310,7 +1430,9 @@
       "tags": [
         "Sommer",
         "Weltall"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1333,7 +1455,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1356,7 +1480,9 @@
       ],
       "tags": [
         "Sport"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1380,7 +1506,9 @@
       "tags": [
         "Sport",
         "Sommer"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1401,7 +1529,9 @@
       "strategie": [
         "Schwingen: fal-len"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1422,7 +1552,9 @@
       "strategie": [
         "Schwingen: kön-nen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1443,7 +1575,9 @@
       "strategie": [
         "Schwingen: kam"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1464,7 +1598,9 @@
       "strategie": [
         "Merkwort: nach schreibt man mit ch"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1485,7 +1621,9 @@
       "strategie": [
         "Merkwort: früh schreibt man mit h"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1506,7 +1644,9 @@
       "strategie": [
         "Merkwort: spät schreibt man mit ä"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1527,7 +1667,9 @@
       "strategie": [
         "Schwingen: Brü-cke"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1551,7 +1693,9 @@
       ],
       "tags": [
         "Urlaub"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1574,7 +1718,9 @@
       ],
       "tags": [
         "Winter"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1597,7 +1743,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1618,7 +1766,9 @@
       "strategie": [
         "Schwingen: er-schre-cken"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1641,7 +1791,9 @@
       ],
       "tags": [
         "Tiere"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1662,7 +1814,9 @@
       "strategie": [
         "Merkwort: jetzt schreibt man mit tz"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1683,7 +1837,9 @@
       "strategie": [
         "Verlängern: die Briefe"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1704,7 +1860,9 @@
       "strategie": [
         "Schwingen: flie-gen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1725,7 +1883,9 @@
       "strategie": [
         "Schwingen: rie-chen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1746,7 +1906,9 @@
       "strategie": [
         "Schwingen: lü-gen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1767,7 +1929,9 @@
       "strategie": [
         "Merkwort: nie schreibt man mit ie"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1788,7 +1952,9 @@
       "strategie": [
         "Merkwort: nicht schreibt man mit ch"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1809,7 +1975,9 @@
       "strategie": [
         "Merkwort: Zahn schreibt man mit h"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1831,7 +1999,9 @@
         "Ableiten: lehren",
         "Merkwort: Lehrer schreibt man mit h"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1852,7 +2022,9 @@
       "strategie": [
         "Schwingen: ge-hen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1873,7 +2045,9 @@
       "strategie": [
         "Verlängern: wir gehen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1895,7 +2069,9 @@
         "Ableiten: früh",
         "Merkwort: früher schreibt man mit h"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1917,7 +2093,9 @@
         "Ableiten: froh",
         "Merkwort: fröhlich schreibt man mit h"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1938,7 +2116,9 @@
       "strategie": [
         "Ableiten: die Zahl"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1961,7 +2141,9 @@
       ],
       "tags": [
         "Tiere"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -1984,7 +2166,9 @@
       ],
       "tags": [
         "Tiere"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2007,7 +2191,9 @@
       ],
       "tags": [
         "Natur"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2028,7 +2214,9 @@
       "strategie": [
         "Verlängern: die Gelder"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2049,7 +2237,9 @@
       "strategie": [
         "Schwingen: las-sen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2070,7 +2260,9 @@
       "strategie": [
         "Merkwort: das (der, die, das) schreibt man mit einem s"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2091,7 +2283,9 @@
       "strategie": [
         "Merkwort: plötzlich schreibt man mit tz"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2112,7 +2306,9 @@
       "strategie": [
         "Merkwort: wie schreibt man mit ie"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2133,7 +2329,9 @@
       "strategie": [
         "Verlängern: wir heißen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2154,7 +2352,9 @@
       "strategie": [
         "Schwingen: du"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2176,7 +2376,9 @@
         "Merkwort: heiße schreibt man mit ß, weil ei ein langer Laut ist",
         "Schwingen: hei-ße"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2198,7 +2400,9 @@
         "Merkwort: draußen schreibt man mit ß, weil au ein langer Laut ist",
         "Schwingen: drau-ßen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2219,7 +2423,9 @@
       "strategie": [
         "Merkwort: Angst schreibt man mit ngst"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2240,7 +2446,9 @@
       "strategie": [
         "Verlängern: die Hefte"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2261,7 +2469,9 @@
       "strategie": [
         "Schwingen: Fa-mi-li-e"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2282,7 +2492,9 @@
       "strategie": [
         "Ableiten: das Glück"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2304,7 +2516,9 @@
         "Merkwort: der Tod mit d, aber tot mit t",
         "Verlängern: die Tode"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2327,7 +2541,9 @@
       ],
       "tags": [
         "Tiere"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2348,7 +2564,9 @@
       "strategie": [
         "Merkwort: ist endet mit t"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2370,7 +2588,9 @@
         "Verlängern: der tote Vogel",
         "Merkwort: tot mit t, aber der Tod mit d"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2394,7 +2614,9 @@
       ],
       "tags": [
         "Winter"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2417,7 +2639,9 @@
       ],
       "tags": [
         "Winter"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2440,7 +2664,9 @@
       ],
       "tags": [
         "Winter"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2461,7 +2687,9 @@
       "strategie": [
         "Verlängern: die Dinge"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2482,7 +2710,9 @@
       "strategie": [
         "Verlängern: die Dächer"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2503,7 +2733,9 @@
       "strategie": [
         "Verlängern: die Löcher"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2526,7 +2758,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2549,7 +2783,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2572,7 +2808,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2593,7 +2831,9 @@
       "strategie": [
         "Verlängern: die Schuhe"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2615,7 +2855,9 @@
         "Verlängern: die rechtzeitige Ankunft",
         "Zerlegen: recht + Zeit + ig"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2636,7 +2878,9 @@
       "strategie": [
         "Schwingen: gleich"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2657,7 +2901,9 @@
       "strategie": [
         "Verlängern: die dringende Frage"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2678,7 +2924,9 @@
       "strategie": [
         "Verlängern: die Bücher"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2701,7 +2949,9 @@
       ],
       "tags": [
         "Natur"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2724,7 +2974,9 @@
       ],
       "tags": [
         "Sommer"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2747,7 +2999,9 @@
       ],
       "tags": [
         "Winter"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2768,7 +3022,9 @@
       "strategie": [
         "Verlängern: die Plätze"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2789,7 +3045,9 @@
       "strategie": [
         "Verlängern: die Sätze"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2810,7 +3068,9 @@
       "strategie": [
         "Verlängern: die witzige Geschichte"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2831,7 +3091,9 @@
       "strategie": [
         "Verlängern: die Witze"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2852,7 +3114,9 @@
       "strategie": [
         "Ableiten: das Band"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2873,7 +3137,9 @@
       "strategie": [
         "Verlängern: die Zwerge"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2894,7 +3160,9 @@
       "strategie": [
         "Verlängern: der blinde Maulwurf"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2915,7 +3183,9 @@
       "strategie": [
         "Verlängern: das gesunde Obst"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2936,7 +3206,9 @@
       "strategie": [
         "Verlängern: die kluge Eule"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2957,7 +3229,9 @@
       "strategie": [
         "Verlängern: das wilde Pferd"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -2978,7 +3252,9 @@
       "strategie": [
         "Verlängern: die Tage"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3000,7 +3276,9 @@
         "Ableiten: der Raum",
         "Zerlegen: auf + räumen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3021,7 +3299,9 @@
       "strategie": [
         "Ableiten: der Traum"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3042,7 +3322,9 @@
       "strategie": [
         "Merkwort: Gefahr schreibt man mit h"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3066,7 +3348,9 @@
       "tags": [
         "Sommer",
         "Natur"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3089,7 +3373,9 @@
       ],
       "tags": [
         "Natur"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3110,7 +3396,9 @@
       "strategie": [
         "Verlängern: wir putzen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3131,7 +3419,9 @@
       "strategie": [
         "Merkwort: Fehler schreibt man mit h"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3154,7 +3444,9 @@
       ],
       "tags": [
         "Urlaub"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3178,7 +3470,9 @@
       "tags": [
         "Sommer",
         "Natur"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3201,7 +3495,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3224,7 +3520,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3249,7 +3547,9 @@
         "Essen&Trinken",
         "Natur",
         "Wald"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3271,7 +3571,9 @@
         "Merkwort: ver- schreibt man mit v",
         "Schwingen: ver-ste-hen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3293,7 +3595,9 @@
         "Zerlegen: vor + her",
         "Merkwort: vor schreibt man mit v"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3318,7 +3622,9 @@
       "tags": [
         "Tiere",
         "Sommer"
-      ]
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3341,7 +3647,9 @@
       ],
       "tags": [
         "Tiere"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3366,7 +3674,9 @@
       "tags": [
         "Natur",
         "Wald"
-      ]
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3387,7 +3697,9 @@
       "strategie": [
         "Merkwort: quer schreibt man mit qu"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3411,7 +3723,9 @@
       "tags": [
         "Halloween",
         "Fasching"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3433,7 +3747,9 @@
         "Merkwort: Quadrat schreibt man mit Qu",
         "Schwingen: Qua-drat"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3457,7 +3773,9 @@
       "tags": [
         "Länder",
         "Urlaub"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3480,7 +3798,9 @@
       ],
       "tags": [
         "Weltall"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3504,7 +3824,9 @@
       "tags": [
         "Sommer",
         "Urlaub"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3528,7 +3850,9 @@
       "tags": [
         "Fußball",
         "Sport"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3549,7 +3873,9 @@
       "strategie": [
         "Verlängern: die Schlüsse"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3570,7 +3896,9 @@
       "strategie": [
         "Schwingen: Bril-le"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3592,7 +3920,9 @@
         "Schwingen: Rech-nung",
         "Ableiten: rechnen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3613,7 +3943,9 @@
       "strategie": [
         "Schwingen: bren-nen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3634,7 +3966,9 @@
       "strategie": [
         "Merkwort: Haare schreibt man mit aa"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3655,7 +3989,9 @@
       "strategie": [
         "Verlängern: der harte Stein"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3676,7 +4012,9 @@
       "strategie": [
         "Schwingen: weich"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3697,7 +4035,9 @@
       "strategie": [
         "Schwingen: fest"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3718,7 +4058,9 @@
       "strategie": [
         "Verlängern: das dünne Eis"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3739,7 +4081,9 @@
       "strategie": [
         "Verlängern: die dicke Jacke"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3760,7 +4104,9 @@
       "strategie": [
         "Verlängern: die fette Raupe"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3781,7 +4127,9 @@
       "strategie": [
         "Verlängern: die Fürze"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3802,7 +4150,9 @@
       "strategie": [
         "Zerlegen: krank + heit"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3824,7 +4174,9 @@
         "Verlängern: die Erlebnisse",
         "Ableiten: erleben"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3845,7 +4197,9 @@
       "strategie": [
         "Verlängern: die Zeugnisse"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3866,7 +4220,9 @@
       "strategie": [
         "Schwingen: Pa-ket"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3889,7 +4245,9 @@
       ],
       "tags": [
         "Technik"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3913,7 +4271,9 @@
       ],
       "tags": [
         "Tiere"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3934,7 +4294,9 @@
       "strategie": [
         "Schwingen: Na-se"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3955,7 +4317,9 @@
       "strategie": [
         "Verlängern: die Münder"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3976,7 +4340,9 @@
       "strategie": [
         "Merkwort: außen schreibt man mit ß, weil au ein langer Laut ist"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -3997,7 +4363,9 @@
       "strategie": [
         "Schwingen: in-nen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4022,7 +4390,9 @@
         "Tiere",
         "Frühling",
         "Natur"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4046,7 +4416,9 @@
       "tags": [
         "Tiere",
         "Sommer"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4067,7 +4439,9 @@
       "strategie": [
         "Verlängern: die Küsse"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4090,7 +4464,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4113,7 +4489,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4136,7 +4514,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4159,7 +4539,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4182,7 +4564,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4205,7 +4589,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4226,7 +4612,9 @@
       "strategie": [
         "Schwingen: Kis-sen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4249,7 +4637,9 @@
       ],
       "tags": [
         "Winter"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4273,7 +4663,9 @@
       "tags": [
         "Essen&Trinken",
         "Herbst"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4294,7 +4686,9 @@
       "strategie": [
         "Verlängern: die Schlösser"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4317,7 +4711,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4340,7 +4736,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4363,7 +4761,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4386,7 +4786,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4409,7 +4811,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4430,7 +4834,9 @@
       "strategie": [
         "Schwingen: Fens-ter"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4453,7 +4859,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4476,7 +4884,9 @@
       ],
       "tags": [
         "Winter"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4500,7 +4910,9 @@
       "tags": [
         "Fußball",
         "Sport"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4524,7 +4936,9 @@
       "tags": [
         "Fußball",
         "Sport"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4549,7 +4963,9 @@
       "tags": [
         "Fußball",
         "Sport"
-      ]
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4572,7 +4988,9 @@
       ],
       "tags": [
         "Sport"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4593,7 +5011,9 @@
       "strategie": [
         "Schwingen: Freun-de"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4614,7 +5034,9 @@
       "strategie": [
         "Verlängern: die laute Musik"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4635,7 +5057,9 @@
       "strategie": [
         "Schwingen: heu-te"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4656,7 +5080,9 @@
       "strategie": [
         "Verlängern: wir sagen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4677,7 +5103,9 @@
       "strategie": [
         "Verlängern: der runde Fußball"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4698,7 +5126,9 @@
       "strategie": [
         "Ableiten: waschen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4720,7 +5150,9 @@
         "Schwingen: biss-chen",
         "Merkwort: bisschen schreibt man mit ss"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4741,7 +5173,9 @@
       "strategie": [
         "Merkwort: ihn schreibt man mit ih"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4764,7 +5198,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4785,7 +5221,9 @@
       "strategie": [
         "Verlängern: wir üben"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4806,7 +5244,9 @@
       "strategie": [
         "Verlängern: wir bleiben"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4829,7 +5269,9 @@
       ],
       "tags": [
         "Sommer"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4850,7 +5292,9 @@
       "strategie": [
         "Schwingen: die-se"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4871,7 +5315,9 @@
       "strategie": [
         "Schwingen: kom-men"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4894,7 +5340,9 @@
       ],
       "tags": [
         "Essen&Trinken"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4915,7 +5363,9 @@
       "strategie": [
         "Schwingen: im-mer"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4936,7 +5386,9 @@
       "strategie": [
         "Verlängern: die Spiele"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4959,7 +5411,9 @@
       ],
       "tags": [
         "Tiere"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -4980,7 +5434,9 @@
       "strategie": [
         "Verlängern: der schnelle Gepard"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5001,7 +5457,9 @@
       "strategie": [
         "Verlängern: die Wände"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5022,7 +5480,9 @@
       "strategie": [
         "Verlängern: die Bänke"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5043,7 +5503,9 @@
       "strategie": [
         "Schwingen: Rit-ter"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5066,7 +5528,9 @@
       ],
       "tags": [
         "Halloween"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5090,7 +5554,9 @@
       "tags": [
         "Fremdwörter",
         "Fasching"
-      ]
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5113,7 +5579,9 @@
       ],
       "tags": [
         "Tiere"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5137,7 +5605,9 @@
       "tags": [
         "Fremdwörter",
         "Technik"
-      ]
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5158,7 +5628,9 @@
       "strategie": [
         "Verlängern: die Lichter"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5182,7 +5654,9 @@
       "tags": [
         "Autos",
         "Urlaub"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5203,7 +5677,9 @@
       "strategie": [
         "Verlängern: das kranke Kind"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5224,7 +5700,9 @@
       "strategie": [
         "Ableiten: spannen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5246,7 +5724,9 @@
         "Merkwort: verwandt endet mit dt",
         "Merkwort: ver- schreibt man mit v"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5267,7 +5747,9 @@
       "strategie": [
         "Verlängern: die Bilder"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5288,7 +5770,9 @@
       "strategie": [
         "Verlängern: die Künste"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5310,7 +5794,9 @@
         "Zerlegen: Geburt + s + Tag",
         "Verlängern: die Tage"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5332,7 +5818,9 @@
         "Ableiten: der Name",
         "Merkwort: nämlich schreibt man ohne h"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5355,7 +5843,9 @@
       ],
       "tags": [
         "Fremdwörter"
-      ]
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5377,7 +5867,9 @@
         "Ableiten: fahren",
         "Merkwort: gefahren schreibt man mit h"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5399,7 +5891,9 @@
         "Zerlegen: Sams + Tag",
         "Verlängern: die Tage"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5421,7 +5915,9 @@
         "Zerlegen: Sonn + Tag",
         "Verlängern: die Tage"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5443,7 +5939,9 @@
         "Zerlegen: Mon + Tag",
         "Verlängern: die Tage"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5465,7 +5963,9 @@
         "Zerlegen: Diens + Tag",
         "Verlängern: die Tage"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5486,7 +5986,9 @@
       "strategie": [
         "Zerlegen: Mitte + Woche"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5508,7 +6010,9 @@
         "Zerlegen: Donners + Tag",
         "Verlängern: die Tage"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5530,7 +6034,9 @@
         "Zerlegen: Frei + Tag",
         "Verlängern: die Tage"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5551,7 +6057,9 @@
       "strategie": [
         "Schwingen: Mut-ter"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5572,7 +6080,9 @@
       "strategie": [
         "Schwingen: Mus-ter"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5593,7 +6103,9 @@
       "strategie": [
         "Ableiten: der Haken"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5616,7 +6128,9 @@
       ],
       "tags": [
         "Winter"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5638,7 +6152,9 @@
         "Zerlegen: Baby + Decke",
         "Merkwort: Baby schreibt man mit y"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5659,7 +6175,9 @@
       "strategie": [
         "Verlängern: die Kinder"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5683,7 +6201,9 @@
       "tags": [
         "Herbst",
         "Halloween"
-      ]
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5704,7 +6224,9 @@
       "strategie": [
         "Schwingen: zu-sam-men"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5725,7 +6247,9 @@
       "strategie": [
         "Zerlegen: ins + gesamt"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5747,7 +6271,9 @@
         "Merkwort: hundert endet mit t",
         "Schwingen: hun-dert"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5768,7 +6294,9 @@
       "strategie": [
         "Verlängern: tausende"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5789,7 +6317,9 @@
       "strategie": [
         "Schwingen: elf"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5810,7 +6340,9 @@
       "strategie": [
         "Schwingen: zwölf"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5831,7 +6363,9 @@
       "strategie": [
         "Schwingen: Zwil-ling"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5852,7 +6386,9 @@
       "strategie": [
         "Schwingen: Men-ge"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5877,7 +6413,9 @@
         "Tiere",
         "Herbst",
         "Wald"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5900,7 +6438,9 @@
       ],
       "tags": [
         "Natur"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5923,7 +6463,9 @@
       ],
       "tags": [
         "Sport"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5947,7 +6489,9 @@
       ],
       "tags": [
         "Fremdwörter"
-      ]
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5968,7 +6512,9 @@
       "strategie": [
         "Zerlegen: des + wegen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -5991,7 +6537,9 @@
       ],
       "tags": [
         "Autos"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6012,7 +6560,9 @@
       "strategie": [
         "Schwingen: Schul-ter"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6033,7 +6583,9 @@
       "strategie": [
         "Ableiten: machen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6054,7 +6606,9 @@
       "strategie": [
         "Merkwort: hier schreibt man mit ie"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6075,7 +6629,9 @@
       "strategie": [
         "Schwingen: spa-zie-ren"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6098,7 +6654,9 @@
       ],
       "tags": [
         "Fremdwörter"
-      ]
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6119,7 +6677,9 @@
       "strategie": [
         "Merkwort: schrie schreibt man mit ie"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6140,7 +6700,9 @@
       "strategie": [
         "Verlängern: wir kriegen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6164,7 +6726,9 @@
       ],
       "tags": [
         "Winter"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6185,7 +6749,9 @@
       "strategie": [
         "Ableiten: groß"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6206,7 +6772,9 @@
       "strategie": [
         "Schwingen: Ka-len-der"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6228,7 +6796,9 @@
         "Merkwort: voll schreibt man mit v",
         "Verlängern: der volle Korb"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6251,7 +6821,9 @@
       ],
       "tags": [
         "Winter"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6273,7 +6845,9 @@
         "Merkwort: voller schreibt man mit v",
         "Ableiten: voll"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6294,7 +6868,9 @@
       "strategie": [
         "Ableiten: ich will"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6316,7 +6892,9 @@
         "Merkwort: Vater schreibt man mit V",
         "Schwingen: Va-ter"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6337,7 +6915,9 @@
       "strategie": [
         "Schwingen: Bru-der"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6359,7 +6939,9 @@
         "Zerlegen: vor + lesen",
         "Merkwort: vor schreibt man mit v"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6381,7 +6963,9 @@
         "Merkwort: Text schreibt man mit x",
         "Verlängern: die Texte"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6402,7 +6986,9 @@
       "strategie": [
         "Verlängern: die Gedichte"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6423,7 +7009,9 @@
       "strategie": [
         "Verlängern: wir müssen"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6447,7 +7035,9 @@
       ],
       "tags": [
         "Urlaub"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6469,7 +7059,9 @@
         "Zerlegen: vor + stellen",
         "Merkwort: vor schreibt man mit v"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6493,7 +7085,9 @@
       ],
       "tags": [
         "Autos"
-      ]
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6517,7 +7111,9 @@
       ],
       "tags": [
         "Autos"
-      ]
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6539,7 +7135,9 @@
         "Zerlegen: ver + lesen",
         "Merkwort: ver schreibt man mit v"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6561,7 +7159,9 @@
         "Zerlegen: ver + sagen",
         "Merkwort: ver schreibt man mit v"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6583,7 +7183,9 @@
         "Zerlegen: vor + sagen",
         "Merkwort: vor schreibt man mit v"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6605,7 +7207,9 @@
         "Zerlegen: ver + nehmen",
         "Merkwort: ver schreibt man mit v"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6627,7 +7231,9 @@
         "Zerlegen: vor + nehmen",
         "Merkwort: vor schreibt man mit v"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6649,7 +7255,9 @@
         "Zerlegen: ver + stellen",
         "Merkwort: ver schreibt man mit v"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6670,7 +7278,9 @@
       "strategie": [
         "Verlängern: die stille Nacht"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6695,7 +7305,9 @@
         "Tiere",
         "Herbst",
         "Wald"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6718,7 +7330,9 @@
       ],
       "tags": [
         "Winter"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6739,7 +7353,9 @@
       "strategie": [
         "Verlängern: der weiße Schnee"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6763,7 +7379,9 @@
       "tags": [
         "Winter",
         "Weltall"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6788,7 +7406,9 @@
       "tags": [
         "Winter",
         "Wald"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6812,7 +7432,9 @@
       ],
       "tags": [
         "Winter"
-      ]
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6836,7 +7458,9 @@
       "tags": [
         "Tiere",
         "Wald"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6858,7 +7482,9 @@
         "Ableiten: glauben",
         "Zerlegen: un + glaub + lich"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6880,7 +7506,9 @@
         "Ableiten: die Schuld",
         "Merkwort: ent schreibt man mit t"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6901,7 +7529,9 @@
       "strategie": [
         "Verlängern: die Abende"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6926,7 +7556,9 @@
       "tags": [
         "Essen&Trinken",
         "Fremdwörter"
-      ]
+      ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6949,7 +7581,9 @@
       ],
       "tags": [
         "Tiere"
-      ]
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6972,7 +7606,9 @@
       ],
       "tags": [
         "Tiere"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -6995,7 +7631,9 @@
       ],
       "tags": [
         "Wüste"
-      ]
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -7019,7 +7657,9 @@
       "tags": [
         "Essen&Trinken",
         "Tiere"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -7040,7 +7680,9 @@
       "strategie": [
         "Merkwort: Wachs schreibt man mit chs"
       ],
-      "tags": []
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -7064,7 +7706,9 @@
       "tags": [
         "Tiere",
         "Wald"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
@@ -7088,7 +7732,9 @@
       "tags": [
         "Tiere",
         "Wald"
-      ]
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
     },
     "userdaten": {
       "box": 0,
