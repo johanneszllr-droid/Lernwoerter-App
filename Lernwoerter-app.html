@@ -201,6 +201,44 @@
 .taler-table td.leer { color: #b9a37a; }
 .taler-hinweis { margin: 4px 0 0; color: #a16207; font-size: 12px; }
 .treasure-count { margin: 0 0 12px; color: #92400e; font-size: 14px; font-weight: 700; }
+/* Kind-Navigation: drei Orte */
+.kid-nav { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; padding: 6px; border: 1px solid rgba(226,232,240,.8); border-radius: 20px; background: rgba(255,255,255,.88); box-shadow: 0 4px 20px -2px rgba(15,23,42,.05); }
+.kid-tab { min-height: 54px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 8px 10px; border: 0; border-radius: 15px; background: transparent; color: #475569; font-size: 16px; font-weight: 800; cursor: pointer; transition: background .18s ease, color .18s ease; }
+.kid-tab:hover { background: #f8fafc; }
+.kid-tab.active { background: #eef2ff; color: #4f46e5; }
+.kid-tab:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+.kid-icon { font-size: 24px; line-height: 1; display: inline-flex; }
+.kid-icon .truhe-icon { width: 30px; height: 26px; vertical-align: 0; }
+.drawer-sub { display: block; color: #94a3b8; font-size: 11px; font-weight: 700; }
+/* Hafen */
+.hafen-bereich { margin: 0 0 22px; }
+.hafen-bereich h3 { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 10px; margin: 0 0 4px; color: #1e293b; font-size: 17px; }
+.hafen-bereich h3 .hafen-zahl { color: #64748b; font-size: 13px; font-weight: 700; }
+.hafen-hinweis { margin: 0 0 10px; color: #64748b; font-size: 13px; }
+.hafen-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hafen-chip { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border: 1px solid #c7d2fe; border-radius: 12px; background: #eef2ff; }
+.hafen-chip .hafen-wort, .hafen-zeile .hafen-wort, .hafen-warten .hafen-wort { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 700; color: #1e293b; }
+.hafen-liste { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.hafen-zeile { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 8px 12px; border: 1px solid #e2e8f0; border-radius: 12px; background: white; }
+.hafen-punkte { display: inline-flex; gap: 3px; }
+.hafen-punkte i { width: 10px; height: 10px; border-radius: 50%; background: #e2e8f0; }
+.hafen-punkte i.voll { background: #f59e0b; }
+.hafen-stand { color: #475569; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.hafen-naechst { color: #64748b; font-size: 12px; white-space: nowrap; }
+.hafen-naechst.heute { color: #15803d; font-weight: 800; }
+.hafen-insel { margin: 0 0 8px; border: 1px solid #e2e8f0; border-radius: 14px; background: white; }
+.hafen-insel > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 12px; cursor: pointer; font-weight: 800; color: #334155; list-style: none; }
+.hafen-insel > summary::-webkit-details-marker { display: none; }
+.hafen-insel > summary::before { content: '▸'; color: #94a3b8; transition: transform .15s; }
+.hafen-insel[open] > summary::before { transform: rotate(90deg); }
+.hafen-insel > summary .hafen-zahl { color: #64748b; font-size: 13px; font-weight: 700; }
+.hafen-insel .hafen-liste { padding: 0 10px 10px; }
+.hafen-warten { display: grid; grid-template-columns: 28px minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 6px 8px 6px 12px; border: 1px solid #e2e8f0; border-radius: 12px; background: #f8fafc; }
+.hafen-warten.meister { border-color: #93c5fd; background: #eff6ff; }
+.hafen-warten .btn { min-height: 38px; padding: 6px 12px; font-size: 13px; }
+.hafen-anker { color: #1d4ed8; font-size: 12px; font-weight: 800; }
+.hafen-anker.hafen-heute { color: #15803d; margin: 0 0 6px; }
+.hafen-spaeter { margin-top: 8px; }
  .storage-word-text { flex: 1; min-width: 0; color: #1e293b; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
  .storage-order-actions { display: flex; gap: 5px; }
  .storage-order-actions .btn { min-width: 38px; min-height: 36px; padding: 5px 9px; border-radius: 9px; font-size: 17px; }
@@ -293,7 +331,11 @@
  @keyframes cardPop { 0% { transform: scale(.98) translateY(6px); opacity: .6; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
  .animate-card { animation: cardPop .28s cubic-bezier(.22,1,.36,1) forwards; }
  @media (max-width: 760px) {
-  .app-shell { padding: 10px 12px 24px; gap: 14px; }
+  .app-shell { padding: 10px 12px 96px; gap: 14px; }
+  .kid-nav { position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 40; box-shadow: 0 8px 30px rgba(15,23,42,.18); background: rgba(255,255,255,.97); }
+  .kid-tab { flex-direction: column; gap: 2px; min-height: 58px; font-size: 13px; }
+  .hafen-zeile { grid-template-columns: 26px minmax(0, 1fr) auto; }
+  .hafen-zeile .hafen-naechst { grid-column: 2 / -1; }
   .app-header { position: sticky; top: 6px; grid-template-columns: auto auto minmax(0, 1fr); gap: 9px; padding: 9px; border-radius: 19px; }
   .header-actions { gap: 6px; }
   .menu-toggle { width: 38px; height: 38px; padding: 0; font-size: 21px; }
@@ -365,7 +407,7 @@
       <span aria-hidden="true">☰</span>
      </button>
     </div>
-   <span class="current-section" id="current-section" aria-live="polite">Lernen</span>
+   <span class="current-section" id="current-section" aria-live="polite">Entdecken</span>
    <div class="brand-row">
     <img class="brand-icon" src="./Momo_Maus.png" alt="Momo, das Logo der Lernwörter-App">
     <div class="brand-copy">
@@ -375,15 +417,19 @@
    </div>
   </header>
 
+  <nav class="kid-nav" id="kid-nav" aria-label="Orte">
+   <button class="kid-tab active" type="button" data-tab="learn" aria-current="page" onclick="showTab('learn')"><span class="kid-icon" aria-hidden="true">🧭</span><span>Entdecken</span></button>
+   <button class="kid-tab" type="button" data-tab="hafen" onclick="showTab('hafen')"><span class="kid-icon" aria-hidden="true">⚓</span><span>Hafen</span></button>
+   <button class="kid-tab" type="button" data-tab="treasure" onclick="showTab('treasure')"><span class="kid-icon" aria-hidden="true"><svg class="truhe-icon" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><rect x="6" y="22" width="52" height="30" rx="6" fill="#B7791F" stroke="#5C3A0A" stroke-width="3"/><path d="M6 28 Q6 6 32 6 Q58 6 58 28 Z" fill="#D69E2E" stroke="#5C3A0A" stroke-width="3"/><rect x="27" y="24" width="10" height="12" rx="2" fill="#F2B705" stroke="#5C3A0A" stroke-width="2.5"/></svg></span><span>Schatztruhe</span></button>
+  </nav>
+
   <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation" hidden>
    <div class="drawer-header">
-    <span class="drawer-title">Navigation</span>
+    <span class="drawer-title">Hafenmeister <span class="drawer-sub">für Eltern</span></span>
     <button class="drawer-close" type="button" aria-label="Navigation schließen" onclick="UIController.closeNavigationMenu()">×</button>
    </div>
-   <button class="nav-tab active" id="nav-learn" data-tab="learn" aria-current="page" onclick="showTab('learn')">🎯 <span>Lernen</span></button>
    <button class="nav-tab" id="nav-manage" data-tab="manage" onclick="showTab('manage')">📖 <span>Wörterbuch</span></button>
-   <button class="nav-tab" id="nav-storage" data-tab="storage" onclick="showTab('storage')">📦 <span>Wörterspeicher</span></button>
-   <button class="nav-tab" id="nav-treasure" data-tab="treasure" onclick="showTab('treasure')"><svg class="truhe-icon" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><rect x="6" y="22" width="52" height="30" rx="6" fill="#B7791F" stroke="#5C3A0A" stroke-width="3"/><path d="M6 28 Q6 6 32 6 Q58 6 58 28 Z" fill="#D69E2E" stroke="#5C3A0A" stroke-width="3"/><rect x="27" y="24" width="10" height="12" rx="2" fill="#F2B705" stroke="#5C3A0A" stroke-width="2.5"/></svg> <span>Schatztruhe</span></button>
+   <button class="nav-tab" id="nav-storage" data-tab="storage" onclick="showTab('storage')">📋 <span>Reihenfolge der Aufträge</span></button>
    <button class="nav-tab" id="nav-data" data-tab="data" onclick="showTab('data')">⚙️ <span>Settings</span></button>
    <button class="nav-tab" id="nav-profiles" type="button" hidden onclick="UIController.openProfileDialog('verwalten')">👤 <span>Profile</span></button>
    <button class="nav-tab" id="nav-guide" type="button" onclick="UIController.openGuide()">📘 <span>Anleitung</span></button>
@@ -503,7 +549,7 @@
   <section id="storage-tab" class="app-view" style="display: none;">
    <div class="bento-panel">
     <div class="panel-heading">
-     <div><h2>Wörterspeicher</h2><p>Hier warten neue Wörter auf einen freien Platz in Box 1. Mit den Pfeilen kannst du die Reihenfolge fürs Nachrücken festlegen.</p></div>
+     <div><h2>Reihenfolge der Aufträge</h2><p>Hier warten neue Wörter (wartende Aufträge) auf einen freien Platz in Box 1. Mit den Pfeilen legen Sie fest, welche zuerst nachrücken. Die ersten Wörter erscheinen im Hafen als „Auftrag des Hafenmeisters ⚓“.</p></div>
     </div>
     <div class="word-search">
      <label for="storage-search">Wörterspeicher durchsuchen</label>
@@ -513,10 +559,19 @@
    </div>
   </section>
 
+  <section id="hafen-tab" class="app-view" style="display: none;">
+   <div class="bento-panel">
+    <div class="panel-heading">
+     <div><h2>⚓ Hafen</h2><p>Hier siehst du alle deine Aufträge: welche du gerade übst, wie weit deine Entdeckungen sind und welche Aufträge noch im Hafen warten.</p></div>
+    </div>
+    <div id="hafen-inhalt"></div>
+   </div>
+  </section>
+
   <section id="treasure-tab" class="app-view" style="display: none;">
    <div class="bento-panel">
     <div class="panel-heading">
-     <div><h2><svg class="truhe-icon" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><rect x="6" y="22" width="52" height="30" rx="6" fill="#B7791F" stroke="#5C3A0A" stroke-width="3"/><path d="M6 28 Q6 6 32 6 Q58 6 58 28 Z" fill="#D69E2E" stroke="#5C3A0A" stroke-width="3"/><rect x="27" y="24" width="10" height="12" rx="2" fill="#F2B705" stroke="#5C3A0A" stroke-width="2.5"/></svg> Schatztruhe</h2><p>Diese Wörter kannst du schon sicher schreiben. Zum Wiederholen wählst du beim Lernen den Filter „Schatztruhe“.</p></div>
+     <div><h2><svg class="truhe-icon" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><rect x="6" y="22" width="52" height="30" rx="6" fill="#B7791F" stroke="#5C3A0A" stroke-width="3"/><path d="M6 28 Q6 6 32 6 Q58 6 58 28 Z" fill="#D69E2E" stroke="#5C3A0A" stroke-width="3"/><rect x="27" y="24" width="10" height="12" rx="2" fill="#F2B705" stroke="#5C3A0A" stroke-width="2.5"/></svg> Schatztruhe</h2><p>Diese Wörter kannst du schon sicher schreiben. Zum Wiederholen wählst du beim Entdecken den Filter „Schatztruhe“.</p></div>
     </div>
     <div class="taler-panel" aria-label="Deine Taler">
      <svg class="truhe-gross" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><rect x="6" y="22" width="52" height="30" rx="6" fill="#B7791F" stroke="#5C3A0A" stroke-width="3"/><path d="M6 28 Q6 6 32 6 Q58 6 58 28 Z" fill="#D69E2E" stroke="#5C3A0A" stroke-width="3"/><rect x="27" y="24" width="10" height="12" rx="2" fill="#F2B705" stroke="#5C3A0A" stroke-width="2.5"/></svg>
@@ -1590,6 +1645,16 @@ const LeitnerModule = (() => {
     return daysPassed >= (INTERVALS[box] || 0);
   }
 
+  // Wie viele Tage noch, bis ein Wort wieder dran ist (0 = heute). null für Wörterspeicher und Schatztruhe.
+  function tageBisFaellig(wordObj) {
+    const box = wordObj.userdaten?.box ?? 0;
+    if (box === 0 || box === 6) return null;
+    if (isDue(wordObj)) return 0;
+    const last = new Date(wordObj.userdaten.letztePruefung);
+    const rest = (INTERVALS[box] || 0) - (Date.now() - last) / (1000 * 60 * 60 * 24);
+    return Math.max(1, Math.ceil(rest));
+  }
+
   // Wählt das nächste fällige/gefilterte Wort aus und gibt dessen Index zurück (-1 wenn keins verfügbar)
   function pickNextIndex(wordList, boxFilter) {
     if (!wordList || wordList.length === 0) return -1;
@@ -1662,7 +1727,7 @@ const LeitnerModule = (() => {
     return { total: wordList.length, counts };
   }
 
-  return { isDue, pickNextIndex, evaluateAnswer, refillBoxOneFromStorage, getBoxLabel, getStats, MAX_BOX_ONE_WORDS };
+  return { isDue, tageBisFaellig, pickNextIndex, evaluateAnswer, refillBoxOneFromStorage, getBoxLabel, getStats, MAX_BOX_ONE_WORDS };
 })();
 
 // ============================================================================
@@ -2558,9 +2623,10 @@ const UIController = (() => {
   async function showTab(tab) {
     closeNavigationMenu();
     const views = {
-      learn: { id: 'learn-tab', title: 'Lernen' },
+      learn: { id: 'learn-tab', title: 'Entdecken' },
+      hafen: { id: 'hafen-tab', title: 'Hafen' },
       manage: { id: 'manage-tab', title: 'Wörterbuch' },
-      storage: { id: 'storage-tab', title: 'Wörterspeicher' },
+      storage: { id: 'storage-tab', title: 'Reihenfolge der Aufträge' },
       treasure: { id: 'treasure-tab', title: 'Schatztruhe' },
       data: { id: 'data-tab', title: 'Settings' }
     };
@@ -2568,7 +2634,7 @@ const UIController = (() => {
       document.getElementById(view.id).style.display = name === tab ? 'flex' : 'none';
     });
     document.getElementById('current-section').textContent = views[tab].title;
-    document.querySelectorAll('.nav-tab').forEach(button => {
+    document.querySelectorAll('.nav-tab, .kid-tab').forEach(button => {
       const active = button.dataset.tab === tab;
       button.classList.toggle('active', active);
       if (active) button.setAttribute('aria-current', 'page');
@@ -2576,6 +2642,7 @@ const UIController = (() => {
     });
     if (tab === 'manage') resetWordListView();
     if (tab === 'storage') renderStorageWordList();
+    if (tab === 'hafen') renderHafen();
     if (tab === 'treasure') renderTreasureList();
     if (tab === 'data') updateDailyGoalUI();
     if (tab === 'learn') {
@@ -3748,6 +3815,100 @@ function revealWord() {
     renderTaler();
     const ul = document.getElementById('treasure-word-list');
     const countText = document.getElementById('treasure-count');
+  // ---------------------------------------------------------------------------
+  // HAFEN: alle Aufträge des Kindes (nur ansehen, wartende Aufträge annehmen)
+  // B1 = aktiver Auftrag · B2–B5 = laufende Entdeckung (1–4 von 5) · B0 = wartender Auftrag
+  // Die ersten Wörter der Eltern-Reihenfolge sind „Aufträge des Hafenmeisters“ (empfohlen, keine Pflicht).
+  // ---------------------------------------------------------------------------
+  const HAFENMEISTER_AUFTRAEGE = 5;
+  const OHNE_INSEL = 'Weitere Aufträge';
+
+  function hafenWortHtml(word) {
+    const emoji = escapeHtml(word.stammdaten?.emoji || EmojiModule.getForWord(word.stammdaten.wort));
+    return `<span class="word-list-emoji" aria-hidden="true">${emoji}</span><span class="hafen-wort">${escapeHtml(word.stammdaten.wort)}</span>`;
+  }
+
+  function renderHafen() {
+    const box = w => w.userdaten?.box ?? 0;
+    const sortiereAlpha = (a, b) => WortIdModule.ohneArtikel(a.stammdaten.wort).localeCompare(WortIdModule.ohneArtikel(b.stammdaten.wort), 'de');
+    const aktiv = state.words.filter(w => box(w) === 1).sort(sortiereAlpha);
+    const laufend = state.words.filter(w => box(w) >= 2 && box(w) <= 5);
+    const wartend = state.words.filter(w => box(w) === 0); // in Eltern-Reihenfolge
+    const frei = Math.max(0, LeitnerModule.MAX_BOX_ONE_WORDS - aktiv.length);
+    const teile = [];
+
+    // Aktive Aufträge
+    teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-aktiv-titel">
+      <h3 id="hafen-aktiv-titel">🧭 Aktive Aufträge <span class="hafen-zahl">${aktiv.length} von ${LeitnerModule.MAX_BOX_ONE_WORDS} Plätzen</span></h3>
+      <p class="hafen-hinweis">Diese Wörter übst du gerade beim Entdecken.</p>
+      ${aktiv.length ? `<ul class="hafen-chips">${aktiv.map(w => `<li class="hafen-chip">${hafenWortHtml(w)}</li>`).join('')}</ul>`
+        : '<p class="hafen-hinweis">Gerade kein aktiver Auftrag. Nimm unten einen wartenden Auftrag an.</p>'}
+    </section>`);
+
+    // Laufende Entdeckungen: zuerst die, die heute dran sind
+    const mitTagen = laufend.map(w => ({ w, tage: LeitnerModule.tageBisFaellig(w) }))
+      .sort((a, b) => a.tage - b.tage || box(b.w) - box(a.w) || sortiereAlpha(a.w, b.w));
+    const naechstText = tage => tage === 0 ? 'heute dran' : tage === 1 ? 'morgen' : `in ${tage} Tagen`;
+    teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-laufend-titel">
+      <h3 id="hafen-laufend-titel">⛵ Laufende Entdeckungen <span class="hafen-zahl">${laufend.length}</span></h3>
+      <p class="hafen-hinweis">Nach 5 Schritten liegt das Wort als Schatz in deiner Schatztruhe.</p>
+      ${laufend.length ? (() => {
+        const zeileLaufend = ({ w, tage }) => {
+          const schritt = box(w) - 1;
+          const punkte = [1, 2, 3, 4, 5].map(i => `<i class="${i <= schritt ? 'voll' : ''}"></i>`).join('');
+          return `<li class="hafen-zeile">${hafenWortHtml(w)}<span class="hafen-stand"><span class="hafen-punkte" aria-hidden="true">${punkte}</span> ${schritt} von 5</span><span class="hafen-naechst${tage === 0 ? ' heute' : ''}">${naechstText(tage)}</span></li>`;
+        };
+        const heute = mitTagen.filter(x => x.tage === 0);
+        const spaeter = mitTagen.filter(x => x.tage > 0);
+        return (heute.length ? `<p class="hafen-anker hafen-heute">Heute dran: ${heute.length}</p><ul class="hafen-liste">${heute.map(zeileLaufend).join('')}</ul>` : '<p class="hafen-hinweis">Heute ist keine Entdeckung dran.</p>')
+          + (spaeter.length ? `<details class="hafen-insel hafen-spaeter"><summary>Später dran <span class="hafen-zahl">${spaeter.length}</span></summary><ul class="hafen-liste">${spaeter.map(zeileLaufend).join('')}</ul></details>` : '');
+      })() : '<p class="hafen-hinweis">Noch keine. Sobald du einen aktiven Auftrag richtig schreibst, startet seine Entdeckung.</p>'}
+    </section>`);
+
+    // Wartende Aufträge: Hafenmeister zuerst, dann nach Inseln
+    const meister = wartend.slice(0, HAFENMEISTER_AUFTRAEGE);
+    const meisterIds = new Set(meister.map(w => String(w.id)));
+    const knopf = w => frei > 0
+      ? `<button class="btn btn-primary" type="button" onclick="UIController.hafenAuftragAnnehmen(${JSON.stringify(String(w.id)).replace(/"/g, '&quot;')})" aria-label="${escapeHtml(`Auftrag „${w.stammdaten.wort}“ annehmen`)}">Annehmen</button>`
+      : '';
+    const zeile = (w, istMeister) => `<li class="hafen-warten${istMeister ? ' meister' : ''}">${hafenWortHtml(w)}${knopf(w)}</li>`;
+    const inseln = new Map();
+    wartend.filter(w => !meisterIds.has(String(w.id))).forEach(w => {
+      const tags = (w.stammdaten.tags || []).length ? w.stammdaten.tags : [OHNE_INSEL];
+      tags.forEach(tag => { if (!inseln.has(tag)) inseln.set(tag, []); inseln.get(tag).push(w); });
+    });
+    const inselListe = [...inseln.entries()].sort((a, b) => (a[0] === OHNE_INSEL) - (b[0] === OHNE_INSEL) || a[0].localeCompare(b[0], 'de'));
+    teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-warten-titel">
+      <h3 id="hafen-warten-titel">📦 Wartende Aufträge <span class="hafen-zahl">${wartend.length}</span></h3>
+      <p class="hafen-hinweis">${frei > 0
+        ? `${frei === 1 ? 'Ein Platz ist' : `${frei} Plätze sind`} frei. Nimm einen Auftrag an, oder beim Entdecken rückt automatisch der nächste Auftrag des Hafenmeisters nach.`
+        : 'Alle Plätze sind belegt. Sobald ein aktiver Auftrag weiterkommt, wird ein Platz frei.'}</p>
+      ${meister.length ? `<p class="hafen-anker">⚓ Aufträge des Hafenmeisters</p><ul class="hafen-liste">${meister.map(w => zeile(w, true)).join('')}</ul>` : ''}
+      ${inselListe.map(([insel, ws]) => `<details class="hafen-insel"><summary>🏝️ ${escapeHtml(insel === OHNE_INSEL ? insel : insel + '-Insel')} <span class="hafen-zahl">${ws.length}</span></summary>
+        <ul class="hafen-liste">${ws.slice().sort(sortiereAlpha).map(w => zeile(w, false)).join('')}</ul></details>`).join('')}
+      ${wartend.length ? '' : '<p class="hafen-hinweis">Keine wartenden Aufträge.</p>'}
+    </section>`);
+
+    document.getElementById('hafen-inhalt').innerHTML = teile.join('');
+  }
+
+  // Kind nimmt einen wartenden Auftrag an: Wort wandert vom Wörterspeicher in Box 1
+  async function hafenAuftragAnnehmen(id) {
+    const word = state.words.find(w => String(w.id) === String(id));
+    if (!word || (word.userdaten?.box ?? 0) !== 0) return;
+    const aktiv = state.words.filter(w => w.userdaten?.box === 1).length;
+    if (aktiv >= LeitnerModule.MAX_BOX_ONE_WORDS) {
+      alert('Alle Plätze sind belegt. Sobald ein aktiver Auftrag weiterkommt, wird ein Platz frei.');
+      return;
+    }
+    word.userdaten.box = 1;
+    if (!await saveAndRefresh()) {
+      word.userdaten.box = 0;
+      alert('Der Auftrag konnte nicht angenommen werden.');
+    }
+    renderHafen();
+  }
+
     const ohneArtikel = text => String(text || '').replace(/^(der|die|das)\s+/i, '');
     const words = state.words
       .filter(word => word.userdaten?.box === 6)
@@ -4028,6 +4189,8 @@ window.toggleBoxFilter = (b, e) => UIController.toggleBoxFilter(b, e);
 window.speakCurrentWord = () => UIController.speakCurrentWord();
 window.speakExampleSentence = () => UIController.speakExampleSentence();
 window.handleExampleSentenceKey = (e) => UIController.handleExampleSentenceKey(e);
+    renderHafen,
+    hafenAuftragAnnehmen,
 window.peekWord = () => UIController.peekWord();
 window.revealWord = () => UIController.revealWord();
 window.handleInputKey = (e) => UIController.handleInputKey(e);
