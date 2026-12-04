@@ -142,11 +142,11 @@ Im Hafen sieht Ihr Kind seine Expeditionen und alle seine Wörter als **Aufträg
 | **🏝️ Expeditionen** | – | Pro Insel (Thema) ein Rechteck, siehe unten. |
 | **📜 Schatzkarte** | Box 1 | Wörter, die gerade geübt werden (höchstens 15). |
 | **⛵ Laufende Entdeckungen** | Box 2–5 | Wörter auf dem Weg in die Schatztruhe, mit Fortschritt „1 von 5“ bis „4 von 5“ und wann sie wieder dran sind. |
-| **📦 Wartende Aufträge** | Box 0 (Wörterspeicher) | Neue Wörter, nach Inseln (Themen) sortiert. |
+| **📦 Wartende Aufträge** | Box 0 (Wörterspeicher) | Anzahl der neuen Wörter und die nächsten 5 aus Ihrer Reihenfolge. |
 
-**Aufträge selbst wählen:** Ist in Box 1 ein Platz frei, kann Ihr Kind einen wartenden Auftrag mit **Annehmen** aktivieren – zum Beispiel Wörter seiner Lieblingsinsel. Freie Plätze bleiben frei, solange es beim Entdecken noch etwas zu üben gibt. Erst wenn nichts mehr dran wäre, rücken automatisch wartende Aufträge in Ihrer Reihenfolge nach. So läuft das Üben nie leer.
+**Neue Aufträge** kommen automatisch: Freie Plätze in Box 1 bleiben frei, solange es beim Entdecken noch etwas zu üben gibt. Erst wenn nichts mehr dran wäre, rücken wartende Aufträge in Ihrer Reihenfolge nach. So läuft das Üben nie leer. Über **Expeditionen** (siehe unten) kommen außerdem Wörter einer bestimmten Insel dazu.
 
-**Aufträge des Hafenmeisters ⚓:** Die ersten 5 Wörter Ihrer Reihenfolge stehen oben und sind blau markiert. Sie sind eine Empfehlung, keine Pflicht.
+**Aufträge des Hafenmeisters ⚓:** Die nächsten 5 Wörter Ihrer Reihenfolge sind blau markiert – sie kommen als Nächstes dran.
 
 #### 🏝️ Expeditionen (Münz-Challenges)
 
@@ -269,7 +269,7 @@ Die App arbeitet wie ein Karteikasten mit mehreren Fächern („Boxen“). Jedes
 | Box | Bedeutung | Wann wird wieder abgefragt? |
 | --- | --- | --- |
 | **Wörterspeicher (Box 0)** | Warteschlange für neue Wörter | noch gar nicht |
-| **Box 1** | Neue oder noch unsichere Wörter (max. 15; das Kind nimmt sie im Hafen an, sonst rücken sie automatisch nach) | sofort, immer wieder |
+| **Box 1** | Neue oder noch unsichere Wörter (max. 15; rücken automatisch nach, wenn nichts mehr dran ist) | sofort, immer wieder |
 | **Box 2** | Einmal richtig geschrieben | nach 2 Tagen |
 | **Box 3** | Zweimal richtig | nach 7 Tagen |
 | **Box 4** | Dreimal richtig | nach 14 Tagen |
