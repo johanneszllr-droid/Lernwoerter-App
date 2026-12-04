@@ -191,6 +191,15 @@
 .taler-details summary::before { content: '▸'; display: inline-block; width: 1em; transition: transform .15s; }
 .taler-details[open] summary::before { transform: rotate(90deg); }
 .taler-details[open] summary { margin-bottom: 6px; }
+.rang-panel { margin: 0 0 16px; padding: 14px 16px; border: 2px solid #c7d2fe; border-radius: 18px; background: linear-gradient(135deg, #eef2ff, #f8fafc); }
+.rang-kopf { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+.rang-emoji { font-size: 40px; line-height: 1; }
+.rang-name { margin: 0; color: #312e81; font-size: 22px; font-weight: 900; }
+.rang-sub { margin: 2px 0 0; color: #4f46e5; font-size: 13px; font-weight: 700; }
+.rang-balken { position: relative; height: 22px; border-radius: 999px; background: #e0e7ff; box-shadow: inset 0 0 0 1px rgba(79,70,229,.18); overflow: hidden; }
+.rang-balken i { position: absolute; inset: 0 auto 0 0; width: var(--rang, 0%); border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #fbbf24 60%, #fde68a); transition: width .6s ease; }
+.rang-balken span { position: relative; display: block; text-align: center; line-height: 22px; font-size: 12px; font-weight: 800; color: #312e81; }
+.rang-hinweis { margin: 8px 0 0; color: #475569; font-size: 12px; }
 .taler-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 0 0 16px; padding: 14px 16px; border: 2px solid #fcd34d; border-radius: 18px; background: linear-gradient(135deg, #fffbeb, #fef3c7); }
 .taler-total { display: flex; align-items: baseline; gap: 8px; color: #92400e; font-size: 18px; font-weight: 800; }
 .taler-total strong { font-size: clamp(30px, 8vw, 40px); color: #b45309; }
@@ -622,6 +631,7 @@
     <div class="panel-heading">
      <div><h2><svg class="truhe-icon" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><rect x="6" y="22" width="52" height="30" rx="6" fill="#B7791F" stroke="#5C3A0A" stroke-width="3"/><path d="M6 28 Q6 6 32 6 Q58 6 58 28 Z" fill="#D69E2E" stroke="#5C3A0A" stroke-width="3"/><rect x="27" y="24" width="10" height="12" rx="2" fill="#F2B705" stroke="#5C3A0A" stroke-width="2.5"/></svg> Schatztruhe</h2><p>Diese Wörter kannst du schon sicher schreiben. Zum Wiederholen wählst du beim Entdecken den Filter „Schatztruhe“.</p></div>
     </div>
+    <div class="rang-panel" id="rang-panel" aria-live="polite"></div>
     <div class="taler-panel" aria-label="Deine Taler">
      <svg class="truhe-gross" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><rect x="6" y="22" width="52" height="30" rx="6" fill="#B7791F" stroke="#5C3A0A" stroke-width="3"/><path d="M6 28 Q6 6 32 6 Q58 6 58 28 Z" fill="#D69E2E" stroke="#5C3A0A" stroke-width="3"/><rect x="27" y="24" width="10" height="12" rx="2" fill="#F2B705" stroke="#5C3A0A" stroke-width="2.5"/></svg>
      <div class="taler-total"><strong id="taler-total">0</strong> Taler</div>
@@ -854,7 +864,8 @@ const StorageModule = (() => {
       einstellungen: { tagesziel: 5, ton: true },
       tagesfortschritt: null,
       protokoll: {},
-      expeditionen: { laufend: {}, verdient: [] }
+      expeditionen: { laufend: {}, verdient: [] },
+      hoechststand: null      // höchster je erreichter Gesamtwert (Rang), sinkt nie
     };
   }
 
@@ -2004,7 +2015,9 @@ const ExpeditionModule = (() => {
     return gewonnen;
   }
 
-  return { LEITER, leer, normalisiere, inseln, inselWoerter, muenzeInfo, naechsteMuenze, angebot, starte, fortschritt, offen, richtig };
+  const wertDerMuenzen = daten => daten.verdient.reduce((s, v) => s + (muenzeInfo(v.muenze)?.wert || 0), 0);
+
+  return { LEITER, wertDerMuenzen, leer, normalisiere, inseln, inselWoerter, muenzeInfo, naechsteMuenze, angebot, starte, fortschritt, offen, richtig };
 })();
 
 // ============================================================================
@@ -2279,6 +2292,37 @@ const MuenzModule = (() => {
     materialien: () => Object.keys(MATERIALIEN),
     materialName: key => (MATERIALIEN[key] || {}).name,
   };
+})();
+
+// ============================================================================
+// MODUL 4f: RANG (F-15, O-06 entschieden 04.12.2026)
+// Der Rang richtet sich nach dem höchsten je erreichten Gesamtwert
+// (Taler aus den Boxen + Wert der Münzen, später Gegenstände). Er sinkt nie.
+// ============================================================================
+const RangModule = (() => {
+  const RAENGE = [
+    { ab: 0,     name: 'Schiffsratte', emoji: '🐀' },
+    { ab: 100,   name: 'Schiffsjunge', emoji: '🧒' },
+    { ab: 300,   name: 'Matrose',      emoji: '⚓' },
+    { ab: 700,   name: 'Smutje',       emoji: '🍲' },
+    { ab: 1500,  name: 'Navigator',    emoji: '🗺️' },
+    { ab: 3000,  name: 'Steuermann',   emoji: '🧭' },
+    { ab: 6000,  name: 'Kapitän',      emoji: '🛳️' },
+    { ab: 12000, name: 'Admiral',      emoji: '👑' }
+  ];
+  function index(hoechststand) {
+    let i = 0;
+    RAENGE.forEach((r, k) => { if (hoechststand >= r.ab) i = k; });
+    return i;
+  }
+  // Rang, nächster Rang und Fortschritt (0–100) im aktuellen Abschnitt
+  function stand(hoechststand) {
+    const i = index(hoechststand);
+    const rang = RAENGE[i], naechster = RAENGE[i + 1] || null;
+    const prozent = naechster ? Math.min(100, Math.floor(100 * (hoechststand - rang.ab) / (naechster.ab - rang.ab))) : 100;
+    return { rang, naechster, prozent, fehlt: naechster ? naechster.ab - hoechststand : 0 };
+  }
+  return { RAENGE, index, stand };
 })();
 
 // ============================================================================
@@ -2809,6 +2853,7 @@ const UIController = (() => {
     // Box 1 nur auffüllen, wenn sonst nichts dran wäre (z. B. beim ersten Start mit frisch geladener Liste)
     if (nachrueckenWennLeer().length > 0) changed = true;
     if (changed) await StorageModule.save(state.words);
+    aktualisiereHoechststand(); // Höchststand für den Rang beim Start festhalten (ohne Meldung)
     updateSoundControls(AudioModule.isEnabled());
     updateProfileUI();
     updateStats();
@@ -3096,6 +3141,12 @@ const UIController = (() => {
   }
 
   // "Weiterlernen": Meldung schließen und das aktuelle Wort (mit Beispielsatz) vorlesen
+  function zeigeAufstiegZeile(rang) {
+    const zeile = document.getElementById('celebration-streak');
+    zeile.textContent = `Aufstieg! Du bist jetzt ${rang.emoji} ${rang.name}!`;
+    zeile.hidden = false;
+  }
+
   // Münze erobert: Erfolgsmeldung mit Münzsymbol
   function showMuenzGewinn(insel, muenze) {
     showDailyGoalCelebration('zwischenbilanz');
@@ -3858,6 +3909,7 @@ function revealWord() {
         if (!speichereExpeditionen(daten)) alert('Der Expeditions-Fortschritt konnte nicht gespeichert werden.');
       }
       await saveAndRefresh();
+      const aufstieg = aktualisiereHoechststand();
       if (gewonnen.length) {
         const ziel = gewonnen.find(g => g.insel === state.expeditionInsel) || gewonnen[0];
         if (state.selectedBoxFilter === 'expedition' && !ladeExpeditionen().laufend[state.expeditionInsel]) {
@@ -3869,6 +3921,19 @@ function revealWord() {
         nextWord(false);
         AudioModule.playDailyGoalSuccess();
         showMuenzGewinn(ziel.insel, ziel.muenze);
+        if (aufstieg) zeigeAufstiegZeile(aufstieg);
+        return;
+      }
+      if (aufstieg) {
+        updateStreakUI();
+        nextWord(false);
+        AudioModule.playDailyGoalSuccess();
+        showDailyGoalCelebration('zwischenbilanz');
+        document.getElementById('celebration-title').textContent = `Aufstieg! ${aufstieg.emoji}`;
+        document.getElementById('celebration-text').textContent = `Du bist jetzt ${aufstieg.name}! Sammle weiter Taler für den nächsten Rang.`;
+        document.getElementById('celebration-result').hidden = true;
+        document.getElementById('celebration-finish-btn').hidden = true;
+        document.getElementById('celebration-continue-btn').textContent = 'Weiter';
         return;
       }
       // Tagesziel erreicht oder 10 Karten seit der letzten Erfolgsmeldung:
@@ -4038,7 +4103,8 @@ function revealWord() {
       einstellungen: StorageModule.getProfilDaten('einstellungen'),
       tagesfortschritt: StorageModule.getProfilDaten('tagesfortschritt'),
       protokoll: StorageModule.getProfilDaten('protokoll') || {},
-      expeditionen: StorageModule.getProfilDaten('expeditionen') || { laufend: {}, verdient: [] }
+      expeditionen: StorageModule.getProfilDaten('expeditionen') || { laufend: {}, verdient: [] },
+      hoechststand: StorageModule.getProfilDaten('hoechststand') ?? null
     }, `Lernwoerter-Lernstand-${dateiName(profil?.name)}-${heuteText()}.json`);
   }
 
@@ -4262,7 +4328,8 @@ function revealWord() {
     });
     const einstellungen = { ...(StorageModule.getProfilDaten('einstellungen') || {}), ...(daten.einstellungen && typeof daten.einstellungen === 'object' ? daten.einstellungen : {}) };
     const felder = { einstellungen, tagesfortschritt: daten.tagesfortschritt || null, protokoll: daten.protokoll && typeof daten.protokoll === 'object' ? daten.protokoll : {},
-      expeditionen: ExpeditionModule.normalisiere(daten.expeditionen, daten.muenzen, daten.expedition) };
+      expeditionen: ExpeditionModule.normalisiere(daten.expeditionen, daten.muenzen, daten.expedition),
+      hoechststand: Number.isFinite(daten.hoechststand) ? daten.hoechststand : null };
     if (!serverMode) felder.lernstand = lernstand; // ruhende Einträge aus der Datei bleiben erhalten
     StorageModule.setProfilDaten(felder);
     const words = StorageModule.zusammenstecken(
@@ -4625,10 +4692,45 @@ function revealWord() {
   }
 
   // Taler-Stand oben in der Schatztruhe: Summe und Aufschlüsselung je Box
+  // Gesamtwert = Taler aus den Boxen + Wert der Münzen (F-12)
+  function gesamtwert() {
+    const taler = TalerModule.berechne(state.words).gesamt;
+    return taler + (serverMode ? 0 : ExpeditionModule.wertDerMuenzen(ladeExpeditionen()));
+  }
+  // Höchststand nachführen; gibt den neuen Rang zurück, wenn er gerade gestiegen ist
+  function aktualisiereHoechststand() {
+    if (serverMode) return null;
+    const jetzt = gesamtwert();
+    const bisher = StorageModule.getProfilDaten('hoechststand');
+    if (!Number.isFinite(bisher)) {           // erster Aufruf: ohne Aufstiegs-Meldung übernehmen
+      StorageModule.setProfilDaten({ hoechststand: jetzt });
+      return null;
+    }
+    if (jetzt <= bisher) return null;
+    StorageModule.setProfilDaten({ hoechststand: jetzt });
+    const vorher = RangModule.index(bisher), nachher = RangModule.index(jetzt);
+    return nachher > vorher ? RangModule.RAENGE[nachher] : null;
+  }
+  function renderRang() {
+    const panel = document.getElementById('rang-panel');
+    if (serverMode) { panel.hidden = true; return; }
+    aktualisiereHoechststand();
+    const hoechst = StorageModule.getProfilDaten('hoechststand') || 0;
+    const { rang, naechster, prozent, fehlt } = RangModule.stand(hoechst);
+    const zahl = n => n.toLocaleString('de-DE');
+    panel.hidden = false;
+    panel.innerHTML = `<div class="rang-kopf"><span class="rang-emoji" aria-hidden="true">${rang.emoji}</span>
+      <div><p class="rang-name">${rang.name}</p><p class="rang-sub">${naechster ? `Nächster Rang: ${naechster.emoji} ${naechster.name}` : 'Höchster Rang erreicht!'}</p></div></div>
+      <div class="rang-balken" role="progressbar" aria-label="Fortschritt bis zum nächsten Rang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${prozent}" style="--rang:${prozent}%"><i></i><span>${naechster ? `${zahl(hoechst)} / ${zahl(naechster.ab)} Taler` : `${zahl(hoechst)} Taler`}</span></div>
+      <p class="rang-hinweis">${naechster ? `Noch ${zahl(fehlt)} Taler bis zum ${naechster.name}. ` : ''}Taler bekommst du für Wörter in deinen Boxen und für Münzen. Dein Rang geht nie verloren.</p>`;
+  }
+
   function renderTaler() {
+    renderRang();
     const { gesamt, jeBox } = TalerModule.berechne(state.words);
     const zahl = n => n.toLocaleString('de-DE');
-    document.getElementById('taler-total').textContent = zahl(gesamt);
+    const muenzWert = serverMode ? 0 : ExpeditionModule.wertDerMuenzen(ladeExpeditionen());
+    document.getElementById('taler-total').textContent = zahl(gesamt + muenzWert);
     // Schätze: verdiente Münzen aus Expeditionen, werden nie weggenommen (F-12)
     const verdient = serverMode ? [] : ladeExpeditionen().verdient;
     document.getElementById('muenz-liste').innerHTML = verdient.map(v => {
@@ -4641,7 +4743,7 @@ function revealWord() {
       `<tr${anzahl === 0 ? ' class="leer"' : ''}><td${anzahl === 0 ? ' class="leer"' : ''}>${box === 6 ? 'Schatztruhe' : `Box ${box}`}</td>`
       + `<td${anzahl === 0 ? ' class="leer"' : ''}>${zahl(anzahl)}</td><td${anzahl === 0 ? ' class="leer"' : ''}>× ${zahl(jeWort)}</td>`
       + `<td${anzahl === 0 ? ' class="leer"' : ''}><strong>${zahl(taler)}</strong></td></tr>`
-    ).join('');
+    ).join('') + (muenzWert ? `<tr><td>Münzen</td><td>${zahl(ladeExpeditionen().verdient.length)}</td><td></td><td><strong>${zahl(muenzWert)}</strong></td></tr>` : '');
   }
 
   // Zeigt alle Wörter aus Box 6 (Schatztruhe), alphabetisch ohne Artikel
