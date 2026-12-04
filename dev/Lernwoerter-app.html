@@ -183,7 +183,15 @@
  #storage-word-list .word-list-entry { display: flex; align-items: center; gap: 10px; min-width: 0; padding: 8px 10px; border: 1px solid #e2e8f0; border-radius: 12px; background: white; }
  #treasure-word-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
  #treasure-word-list .word-list-entry { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border: 1px solid #fde68a; border-radius: 12px; background: #fffbeb; }
- .taler-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin: 0 0 16px; padding: 14px 16px; border: 2px solid #fcd34d; border-radius: 18px; background: linear-gradient(135deg, #fffbeb, #fef3c7); }
+ .truhe-icon { width: 1.3em; height: 1.15em; vertical-align: -0.2em; }
+.truhe-gross { width: 72px; height: 63px; flex: 0 0 auto; }
+.taler-details { margin: -8px 0 16px; color: #78350f; }
+.taler-details summary { cursor: pointer; width: fit-content; min-height: 32px; display: flex; align-items: center; color: #a16207; font-size: 13px; font-weight: 700; }
+.taler-details summary::-webkit-details-marker { display: none; }
+.taler-details summary::before { content: '▸'; display: inline-block; width: 1em; transition: transform .15s; }
+.taler-details[open] summary::before { transform: rotate(90deg); }
+.taler-details[open] summary { margin-bottom: 6px; }
+.taler-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 0 0 16px; padding: 14px 16px; border: 2px solid #fcd34d; border-radius: 18px; background: linear-gradient(135deg, #fffbeb, #fef3c7); }
 .taler-total { display: flex; align-items: baseline; gap: 8px; color: #92400e; font-size: 18px; font-weight: 800; }
 .taler-total strong { font-size: clamp(30px, 8vw, 40px); color: #b45309; }
 .taler-table { border-collapse: collapse; font-size: 13px; color: #78350f; }
@@ -375,7 +383,7 @@
    <button class="nav-tab active" id="nav-learn" data-tab="learn" aria-current="page" onclick="showTab('learn')">🎯 <span>Lernen</span></button>
    <button class="nav-tab" id="nav-manage" data-tab="manage" onclick="showTab('manage')">📖 <span>Wörterbuch</span></button>
    <button class="nav-tab" id="nav-storage" data-tab="storage" onclick="showTab('storage')">📦 <span>Wörterspeicher</span></button>
-   <button class="nav-tab" id="nav-treasure" data-tab="treasure" onclick="showTab('treasure')">💎 <span>Schatztruhe</span></button>
+   <button class="nav-tab" id="nav-treasure" data-tab="treasure" onclick="showTab('treasure')"><svg class="truhe-icon" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><rect x="6" y="22" width="52" height="30" rx="6" fill="#B7791F" stroke="#5C3A0A" stroke-width="3"/><path d="M6 28 Q6 6 32 6 Q58 6 58 28 Z" fill="#D69E2E" stroke="#5C3A0A" stroke-width="3"/><rect x="27" y="24" width="10" height="12" rx="2" fill="#F2B705" stroke="#5C3A0A" stroke-width="2.5"/></svg> <span>Schatztruhe</span></button>
    <button class="nav-tab" id="nav-data" data-tab="data" onclick="showTab('data')">⚙️ <span>Settings</span></button>
    <button class="nav-tab" id="nav-profiles" type="button" hidden onclick="UIController.openProfileDialog('verwalten')">👤 <span>Profile</span></button>
    <button class="nav-tab" id="nav-guide" type="button" onclick="UIController.openGuide()">📘 <span>Anleitung</span></button>
@@ -508,18 +516,20 @@
   <section id="treasure-tab" class="app-view" style="display: none;">
    <div class="bento-panel">
     <div class="panel-heading">
-     <div><h2>💎 Schatztruhe</h2><p>Diese Wörter kannst du schon sicher schreiben. Zum Wiederholen wählst du beim Lernen den Filter „Schatztruhe“.</p></div>
+     <div><h2><svg class="truhe-icon" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><rect x="6" y="22" width="52" height="30" rx="6" fill="#B7791F" stroke="#5C3A0A" stroke-width="3"/><path d="M6 28 Q6 6 32 6 Q58 6 58 28 Z" fill="#D69E2E" stroke="#5C3A0A" stroke-width="3"/><rect x="27" y="24" width="10" height="12" rx="2" fill="#F2B705" stroke="#5C3A0A" stroke-width="2.5"/></svg> Schatztruhe</h2><p>Diese Wörter kannst du schon sicher schreiben. Zum Wiederholen wählst du beim Lernen den Filter „Schatztruhe“.</p></div>
     </div>
     <div class="taler-panel" aria-label="Deine Taler">
-     <div class="taler-total">🪙 <strong id="taler-total">0</strong> Taler</div>
-     <div>
-      <table class="taler-table">
-       <thead><tr><th scope="col">Box</th><th scope="col">Wörter</th><th scope="col">je Wort</th><th scope="col">Taler</th></tr></thead>
-       <tbody id="taler-tabelle"></tbody>
-      </table>
-      <p class="taler-hinweis">Steigt ein Wort in eine höhere Box, ist es mehr wert. Fällt es zurück, sinkt der Wert wieder.</p>
-     </div>
+     <svg class="truhe-gross" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><rect x="6" y="22" width="52" height="30" rx="6" fill="#B7791F" stroke="#5C3A0A" stroke-width="3"/><path d="M6 28 Q6 6 32 6 Q58 6 58 28 Z" fill="#D69E2E" stroke="#5C3A0A" stroke-width="3"/><rect x="27" y="24" width="10" height="12" rx="2" fill="#F2B705" stroke="#5C3A0A" stroke-width="2.5"/></svg>
+     <div class="taler-total"><strong id="taler-total">0</strong> Taler</div>
     </div>
+    <details class="taler-details">
+     <summary>So wird gerechnet</summary>
+     <table class="taler-table">
+      <thead><tr><th scope="col">Box</th><th scope="col">Wörter</th><th scope="col">je Wort</th><th scope="col">Taler</th></tr></thead>
+      <tbody id="taler-tabelle"></tbody>
+     </table>
+     <p class="taler-hinweis">Steigt ein Wort in eine höhere Box, ist es mehr wert. Fällt es zurück, sinkt der Wert wieder.</p>
+    </details>
     <p id="treasure-count" class="treasure-count" aria-live="polite"></p>
     <ul id="treasure-word-list" aria-label="Wörter in der Schatztruhe"></ul>
    </div>
@@ -3727,7 +3737,7 @@ function revealWord() {
     const zahl = n => n.toLocaleString('de-DE');
     document.getElementById('taler-total').textContent = zahl(gesamt);
     document.getElementById('taler-tabelle').innerHTML = jeBox.map(({ box, anzahl, jeWort, taler }) =>
-      `<tr${anzahl === 0 ? ' class="leer"' : ''}><td${anzahl === 0 ? ' class="leer"' : ''}>${box === 6 ? '💎 Schatztruhe' : `Box ${box}`}</td>`
+      `<tr${anzahl === 0 ? ' class="leer"' : ''}><td${anzahl === 0 ? ' class="leer"' : ''}>${box === 6 ? 'Schatztruhe' : `Box ${box}`}</td>`
       + `<td${anzahl === 0 ? ' class="leer"' : ''}>${zahl(anzahl)}</td><td${anzahl === 0 ? ' class="leer"' : ''}>× ${zahl(jeWort)}</td>`
       + `<td${anzahl === 0 ? ' class="leer"' : ''}><strong>${zahl(taler)}</strong></td></tr>`
     ).join('');

@@ -127,11 +127,11 @@ Der Wörterspeicher ist die **Warteschlange** für neue Wörter. Damit Ihr Kind 
 
 Mit **↑**, **↓** und **↑1** legen Sie fest, in welcher Reihenfolge die Wörter nachrücken – praktisch, wenn z. B. die Wörter der aktuellen Schulwoche zuerst drankommen sollen. Jedes Profil hat seine eigene Reihenfolge.
 
-### 💎 Schatztruhe
+### Schatztruhe
 
 Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch sortiert. Zum Wiederholen wählen Sie beim Lernen den Filter **Schatztruhe**.
 
-Oben in der Schatztruhe steht der **Taler-Stand 🪙**. Jedes Wort ist je nach Box so viele Taler wert:
+Oben in der Schatztruhe stehen eine Truhe und der **Taler-Stand**; wie er zustande kommt, zeigt ein Klick auf *So wird gerechnet*. Jedes Wort ist je nach Box so viele Taler wert:
 
 | Box 1 | Box 2 | Box 3 | Box 4 | Box 5 | Schatztruhe |
 |---|---|---|---|---|---|
@@ -258,7 +258,7 @@ Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort
 | **🎯** | Lernen |
 | **📖** | Wörterbuch |
 | **📦** | Wörterspeicher |
-| **💎** | Schatztruhe (sicher gekonnte Wörter) |
+| **Truhe** (Bild) | Schatztruhe (sicher gekonnte Wörter, Taler-Stand) |
 | **👤** | Profile verwalten (im Menü ☰) |
 | **⚙️** | Settings |
 | **📘** | Diese Anleitung öffnen (im Menü ☰) |
