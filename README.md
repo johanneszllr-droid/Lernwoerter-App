@@ -307,7 +307,7 @@ Die Hinweise orientieren sich an bekannten Rechtschreibstrategien aus der Grunds
 | **Verlängern** (b/p, d/t, g/k am Wortende) | Hund → die Hun**d**e, Schrank → die Schrän**k**e | *Verlängern: …* |
 | **Ableiten** (ä/e) | Hände ← Hand | *Ableiten: …* |
 
-Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort bei **Wiktionary** (de.wiktionary.org) nach. Dabei wird nur das Lernwort übertragen, keine persönlichen Daten. Ohne Internetverbindung erscheint ein allgemeiner Hinweis.
+Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort bei **Wiktionary** (de.wiktionary.org) nach. Dabei wird das Lernwort übertragen, kein Name und kein Lernstand. Wie bei jedem Seitenaufruf erhält Wikimedia (der Betreiber von Wiktionary) dabei aber technisch die IP-Adresse des Geräts. Bereits nachgeschlagene Wörter speichert die App zwischen und fragt sie nicht erneut ab. Ohne Internetverbindung erscheint ein allgemeiner Hinweis.
 
 ---
 
