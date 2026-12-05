@@ -300,6 +300,16 @@
 .expedition-banner .expedition-text small { display: block; font-weight: 700; opacity: .85; }
 .expedition-banner .btn { min-height: 38px; padding: 6px 12px; font-size: 13px; }
 .muenz-symbol { width: 34px; height: 34px; flex: 0 0 auto; }
+/* T-001: Insel-Symbol blass in allen vier Ecken; liegt über allem, fängt aber keine Klicks ab */
+.learning-card { position: relative; }
+.expedition-wasserzeichen { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.expedition-wasserzeichen[hidden] { display: none; }
+.expedition-wasserzeichen span { position: absolute; font-size: 56px; line-height: 1; opacity: .22; }
+.expedition-wasserzeichen span:nth-child(1) { top: 10px; left: 12px; }
+.expedition-wasserzeichen span:nth-child(2) { top: 10px; right: 12px; }
+.expedition-wasserzeichen span:nth-child(3) { bottom: 10px; left: 12px; }
+.expedition-wasserzeichen span:nth-child(4) { bottom: 10px; right: 12px; }
+@media (max-width: 760px) { .expedition-wasserzeichen span { font-size: 44px; } }
 .learning-card.expedition-modus { border: 3px solid var(--m3); background: linear-gradient(180deg, var(--m2), #fff 38%); }
  .storage-word-text { flex: 1; min-width: 0; color: #1e293b; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
  .storage-order-actions { display: flex; gap: 5px; }
@@ -521,6 +531,7 @@
 
    <div class="expedition-banner" id="expedition-banner" hidden role="status"></div>
    <section class="card learning-card animate-card" id="learning-card">
+    <div class="expedition-wasserzeichen" id="expedition-wasserzeichen" aria-hidden="true" hidden><span></span><span></span><span></span><span></span></div>
     <header class="learning-card-header">
      <div class="box-info-group">
       <div>
@@ -2115,6 +2126,11 @@ const MuenzModule = (() => {
   function themaInfo(thema) {
     return THEMEN[thema] || { text: String(thema || "LERNWÖRTER").toUpperCase(), bild: "⭐" };
   }
+  // Symbol der Insel als Emoji (für das Wasserzeichen auf der Lernkarte, T-001)
+  function symbol(thema) {
+    const bild = themaInfo(thema).bild;
+    return bild === "ball" ? "⚽" : bild;
+  }
 
   // Schrift so wählen, dass der Text auf den Bogen passt
   function schrift(text, max, maxAbstand, platz) {
@@ -2312,6 +2328,7 @@ const MuenzModule = (() => {
 
   return {
     svg,
+    symbol,
     themen: () => Object.keys(THEMEN),
     materialien: () => Object.keys(MATERIALIEN),
     materialName: key => (MATERIALIEN[key] || {}).name,
@@ -4733,11 +4750,16 @@ function revealWord() {
     karte.className = karte.className.replace(/\bmuenze-\w+\b/g, '').replace(/\s+/g, ' ').trim();
     banner.className = 'expedition-banner';
     const exp = state.selectedBoxFilter === 'expedition' ? ladeExpeditionen().laufend[state.expeditionInsel] : null;
+    const wasserzeichen = document.getElementById('expedition-wasserzeichen');
     if (!exp) {
       banner.hidden = true;
+      wasserzeichen.hidden = true;
       karte.classList.remove('expedition-modus');
       return;
     }
+    const symbol = MuenzModule.symbol(state.expeditionInsel);
+    wasserzeichen.querySelectorAll('span').forEach(span => { span.textContent = symbol; });
+    wasserzeichen.hidden = false;
     const muenze = ExpeditionModule.muenzeInfo(exp.muenze);
     const f = ExpeditionModule.fortschritt(state.words, exp);
     banner.classList.add('muenze-' + muenze.key);
