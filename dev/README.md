@@ -100,7 +100,7 @@ Steht auf der Karte *„Alles gelernt (keine fällig)“*, hat Ihr Kind für heu
 - Jede beantwortete Karte zählt – egal ob richtig oder falsch.
 - Ist das Tagesziel erreicht, erscheint eine **Erfolgsmeldung mit Ballons und Konfetti**. Die App liest dann nichts mehr vor und wartet, bis Ihr Kind sich entscheidet:
   - **Weiterlernen** – die Meldung verschwindet und die nächste Karte wird vorgelesen.
-  - **Für heute fertig** – die App verabschiedet sich mit „Bis morgen!“. Über **Doch weiterlernen** geht es trotzdem weiter.
+  - **Beenden** – die Meldung schließt sich, ohne dass etwas vorgelesen wird. Eine weitere Abfrage gibt es nicht.
 - **Spätestens alle 10 Karten** kommt eine Erfolgsmeldung: Ist das Tagesziel noch nicht erreicht, eine **Zwischenbilanz** („Stark, weiter so! 💪 Schon 10 Karten geschafft. Noch 20 bis zu deinem Tagesziel.“), danach alle 10 Karten ein Lob fürs Weiterlernen („Wow, bist du fleißig! 🌟“). Gezählt wird ab der letzten Erfolgsmeldung. Beispiel Tagesziel 30: Meldungen nach 10, 20, 30 (Tagesziel), 40 … Karten; Tagesziel 5: nach 5 (Tagesziel), 15, 25 …
 - Am nächsten Tag beginnt der Zähler wieder bei null. Den Stand („Heute: 3 von 5“) sehen Sie in **⚙️ Settings**.
 

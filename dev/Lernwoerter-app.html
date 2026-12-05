@@ -32,7 +32,8 @@
  .brand-row { display: flex; align-items: center; gap: 11px; min-width: 0; }
  .brand-icon { width: 42px; height: 42px; flex: 0 0 auto; display: block; border-radius: 14px; object-fit: cover; box-shadow: 0 3px 8px rgba(99,102,241,.18); }
  .brand-copy h1 { margin: 0; color: #1e293b; font-size: 16px; line-height: 1.15; font-weight: 800; }
- .status-badge { display: inline-flex; align-items: center; margin-top: 4px; padding: 3px 7px; border-radius: 7px; font-size: 10px; line-height: 1.25; font-weight: 700; }
+ .status-row { grid-column: 1 / -1; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; }
+ .status-badge { display: inline-flex; flex: 0 0 auto; align-items: center; margin-left: auto; padding: 3px 7px; border-radius: 7px; font-size: 10px; line-height: 1.25; font-weight: 700; }
  .status-server { background: #dcfce7; color: #166534; }
  .status-local { background: #fef3c7; color: #92400e; }
  .header-actions { justify-self: end; display: flex; align-items: center; gap: 8px; }
@@ -340,25 +341,32 @@
  .modal-box { width: 100%; max-width: 440px; padding: 22px; border: 1px solid #e2e8f0; border-radius: 26px; background: white; box-shadow: 0 20px 50px rgba(15,23,42,.2); }
  .modal-box h3 { margin: 0 0 12px; color: #1e293b; font-size: 18px; font-weight: 800; }
  .modal-option { display: flex; align-items: flex-start; gap: 10px; margin: 12px 0; cursor: pointer; }
- .streak-chip { display: inline-flex; align-items: center; gap: 4px; margin: 4px 0 0 6px; padding: 3px 9px; border: 1px solid #fed7aa; border-radius: 999px; background: #fff7ed; color: #9a3412; font-size: 11px; font-weight: 800; line-height: 1.25; vertical-align: top; }
+ .streak-chip { display: inline-flex; flex: 0 0 auto; align-items: center; gap: 4px; padding: 3px 9px; border: 1px solid #fed7aa; border-radius: 999px; background: #fff7ed; color: #9a3412; font-size: 11px; font-weight: 800; line-height: 1.25; vertical-align: top; }
  .streak-chip.heute-offen { opacity: .6; }
  .streak-chip[hidden] { display: none; }
- .profile-chip { display: inline-flex; align-items: center; gap: 5px; margin: 4px 0 0 6px; padding: 3px 9px 3px 6px; border: 1px solid #c7d2fe; border-radius: 999px; background: #eef2ff; color: #3730a3; font-size: 11px; font-weight: 800; line-height: 1.25; cursor: pointer; vertical-align: top; }
+ .profile-chip { display: inline-flex; flex: 0 1 auto; min-width: 0; align-items: center; gap: 8px; padding: 4px 14px 4px 6px; border: 2px solid #4338ca; border-radius: 999px; background: #4f46e5; color: white; font-size: 18px; font-weight: 800; line-height: 1.2; cursor: pointer; box-shadow: 0 3px 10px rgba(79,70,229,.3); }
+ #profile-chip[hidden] { display: none; }
+ #profile-chip-avatar { display: grid; place-items: center; flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: white; font-size: 24px; line-height: 1; }
+ #profile-chip-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
  .profile-chip:focus-visible, .profile-pick:focus-visible, .avatar-choice:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
- .profile-list { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
- .profile-row { display: flex; align-items: center; gap: 8px; }
- .profile-pick { flex: 1; display: flex; align-items: center; gap: 10px; min-height: 52px; padding: 8px 12px; border: 2px solid #e2e8f0; border-radius: 16px; background: white; color: #1e293b; font-size: 16px; font-weight: 800; text-align: left; cursor: pointer; }
+ .profile-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+ .profile-row { display: flex; flex-direction: column; gap: 14px; }
+ .profile-pick { position: relative; width: 100%; min-height: clamp(150px, 26vh, 230px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 16px 12px; border: 3px solid #e2e8f0; border-radius: 26px; background: white; color: #1e293b; font-size: clamp(20px, 5.5vw, 26px); font-weight: 800; text-align: center; cursor: pointer; touch-action: manipulation; }
  .profile-pick:hover { border-color: #a5b4fc; background: #f8fafc; }
+ .profile-pick:active { transform: scale(.98); }
  .profile-row.active .profile-pick { border-color: #6366f1; background: #eef2ff; }
- .profile-avatar { font-size: 26px; line-height: 1; }
- .profile-name { flex: 1; min-width: 0; overflow-wrap: anywhere; }
- .profile-badge { padding: 2px 7px; border-radius: 7px; background: #6366f1; color: white; font-size: 10px; font-weight: 800; }
+ .profile-avatar { font-size: clamp(72px, 22vw, 120px); line-height: 1; }
+ .profile-name { max-width: 100%; overflow-wrap: anywhere; }
+ .profile-badge { position: absolute; top: 10px; right: 12px; padding: 2px 7px; border-radius: 7px; background: #6366f1; color: white; font-size: 10px; font-weight: 800; }
+ .profile-tools { display: flex; justify-content: flex-end; gap: 8px; }
+ .profile-tools .btn, .profile-tools .btn-secondary, .profile-tools .btn-danger { min-height: 34px; min-width: 40px; padding: 5px 9px; border-radius: 10px; font-size: 13px; }
+ #profile-modal .modal-box { max-width: 720px; max-height: calc(100dvh - 24px); overflow-y: auto; }
  .profile-form { display: grid; gap: 10px; }
  #profile-modal [hidden] { display: none; }
  .profile-form label { font-size: 13px; font-weight: 800; color: #334155; }
  .profile-form input { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 16px; }
- .avatar-picker { display: flex; flex-wrap: wrap; gap: 6px; }
- .avatar-choice { width: 44px; height: 44px; border: 2px solid #e2e8f0; border-radius: 12px; background: white; font-size: 24px; cursor: pointer; }
+ .avatar-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 8px; }
+ .avatar-choice { width: 100%; aspect-ratio: 1; min-height: 68px; border: 3px solid #e2e8f0; border-radius: 18px; background: white; font-size: clamp(36px, 10vw, 46px); line-height: 1; cursor: pointer; touch-action: manipulation; }
  .avatar-choice[aria-checked="true"] { border-color: #6366f1; background: #eef2ff; }
  #komplett-card[hidden] { display: none; }
  .file-button { display: inline-flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
@@ -417,6 +425,9 @@
   .brand-icon { width: 37px; height: 37px; }
   .brand-copy h1 { font-size: 14px; }
   .status-badge { font-size: 9px; }
+  .status-row { gap: 6px; }
+  .profile-chip { gap: 6px; padding-right: 11px; font-size: 16px; }
+  #profile-chip-avatar { width: 30px; height: 30px; font-size: 21px; }
   .new-word-form { align-items: stretch; flex-direction: column; }
   .new-word-form .btn { width: 100%; }
   .storage-note { align-items: flex-start; }
@@ -449,8 +460,10 @@
     <img class="brand-icon" src="./Momo_Maus.png" alt="Momo, das Logo der Lernwörter-App">
     <div class="brand-copy">
      <h1>Lernwörter-App</h1>
-     <span id="connection-status" class="status-badge status-local">Verbindung wird geprüft...</span><button class="profile-chip" id="profile-chip" type="button" hidden onclick="UIController.openProfileDialog('verwalten')" aria-label="Aktives Profil, Profile verwalten"><span id="profile-chip-avatar" aria-hidden="true"></span><span id="profile-chip-name"></span></button><span class="streak-chip" id="streak-chip" hidden></span>
     </div>
+   </div>
+   <div class="status-row">
+    <button class="profile-chip" id="profile-chip" type="button" hidden onclick="UIController.openProfileDialog('verwalten')" aria-label="Aktives Profil, Profile verwalten"><span id="profile-chip-avatar" aria-hidden="true"></span><span id="profile-chip-name"></span></button><span class="streak-chip" id="streak-chip" hidden></span><span id="connection-status" class="status-badge status-local">Verbindung wird geprüft...</span>
    </div>
   </header>
 
@@ -542,8 +555,7 @@
      <p id="celebration-entdeckt" class="celebration-result" hidden></p>
      <div class="celebration-sparkles" aria-hidden="true">🎉 ⭐ 🎉</div>
      <div class="celebration-actions">
-      <button class="btn btn-secondary" type="button" id="celebration-finish-btn" onclick="UIController.finishForToday()">Für heute fertig</button>
-      <button class="btn btn-secondary" type="button" id="celebration-close-btn" onclick="UIController.closeCelebration()" hidden>Schließen</button>
+      <button class="btn btn-secondary" type="button" id="celebration-finish-btn" onclick="UIController.closeCelebration()">Beenden</button>
       <button class="btn btn-success" type="button" id="celebration-continue-btn" onclick="UIController.continueLearning()">Weiterlernen</button>
      </div>
     </div>
@@ -2803,8 +2815,8 @@ const UIController = (() => {
     serverMode = result.isServer;
     document.getElementById('clear-local-dictionary-button').disabled = serverMode;
     statusEl.innerText = result.isServer 
-      ? '🟢 Server-Modus (Raspberry Pi)' 
-      : '🟡 Lokal-Modus (Browser-Speicher)';
+      ? '🟢 Server-Modus' 
+      : '🟡 Browser-Modus';
     statusEl.className = result.isServer 
       ? 'status-badge status-server' 
       : 'status-badge status-local';
@@ -2902,8 +2914,8 @@ const UIController = (() => {
         <button class="profile-pick" type="button" onclick="UIController.chooseProfile(${id})" aria-label="${escapeHtml(`Profil ${p.name} auswählen`)}"${istAktiv ? ' aria-current="true"' : ''}>
          <span class="profile-avatar" aria-hidden="true">${escapeHtml(p.avatar)}</span><span class="profile-name">${name}</span>${istAktiv && verwalten ? '<span class="profile-badge">aktiv</span>' : ''}
         </button>
-        ${verwalten ? `<button class="btn btn-secondary" type="button" title="Umbenennen" aria-label="${escapeHtml(`Profil ${p.name} umbenennen`)}" onclick="UIController.startProfileForm(${id})">✏️</button>
-        <button class="btn btn-danger" type="button" title="Löschen" aria-label="${escapeHtml(`Profil ${p.name} löschen`)}" onclick="UIController.deleteProfile(${id})"${profile.length <= 1 ? ' disabled' : ''}>🗑️</button>` : ''}
+        ${verwalten ? `<div class="profile-tools"><button class="btn btn-secondary" type="button" title="Umbenennen" aria-label="${escapeHtml(`Profil ${p.name} umbenennen`)}" onclick="UIController.startProfileForm(${id})">✏️</button>
+        <button class="btn btn-danger" type="button" title="Löschen" aria-label="${escapeHtml(`Profil ${p.name} löschen`)}" onclick="UIController.deleteProfile(${id})"${profile.length <= 1 ? ' disabled' : ''}>🗑️</button></div>` : ''}
       </li>`;
     }).join('');
   }
@@ -3074,7 +3086,6 @@ const UIController = (() => {
       piece.style.animationDuration = `${3 + Math.random() * 1.2}s`;
       confetti.appendChild(piece);
     }
-    // Meldung auf den Ausgangszustand setzen (falls vorher "Für heute fertig" gewählt wurde)
     const { correct, wrong, count, goal } = DailyLearningModule.getStatus();
     let titel = 'Geschafft!';
     let text = 'Herzlichen Glückwunsch, du hast deine tägliche Lerneinheit absolviert';
@@ -3120,9 +3131,8 @@ const UIController = (() => {
     const result = document.getElementById('celebration-result');
     result.textContent = `Heute: ✅ ${correct} richtig · ✏️ ${wrong} falsch`;
     result.hidden = correct + wrong === 0 || art === 'streak';
-    // Nach der ersten Karte des Tages passt "Für heute fertig" nicht
+    // Nach der ersten Karte des Tages passt "Beenden" nicht
     document.getElementById('celebration-finish-btn').hidden = art === 'streak';
-    document.getElementById('celebration-close-btn').hidden = true;
     const continueButton = document.getElementById('celebration-continue-btn');
     continueButton.textContent = 'Weiterlernen';
 
@@ -3169,19 +3179,7 @@ const UIController = (() => {
     }
   }
 
-  // "Für heute fertig": Abschiedsmeldung zeigen; über "Doch weiterlernen" geht es jederzeit weiter
-  function finishForToday() {
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    document.getElementById('celebration-title').textContent = 'Bis morgen! 👋';
-    document.getElementById('celebration-text').textContent = 'Super gemacht! Du kannst die App jetzt schließen.';
-    document.getElementById('celebration-finish-btn').hidden = true;
-    document.getElementById('celebration-close-btn').hidden = false;
-    const continueButton = document.getElementById('celebration-continue-btn');
-    continueButton.textContent = 'Doch weiterlernen';
-    continueButton.focus();
-  }
-
-  // "Schließen": Meldung zumachen, ohne ein Wort vorzulesen (z. B. um ins Menü zu gehen)
+  // "Beenden" (T-004): Meldung schließen, ohne ein Wort vorzulesen und ohne weitere Abfrage
   function closeCelebration() {
     clearTimeout(celebrationTimeout);
     clearTimeout(speakTimeout);
@@ -4636,7 +4634,8 @@ function revealWord() {
     state.selectedBoxFilter = 'all';
     document.querySelectorAll('.btn-filter').forEach((btn, i) => btn.classList.toggle('active', i === 0));
     updateExpeditionLook();
-    nextWord();
+    // T-003: nach dem Beenden nichts vorlesen, das Kind startet selbst
+    nextWord(false);
   }
 
   // Banner und Farbe der Lernkarte im Expeditionsmodus
@@ -4982,7 +4981,6 @@ function revealWord() {
     toggleNavigationMenu,
     closeNavigationMenu,
     continueLearning,
-    finishForToday,
     closeCelebration,
     openGuide,
     toggleSound,
