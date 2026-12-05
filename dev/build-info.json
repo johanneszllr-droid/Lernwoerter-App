@@ -1,5 +1,5 @@
 {
-  "commitName": "T-027: Server-Speicher: Profile und Lernstände auf dem Server (/api/kv)",
-  "commitHash": "345e28e97282",
-  "builtAt": "2026-12-05T18:59:40Z"
+  "commitName": "T-029: Inseln/Expeditionen vorerst ausgeblendet (Schalter)",
+  "commitHash": "02b28299db60",
+  "builtAt": "2026-12-05T19:39:33Z"
 }

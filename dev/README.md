@@ -149,6 +149,8 @@ Im Hafen sieht Ihr Kind seine Expeditionen und alle seine Wörter als **Aufträg
 
 #### 🏝️ Expeditionen (Münz-Challenges)
 
+> **Zurzeit ausgeblendet:** Die Inseln erscheinen weder im Hafen noch in der Schatztruhe, und beim Üben zählt nichts für Expeditionen. Bereits gespeicherte Expeditionen und Münzen bleiben erhalten.
+
 Jede Insel (Thema, z. B. Winter) hat eine **Münzleiter**, die der Reihe nach erobert wird:
 
 | Münze | Wörter | Wert |
