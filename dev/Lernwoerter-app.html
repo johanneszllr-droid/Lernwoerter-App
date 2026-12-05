@@ -156,6 +156,8 @@
 .schatzkarte-mini .schatzkarte-liste li { font-size: 16px; padding: 3px 0; }
 .schatzkarte-mini.kompakt .schatzkarte-liste li { font-size: 14px; padding: 1px 0; }
 .schatzkarte-mini .schatzkarte-mehr { margin: 8px 0 0; font-size: 14px; font-style: italic; text-align: center; }
+.auftraege-holen { display: block; margin: 14px auto 0; min-height: 56px; padding: 12px 22px; border-radius: 16px; font-size: 18px; }
+.auftraege-holen[hidden] { display: none; }
 .celebration-sparkles { margin-top: 12px; font-size: 28px; letter-spacing: 8px; }
  @keyframes confetti-fall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
  @keyframes balloon-float { from { transform: translateY(4px) rotate(-5deg); } to { transform: translateY(-9px) rotate(5deg); } }
@@ -272,20 +274,25 @@
 .muenze-diamant { --m1: #38bdf8; --m2: #e0f7ff; --m3: #0284c7; --mtext: #073b57; }
 .muenze-atomic  { --m1: #22c55e; --m2: #d9ffb3; --m3: #15803d; --mtext: #0b3d1c; }
 .expeditionen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
-/* T-006: kompakte Insel-Karte. Links die Münze in Materialfarbe; ein Grauschleier deckt den noch nicht
-   eroberten Teil ab und weicht mit dem Fortschritt von links nach rechts (0 % ganz grau, 100 % glänzend). */
-.expedition-karte { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 8px 12px; border: 2px solid var(--m3); border-radius: 14px; background: #fff; color: #334155; text-align: left; font: inherit; cursor: pointer; }
-.expedition-karte:hover { background: #f8fafc; }
+/* T-006: kompakte Insel-Karte in Materialfarbe. Ein Grauschleier über der ganzen Karte (samt Münze) deckt den
+   noch nicht eroberten Teil ab und weicht mit dem Fortschritt von links nach rechts (0 % ganz grau, 100 % glänzend).
+   Der Text liegt über dem Schleier und bleibt so auf Grau und auf Materialfarbe lesbar. */
+.expedition-karte { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 8px 12px; border: 2px solid var(--m3); border-radius: 14px; background: linear-gradient(135deg, var(--m2), color-mix(in srgb, var(--m1) 45%, var(--m2))); color: var(--mtext); text-align: left; font: inherit; cursor: pointer; }
+.expedition-karte::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(226,232,240,.35); -webkit-backdrop-filter: grayscale(1) brightness(1.08); backdrop-filter: grayscale(1) brightness(1.08); clip-path: inset(0 0 0 var(--fortschritt, 0%)); transition: clip-path .5s ease; }
+.expedition-karte .expedition-text { position: relative; z-index: 2; }
+.expedition-karte:hover { filter: brightness(1.03); }
 .expedition-karte:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
-.expedition-karte.gesperrt { cursor: default; border-style: dashed; border-color: #94a3b8; background: #f8fafc; }
+.expedition-karte.gesperrt { cursor: default; border-style: dashed; border-color: #94a3b8; background: #f8fafc; color: #334155; }
+.expedition-karte.gesperrt::before { display: none; }
 .expedition-muenze { position: relative; flex: 0 0 auto; width: 52px; height: 52px; }
 .expedition-muenze svg { display: block; width: 52px; height: 52px; }
-.expedition-muenze .muenz-schleier { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--fortschritt, 0%)); filter: grayscale(1) brightness(1.15) contrast(.7); opacity: .92; transition: clip-path .5s ease; }
 .expedition-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.expedition-zeile1 { font-size: 14px; font-weight: 800; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.expedition-zeile1 { font-size: 14px; font-weight: 800; color: var(--mtext); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .expedition-material { color: var(--mtext); }
 .expedition-karte.gesperrt .expedition-material { color: #64748b; }
-.expedition-stand { font-size: 12px; font-weight: 700; color: #475569; }
+.expedition-stand { font-size: 12px; font-weight: 700; color: var(--mtext); }
+.expedition-karte.gesperrt .expedition-zeile1 { color: #1e293b; }
+.expedition-karte.gesperrt .expedition-stand { color: #475569; }
 /* Expeditions-Look beim Entdecken */
 .expedition-banner { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 2px solid var(--m3); border-radius: 18px; background: linear-gradient(135deg, var(--m2), #fff 60%); color: var(--mtext); font-weight: 800; }
 .expedition-banner[hidden] { display: none; }
@@ -538,19 +545,20 @@
       </div>
       <div id="digital-feedback" class="feedback-msg" style="display: none;"></div>
       <div id="digital-next-area" style="display: none;"></div>
+      <button id="auftraege-holen-btn" class="btn auftraege-holen" type="button" hidden onclick="UIController.auftraegeHolen()">📜 Neue Aufträge holen</button>
       <div id="action-area" style="display: none;"></div>
      </div>
     </div>
 
     <div id="actionBarBefore" class="action-bar before">
      <button class="action-button speak image-action" id="speak-button" onclick="speakCurrentWord()"><img class="action-image" src="./momo-vorlesen.webp" alt=""><span>Vorlesen</span></button>
-     <button class="action-button peek image-action" id="peek-button" onclick="peekWord()"><img class="action-image" src="./momo-tipp_1.png" alt=""><span>Tipp</span></button>
-     <button class="action-button primary image-action" id="dock-primary-btn" onclick="UIController.handlePrimaryAction()"><span id="primary-action-icon" class="action-icon"><img class="action-image" src="./momo-ergebnis.png" alt=""></span><span id="primary-action-text">Lösung anzeigen</span></button>
+     <button class="action-button peek image-action" id="peek-button" onclick="peekWord()"><img class="action-image" src="./momo-tipp_1.webp" alt=""><span>Tipp</span></button>
+     <button class="action-button primary image-action" id="dock-primary-btn" onclick="UIController.handlePrimaryAction()"><span id="primary-action-icon" class="action-icon"><img class="action-image" src="./momo-ergebnis.webp" alt=""></span><span id="primary-action-text">Lösung anzeigen</span></button>
     </div>
     <div id="actionBarAfter" class="action-bar after" style="display: none;">
      <div id="eval-area" class="eval-grid" style="display: none;">
-      <button class="action-button wrong image-action" onclick="answer(false)"><img class="action-image" src="./momo-fehler-1.png" alt=""><span>Leider falsch</span></button>
-      <button class="action-button correct image-action" onclick="answer(true)"><img class="action-image" src="./momo-richtig.png" alt=""><span>Richtig! Weiter</span></button>
+      <button class="action-button wrong image-action" onclick="answer(false)"><img class="action-image" src="./momo-fehler-1.webp" alt=""><span>Leider falsch</span></button>
+      <button class="action-button correct image-action" onclick="answer(true)"><img class="action-image" src="./momo-richtig.webp" alt=""><span>Richtig! Weiter</span></button>
      </div>
     </div>
    </section>
@@ -779,7 +787,7 @@
    </div>
    <label class="modal-option" id="import-userdata-option" hidden>
     <input type="checkbox" id="import-userdata-cb">
-    <span><b>Lernstand aus der Datei übernehmen</b><br><small id="import-userdata-text" style="color: #86868b;"></small></span>
+    <span><b>Lernstand aus der Datei übernehmen</b><br><small id="import-userdata-text" style="color: #5b6472;"></small></span>
    </label>
    <div class="modal-actions">
     <button class="btn btn-secondary" type="button" id="import-cancel-btn" onclick="UIController.closeImportModal()">Abbrechen</button>
@@ -1052,8 +1060,10 @@ const StorageModule = (() => {
     requestPersistence();
     ladeProfile();
 
-    // Server-Modus: unverändert, eine gemeinsame Liste mit Lernstand im alten Format
-    try {
+    // Server-Modus: unverändert, eine gemeinsame Liste mit Lernstand im alten Format.
+    // Auf GitHub Pages gibt es keinen Server: dort gar nicht erst nachfragen (T-012, BR-03).
+    const aufGithubPages = location.hostname.endsWith('github.io');
+    if (!aufGithubPages) try {
       const response = await fetch('/api/words');
       if (response.ok) {
         const data = await response.json();
@@ -1704,7 +1714,9 @@ const FreschModule = (() => {
 // MODUL 4: LEITNER-LERNMODUL (Isolierte Spaced-Repetition-Logik)
 // ============================================================================
 const LeitnerModule = (() => {
-  const MAX_BOX_ONE_WORDS = 15;
+  // T-019: höchstens 10 Wörter werden aus dem Hafen nach Box 1 geholt. Rückfälle nach einem Fehler dürfen
+  // Box 1 darüber füllen; bestehende Profile mit mehr Wörtern behalten sie (keine Migration).
+  const MAX_BOX_ONE_WORDS = 10;
   const INTERVALS = { 0: 0, 1: 0, 2: 2, 3: 7, 4: 14, 5: 30 };
 
   function getBoxLabel(box) {
@@ -1991,7 +2003,7 @@ const ExpeditionModule = (() => {
     const woerter = auswahl(words, daten, insel, muenze);
     // Truhen-Wörter zählen sofort als geschafft (F-17)
     const geschafft = woerter.filter(id => box(words.find(w => String(w.id) === String(id)) || {}) === 6);
-    daten.laufend[insel] = { muenze: muenze.key, start: new Date().toISOString().slice(0, 10), woerter, geschafft };
+    daten.laufend[insel] = { muenze: muenze.key, start: DailyLearningModule.getLocalDate(), woerter, geschafft };
     return daten.laufend[insel];
   }
 
@@ -2019,7 +2031,7 @@ const ExpeditionModule = (() => {
       if (!exp.geschafft.map(String).includes(String(wortId))) exp.geschafft.push(wortId);
       const f = fortschritt(words, exp);
       if (f.fertig >= f.gesamt) {
-        daten.verdient.push({ insel, muenze: exp.muenze, datum: new Date().toISOString().slice(0, 10), woerter: exp.woerter });
+        daten.verdient.push({ insel, muenze: exp.muenze, datum: DailyLearningModule.getLocalDate(), woerter: exp.woerter });
         delete daten.laufend[insel];
         gewonnen.push({ insel, muenze: muenzeInfo(exp.muenze) });
       }
@@ -2871,8 +2883,8 @@ const UIController = (() => {
     state.lastExpeditionWordId = null;
     // Bereits gespeicherte, fehlerhafte Daten (z. B. doppelte IDs aus früheren Importen) einmalig reparieren
     let changed = normalizeWords(state.words);
-    // Box 1 nur auffüllen, wenn sonst nichts dran wäre (z. B. beim ersten Start mit frisch geladener Liste)
-    if (nachrueckenWennLeer().length > 0) changed = true;
+    // Box 1 einmal pro Tag auffüllen (beim Start, Profilwechsel und ersten Öffnen von „Entdecken“)
+    if (taeglichAuffuellen().length > 0) changed = true;
     if (changed) await StorageModule.save(state.words);
     aktualisiereHoechststand(); // Höchststand für den Rang beim Start festhalten (ohne Meldung)
     updateSoundControls(AudioModule.isEnabled());
@@ -3310,7 +3322,7 @@ const UIController = (() => {
     if (tab === 'hafen') renderHafen();
     if (tab === 'data') updateDailyGoalUI();
     if (tab === 'learn') {
-      const promotedWords = nachrueckenWennLeer();
+      const promotedWords = taeglichAuffuellen();
       if (promotedWords.length > 0) {
         if (!await saveAndRefresh()) {
           promotedWords.forEach(word => { word.userdaten.box = 0; });
@@ -3356,6 +3368,8 @@ const UIController = (() => {
     updateDailyGoalUI();
     if (!result.saved) alert('Das Tagesziel konnte nicht gespeichert werden.');
     if (result.completedNow) {
+      // T-020 (1): auch wenn das Tagesziel durch Herabsetzen erreicht ist
+      if (box1Auffuellen().length) void saveAndRefresh();
       AudioModule.playDailyGoalSuccess();
       showDailyGoalCelebration();
     }
@@ -3546,15 +3560,39 @@ const UIController = (() => {
     speakExampleSentence();
   }
 
-  // O-13: Freie Plätze in Box 1 bleiben frei, solange es beim Entdecken noch etwas zu tun gibt.
-  // Erst wenn mit dem Filter „Alle“ kein Wort mehr dran wäre, rücken wartende Aufträge
-  // in Eltern-Reihenfolge nach. So kann das Kind im Hafen wählen, und Entdecken läuft nie leer.
-  function nachrueckenWennLeer() {
-    if (LeitnerModule.pickNextIndex(state.words, 'all') !== -1) return [];
+  // T-020 (F-25): Box 1 wird paketweise bis zur Grenze (T-019) aus dem Hafen aufgefüllt, nie nach jedem Wort.
+  // Zeitpunkte: (1) Tagesziel erreicht, (2) erstes Öffnen von „Entdecken“ an einem Tag,
+  // (3) Knopf „Neue Aufträge holen“, wenn nichts mehr fällig ist. Wartende Aufträge in Eltern-Reihenfolge.
+  function box1Auffuellen() {
     const neu = LeitnerModule.refillBoxOneFromStorage(state.words);
     // Für die nächste Erfolgsmeldung merken: „Neu entdeckt: …“ (F-23: B0 → B1 = entdeckt)
     state.neuEntdeckt.push(...neu);
     return neu;
+  }
+  // (2) Einmal pro Tag und Profil; das Datum steht im Profil (fehlt es, z. B. nach einem alten Backup, wird aufgefüllt)
+  function taeglichAuffuellen() {
+    const heute = DailyLearningModule.getLocalDate();
+    if (StorageModule.getProfilDaten('auffuellDatum') === heute) return [];
+    StorageModule.setProfilDaten({ auffuellDatum: heute });
+    return box1Auffuellen();
+  }
+  // (3) Nichts mehr fällig, aber im Hafen warten noch Aufträge?
+  function auftraegeHolenMoeglich() {
+    return state.selectedBoxFilter === 'all'
+      && LeitnerModule.pickNextIndex(state.words, 'all') === -1
+      && state.words.some(w => (w.userdaten?.box ?? 0) === 0);
+  }
+  async function auftraegeHolen() {
+    const neu = box1Auffuellen();
+    if (!neu.length) return;
+    if (!await saveAndRefresh()) {
+      neu.forEach(word => { word.userdaten.box = 0; });
+      state.neuEntdeckt.splice(-neu.length);
+      updateStats();
+      alert('Die Wörter konnten nicht aus dem Wörterspeicher nach Box 1 verschoben werden.');
+      return;
+    }
+    nextWord();
   }
 
   function nextWord(autoSpeak = true) {
@@ -3566,6 +3604,7 @@ const UIController = (() => {
     clearTimeout(speakTimeout);
     speakTimeout = null;
     updateExampleSentence(null);
+    document.getElementById('auftraege-holen-btn').hidden = true;
 
     const cardEl = document.getElementById('learning-card');
     const beforeBar = document.getElementById('actionBarBefore');
@@ -3607,15 +3646,8 @@ const UIController = (() => {
     state.currentWordIndex = pickNextWordIndex();
     updateExpeditionLook();
 
-    if (state.currentWordIndex === -1 && state.selectedBoxFilter === 'all') {
-      const nachgerueckt = nachrueckenWennLeer();
-      if (nachgerueckt.length > 0) {
-        saveAndRefresh().then(ok => {
-          if (!ok) alert('Die Wörter konnten nicht aus dem Wörterspeicher nach Box 1 verschoben werden.');
-        });
-        state.currentWordIndex = pickNextWordIndex();
-      }
-    }
+    // T-020: nichts mehr fällig → kein automatisches Nachrücken, das Kind holt selbst Nachschub
+    document.getElementById('auftraege-holen-btn').hidden = !(state.currentWordIndex === -1 && auftraegeHolenMoeglich());
 
     if (state.currentWordIndex === -1) {
       document.getElementById('box-info').innerText = state.selectedBoxFilter === 'expedition'
@@ -3650,7 +3682,7 @@ const UIController = (() => {
     document.getElementById('digital-next-area').style.display = 'none';
     document.getElementById('primary-action-text').textContent = state.learningMode === 'paper' ? 'Lösung anzeigen' : 'Prüfen';
     const primaryActionIcon = document.getElementById('primary-action-icon');
-    primaryActionIcon.innerHTML = '<img class="action-image" src="./momo-ergebnis.png" alt="">';
+    primaryActionIcon.innerHTML = '<img class="action-image" src="./momo-ergebnis.webp" alt="">';
 
     targetEl.className = 'word-display';
     targetEl.style.display = 'none';
@@ -3890,7 +3922,7 @@ function revealWord() {
       ).join('');
 
       feedback.innerHTML = `
-        <div style="font-size: 0.95rem; color: #86868b; margin-bottom: 8px;">deine Eingabe: <span style="font-family: monospace; letter-spacing: 1px;">${highlightedInput}</span></div>
+        <div style="font-size: 0.95rem; color: #5b6472; margin-bottom: 8px;">deine Eingabe: <span style="font-family: monospace; letter-spacing: 1px;">${highlightedInput}</span></div>
         ${texte.map(t => `<div>${t}</div>`).join('')}
       `;
     }
@@ -3960,6 +3992,8 @@ function revealWord() {
         gewonnen = ExpeditionModule.richtig(state.words, daten, answeredWord.id);
         if (!speichereExpeditionen(daten)) alert('Der Expeditions-Fortschritt konnte nicht gespeichert werden.');
       }
+      // T-020 (1): Ende der Lerneinheit – mit dem Tagesziel Box 1 auffüllen (erscheint in „Neu entdeckt“)
+      if (dailyProgress.completedNow) box1Auffuellen();
       await saveAndRefresh();
       const aufstieg = aktualisiereHoechststand();
       if (gewonnen.length) {
@@ -4556,7 +4590,7 @@ function revealWord() {
   }
 
   // ---------------------------------------------------------------------------
-  // HAFEN: Expeditionen und alle Aufträge des Kindes (nur ansehen; Aufträge rücken automatisch nach, F-20)
+  // HAFEN: Expeditionen und alle Aufträge des Kindes (nur ansehen; Aufträge rücken paketweise nach, F-20, T-020)
   // B1 = aktiver Auftrag · B2–B5 = laufende Entdeckung (1–4 von 5) · B0 = wartender Auftrag
   // Die ersten Wörter der Eltern-Reihenfolge sind „Aufträge des Hafenmeisters“ (empfohlen, keine Pflicht).
   // ---------------------------------------------------------------------------
@@ -4624,12 +4658,11 @@ function revealWord() {
     const inseln = ExpeditionModule.inseln(state.words);
     if (!inseln.length) return '';
     const anz = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`;
-    // Münze mit Grauschleier: farbige Münze, darüber dieselbe Münze grau, ab dem Fortschritt abgeschnitten
-    const muenzBild = (insel, key, prozent) => `<span class="expedition-muenze" style="--fortschritt:${prozent}%" aria-hidden="true">`
-      + MuenzModule.svg(insel, key, 52) + `<span class="muenz-schleier">${MuenzModule.svg(insel, key, 52)}</span></span>`;
+    // Münze in Materialfarbe; den Grauschleier legt die Karte über alles (--fortschritt an der Karte)
+    const muenzBild = (insel, key) => `<span class="expedition-muenze" aria-hidden="true">${MuenzModule.svg(insel, key, 52)}</span>`;
     const karte = ({ insel, key, prozent, zeile1, zeile2, label, klickbar, klasse = '' }) => klickbar
-      ? `<button type="button" class="expedition-karte muenze-${key} ${klasse}" onclick="UIController.expeditionAntippen(${escapeHtml(JSON.stringify(insel))})" aria-label="${escapeHtml(label)}">${muenzBild(insel, key, prozent)}<span class="expedition-text"><span class="expedition-zeile1">${zeile1}</span><span class="expedition-stand">${zeile2}</span></span></button>`
-      : `<div class="expedition-karte muenze-${key} ${klasse}">${muenzBild(insel, key, prozent)}<span class="expedition-text"><span class="expedition-zeile1">${zeile1}</span><span class="expedition-stand">${zeile2}</span></span></div>`;
+      ? `<button type="button" class="expedition-karte muenze-${key} ${klasse}" style="--fortschritt:${prozent}%" onclick="UIController.expeditionAntippen(${escapeHtml(JSON.stringify(insel))})" aria-label="${escapeHtml(label)}">${muenzBild(insel, key)}<span class="expedition-text"><span class="expedition-zeile1">${zeile1}</span><span class="expedition-stand">${zeile2}</span></span></button>`
+      : `<div class="expedition-karte muenze-${key} ${klasse}" style="--fortschritt:${prozent}%">${muenzBild(insel, key)}<span class="expedition-text"><span class="expedition-zeile1">${zeile1}</span><span class="expedition-stand">${zeile2}</span></span></div>`;
     const karten = inseln.map(insel => {
       const exp = daten.laufend[insel];
       const muenze = exp ? ExpeditionModule.muenzeInfo(exp.muenze) : ExpeditionModule.naechsteMuenze(daten, insel);
@@ -5036,6 +5069,7 @@ function revealWord() {
     toggleNavigationMenu,
     closeNavigationMenu,
     continueLearning,
+    auftraegeHolen,
     celebrationWeiter,
     beendenZumHafen,
     closeCelebration,
