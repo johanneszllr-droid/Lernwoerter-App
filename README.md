@@ -285,7 +285,7 @@ Der Grundgedanke: Wörter, die Ihr Kind sicher kann, kommen in immer größeren 
 
 ### Welches Wort kommt als nächstes?
 
-Im Filter *Alle* wählt die App zufällig aus den fälligen Wörtern aus. Wörter aus niedrigen Boxen kommen dabei häufiger dran: Ein Wort aus Box 1 wird fünfmal so oft gezogen wie eines aus Box 5.
+Im Filter *Alle* wählt die App rein zufällig aus allen Wörtern aus Box 1 bis 5, die heute dran sind. Jedes fällige Wort hat dieselbe Chance; wann ein Wort wieder dran ist, regeln allein die Abstände der Boxen.
 
 Im Intensiv-Filter kommt in einer Runde jedes markierte Wort möglichst einmal dran, ohne dass dasselbe Wort zweimal direkt hintereinander erscheint.
 

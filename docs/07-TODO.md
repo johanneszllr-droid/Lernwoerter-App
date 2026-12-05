@@ -49,6 +49,7 @@ Ablage: Repo, Branch `dev`, `docs/07-TODO.md`. **Diese Fassung ist maßgeblich**
 | T-014 | Kontrast grauer Text (BR-10) | Design | Fix | ⏸️ OK fehlt |
 | T-015 | Wiktionary-Satz in der README korrigieren (BR-02) | Doku | Fix | ⏸️ OK fehlt |
 | T-016 | Release `dev` → `main` | Release | Release | ❓ Rückfrage |
+| T-017 | Reiner Zufall unter den fälligen Wörtern | Lernlogik | Logik | ✅ Auf dev |
 
 ---
 
@@ -172,6 +173,12 @@ Ablage: Repo, Branch `dev`, `docs/07-TODO.md`. **Diese Fassung ist maßgeblich**
 - **Was:** Live läuft 1.4.10 ohne Profile. Alles aus dem Archiv „Auf dev“ geht live.
 - **Fertig, wenn:** `main` hat den Stand von `dev`, alte Backups sind importierbar, und ein bestehender Lernstand wird korrekt nach Profil 1 migriert.
 - **Rückfrage:** Wann? Welche T-Nummern müssen vorher erledigt sein (Vorschlag: T-010, T-012 und die Entscheidung zu BR-01 GoatCounter)?
+
+### T-017 · Reiner Zufall unter den fälligen Wörtern
+- **Bereich:** Lernlogik · **Art:** Logik
+- **Quelle:** Chat 05.12.2026 (Claude Code)
+- **Was:** Ist: Beim Entdecken (Filter „Alle“) wurden fällige Wörter nach Box gewichtet gezogen (Box 1 = 5 Lose … Box 5 = 1 Los). Soll: Jedes heute fällige Wort aus Box 1–5 hat dieselbe Chance; wann ein Wort dran ist, regeln allein die Leitner-Abstände. Gilt auch für den Intensiv-Filter.
+- **Fertig, wenn:** Bei 15 Wörtern in Box 1 und 5 fälligen in Box 2 kommen Box-2-Wörter in etwa jeder vierten Karte (25 %), nicht fällige gar nicht.
 
 ---
 
