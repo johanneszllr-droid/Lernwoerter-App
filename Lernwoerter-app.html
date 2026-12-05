@@ -1996,7 +1996,7 @@ const ExpeditionModule = (() => {
     const woerter = auswahl(words, daten, insel, muenze);
     // Truhen-Wörter zählen sofort als geschafft (F-17)
     const geschafft = woerter.filter(id => box(words.find(w => String(w.id) === String(id)) || {}) === 6);
-    daten.laufend[insel] = { muenze: muenze.key, start: new Date().toISOString().slice(0, 10), woerter, geschafft };
+    daten.laufend[insel] = { muenze: muenze.key, start: DailyLearningModule.getLocalDate(), woerter, geschafft };
     return daten.laufend[insel];
   }
 
@@ -2024,7 +2024,7 @@ const ExpeditionModule = (() => {
       if (!exp.geschafft.map(String).includes(String(wortId))) exp.geschafft.push(wortId);
       const f = fortschritt(words, exp);
       if (f.fertig >= f.gesamt) {
-        daten.verdient.push({ insel, muenze: exp.muenze, datum: new Date().toISOString().slice(0, 10), woerter: exp.woerter });
+        daten.verdient.push({ insel, muenze: exp.muenze, datum: DailyLearningModule.getLocalDate(), woerter: exp.woerter });
         delete daten.laufend[insel];
         gewonnen.push({ insel, muenze: muenzeInfo(exp.muenze) });
       }
