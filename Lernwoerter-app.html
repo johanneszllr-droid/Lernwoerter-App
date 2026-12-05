@@ -141,6 +141,21 @@
 .celebration-message p.celebration-taler { margin-top: 12px; color: #92400e; font-size: 16px; font-weight: 800; }
 .celebration-message p.celebration-taler.weniger { color: #64748b; font-size: 15px; font-weight: 700; }
 .celebration-message p.celebration-taler[hidden] { display: none; }
+/* T-005: Tagesziel-Meldung in Schritten (Erfolg → Taler → neue Wörter → Frage) */
+.celebration-schritt-titel { display: none; }
+.celebration-message[data-schritt] .celebration-schritt-titel { display: block; }
+.celebration-message[data-schritt="erfolg"] [data-teil]:not([data-teil~="erfolg"]),
+.celebration-message[data-schritt="taler"] [data-teil]:not([data-teil~="taler"]),
+.celebration-message[data-schritt="entdeckt"] [data-teil]:not([data-teil~="entdeckt"]),
+.celebration-message[data-schritt="frage"] [data-teil]:not([data-teil~="frage"]) { display: none !important; }
+.celebration-message[data-schritt="taler"] p.celebration-taler { font-size: 20px; }
+#celebration-entdeckt[hidden] { display: none; }
+.schatzkarte-mini { margin-top: 14px; padding: 12px 14px 14px; text-align: left; }
+.schatzkarte-mini h3 { font-size: 17px; text-align: center; }
+.schatzkarte-mini .schatzkarte-liste { grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 2px 12px; }
+.schatzkarte-mini .schatzkarte-liste li { font-size: 16px; padding: 3px 0; }
+.schatzkarte-mini.kompakt .schatzkarte-liste li { font-size: 14px; padding: 1px 0; }
+.schatzkarte-mini .schatzkarte-mehr { margin: 8px 0 0; font-size: 14px; font-style: italic; text-align: center; }
 .celebration-sparkles { margin-top: 12px; font-size: 28px; letter-spacing: 8px; }
  @keyframes confetti-fall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
  @keyframes balloon-float { from { transform: translateY(4px) rotate(-5deg); } to { transform: translateY(-9px) rotate(5deg); } }
@@ -543,20 +558,24 @@
    <div id="stats" class="stats"></div>
    <div id="daily-goal-celebration" class="celebration-overlay" role="dialog" aria-modal="true" aria-labelledby="celebration-title" hidden>
     <div id="celebration-confetti" class="celebration-confetti" aria-hidden="true"></div>
-    <div class="celebration-message">
-     <div class="celebration-balloons" aria-hidden="true"><span>🎈</span><span>🎈</span><span>🎈</span></div>
-     <div id="celebration-muenze" hidden></div>
-     <h2 id="celebration-title">Geschafft!</h2>
-     <p id="celebration-text">Herzlichen Glückwunsch, du hast deine tägliche Lerneinheit absolviert</p>
-     <p id="celebration-result" class="celebration-result" hidden></p>
-     <p id="celebration-taler" class="celebration-taler" hidden></p>
-     <p id="celebration-bonus" class="celebration-taler" hidden></p>
-     <p id="celebration-streak" class="celebration-result" hidden></p>
-     <p id="celebration-entdeckt" class="celebration-result" hidden></p>
-     <div class="celebration-sparkles" aria-hidden="true">🎉 ⭐ 🎉</div>
+    <div class="celebration-message" id="celebration-message">
+     <div class="celebration-balloons" data-teil="erfolg" aria-hidden="true"><span>🎈</span><span>🎈</span><span>🎈</span></div>
+     <div id="celebration-muenze" data-teil="erfolg" hidden></div>
+     <h2 id="celebration-title" data-teil="erfolg">Geschafft!</h2>
+     <h2 class="celebration-schritt-titel" data-teil="taler">🪙 Deine Taler</h2>
+     <h2 class="celebration-schritt-titel" data-teil="frage">Wie geht es weiter?</h2>
+     <p id="celebration-text" data-teil="erfolg">Herzlichen Glückwunsch, du hast deine tägliche Lerneinheit absolviert</p>
+     <p id="celebration-result" class="celebration-result" data-teil="erfolg" hidden></p>
+     <p id="celebration-taler" class="celebration-taler" data-teil="taler" hidden></p>
+     <p id="celebration-bonus" class="celebration-taler" data-teil="taler" hidden></p>
+     <p id="celebration-rang" class="celebration-taler" data-teil="taler" hidden></p>
+     <p id="celebration-streak" class="celebration-result" data-teil="erfolg" hidden></p>
+     <div id="celebration-entdeckt" data-teil="entdeckt" hidden></div>
+     <div class="celebration-sparkles" data-teil="erfolg" aria-hidden="true">🎉 ⭐ 🎉</div>
      <div class="celebration-actions">
-      <button class="btn btn-secondary" type="button" id="celebration-finish-btn" onclick="UIController.closeCelebration()">Beenden</button>
-      <button class="btn btn-success" type="button" id="celebration-continue-btn" onclick="UIController.continueLearning()">Weiterlernen</button>
+      <button class="btn btn-success" type="button" id="celebration-next-btn" data-teil="erfolg taler entdeckt" onclick="UIController.celebrationWeiter()" hidden>Weiter</button>
+      <button class="btn btn-secondary" type="button" id="celebration-finish-btn" data-teil="frage" onclick="UIController.beendenZumHafen()">Beenden</button>
+      <button class="btn btn-success" type="button" id="celebration-continue-btn" data-teil="frage" onclick="UIController.continueLearning()">Weiterlernen</button>
      </div>
     </div>
    </div>
@@ -2692,7 +2711,7 @@ const UIController = (() => {
     currentWordIndex: -1,
     answerInProgress: false,
     selectedBoxFilter: 'all',
-    neuEntdeckt: [],             // seit der letzten Erfolgsmeldung nachgerückte Wörter (Schatzkarte)
+    neuEntdeckt: [],             // seit der letzten Erfolgsmeldung nachgerückte Wörter (Wort-Objekte, für die Mini-Schatzkarte)
     expeditionInsel: null,       // Insel der Expedition, wenn selectedBoxFilter === 'expedition'
     lastExpeditionWordId: null,
     learningMode: 'paper',
@@ -3100,10 +3119,16 @@ const UIController = (() => {
     document.getElementById('celebration-muenze').hidden = true;
     document.getElementById('celebration-bonus').hidden = true;
     // Neu entdeckte Wörter seit der letzten Meldung
+    // T-005: als kleine Schatzkarte; ohne neue Wörter keine Karte, bei vielen kompakt
     const entdeckt = document.getElementById('celebration-entdeckt');
     const neu = state.neuEntdeckt.splice(0);
-    entdeckt.textContent = neu.length
-      ? `🗺️ Neu entdeckt: ${neu.slice(0, 5).join(', ')}${neu.length > 5 ? ` und ${neu.length - 5} weitere` : ''} – sie stehen jetzt auf deiner Schatzkarte.`
+    const MAX_MINI = 12;
+    entdeckt.innerHTML = neu.length
+      ? `<div class="schatzkarte schatzkarte-mini${neu.length > 6 ? ' kompakt' : ''}">
+          <h3>🗺️ Neu entdeckt</h3>
+          <ul class="schatzkarte-liste">${neu.slice(0, MAX_MINI).map(w => `<li>${hafenWortHtml(w)}</li>`).join('')}</ul>
+          ${neu.length > MAX_MINI ? `<p class="schatzkarte-mehr">und ${neu.length - MAX_MINI} weitere – alle im Hafen</p>` : ''}
+        </div>`
       : '';
     entdeckt.hidden = !neu.length;
     document.getElementById('celebration-title').textContent = titel;
@@ -3133,8 +3158,13 @@ const UIController = (() => {
     result.hidden = correct + wrong === 0 || art === 'streak';
     // Nach der ersten Karte des Tages passt "Beenden" nicht
     document.getElementById('celebration-finish-btn').hidden = art === 'streak';
+    document.getElementById('celebration-rang').hidden = true;
     const continueButton = document.getElementById('celebration-continue-btn');
     continueButton.textContent = 'Weiterlernen';
+    // T-005: Nur das Tagesziel kommt in Schritten, jeder mit „Weiter“; die anderen Meldungen bleiben ein Fenster
+    celebrationSchritte = art === 'tagesziel' ? ['erfolg', 'taler', ...(neu.length ? ['entdeckt'] : []), 'frage'] : [];
+    celebrationSchritt = 0;
+    zeigeCelebrationSchritt();
 
     // Nichts im Hintergrund vorlesen, solange die Meldung offen ist
     clearTimeout(speakTimeout);
@@ -3142,15 +3172,33 @@ const UIController = (() => {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
 
     celebration.hidden = false;
-    continueButton.focus();
+    (celebrationSchritte.length ? document.getElementById('celebration-next-btn') : continueButton).focus();
     // Die Meldung bleibt offen, bis das Kind sich entscheidet; nur das Konfetti verschwindet
     clearTimeout(celebrationTimeout);
     celebrationTimeout = setTimeout(() => confetti.replaceChildren(), 5000);
   }
 
   // "Weiterlernen": Meldung schließen und das aktuelle Wort (mit Beispielsatz) vorlesen
+  let celebrationSchritte = [];
+  let celebrationSchritt = 0;
+  function zeigeCelebrationSchritt() {
+    const box = document.getElementById('celebration-message');
+    const schritt = celebrationSchritte[celebrationSchritt];
+    if (schritt) box.dataset.schritt = schritt;
+    else delete box.dataset.schritt;
+    document.getElementById('celebration-next-btn').hidden = !schritt || schritt === 'frage';
+  }
+  function celebrationWeiter() {
+    if (celebrationSchritt >= celebrationSchritte.length - 1) return;
+    celebrationSchritt++;
+    zeigeCelebrationSchritt();
+    const schritt = celebrationSchritte[celebrationSchritt];
+    document.getElementById(schritt === 'frage' ? 'celebration-continue-btn' : 'celebration-next-btn').focus();
+  }
+
+  // Aufstieg im Rang: Zeile bei den Talern
   function zeigeAufstiegZeile(rang) {
-    const zeile = document.getElementById('celebration-streak');
+    const zeile = document.getElementById('celebration-rang');
     zeile.textContent = `Aufstieg! Du bist jetzt ${rang.emoji} ${rang.name}!`;
     zeile.hidden = false;
   }
@@ -3187,6 +3235,12 @@ const UIController = (() => {
     if ('speechSynthesis' in window) window.speechSynthesis.cancel();
     document.getElementById('daily-goal-celebration').hidden = true;
     document.getElementById('celebration-confetti').replaceChildren();
+  }
+
+  // „Beenden“ in der Erfolgsmeldung: Meldung schließen und in den Hafen gehen
+  async function beendenZumHafen() {
+    closeCelebration();
+    await showTab('hafen');
   }
 
   function toggleNavigationMenu() {
@@ -3499,7 +3553,7 @@ const UIController = (() => {
     if (LeitnerModule.pickNextIndex(state.words, 'all') !== -1) return [];
     const neu = LeitnerModule.refillBoxOneFromStorage(state.words);
     // Für die nächste Erfolgsmeldung merken: „Neu entdeckt: …“ (F-23: B0 → B1 = entdeckt)
-    state.neuEntdeckt.push(...neu.map(w => w.stammdaten.wort));
+    state.neuEntdeckt.push(...neu);
     return neu;
   }
 
@@ -3923,7 +3977,7 @@ function revealWord() {
         if (streakBonus) zeigeBonusZeile(streakBonus);
         return;
       }
-      if (aufstieg) {
+      if (aufstieg && !dailyProgress.completedNow) {
         updateStreakUI();
         nextWord(false);
         AudioModule.playDailyGoalSuccess();
@@ -3947,6 +4001,7 @@ function revealWord() {
       if (meldung) {
         AudioModule.playDailyGoalSuccess();
         showDailyGoalCelebration(meldung, dailyProgress.streak);
+        if (aufstieg) zeigeAufstiegZeile(aufstieg);
         if (streakBonus) zeigeBonusZeile(streakBonus);
       } else if (streakBonus) {
         AudioModule.playDailyGoalSuccess();
@@ -4981,6 +5036,8 @@ function revealWord() {
     toggleNavigationMenu,
     closeNavigationMenu,
     continueLearning,
+    celebrationWeiter,
+    beendenZumHafen,
     closeCelebration,
     openGuide,
     toggleSound,
