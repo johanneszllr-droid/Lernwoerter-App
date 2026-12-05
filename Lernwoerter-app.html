@@ -555,8 +555,7 @@
      <p id="celebration-entdeckt" class="celebration-result" hidden></p>
      <div class="celebration-sparkles" aria-hidden="true">🎉 ⭐ 🎉</div>
      <div class="celebration-actions">
-      <button class="btn btn-secondary" type="button" id="celebration-finish-btn" onclick="UIController.finishForToday()">Für heute fertig</button>
-      <button class="btn btn-secondary" type="button" id="celebration-close-btn" onclick="UIController.closeCelebration()" hidden>Schließen</button>
+      <button class="btn btn-secondary" type="button" id="celebration-finish-btn" onclick="UIController.closeCelebration()">Beenden</button>
       <button class="btn btn-success" type="button" id="celebration-continue-btn" onclick="UIController.continueLearning()">Weiterlernen</button>
      </div>
     </div>
@@ -3087,7 +3086,6 @@ const UIController = (() => {
       piece.style.animationDuration = `${3 + Math.random() * 1.2}s`;
       confetti.appendChild(piece);
     }
-    // Meldung auf den Ausgangszustand setzen (falls vorher "Für heute fertig" gewählt wurde)
     const { correct, wrong, count, goal } = DailyLearningModule.getStatus();
     let titel = 'Geschafft!';
     let text = 'Herzlichen Glückwunsch, du hast deine tägliche Lerneinheit absolviert';
@@ -3133,9 +3131,8 @@ const UIController = (() => {
     const result = document.getElementById('celebration-result');
     result.textContent = `Heute: ✅ ${correct} richtig · ✏️ ${wrong} falsch`;
     result.hidden = correct + wrong === 0 || art === 'streak';
-    // Nach der ersten Karte des Tages passt "Für heute fertig" nicht
+    // Nach der ersten Karte des Tages passt "Beenden" nicht
     document.getElementById('celebration-finish-btn').hidden = art === 'streak';
-    document.getElementById('celebration-close-btn').hidden = true;
     const continueButton = document.getElementById('celebration-continue-btn');
     continueButton.textContent = 'Weiterlernen';
 
@@ -3182,19 +3179,7 @@ const UIController = (() => {
     }
   }
 
-  // "Für heute fertig": Abschiedsmeldung zeigen; über "Doch weiterlernen" geht es jederzeit weiter
-  function finishForToday() {
-    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    document.getElementById('celebration-title').textContent = 'Bis morgen! 👋';
-    document.getElementById('celebration-text').textContent = 'Super gemacht! Du kannst die App jetzt schließen.';
-    document.getElementById('celebration-finish-btn').hidden = true;
-    document.getElementById('celebration-close-btn').hidden = false;
-    const continueButton = document.getElementById('celebration-continue-btn');
-    continueButton.textContent = 'Doch weiterlernen';
-    continueButton.focus();
-  }
-
-  // "Schließen": Meldung zumachen, ohne ein Wort vorzulesen (z. B. um ins Menü zu gehen)
+  // "Beenden" (T-004): Meldung schließen, ohne ein Wort vorzulesen und ohne weitere Abfrage
   function closeCelebration() {
     clearTimeout(celebrationTimeout);
     clearTimeout(speakTimeout);
@@ -4996,7 +4981,6 @@ function revealWord() {
     toggleNavigationMenu,
     closeNavigationMenu,
     continueLearning,
-    finishForToday,
     closeCelebration,
     openGuide,
     toggleSound,
