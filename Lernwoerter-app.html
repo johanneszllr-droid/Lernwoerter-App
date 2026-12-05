@@ -1057,8 +1057,10 @@ const StorageModule = (() => {
     requestPersistence();
     ladeProfile();
 
-    // Server-Modus: unverändert, eine gemeinsame Liste mit Lernstand im alten Format
-    try {
+    // Server-Modus: unverändert, eine gemeinsame Liste mit Lernstand im alten Format.
+    // Auf GitHub Pages gibt es keinen Server: dort gar nicht erst nachfragen (T-012, BR-03).
+    const aufGithubPages = location.hostname.endsWith('github.io');
+    if (!aufGithubPages) try {
       const response = await fetch('/api/words');
       if (response.ok) {
         const data = await response.json();
