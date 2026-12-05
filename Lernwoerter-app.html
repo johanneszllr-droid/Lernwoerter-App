@@ -825,23 +825,97 @@ const StorageModule = (() => {
   const IS_DEV = /\/dev\//.test(window.location.pathname);
   const PREFIX = IS_DEV ? 'dev_' : '';
 
+  // Server-Speicher (/api/kv): Die "lw_"-Schlüssel (Wortliste, Profile, Lernstände) liegen dann auf dem Server.
+  // Beim Start wird alles einmal geholt (serverKopie); jede Änderung geht sofort in die Kopie und
+  // im Hintergrund an den Server. Andere Schlüssel (z. B. Wiktionary-Zwischenspeicher) bleiben im Browser.
+  let serverKopie = null;                 // Map: Schlüssel (mit Präfix) → Text; null = kein Server-Speicher
+  const ausstehend = new Map();           // Schlüssel → neuester noch nicht gesendeter Text (null = löschen)
+  const unterwegs = new Set();            // Schlüssel, deren Sendung gerade läuft
+  let serverFehlerSeit = null;
+  const aufServer = key => serverKopie !== null && key.startsWith('lw_');
+
+  function meldeServerZustand() {
+    const status = document.getElementById('connection-status');
+    if (!status || serverKopie === null) return;
+    const fehler = serverFehlerSeit !== null;
+    status.innerText = fehler ? '🟠 Server nicht erreichbar' : '🟢 Server-Modus';
+    status.className = 'status-badge ' + (fehler ? 'status-local' : 'status-server');
+  }
+
+  // Sendet den neuesten Stand eines Schlüssels; pro Schlüssel immer nur eine Sendung gleichzeitig,
+  // damit ein älterer Stand nie einen neueren überschreibt. Bei Fehlern alle 5 Sekunden neu versuchen.
+  async function sendeAnServer(voll) {
+    if (unterwegs.has(voll) || !ausstehend.has(voll)) return;
+    const wert = ausstehend.get(voll);
+    ausstehend.delete(voll);
+    unterwegs.add(voll);
+    let ok = false;
+    try {
+      const res = wert === null
+        ? await fetch('/api/kv/' + encodeURIComponent(voll), { method: 'DELETE' })
+        : await fetch('/api/kv/' + encodeURIComponent(voll), {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ wert })
+          });
+      ok = res.ok;
+    } catch (e) {}
+    unterwegs.delete(voll);
+    if (!ok && !ausstehend.has(voll)) ausstehend.set(voll, wert); // nur wenn inzwischen nichts Neueres kam
+    if (ok) {
+      if (serverFehlerSeit !== null && ausstehend.size === 0) { serverFehlerSeit = null; meldeServerZustand(); }
+      void sendeAnServer(voll);
+    } else {
+      if (serverFehlerSeit === null) { serverFehlerSeit = Date.now(); meldeServerZustand(); }
+      setTimeout(() => void sendeAnServer(voll), 5000);
+    }
+  }
+
+  function anServer(voll, wert) {
+    ausstehend.set(voll, wert);
+    void sendeAnServer(voll);
+  }
+
+  // Holt beim Start alle Schlüssel vom Server. Gibt true zurück, wenn es den Server-Speicher gibt.
+  async function ladeServerKopie() {
+    try {
+      const res = await fetch('/api/kv', { cache: 'no-store' });
+      if (!res.ok) return false;
+      const daten = await res.json();
+      if (!daten || typeof daten !== 'object' || Array.isArray(daten)) return false;
+      serverKopie = new Map(Object.entries(daten).filter(([, wert]) => typeof wert === 'string'));
+      return true;
+    } catch (e) { return false; }
+  }
+
   const kv = {
     get(key) {
+      if (aufServer(key)) return serverKopie.has(PREFIX + key) ? serverKopie.get(PREFIX + key) : null;
       try { return localStorage.getItem(PREFIX + key); } catch (e) { return null; }
     },
     set(key, value) {
+      if (aufServer(key)) {
+        serverKopie.set(PREFIX + key, String(value));
+        anServer(PREFIX + key, String(value));
+        return true;
+      }
       try { localStorage.setItem(PREFIX + key, value); return true; } catch (e) { return false; }
     },
     remove(key) {
+      if (aufServer(key)) {
+        serverKopie.delete(PREFIX + key);
+        anServer(PREFIX + key, null);
+        return;
+      }
       try { localStorage.removeItem(PREFIX + key); } catch (e) {}
     },
     // Alle Schlüssel dieser Fassung (ohne Präfix); die echte Version sieht keine dev_-Schlüssel
     keys() {
-      try {
-        return Object.keys(localStorage)
-          .filter(key => key.startsWith(PREFIX) && (PREFIX || !key.startsWith('dev_')))
-          .map(key => key.slice(PREFIX.length));
-      } catch (e) { return []; }
+      const passt = key => key.startsWith(PREFIX) && (PREFIX || !key.startsWith('dev_'));
+      let lokal = [];
+      try { lokal = Object.keys(localStorage); } catch (e) {}
+      // Mit Server-Speicher: lw_-Schlüssel nur vom Server, alle anderen aus dem Browser
+      if (serverKopie !== null) lokal = lokal.filter(key => !key.slice(PREFIX.length).startsWith('lw_') || !passt(key));
+      const alle = serverKopie !== null ? [...lokal, ...serverKopie.keys()] : lokal;
+      return alle.filter(passt).map(key => key.slice(PREFIX.length));
     }
   };
 
@@ -1069,12 +1143,16 @@ const StorageModule = (() => {
   // Lädt Daten und gibt { words, isServer, migriert } zurück
   async function load() {
     requestPersistence();
-    ladeProfile();
-
-    // Server-Modus: unverändert, eine gemeinsame Liste mit Lernstand im alten Format.
     // Auf GitHub Pages gibt es keinen Server: dort gar nicht erst nachfragen (T-012, BR-03).
     const aufGithubPages = location.hostname.endsWith('github.io');
-    if (!aufGithubPages) try {
+    // Neuer Server-Speicher (/api/kv): alles wie im Browser-Modus (Profile, Expeditionen …),
+    // nur dass die lw_-Schlüssel auf dem Server liegen. Muss vor ladeProfile() geholt werden.
+    const mitServerSpeicher = !aufGithubPages && await ladeServerKopie();
+    const speicher = mitServerSpeicher ? 'server' : 'browser';
+    ladeProfile();
+
+    // Alter Server-Modus: unverändert, eine gemeinsame Liste mit Lernstand im alten Format.
+    if (!aufGithubPages && !mitServerSpeicher) try {
       const response = await fetch('/api/words');
       if (response.ok) {
         const data = await response.json();
@@ -1087,18 +1165,19 @@ const StorageModule = (() => {
     // Neue Struktur vorhanden
     const gespeichert = readJson(KEYS.wortliste);
     if (gespeichert && Array.isArray(gespeichert.woerter)) {
-      return { words: zusammenstecken(gespeichert.woerter, profil), isServer: false, migriert: false };
+      return { words: zusammenstecken(gespeichert.woerter, profil), isServer: false, speicher, migriert: false };
     }
 
     // Migration: alter Datenbestand → Wortliste + Lernstand von "Profil 1".
     // Der alte Schlüssel bleibt als Sicherung erhalten.
-    const alt = parseOrNull(readLegacy(LEGACY.words));
+    // Mit Server-Speicher nicht: ein Tablet könnte dort einen veralteten Stand haben (Lernstand per Import holen)
+    const alt = mitServerSpeicher ? null : parseOrNull(readLegacy(LEGACY.words));
     if (Array.isArray(alt) && alt.length > 0) {
       const words = alt
         .filter(item => item && typeof item === 'object' && item.stammdaten)
         .map(item => ({ ...item, userdaten: { ...DEFAULT_USERDATEN, ...(item.userdaten || {}) } }));
       speichereLokal(words);
-      return { words, isServer: false, migriert: true };
+      return { words, isServer: false, speicher, migriert: true };
     }
 
     // Erster Start: einmalig die aktuelle Wörterliste laden (Lernstand beginnt bei null)
@@ -1108,7 +1187,7 @@ const StorageModule = (() => {
         .map(item => ({ id: item.id, stammdaten: { ...item.stammdaten }, userdaten: { ...DEFAULT_USERDATEN } }));
       if (words.length > 0) {
         speichereLokal(words);
-        return { words, isServer: false, migriert: false };
+        return { words, isServer: false, speicher, migriert: false };
       }
     } catch (e) {
       console.warn('Start-Wörterliste konnte nicht geladen werden:', e);
@@ -1116,7 +1195,7 @@ const StorageModule = (() => {
 
     // Fallback: Standardwörter
     speichereLokal(DEFAULT_WORDS);
-    return { words: DEFAULT_WORDS, isServer: false, migriert: false };
+    return { words: DEFAULT_WORDS, isServer: false, speicher, migriert: false };
   }
 
   // Speichert die Liste: im Server-Modus wie bisher komplett an den Server,
@@ -2862,15 +2941,16 @@ const UIController = (() => {
     const result = await StorageModule.load();
     serverMode = result.isServer;
     document.getElementById('clear-local-dictionary-button').disabled = serverMode;
-    statusEl.innerText = result.isServer 
-      ? '🟢 Server-Modus' 
-      : '🟡 Browser-Modus';
-    statusEl.className = result.isServer 
-      ? 'status-badge status-server' 
-      : 'status-badge status-local';
+    // Drei Fälle: neuer Server (alles wie im Browser, aber auf dem Server), alter Server (ohne Profile), Browser
+    const aufServer = result.isServer || result.speicher === 'server';
+    statusEl.innerText = result.isServer ? '🟢 Server-Modus (alt)'
+      : aufServer ? '🟢 Server-Modus' : '🟡 Browser-Modus';
+    statusEl.className = aufServer ? 'status-badge status-server' : 'status-badge status-local';
     document.getElementById('storage-description').textContent = result.isServer
-      ? 'Deine Wörter und Lernfortschritte werden auf dem Server gespeichert.'
-      : 'Deine Wörter und Lernfortschritte werden lokal in diesem Browser gespeichert.';
+      ? 'Deine Wörter und Lernfortschritte werden auf dem Server gespeichert (alter Server, ohne Profile).'
+      : aufServer
+        ? 'Deine Wörter und Lernfortschritte werden auf dem Server gespeichert, für alle Geräte, getrennt nach Profilen.'
+        : 'Deine Wörter und Lernfortschritte werden lokal in diesem Browser gespeichert.';
 
     await uebernimmWoerter(result.words);
     // Mehrere Profile: beim Start fragen, wer lernt (das Wort erst nach der Auswahl vorlesen)
