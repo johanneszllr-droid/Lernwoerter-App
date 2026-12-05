@@ -4649,7 +4649,8 @@ function revealWord() {
     state.selectedBoxFilter = 'all';
     document.querySelectorAll('.btn-filter').forEach((btn, i) => btn.classList.toggle('active', i === 0));
     updateExpeditionLook();
-    nextWord();
+    // T-003: nach dem Beenden nichts vorlesen, das Kind startet selbst
+    nextWord(false);
   }
 
   // Banner und Farbe der Lernkarte im Expeditionsmodus
