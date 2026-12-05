@@ -98,10 +98,14 @@ Steht auf der Karte *„Alles gelernt (keine fällig)“*, hat Ihr Kind für heu
 ### Das Tagesziel
 
 - Jede beantwortete Karte zählt – egal ob richtig oder falsch.
-- Ist das Tagesziel erreicht, erscheint eine **Erfolgsmeldung mit Ballons und Konfetti**. Die App liest dann nichts mehr vor und wartet, bis Ihr Kind sich entscheidet:
-  - **Weiterlernen** – die Meldung verschwindet und die nächste Karte wird vorgelesen.
-  - **Beenden** – die Meldung schließt sich, ohne dass etwas vorgelesen wird. Eine weitere Abfrage gibt es nicht.
-- **Spätestens alle 10 Karten** kommt eine Erfolgsmeldung: Ist das Tagesziel noch nicht erreicht, eine **Zwischenbilanz** („Stark, weiter so! 💪 Schon 10 Karten geschafft. Noch 20 bis zu deinem Tagesziel.“), danach alle 10 Karten ein Lob fürs Weiterlernen („Wow, bist du fleißig! 🌟“). Gezählt wird ab der letzten Erfolgsmeldung. Beispiel Tagesziel 30: Meldungen nach 10, 20, 30 (Tagesziel), 40 … Karten; Tagesziel 5: nach 5 (Tagesziel), 15, 25 …
+- Ist das Tagesziel erreicht, erscheint eine **Erfolgsmeldung mit Ballons und Konfetti**. Die App liest dann nichts mehr vor. Ihr Kind klickt sich mit **Weiter** durch bis zu vier Schritte:
+  1. **Geschafft!** – mit Streak und dem Ergebnis des Tages.
+  2. **Deine Taler** – neuer Taler-Stand, ggf. Streak-Bonus und Rang-Aufstieg.
+  3. **Neu entdeckt** – eine kleine Schatzkarte mit den Wörtern, die seit der letzten Meldung neu in Box 1 gekommen sind. Ohne neue Wörter entfällt dieser Schritt.
+  4. **Wie geht es weiter?**
+     - **Weiterlernen** – die Meldung verschwindet und die nächste Karte wird vorgelesen.
+     - **Beenden** – die Meldung schließt sich, ohne dass etwas vorgelesen wird, und die App wechselt in den **Hafen**.
+- **Spätestens alle 10 Karten** kommt eine Erfolgsmeldung: Ist das Tagesziel noch nicht erreicht, eine **Zwischenbilanz** („Stark, weiter so! 💪 Schon 10 Karten geschafft. Noch 20 bis zu deinem Tagesziel.“), danach alle 10 Karten ein Lob fürs Weiterlernen („Wow, bist du fleißig! 🌟“). Gezählt wird ab der letzten Erfolgsmeldung. Beispiel Tagesziel 30: Meldungen nach 10, 20, 30 (Tagesziel), 40 … Karten; Tagesziel 5: nach 5 (Tagesziel), 15, 25 … Diese Meldungen bestehen aus einem einzigen Fenster; **Beenden** führt auch hier in den Hafen.
 - Am nächsten Tag beginnt der Zähler wieder bei null. Den Stand („Heute: 3 von 5“) sehen Sie in **⚙️ Settings**.
 
 ### Der Streak 🔥 (Tage am Stück)
@@ -141,7 +145,7 @@ Im Hafen sieht Ihr Kind seine Expeditionen und alle seine Wörter als **Aufträg
 | **🏝️ Expeditionen** | – | Pro Insel (Thema) ein Rechteck, siehe unten. |
 | **📜 Schatzkarte** | Box 1 | Wörter, die gerade geübt werden (höchstens 15). |
 
-**Neue Wörter** kommen automatisch aus dem Wörterspeicher: Freie Plätze in Box 1 bleiben frei, solange es beim Entdecken noch etwas zu üben gibt. Erst wenn nichts mehr dran wäre, rücken Wörter in Ihrer Reihenfolge nach. So läuft das Üben nie leer. Welche Wörter neu dazugekommen sind, erfährt Ihr Kind bei der nächsten Erfolgsmeldung: „🗺️ Neu entdeckt: Schal, Mütze, Frost – sie stehen jetzt auf deiner Schatzkarte.“ Über **Expeditionen** (siehe unten) kommen außerdem Wörter einer bestimmten Insel dazu.
+**Neue Wörter** kommen automatisch aus dem Wörterspeicher: Freie Plätze in Box 1 bleiben frei, solange es beim Entdecken noch etwas zu üben gibt. Erst wenn nichts mehr dran wäre, rücken Wörter in Ihrer Reihenfolge nach. So läuft das Üben nie leer. Welche Wörter neu dazugekommen sind, erfährt Ihr Kind bei der nächsten Erfolgsmeldung auf einer kleinen Schatzkarte „🗺️ Neu entdeckt“ (beim Tagesziel als eigener Schritt, bei der Zwischenbilanz direkt in der Meldung). Bei vielen Wörtern zeigt sie die ersten 12 und „und … weitere – alle im Hafen“. Über **Expeditionen** (siehe unten) kommen außerdem Wörter einer bestimmten Insel dazu.
 
 #### 🏝️ Expeditionen (Münz-Challenges)
 
