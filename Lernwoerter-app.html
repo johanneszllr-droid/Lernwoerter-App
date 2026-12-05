@@ -272,20 +272,25 @@
 .muenze-diamant { --m1: #38bdf8; --m2: #e0f7ff; --m3: #0284c7; --mtext: #073b57; }
 .muenze-atomic  { --m1: #22c55e; --m2: #d9ffb3; --m3: #15803d; --mtext: #0b3d1c; }
 .expeditionen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
-/* T-006: kompakte Insel-Karte. Links die Münze in Materialfarbe; ein Grauschleier deckt den noch nicht
-   eroberten Teil ab und weicht mit dem Fortschritt von links nach rechts (0 % ganz grau, 100 % glänzend). */
-.expedition-karte { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 8px 12px; border: 2px solid var(--m3); border-radius: 14px; background: #fff; color: #334155; text-align: left; font: inherit; cursor: pointer; }
-.expedition-karte:hover { background: #f8fafc; }
+/* T-006: kompakte Insel-Karte in Materialfarbe. Ein Grauschleier über der ganzen Karte (samt Münze) deckt den
+   noch nicht eroberten Teil ab und weicht mit dem Fortschritt von links nach rechts (0 % ganz grau, 100 % glänzend).
+   Der Text liegt über dem Schleier und bleibt so auf Grau und auf Materialfarbe lesbar. */
+.expedition-karte { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 8px 12px; border: 2px solid var(--m3); border-radius: 14px; background: linear-gradient(135deg, var(--m2), color-mix(in srgb, var(--m1) 45%, var(--m2))); color: var(--mtext); text-align: left; font: inherit; cursor: pointer; }
+.expedition-karte::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(226,232,240,.35); -webkit-backdrop-filter: grayscale(1) brightness(1.08); backdrop-filter: grayscale(1) brightness(1.08); clip-path: inset(0 0 0 var(--fortschritt, 0%)); transition: clip-path .5s ease; }
+.expedition-karte .expedition-text { position: relative; z-index: 2; }
+.expedition-karte:hover { filter: brightness(1.03); }
 .expedition-karte:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
-.expedition-karte.gesperrt { cursor: default; border-style: dashed; border-color: #94a3b8; background: #f8fafc; }
+.expedition-karte.gesperrt { cursor: default; border-style: dashed; border-color: #94a3b8; background: #f8fafc; color: #334155; }
+.expedition-karte.gesperrt::before { display: none; }
 .expedition-muenze { position: relative; flex: 0 0 auto; width: 52px; height: 52px; }
 .expedition-muenze svg { display: block; width: 52px; height: 52px; }
-.expedition-muenze .muenz-schleier { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--fortschritt, 0%)); filter: grayscale(1) brightness(1.15) contrast(.7); opacity: .92; transition: clip-path .5s ease; }
 .expedition-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-.expedition-zeile1 { font-size: 14px; font-weight: 800; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.expedition-zeile1 { font-size: 14px; font-weight: 800; color: var(--mtext); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .expedition-material { color: var(--mtext); }
 .expedition-karte.gesperrt .expedition-material { color: #64748b; }
-.expedition-stand { font-size: 12px; font-weight: 700; color: #475569; }
+.expedition-stand { font-size: 12px; font-weight: 700; color: var(--mtext); }
+.expedition-karte.gesperrt .expedition-zeile1 { color: #1e293b; }
+.expedition-karte.gesperrt .expedition-stand { color: #475569; }
 /* Expeditions-Look beim Entdecken */
 .expedition-banner { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 2px solid var(--m3); border-radius: 18px; background: linear-gradient(135deg, var(--m2), #fff 60%); color: var(--mtext); font-weight: 800; }
 .expedition-banner[hidden] { display: none; }
@@ -4624,12 +4629,11 @@ function revealWord() {
     const inseln = ExpeditionModule.inseln(state.words);
     if (!inseln.length) return '';
     const anz = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`;
-    // Münze mit Grauschleier: farbige Münze, darüber dieselbe Münze grau, ab dem Fortschritt abgeschnitten
-    const muenzBild = (insel, key, prozent) => `<span class="expedition-muenze" style="--fortschritt:${prozent}%" aria-hidden="true">`
-      + MuenzModule.svg(insel, key, 52) + `<span class="muenz-schleier">${MuenzModule.svg(insel, key, 52)}</span></span>`;
+    // Münze in Materialfarbe; den Grauschleier legt die Karte über alles (--fortschritt an der Karte)
+    const muenzBild = (insel, key) => `<span class="expedition-muenze" aria-hidden="true">${MuenzModule.svg(insel, key, 52)}</span>`;
     const karte = ({ insel, key, prozent, zeile1, zeile2, label, klickbar, klasse = '' }) => klickbar
-      ? `<button type="button" class="expedition-karte muenze-${key} ${klasse}" onclick="UIController.expeditionAntippen(${escapeHtml(JSON.stringify(insel))})" aria-label="${escapeHtml(label)}">${muenzBild(insel, key, prozent)}<span class="expedition-text"><span class="expedition-zeile1">${zeile1}</span><span class="expedition-stand">${zeile2}</span></span></button>`
-      : `<div class="expedition-karte muenze-${key} ${klasse}">${muenzBild(insel, key, prozent)}<span class="expedition-text"><span class="expedition-zeile1">${zeile1}</span><span class="expedition-stand">${zeile2}</span></span></div>`;
+      ? `<button type="button" class="expedition-karte muenze-${key} ${klasse}" style="--fortschritt:${prozent}%" onclick="UIController.expeditionAntippen(${escapeHtml(JSON.stringify(insel))})" aria-label="${escapeHtml(label)}">${muenzBild(insel, key)}<span class="expedition-text"><span class="expedition-zeile1">${zeile1}</span><span class="expedition-stand">${zeile2}</span></span></button>`
+      : `<div class="expedition-karte muenze-${key} ${klasse}" style="--fortschritt:${prozent}%">${muenzBild(insel, key)}<span class="expedition-text"><span class="expedition-zeile1">${zeile1}</span><span class="expedition-stand">${zeile2}</span></span></div>`;
     const karten = inseln.map(insel => {
       const exp = daten.laufend[insel];
       const muenze = exp ? ExpeditionModule.muenzeInfo(exp.muenze) : ExpeditionModule.naechsteMuenze(daten, insel);
