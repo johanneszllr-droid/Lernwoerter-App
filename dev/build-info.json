@@ -1,5 +1,5 @@
 {
-  "commitName": "T-001: Insel-Symbol als Wasserzeichen in allen vier Ecken der Lernkarte",
-  "commitHash": "76b013caea07",
-  "builtAt": "2026-12-05T14:33:11Z"
+  "commitName": "T-027: Server-Speicher: Profile und Lernstände auf dem Server (/api/kv)",
+  "commitHash": "345e28e97282",
+  "builtAt": "2026-12-05T18:59:40Z"
 }
