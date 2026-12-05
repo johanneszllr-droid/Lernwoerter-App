@@ -652,7 +652,7 @@
   <section id="hafen-tab" class="app-view" style="display: none;">
    <div class="bento-panel">
     <div class="panel-heading">
-     <div><h2>⚓ Hafen</h2><p id="hafen-einleitung">Hier siehst du deine Schatzkarte und welche Aufträge noch im Hafen warten.</p></div>
+     <div><h2>⚓ Hafen</h2><p id="hafen-einleitung">Hier siehst du deine neuen Aufträge.</p></div>
     </div>
     <div id="hafen-inhalt"></div>
    </div>
@@ -4711,7 +4711,7 @@ function revealWord() {
     // Schatzkarte: die gerade entdeckten Wörter (B1, höchstens 15) als Pergament
     teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-aktiv-titel">
       <div class="schatzkarte">
-        <h3 id="hafen-aktiv-titel">📜 Deine Schatzkarte</h3>
+        <h3 id="hafen-aktiv-titel">📜 Neue Aufträge</h3>
         <p class="schatzkarte-hinweis">Diese Wörter hast du gerade entdeckt. ${aktiv.length} von ${LeitnerModule.MAX_BOX_ONE_WORDS} Plätzen</p>
         ${aktiv.length ? `<ul class="schatzkarte-liste">${aktiv.map(w => `<li>${hafenWortHtml(w)}</li>`).join('')}</ul>`
           : '<p class="schatzkarte-leer">Noch leer. Beim Entdecken kommen gleich neue Wörter dazu.</p>'}
@@ -4719,8 +4719,8 @@ function revealWord() {
     </section>`);
     if (EXPEDITIONEN_SICHTBAR) teile.push(expeditionenHtml());
     document.getElementById('hafen-einleitung').textContent = EXPEDITIONEN_SICHTBAR
-      ? 'Hier siehst du deine Schatzkarte, deine Expeditionen zu den Inseln und welche Aufträge noch im Hafen warten.'
-      : 'Hier siehst du deine Schatzkarte und welche Aufträge noch im Hafen warten.';
+      ? 'Hier siehst du deine neuen Aufträge und deine Expeditionen zu den Inseln.'
+      : 'Hier siehst du deine neuen Aufträge.';
 
     document.getElementById('hafen-inhalt').innerHTML = teile.join('');
   }
