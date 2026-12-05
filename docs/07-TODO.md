@@ -50,6 +50,7 @@ Ablage: Repo, Branch `dev`, `docs/07-TODO.md`. **Diese Fassung ist maßgeblich**
 | T-015 | Wiktionary-Satz in der README korrigieren (BR-02) | Doku | Fix | ⏸️ OK fehlt |
 | T-016 | Release `dev` → `main` | Release | Release | ❓ Rückfrage |
 | T-017 | Reiner Zufall unter den fälligen Wörtern | Lernlogik | Logik | ✅ Auf dev |
+| T-018 | Filter „Schatztruhe“ entfernt, Intensiv mit 🎯 statt 🔥 | Entdecken | Design | ✅ Auf dev |
 
 ---
 
@@ -179,6 +180,12 @@ Ablage: Repo, Branch `dev`, `docs/07-TODO.md`. **Diese Fassung ist maßgeblich**
 - **Quelle:** Chat 05.12.2026 (Claude Code)
 - **Was:** Ist: Beim Entdecken (Filter „Alle“) wurden fällige Wörter nach Box gewichtet gezogen (Box 1 = 5 Lose … Box 5 = 1 Los). Soll: Jedes heute fällige Wort aus Box 1–5 hat dieselbe Chance; wann ein Wort dran ist, regeln allein die Leitner-Abstände. Gilt auch für den Intensiv-Filter.
 - **Fertig, wenn:** Bei 15 Wörtern in Box 1 und 5 fälligen in Box 2 kommen Box-2-Wörter in etwa jeder vierten Karte (25 %), nicht fällige gar nicht.
+
+### T-018 · Filter „Schatztruhe“ entfernt, Intensiv mit 🎯
+- **Bereich:** Entdecken · **Art:** Design
+- **Quelle:** Chat 05.12.2026 (Claude Code)
+- **Was:** Ist: Filter „Alle“, „🔥 Intensiv“, „Schatztruhe“; 🔥 stand für Streak und Intensiv. Soll: Nur noch „Alle“ und „🎯 Intensiv“ (zur Vorbereitung auf einen Test); 🔥 nur noch für den Streak. Truhen-Wörter werden nicht mehr abgefragt, außer als Intensiv markiert oder zum Auffüllen einer Expedition.
+- **Fertig, wenn:** Es gibt keinen Filter „Schatztruhe“, Intensiv zeigt überall 🎯 (Filter und Markierung im Wörterbuch), README angepasst.
 
 ---
 

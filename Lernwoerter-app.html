@@ -475,8 +475,7 @@
     </div>
     <div class="filter-bar" id="filter-bar" aria-label="Wortfilter">
      <button class="btn-filter active" onclick="toggleBoxFilter('all', event)">Alle</button>
-     <button class="btn-filter" onclick="toggleBoxFilter('intensiv', event)">🔥 Intensiv</button>
-     <button class="btn-filter" onclick="toggleBoxFilter(6, event)">Schatztruhe</button>
+     <button class="btn-filter" onclick="toggleBoxFilter('intensiv', event)">🎯 Intensiv</button>
     </div>
    </div>
 
@@ -607,7 +606,7 @@
   <section id="treasure-tab" class="app-view" style="display: none;">
    <div class="bento-panel">
     <div class="panel-heading">
-     <div><h2><svg class="truhe-icon" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><rect x="6" y="22" width="52" height="30" rx="6" fill="#B7791F" stroke="#5C3A0A" stroke-width="3"/><path d="M6 28 Q6 6 32 6 Q58 6 58 28 Z" fill="#D69E2E" stroke="#5C3A0A" stroke-width="3"/><rect x="27" y="24" width="10" height="12" rx="2" fill="#F2B705" stroke="#5C3A0A" stroke-width="2.5"/></svg> Schatztruhe</h2><p>Diese Wörter kannst du schon sicher schreiben. Zum Wiederholen wählst du beim Entdecken den Filter „Schatztruhe“.</p></div>
+     <div><h2><svg class="truhe-icon" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><rect x="6" y="22" width="52" height="30" rx="6" fill="#B7791F" stroke="#5C3A0A" stroke-width="3"/><path d="M6 28 Q6 6 32 6 Q58 6 58 28 Z" fill="#D69E2E" stroke="#5C3A0A" stroke-width="3"/><rect x="27" y="24" width="10" height="12" rx="2" fill="#F2B705" stroke="#5C3A0A" stroke-width="2.5"/></svg> Schatztruhe</h2><p>Diese Wörter kannst du schon sicher schreiben.</p></div>
     </div>
     <div class="rang-panel" id="rang-panel" aria-live="polite"></div>
     <div class="taler-panel" aria-label="Deine Taler">
@@ -3572,9 +3571,7 @@ const UIController = (() => {
               .every(word => state.intensiveRoundReviewedIds.has(word.id))
             ? 'Lernrunde abgeschlossen'
             : 'Intensiv-Filter ist leer'
-          : state.selectedBoxFilter === 6
-            ? 'Schatztruhe ist leer'
-            : `Box ${state.selectedBoxFilter} ist leer`;
+          : `Box ${state.selectedBoxFilter} ist leer`;
       document.getElementById('word-emoji').innerText = '✅';
       targetEl.className = 'word-display';
       targetEl.innerText = '—';
@@ -4901,7 +4898,7 @@ function revealWord() {
            <span class="word-list-box">${escapeHtml(boxLabel)}</span>
           </div>
           <div class="word-list-actions">
-           <button class="btn word-list-intensiv-button ${word.userdaten?.intensiv ? 'btn-warning' : 'btn-secondary'}" type="button" id="intensiv-btn-${word.id}" aria-pressed="${word.userdaten?.intensiv === true}" title="${word.userdaten?.intensiv ? 'Intensivmodus ausschalten' : 'Intensivmodus einschalten'}" aria-label="${word.userdaten?.intensiv ? 'Intensivmodus ausschalten' : 'Intensivmodus einschalten'}" onclick="UIController.toggleIntensiv(${idArg})">🔥</button>
+           <button class="btn word-list-intensiv-button ${word.userdaten?.intensiv ? 'btn-warning' : 'btn-secondary'}" type="button" id="intensiv-btn-${word.id}" aria-pressed="${word.userdaten?.intensiv === true}" title="${word.userdaten?.intensiv ? 'Intensivmodus ausschalten' : 'Intensivmodus einschalten'}" aria-label="${word.userdaten?.intensiv ? 'Intensivmodus ausschalten' : 'Intensivmodus einschalten'}" onclick="UIController.toggleIntensiv(${idArg})">🎯</button>
            ${boxNum === 1 ? `<button class="btn btn-secondary" type="button" id="dictionary-storage-${word.id}" title="In den Wörterspeicher verschieben" aria-label="„${wordText}“ in den Wörterspeicher verschieben" onclick="UIController.moveWordToStorage(${idArg})">📥</button>` : ''}
            ${boxNum === 0 ? `<button class="btn btn-secondary" type="button" id="dictionary-storage-top-${word.id}" title="An die Spitze des Wörterspeichers verschieben" aria-label="„${wordText}“ an die Spitze des Wörterspeichers verschieben" onclick="UIController.moveWordToStorageTop(${idArg})" ${storageIndex === 0 ? 'disabled' : ''}>↑1</button>` : ''}
            <button class="btn btn-warning" type="button" id="edit-btn-${word.id}" onclick="UIController.toggleEdit(${idArg})">Edit</button>
