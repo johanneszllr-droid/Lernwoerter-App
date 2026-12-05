@@ -156,6 +156,8 @@
 .schatzkarte-mini .schatzkarte-liste li { font-size: 16px; padding: 3px 0; }
 .schatzkarte-mini.kompakt .schatzkarte-liste li { font-size: 14px; padding: 1px 0; }
 .schatzkarte-mini .schatzkarte-mehr { margin: 8px 0 0; font-size: 14px; font-style: italic; text-align: center; }
+.auftraege-holen { display: block; margin: 14px auto 0; min-height: 56px; padding: 12px 22px; border-radius: 16px; font-size: 18px; }
+.auftraege-holen[hidden] { display: none; }
 .celebration-sparkles { margin-top: 12px; font-size: 28px; letter-spacing: 8px; }
  @keyframes confetti-fall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
  @keyframes balloon-float { from { transform: translateY(4px) rotate(-5deg); } to { transform: translateY(-9px) rotate(5deg); } }
@@ -543,6 +545,7 @@
       </div>
       <div id="digital-feedback" class="feedback-msg" style="display: none;"></div>
       <div id="digital-next-area" style="display: none;"></div>
+      <button id="auftraege-holen-btn" class="btn auftraege-holen" type="button" hidden onclick="UIController.auftraegeHolen()">📜 Neue Aufträge holen</button>
       <div id="action-area" style="display: none;"></div>
      </div>
     </div>
@@ -2880,8 +2883,8 @@ const UIController = (() => {
     state.lastExpeditionWordId = null;
     // Bereits gespeicherte, fehlerhafte Daten (z. B. doppelte IDs aus früheren Importen) einmalig reparieren
     let changed = normalizeWords(state.words);
-    // Box 1 nur auffüllen, wenn sonst nichts dran wäre (z. B. beim ersten Start mit frisch geladener Liste)
-    if (nachrueckenWennLeer().length > 0) changed = true;
+    // Box 1 einmal pro Tag auffüllen (beim Start, Profilwechsel und ersten Öffnen von „Entdecken“)
+    if (taeglichAuffuellen().length > 0) changed = true;
     if (changed) await StorageModule.save(state.words);
     aktualisiereHoechststand(); // Höchststand für den Rang beim Start festhalten (ohne Meldung)
     updateSoundControls(AudioModule.isEnabled());
@@ -3319,7 +3322,7 @@ const UIController = (() => {
     if (tab === 'hafen') renderHafen();
     if (tab === 'data') updateDailyGoalUI();
     if (tab === 'learn') {
-      const promotedWords = nachrueckenWennLeer();
+      const promotedWords = taeglichAuffuellen();
       if (promotedWords.length > 0) {
         if (!await saveAndRefresh()) {
           promotedWords.forEach(word => { word.userdaten.box = 0; });
@@ -3365,6 +3368,8 @@ const UIController = (() => {
     updateDailyGoalUI();
     if (!result.saved) alert('Das Tagesziel konnte nicht gespeichert werden.');
     if (result.completedNow) {
+      // T-020 (1): auch wenn das Tagesziel durch Herabsetzen erreicht ist
+      if (box1Auffuellen().length) void saveAndRefresh();
       AudioModule.playDailyGoalSuccess();
       showDailyGoalCelebration();
     }
@@ -3555,15 +3560,39 @@ const UIController = (() => {
     speakExampleSentence();
   }
 
-  // O-13: Freie Plätze in Box 1 bleiben frei, solange es beim Entdecken noch etwas zu tun gibt.
-  // Erst wenn mit dem Filter „Alle“ kein Wort mehr dran wäre, rücken wartende Aufträge
-  // in Eltern-Reihenfolge nach. So kann das Kind im Hafen wählen, und Entdecken läuft nie leer.
-  function nachrueckenWennLeer() {
-    if (LeitnerModule.pickNextIndex(state.words, 'all') !== -1) return [];
+  // T-020 (F-25): Box 1 wird paketweise bis zur Grenze (T-019) aus dem Hafen aufgefüllt, nie nach jedem Wort.
+  // Zeitpunkte: (1) Tagesziel erreicht, (2) erstes Öffnen von „Entdecken“ an einem Tag,
+  // (3) Knopf „Neue Aufträge holen“, wenn nichts mehr fällig ist. Wartende Aufträge in Eltern-Reihenfolge.
+  function box1Auffuellen() {
     const neu = LeitnerModule.refillBoxOneFromStorage(state.words);
     // Für die nächste Erfolgsmeldung merken: „Neu entdeckt: …“ (F-23: B0 → B1 = entdeckt)
     state.neuEntdeckt.push(...neu);
     return neu;
+  }
+  // (2) Einmal pro Tag und Profil; das Datum steht im Profil (fehlt es, z. B. nach einem alten Backup, wird aufgefüllt)
+  function taeglichAuffuellen() {
+    const heute = DailyLearningModule.getLocalDate();
+    if (StorageModule.getProfilDaten('auffuellDatum') === heute) return [];
+    StorageModule.setProfilDaten({ auffuellDatum: heute });
+    return box1Auffuellen();
+  }
+  // (3) Nichts mehr fällig, aber im Hafen warten noch Aufträge?
+  function auftraegeHolenMoeglich() {
+    return state.selectedBoxFilter === 'all'
+      && LeitnerModule.pickNextIndex(state.words, 'all') === -1
+      && state.words.some(w => (w.userdaten?.box ?? 0) === 0);
+  }
+  async function auftraegeHolen() {
+    const neu = box1Auffuellen();
+    if (!neu.length) return;
+    if (!await saveAndRefresh()) {
+      neu.forEach(word => { word.userdaten.box = 0; });
+      state.neuEntdeckt.splice(-neu.length);
+      updateStats();
+      alert('Die Wörter konnten nicht aus dem Wörterspeicher nach Box 1 verschoben werden.');
+      return;
+    }
+    nextWord();
   }
 
   function nextWord(autoSpeak = true) {
@@ -3575,6 +3604,7 @@ const UIController = (() => {
     clearTimeout(speakTimeout);
     speakTimeout = null;
     updateExampleSentence(null);
+    document.getElementById('auftraege-holen-btn').hidden = true;
 
     const cardEl = document.getElementById('learning-card');
     const beforeBar = document.getElementById('actionBarBefore');
@@ -3616,15 +3646,8 @@ const UIController = (() => {
     state.currentWordIndex = pickNextWordIndex();
     updateExpeditionLook();
 
-    if (state.currentWordIndex === -1 && state.selectedBoxFilter === 'all') {
-      const nachgerueckt = nachrueckenWennLeer();
-      if (nachgerueckt.length > 0) {
-        saveAndRefresh().then(ok => {
-          if (!ok) alert('Die Wörter konnten nicht aus dem Wörterspeicher nach Box 1 verschoben werden.');
-        });
-        state.currentWordIndex = pickNextWordIndex();
-      }
-    }
+    // T-020: nichts mehr fällig → kein automatisches Nachrücken, das Kind holt selbst Nachschub
+    document.getElementById('auftraege-holen-btn').hidden = !(state.currentWordIndex === -1 && auftraegeHolenMoeglich());
 
     if (state.currentWordIndex === -1) {
       document.getElementById('box-info').innerText = state.selectedBoxFilter === 'expedition'
@@ -3969,6 +3992,8 @@ function revealWord() {
         gewonnen = ExpeditionModule.richtig(state.words, daten, answeredWord.id);
         if (!speichereExpeditionen(daten)) alert('Der Expeditions-Fortschritt konnte nicht gespeichert werden.');
       }
+      // T-020 (1): Ende der Lerneinheit – mit dem Tagesziel Box 1 auffüllen (erscheint in „Neu entdeckt“)
+      if (dailyProgress.completedNow) box1Auffuellen();
       await saveAndRefresh();
       const aufstieg = aktualisiereHoechststand();
       if (gewonnen.length) {
@@ -4565,7 +4590,7 @@ function revealWord() {
   }
 
   // ---------------------------------------------------------------------------
-  // HAFEN: Expeditionen und alle Aufträge des Kindes (nur ansehen; Aufträge rücken automatisch nach, F-20)
+  // HAFEN: Expeditionen und alle Aufträge des Kindes (nur ansehen; Aufträge rücken paketweise nach, F-20, T-020)
   // B1 = aktiver Auftrag · B2–B5 = laufende Entdeckung (1–4 von 5) · B0 = wartender Auftrag
   // Die ersten Wörter der Eltern-Reihenfolge sind „Aufträge des Hafenmeisters“ (empfohlen, keine Pflicht).
   // ---------------------------------------------------------------------------
@@ -5044,6 +5069,7 @@ function revealWord() {
     toggleNavigationMenu,
     closeNavigationMenu,
     continueLearning,
+    auftraegeHolen,
     celebrationWeiter,
     beendenZumHafen,
     closeCelebration,
