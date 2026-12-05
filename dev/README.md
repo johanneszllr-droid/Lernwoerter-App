@@ -42,7 +42,7 @@ Oben (auf dem Handy unten) stehen drei große Knöpfe. Mehr braucht Ihr Kind nic
 | --- | --- |
 | **🧭 Entdecken** | Hier wird geübt (die Lernkarte, siehe unten). |
 | **⚓ Hafen** | Alle Aufträge (Wörter) auf einen Blick: aktive Aufträge, laufende Entdeckungen und wartende Aufträge, siehe [Hafen](#-hafen). |
-| **Schatztruhe** (Bild) | Gemeisterte Wörter und der Taler-Stand, siehe [Schatztruhe](#schatztruhe). |
+| **Schatztruhe** (Bild) | Gemeisterte Wörter und der Stand der Erfahrungspunkte, siehe [Schatztruhe](#schatztruhe). |
 
 Alles für Eltern liegt im Menü **☰** (*Hafenmeister*): Wörterbuch, Reihenfolge der Aufträge, Settings, Profile und diese Anleitung.
 
@@ -100,7 +100,7 @@ Steht auf der Karte *„Alles gelernt (keine fällig)“*, hat Ihr Kind für heu
 - Jede beantwortete Karte zählt – egal ob richtig oder falsch.
 - Ist das Tagesziel erreicht, erscheint eine **Erfolgsmeldung mit Ballons und Konfetti**. Die App liest dann nichts mehr vor. Ihr Kind klickt sich mit **Weiter** durch bis zu vier Schritte:
   1. **Geschafft!** – mit Streak und dem Ergebnis des Tages.
-  2. **Deine Taler** – neuer Taler-Stand, ggf. Streak-Bonus und Rang-Aufstieg.
+  2. **Deine Erfahrungspunkte** – neuer Stand, ggf. Streak-Bonus und Rang-Aufstieg.
   3. **Neu entdeckt** – eine kleine Karte mit den Wörtern, die seit der letzten Meldung neu in Box 1 gekommen sind. Ohne neue Wörter entfällt dieser Schritt.
   4. **Wie geht es weiter?**
      - **Weiterlernen** – die Meldung verschwindet und die nächste Karte wird vorgelesen.
@@ -155,11 +155,11 @@ Jede Insel (Thema, z. B. Winter) hat eine **Münzleiter**, die der Reihe nach er
 
 | Münze | Wörter | Wert |
 | --- | --- | --- |
-| Bronze | 3 | 25 Taler |
-| Silber | 5 | 50 Taler |
-| Gold | 5 (eher schwere) | 100 Taler |
-| Diamant | 15 (davon mind. 5 sehr schwere) | 250 Taler |
-| Atomic | 30 (davon mind. 10 sehr schwere) | 500 Taler |
+| Bronze | 3 | 25 Erfahrungspunkte |
+| Silber | 5 | 50 Erfahrungspunkte |
+| Gold | 5 (eher schwere) | 100 Erfahrungspunkte |
+| Diamant | 15 (davon mind. 5 sehr schwere) | 250 Erfahrungspunkte |
+| Atomic | 30 (davon mind. 10 sehr schwere) | 500 Erfahrungspunkte |
 
 - Jede Insel ist ein gleich großes **Rechteck in der Farbe der nächsten Münze**. Es ist grau; mit jedem richtig geschriebenen Wort wird mehr glänzende Münzfarbe frei, dazu steht z. B. „2 von 5 Wörtern · 40 %“. Ist heute kein Wort der Expedition mehr dran, steht dort, wann es weitergeht (z. B. „weiter morgen“). Hat eine Insel zu wenige passende Wörter, ist das Rechteck gestrichelt und zeigt, was fehlt.
 - **Antippen** startet die Expedition nach einer kurzen Rückfrage und wechselt zu **Entdecken im Expeditions-Look** (Münzfarbe, Münzsymbol, Knopf *Beenden*). Mehrere Inseln dürfen gleichzeitig laufen.
@@ -177,9 +177,9 @@ Unter **☰** → **📋 Reihenfolge der Aufträge** legen Sie mit **↑**, **�
 
 Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch sortiert.
 
-**Rang:** Ganz oben steht der Rang Ihres Kindes mit einem Balken bis zum nächsten Rang. Er richtet sich nach dem **höchsten je erreichten Gesamtwert** (Taler aus Wörtern + Münzen) und **sinkt nie**, auch wenn Wörter zurückfallen. Beim Aufstieg gibt es eine Meldung.
+**Rang:** Ganz oben steht der Rang Ihres Kindes mit einem Balken bis zum nächsten Rang. Er richtet sich nach dem **höchsten je erreichten Gesamtwert** (Erfahrungspunkte aus Wörtern + Münzen) und **sinkt nie**, auch wenn Wörter zurückfallen. Beim Aufstieg gibt es eine Meldung.
 
-| Rang | ab Taler |
+| Rang | ab Erfahrungspunkten |
 | --- | --- |
 | 🐀 Schiffsratte | 0 |
 | 🧒 Schiffsjunge | 100 |
@@ -192,15 +192,15 @@ Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch s
 
 **Schätze:** Die eroberten Münzen erscheinen als gezeichnete Münzen mit dem Bild der Insel.
 
-Darunter stehen eine Truhe und der **Taler-Stand** (Wörter + Münzen); wie er zustande kommt, zeigt ein Klick auf *So wird gerechnet*. Jedes Wort ist je nach Box so viele Taler wert:
+Darunter stehen eine Truhe und der **Stand der Erfahrungspunkte** (Wörter + Münzen); wie er zustande kommt, zeigt ein Klick auf *So wird gerechnet*. Jedes Wort ist je nach Box so viele Erfahrungspunkte wert:
 
 | Box 1 | Box 2 | Box 3 | Box 4 | Box 5 | Schatztruhe |
 |---|---|---|---|---|---|
 | 1 | 2 | 7 | 15 | 25 | 50 |
 
-Beispiel: 10 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 10 + 10 + 300 = 320 Taler. Wörter im Wörterspeicher bringen noch nichts. Der Stand wird jedes Mal aus den aktuellen Boxen berechnet: Steigt ein Wort auf, ist es mehr wert; fällt es nach einem Fehler zurück, sinkt der Stand wieder. Die Schwierigkeit eines Worts spielt für die Taler keine Rolle. Jedes Profil hat seinen eigenen Taler-Stand.
+Beispiel: 10 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 10 + 10 + 300 = 320 Erfahrungspunkte. Wörter im Wörterspeicher bringen noch nichts. Der Stand wird jedes Mal aus den aktuellen Boxen berechnet: Steigt ein Wort auf, ist es mehr wert; fällt es nach einem Fehler zurück, sinkt der Stand wieder. Die Schwierigkeit eines Worts spielt für die Erfahrungspunkte keine Rolle. Jedes Profil hat seinen eigenen Stand der Erfahrungspunkte.
 
-Bei jeder **Erfolgsmeldung** (Tagesziel, Zwischenbilanz, Streak) sieht Ihr Kind, wie sich der Stand seit der letzten Erfolgsmeldung verändert hat – bei der ersten Meldung des Tages seit Tagesbeginn: „🪙 +32 Taler! Jetzt hast du 117.“ Sind Wörter zurückgefallen, steht dort freundlich „🪙 6 Taler weniger (jetzt 111). Übe die Wörter weiter, dann kommen sie zurück!“
+Bei jeder **Erfolgsmeldung** (Tagesziel, Zwischenbilanz, Streak) sieht Ihr Kind, wie sich der Stand seit der letzten Erfolgsmeldung verändert hat – bei der ersten Meldung des Tages seit Tagesbeginn: „⭐ +32 Erfahrungspunkte! Jetzt hast du 117.“ Sind Wörter zurückgefallen, steht dort freundlich „⭐ 6 Erfahrungspunkte weniger (jetzt 111). Übe die Wörter weiter, dann kommen sie zurück!“
 
 ---
 
@@ -323,7 +323,7 @@ Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort
 | **🏝️** | Insel (Thema) im Hafen |
 | **📖** | Wörterbuch (im Menü ☰) |
 | **📋** | Reihenfolge der Aufträge (im Menü ☰) |
-| **Truhe** (Bild) | Schatztruhe (sicher gekonnte Wörter, Taler-Stand) |
+| **Truhe** (Bild) | Schatztruhe (sicher gekonnte Wörter, Stand der Erfahrungspunkte) |
 | **👤** | Profile verwalten (im Menü ☰) |
 | **⚙️** | Settings |
 | **📘** | Diese Anleitung öffnen (im Menü ☰) |
