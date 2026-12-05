@@ -101,7 +101,7 @@ Steht auf der Karte *„Alles gelernt (keine fällig)“*, hat Ihr Kind für heu
 - Ist das Tagesziel erreicht, erscheint eine **Erfolgsmeldung mit Ballons und Konfetti**. Die App liest dann nichts mehr vor. Ihr Kind klickt sich mit **Weiter** durch bis zu vier Schritte:
   1. **Geschafft!** – mit Streak und dem Ergebnis des Tages.
   2. **Deine Taler** – neuer Taler-Stand, ggf. Streak-Bonus und Rang-Aufstieg.
-  3. **Neu entdeckt** – eine kleine Schatzkarte mit den Wörtern, die seit der letzten Meldung neu in Box 1 gekommen sind. Ohne neue Wörter entfällt dieser Schritt.
+  3. **Neu entdeckt** – eine kleine Karte mit den Wörtern, die seit der letzten Meldung neu in Box 1 gekommen sind. Ohne neue Wörter entfällt dieser Schritt.
   4. **Wie geht es weiter?**
      - **Weiterlernen** – die Meldung verschwindet und die nächste Karte wird vorgelesen.
      - **Beenden** – die Meldung schließt sich, ohne dass etwas vorgelesen wird, und die App wechselt in den **Hafen**.
@@ -143,9 +143,9 @@ Im Hafen sieht Ihr Kind seine Expeditionen und alle seine Wörter als **Aufträg
 | Bereich | Box | Bedeutung |
 | --- | --- | --- |
 | **🏝️ Expeditionen** | – | Pro Insel (Thema) ein Rechteck, siehe unten. |
-| **📜 Schatzkarte** | Box 1 | Wörter, die gerade geübt werden (aus dem Hafen höchstens 10). |
+| **📜 Neue Aufträge** | Box 1 | Wörter, die gerade geübt werden (aus dem Hafen höchstens 10). |
 
-**Neue Wörter** kommen paketweise aus dem Wörterspeicher, nicht nach jedem Wort. Box 1 wird jeweils bis auf 10 Wörter aufgefüllt, in Ihrer Reihenfolge, und nur zu drei Zeitpunkten: wenn das **Tagesziel erreicht** ist, **einmal am Tag** beim ersten Öffnen von „Entdecken“ und wenn Ihr Kind selbst auf **📜 Neue Aufträge holen** tippt. Diesen Knopf gibt es nur, wenn heute keine Karte mehr dran ist und im Wörterspeicher noch Wörter warten. Welche Wörter neu dazugekommen sind, erfährt Ihr Kind bei der nächsten Erfolgsmeldung auf einer kleinen Schatzkarte „🗺️ Neu entdeckt“ (beim Tagesziel als eigener Schritt, bei der Zwischenbilanz direkt in der Meldung). Bei vielen Wörtern zeigt sie die ersten 12 und „und … weitere – alle im Hafen“. Über **Expeditionen** (siehe unten) kommen außerdem Wörter einer bestimmten Insel dazu.
+**Neue Wörter** kommen paketweise aus dem Wörterspeicher, nicht nach jedem Wort. Box 1 wird jeweils bis auf 10 Wörter aufgefüllt, in Ihrer Reihenfolge, und nur zu drei Zeitpunkten: wenn das **Tagesziel erreicht** ist, **einmal am Tag** beim ersten Öffnen von „Entdecken“ und wenn Ihr Kind selbst auf **📜 Neue Aufträge holen** tippt. Diesen Knopf gibt es nur, wenn heute keine Karte mehr dran ist und im Wörterspeicher noch Wörter warten. Welche Wörter neu dazugekommen sind, erfährt Ihr Kind bei der nächsten Erfolgsmeldung auf einer kleinen Karte „🗺️ Neu entdeckt“ (beim Tagesziel als eigener Schritt, bei der Zwischenbilanz direkt in der Meldung). Bei vielen Wörtern zeigt sie die ersten 12 und „und … weitere – alle im Hafen“. Über **Expeditionen** (siehe unten) kommen außerdem Wörter einer bestimmten Insel dazu.
 
 #### 🏝️ Expeditionen (Münz-Challenges)
 
