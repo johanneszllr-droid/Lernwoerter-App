@@ -652,7 +652,7 @@
   <section id="hafen-tab" class="app-view" style="display: none;">
    <div class="bento-panel">
     <div class="panel-heading">
-     <div><h2>⚓ Hafen</h2><p>Hier siehst du deine Schatzkarte, deine Expeditionen zu den Inseln und welche Aufträge noch im Hafen warten.</p></div>
+     <div><h2>⚓ Hafen</h2><p id="hafen-einleitung">Hier siehst du deine Schatzkarte und welche Aufträge noch im Hafen warten.</p></div>
     </div>
     <div id="hafen-inhalt"></div>
    </div>
@@ -676,7 +676,7 @@
      </table>
      <p class="taler-hinweis">Steigt ein Wort in eine höhere Box, ist es mehr wert. Fällt es zurück, sinkt der Wert wieder.</p>
     </details>
-    <div class="schaetze-bereich">
+    <div class="schaetze-bereich" id="schaetze-bereich">
      <h3>🏅 Schätze</h3>
      <ul id="muenz-liste" class="muenz-liste"></ul>
      <p id="muenz-leer" class="taler-hinweis">Noch keine Münze. Starte im Hafen eine Expedition zu einer Insel.</p>
@@ -2008,6 +2008,10 @@ const SchwierigkeitModule = (() => {
 // Gespeichert im Profil: expeditionen = { laufend: { <Insel>: { muenze, start, woerter: [ids], geschafft: [ids] } },
 //                                          verdient: [{ insel, muenze, datum, woerter: [ids] }] }
 // ============================================================================
+// Schalter (T-029): Inseln/Expeditionen vorerst ausgeblendet (Hafen-Karten, Schätze, Zählen beim Üben).
+// Gespeicherte Expeditionsdaten bleiben erhalten. true = alles wieder sichtbar.
+const EXPEDITIONEN_SICHTBAR = false;
+
 const ExpeditionModule = (() => {
   const LEITER = [
     { key: 'bronze',  name: 'Bronze',  woerter: 3,  stufe: 1, pflicht4: 0,  wert: 25 },
@@ -4084,7 +4088,7 @@ function revealWord() {
       if (inExpedition) state.lastExpeditionWordId = answeredWord.id;
       // Richtig ohne Tipp zählt in allen laufenden Expeditionen; richtige Wörter kommen dort nie wieder
       let gewonnen = [];
-      if (isCorrect && !state.helpUsed && !inIntensiveFilter && !serverMode) {
+      if (EXPEDITIONEN_SICHTBAR && isCorrect && !state.helpUsed && !inIntensiveFilter && !serverMode) {
         const daten = ladeExpeditionen();
         gewonnen = ExpeditionModule.richtig(state.words, daten, answeredWord.id);
         if (!speichereExpeditionen(daten)) alert('Der Expeditions-Fortschritt konnte nicht gespeichert werden.');
@@ -4713,7 +4717,10 @@ function revealWord() {
           : '<p class="schatzkarte-leer">Noch leer. Beim Entdecken kommen gleich neue Wörter dazu.</p>'}
       </div>
     </section>`);
-    teile.push(expeditionenHtml());
+    if (EXPEDITIONEN_SICHTBAR) teile.push(expeditionenHtml());
+    document.getElementById('hafen-einleitung').textContent = EXPEDITIONEN_SICHTBAR
+      ? 'Hier siehst du deine Schatzkarte, deine Expeditionen zu den Inseln und welche Aufträge noch im Hafen warten.'
+      : 'Hier siehst du deine Schatzkarte und welche Aufträge noch im Hafen warten.';
 
     document.getElementById('hafen-inhalt').innerHTML = teile.join('');
   }
@@ -4919,6 +4926,7 @@ function revealWord() {
         + `<span class="muenz-name">${m.name}</span><span class="muenz-insel">${escapeHtml(v.insel)}-Insel</span></li>` : '';
     }).join('');
     document.getElementById('muenz-leer').hidden = verdient.length > 0;
+    document.getElementById('schaetze-bereich').hidden = !EXPEDITIONEN_SICHTBAR;
     // T-007: In der Taler-Anzeige die gesammelten Münzen (neueste zuerst, höchstens 4), sonst eine Taler-Münze
     const zuletzt = verdient.slice(-4).reverse();
     document.getElementById('taler-muenzen').innerHTML = zuletzt.length
