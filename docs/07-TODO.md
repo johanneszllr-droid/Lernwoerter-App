@@ -42,7 +42,7 @@ Ablage: Repo, Branch `dev`, `docs/07-TODO.md`. **Diese Fassung ist maßgeblich**
 | T-007 | Schatztruhe innen: Münzen statt zweiter Truhe | Schatztruhe | Design | 🟢 Ready |
 | T-008 | Profilbilder und Profilauswahl groß | Profile | Design | 🟢 Ready |
 | T-009 | Aktives Kind in der Statusleiste groß, Modus-Hinweis kurz | Statusleiste | Design | 🟢 Ready |
-| T-010 | Fälligkeit nach Kalendertag statt Uhrzeit (BR-05) | Lernlogik | Fix | ⏸️ OK fehlt |
+| T-010 | Fälligkeit nach Kalendertag statt Uhrzeit (BR-05) | Lernlogik | Fix | ✅ Auf dev |
 | T-011 | Expeditionsdatum lokal statt UTC (BR-06) | Hafen | Fix | ⏸️ OK fehlt |
 | T-012 | `/api/words` nicht auf github.io abfragen (BR-03) | Technik | Fix | ⏸️ OK fehlt |
 | T-013 | Bilder als WebP verkleinern (BR-07) | Technik | Fix | ⏸️ OK fehlt |

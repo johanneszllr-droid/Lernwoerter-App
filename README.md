@@ -272,6 +272,8 @@ Die App arbeitet wie ein Karteikasten mit mehreren Fächern („Boxen“). Jedes
 | **Box 5** | Viermal richtig | nach 30 Tagen |
 | **Schatztruhe (Box 6)** | Gemeistert | nur noch im Filter *Schatztruhe* |
 
+Gezählt werden **Kalendertage**, nicht Stunden: Wurde ein Wort am Montagabend richtig geschrieben (Box 2), ist es ab Mittwoch früh wieder dran.
+
 **Die Regeln:**
 
 - **Richtig geschrieben** → das Wort rückt eine Box weiter (aus Box 5 in die Schatztruhe).

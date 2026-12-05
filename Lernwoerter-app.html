@@ -1677,17 +1677,24 @@ const LeitnerModule = (() => {
     return box === 6 ? 'Schatztruhe' : `Box ${box}`;
   }
 
+  // Ganze Kalendertage (lokale Zeit) seit einem Zeitpunkt: heute = 0, gestern = 1 …
+  // Bewusst nicht nach Stunden: Montag abends geübt + 2 Tage = ab Mittwoch früh dran (BR-05).
+  function kalenderTageSeit(zeitpunkt) {
+    const damals = new Date(zeitpunkt);
+    const jetzt = new Date();
+    const tagDamals = new Date(damals.getFullYear(), damals.getMonth(), damals.getDate());
+    const tagHeute = new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate());
+    return Math.round((tagHeute - tagDamals) / (1000 * 60 * 60 * 24)); // round: Sommer-/Winterzeit
+  }
+
   function isDue(wordObj) {
     const box = wordObj.userdaten?.box ?? 0;
     if (box === 6) return false;
     if (!wordObj.userdaten?.letztePruefung) return true;
-
+    const tage = kalenderTageSeit(wordObj.userdaten.letztePruefung);
     // Ein Wort, das heute schon abgefragt wurde, kommt heute nicht noch einmal dran
-    const lastCheck = new Date(wordObj.userdaten.letztePruefung);
-    if (lastCheck.toDateString() === new Date().toDateString()) return false;
-
-    const daysPassed = (Date.now() - lastCheck) / (1000 * 60 * 60 * 24);
-    return daysPassed >= (INTERVALS[box] || 0);
+    if (tage <= 0) return false;
+    return tage >= (INTERVALS[box] || 0);
   }
 
   // Wie viele Tage noch, bis ein Wort wieder dran ist (0 = heute). null für Wörterspeicher und Schatztruhe.
@@ -1695,9 +1702,8 @@ const LeitnerModule = (() => {
     const box = wordObj.userdaten?.box ?? 0;
     if (box === 0 || box === 6) return null;
     if (isDue(wordObj)) return 0;
-    const last = new Date(wordObj.userdaten.letztePruefung);
-    const rest = (INTERVALS[box] || 0) - (Date.now() - last) / (1000 * 60 * 60 * 24);
-    return Math.max(1, Math.ceil(rest));
+    const rest = (INTERVALS[box] || 0) - kalenderTageSeit(wordObj.userdaten.letztePruefung);
+    return Math.max(1, rest);
   }
 
   // Wählt das nächste fällige/gefilterte Wort aus und gibt dessen Index zurück (-1 wenn keins verfügbar)
