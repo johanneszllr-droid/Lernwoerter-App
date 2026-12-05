@@ -253,18 +253,21 @@
 .muenze-gold    { --m1: #e6b422; --m2: #fff1a8; --m3: #b8860b; --mtext: #4a3300; }
 .muenze-diamant { --m1: #38bdf8; --m2: #e0f7ff; --m3: #0284c7; --mtext: #073b57; }
 .muenze-atomic  { --m1: #22c55e; --m2: #d9ffb3; --m3: #15803d; --mtext: #0b3d1c; }
-.expeditionen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
-.expedition-karte { position: relative; height: 128px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 12px 14px; overflow: hidden; border: 2px solid var(--m3); border-radius: 16px; background: #e2e8f0; color: #334155; text-align: left; font: inherit; cursor: pointer; }
-.expedition-karte::before { content: ''; position: absolute; inset: 0; width: var(--fortschritt, 0%); background: linear-gradient(135deg, var(--m1), var(--m2) 45%, var(--m1) 70%, var(--m3)); transition: width .5s ease; }
-.expedition-karte > * { position: relative; }
-.expedition-karte:hover { filter: brightness(1.04); }
+.expeditionen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+/* T-006: kompakte Insel-Karte. Links die Münze in Materialfarbe; ein Grauschleier deckt den noch nicht
+   eroberten Teil ab und weicht mit dem Fortschritt von links nach rechts (0 % ganz grau, 100 % glänzend). */
+.expedition-karte { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 8px 12px; border: 2px solid var(--m3); border-radius: 14px; background: #fff; color: #334155; text-align: left; font: inherit; cursor: pointer; }
+.expedition-karte:hover { background: #f8fafc; }
 .expedition-karte:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
-.expedition-karte.gesperrt { cursor: default; border-style: dashed; border-color: #94a3b8; }
-.expedition-karte.alle { --fortschritt: 100%; }
-.expedition-insel { font-size: 16px; font-weight: 800; color: #1e293b; }
-.expedition-ziel { font-size: 13px; font-weight: 800; color: var(--mtext); }
-.expedition-karte.gesperrt .expedition-ziel { color: #64748b; }
-.expedition-stand { font-size: 12px; font-weight: 700; color: #1e293b; }
+.expedition-karte.gesperrt { cursor: default; border-style: dashed; border-color: #94a3b8; background: #f8fafc; }
+.expedition-muenze { position: relative; flex: 0 0 auto; width: 52px; height: 52px; }
+.expedition-muenze svg { display: block; width: 52px; height: 52px; }
+.expedition-muenze .muenz-schleier { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--fortschritt, 0%)); filter: grayscale(1) brightness(1.15) contrast(.7); opacity: .92; transition: clip-path .5s ease; }
+.expedition-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.expedition-zeile1 { font-size: 14px; font-weight: 800; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.expedition-material { color: var(--mtext); }
+.expedition-karte.gesperrt .expedition-material { color: #64748b; }
+.expedition-stand { font-size: 12px; font-weight: 700; color: #475569; }
 /* Expeditions-Look beim Entdecken */
 .expedition-banner { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 2px solid var(--m3); border-radius: 18px; background: linear-gradient(135deg, var(--m2), #fff 60%); color: var(--mtext); font-weight: 800; }
 .expedition-banner[hidden] { display: none; }
@@ -4565,28 +4568,39 @@ function revealWord() {
     const daten = ladeExpeditionen();
     const inseln = ExpeditionModule.inseln(state.words);
     if (!inseln.length) return '';
+    const anz = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`;
+    // Münze mit Grauschleier: farbige Münze, darüber dieselbe Münze grau, ab dem Fortschritt abgeschnitten
+    const muenzBild = (insel, key, prozent) => `<span class="expedition-muenze" style="--fortschritt:${prozent}%" aria-hidden="true">`
+      + MuenzModule.svg(insel, key, 52) + `<span class="muenz-schleier">${MuenzModule.svg(insel, key, 52)}</span></span>`;
+    const karte = ({ insel, key, prozent, zeile1, zeile2, label, klickbar, klasse = '' }) => klickbar
+      ? `<button type="button" class="expedition-karte muenze-${key} ${klasse}" onclick="UIController.expeditionAntippen(${escapeHtml(JSON.stringify(insel))})" aria-label="${escapeHtml(label)}">${muenzBild(insel, key, prozent)}<span class="expedition-text"><span class="expedition-zeile1">${zeile1}</span><span class="expedition-stand">${zeile2}</span></span></button>`
+      : `<div class="expedition-karte muenze-${key} ${klasse}">${muenzBild(insel, key, prozent)}<span class="expedition-text"><span class="expedition-zeile1">${zeile1}</span><span class="expedition-stand">${zeile2}</span></span></div>`;
     const karten = inseln.map(insel => {
       const exp = daten.laufend[insel];
       const muenze = exp ? ExpeditionModule.muenzeInfo(exp.muenze) : ExpeditionModule.naechsteMuenze(daten, insel);
-      const name = escapeHtml(insel + '-Insel');
+      const name = escapeHtml(insel);
       if (!muenze) {
-        return { sort: 3, html: `<div class="expedition-karte muenze-atomic alle gesperrt"><span class="expedition-insel">🏝️ ${name}</span><span class="expedition-ziel">Alle Münzen erobert!</span><span class="expedition-stand">Bronze bis Atomic ✓</span></div>` };
+        return { sort: 3, html: karte({ insel, key: 'atomic', prozent: 100, klasse: 'gesperrt', klickbar: false,
+          zeile1: name, zeile2: 'Alle Münzen erobert ✓' }) };
       }
+      const zeile1 = woerter => `${name} · ${anz(woerter, 'Wort', 'Wörter')} · <span class="expedition-material">${muenze.name}</span>`;
       if (exp) {
         const f = ExpeditionModule.fortschritt(state.words, exp);
-        return { sort: 0, html: `<button type="button" class="expedition-karte muenze-${muenze.key}" style="--fortschritt:${f.prozent}%" onclick="UIController.expeditionAntippen(${escapeHtml(JSON.stringify(insel))})" aria-label="${escapeHtml(`Expedition zur ${insel}-Insel, Ziel ${muenze.name}, ${f.fertig} von ${f.gesamt} Wörtern. Weiter üben`)}">
-          <span class="expedition-insel">🏝️ ${name}</span><span class="expedition-ziel">Ziel: ${muenze.name}</span>
-          <span class="expedition-stand">${f.fertig} von ${f.gesamt} Wörtern · ${f.prozent} %${(() => { const n = expeditionWeiterIn(exp); return n ? ` · weiter ${weiterText(n)}` : ''; })()}</span></button>` };
+        const weiter = expeditionWeiterIn(exp);
+        return { sort: 0, html: karte({ insel, key: muenze.key, prozent: f.prozent, klickbar: true,
+          zeile1: zeile1(f.gesamt),
+          zeile2: `${f.fertig} von ${f.gesamt} geschafft · ${f.prozent} %${weiter ? ` · weiter ${weiterText(weiter)}` : ''}`,
+          label: `Expedition zur ${insel}-Insel, Ziel ${muenze.name}, ${f.fertig} von ${f.gesamt} Wörtern. Weiter üben` }) };
       }
       const a = ExpeditionModule.angebot(state.words, insel, muenze);
       if (!a.ok) {
-        const anz = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`;
         const fehlt = a.fehltWoerter ? `Es fehlen noch ${anz(a.fehltWoerter, 'Wort', 'Wörter')}` : `Es fehlen noch ${anz(a.fehltD4, 'schweres Wort', 'schwere Wörter')}`;
-        return { sort: 2, html: `<div class="expedition-karte muenze-${muenze.key} gesperrt"><span class="expedition-insel">🏝️ ${name}</span><span class="expedition-ziel">Nächstes Ziel: ${muenze.name}</span><span class="expedition-stand">${fehlt}</span></div>` };
+        return { sort: 2, html: karte({ insel, key: muenze.key, prozent: 0, klasse: 'gesperrt', klickbar: false,
+          zeile1: zeile1(muenze.woerter), zeile2: fehlt }) };
       }
-      return { sort: 1, html: `<button type="button" class="expedition-karte muenze-${muenze.key}" style="--fortschritt:0%" onclick="UIController.expeditionAntippen(${escapeHtml(JSON.stringify(insel))})" aria-label="${escapeHtml(`Expedition zur ${insel}-Insel starten, Ziel ${muenze.name}, ${muenze.woerter} Wörter`)}">
-        <span class="expedition-insel">🏝️ ${name}</span><span class="expedition-ziel">Ziel: ${muenze.name}</span>
-        <span class="expedition-stand">${muenze.woerter} Wörter · Tippen zum Starten</span></button>` };
+      return { sort: 1, html: karte({ insel, key: muenze.key, prozent: 0, klickbar: true,
+        zeile1: zeile1(muenze.woerter), zeile2: 'Tippen zum Starten',
+        label: `Expedition zur ${insel}-Insel starten, Ziel ${muenze.name}, ${muenze.woerter} Wörter` }) };
     }).sort((a, b) => a.sort - b.sort).map(k => k.html).join('');
     return `<section class="hafen-bereich" aria-labelledby="hafen-expeditionen-titel">
       <h3 id="hafen-expeditionen-titel">🏝️ Expeditionen</h3>

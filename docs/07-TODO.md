@@ -38,7 +38,7 @@ Ablage: Repo, Branch `dev`, `docs/07-TODO.md`. **Diese Fassung ist maßgeblich**
 | T-003 | Nach „Expedition beenden“ nichts automatisch vorlesen | Entdecken | Logik | 🟢 Ready |
 | T-004 | Erfolgsmeldung: nur eine Abfrage „Weiterlernen / Beenden“ | Entdecken | Logik | 🟢 Ready |
 | T-005 | „Neu entdeckt“ als kleine Schatzkarte nach der Erfolgsmeldung | Entdecken | Logik + Design | 🟢 Ready |
-| T-006 | Expeditionskarte im Hafen kompakter, Münze mit Grauschleier | Hafen | Design | 🟢 Ready |
+| T-006 | Expeditionskarte im Hafen kompakter, Münze mit Grauschleier | Hafen | Design | ✅ Auf dev |
 | T-007 | Schatztruhe innen: Münzen statt zweiter Truhe | Schatztruhe | Design | 🟢 Ready |
 | T-008 | Profilbilder und Profilauswahl groß | Profile | Design | 🟢 Ready |
 | T-009 | Aktives Kind in der Statusleiste groß, Modus-Hinweis kurz | Statusleiste | Design | 🟢 Ready |
