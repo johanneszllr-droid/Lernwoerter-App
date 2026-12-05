@@ -184,7 +184,9 @@
  #treasure-word-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
  #treasure-word-list .word-list-entry { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border: 1px solid #fde68a; border-radius: 12px; background: #fffbeb; }
  .truhe-icon { width: 1.3em; height: 1.15em; vertical-align: -0.2em; }
-.truhe-gross { width: 72px; height: 63px; flex: 0 0 auto; }
+.taler-muenzen { display: flex; flex: 0 0 auto; align-items: center; }
+.taler-muenzen svg { width: 56px; height: 56px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.18)); }
+.taler-muenzen svg + svg { margin-left: -22px; }
 .taler-details { margin: -8px 0 16px; color: #78350f; }
 .taler-details summary { cursor: pointer; width: fit-content; min-height: 32px; display: flex; align-items: center; color: #a16207; font-size: 13px; font-weight: 700; }
 .taler-details summary::-webkit-details-marker { display: none; }
@@ -613,7 +615,7 @@
     </div>
     <div class="rang-panel" id="rang-panel" aria-live="polite"></div>
     <div class="taler-panel" aria-label="Deine Taler">
-     <svg class="truhe-gross" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><rect x="6" y="22" width="52" height="30" rx="6" fill="#B7791F" stroke="#5C3A0A" stroke-width="3"/><path d="M6 28 Q6 6 32 6 Q58 6 58 28 Z" fill="#D69E2E" stroke="#5C3A0A" stroke-width="3"/><rect x="27" y="24" width="10" height="12" rx="2" fill="#F2B705" stroke="#5C3A0A" stroke-width="2.5"/></svg>
+     <span class="taler-muenzen" id="taler-muenzen" aria-hidden="true"></span>
      <div class="taler-total"><strong id="taler-total">0</strong> Taler</div>
     </div>
     <details class="taler-details">
@@ -4728,6 +4730,11 @@ function revealWord() {
         + `<span class="muenz-name">${m.name}</span><span class="muenz-insel">${escapeHtml(v.insel)}-Insel</span></li>` : '';
     }).join('');
     document.getElementById('muenz-leer').hidden = verdient.length > 0;
+    // T-007: In der Taler-Anzeige die gesammelten Münzen (neueste zuerst, höchstens 4), sonst eine Taler-Münze
+    const zuletzt = verdient.slice(-4).reverse();
+    document.getElementById('taler-muenzen').innerHTML = zuletzt.length
+      ? zuletzt.map(v => MuenzModule.svg(v.insel, v.muenze, 56)).join('')
+      : MuenzModule.svg('', 'gold', 56);
     document.getElementById('taler-tabelle').innerHTML = jeBox.map(({ box, anzahl, jeWort, taler }) =>
       `<tr${anzahl === 0 ? ' class="leer"' : ''}><td${anzahl === 0 ? ' class="leer"' : ''}>${box === 6 ? 'Schatztruhe' : `Box ${box}`}</td>`
       + `<td${anzahl === 0 ? ' class="leer"' : ''}>${zahl(anzahl)}</td><td${anzahl === 0 ? ' class="leer"' : ''}>× ${zahl(jeWort)}</td>`
