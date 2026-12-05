@@ -143,7 +143,7 @@ Im Hafen sieht Ihr Kind seine Expeditionen und alle seine Wörter als **Aufträg
 | Bereich | Box | Bedeutung |
 | --- | --- | --- |
 | **🏝️ Expeditionen** | – | Pro Insel (Thema) ein Rechteck, siehe unten. |
-| **📜 Schatzkarte** | Box 1 | Wörter, die gerade geübt werden (höchstens 15). |
+| **📜 Schatzkarte** | Box 1 | Wörter, die gerade geübt werden (aus dem Hafen höchstens 10). |
 
 **Neue Wörter** kommen automatisch aus dem Wörterspeicher: Freie Plätze in Box 1 bleiben frei, solange es beim Entdecken noch etwas zu üben gibt. Erst wenn nichts mehr dran wäre, rücken Wörter in Ihrer Reihenfolge nach. So läuft das Üben nie leer. Welche Wörter neu dazugekommen sind, erfährt Ihr Kind bei der nächsten Erfolgsmeldung auf einer kleinen Schatzkarte „🗺️ Neu entdeckt“ (beim Tagesziel als eigener Schritt, bei der Zwischenbilanz direkt in der Meldung). Bei vielen Wörtern zeigt sie die ersten 12 und „und … weitere – alle im Hafen“. Über **Expeditionen** (siehe unten) kommen außerdem Wörter einer bestimmten Insel dazu.
 
@@ -167,7 +167,7 @@ Jede Insel (Thema, z. B. Winter) hat eine **Münzleiter**, die der Reihe nach er
 
 ### 📋 Reihenfolge der Aufträge (Wörterspeicher)
 
-Der Wörterspeicher ist die **Warteschlange** für neue Wörter. Damit Ihr Kind nicht mit zu vielen neuen Wörtern gleichzeitig überfordert wird, sind höchstens **15 Wörter in Box 1** aktiv.
+Der Wörterspeicher ist die **Warteschlange** für neue Wörter. Damit Ihr Kind nicht mit zu vielen neuen Wörtern gleichzeitig überfordert wird, holt die App höchstens **10 Wörter in Box 1**. Fällt ein Wort nach einem Fehler zurück, darf Box 1 auch einmal mehr als 10 Wörter haben; nachgeholt wird dann erst wieder, wenn weniger als 10 darin liegen.
 
 Unter **☰** → **📋 Reihenfolge der Aufträge** legen Sie mit **↑**, **↓** und **↑1** fest, welche Wörter zuerst nachrücken – praktisch, wenn z. B. die Wörter der aktuellen Schulwoche zuerst drankommen sollen. Jedes Profil hat seine eigene Reihenfolge.
 
@@ -196,7 +196,7 @@ Darunter stehen eine Truhe und der **Taler-Stand** (Wörter + Münzen); wie er z
 |---|---|---|---|---|---|
 | 1 | 2 | 7 | 15 | 25 | 50 |
 
-Beispiel: 15 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 15 + 10 + 300 = 325 Taler. Wörter im Wörterspeicher bringen noch nichts. Der Stand wird jedes Mal aus den aktuellen Boxen berechnet: Steigt ein Wort auf, ist es mehr wert; fällt es nach einem Fehler zurück, sinkt der Stand wieder. Die Schwierigkeit eines Worts spielt für die Taler keine Rolle. Jedes Profil hat seinen eigenen Taler-Stand.
+Beispiel: 10 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 10 + 10 + 300 = 320 Taler. Wörter im Wörterspeicher bringen noch nichts. Der Stand wird jedes Mal aus den aktuellen Boxen berechnet: Steigt ein Wort auf, ist es mehr wert; fällt es nach einem Fehler zurück, sinkt der Stand wieder. Die Schwierigkeit eines Worts spielt für die Taler keine Rolle. Jedes Profil hat seinen eigenen Taler-Stand.
 
 Bei jeder **Erfolgsmeldung** (Tagesziel, Zwischenbilanz, Streak) sieht Ihr Kind, wie sich der Stand seit der letzten Erfolgsmeldung verändert hat – bei der ersten Meldung des Tages seit Tagesbeginn: „🪙 +32 Taler! Jetzt hast du 117.“ Sind Wörter zurückgefallen, steht dort freundlich „🪙 6 Taler weniger (jetzt 111). Übe die Wörter weiter, dann kommen sie zurück!“
 
@@ -227,7 +227,7 @@ Unter **☰** → **⚙️ Settings**:
 | **📚 Wortliste** | **herunterladen**, **aus Datei importieren** oder per **Web-Import** die aktuelle Start-Wörterliste holen. Enthält nur die Wörter (mit Bild, Beispielsatz, Lernregel), keinen Lernstand. |
 | **📈 Lernstand** | Lernstand des **aktiven Profils** herunterladen oder importieren (ersetzt dessen bisherigen Lernstand, andere Profile bleiben unverändert). |
 | **🛟 Komplettsicherung** | Wortliste und **alle** Profile in einer Datei herunterladen bzw. wiederherstellen (siehe unten). |
-| **Lernstände zurücksetzen** | Alle Wörter des aktiven Profils fangen wieder von vorn an (die ersten 15 in Box 1, der Rest im Wörterspeicher). Die Wörter selbst und die Intensiv-Markierungen bleiben erhalten. |
+| **Lernstände zurücksetzen** | Alle Wörter des aktiven Profils fangen wieder von vorn an (die ersten 10 in Box 1, der Rest im Wörterspeicher). Die Wörter selbst und die Intensiv-Markierungen bleiben erhalten. |
 | **Lokales Wörterbuch leeren** | Leert die Wortliste in diesem Browser für alle Profile. Die Lernstände bleiben gespeichert und sind wieder da, wenn die Wörter erneut importiert werden. |
 
 Beim **Import einer Wortliste** (Datei oder Web-Import) vergleicht die App die Datei mit der vorhandenen Liste:
@@ -268,7 +268,7 @@ Die App arbeitet wie ein Karteikasten mit mehreren Fächern („Boxen“). Jedes
 | Box | Bedeutung | Wann wird wieder abgefragt? |
 | --- | --- | --- |
 | **Wörterspeicher (Box 0)** | Warteschlange für neue Wörter | noch gar nicht |
-| **Box 1** | Neue oder noch unsichere Wörter (max. 15; rücken automatisch nach, wenn nichts mehr dran ist) | sofort, immer wieder |
+| **Box 1** | Neue oder noch unsichere Wörter (aus dem Hafen max. 10; rücken automatisch nach, wenn nichts mehr dran ist) | sofort, immer wieder |
 | **Box 2** | Einmal richtig geschrieben | nach 2 Tagen |
 | **Box 3** | Zweimal richtig | nach 7 Tagen |
 | **Box 4** | Dreimal richtig | nach 14 Tagen |

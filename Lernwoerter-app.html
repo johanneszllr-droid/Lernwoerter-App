@@ -1711,7 +1711,9 @@ const FreschModule = (() => {
 // MODUL 4: LEITNER-LERNMODUL (Isolierte Spaced-Repetition-Logik)
 // ============================================================================
 const LeitnerModule = (() => {
-  const MAX_BOX_ONE_WORDS = 15;
+  // T-019: höchstens 10 Wörter werden aus dem Hafen nach Box 1 geholt. Rückfälle nach einem Fehler dürfen
+  // Box 1 darüber füllen; bestehende Profile mit mehr Wörtern behalten sie (keine Migration).
+  const MAX_BOX_ONE_WORDS = 10;
   const INTERVALS = { 0: 0, 1: 0, 2: 2, 3: 7, 4: 14, 5: 30 };
 
   function getBoxLabel(box) {
