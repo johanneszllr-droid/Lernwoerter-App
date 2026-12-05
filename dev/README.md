@@ -91,8 +91,7 @@ Bei jeder neuen Karte liest die App **zuerst das Wort und danach den vollständi
 | Filter | Was wird abgefragt? |
 | --- | --- |
 | **Alle** | Alle Wörter aus Box 1 bis 5, die gerade „fällig“ sind (normales Lernen). |
-| **🔥 Intensiv** | Nur die als Intensiv markierten Wörter – unabhängig davon, ob sie fällig sind. Die Box ändert sich dabei nicht. |
-| **Schatztruhe** | Bereits gemeisterte Wörter, zum gelegentlichen Auffrischen. |
+| **🎯 Intensiv** | Nur die als Intensiv markierten Wörter – unabhängig davon, ob sie fällig sind. Die Box ändert sich dabei nicht. Gedacht zur Vorbereitung auf einen Test, z. B. die Lernwörter der Woche vor dem Diktat. |
 
 Steht auf der Karte *„Alles gelernt (keine fällig)“*, hat Ihr Kind für heute alle fälligen Wörter geschafft.
 
@@ -126,7 +125,7 @@ Hier sehen Sie alle Wörter, alphabetisch oder nach Box sortiert, mit Suchfeld.
 | --- | --- |
 | **＋ Hinzufügen** | Neues Wort anlegen. Es landet zuerst im **Wörterspeicher** (siehe unten) und rückt von dort in die Lernboxen nach. Für viele Wörter schlägt die App automatisch ein Emoji vor. |
 | **Edit** | Wort und Emoji ändern. Über **＋ Mehr** lassen sich Artikel, Wortart, Plural, **Beispielsatz** und **Rechtschreib-Strategie** eintragen (eine pro Zeile, z. B. „Verlängern: die Hunde“). Mit **Speichern** übernehmen. |
-| **🔥** | Wort für das Intensivtraining markieren bzw. die Markierung entfernen. |
+| **🎯** | Wort für das Intensivtraining markieren bzw. die Markierung entfernen. |
 | **📥** | Ein Wort aus Box 1 zurück in den Wörterspeicher schieben (z. B. wenn gerade zu viele neue Wörter geübt werden). |
 | **↑1** | Ein Wort aus dem Wörterspeicher an die erste Stelle setzen – es kommt dann als nächstes dran. |
 | **Löschen** | Wort nach Rückfrage entfernen. |
@@ -170,7 +169,7 @@ Unter **☰** → **📋 Reihenfolge der Aufträge** legen Sie mit **↑**, **�
 
 ### Schatztruhe
 
-Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch sortiert. Zum Wiederholen wählen Sie beim Entdecken den Filter **Schatztruhe**.
+Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch sortiert.
 
 **Rang:** Ganz oben steht der Rang Ihres Kindes mit einem Balken bis zum nächsten Rang. Er richtet sich nach dem **höchsten je erreichten Gesamtwert** (Taler aus Wörtern + Münzen) und **sinkt nie**, auch wenn Wörter zurückfallen. Beim Aufstieg gibt es eine Meldung.
 
@@ -270,7 +269,9 @@ Die App arbeitet wie ein Karteikasten mit mehreren Fächern („Boxen“). Jedes
 | **Box 3** | Zweimal richtig | nach 7 Tagen |
 | **Box 4** | Dreimal richtig | nach 14 Tagen |
 | **Box 5** | Viermal richtig | nach 30 Tagen |
-| **Schatztruhe (Box 6)** | Gemeistert | nur noch im Filter *Schatztruhe* |
+| **Schatztruhe (Box 6)** | Gemeistert | nicht mehr (außer als Intensiv markiert oder zum Auffüllen einer Expedition) |
+
+Gezählt werden **Kalendertage**, nicht Stunden: Wurde ein Wort am Montagabend richtig geschrieben (Box 2), ist es ab Mittwoch früh wieder dran.
 
 **Die Regeln:**
 
@@ -283,7 +284,7 @@ Der Grundgedanke: Wörter, die Ihr Kind sicher kann, kommen in immer größeren 
 
 ### Welches Wort kommt als nächstes?
 
-Im Filter *Alle* wählt die App zufällig aus den fälligen Wörtern aus. Wörter aus niedrigen Boxen kommen dabei häufiger dran: Ein Wort aus Box 1 wird fünfmal so oft gezogen wie eines aus Box 5.
+Im Filter *Alle* wählt die App rein zufällig aus allen Wörtern aus Box 1 bis 5, die heute dran sind. Jedes fällige Wort hat dieselbe Chance; wann ein Wort wieder dran ist, regeln allein die Abstände der Boxen.
 
 Im Intensiv-Filter kommt in einer Runde jedes markierte Wort möglichst einmal dran, ohne dass dasselbe Wort zweimal direkt hintereinander erscheint.
 
@@ -321,8 +322,8 @@ Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort
 | **⚙️** | Settings |
 | **📘** | Diese Anleitung öffnen (im Menü ☰) |
 | **✍️ / ⌨️** | Modus Stift & Papier / Digital |
-| **☆ / ⭐** | Wort ist nicht / ist für Intensivtraining markiert |
-| **🔥** | Intensiv-Markierung bzw. Intensiv-Filter |
+| **🔥** | Streak (Tage am Stück) |
+| **🎯** | Intensiv-Markierung bzw. Intensiv-Filter |
 | **🔊** | Beispielsatz kann angetippt und vorgelesen werden |
 | **↑ / ↓ / ↑1** | Wort im Wörterspeicher nach oben / unten / an die erste Stelle |
 | **📥** | Wort in den Wörterspeicher verschieben |

@@ -184,7 +184,9 @@
  #treasure-word-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
  #treasure-word-list .word-list-entry { display: flex; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; border: 1px solid #fde68a; border-radius: 12px; background: #fffbeb; }
  .truhe-icon { width: 1.3em; height: 1.15em; vertical-align: -0.2em; }
-.truhe-gross { width: 72px; height: 63px; flex: 0 0 auto; }
+.taler-muenzen { display: flex; flex: 0 0 auto; align-items: center; }
+.taler-muenzen svg { width: 56px; height: 56px; filter: drop-shadow(0 2px 3px rgba(0,0,0,.18)); }
+.taler-muenzen svg + svg { margin-left: -22px; }
 .taler-details { margin: -8px 0 16px; color: #78350f; }
 .taler-details summary { cursor: pointer; width: fit-content; min-height: 32px; display: flex; align-items: center; color: #a16207; font-size: 13px; font-weight: 700; }
 .taler-details summary::-webkit-details-marker { display: none; }
@@ -253,18 +255,21 @@
 .muenze-gold    { --m1: #e6b422; --m2: #fff1a8; --m3: #b8860b; --mtext: #4a3300; }
 .muenze-diamant { --m1: #38bdf8; --m2: #e0f7ff; --m3: #0284c7; --mtext: #073b57; }
 .muenze-atomic  { --m1: #22c55e; --m2: #d9ffb3; --m3: #15803d; --mtext: #0b3d1c; }
-.expeditionen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
-.expedition-karte { position: relative; height: 128px; display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding: 12px 14px; overflow: hidden; border: 2px solid var(--m3); border-radius: 16px; background: #e2e8f0; color: #334155; text-align: left; font: inherit; cursor: pointer; }
-.expedition-karte::before { content: ''; position: absolute; inset: 0; width: var(--fortschritt, 0%); background: linear-gradient(135deg, var(--m1), var(--m2) 45%, var(--m1) 70%, var(--m3)); transition: width .5s ease; }
-.expedition-karte > * { position: relative; }
-.expedition-karte:hover { filter: brightness(1.04); }
+.expeditionen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
+/* T-006: kompakte Insel-Karte. Links die Münze in Materialfarbe; ein Grauschleier deckt den noch nicht
+   eroberten Teil ab und weicht mit dem Fortschritt von links nach rechts (0 % ganz grau, 100 % glänzend). */
+.expedition-karte { display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 8px 12px; border: 2px solid var(--m3); border-radius: 14px; background: #fff; color: #334155; text-align: left; font: inherit; cursor: pointer; }
+.expedition-karte:hover { background: #f8fafc; }
 .expedition-karte:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
-.expedition-karte.gesperrt { cursor: default; border-style: dashed; border-color: #94a3b8; }
-.expedition-karte.alle { --fortschritt: 100%; }
-.expedition-insel { font-size: 16px; font-weight: 800; color: #1e293b; }
-.expedition-ziel { font-size: 13px; font-weight: 800; color: var(--mtext); }
-.expedition-karte.gesperrt .expedition-ziel { color: #64748b; }
-.expedition-stand { font-size: 12px; font-weight: 700; color: #1e293b; }
+.expedition-karte.gesperrt { cursor: default; border-style: dashed; border-color: #94a3b8; background: #f8fafc; }
+.expedition-muenze { position: relative; flex: 0 0 auto; width: 52px; height: 52px; }
+.expedition-muenze svg { display: block; width: 52px; height: 52px; }
+.expedition-muenze .muenz-schleier { position: absolute; inset: 0; clip-path: inset(0 0 0 var(--fortschritt, 0%)); filter: grayscale(1) brightness(1.15) contrast(.7); opacity: .92; transition: clip-path .5s ease; }
+.expedition-text { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.expedition-zeile1 { font-size: 14px; font-weight: 800; color: #1e293b; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.expedition-material { color: var(--mtext); }
+.expedition-karte.gesperrt .expedition-material { color: #64748b; }
+.expedition-stand { font-size: 12px; font-weight: 700; color: #475569; }
 /* Expeditions-Look beim Entdecken */
 .expedition-banner { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 2px solid var(--m3); border-radius: 18px; background: linear-gradient(135deg, var(--m2), #fff 60%); color: var(--mtext); font-weight: 800; }
 .expedition-banner[hidden] { display: none; }
@@ -475,8 +480,7 @@
     </div>
     <div class="filter-bar" id="filter-bar" aria-label="Wortfilter">
      <button class="btn-filter active" onclick="toggleBoxFilter('all', event)">Alle</button>
-     <button class="btn-filter" onclick="toggleBoxFilter('intensiv', event)">🔥 Intensiv</button>
-     <button class="btn-filter" onclick="toggleBoxFilter(6, event)">Schatztruhe</button>
+     <button class="btn-filter" onclick="toggleBoxFilter('intensiv', event)">🎯 Intensiv</button>
     </div>
    </div>
 
@@ -607,11 +611,11 @@
   <section id="treasure-tab" class="app-view" style="display: none;">
    <div class="bento-panel">
     <div class="panel-heading">
-     <div><h2><svg class="truhe-icon" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><rect x="6" y="22" width="52" height="30" rx="6" fill="#B7791F" stroke="#5C3A0A" stroke-width="3"/><path d="M6 28 Q6 6 32 6 Q58 6 58 28 Z" fill="#D69E2E" stroke="#5C3A0A" stroke-width="3"/><rect x="27" y="24" width="10" height="12" rx="2" fill="#F2B705" stroke="#5C3A0A" stroke-width="2.5"/></svg> Schatztruhe</h2><p>Diese Wörter kannst du schon sicher schreiben. Zum Wiederholen wählst du beim Entdecken den Filter „Schatztruhe“.</p></div>
+     <div><h2><svg class="truhe-icon" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><rect x="6" y="22" width="52" height="30" rx="6" fill="#B7791F" stroke="#5C3A0A" stroke-width="3"/><path d="M6 28 Q6 6 32 6 Q58 6 58 28 Z" fill="#D69E2E" stroke="#5C3A0A" stroke-width="3"/><rect x="27" y="24" width="10" height="12" rx="2" fill="#F2B705" stroke="#5C3A0A" stroke-width="2.5"/></svg> Schatztruhe</h2><p>Diese Wörter kannst du schon sicher schreiben.</p></div>
     </div>
     <div class="rang-panel" id="rang-panel" aria-live="polite"></div>
     <div class="taler-panel" aria-label="Deine Taler">
-     <svg class="truhe-gross" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><rect x="6" y="22" width="52" height="30" rx="6" fill="#B7791F" stroke="#5C3A0A" stroke-width="3"/><path d="M6 28 Q6 6 32 6 Q58 6 58 28 Z" fill="#D69E2E" stroke="#5C3A0A" stroke-width="3"/><rect x="27" y="24" width="10" height="12" rx="2" fill="#F2B705" stroke="#5C3A0A" stroke-width="2.5"/></svg>
+     <span class="taler-muenzen" id="taler-muenzen" aria-hidden="true"></span>
      <div class="taler-total"><strong id="taler-total">0</strong> Taler</div>
     </div>
     <details class="taler-details">
@@ -1677,17 +1681,24 @@ const LeitnerModule = (() => {
     return box === 6 ? 'Schatztruhe' : `Box ${box}`;
   }
 
+  // Ganze Kalendertage (lokale Zeit) seit einem Zeitpunkt: heute = 0, gestern = 1 …
+  // Bewusst nicht nach Stunden: Montag abends geübt + 2 Tage = ab Mittwoch früh dran (BR-05).
+  function kalenderTageSeit(zeitpunkt) {
+    const damals = new Date(zeitpunkt);
+    const jetzt = new Date();
+    const tagDamals = new Date(damals.getFullYear(), damals.getMonth(), damals.getDate());
+    const tagHeute = new Date(jetzt.getFullYear(), jetzt.getMonth(), jetzt.getDate());
+    return Math.round((tagHeute - tagDamals) / (1000 * 60 * 60 * 24)); // round: Sommer-/Winterzeit
+  }
+
   function isDue(wordObj) {
     const box = wordObj.userdaten?.box ?? 0;
     if (box === 6) return false;
     if (!wordObj.userdaten?.letztePruefung) return true;
-
+    const tage = kalenderTageSeit(wordObj.userdaten.letztePruefung);
     // Ein Wort, das heute schon abgefragt wurde, kommt heute nicht noch einmal dran
-    const lastCheck = new Date(wordObj.userdaten.letztePruefung);
-    if (lastCheck.toDateString() === new Date().toDateString()) return false;
-
-    const daysPassed = (Date.now() - lastCheck) / (1000 * 60 * 60 * 24);
-    return daysPassed >= (INTERVALS[box] || 0);
+    if (tage <= 0) return false;
+    return tage >= (INTERVALS[box] || 0);
   }
 
   // Wie viele Tage noch, bis ein Wort wieder dran ist (0 = heute). null für Wörterspeicher und Schatztruhe.
@@ -1695,9 +1706,8 @@ const LeitnerModule = (() => {
     const box = wordObj.userdaten?.box ?? 0;
     if (box === 0 || box === 6) return null;
     if (isDue(wordObj)) return 0;
-    const last = new Date(wordObj.userdaten.letztePruefung);
-    const rest = (INTERVALS[box] || 0) - (Date.now() - last) / (1000 * 60 * 60 * 24);
-    return Math.max(1, Math.ceil(rest));
+    const rest = (INTERVALS[box] || 0) - kalenderTageSeit(wordObj.userdaten.letztePruefung);
+    return Math.max(1, rest);
   }
 
   // Wählt das nächste fällige/gefilterte Wort aus und gibt dessen Index zurück (-1 wenn keins verfügbar)
@@ -1716,16 +1726,9 @@ const LeitnerModule = (() => {
 
     if (eligible.length === 0) return -1;
 
-    const weightedPool = [];
-    eligible.forEach(({ w, idx }) => {
-      // Gewichtung: Wörter aus niedrigen Boxen kommen häufiger dran (Box 1 = 5x, Box 5 = 1x).
-      // Jedes Wort zählt mindestens 1x, damit auch Schatztruhen-Wörter (Box 6) ausgewählt werden können.
-      const weight = Math.max(1, 6 - (Number(w.userdaten?.box) || 0));
-      for (let i = 0; i < weight; i++) weightedPool.push(idx);
-    });
-
-    if (weightedPool.length === 0) return -1;
-    return weightedPool[Math.floor(Math.random() * weightedPool.length)];
+    // Reiner Zufall unter den fälligen Wörtern: Wann ein Wort dran ist, regeln schon die
+    // Leitner-Abstände; eine zusätzliche Gewichtung nach Box gibt es nicht (Entscheidung 05.12.2026).
+    return eligible[Math.floor(Math.random() * eligible.length)].idx;
   }
 
   function refillBoxOneFromStorage(wordList) {
@@ -3573,9 +3576,7 @@ const UIController = (() => {
               .every(word => state.intensiveRoundReviewedIds.has(word.id))
             ? 'Lernrunde abgeschlossen'
             : 'Intensiv-Filter ist leer'
-          : state.selectedBoxFilter === 6
-            ? 'Schatztruhe ist leer'
-            : `Box ${state.selectedBoxFilter} ist leer`;
+          : `Box ${state.selectedBoxFilter} ist leer`;
       document.getElementById('word-emoji').innerText = '✅';
       targetEl.className = 'word-display';
       targetEl.innerText = '—';
@@ -4569,28 +4570,39 @@ function revealWord() {
     const daten = ladeExpeditionen();
     const inseln = ExpeditionModule.inseln(state.words);
     if (!inseln.length) return '';
+    const anz = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`;
+    // Münze mit Grauschleier: farbige Münze, darüber dieselbe Münze grau, ab dem Fortschritt abgeschnitten
+    const muenzBild = (insel, key, prozent) => `<span class="expedition-muenze" style="--fortschritt:${prozent}%" aria-hidden="true">`
+      + MuenzModule.svg(insel, key, 52) + `<span class="muenz-schleier">${MuenzModule.svg(insel, key, 52)}</span></span>`;
+    const karte = ({ insel, key, prozent, zeile1, zeile2, label, klickbar, klasse = '' }) => klickbar
+      ? `<button type="button" class="expedition-karte muenze-${key} ${klasse}" onclick="UIController.expeditionAntippen(${escapeHtml(JSON.stringify(insel))})" aria-label="${escapeHtml(label)}">${muenzBild(insel, key, prozent)}<span class="expedition-text"><span class="expedition-zeile1">${zeile1}</span><span class="expedition-stand">${zeile2}</span></span></button>`
+      : `<div class="expedition-karte muenze-${key} ${klasse}">${muenzBild(insel, key, prozent)}<span class="expedition-text"><span class="expedition-zeile1">${zeile1}</span><span class="expedition-stand">${zeile2}</span></span></div>`;
     const karten = inseln.map(insel => {
       const exp = daten.laufend[insel];
       const muenze = exp ? ExpeditionModule.muenzeInfo(exp.muenze) : ExpeditionModule.naechsteMuenze(daten, insel);
-      const name = escapeHtml(insel + '-Insel');
+      const name = escapeHtml(insel);
       if (!muenze) {
-        return { sort: 3, html: `<div class="expedition-karte muenze-atomic alle gesperrt"><span class="expedition-insel">🏝️ ${name}</span><span class="expedition-ziel">Alle Münzen erobert!</span><span class="expedition-stand">Bronze bis Atomic ✓</span></div>` };
+        return { sort: 3, html: karte({ insel, key: 'atomic', prozent: 100, klasse: 'gesperrt', klickbar: false,
+          zeile1: name, zeile2: 'Alle Münzen erobert ✓' }) };
       }
+      const zeile1 = woerter => `${name} · ${anz(woerter, 'Wort', 'Wörter')} · <span class="expedition-material">${muenze.name}</span>`;
       if (exp) {
         const f = ExpeditionModule.fortschritt(state.words, exp);
-        return { sort: 0, html: `<button type="button" class="expedition-karte muenze-${muenze.key}" style="--fortschritt:${f.prozent}%" onclick="UIController.expeditionAntippen(${escapeHtml(JSON.stringify(insel))})" aria-label="${escapeHtml(`Expedition zur ${insel}-Insel, Ziel ${muenze.name}, ${f.fertig} von ${f.gesamt} Wörtern. Weiter üben`)}">
-          <span class="expedition-insel">🏝️ ${name}</span><span class="expedition-ziel">Ziel: ${muenze.name}</span>
-          <span class="expedition-stand">${f.fertig} von ${f.gesamt} Wörtern · ${f.prozent} %${(() => { const n = expeditionWeiterIn(exp); return n ? ` · weiter ${weiterText(n)}` : ''; })()}</span></button>` };
+        const weiter = expeditionWeiterIn(exp);
+        return { sort: 0, html: karte({ insel, key: muenze.key, prozent: f.prozent, klickbar: true,
+          zeile1: zeile1(f.gesamt),
+          zeile2: `${f.fertig} von ${f.gesamt} geschafft · ${f.prozent} %${weiter ? ` · weiter ${weiterText(weiter)}` : ''}`,
+          label: `Expedition zur ${insel}-Insel, Ziel ${muenze.name}, ${f.fertig} von ${f.gesamt} Wörtern. Weiter üben` }) };
       }
       const a = ExpeditionModule.angebot(state.words, insel, muenze);
       if (!a.ok) {
-        const anz = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`;
         const fehlt = a.fehltWoerter ? `Es fehlen noch ${anz(a.fehltWoerter, 'Wort', 'Wörter')}` : `Es fehlen noch ${anz(a.fehltD4, 'schweres Wort', 'schwere Wörter')}`;
-        return { sort: 2, html: `<div class="expedition-karte muenze-${muenze.key} gesperrt"><span class="expedition-insel">🏝️ ${name}</span><span class="expedition-ziel">Nächstes Ziel: ${muenze.name}</span><span class="expedition-stand">${fehlt}</span></div>` };
+        return { sort: 2, html: karte({ insel, key: muenze.key, prozent: 0, klasse: 'gesperrt', klickbar: false,
+          zeile1: zeile1(muenze.woerter), zeile2: fehlt }) };
       }
-      return { sort: 1, html: `<button type="button" class="expedition-karte muenze-${muenze.key}" style="--fortschritt:0%" onclick="UIController.expeditionAntippen(${escapeHtml(JSON.stringify(insel))})" aria-label="${escapeHtml(`Expedition zur ${insel}-Insel starten, Ziel ${muenze.name}, ${muenze.woerter} Wörter`)}">
-        <span class="expedition-insel">🏝️ ${name}</span><span class="expedition-ziel">Ziel: ${muenze.name}</span>
-        <span class="expedition-stand">${muenze.woerter} Wörter · Tippen zum Starten</span></button>` };
+      return { sort: 1, html: karte({ insel, key: muenze.key, prozent: 0, klickbar: true,
+        zeile1: zeile1(muenze.woerter), zeile2: 'Tippen zum Starten',
+        label: `Expedition zur ${insel}-Insel starten, Ziel ${muenze.name}, ${muenze.woerter} Wörter` }) };
     }).sort((a, b) => a.sort - b.sort).map(k => k.html).join('');
     return `<section class="hafen-bereich" aria-labelledby="hafen-expeditionen-titel">
       <h3 id="hafen-expeditionen-titel">🏝️ Expeditionen</h3>
@@ -4718,6 +4730,11 @@ function revealWord() {
         + `<span class="muenz-name">${m.name}</span><span class="muenz-insel">${escapeHtml(v.insel)}-Insel</span></li>` : '';
     }).join('');
     document.getElementById('muenz-leer').hidden = verdient.length > 0;
+    // T-007: In der Taler-Anzeige die gesammelten Münzen (neueste zuerst, höchstens 4), sonst eine Taler-Münze
+    const zuletzt = verdient.slice(-4).reverse();
+    document.getElementById('taler-muenzen').innerHTML = zuletzt.length
+      ? zuletzt.map(v => MuenzModule.svg(v.insel, v.muenze, 56)).join('')
+      : MuenzModule.svg('', 'gold', 56);
     document.getElementById('taler-tabelle').innerHTML = jeBox.map(({ box, anzahl, jeWort, taler }) =>
       `<tr${anzahl === 0 ? ' class="leer"' : ''}><td${anzahl === 0 ? ' class="leer"' : ''}>${box === 6 ? 'Schatztruhe' : `Box ${box}`}</td>`
       + `<td${anzahl === 0 ? ' class="leer"' : ''}>${zahl(anzahl)}</td><td${anzahl === 0 ? ' class="leer"' : ''}>× ${zahl(jeWort)}</td>`
@@ -4902,7 +4919,7 @@ function revealWord() {
            <span class="word-list-box">${escapeHtml(boxLabel)}</span>
           </div>
           <div class="word-list-actions">
-           <button class="btn word-list-intensiv-button ${word.userdaten?.intensiv ? 'btn-warning' : 'btn-secondary'}" type="button" id="intensiv-btn-${word.id}" aria-pressed="${word.userdaten?.intensiv === true}" title="${word.userdaten?.intensiv ? 'Intensivmodus ausschalten' : 'Intensivmodus einschalten'}" aria-label="${word.userdaten?.intensiv ? 'Intensivmodus ausschalten' : 'Intensivmodus einschalten'}" onclick="UIController.toggleIntensiv(${idArg})">🔥</button>
+           <button class="btn word-list-intensiv-button ${word.userdaten?.intensiv ? 'btn-warning' : 'btn-secondary'}" type="button" id="intensiv-btn-${word.id}" aria-pressed="${word.userdaten?.intensiv === true}" title="${word.userdaten?.intensiv ? 'Intensivmodus ausschalten' : 'Intensivmodus einschalten'}" aria-label="${word.userdaten?.intensiv ? 'Intensivmodus ausschalten' : 'Intensivmodus einschalten'}" onclick="UIController.toggleIntensiv(${idArg})">🎯</button>
            ${boxNum === 1 ? `<button class="btn btn-secondary" type="button" id="dictionary-storage-${word.id}" title="In den Wörterspeicher verschieben" aria-label="„${wordText}“ in den Wörterspeicher verschieben" onclick="UIController.moveWordToStorage(${idArg})">📥</button>` : ''}
            ${boxNum === 0 ? `<button class="btn btn-secondary" type="button" id="dictionary-storage-top-${word.id}" title="An die Spitze des Wörterspeichers verschieben" aria-label="„${wordText}“ an die Spitze des Wörterspeichers verschieben" onclick="UIController.moveWordToStorageTop(${idArg})" ${storageIndex === 0 ? 'disabled' : ''}>↑1</button>` : ''}
            <button class="btn btn-warning" type="button" id="edit-btn-${word.id}" onclick="UIController.toggleEdit(${idArg})">Edit</button>
