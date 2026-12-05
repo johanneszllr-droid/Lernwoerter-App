@@ -784,7 +784,7 @@
    </div>
    <label class="modal-option" id="import-userdata-option" hidden>
     <input type="checkbox" id="import-userdata-cb">
-    <span><b>Lernstand aus der Datei übernehmen</b><br><small id="import-userdata-text" style="color: #86868b;"></small></span>
+    <span><b>Lernstand aus der Datei übernehmen</b><br><small id="import-userdata-text" style="color: #5b6472;"></small></span>
    </label>
    <div class="modal-actions">
     <button class="btn btn-secondary" type="button" id="import-cancel-btn" onclick="UIController.closeImportModal()">Abbrechen</button>
@@ -3897,7 +3897,7 @@ function revealWord() {
       ).join('');
 
       feedback.innerHTML = `
-        <div style="font-size: 0.95rem; color: #86868b; margin-bottom: 8px;">deine Eingabe: <span style="font-family: monospace; letter-spacing: 1px;">${highlightedInput}</span></div>
+        <div style="font-size: 0.95rem; color: #5b6472; margin-bottom: 8px;">deine Eingabe: <span style="font-family: monospace; letter-spacing: 1px;">${highlightedInput}</span></div>
         ${texte.map(t => `<div>${t}</div>`).join('')}
       `;
     }
