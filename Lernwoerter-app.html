@@ -997,7 +997,7 @@ const StorageModule = (() => {
       expeditionen: { laufend: {}, verdient: [] },
       hoechststand: null,     // höchster je erreichter Gesamtwert (Rang), sinkt nie
       bonus: [],              // frühere Streak-Boni in Erfahrungspunkten (bis 06.12.2026), bleiben erhalten: [{ art: 'streak', datum, tage, taler }]
-      dublonen: []            // Geldbeutel, jede Buchung einzeln: [{ art: 'tagesziel' | 'streak', datum, betrag, tage? }]
+      dublonen: []            // Geldbeutel, jede Buchung einzeln: [{ art: 'tagesziel' | 'streak' | 'rang', datum, betrag, tage?, rang? }]
     };
   }
 
@@ -4281,6 +4281,7 @@ function revealWord() {
       if (dailyProgress.completedNow) box1Auffuellen();
       await saveAndRefresh();
       const aufstieg = aktualisiereHoechststand();
+      if (aufstieg) dublonenNeu.push(...aufstieg.buchungen);
       if (gewonnen.length) {
         const ziel = gewonnen.find(g => g.insel === state.expeditionInsel) || gewonnen[0];
         if (state.selectedBoxFilter === 'expedition' && !ladeExpeditionen().laufend[state.expeditionInsel]) {
@@ -5072,18 +5073,20 @@ function revealWord() {
   // Frühere Streak-Boni in Erfahrungspunkten: kommen nicht mehr dazu, zählen aber weiter zu Gesamtwert und Rang
   const bonusTaler = () => (StorageModule.getProfilDaten('bonus') || []).reduce((s, b) => s + (Number(b.taler) || 0), 0);
 
-  // Dublonen verdienen (T-036): fürs Dranbleiben, nicht für die Menge. Je Grund höchstens einmal am Tag.
+  // Dublonen verdienen (T-036): fürs Dranbleiben, nicht für die Menge. Tagesziel und Streak höchstens einmal am Tag,
+  // Rangaufstieg (T-037) einmalig je Rang.
   const DUBLONEN_TAGESZIEL = 10;
   const DUBLONEN_STREAK = 20;
+  const DUBLONEN_RANG = 25;
   const STREAK_BONUS_TAGE = 7;
   const dublonenListe = () => { const d = StorageModule.getProfilDaten('dublonen'); return Array.isArray(d) ? d : []; };
   const dublonenStand = () => dublonenListe().reduce((s, b) => s + (Number(b.betrag) || 0), 0);
-  // Gibt die Buchung zurück oder null, wenn es sie heute schon gab
+  // Gibt die Buchung zurück oder null, wenn es sie schon gab (heute bzw. für diesen Rang)
   function dublonenGutschreiben(art, betrag, extra = {}) {
     if (serverMode) return null;
     const heute = DailyLearningModule.getLocalDate();
     const liste = dublonenListe();
-    if (liste.some(b => b.art === art && b.datum === heute)) return null;
+    if (liste.some(b => b.art === art && (art === 'rang' ? b.rang === extra.rang : b.datum === heute))) return null;
     const buchung = { art, datum: heute, betrag, ...extra };
     if (!StorageModule.setProfilDaten({ dublonen: [...liste, buchung] })) alert('Die Dublonen konnten nicht gespeichert werden.');
     return buchung;
@@ -5102,7 +5105,8 @@ function revealWord() {
   function zeigeDublonenZeile(buchungen) {
     const neu = buchungen.filter(Boolean);
     if (!neu.length) return;
-    const gruende = neu.map(b => b.art === 'streak' ? `+${b.betrag} Dublonen für ${b.tage} Tage am Stück 🔥` : `+${b.betrag} Dublonen für dein Tagesziel`);
+    const gruende = neu.map(b => b.art === 'rang' ? `+${b.betrag} Dublonen für deinen neuen Rang ${b.rang}`
+      : b.art === 'streak' ? `+${b.betrag} Dublonen für ${b.tage} Tage am Stück 🔥` : `+${b.betrag} Dublonen für dein Tagesziel`);
     const zeile = document.getElementById('celebration-bonus');
     zeile.innerHTML = `<img class="celebration-beutel" src="./beutel-maeusekoenig.webp" alt=""><span>${gruende.join('<br>')}<br>Im Beutel: ${dublonenStand().toLocaleString('de-DE')}</span>`;
     zeile.hidden = false;
@@ -5125,7 +5129,10 @@ function revealWord() {
     if (jetzt <= bisher) return null;
     StorageModule.setProfilDaten({ hoechststand: jetzt });
     const vorher = RangModule.index(bisher), nachher = RangModule.index(jetzt);
-    return nachher > vorher ? RangModule.RAENGE[nachher] : null;
+    if (nachher <= vorher) return null;
+    // Werden mehrere Ränge auf einmal erreicht, zählt jeder
+    const buchungen = RangModule.RAENGE.slice(vorher + 1, nachher + 1).map(r => dublonenGutschreiben('rang', DUBLONEN_RANG, { rang: r.name }));
+    return { ...RangModule.RAENGE[nachher], buchungen };
   }
   function renderRang() {
     const panel = document.getElementById('rang-panel');
@@ -5146,7 +5153,7 @@ function revealWord() {
   function renderGeldbeutel() {
     document.getElementById('geldbeutel-panel').hidden = serverMode;
     const dublonen = dublonenStand();
-    document.getElementById('dublonen-hinweis').textContent = `${DUBLONEN_TAGESZIEL} Dublonen gibt es, wenn du dein Tagesziel schaffst, und ${DUBLONEN_STREAK} für je ${STREAK_BONUS_TAGE} Tage am Stück.`;
+    document.getElementById('dublonen-hinweis').textContent = `${DUBLONEN_TAGESZIEL} Dublonen gibt es, wenn du dein Tagesziel schaffst, ${DUBLONEN_STREAK} für je ${STREAK_BONUS_TAGE} Tage am Stück und ${DUBLONEN_RANG} für jeden neuen Rang.`;
     document.getElementById('dublonen-total').textContent = dublonen.toLocaleString('de-DE');
     document.getElementById('dublonen-wort').textContent = dublonen === 1 ? 'Dublone' : 'Dublonen';
   }

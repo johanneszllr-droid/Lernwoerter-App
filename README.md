@@ -208,6 +208,7 @@ Beispiel: 10 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 10 + 10 + 3
 |---|---|
 | Tagesziel erreicht (höchstens einmal am Tag) | 10 |
 | je 7 Tage am Stück geübt (Streak) | 20 |
+| Aufstieg in einen neuen Rang (einmalig je Rang) | 25 |
 
 Fehler kosten keine Dublonen. Ausgeben kann Ihr Kind sie in einer späteren Version. Den Streak-Bonus gab es früher in Erfahrungspunkten; bereits verdiente bleiben erhalten.
 
