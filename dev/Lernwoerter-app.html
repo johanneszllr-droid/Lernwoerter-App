@@ -223,6 +223,8 @@
 .taler-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 0 0 16px; padding: 14px 16px; border: 2px solid #fcd34d; border-radius: 18px; background: linear-gradient(135deg, #fffbeb, #fef3c7); }
 .taler-total { display: flex; align-items: baseline; gap: 8px; color: #92400e; font-size: 18px; font-weight: 800; }
 .taler-total strong { font-size: clamp(30px, 8vw, 40px); color: #b45309; }
+.taler-panel[hidden] { display: none; }
+.geldbeutel-bild { flex: 0 0 auto; width: 72px; height: auto; }
 .taler-table { border-collapse: collapse; font-size: 13px; color: #78350f; }
 .taler-table th, .taler-table td { padding: 2px 8px; text-align: right; }
 .taler-table th:first-child, .taler-table td:first-child { text-align: left; }
@@ -676,6 +678,10 @@
      </table>
      <p class="taler-hinweis">Steigt ein Wort in eine höhere Box, ist es mehr wert. Fällt es zurück, sinkt der Wert wieder.</p>
     </details>
+    <div class="taler-panel" id="geldbeutel-panel" role="group" aria-label="Dein Geldbeutel">
+     <img class="geldbeutel-bild" src="./beutel-maeusekoenig.webp" alt="" width="72" height="71">
+     <div class="taler-total"><strong id="dublonen-total">0</strong> <span id="dublonen-wort">Dublonen</span></div>
+    </div>
     <div class="schaetze-bereich" id="schaetze-bereich">
      <h3>🏅 Schätze</h3>
      <ul id="muenz-liste" class="muenz-liste"></ul>
@@ -4911,8 +4917,18 @@ function revealWord() {
       <p class="rang-hinweis">${naechster ? `Noch ${zahl(fehlt)} Erfahrungspunkte bis zum ${naechster.name}. ` : ''}Erfahrungspunkte bekommst du für Wörter in deinen Boxen, für Münzen und alle 7 Tage am Stück als Streak-Bonus. Dein Rang geht nie verloren.</p>`;
   }
 
+  // Geldbeutel (F-29): Dublonen zum Ausgeben, getrennt von den Erfahrungspunkten.
+  // Bisher nur die Anzeige; Verdienen und Ausgeben kommen mit den Seekarten (V-29).
+  function renderGeldbeutel() {
+    document.getElementById('geldbeutel-panel').hidden = serverMode;
+    const dublonen = Number(StorageModule.getProfilDaten('dublonen')) || 0;
+    document.getElementById('dublonen-total').textContent = dublonen.toLocaleString('de-DE');
+    document.getElementById('dublonen-wort').textContent = dublonen === 1 ? 'Dublone' : 'Dublonen';
+  }
+
   function renderTaler() {
     renderRang();
+    renderGeldbeutel();
     const { gesamt, jeBox } = TalerModule.berechne(state.words);
     const zahl = n => n.toLocaleString('de-DE');
     const muenzWert = serverMode ? 0 : ExpeditionModule.wertDerMuenzen(ladeExpeditionen());
