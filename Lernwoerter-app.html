@@ -258,7 +258,7 @@
 .schatzkarte-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 14px; }
 .schatzkarte-liste li { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px dashed rgba(122,90,44,.35); font-size: 17px; }
 .hafen-emoji { flex: 0 0 auto; width: 1.6em; font-size: 1.25rem; line-height: 1; text-align: center; background: none; border: 0; }
-.karte-oeffnen { display: block; width: 100%; min-height: 52px; margin: 16px 0 0; border: 2px solid #b98f4a; background: #f6e6bf; color: #5b3a12; font-size: 18px; font-weight: 800; }
+.karte-oeffnen { display: block; width: 100%; min-height: 52px; margin: 16px 0 22px; border: 2px solid #b98f4a; background: #f6e6bf; color: #5b3a12; font-size: 18px; font-weight: 800; }
 .karte-dialog { box-sizing: border-box; width: min(1000px, calc(100vw - 16px)); max-width: none; max-height: calc(100dvh - 16px); padding: 14px; border: 3px solid #b98f4a; border-radius: 18px; background: #fbf1d8; color: #4a3417; }
 .karte-dialog::backdrop { background: rgba(15,23,42,.6); }
 .karte-kopf { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
@@ -2080,9 +2080,7 @@ const SchwierigkeitModule = (() => {
 // Gespeichert im Profil: expeditionen = { laufend: { <Insel>: { muenze, start, woerter: [ids], geschafft: [ids] } },
 //                                          verdient: [{ insel, muenze, datum, woerter: [ids] }] }
 // ============================================================================
-// Schalter (T-029): Inseln/Expeditionen vorerst ausgeblendet (Hafen-Karten, Schätze, Zählen beim Üben).
-// Gespeicherte Expeditionsdaten bleiben erhalten. true = alles wieder sichtbar.
-const EXPEDITIONEN_SICHTBAR = false;
+// Expeditionen gibt es nur auf entdeckten Inseln (T-039, siehe entdeckteInseln im UIController).
 
 const ExpeditionModule = (() => {
   const LEITER = [
@@ -4326,7 +4324,7 @@ function revealWord() {
       if (inExpedition) state.lastExpeditionWordId = answeredWord.id;
       // Richtig ohne Tipp zählt in allen laufenden Expeditionen; richtige Wörter kommen dort nie wieder
       let gewonnen = [];
-      if (EXPEDITIONEN_SICHTBAR && isCorrect && !state.helpUsed && !inIntensiveFilter && !serverMode) {
+      if (isCorrect && !state.helpUsed && !inIntensiveFilter && !serverMode) {
         const daten = ladeExpeditionen();
         gewonnen = ExpeditionModule.richtig(state.words, daten, answeredWord.id);
         if (!speichereExpeditionen(daten)) alert('Der Expeditions-Fortschritt konnte nicht gespeichert werden.');
@@ -4963,7 +4961,7 @@ function revealWord() {
   function schatzkarteOeffnen(neu = null) {
     const stand = entdeckteInseln();
     document.getElementById('karte-text').textContent = neu
-      ? `Land in Sicht! Du hast die ${neu.replace('&', ' & ')}-Insel entdeckt. Ob der Pirat wohl die Wahrheit gesagt hat?`
+      ? `Land in Sicht! Du hast die ${neu.replace('&', ' & ')}-Insel entdeckt. Starte im Hafen eine Expedition und finde heraus, ob es den Schatz wirklich gibt!`
       : stand.length
       ? `Du hast schon ${stand.length === 1 ? 'eine Insel' : `${stand.length} Inseln`} entdeckt. Die anderen liegen noch im Nebel.`
       : 'Dein Schiff liegt im Hafen. Alle Inseln liegen noch im Nebel.';
@@ -5013,10 +5011,12 @@ function revealWord() {
     return [...new Set([...SchatzkarteModule.namen, ...ExpeditionModule.inseln(state.words)])]
       .filter(name => !entdeckt.has(name)).sort((a, b) => a.localeCompare(b, 'de'));
   }
+  // Verkauft werden nur Inseln mit genug Wörtern für die erste Münze, sonst wäre die Insel leer
+  const genugWoerter = insel => ExpeditionModule.angebot(state.words, insel, ExpeditionModule.LEITER[0]).ok;
   function piratDa() {
     if (serverMode) return false;
     const { insel, preis, pause } = piratDaten();
-    return Boolean(insel) && dublonenStand() >= preis && pause !== DailyLearningModule.getLocalDate() && verdeckteInseln().includes(insel);
+    return Boolean(insel) && dublonenStand() >= preis && pause !== DailyLearningModule.getLocalDate() && verdeckteInseln().includes(insel) && genugWoerter(insel);
   }
   // Nur im Hafen und in der Schatztruhe, damit beim Üben nichts ablenkt
   function zeigePiratRolle(tab) {
@@ -5048,7 +5048,8 @@ function revealWord() {
     }
     document.getElementById('pirat-dialog').close();
     document.getElementById('pirat-rolle').hidden = true;
-    renderGeldbeutel();
+    renderTreasureList();
+    renderHafen();
     AudioModule.playDailyGoalSuccess();
     schatzkarteOeffnen(insel);
   }
@@ -5064,10 +5065,10 @@ function revealWord() {
     if (serverMode) return;
     const { insel, preis, pause } = piratDaten();
     const verdeckt = verdeckteInseln();
-    const gewaehlt = verdeckt.includes(insel) ? insel : null;
+    const gewaehlt = verdeckt.includes(insel) && genugWoerter(insel) ? insel : null;
     document.getElementById('pirat-insel').innerHTML = '<option value="">Pirat kommt nicht</option>' + verdeckt.map(name => {
       const anzahl = ExpeditionModule.inselWoerter(state.words, name).length;
-      return `<option value="${escapeHtml(name)}"${name === gewaehlt ? ' selected' : ''}>${escapeHtml(name.replace('&', ' & '))} (${anzahl === 1 ? '1 Wort' : `${anzahl} Wörter`})</option>`;
+      return `<option value="${escapeHtml(name)}"${name === gewaehlt ? ' selected' : ''}${genugWoerter(name) ? '' : ' disabled'}>${escapeHtml(name.replace('&', ' & '))} (${anzahl === 1 ? '1 Wort' : `${anzahl} Wörter`}${genugWoerter(name) ? '' : ', zu wenig'})</option>`;
     }).join('');
     document.getElementById('pirat-preis').value = preis;
     const stand = dublonenStand();
@@ -5077,7 +5078,7 @@ function revealWord() {
       : `Im Beutel: ${stand} Dublonen. Der Pirat kommt, sobald noch ${preis - stand} dazukommen.`;
   }
   function setPiratInsel(name) {
-    const insel = verdeckteInseln().includes(name) ? name : null;
+    const insel = verdeckteInseln().includes(name) && genugWoerter(name) ? name : null;
     if (!StorageModule.setProfilDaten({ pirat: { ...piratDaten(), insel, pause: null } })) alert('Die Auswahl konnte nicht gespeichert werden.');
     renderPiratEinstellung();
   }
@@ -5105,8 +5106,9 @@ function revealWord() {
       </div>
     </section>`);
     if (!serverMode) teile.push('<button type="button" class="btn karte-oeffnen" onclick="UIController.schatzkarteOeffnen()">🗺️ Schatzkarte öffnen</button>');
-    if (EXPEDITIONEN_SICHTBAR) teile.push(expeditionenHtml());
-    document.getElementById('hafen-einleitung').textContent = EXPEDITIONEN_SICHTBAR
+    const expeditionen = expeditionenHtml();
+    if (expeditionen) teile.push(expeditionen);
+    document.getElementById('hafen-einleitung').textContent = expeditionen
       ? 'Hier siehst du deine neuen Aufträge und deine Expeditionen zu den Inseln.'
       : 'Hier siehst du deine neuen Aufträge.';
 
@@ -5147,7 +5149,7 @@ function revealWord() {
   function expeditionenHtml() {
     if (serverMode) return '';
     const daten = ladeExpeditionen();
-    const inseln = ExpeditionModule.inseln(state.words);
+    const inseln = entdeckteInseln().map(e => e.insel); // T-039: nur entdeckte Inseln
     if (!inseln.length) return '';
     const anz = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`;
     // Münze in Materialfarbe; den Grauschleier legt die Karte über alles (--fortschritt an der Karte)
@@ -5347,7 +5349,7 @@ function revealWord() {
         + `<span class="muenz-name">${m.name}</span><span class="muenz-insel">${escapeHtml(v.insel)}-Insel</span></li>` : '';
     }).join('');
     document.getElementById('muenz-leer').hidden = verdient.length > 0;
-    document.getElementById('schaetze-bereich').hidden = !EXPEDITIONEN_SICHTBAR;
+    document.getElementById('schaetze-bereich').hidden = serverMode || !entdeckteInseln().length;
     document.getElementById('taler-tabelle').innerHTML = jeBox.map(({ box, anzahl, jeWort, taler }) =>
       `<tr${anzahl === 0 ? ' class="leer"' : ''}><td${anzahl === 0 ? ' class="leer"' : ''}>${box === 6 ? 'Schatztruhe' : `Box ${box}`}</td>`
       + `<td${anzahl === 0 ? ' class="leer"' : ''}>${zahl(anzahl)}</td><td${anzahl === 0 ? ' class="leer"' : ''}>× ${zahl(jeWort)}</td>`
