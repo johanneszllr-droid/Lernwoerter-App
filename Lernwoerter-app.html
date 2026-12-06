@@ -221,6 +221,9 @@
 .taler-total { display: flex; align-items: baseline; gap: 8px; color: #92400e; font-size: 18px; font-weight: 800; }
 .taler-total strong { font-size: clamp(30px, 8vw, 40px); color: #b45309; }
 .taler-panel[hidden] { display: none; }
+.geldbeutel-text { flex: 1 1 200px; }
+.celebration-beutel { width: 64px; height: auto; flex: 0 0 auto; }
+#celebration-bonus:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 12px; }
 .geldbeutel-bild { flex: 0 0 auto; width: 72px; height: auto; }
 .taler-table { border-collapse: collapse; font-size: 13px; color: #78350f; }
 .taler-table th, .taler-table td { padding: 2px 8px; text-align: right; }
@@ -591,7 +594,7 @@
      <div class="celebration-balloons" data-teil="erfolg" aria-hidden="true"><span>🎈</span><span>🎈</span><span>🎈</span></div>
      <div id="celebration-muenze" data-teil="erfolg" hidden></div>
      <h2 id="celebration-title" data-teil="erfolg">Geschafft!</h2>
-     <h2 class="celebration-schritt-titel" data-teil="taler">⭐ Deine Erfahrungspunkte</h2>
+     <h2 class="celebration-schritt-titel" data-teil="taler">Deine Belohnung</h2>
      <h2 class="celebration-schritt-titel" data-teil="frage">Wie geht es weiter?</h2>
      <p id="celebration-text" data-teil="erfolg">Herzlichen Glückwunsch, du hast deine tägliche Lerneinheit absolviert</p>
      <p id="celebration-result" class="celebration-result" data-teil="erfolg" hidden></p>
@@ -684,7 +687,10 @@
     </details>
     <div class="taler-panel" id="geldbeutel-panel" role="group" aria-label="Dein Geldbeutel">
      <img class="geldbeutel-bild" src="./beutel-maeusekoenig.webp" alt="" width="72" height="71">
-     <div class="taler-total"><strong id="dublonen-total">0</strong> <span id="dublonen-wort">Dublonen</span></div>
+     <div class="geldbeutel-text">
+      <div class="taler-total"><strong id="dublonen-total">0</strong> <span id="dublonen-wort">Dublonen</span></div>
+      <p id="dublonen-hinweis" class="taler-hinweis"></p>
+     </div>
     </div>
     <div class="schaetze-bereich" id="schaetze-bereich">
      <h3>🏅 Schätze</h3>
@@ -990,7 +996,8 @@ const StorageModule = (() => {
       protokoll: {},
       expeditionen: { laufend: {}, verdient: [] },
       hoechststand: null,     // höchster je erreichter Gesamtwert (Rang), sinkt nie
-      bonus: []               // Bonus-Taler, z. B. [{ art: 'streak', datum, tage, taler }]
+      bonus: [],              // frühere Streak-Boni in Erfahrungspunkten (bis 06.12.2026), bleiben erhalten: [{ art: 'streak', datum, tage, taler }]
+      dublonen: []            // Geldbeutel, jede Buchung einzeln: [{ art: 'tagesziel' | 'streak', datum, betrag, tage? }]
     };
   }
 
@@ -3645,8 +3652,10 @@ const UIController = (() => {
     if (result.completedNow) {
       // T-020 (1): auch wenn das Tagesziel durch Herabsetzen erreicht ist
       if (box1Auffuellen().length) void saveAndRefresh();
+      const dublonen = dublonenTagesziel();
       AudioModule.playDailyGoalSuccess();
       showDailyGoalCelebration();
+      zeigeDublonenZeile([dublonen]);
     }
   }
 
@@ -4239,7 +4248,8 @@ function revealWord() {
     state.answerInProgress = true;
     try {
       const dailyProgress = DailyLearningModule.recordCard(isCorrect);
-      const streakBonus = pruefeStreakBonus();
+      const streakBonus = dublonenStreak();
+      const dublonenNeu = [dailyProgress.completedNow ? dublonenTagesziel() : null, streakBonus];
       // Taler-Stand vor der Bewertung merken (nur vor der ersten Karte des Tages)
       DailyLearningModule.merkeTalerBasis(TalerModule.berechne(state.words).gesamt);
       updateDailyGoalUI();
@@ -4283,7 +4293,7 @@ function revealWord() {
         AudioModule.playDailyGoalSuccess();
         showMuenzGewinn(ziel.insel, ziel.muenze);
         if (aufstieg) zeigeAufstiegZeile(aufstieg);
-        if (streakBonus) zeigeBonusZeile(streakBonus);
+        zeigeDublonenZeile(dublonenNeu);
         return;
       }
       if (aufstieg && !dailyProgress.completedNow) {
@@ -4296,7 +4306,7 @@ function revealWord() {
         document.getElementById('celebration-result').hidden = true;
         document.getElementById('celebration-finish-btn').hidden = true;
         document.getElementById('celebration-continue-btn').textContent = 'Weiter';
-        if (streakBonus) zeigeBonusZeile(streakBonus);
+        zeigeDublonenZeile(dublonenNeu);
         return;
       }
       // Tagesziel erreicht oder 10 Karten seit der letzten Erfolgsmeldung:
@@ -4311,12 +4321,13 @@ function revealWord() {
         AudioModule.playDailyGoalSuccess();
         showDailyGoalCelebration(meldung, dailyProgress.streak);
         if (aufstieg) zeigeAufstiegZeile(aufstieg);
-        if (streakBonus) zeigeBonusZeile(streakBonus);
+        zeigeDublonenZeile(dublonenNeu);
       } else if (streakBonus) {
         AudioModule.playDailyGoalSuccess();
         showDailyGoalCelebration('zwischenbilanz');
         document.getElementById('celebration-title').textContent = 'Streak-Bonus! 🔥';
-        document.getElementById('celebration-text').textContent = `${streakBonus.tage} Tage am Stück geübt. Dafür bekommst du ${streakBonus.taler} ⭐ extra für deinen Rang.`;
+        document.getElementById('celebration-text').textContent = `${streakBonus.tage} Tage am Stück geübt. Dafür gibt es Dublonen!`;
+        zeigeDublonenZeile(dublonenNeu);
         document.getElementById('celebration-result').hidden = true;
         document.getElementById('celebration-finish-btn').hidden = true;
         document.getElementById('celebration-continue-btn').textContent = 'Weiter';
@@ -4478,7 +4489,8 @@ function revealWord() {
       protokoll: StorageModule.getProfilDaten('protokoll') || {},
       expeditionen: StorageModule.getProfilDaten('expeditionen') || { laufend: {}, verdient: [] },
       hoechststand: StorageModule.getProfilDaten('hoechststand') ?? null,
-      bonus: StorageModule.getProfilDaten('bonus') || []
+      bonus: StorageModule.getProfilDaten('bonus') || [],
+      dublonen: StorageModule.getProfilDaten('dublonen') || []
     }, `Lernwoerter-Lernstand-${dateiName(profil?.name)}-${heuteText()}.json`);
   }
 
@@ -4704,7 +4716,8 @@ function revealWord() {
     const felder = { einstellungen, tagesfortschritt: daten.tagesfortschritt || null, protokoll: daten.protokoll && typeof daten.protokoll === 'object' ? daten.protokoll : {},
       expeditionen: ExpeditionModule.normalisiere(daten.expeditionen, daten.muenzen, daten.expedition),
       hoechststand: Number.isFinite(daten.hoechststand) ? daten.hoechststand : null,
-      bonus: Array.isArray(daten.bonus) ? daten.bonus : [] };
+      bonus: Array.isArray(daten.bonus) ? daten.bonus : [],
+      dublonen: Array.isArray(daten.dublonen) ? daten.dublonen : [] };
     if (!serverMode) felder.lernstand = lernstand; // ruhende Einträge aus der Datei bleiben erhalten
     StorageModule.setProfilDaten(felder);
     const words = StorageModule.zusammenstecken(
@@ -5056,25 +5069,42 @@ function revealWord() {
     banner.hidden = false;
   }
 
-  // Streak-Bonus (entschieden 04.12.2026): jede volle 7-Tage-Streak bringt 20 Bonus-Taler.
-  // Bonus-Taler werden gespeichert (anders als die Box-Taler) und zählen zum Gesamtwert und Rang.
-  const STREAK_BONUS_TAGE = 7;
-  const STREAK_BONUS_TALER = 20;
+  // Frühere Streak-Boni in Erfahrungspunkten: kommen nicht mehr dazu, zählen aber weiter zu Gesamtwert und Rang
   const bonusTaler = () => (StorageModule.getProfilDaten('bonus') || []).reduce((s, b) => s + (Number(b.taler) || 0), 0);
-  function pruefeStreakBonus() {
+
+  // Dublonen verdienen (T-036): fürs Dranbleiben, nicht für die Menge. Je Grund höchstens einmal am Tag.
+  const DUBLONEN_TAGESZIEL = 10;
+  const DUBLONEN_STREAK = 20;
+  const STREAK_BONUS_TAGE = 7;
+  const dublonenListe = () => { const d = StorageModule.getProfilDaten('dublonen'); return Array.isArray(d) ? d : []; };
+  const dublonenStand = () => dublonenListe().reduce((s, b) => s + (Number(b.betrag) || 0), 0);
+  // Gibt die Buchung zurück oder null, wenn es sie heute schon gab
+  function dublonenGutschreiben(art, betrag, extra = {}) {
+    if (serverMode) return null;
+    const heute = DailyLearningModule.getLocalDate();
+    const liste = dublonenListe();
+    if (liste.some(b => b.art === art && b.datum === heute)) return null;
+    const buchung = { art, datum: heute, betrag, ...extra };
+    if (!StorageModule.setProfilDaten({ dublonen: [...liste, buchung] })) alert('Die Dublonen konnten nicht gespeichert werden.');
+    return buchung;
+  }
+  const dublonenTagesziel = () => dublonenGutschreiben('tagesziel', DUBLONEN_TAGESZIEL);
+  function dublonenStreak() {
     if (serverMode) return null;
     const { aktuell } = DailyLearningModule.getStreak();
     if (!aktuell || aktuell % STREAK_BONUS_TAGE !== 0) return null;
+    // Am Tag der Umstellung nicht doppelt: heute schon als Erfahrungspunkte ausgezahlt
     const heute = DailyLearningModule.getLocalDate();
-    const liste = StorageModule.getProfilDaten('bonus') || [];
-    if (liste.some(b => b.art === 'streak' && b.datum === heute)) return null;
-    const eintrag = { art: 'streak', datum: heute, tage: aktuell, taler: STREAK_BONUS_TALER };
-    StorageModule.setProfilDaten({ bonus: [...liste, eintrag] });
-    return eintrag;
+    if ((StorageModule.getProfilDaten('bonus') || []).some(b => b.art === 'streak' && b.datum === heute)) return null;
+    return dublonenGutschreiben('streak', DUBLONEN_STREAK, { tage: aktuell });
   }
-  function zeigeBonusZeile(b) {
+  // Zeile in der Erfolgsmeldung: was gerade dazugekommen ist und was jetzt im Beutel liegt
+  function zeigeDublonenZeile(buchungen) {
+    const neu = buchungen.filter(Boolean);
+    if (!neu.length) return;
+    const gruende = neu.map(b => b.art === 'streak' ? `+${b.betrag} Dublonen für ${b.tage} Tage am Stück 🔥` : `+${b.betrag} Dublonen für dein Tagesziel`);
     const zeile = document.getElementById('celebration-bonus');
-    zeile.textContent = `🔥 ${b.tage} Tage am Stück! Streak-Bonus: +${b.taler} ⭐`;
+    zeile.innerHTML = `<img class="celebration-beutel" src="./beutel-maeusekoenig.webp" alt=""><span>${gruende.join('<br>')}<br>Im Beutel: ${dublonenStand().toLocaleString('de-DE')}</span>`;
     zeile.hidden = false;
   }
 
@@ -5108,14 +5138,15 @@ function revealWord() {
     panel.innerHTML = `<div class="rang-kopf"><span class="rang-emoji" aria-hidden="true">${rang.emoji}</span>
       <div><p class="rang-name">${rang.name}</p><p class="rang-sub">${naechster ? `Nächster Rang: ${naechster.emoji} ${naechster.name}` : 'Höchster Rang erreicht!'}</p></div></div>
       <div class="rang-balken" role="progressbar" aria-label="Fortschritt bis zum nächsten Rang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${prozent}" style="--rang:${prozent}%"><i></i><span>${naechster ? `${zahl(hoechst)} / ${zahl(naechster.ab)} ⭐` : `${zahl(hoechst)} ⭐`}</span></div>
-      <p class="rang-hinweis">${naechster ? `Noch ${zahl(fehlt)} ⭐ bis zum ${naechster.name}. ` : ''}Erfahrungspunkte (⭐) bekommst du für Wörter in deinen Boxen, für Münzen und alle 7 Tage am Stück als Streak-Bonus. Dein Rang geht nie verloren.</p>`;
+      <p class="rang-hinweis">${naechster ? `Noch ${zahl(fehlt)} ⭐ bis zum ${naechster.name}. ` : ''}Erfahrungspunkte (⭐) bekommst du für Wörter in deinen Boxen und für Münzen. Dein Rang geht nie verloren.</p>`;
   }
 
   // Geldbeutel (F-29): Dublonen zum Ausgeben, getrennt von den Erfahrungspunkten.
-  // Bisher nur die Anzeige; Verdienen und Ausgeben kommen mit den Seekarten (V-29).
+  // Ausgeben kommt mit den Seekarten (V-29).
   function renderGeldbeutel() {
     document.getElementById('geldbeutel-panel').hidden = serverMode;
-    const dublonen = Number(StorageModule.getProfilDaten('dublonen')) || 0;
+    const dublonen = dublonenStand();
+    document.getElementById('dublonen-hinweis').textContent = `${DUBLONEN_TAGESZIEL} Dublonen gibt es, wenn du dein Tagesziel schaffst, und ${DUBLONEN_STREAK} für je ${STREAK_BONUS_TAGE} Tage am Stück.`;
     document.getElementById('dublonen-total').textContent = dublonen.toLocaleString('de-DE');
     document.getElementById('dublonen-wort').textContent = dublonen === 1 ? 'Dublone' : 'Dublonen';
   }
@@ -5142,7 +5173,7 @@ function revealWord() {
       + `<td${anzahl === 0 ? ' class="leer"' : ''}>${zahl(anzahl)}</td><td${anzahl === 0 ? ' class="leer"' : ''}>× ${zahl(jeWort)}</td>`
       + `<td${anzahl === 0 ? ' class="leer"' : ''}><strong>${zahl(taler)}</strong></td></tr>`
     ).join('') + (muenzWert ? `<tr><td>Münzen</td><td>${zahl(ladeExpeditionen().verdient.length)}</td><td></td><td><strong>${zahl(muenzWert)}</strong></td></tr>` : '')
-      + (bonus ? `<tr><td>Streak-Bonus</td><td>${zahl((StorageModule.getProfilDaten('bonus') || []).length)}</td><td></td><td><strong>${zahl(bonus)}</strong></td></tr>` : '');
+      + (bonus ? `<tr><td>Streak-Bonus (früher)</td><td>${zahl((StorageModule.getProfilDaten('bonus') || []).length)}</td><td></td><td><strong>${zahl(bonus)}</strong></td></tr>` : '');
   }
 
   // Zeigt alle Wörter aus Box 6 (Schatztruhe), alphabetisch ohne Artikel
