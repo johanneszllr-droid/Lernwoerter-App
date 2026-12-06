@@ -100,7 +100,7 @@ Steht auf der Karte *„Alles gelernt (keine fällig)“*, hat Ihr Kind für heu
 - Jede beantwortete Karte zählt – egal ob richtig oder falsch.
 - Ist das Tagesziel erreicht, erscheint eine **Erfolgsmeldung mit Ballons und Konfetti**. Die App liest dann nichts mehr vor. Ihr Kind klickt sich mit **Weiter** durch bis zu vier Schritte:
   1. **Geschafft!** – mit Streak und dem Ergebnis des Tages.
-  2. **Deine Erfahrungspunkte** – neuer Stand, ggf. Streak-Bonus und Rang-Aufstieg.
+  2. **Deine Belohnung** – neuer Stand der Erfahrungspunkte (⭐), verdiente Dublonen und ggf. Rang-Aufstieg.
   3. **Neu entdeckt** – eine kleine Karte mit den Wörtern, die seit der letzten Meldung neu in Box 1 gekommen sind. Ohne neue Wörter entfällt dieser Schritt.
   4. **Wie geht es weiter?**
      - **Weiterlernen** – die Meldung verschwindet und die nächste Karte wird vorgelesen.
@@ -202,7 +202,15 @@ Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch s
 
 Beispiel: 10 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 10 + 10 + 300 = 320 Erfahrungspunkte. Wörter im Wörterspeicher bringen noch nichts. Der Stand wird jedes Mal aus den aktuellen Boxen berechnet: Steigt ein Wort auf, ist es mehr wert; fällt es nach einem Fehler zurück, sinkt der Stand wieder. Die Schwierigkeit eines Worts spielt für die Erfahrungspunkte keine Rolle. Jedes Profil hat seinen eigenen Stand der Erfahrungspunkte.
 
-**Geldbeutel:** Unter dem Rang liegt der Beutel mit den **Dublonen**. Das ist Geld zum Ausgeben und zählt nicht für den Rang. Zurzeit steht er bei 0: Verdienen und Ausgeben kommen in einer späteren Version.
+**Geldbeutel:** Unter dem Rang liegt der Beutel mit den **Dublonen**. Das ist Geld zum Ausgeben und zählt nicht für den Rang. Dublonen gibt es fürs Dranbleiben, nicht für die Menge:
+
+| Wofür | Dublonen |
+|---|---|
+| Tagesziel erreicht (höchstens einmal am Tag) | 10 |
+| je 7 Tage am Stück geübt (Streak) | 20 |
+| Aufstieg in einen neuen Rang (einmalig je Rang) | 25 |
+
+Fehler kosten keine Dublonen. Ausgeben kann Ihr Kind sie in einer späteren Version. Den Streak-Bonus gab es früher in Erfahrungspunkten; bereits verdiente bleiben erhalten.
 
 Bei jeder **Erfolgsmeldung** (Tagesziel, Zwischenbilanz, Streak) sieht Ihr Kind, wie sich der Stand seit der letzten Erfolgsmeldung verändert hat – bei der ersten Meldung des Tages seit Tagesbeginn: „+32 ⭐! Jetzt hast du 117 ⭐.“ Sind Wörter zurückgefallen, steht dort freundlich „6 ⭐ weniger (jetzt 111 ⭐). Übe die Wörter weiter, dann kommen sie zurück!“
 
