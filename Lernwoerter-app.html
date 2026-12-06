@@ -666,7 +666,7 @@
     <details class="taler-details">
      <summary>So wird gerechnet</summary>
      <table class="taler-table">
-      <thead><tr><th scope="col">Box</th><th scope="col">Wörter</th><th scope="col">je Wort</th><th scope="col">Punkte</th></tr></thead>
+      <thead><tr><th scope="col">Box</th><th scope="col">Wörter</th><th scope="col">je Wort</th><th scope="col"><span role="img" aria-label="Erfahrungspunkte">⭐</span></th></tr></thead>
       <tbody id="taler-tabelle"></tbody>
      </table>
      <p class="taler-hinweis">Steigt ein Wort in eine höhere Box, ist es mehr wert. Fällt es zurück, sinkt der Wert wieder.</p>
@@ -3251,10 +3251,10 @@ const UIController = (() => {
     const zahl = n => n.toLocaleString('de-DE');
     const talerZeile = document.getElementById('celebration-taler');
     talerZeile.textContent = talerPlus > 0
-      ? `⭐ +${zahl(talerPlus)} Erfahrungspunkte! Jetzt hast du ${zahl(talerJetzt)}.`
+      ? `+${zahl(talerPlus)} ⭐! Jetzt hast du ${zahl(talerJetzt)} ⭐.`
       : talerPlus < 0
-        ? `⭐ ${zahl(-talerPlus)} Erfahrungspunkte weniger (jetzt ${zahl(talerJetzt)}). Übe die Wörter weiter, dann kommen sie zurück!`
-        : `⭐ Du hast ${zahl(talerJetzt)} Erfahrungspunkte.`;
+        ? `${zahl(-talerPlus)} ⭐ weniger (jetzt ${zahl(talerJetzt)} ⭐). Übe die Wörter weiter, dann kommen sie zurück!`
+        : `Du hast ${zahl(talerJetzt)} ⭐.`;
     talerZeile.classList.toggle('weniger', talerPlus < 0);
     talerZeile.hidden = false;
     // Zusatzzeile: Streak-Ereignis (wenn es mit dem Tagesziel zusammenfällt), sonst der laufende Streak
@@ -3322,7 +3322,7 @@ const UIController = (() => {
     muenzBild.innerHTML = MuenzModule.svg(insel, muenze.key, 140);
     muenzBild.hidden = false;
     document.getElementById('celebration-title').textContent = `${muenze.name}-Münze erobert!`;
-    document.getElementById('celebration-text').textContent = `Deine Expedition zur ${insel}-Insel ist geschafft. Die Münze liegt jetzt in deiner Schatztruhe und ist ${muenze.wert} Erfahrungspunkte wert.`;
+    document.getElementById('celebration-text').textContent = `Deine Expedition zur ${insel}-Insel ist geschafft. Die Münze liegt jetzt in deiner Schatztruhe und ist ${muenze.wert} ⭐ wert.`;
     document.getElementById('celebration-result').hidden = true;
     document.getElementById('celebration-finish-btn').hidden = true;
     document.getElementById('celebration-continue-btn').textContent = 'Weiter';
@@ -4117,7 +4117,7 @@ function revealWord() {
         AudioModule.playDailyGoalSuccess();
         showDailyGoalCelebration('zwischenbilanz');
         document.getElementById('celebration-title').textContent = `Aufstieg! ${aufstieg.emoji}`;
-        document.getElementById('celebration-text').textContent = `Du bist jetzt ${aufstieg.name}! Sammle weiter Erfahrungspunkte für den nächsten Rang.`;
+        document.getElementById('celebration-text').textContent = `Du bist jetzt ${aufstieg.name}! Sammle weiter ⭐ für den nächsten Rang.`;
         document.getElementById('celebration-result').hidden = true;
         document.getElementById('celebration-finish-btn').hidden = true;
         document.getElementById('celebration-continue-btn').textContent = 'Weiter';
@@ -4141,7 +4141,7 @@ function revealWord() {
         AudioModule.playDailyGoalSuccess();
         showDailyGoalCelebration('zwischenbilanz');
         document.getElementById('celebration-title').textContent = 'Streak-Bonus! 🔥';
-        document.getElementById('celebration-text').textContent = `${streakBonus.tage} Tage am Stück geübt. Dafür bekommst du ${streakBonus.taler} Bonus-Erfahrungspunkte für deinen Rang.`;
+        document.getElementById('celebration-text').textContent = `${streakBonus.tage} Tage am Stück geübt. Dafür bekommst du ${streakBonus.taler} ⭐ extra für deinen Rang.`;
         document.getElementById('celebration-result').hidden = true;
         document.getElementById('celebration-finish-btn').hidden = true;
         document.getElementById('celebration-continue-btn').textContent = 'Weiter';
@@ -4872,7 +4872,7 @@ function revealWord() {
   }
   function zeigeBonusZeile(b) {
     const zeile = document.getElementById('celebration-bonus');
-    zeile.textContent = `🔥 ${b.tage} Tage am Stück! Streak-Bonus: +${b.taler} Erfahrungspunkte`;
+    zeile.textContent = `🔥 ${b.tage} Tage am Stück! Streak-Bonus: +${b.taler} ⭐`;
     zeile.hidden = false;
   }
 
@@ -4905,8 +4905,8 @@ function revealWord() {
     panel.hidden = false;
     panel.innerHTML = `<div class="rang-kopf"><span class="rang-emoji" aria-hidden="true">${rang.emoji}</span>
       <div><p class="rang-name">${rang.name}</p><p class="rang-sub">${naechster ? `Nächster Rang: ${naechster.emoji} ${naechster.name}` : 'Höchster Rang erreicht!'}</p></div></div>
-      <div class="rang-balken" role="progressbar" aria-label="Fortschritt bis zum nächsten Rang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${prozent}" style="--rang:${prozent}%"><i></i><span>${naechster ? `${zahl(hoechst)} / ${zahl(naechster.ab)} EP` : `${zahl(hoechst)} EP`}</span></div>
-      <p class="rang-hinweis">${naechster ? `Noch ${zahl(fehlt)} Erfahrungspunkte bis zum ${naechster.name}. ` : ''}Erfahrungspunkte bekommst du für Wörter in deinen Boxen, für Münzen und alle 7 Tage am Stück als Streak-Bonus. Dein Rang geht nie verloren.</p>`;
+      <div class="rang-balken" role="progressbar" aria-label="Fortschritt bis zum nächsten Rang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${prozent}" style="--rang:${prozent}%"><i></i><span>${naechster ? `${zahl(hoechst)} / ${zahl(naechster.ab)} ⭐` : `${zahl(hoechst)} ⭐`}</span></div>
+      <p class="rang-hinweis">${naechster ? `Noch ${zahl(fehlt)} ⭐ bis zum ${naechster.name}. ` : ''}Erfahrungspunkte (⭐) bekommst du für Wörter in deinen Boxen, für Münzen und alle 7 Tage am Stück als Streak-Bonus. Dein Rang geht nie verloren.</p>`;
   }
 
   // Geldbeutel (F-29): Dublonen zum Ausgeben, getrennt von den Erfahrungspunkten.
@@ -4930,7 +4930,7 @@ function revealWord() {
     const verdient = serverMode ? [] : ladeExpeditionen().verdient;
     document.getElementById('muenz-liste').innerHTML = verdient.map(v => {
       const m = ExpeditionModule.muenzeInfo(v.muenze);
-      return m ? `<li title="${m.wert} Erfahrungspunkte wert"><span class="muenz-bild" aria-hidden="true">${MuenzModule.svg(v.insel, m.key, 110)}</span>`
+      return m ? `<li title="${m.wert} ⭐ wert"><span class="muenz-bild" aria-hidden="true">${MuenzModule.svg(v.insel, m.key, 110)}</span>`
         + `<span class="muenz-name">${m.name}</span><span class="muenz-insel">${escapeHtml(v.insel)}-Insel</span></li>` : '';
     }).join('');
     document.getElementById('muenz-leer').hidden = verdient.length > 0;

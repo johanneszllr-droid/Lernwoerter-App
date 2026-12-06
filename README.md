@@ -192,7 +192,7 @@ Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch s
 
 **Schätze:** Die eroberten Münzen erscheinen als gezeichnete Münzen mit dem Bild der Insel.
 
-**Erfahrungspunkte:** Der Balken beim Rang zeigt den höchsten je erreichten Stand. Wie sich die Punkte aktuell zusammensetzen, zeigt darunter ein Klick auf *So wird gerechnet*. Jedes Wort ist je nach Box so viele Erfahrungspunkte wert:
+**Erfahrungspunkte (⭐):** In der App stehen sie als Stern, z. B. „10 / 100 ⭐“. Der Balken beim Rang zeigt den höchsten je erreichten Stand. Wie sich die Punkte aktuell zusammensetzen, zeigt darunter ein Klick auf *So wird gerechnet*. Jedes Wort ist je nach Box so viele Erfahrungspunkte wert:
 
 | Box 1 | Box 2 | Box 3 | Box 4 | Box 5 | Schatztruhe |
 |---|---|---|---|---|---|
@@ -202,7 +202,7 @@ Beispiel: 10 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 10 + 10 + 3
 
 **Geldbeutel:** Unter dem Rang liegt der Beutel mit den **Dublonen**. Das ist Geld zum Ausgeben und zählt nicht für den Rang. Zurzeit steht er bei 0: Verdienen und Ausgeben kommen in einer späteren Version.
 
-Bei jeder **Erfolgsmeldung** (Tagesziel, Zwischenbilanz, Streak) sieht Ihr Kind, wie sich der Stand seit der letzten Erfolgsmeldung verändert hat – bei der ersten Meldung des Tages seit Tagesbeginn: „⭐ +32 Erfahrungspunkte! Jetzt hast du 117.“ Sind Wörter zurückgefallen, steht dort freundlich „⭐ 6 Erfahrungspunkte weniger (jetzt 111). Übe die Wörter weiter, dann kommen sie zurück!“
+Bei jeder **Erfolgsmeldung** (Tagesziel, Zwischenbilanz, Streak) sieht Ihr Kind, wie sich der Stand seit der letzten Erfolgsmeldung verändert hat – bei der ersten Meldung des Tages seit Tagesbeginn: „+32 ⭐! Jetzt hast du 117 ⭐.“ Sind Wörter zurückgefallen, steht dort freundlich „6 ⭐ weniger (jetzt 111 ⭐). Übe die Wörter weiter, dann kommen sie zurück!“
 
 ---
 
