@@ -255,6 +255,17 @@
 .schatzkarte-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 14px; }
 .schatzkarte-liste li { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px dashed rgba(122,90,44,.35); font-size: 17px; }
 .hafen-emoji { flex: 0 0 auto; width: 1.6em; font-size: 1.25rem; line-height: 1; text-align: center; background: none; border: 0; }
+.karte-oeffnen { display: block; width: 100%; min-height: 52px; margin: 16px 0 0; border: 2px solid #b98f4a; background: #f6e6bf; color: #5b3a12; font-size: 18px; font-weight: 800; }
+.karte-dialog { box-sizing: border-box; width: min(1000px, calc(100vw - 16px)); max-width: none; max-height: calc(100dvh - 16px); padding: 14px; border: 3px solid #b98f4a; border-radius: 18px; background: #fbf1d8; color: #4a3417; }
+.karte-dialog::backdrop { background: rgba(15,23,42,.6); }
+.karte-kopf { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin: 0 0 10px; }
+.karte-kopf h2 { margin: 0 0 2px; font-size: 20px; color: #5b3a12; }
+.karte-kopf p { margin: 0; font-size: 14px; }
+.karte-schliessen { width: 44px; min-width: 44px; height: 44px; padding: 0; background: #ead09a; color: #5b3a12; font-size: 18px; }
+.karte-flaeche { overflow-x: auto; border-radius: 12px; }
+.karte-flaeche svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.karte-insel-name { font: 800 15px system-ui, sans-serif; fill: #3b2a14; paint-order: stroke; stroke: #f8ecd0; stroke-width: 4px; }
+.karte-insel-emoji { font-size: 30px; }
 .schatzkarte-leer { margin: 0; font-style: italic; }
 .schaetze-bereich { margin: 14px 0 18px; }
 .schaetze-bereich h3 { margin: 0; font-size: 17px; }
@@ -761,6 +772,14 @@
    </article>
   </section>
  </div>
+
+ <dialog id="karte-dialog" class="karte-dialog" aria-labelledby="karte-titel">
+  <div class="karte-kopf">
+   <div><h2 id="karte-titel">🗺️ Schatzkarte</h2><p id="karte-text"></p></div>
+   <form method="dialog"><button class="btn karte-schliessen" aria-label="Schatzkarte schließen">✕</button></form>
+  </div>
+  <div id="karte-flaeche" class="karte-flaeche" tabindex="0" role="group" aria-label="Karte, seitlich verschiebbar"></div>
+ </dialog>
 
  <div id="profile-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
   <div class="modal-box">
@@ -2815,6 +2834,162 @@ const DailyLearningModule = (() => {
   return { load, getStatus, setGoal, recordCard, getLocalDate, getStreak, merkeTalerBasis, talerAbrechnen };
 })();
 
+// ============================================================================
+// MODUL: SCHATZKARTE (Inselkarte im Hafen, nur Anzeige)
+// Entdeckte Inseln sind farbig und durch die Route verbunden, der Rest liegt ohne Namen im Nebel.
+// ============================================================================
+const SchatzkarteModule = (() => {
+  const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  // Inseln wie im MuenzModule (THEMEN): Name + Symbol, feste Plätze auf der Karte
+  const NAMEN = [
+    ['Tiere','🦊'], ['Winter','❄️'], ['Fußball','⚽'], ['Wald','🌲'], ['Natur','🌼'], ['Essen&Trinken','🍎'],
+    ['Sport','🏃'], ['Sommer','☀️'], ['Frühling','🌷'], ['Herbst','🍂'], ['Urlaub','🏖️'], ['Eishockey','🏒'],
+    ['Fremdwörter','💬'], ['Autos','🚗'], ['Technik','⚙️'], ['Weltall','🚀'], ['Halloween','🎃'], ['Wüste','🌵'],
+    ['Fasching','🎭'], ['Länder','🌍']
+  ];
+  // Münzleiter wie im ExpeditionModule (Farben wie .muenze-*)
+  const MATERIAL = [
+    { name: 'Bronze', dunkel: '#7c4a1e',  farbe: '#cd7f32', hell: '#f1c193' },
+    { name: 'Silber', dunkel: '#64748b',  farbe: '#94a3b8', hell: '#eef2f7' },
+    { name: 'Gold', dunkel: '#a16207',    farbe: '#eab308', hell: '#fff1a8' },
+    { name: 'Diamant', dunkel: '#0369a1', farbe: '#38bdf8', hell: '#e0f7ff' },
+    { name: 'Atomic', dunkel: '#15803d',  farbe: '#22c55e', hell: '#d9ffb3' }
+  ];
+  // Hafen in der Mitte; Inseln in zwei Ringen drumherum (innen die ersten 7, außen der Rest)
+  const HAFEN = [480, 310];
+  const plaetze = liste => liste.map(([name, emoji], i) => {
+    const innen = i < 7, n = innen ? 7 : liste.length - 7, k = innen ? i : i - 7;
+    const w = (k / n) * Math.PI * 2 + (innen ? 0.35 : 0.1);
+    const rx = innen ? 215 : 400, ry = innen ? 140 : 235;
+    return [name, emoji, Math.round(HAFEN[0] + Math.cos(w) * rx), Math.round(HAFEN[1] + Math.sin(w) * ry)];
+  });
+
+  // Kleiner Zufallsgenerator mit festem Startwert: jede Insel sieht immer gleich aus
+  function zufall(seed) { let s = seed; return () => (s = (s * 16807) % 2147483647) / 2147483647; }
+  function seedVon(text) { let h = 7; for (const c of text) h = (h * 31 + c.codePointAt(0)) % 2147483647; return h || 1; }
+
+  // Unregelmäßiger Inselumriss als weiche Kurve
+  function umriss(cx, cy, r, seed, faktor = 1) {
+    const rnd = zufall(seed), n = 9, pkt = [];
+    for (let i = 0; i < n; i++) {
+      const w = (i / n) * Math.PI * 2, rr = r * faktor * (0.75 + rnd() * 0.45);
+      pkt.push([cx + Math.cos(w) * rr * 1.25, cy + Math.sin(w) * rr * 0.85]);
+    }
+    let d = '';
+    for (let i = 0; i < n; i++) {
+      const a = pkt[i], b = pkt[(i + 1) % n], m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+      d += (i === 0 ? `M${((pkt[n-1][0]+a[0])/2).toFixed(1)},${((pkt[n-1][1]+a[1])/2).toFixed(1)} ` : '') + `Q${a[0].toFixed(1)},${a[1].toFixed(1)} ${m[0].toFixed(1)},${m[1].toFixed(1)} `;
+    }
+    return d + 'Z';
+  }
+
+  // stand: entdeckte Inseln in der Reihenfolge der Entdeckung, [{ insel, stufe }] (stufe 0 = noch keine Münze, 1–5 = höchste Münze)
+  function svg(stand) {
+    const bekannt = new Set(NAMEN.map(([name]) => name));
+    const inseln = plaetze([...NAMEN, ...stand.filter(e => !bekannt.has(e.insel)).map(e => [e.insel, '🏝️'])]);
+    const entdeckt = stand.map(e => inseln.find(([name]) => name === e.insel));
+    const namen = new Set(stand.map(e => e.insel));
+    const nebel = inseln.filter(([name]) => !namen.has(name));
+    const bewegt = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let s = `
+    <defs>
+      <radialGradient id="karte-pergament" cx="50%" cy="45%" r="75%">
+        <stop offset="0" stop-color="#fbf1d8"/><stop offset=".7" stop-color="#f0dcae"/><stop offset="1" stop-color="#c9a466"/>
+      </radialGradient>
+      <radialGradient id="karte-meer" cx="50%" cy="50%" r="70%">
+        <stop offset="0" stop-color="#bfe3e8" stop-opacity=".75"/><stop offset="1" stop-color="#8cc5cf" stop-opacity=".55"/>
+      </radialGradient>
+      <filter id="karte-nebel" x="-40%" y="-40%" width="180%" height="180%">
+        <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="t"/>
+        <feDisplacementMap in="SourceGraphic" in2="t" scale="26"/>
+        <feGaussianBlur stdDeviation="7"/>
+      </filter>
+      <filter id="karte-weich"><feGaussianBlur stdDeviation="2.2"/></filter>
+      ${MATERIAL.map((m, k) => `<radialGradient id="karte-mat${k + 1}" cx="40%" cy="35%" r="75%">
+        <stop offset="0" stop-color="${m.hell}"/><stop offset=".55" stop-color="${m.farbe}"/><stop offset="1" stop-color="${m.dunkel}"/></radialGradient>`).join('')}
+      <linearGradient id="karte-glanz" x1="0" y1="0" x2="1" y2="1" gradientUnits="objectBoundingBox">
+        <stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/>
+        ${bewegt ? '<animateTransform attributeName="gradientTransform" type="translate" values="-1 -1; 1 1" dur="3.2s" repeatCount="indefinite"/>' : ''}
+      </linearGradient>
+      <pattern id="karte-wellen" width="60" height="26" patternUnits="userSpaceOnUse">
+        <path d="M4 14 q8 -7 16 0 t16 0" fill="none" stroke="#6aa9b5" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
+      </pattern>
+    </defs>
+    <rect width="960" height="620" fill="url(#karte-pergament)"/>
+    <rect x="22" y="22" width="916" height="576" rx="14" fill="url(#karte-meer)"/>
+    <rect x="22" y="22" width="916" height="576" rx="14" fill="url(#karte-wellen)"/>
+    <rect x="14" y="14" width="932" height="592" rx="18" fill="none" stroke="#8a6232" stroke-width="3" stroke-dasharray="2 6" opacity=".6"/>
+  `;
+
+    // Kompassrose oben links
+    s += `<g transform="translate(62 62)" opacity=".75">
+      <circle r="26" fill="#f8ecd0" stroke="#8a6232" stroke-width="2"/>
+      <path d="M0 -24 L5 0 L0 24 L-5 0 Z" fill="#8a3b1e"/><path d="M-24 0 L0 -5 L24 0 L0 5 Z" fill="#8a6232"/>
+      <text y="-30" text-anchor="middle" font-size="13" font-weight="800" fill="#5b3a16">N</text></g>`;
+
+    // Nebelschwaden um die unentdeckten Inseln
+    const rn = zufall(99);
+    let wolken = '';
+    for (const [, , x, y] of nebel) {
+      for (let i = 0; i < 3; i++) wolken += `<ellipse cx="${x + (rn() - .5) * 100}" cy="${y + (rn() - .5) * 60}" rx="${45 + rn() * 35}" ry="${22 + rn() * 16}" fill="#f4f6f8" opacity="${.35 + rn() * .25}"/>`;
+    }
+    s += `<g filter="url(#karte-nebel)">${wolken}</g>`;
+    // Nebel-Inseln: grauer, verschwommener Umriss mit „?“, kein Name
+    for (const [name, , x, y] of nebel) {
+      s += `<path d="${umriss(x, y, 38, seedVon(name))}" fill="#a7b1ba" opacity=".7" filter="url(#karte-weich)"/>
+        <text x="${x}" y="${y + 10}" text-anchor="middle" font-size="28" font-weight="800" fill="#ffffff" opacity=".85">?</text>`;
+    }
+
+    // Route: gestrichelt vom Hafen über alle entdeckten Inseln (in Entdeckungs-Reihenfolge)
+    if (entdeckt.length) {
+      const punkte = [HAFEN, ...entdeckt.map(i => [i[2], i[3] + 30])];
+      let d = `M${punkte[0][0]},${punkte[0][1]}`;
+      for (let i = 1; i < punkte.length; i++) {
+        const [ax, ay] = punkte[i - 1], [bx, by] = punkte[i];
+        const mx = (ax + bx) / 2 + (by - ay) * 0.25, my = (ay + by) / 2 - (bx - ax) * 0.25;
+        d += ` Q${mx.toFixed(0)},${my.toFixed(0)} ${bx},${by}`;
+      }
+      s += `<path d="${d}" fill="none" stroke="#a3361f" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round"/>`;
+    }
+
+    // Entdeckte Inseln: Sandrand, grüne Mitte, Symbol, Name
+    entdeckt.forEach(([name, emoji, x, y], i) => {
+      const seed = seedVon(name);
+      const stufe = stand[i].stufe;            // höchste eroberte Münze (0 = keine)
+      const m = stufe ? MATERIAL[stufe - 1] : null;
+      const aussen = umriss(x, y, 42, seed), innen = umriss(x, y - 2, 42, seed, .72);
+      // Schimmer rund um die Insel in der Münzfarbe (Atomic pulsiert)
+      if (m) s += `<path d="${umriss(x, y, 42, seed, 1.15)}" fill="${m.farbe}" opacity=".45" filter="url(#karte-weich)">${stufe === 5 && bewegt ? '<animate attributeName="opacity" values=".25;.7;.25" dur="1.8s" repeatCount="indefinite"/>' : ''}</path>`;
+      s += `<path d="${umriss(x, y + 3, 44, seed)}" fill="#3f8f9e" opacity=".25"/>`;
+      s += m
+        ? `<path d="${aussen}" fill="url(#karte-mat${stufe})" stroke="${m.dunkel}" stroke-width="2"/>
+           <path d="${innen}" fill="${m.hell}" opacity=".35"/>
+           <path d="${aussen}" fill="url(#karte-glanz)"/>`
+        : `<path d="${aussen}" fill="#e9cf8f" stroke="#b98f4a" stroke-width="2"/>
+           <path d="${innen}" fill="#7fb769"/>`;
+      s += `<text x="${x}" y="${y + 10}" text-anchor="middle" class="karte-insel-emoji">${emoji}</text>
+        <text x="${x}" y="${y + 52}" text-anchor="middle" class="karte-insel-name">${esc(name.replace('&', ' & '))}</text>`;
+    });
+
+    // Hafen
+    s += `<g transform="translate(${HAFEN[0]} ${HAFEN[1]})">
+      <path d="${umriss(0, 0, 34, 5)}" fill="#e9cf8f" stroke="#b98f4a" stroke-width="2"/>
+      <text y="11" text-anchor="middle" font-size="30">⚓</text>
+      <text y="-30" text-anchor="middle" class="karte-insel-name">Hafen</text></g>`;
+
+    // Schiff an der zuletzt entdeckten Insel (sonst im Hafen)
+    const ziel = entdeckt.length ? [entdeckt.at(-1)[2] + 52, entdeckt.at(-1)[3] + 22] : [HAFEN[0] + 48, HAFEN[1] - 8];
+    s += `<g transform="translate(${ziel[0]} ${ziel[1]})">
+      <ellipse cx="0" cy="16" rx="22" ry="5" fill="#2f6f7b" opacity=".35"/>
+      <text text-anchor="middle" font-size="40" y="14">⛵</text></g>`;
+
+    s += `<g transform="translate(40 575)">${MATERIAL.map((mat, k) => `<circle cx="${k * 92}" cy="0" r="7" fill="${mat.farbe}" stroke="#5b3a16" stroke-width="1.3"/><text x="${k * 92 + 12}" y="5" font-size="13" font-weight="700" fill="#5b3a16">${mat.name}</text>`).join('')}</g>`;
+    return `<svg viewBox="0 0 960 620" role="img" aria-label="Schatzkarte: ${entdeckt.length} von ${inseln.length} Inseln entdeckt">${s}</svg>`;
+  }
+
+  return { svg };
+})();
+
 const UIController = (() => {
   // Gekapselter State
   const state = {
@@ -4700,6 +4875,32 @@ function revealWord() {
     return `<span class="hafen-emoji" aria-hidden="true">${emoji}</span><span class="hafen-wort">${escapeHtml(word.stammdaten.wort)}</span>`;
   }
 
+  // Schatzkarte: entdeckt = Münze erobert oder Expedition begonnen, sortiert nach dem ersten Datum
+  function entdeckteInseln() {
+    const daten = ladeExpeditionen();
+    const inseln = new Map();
+    const merke = (insel, datum, stufe) => {
+      const alt = inseln.get(insel) || { insel, datum: datum || '', stufe: 0 };
+      if (datum && (!alt.datum || datum < alt.datum)) alt.datum = datum;
+      alt.stufe = Math.max(alt.stufe, stufe);
+      inseln.set(insel, alt);
+    };
+    daten.verdient.forEach(v => merke(v.insel, v.datum, ExpeditionModule.LEITER.findIndex(m => m.key === v.muenze) + 1));
+    Object.entries(daten.laufend).forEach(([insel, exp]) => merke(insel, exp?.start, 0));
+    return [...inseln.values()].sort((a, b) => a.datum.localeCompare(b.datum));
+  }
+  function schatzkarteOeffnen() {
+    const stand = entdeckteInseln();
+    document.getElementById('karte-text').textContent = stand.length
+      ? `Du hast schon ${stand.length === 1 ? 'eine Insel' : `${stand.length} Inseln`} entdeckt. Die anderen liegen noch im Nebel.`
+      : 'Dein Schiff liegt im Hafen. Alle Inseln liegen noch im Nebel.';
+    const flaeche = document.getElementById('karte-flaeche');
+    flaeche.innerHTML = SchatzkarteModule.svg(stand);
+    document.getElementById('karte-dialog').showModal();
+    // Auf dem Handy ist die Karte breiter als der Bildschirm: mit dem Hafen in der Mitte beginnen
+    flaeche.scrollLeft = (flaeche.scrollWidth - flaeche.clientWidth) / 2;
+  }
+
   function renderHafen() {
     const box = w => w.userdaten?.box ?? 0;
     const sortiereAlpha = (a, b) => WortIdModule.ohneArtikel(a.stammdaten.wort).localeCompare(WortIdModule.ohneArtikel(b.stammdaten.wort), 'de');
@@ -4716,6 +4917,7 @@ function revealWord() {
           : '<p class="schatzkarte-leer">Noch leer. Beim Entdecken kommen gleich neue Wörter dazu.</p>'}
       </div>
     </section>`);
+    if (!serverMode) teile.push('<button type="button" class="btn karte-oeffnen" onclick="UIController.schatzkarteOeffnen()">🗺️ Schatzkarte öffnen</button>');
     if (EXPEDITIONEN_SICHTBAR) teile.push(expeditionenHtml());
     document.getElementById('hafen-einleitung').textContent = EXPEDITIONEN_SICHTBAR
       ? 'Hier siehst du deine neuen Aufträge und deine Expeditionen zu den Inseln.'
@@ -5183,6 +5385,7 @@ function revealWord() {
     closeNavigationMenu,
     continueLearning,
     auftraegeHolen,
+    schatzkarteOeffnen,
     celebrationWeiter,
     beendenZumHafen,
     closeCelebration,
