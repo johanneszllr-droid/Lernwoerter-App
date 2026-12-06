@@ -145,11 +145,13 @@ Im Hafen sieht Ihr Kind seine Expeditionen und alle seine Wörter als **Aufträg
 | **🏝️ Expeditionen** | – | Pro Insel (Thema) ein Rechteck, siehe unten. |
 | **📜 Neue Aufträge** | Box 1 | Wörter, die gerade geübt werden (aus dem Hafen höchstens 10). |
 
+**🗺️ Schatzkarte öffnen:** Zeigt eine Karte mit dem Hafen und allen Inseln. Entdeckt ist eine Insel, sobald Ihr Kind dort eine Expedition begonnen oder eine Münze erobert hat; sie leuchtet dann in der Farbe der besten Münze. Alle anderen liegen ohne Namen im Nebel. Die Karte ist nur zum Anschauen.
+
 **Neue Wörter** kommen paketweise aus dem Wörterspeicher, nicht nach jedem Wort. Box 1 wird jeweils bis auf 10 Wörter aufgefüllt, in Ihrer Reihenfolge, und nur zu drei Zeitpunkten: wenn das **Tagesziel erreicht** ist, **einmal am Tag** beim ersten Öffnen von „Entdecken“ und wenn Ihr Kind selbst auf **📜 Neue Aufträge holen** tippt. Diesen Knopf gibt es nur, wenn heute keine Karte mehr dran ist und im Wörterspeicher noch Wörter warten. Welche Wörter neu dazugekommen sind, erfährt Ihr Kind bei der nächsten Erfolgsmeldung auf einer kleinen Karte „🗺️ Neu entdeckt“ (beim Tagesziel als eigener Schritt, bei der Zwischenbilanz direkt in der Meldung). Bei vielen Wörtern zeigt sie die ersten 12 und „und … weitere – alle im Hafen“. Über **Expeditionen** (siehe unten) kommen außerdem Wörter einer bestimmten Insel dazu.
 
 #### 🏝️ Expeditionen (Münz-Challenges)
 
-> **Zurzeit ausgeblendet:** Die Inseln erscheinen weder im Hafen noch in der Schatztruhe, und beim Üben zählt nichts für Expeditionen. Bereits gespeicherte Expeditionen und Münzen bleiben erhalten.
+> **Zurzeit ausgeblendet:** Expeditionen zu den Inseln erscheinen weder im Hafen noch in der Schatztruhe, und beim Üben zählt nichts für Expeditionen. Bereits gespeicherte Expeditionen und Münzen bleiben erhalten.
 
 Jede Insel (Thema, z. B. Winter) hat eine **Münzleiter**, die der Reihe nach erobert wird:
 
@@ -192,7 +194,7 @@ Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch s
 
 **Schätze:** Die eroberten Münzen erscheinen als gezeichnete Münzen mit dem Bild der Insel.
 
-Darunter stehen eine Truhe und der **Stand der Erfahrungspunkte** (Wörter + Münzen); wie er zustande kommt, zeigt ein Klick auf *So wird gerechnet*. Jedes Wort ist je nach Box so viele Erfahrungspunkte wert:
+**Erfahrungspunkte (⭐):** In der App stehen sie als Stern, z. B. „10 / 100 ⭐“. Der Balken beim Rang zeigt den höchsten je erreichten Stand. Wie sich die Punkte aktuell zusammensetzen, zeigt darunter ein Klick auf *So wird gerechnet*. Jedes Wort ist je nach Box so viele Erfahrungspunkte wert:
 
 | Box 1 | Box 2 | Box 3 | Box 4 | Box 5 | Schatztruhe |
 |---|---|---|---|---|---|
@@ -200,9 +202,9 @@ Darunter stehen eine Truhe und der **Stand der Erfahrungspunkte** (Wörter + Mü
 
 Beispiel: 10 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 10 + 10 + 300 = 320 Erfahrungspunkte. Wörter im Wörterspeicher bringen noch nichts. Der Stand wird jedes Mal aus den aktuellen Boxen berechnet: Steigt ein Wort auf, ist es mehr wert; fällt es nach einem Fehler zurück, sinkt der Stand wieder. Die Schwierigkeit eines Worts spielt für die Erfahrungspunkte keine Rolle. Jedes Profil hat seinen eigenen Stand der Erfahrungspunkte.
 
-**Geldbeutel:** Unter den Erfahrungspunkten liegt der Beutel mit den **Dublonen**. Das ist Geld zum Ausgeben und zählt nicht für den Rang. Zurzeit steht er bei 0: Verdienen und Ausgeben kommen in einer späteren Version.
+**Geldbeutel:** Unter dem Rang liegt der Beutel mit den **Dublonen**. Das ist Geld zum Ausgeben und zählt nicht für den Rang. Zurzeit steht er bei 0: Verdienen und Ausgeben kommen in einer späteren Version.
 
-Bei jeder **Erfolgsmeldung** (Tagesziel, Zwischenbilanz, Streak) sieht Ihr Kind, wie sich der Stand seit der letzten Erfolgsmeldung verändert hat – bei der ersten Meldung des Tages seit Tagesbeginn: „⭐ +32 Erfahrungspunkte! Jetzt hast du 117.“ Sind Wörter zurückgefallen, steht dort freundlich „⭐ 6 Erfahrungspunkte weniger (jetzt 111). Übe die Wörter weiter, dann kommen sie zurück!“
+Bei jeder **Erfolgsmeldung** (Tagesziel, Zwischenbilanz, Streak) sieht Ihr Kind, wie sich der Stand seit der letzten Erfolgsmeldung verändert hat – bei der ersten Meldung des Tages seit Tagesbeginn: „+32 ⭐! Jetzt hast du 117 ⭐.“ Sind Wörter zurückgefallen, steht dort freundlich „6 ⭐ weniger (jetzt 111 ⭐). Übe die Wörter weiter, dann kommen sie zurück!“
 
 ---
 
