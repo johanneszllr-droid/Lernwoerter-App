@@ -269,6 +269,24 @@
 .karte-flaeche svg { display: block; width: 100%; min-width: 760px; height: auto; }
 .karte-insel-name { font: 800 15px system-ui, sans-serif; fill: #3b2a14; paint-order: stroke; stroke: #f8ecd0; stroke-width: 4px; }
 .karte-insel-emoji { font-size: 30px; }
+.karte-nebel-weg { opacity: 0; pointer-events: none; animation: nebel-weg 2.6s ease-in .5s backwards; }
+@keyframes nebel-weg { from { opacity: 1; } to { opacity: 0; } }
+.pirat-rolle { position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: center; padding: 6px 10px; border: 0; background: none; cursor: pointer; animation: rolle-wackelt 2.4s ease-in-out infinite; }
+.pirat-rolle[hidden], .setting-row[hidden], #pirat-angebot[hidden], .pirat-knoepfe[hidden] { display: none; }
+.pirat-rolle img { width: 54px; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+.pirat-rolle span { margin-top: 2px; padding: 2px 10px; border-radius: 999px; background: #5b3a12; color: #fff6df; font-size: 14px; font-weight: 800; }
+.pirat-rolle:focus-visible { outline: 3px solid #a5b4fc; border-radius: 12px; }
+@keyframes rolle-wackelt { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-9deg); } 80% { transform: rotate(9deg); } 90% { transform: rotate(-5deg); } }
+.pirat-dialog { box-sizing: border-box; width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); padding: 18px; border: 3px solid #5b3a12; border-radius: 18px; background: linear-gradient(#33415c, #1e293b); color: #fff6df; }
+.pirat-dialog::backdrop { background: rgba(15,23,42,.75); }
+.pirat-blase { position: relative; margin: 0 0 18px; padding: 14px 16px; border-radius: 18px; background: #fffdf5; color: #3b2a14; font-size: 18px; font-weight: 700; line-height: 1.45; }
+.pirat-blase::after { content: ''; position: absolute; left: 52%; bottom: -15px; border: 8px solid transparent; border-top-color: #fffdf5; }
+.pirat-bild { display: block; width: min(100%, 400px); height: auto; margin: 0 auto; }
+.pirat-beutel { margin: 12px 0; font-size: 15px; font-weight: 700; text-align: center; }
+.pirat-knoepfe { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 12px 0 0; }
+.pirat-knoepfe .btn { min-height: 52px; font-size: 17px; }
+.setting-select { grid-column: 2; min-height: 44px; max-width: 46vw; padding: 9px 8px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; color: #1e293b; font-size: 16px; font-weight: 700; }
+@media (prefers-reduced-motion: reduce) { .pirat-rolle, .karte-nebel-weg { animation: none; } }
 .schatzkarte-leer { margin: 0; font-style: italic; }
 .schaetze-bereich { margin: 14px 0 18px; }
 .schaetze-bereich h3 { margin: 0; font-size: 17px; }
@@ -727,6 +745,20 @@
       </div>
       <input class="setting-number-input" id="daily-goal-input" type="number" min="1" step="1" value="5" onchange="UIController.setDailyGoal(this.value)">
      </div>
+     <div class="setting-row" id="pirat-einstellung">
+      <div class="setting-copy">
+       <label class="setting-label" for="pirat-insel">🏴‍☠️ Pirat: nächste Insel</label>
+       <p class="setting-description">Der Pirat verkauft Ihrem Kind die Seekarte zu dieser Insel, sobald genug Dublonen im Beutel sind. Gilt für das aktive Profil.</p>
+       <p id="pirat-status" class="setting-description" aria-live="polite"></p>
+      </div>
+      <select id="pirat-insel" class="setting-select" onchange="UIController.setPiratInsel(this.value)"></select>
+     </div>
+     <div class="setting-row" id="pirat-preis-einstellung">
+      <div class="setting-copy">
+       <label class="setting-label" for="pirat-preis">Preis einer Seekarte (Dublonen)</label>
+      </div>
+      <input class="setting-number-input" id="pirat-preis" type="number" min="1" step="1" value="30" onchange="UIController.setPiratPreis(this.value)">
+     </div>
     </div>
    </article>
    <div class="data-grid">
@@ -778,6 +810,20 @@
    </article>
   </section>
  </div>
+
+ <button id="pirat-rolle" class="pirat-rolle" type="button" onclick="UIController.piratOeffnen()" aria-label="Eine geheimnisvolle Schriftrolle. Antippen" hidden><img src="./schatzkarte-rolle.webp" alt=""><span>Psst …</span></button>
+ <dialog id="pirat-dialog" class="pirat-dialog" aria-label="Angebot des Piraten">
+  <p id="pirat-text" class="pirat-blase" aria-live="polite"></p>
+  <img class="pirat-bild" src="./pirat-haendler.webp" alt="Ein Pirat hält dir eine Karte hin" width="560" height="397">
+  <div id="pirat-angebot">
+   <p id="pirat-beutel" class="pirat-beutel"></p>
+   <div class="pirat-knoepfe">
+    <button class="btn btn-secondary" type="button" onclick="UIController.piratAblehnen()">Lieber nicht</button>
+    <button class="btn btn-success" type="button" onclick="UIController.piratKaufen()">Abgemacht!</button>
+   </div>
+  </div>
+  <form id="pirat-abschied" method="dialog" class="pirat-knoepfe" hidden><button class="btn btn-success">Tschüss!</button></form>
+ </dialog>
 
  <dialog id="karte-dialog" class="karte-dialog" aria-labelledby="karte-titel">
   <div class="karte-kopf">
@@ -997,7 +1043,8 @@ const StorageModule = (() => {
       expeditionen: { laufend: {}, verdient: [] },
       hoechststand: null,     // höchster je erreichter Gesamtwert (Rang), sinkt nie
       bonus: [],              // frühere Streak-Boni in Erfahrungspunkten (bis 06.12.2026), bleiben erhalten: [{ art: 'streak', datum, tage, taler }]
-      dublonen: []            // Geldbeutel, jede Buchung einzeln: [{ art: 'tagesziel' | 'streak' | 'rang', datum, betrag, tage?, rang? }]
+      dublonen: [],           // Geldbeutel, jede Buchung einzeln: [{ art: 'tagesziel' | 'streak' | 'rang' | 'seekarte', datum, betrag, tage?, rang?, insel? }]
+      pirat: { insel: null, preis: 30, pause: null } // Angebot des Piraten: Insel (von Eltern gewählt), Preis, Tag der letzten Ablehnung
     };
   }
 
@@ -2891,7 +2938,8 @@ const SchatzkarteModule = (() => {
   }
 
   // stand: entdeckte Inseln in der Reihenfolge der Entdeckung, [{ insel, stufe }] (stufe 0 = noch keine Münze, 1–5 = höchste Münze)
-  function svg(stand) {
+  // neu: Name der gerade gekauften Insel, über ihr verzieht sich der Nebel
+  function svg(stand, neu = null) {
     const bekannt = new Set(NAMEN.map(([name]) => name));
     const inseln = plaetze([...NAMEN, ...stand.filter(e => !bekannt.has(e.insel)).map(e => [e.insel, '🏝️'])]);
     const entdeckt = stand.map(e => inseln.find(([name]) => name === e.insel));
@@ -2984,6 +3032,11 @@ const SchatzkarteModule = (() => {
       <text y="11" text-anchor="middle" font-size="30">⚓</text>
       <text y="-30" text-anchor="middle" class="karte-insel-name">Hafen</text></g>`;
 
+    // Nebel über der gerade aufgedeckten Insel, verschwindet per CSS
+    const frisch = entdeckt.find(([name]) => name === neu);
+    if (frisch) s += `<g class="karte-nebel-weg" data-x="${frisch[2]}"><ellipse cx="${frisch[2]}" cy="${frisch[3] + 8}" rx="82" ry="62" fill="#e8ecef"/>
+      <text x="${frisch[2]}" y="${frisch[3] + 20}" text-anchor="middle" font-size="40" font-weight="800" fill="#8a96a3">?</text></g>`;
+
     // Schiff an der zuletzt entdeckten Insel (sonst im Hafen)
     const ziel = entdeckt.length ? [entdeckt.at(-1)[2] + 52, entdeckt.at(-1)[3] + 22] : [HAFEN[0] + 48, HAFEN[1] - 8];
     s += `<g transform="translate(${ziel[0]} ${ziel[1]})">
@@ -2994,7 +3047,7 @@ const SchatzkarteModule = (() => {
     return `<svg viewBox="0 0 960 620" role="img" aria-label="Schatzkarte: ${entdeckt.length} von ${inseln.length} Inseln entdeckt">${s}</svg>`;
   }
 
-  return { svg };
+  return { svg, namen: NAMEN.map(([name]) => name) };
 })();
 
 const UIController = (() => {
@@ -3602,7 +3655,8 @@ const UIController = (() => {
     if (tab === 'storage') renderStorageWordList();
     if (tab === 'treasure') renderTreasureList();
     if (tab === 'hafen') renderHafen();
-    if (tab === 'data') updateDailyGoalUI();
+    if (tab === 'data') { updateDailyGoalUI(); renderPiratEinstellung(); }
+    zeigePiratRolle(tab);
     if (tab === 'learn') {
       const promotedWords = taeglichAuffuellen();
       if (promotedWords.length > 0) {
@@ -4491,7 +4545,8 @@ function revealWord() {
       expeditionen: StorageModule.getProfilDaten('expeditionen') || { laufend: {}, verdient: [] },
       hoechststand: StorageModule.getProfilDaten('hoechststand') ?? null,
       bonus: StorageModule.getProfilDaten('bonus') || [],
-      dublonen: StorageModule.getProfilDaten('dublonen') || []
+      dublonen: StorageModule.getProfilDaten('dublonen') || [],
+      pirat: StorageModule.getProfilDaten('pirat') || null
     }, `Lernwoerter-Lernstand-${dateiName(profil?.name)}-${heuteText()}.json`);
   }
 
@@ -4718,7 +4773,8 @@ function revealWord() {
       expeditionen: ExpeditionModule.normalisiere(daten.expeditionen, daten.muenzen, daten.expedition),
       hoechststand: Number.isFinite(daten.hoechststand) ? daten.hoechststand : null,
       bonus: Array.isArray(daten.bonus) ? daten.bonus : [],
-      dublonen: Array.isArray(daten.dublonen) ? daten.dublonen : [] };
+      dublonen: Array.isArray(daten.dublonen) ? daten.dublonen : [],
+      pirat: daten.pirat && typeof daten.pirat === 'object' ? daten.pirat : null };
     if (!serverMode) felder.lernstand = lernstand; // ruhende Einträge aus der Datei bleiben erhalten
     StorageModule.setProfilDaten(felder);
     const words = StorageModule.zusammenstecken(
@@ -4889,7 +4945,7 @@ function revealWord() {
     return `<span class="hafen-emoji" aria-hidden="true">${emoji}</span><span class="hafen-wort">${escapeHtml(word.stammdaten.wort)}</span>`;
   }
 
-  // Schatzkarte: entdeckt = Münze erobert oder Expedition begonnen, sortiert nach dem ersten Datum
+  // Schatzkarte: entdeckt = Seekarte gekauft, Münze erobert oder Expedition begonnen, sortiert nach dem ersten Datum
   function entdeckteInseln() {
     const daten = ladeExpeditionen();
     const inseln = new Map();
@@ -4901,18 +4957,135 @@ function revealWord() {
     };
     daten.verdient.forEach(v => merke(v.insel, v.datum, ExpeditionModule.LEITER.findIndex(m => m.key === v.muenze) + 1));
     Object.entries(daten.laufend).forEach(([insel, exp]) => merke(insel, exp?.start, 0));
+    dublonenListe().filter(b => b.art === 'seekarte' && b.insel).forEach(b => merke(b.insel, b.datum, 0));
     return [...inseln.values()].sort((a, b) => a.datum.localeCompare(b.datum));
   }
-  function schatzkarteOeffnen() {
+  function schatzkarteOeffnen(neu = null) {
     const stand = entdeckteInseln();
-    document.getElementById('karte-text').textContent = stand.length
+    document.getElementById('karte-text').textContent = neu
+      ? `Land in Sicht! Du hast die ${neu.replace('&', ' & ')}-Insel entdeckt. Ob der Pirat wohl die Wahrheit gesagt hat?`
+      : stand.length
       ? `Du hast schon ${stand.length === 1 ? 'eine Insel' : `${stand.length} Inseln`} entdeckt. Die anderen liegen noch im Nebel.`
       : 'Dein Schiff liegt im Hafen. Alle Inseln liegen noch im Nebel.';
     const flaeche = document.getElementById('karte-flaeche');
-    flaeche.innerHTML = SchatzkarteModule.svg(stand);
+    flaeche.innerHTML = SchatzkarteModule.svg(stand, neu);
     document.getElementById('karte-dialog').showModal();
-    // Auf dem Handy ist die Karte breiter als der Bildschirm: mit dem Hafen in der Mitte beginnen
-    flaeche.scrollLeft = (flaeche.scrollWidth - flaeche.clientWidth) / 2;
+    // Auf dem Handy ist die Karte breiter als der Bildschirm: mit dem Hafen (oder der neuen Insel) in der Mitte beginnen
+    const mitte = Number(flaeche.querySelector('.karte-nebel-weg')?.dataset.x || 480) / 960;
+    flaeche.scrollLeft = flaeche.scrollWidth * mitte - flaeche.clientWidth / 2;
+  }
+
+  // ---------------------------------------------------------------------------
+  // PIRAT (T-038): verkauft Seekarten. Eltern wählen Insel und Preis in den Settings; die Schriftrolle erscheint,
+  // sobald genug Dublonen im Beutel sind. Welche Insel es ist, erfährt das Kind erst nach dem Kauf.
+  // ---------------------------------------------------------------------------
+  const PIRAT_PREIS = 30;
+  // Angeblicher Schatz je Insel: macht neugierig, verrät aber den Namen nicht
+  const PIRAT_SCHATZ = {
+    'Tiere': 'Dort bewacht ein uralter Fuchs einen goldenen Knochen. Sagt man.',
+    'Winter': 'Dort liegt eine Krone aus Eis, die niemals schmilzt. Angeblich.',
+    'Fußball': 'Dort soll ein Pokal vergraben sein, größer als mein Holzbein!',
+    'Wald': 'Dort steht ein hohler Baum, randvoll mit Gold. Hat mir ein Specht erzählt.',
+    'Natur': 'Dort wächst eine Blume mit Blättern aus purem Silber. Glaube ich.',
+    'Essen&Trinken': 'Dort steht eine Truhe, die nach Pfannkuchen duftet. Mehr sage ich nicht!',
+    'Sport': 'Dort liegen hundert goldene Medaillen im Sand. Oder waren es zwei?',
+    'Sommer': 'Dort glitzert ein Schatz, so hell, dass man ihn nur mit Augenklappe ansehen kann!',
+    'Frühling': 'Dort liegt ein goldenes Ei im Nest. Ich habe es fast selbst gesehen.',
+    'Herbst': 'Dort fallen Goldstücke von den Bäumen. Schwört mein Papagei.',
+    'Urlaub': 'Dort liegt eine Schatztruhe unter einem Liegestuhl. Ehrenwort!',
+    'Eishockey': 'Dort ist ein silberner Pokal eingefroren. Brrr!',
+    'Fremdwörter': 'Dort liegt ein Buch mit geheimen Zauberwörtern. Ich konnte es nur nicht lesen.',
+    'Autos': 'Dort steht eine goldene Kutsche, die ganz ohne Pferde fährt. Kein Witz!',
+    'Technik': 'Dort tickt eine geheimnisvolle Maschine, die Münzen ausspuckt. Vielleicht.',
+    'Weltall': 'Dort ist ein echtes Stück vom Mond vergraben. Es leuchtet sogar!',
+    'Halloween': 'Dort hütet ein Gespenst seine Truhe. Es ist aber ganz nett. Glaube ich.',
+    'Wüste': 'Dort liegt ein vergessener Palast voller Edelsteine. Nimm genug Wasser mit!',
+    'Fasching': 'Dort liegt die Maske eines Königs, ganz aus Gold. Ich habe sie nie angefasst. Nie!',
+    'Länder': 'Dort liegen Schätze aus aller Welt. Wie die dahin kamen? Keine Ahnung!'
+  };
+  const piratDaten = () => {
+    const p = StorageModule.getProfilDaten('pirat') || {};
+    return { insel: p.insel || null, preis: Number.isSafeInteger(p.preis) && p.preis > 0 ? p.preis : PIRAT_PREIS, pause: p.pause || null };
+  };
+  // Inseln, die der Pirat noch verkaufen kann
+  function verdeckteInseln() {
+    const entdeckt = new Set(entdeckteInseln().map(e => e.insel));
+    return [...new Set([...SchatzkarteModule.namen, ...ExpeditionModule.inseln(state.words)])]
+      .filter(name => !entdeckt.has(name)).sort((a, b) => a.localeCompare(b, 'de'));
+  }
+  function piratDa() {
+    if (serverMode) return false;
+    const { insel, preis, pause } = piratDaten();
+    return Boolean(insel) && dublonenStand() >= preis && pause !== DailyLearningModule.getLocalDate() && verdeckteInseln().includes(insel);
+  }
+  // Nur im Hafen und in der Schatztruhe, damit beim Üben nichts ablenkt
+  function zeigePiratRolle(tab) {
+    document.getElementById('pirat-rolle').hidden = !((tab === 'hafen' || tab === 'treasure') && piratDa());
+  }
+  function piratSagt(text, schritt) {
+    document.getElementById('pirat-text').textContent = text;
+    document.getElementById('pirat-angebot').hidden = schritt !== 'angebot';
+    document.getElementById('pirat-abschied').hidden = schritt !== 'abschied';
+  }
+  function piratOeffnen() {
+    if (!piratDa()) return;
+    const { insel, preis } = piratDaten();
+    const schatz = PIRAT_SCHATZ[insel] || 'Dort soll ein riesiger Schatz liegen. Angeblich.';
+    piratSagt(`Psst … he, du! Ja, du mit dem dicken Beutel! Ich habe da zufällig eine Seekarte gefunden. Frag nicht, wo. Sie führt zu einer geheimen Insel. ${schatz} Für dich nur ${preis} Dublonen, und wir haben uns nie gesehen!`, 'angebot');
+    document.getElementById('pirat-beutel').textContent = `In deinem Beutel: ${dublonenStand().toLocaleString('de-DE')} Dublonen`;
+    document.getElementById('pirat-dialog').showModal();
+  }
+  function piratKaufen() {
+    if (!piratDa()) return;
+    const { insel, preis } = piratDaten();
+    const buchung = { art: 'seekarte', datum: DailyLearningModule.getLocalDate(), betrag: -preis, insel };
+    const vorher = { dublonen: dublonenListe(), pirat: piratDaten() };
+    // Bezahlen und Aufdecken in einem Schritt speichern
+    if (!StorageModule.setProfilDaten({ dublonen: [...vorher.dublonen, buchung], pirat: { insel: null, preis, pause: null } })) {
+      StorageModule.setProfilDaten(vorher);
+      alert('Der Kauf konnte nicht gespeichert werden. Deine Dublonen sind noch da.');
+      return;
+    }
+    document.getElementById('pirat-dialog').close();
+    document.getElementById('pirat-rolle').hidden = true;
+    renderGeldbeutel();
+    AudioModule.playDailyGoalSuccess();
+    schatzkarteOeffnen(insel);
+  }
+  function piratAblehnen() {
+    StorageModule.setProfilDaten({ pirat: { ...piratDaten(), pause: DailyLearningModule.getLocalDate() } });
+    document.getElementById('pirat-rolle').hidden = true;
+    piratSagt('Pah! Dann eben nicht. Aber ich komme wieder …', 'abschied');
+  }
+  // Settings (Eltern): Insel und Preis für das aktive Profil
+  function renderPiratEinstellung() {
+    document.getElementById('pirat-einstellung').hidden = serverMode;
+    document.getElementById('pirat-preis-einstellung').hidden = serverMode;
+    if (serverMode) return;
+    const { insel, preis, pause } = piratDaten();
+    const verdeckt = verdeckteInseln();
+    const gewaehlt = verdeckt.includes(insel) ? insel : null;
+    document.getElementById('pirat-insel').innerHTML = '<option value="">Pirat kommt nicht</option>' + verdeckt.map(name => {
+      const anzahl = ExpeditionModule.inselWoerter(state.words, name).length;
+      return `<option value="${escapeHtml(name)}"${name === gewaehlt ? ' selected' : ''}>${escapeHtml(name.replace('&', ' & '))} (${anzahl === 1 ? '1 Wort' : `${anzahl} Wörter`})</option>`;
+    }).join('');
+    document.getElementById('pirat-preis').value = preis;
+    const stand = dublonenStand();
+    document.getElementById('pirat-status').textContent = !gewaehlt ? `Im Beutel: ${stand} Dublonen. Wählen Sie eine Insel, damit der Pirat sie anbietet.`
+      : pause === DailyLearningModule.getLocalDate() ? 'Heute abgelehnt. Der Pirat kommt morgen wieder.'
+      : stand >= preis ? `Im Beutel: ${stand} Dublonen. Der Pirat wartet im Hafen und in der Schatztruhe.`
+      : `Im Beutel: ${stand} Dublonen. Der Pirat kommt, sobald noch ${preis - stand} dazukommen.`;
+  }
+  function setPiratInsel(name) {
+    const insel = verdeckteInseln().includes(name) ? name : null;
+    if (!StorageModule.setProfilDaten({ pirat: { ...piratDaten(), insel, pause: null } })) alert('Die Auswahl konnte nicht gespeichert werden.');
+    renderPiratEinstellung();
+  }
+  function setPiratPreis(wert) {
+    const preis = Number(wert);
+    if (!Number.isSafeInteger(preis) || preis < 1) alert('Bitte gib eine positive ganze Zahl als Preis ein.');
+    else if (!StorageModule.setProfilDaten({ pirat: { ...piratDaten(), preis } })) alert('Der Preis konnte nicht gespeichert werden.');
+    renderPiratEinstellung();
   }
 
   function renderHafen() {
@@ -5149,7 +5322,7 @@ function revealWord() {
   }
 
   // Geldbeutel (F-29): Dublonen zum Ausgeben, getrennt von den Erfahrungspunkten.
-  // Ausgeben kommt mit den Seekarten (V-29).
+  // Ausgeben: Seekarten beim Piraten (T-038).
   function renderGeldbeutel() {
     document.getElementById('geldbeutel-panel').hidden = serverMode;
     const dublonen = dublonenStand();
@@ -5424,6 +5597,11 @@ function revealWord() {
     continueLearning,
     auftraegeHolen,
     schatzkarteOeffnen,
+    piratOeffnen,
+    piratKaufen,
+    piratAblehnen,
+    setPiratInsel,
+    setPiratPreis,
     celebrationWeiter,
     beendenZumHafen,
     closeCelebration,
