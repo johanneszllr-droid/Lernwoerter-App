@@ -145,7 +145,14 @@ Im Hafen sieht Ihr Kind seine Expeditionen und alle seine Wörter als **Aufträg
 | **🏝️ Expeditionen** | – | Pro Insel (Thema) ein Rechteck, siehe unten. |
 | **📜 Neue Aufträge** | Box 1 | Wörter, die gerade geübt werden (aus dem Hafen höchstens 10). |
 
-**🗺️ Schatzkarte öffnen:** Zeigt eine Karte mit dem Hafen und allen Inseln. Entdeckt ist eine Insel, sobald Ihr Kind dort eine Expedition begonnen oder eine Münze erobert hat; sie leuchtet dann in der Farbe der besten Münze. Alle anderen liegen ohne Namen im Nebel. Die Karte ist nur zum Anschauen.
+**🗺️ Schatzkarte öffnen:** Zeigt eine Karte mit dem Hafen und allen Inseln. Entdeckt ist eine Insel, sobald Ihr Kind die Seekarte dazu gekauft, dort eine Expedition begonnen oder eine Münze erobert hat; sie leuchtet dann in der Farbe der besten Münze. Alle anderen liegen ohne Namen im Nebel. Die Karte ist nur zum Anschauen.
+
+**🏴‍☠️ Der Pirat:** Sie wählen in **⚙️ Settings** unter *Pirat: nächste Insel*, welche Insel als Nächstes dran ist (z. B. *Winter* im Dezember), und legen den Preis fest (voreingestellt: 30 Dublonen). Sobald genug Dublonen im Beutel sind, taucht im Hafen und in der Schatztruhe unten eine Schriftrolle auf. Beim Antippen macht der Pirat sein Angebot und erzählt von einem angeblichen Schatz.
+
+- **Abgemacht!** – die Dublonen werden abgezogen, und auf der Schatzkarte verzieht sich der Nebel. Erst jetzt sieht Ihr Kind, welche Insel es ist. Danach wählen Sie in den Settings die nächste.
+- **Lieber nicht** – es kostet nichts, der Pirat kommt am nächsten Tag wieder.
+
+Ohne gewählte Insel kommt der Pirat nicht. Auswahl und Preis gelten für das aktive Profil.
 
 **Neue Wörter** kommen paketweise aus dem Wörterspeicher, nicht nach jedem Wort. Box 1 wird jeweils bis auf 10 Wörter aufgefüllt, in Ihrer Reihenfolge, und nur zu drei Zeitpunkten: wenn das **Tagesziel erreicht** ist, **einmal am Tag** beim ersten Öffnen von „Entdecken“ und wenn Ihr Kind selbst auf **📜 Neue Aufträge holen** tippt. Diesen Knopf gibt es nur, wenn heute keine Karte mehr dran ist und im Wörterspeicher noch Wörter warten. Welche Wörter neu dazugekommen sind, erfährt Ihr Kind bei der nächsten Erfolgsmeldung auf einer kleinen Karte „🗺️ Neu entdeckt“ (beim Tagesziel als eigener Schritt, bei der Zwischenbilanz direkt in der Meldung). Bei vielen Wörtern zeigt sie die ersten 12 und „und … weitere – alle im Hafen“. Über **Expeditionen** (siehe unten) kommen außerdem Wörter einer bestimmten Insel dazu.
 
@@ -210,7 +217,7 @@ Beispiel: 10 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 10 + 10 + 3
 | je 7 Tage am Stück geübt (Streak) | 20 |
 | Aufstieg in einen neuen Rang (einmalig je Rang) | 25 |
 
-Fehler kosten keine Dublonen. Ausgeben kann Ihr Kind sie in einer späteren Version. Den Streak-Bonus gab es früher in Erfahrungspunkten; bereits verdiente bleiben erhalten.
+Fehler kosten keine Dublonen. Ausgeben kann Ihr Kind sie beim Piraten, siehe [Hafen](#-hafen). Den Streak-Bonus gab es früher in Erfahrungspunkten; bereits verdiente bleiben erhalten.
 
 Bei jeder **Erfolgsmeldung** (Tagesziel, Zwischenbilanz, Streak) sieht Ihr Kind, wie sich der Stand seit der letzten Erfolgsmeldung verändert hat – bei der ersten Meldung des Tages seit Tagesbeginn: „+32 ⭐! Jetzt hast du 117 ⭐.“ Sind Wörter zurückgefallen, steht dort freundlich „6 ⭐ weniger (jetzt 111 ⭐). Übe die Wörter weiter, dann kommen sie zurück!“
 
