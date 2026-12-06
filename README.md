@@ -192,7 +192,7 @@ Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch s
 
 **Schätze:** Die eroberten Münzen erscheinen als gezeichnete Münzen mit dem Bild der Insel.
 
-Darunter stehen eine Truhe und der **Stand der Erfahrungspunkte** (Wörter + Münzen); wie er zustande kommt, zeigt ein Klick auf *So wird gerechnet*. Jedes Wort ist je nach Box so viele Erfahrungspunkte wert:
+**Erfahrungspunkte:** Der Balken beim Rang zeigt den höchsten je erreichten Stand. Wie sich die Punkte aktuell zusammensetzen, zeigt darunter ein Klick auf *So wird gerechnet*. Jedes Wort ist je nach Box so viele Erfahrungspunkte wert:
 
 | Box 1 | Box 2 | Box 3 | Box 4 | Box 5 | Schatztruhe |
 |---|---|---|---|---|---|
@@ -200,7 +200,7 @@ Darunter stehen eine Truhe und der **Stand der Erfahrungspunkte** (Wörter + Mü
 
 Beispiel: 10 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 10 + 10 + 300 = 320 Erfahrungspunkte. Wörter im Wörterspeicher bringen noch nichts. Der Stand wird jedes Mal aus den aktuellen Boxen berechnet: Steigt ein Wort auf, ist es mehr wert; fällt es nach einem Fehler zurück, sinkt der Stand wieder. Die Schwierigkeit eines Worts spielt für die Erfahrungspunkte keine Rolle. Jedes Profil hat seinen eigenen Stand der Erfahrungspunkte.
 
-**Geldbeutel:** Unter den Erfahrungspunkten liegt der Beutel mit den **Dublonen**. Das ist Geld zum Ausgeben und zählt nicht für den Rang. Zurzeit steht er bei 0: Verdienen und Ausgeben kommen in einer späteren Version.
+**Geldbeutel:** Unter dem Rang liegt der Beutel mit den **Dublonen**. Das ist Geld zum Ausgeben und zählt nicht für den Rang. Zurzeit steht er bei 0: Verdienen und Ausgeben kommen in einer späteren Version.
 
 Bei jeder **Erfolgsmeldung** (Tagesziel, Zwischenbilanz, Streak) sieht Ihr Kind, wie sich der Stand seit der letzten Erfolgsmeldung verändert hat – bei der ersten Meldung des Tages seit Tagesbeginn: „⭐ +32 Erfahrungspunkte! Jetzt hast du 117.“ Sind Wörter zurückgefallen, steht dort freundlich „⭐ 6 Erfahrungspunkte weniger (jetzt 111). Übe die Wörter weiter, dann kommen sie zurück!“
 
