@@ -598,7 +598,7 @@
       <div id="digital-input-area" style="display: none;">
        <div style="display: flex; flex-direction: column; gap: 8px;">
         <input type="email" id="user-input" placeholder="Wort hier eintippen..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" onkeydown="handleInputKey(event)">
-        <p id="retry-hint" style="color: #94a3b8; font-size: 12px; text-align: center; display: none; margin: 0;">Schreib das Wort nochmal, um es zu lernen.</p>
+        <p id="retry-hint" style="color: #94a3b8; font-size: 12px; text-align: center; display: none; margin: 0;">2. Versuch: Schreib das Wort nochmal, um es zu lernen.</p>
        </div>
       </div>
       <div id="digital-feedback" class="feedback-msg" style="display: none;"></div>
@@ -3504,7 +3504,7 @@ const UIController = (() => {
       titel = count < goal ? 'Stark, weiter so! 💪' : 'Wow, bist du fleißig! 🌟';
       text = count < goal
         ? `Schon ${count} Karten geschafft. Noch ${goal - count} bis zu deinem Tagesziel.`
-        : `Schon ${count} Karten heute. Das ist mehr als dein Tagesziel von ${goal}!`;
+        : `Schon ${count} Karten heute!`;
     }
     const streakMeldung = streakText(streakEreignis);
     if (art === 'streak' && streakMeldung) ({ titel, text } = streakMeldung);
@@ -3531,7 +3531,7 @@ const UIController = (() => {
     const zahl = n => n.toLocaleString('de-DE');
     const talerZeile = document.getElementById('celebration-taler');
     talerZeile.textContent = talerPlus > 0
-      ? `+${zahl(talerPlus)} ⭐! Jetzt hast du ${zahl(talerJetzt)} ⭐.`
+      ? `+${zahl(talerPlus)} ⭐!`
       : talerPlus < 0
         ? `${zahl(-talerPlus)} ⭐ weniger (jetzt ${zahl(talerJetzt)} ⭐). Übe die Wörter weiter, dann kommen sie zurück!`
         : `Du hast ${zahl(talerJetzt)} ⭐.`;
@@ -3546,7 +3546,7 @@ const UIController = (() => {
     streakZeile.hidden = !streakZeile.textContent;
     // Klein darunter: wie viele Wörter heute richtig und falsch waren
     const result = document.getElementById('celebration-result');
-    result.textContent = `Heute: ✅ ${correct} richtig · ✏️ ${wrong} falsch`;
+    result.textContent = `✅ ${correct} richtig · ✏️ ${wrong} falsch`;
     result.hidden = correct + wrong === 0 || art === 'streak';
     // Nach der ersten Karte des Tages passt "Beenden" nicht
     document.getElementById('celebration-finish-btn').hidden = art === 'streak';
