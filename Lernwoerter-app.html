@@ -5,7 +5,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Lernwörter-App</title>
  <!-- Manuelle Versionsnummer, wird unter „Settings“ angezeigt. -->
- <meta name="app-version" content="1.4.10">
+ <meta name="app-version" content="1.4.11">
  <meta name="theme-color" content="#f8fafc">
  <link rel="icon" type="image/png" href="./Momo_Maus.png">
  <link rel="apple-touch-icon" href="./Momo_Maus.png">
@@ -174,6 +174,19 @@
  .storage-note.storage-note-error { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
  .storage-note.storage-note-error button { color: #b91c1c; }
  .storage-note button { flex: 0 0 auto; border: 0; background: transparent; color: #92400e; font-size: 12px; font-weight: 800; text-decoration: underline; cursor: pointer; }
+ .stats-container { padding: 16px 0; }
+ .stats-overview { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+ .stat-box { padding: 14px; border: 1px solid #e2e8f0; border-radius: 14px; background: #f8fafc; text-align: center; }
+ .stat-label { display: block; color: #64748b; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
+ .stat-value { display: block; color: #1e293b; font-size: 24px; font-weight: 800; }
+ .stat-correct { color: #059669 !important; }
+ .stat-wrong { color: #dc2626 !important; }
+ .stats-difficult-words { margin-top: 20px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
+ .stats-difficult-words h4 { margin: 0 0 12px; color: #1e293b; font-size: 15px; font-weight: 800; }
+ .difficult-words-list { margin: 0; padding: 0; list-style: none; }
+ .difficult-words-list li { padding: 8px 0; color: #475569; font-size: 13px; line-height: 1.6; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; }
+ .difficult-words-list li:last-child { border-bottom: none; }
+ .word-error-count { display: inline-block; min-width: 28px; padding: 2px 8px; border-radius: 6px; background: #fee2e2; color: #991b1b; font-weight: 700; font-size: 11px; text-align: center; }
  .bento-panel { padding: 20px; }
  .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9; }
  .panel-heading h2 { margin: 0; color: #1e293b; font-size: 18px; font-weight: 800; }
@@ -583,9 +596,13 @@
        <p id="example-sentence-text" class="example-sentence-text"></p>
       </div>
       <div id="digital-input-area" style="display: none;">
-       <input type="email" id="user-input" placeholder="Wort hier eintippen..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" onkeydown="handleInputKey(event)">
+       <div style="display: flex; flex-direction: column; gap: 8px;">
+        <input type="email" id="user-input" placeholder="Wort hier eintippen..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" onkeydown="handleInputKey(event)">
+        <p id="retry-hint" style="color: #94a3b8; font-size: 12px; text-align: center; display: none; margin: 0;">Schreib das Wort nochmal, um es zu lernen.</p>
+       </div>
       </div>
       <div id="digital-feedback" class="feedback-msg" style="display: none;"></div>
+      <div id="digital-retry-area" style="display: none;"></div>
       <div id="digital-next-area" style="display: none;"></div>
       <button id="auftraege-holen-btn" class="btn auftraege-holen" type="button" hidden onclick="UIController.auftraegeHolen()">📜 Neue Aufträge holen</button>
       <div id="action-area" style="display: none;"></div>
@@ -775,6 +792,34 @@
      <div class="data-card-actions">
       <button class="btn-success" onclick="UIController.exportLernstand()">Lernstand herunterladen</button>
       <label class="btn file-button">Lernstand importieren<input type="file" id="import-lernstand-file" accept=".json,application/json" onchange="UIController.importLernstandDatei(event)"></label>
+     </div>
+    </article>
+    <article class="data-card">
+     <div><div class="data-card-icon">📊</div><h3>Statistiken <span id="stats-profil-name"></span></h3><p>Lernfortschritt und die Wörter, die Ihrem Kind am meisten Schwierigkeiten bereiten.</p></div>
+     <div class="stats-container">
+      <div class="stats-overview">
+       <div class="stat-box">
+        <div class="stat-label">Insgesamt beantwortet</div>
+        <div class="stat-value" id="stat-total">0</div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-label">✅ Richtig</div>
+        <div class="stat-value stat-correct" id="stat-correct">0</div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-label">❌ Falsch</div>
+        <div class="stat-value stat-wrong" id="stat-wrong">0</div>
+       </div>
+       <div class="stat-box">
+        <div class="stat-label">Erfolgsquote</div>
+        <div class="stat-value" id="stat-rate">0%</div>
+       </div>
+      </div>
+      <div class="stats-difficult-words">
+       <h4>🎯 Die 10 schwierigsten Wörter:</h4>
+       <ol id="difficult-words-list" class="difficult-words-list"></ol>
+       <p id="stats-no-data" style="text-align: center; color: #94a3b8; font-size: 14px;">Noch keine Fehler registriert</p>
+      </div>
      </div>
     </article>
     <article class="data-card" id="komplett-card">
@@ -3065,6 +3110,7 @@ const UIController = (() => {
     intensiveRoundReviewedIds: new Set(),
     lastIntensiveWordId: null,
     checkInProgress: false, // true, solange eine digitale Eingabe geprüft wird
+    retryAfterWrong: false, // true, wenn Kind nach falscher Antwort das Wort wiederholt
     cardToken: 0            // zählt bei jeder neuen Karte hoch, um verspätete Ergebnisse zu erkennen
   };
   const collapsedWordGroups = new Set();
@@ -3653,7 +3699,7 @@ const UIController = (() => {
     if (tab === 'storage') renderStorageWordList();
     if (tab === 'treasure') renderTreasureList();
     if (tab === 'hafen') renderHafen();
-    if (tab === 'data') { updateDailyGoalUI(); renderPiratEinstellung(); }
+    if (tab === 'data') { updateDailyGoalUI(); renderPiratEinstellung(); renderStatistics(); }
     zeigePiratRolle(tab);
     if (tab === 'learn') {
       const promotedWords = taeglichAuffuellen();
@@ -4016,6 +4062,8 @@ const UIController = (() => {
     document.getElementById('word-emoji').innerText = current.stammdaten?.emoji || EmojiModule.getForWord(current.stammdaten.wort);
     document.getElementById('digital-feedback').style.display = 'none';
     document.getElementById('digital-next-area').style.display = 'none';
+    document.getElementById('retry-hint').style.display = 'none';
+    state.retryAfterWrong = false;
     document.getElementById('primary-action-text').textContent = state.learningMode === 'paper' ? 'Lösung anzeigen' : 'Prüfen';
     const primaryActionIcon = document.getElementById('primary-action-icon');
     primaryActionIcon.innerHTML = '<img class="action-image" src="./momo-ergebnis.webp" alt="">';
@@ -4157,7 +4205,7 @@ function revealWord() {
 
   async function checkDigitalAnswer() {
     if (state.currentWordIndex === -1) return;
-    
+
     const userInput = document.getElementById('user-input').value.trim();
     if (!userInput) return;
 
@@ -4195,7 +4243,6 @@ function revealWord() {
     const feedback = document.getElementById('digital-feedback');
 
     document.getElementById('digital-input-area').style.display = 'none';
-    document.getElementById('digital-next-area').style.display = 'block';
     targetEl.style.display = 'block';
     feedback.style.display = 'block';
 
@@ -4207,6 +4254,8 @@ function revealWord() {
       targetEl.className = 'word-display digital-result richtig';
       renderMarkedWord(targetEl, targetWord, FreschModule.getDoubleConsonantMarks(targetWord));
       feedback.innerHTML = '<div class="digital-correct-message">Richtig!</div>';
+      document.getElementById('digital-next-area').style.display = 'block';
+      document.getElementById('digital-retry-area').style.display = 'none';
     } else {
       AudioModule.playError();
       cardEl.classList.remove('wrong-bg', 'correct-bg');
@@ -4261,6 +4310,24 @@ function revealWord() {
         <div style="font-size: 0.95rem; color: #5b6472; margin-bottom: 8px;">deine Eingabe: <span style="font-family: monospace; letter-spacing: 1px;">${highlightedInput}</span></div>
         ${texte.map(t => `<div>${t}</div>`).join('')}
       `;
+
+      // Nach falscher Antwort: Inputfeld wieder freigeben für Wiederholung
+      document.getElementById('digital-next-area').style.display = 'none';
+      document.getElementById('digital-feedback').style.display = 'block';
+      document.getElementById('digital-input-area').style.display = 'block';
+      document.getElementById('retry-hint').style.display = 'block';
+      state.retryAfterWrong = true;
+      state.checkInProgress = false;
+      document.getElementById('user-input').value = '';
+      // Button für Wiederholung anpassen
+      document.getElementById('speak-button').style.display = 'none';
+      document.getElementById('primary-action-icon').innerHTML = '<img class="action-image" src="./momo-ergebnis.webp" alt="">';
+      document.getElementById('primary-action-text').textContent = 'Absenden';
+      const primaryButton2 = document.getElementById('dock-primary-btn');
+      primaryButton2.classList.remove('digital-next');
+      primaryButton2.classList.add('image-action');
+      document.getElementById('user-input').focus();
+      return;
     }
 
     document.getElementById('speak-button').style.display = 'none';
@@ -4289,6 +4356,8 @@ function revealWord() {
     }
 
     if (document.getElementById('digital-input-area').style.display !== 'none') {
+      checkDigitalAnswer();
+    } else if (document.getElementById('digital-retry-area').style.display !== 'none') {
       checkDigitalAnswer();
     } else if (document.getElementById('digital-next-area').style.display !== 'none') {
       proceedFromDigital();
@@ -4546,6 +4615,56 @@ function revealWord() {
       dublonen: StorageModule.getProfilDaten('dublonen') || [],
       pirat: StorageModule.getProfilDaten('pirat') || null
     }, `Lernwoerter-Lernstand-${dateiName(profil?.name)}-${heuteText()}.json`);
+  }
+
+  function renderStatistics() {
+    const profil = serverMode ? { name: 'Server' } : StorageModule.getAktivesProfil();
+    const profilName = profil?.name || 'Unbekannt';
+    document.getElementById('stats-profil-name').textContent = `(${profilName})`;
+
+    const protokoll = StorageModule.getProfilDaten('protokoll') || {};
+    let totalBeantwortet = 0, totalRichtig = 0, totalFalsch = 0;
+    Object.values(protokoll).forEach(dayData => {
+      if (dayData && typeof dayData === 'object') {
+        const beantwortet = Number(dayData.beantwortet) || 0;
+        const falsch = Number(dayData.falsch) || 0;
+        totalBeantwortet += beantwortet;
+        totalFalsch += falsch;
+        totalRichtig += beantwortet - falsch;
+      }
+    });
+
+    document.getElementById('stat-total').textContent = totalBeantwortet;
+    document.getElementById('stat-correct').textContent = totalRichtig;
+    document.getElementById('stat-wrong').textContent = totalFalsch;
+    const rate = totalBeantwortet > 0 ? Math.round((totalRichtig / totalBeantwortet) * 100) : 0;
+    document.getElementById('stat-rate').textContent = rate + '%';
+
+    const wordStats = state.words
+      .filter(w => (w.userdaten?.fehlerZaehler ?? 0) > 0)
+      .map(w => ({
+        wort: w.stammdaten.wort,
+        emoji: w.stammdaten.emoji,
+        fehlerZaehler: w.userdaten.fehlerZaehler
+      }))
+      .sort((a, b) => b.fehlerZaehler - a.fehlerZaehler)
+      .slice(0, 10);
+
+    const listEl = document.getElementById('difficult-words-list');
+    const noDataEl = document.getElementById('stats-no-data');
+    listEl.innerHTML = '';
+
+    if (wordStats.length === 0) {
+      noDataEl.style.display = 'block';
+    } else {
+      noDataEl.style.display = 'none';
+      wordStats.forEach((item, idx) => {
+        const li = document.createElement('li');
+        li.innerHTML = `<span>${idx + 1}. ${esc(item.emoji)} <strong>${esc(item.wort)}</strong></span>
+          <span class="word-error-count">${item.fehlerZaehler}× falsch</span>`;
+        listEl.appendChild(li);
+      });
+    }
   }
 
   async function exportKomplett() {
@@ -5634,6 +5753,7 @@ function revealWord() {
     executeImport,
     renderWordList,
     renderStorageWordList,
+    renderStatistics,
     renderHafen,
     expeditionAntippen,
     expeditionVerlassen,
