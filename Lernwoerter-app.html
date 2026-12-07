@@ -24,12 +24,12 @@
  .app-shell { width: 100%; max-width: 1080px; margin: 0 auto; padding: 14px 18px 32px; display: flex; flex-direction: column; gap: 20px; }
  .app-header {
   position: sticky; top: 10px; z-index: 30; display: grid;
-  grid-template-columns: auto auto minmax(180px, 1fr); align-items: center; gap: 10px;
-  padding: 10px 12px; border: 1px solid rgba(226,232,240,.8); border-radius: 22px;
+  grid-template-columns: auto 1fr auto; align-items: center; gap: 8px;
+  padding: 8px 10px; border: 1px solid rgba(226,232,240,.8); border-radius: 20px;
   background: rgba(255,255,255,.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 4px 20px -2px rgba(15,23,42,.05), 0 2px 6px -1px rgba(15,23,42,.03);
  }
- .brand-row { display: flex; align-items: center; gap: 11px; min-width: 0; }
+ .brand-row { display: none; align-items: center; gap: 11px; min-width: 0; }
  .brand-icon { width: 42px; height: 42px; flex: 0 0 auto; display: block; border-radius: 14px; object-fit: cover; box-shadow: 0 3px 8px rgba(99,102,241,.18); }
  .brand-copy h1 { margin: 0; color: #1e293b; font-size: 16px; line-height: 1.15; font-weight: 800; }
  .status-row { grid-column: 1 / -1; display: flex; flex-wrap: nowrap; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; }
@@ -38,7 +38,7 @@
  .status-local { background: #fef3c7; color: #92400e; }
  .header-actions { justify-self: end; display: flex; align-items: center; gap: 8px; }
  .navigation-menu { position: relative; }
- .current-section { color: #334155; font-size: 14px; font-weight: 800; white-space: nowrap; }
+ .current-section { display: none; color: #334155; font-size: 14px; font-weight: 800; white-space: nowrap; }
  .menu-toggle { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 0; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #334155; font-size: 23px; cursor: pointer; transition: background .18s ease, transform .18s ease; }
  .menu-toggle:hover, .menu-toggle[aria-expanded="true"] { background: #f1f5f9; }
  .menu-toggle:active { transform: scale(.94); }
@@ -622,7 +622,6 @@
     </div>
    </section>
 
-   <div id="stats" class="stats"></div>
    <div id="daily-goal-celebration" class="celebration-overlay" role="dialog" aria-modal="true" aria-labelledby="celebration-title" hidden>
     <div id="celebration-confetti" class="celebration-confetti" aria-hidden="true"></div>
     <div class="celebration-message" id="celebration-message">
@@ -704,6 +703,7 @@
     </div>
     <div id="hafen-inhalt"></div>
    </div>
+   <div id="stats" class="stats"></div>
   </section>
 
   <section id="treasure-tab" class="app-view" style="display: none;">
@@ -3111,6 +3111,7 @@ const UIController = (() => {
     lastIntensiveWordId: null,
     checkInProgress: false, // true, solange eine digitale Eingabe geprüft wird
     retryAfterWrong: false, // true, wenn Kind nach falscher Antwort das Wort wiederholt
+    awaitingRetryWrite: false, // true, wenn Kind im Papier-Modus das Wort nochmal schreiben soll
     cardToken: 0            // zählt bei jeder neuen Karte hoch, um verspätete Ergebnisse zu erkennen
   };
   const collapsedWordGroups = new Set();
@@ -4311,22 +4312,41 @@ function revealWord() {
         ${texte.map(t => `<div>${t}</div>`).join('')}
       `;
 
-      // Nach falscher Antwort: Inputfeld wieder freigeben für Wiederholung
-      document.getElementById('digital-next-area').style.display = 'none';
-      document.getElementById('digital-feedback').style.display = 'block';
-      document.getElementById('digital-input-area').style.display = 'block';
-      document.getElementById('retry-hint').style.display = 'block';
+      // Nach falscher Antwort: Lösung 1,5 Sekunden zeigen, dann direkt nochmal schreiben
       state.retryAfterWrong = true;
       state.checkInProgress = false;
-      document.getElementById('user-input').value = '';
-      // Button für Wiederholung anpassen
+      state.pendingIsCorrect = false;
+      state.helpUsed = false;
+
       document.getElementById('speak-button').style.display = 'none';
-      document.getElementById('primary-action-icon').innerHTML = '<img class="action-image" src="./momo-ergebnis.webp" alt="">';
-      document.getElementById('primary-action-text').textContent = 'Absenden';
-      const primaryButton2 = document.getElementById('dock-primary-btn');
-      primaryButton2.classList.remove('digital-next');
-      primaryButton2.classList.add('image-action');
-      document.getElementById('user-input').focus();
+      document.getElementById('peek-button').style.display = 'none';
+      document.getElementById('digital-next-area').style.display = 'none';
+
+      setTimeout(() => {
+        if (state.cardToken !== cardToken) return; // Karte hat sich geändert
+
+        // Feedback und Lösung verstecken, Inputfeld freigeben
+        document.getElementById('digital-feedback').style.display = 'none';
+        document.getElementById('word-target').style.display = 'none';
+        document.getElementById('status-icon').textContent = '';
+        const cardEl = document.getElementById('learning-card');
+        cardEl.classList.remove('wrong-bg', 'correct-bg');
+
+        // Zurück zum Input-Modus
+        document.getElementById('digital-input-area').style.display = 'block';
+        document.getElementById('retry-hint').style.display = 'block';
+        document.getElementById('user-input').value = '';
+        document.getElementById('user-input').focus();
+
+        // Button zurück zum Prüfen
+        document.getElementById('speak-button').style.display = 'flex';
+        const primaryButton = document.getElementById('dock-primary-btn');
+        primaryButton.classList.remove('digital-next');
+        primaryButton.classList.add('image-action');
+        document.getElementById('primary-action-icon').innerHTML = '<img class="action-image" src="./momo-ergebnis.webp" alt="">';
+        document.getElementById('primary-action-text').textContent = 'Prüfen';
+      }, 1500);
+
       return;
     }
 
@@ -4356,8 +4376,6 @@ function revealWord() {
     }
 
     if (document.getElementById('digital-input-area').style.display !== 'none') {
-      checkDigitalAnswer();
-    } else if (document.getElementById('digital-retry-area').style.display !== 'none') {
       checkDigitalAnswer();
     } else if (document.getElementById('digital-next-area').style.display !== 'none') {
       proceedFromDigital();
@@ -4438,7 +4456,13 @@ function revealWord() {
         : dailyProgress.streak ? 'streak'
         : dailyProgress.zwischenbilanz ? 'zwischenbilanz' : null;
       updateStreakUI();
-      nextWord(!meldung && !streakBonus);
+      // Im Papier-Modus: vor dem nächsten Wort eine Aufforderung zum Nochmal-Schreiben anzeigen
+      if (state.learningMode === 'paper' && !meldung && !streakBonus) {
+        state.awaitingRetryWrite = true;
+        showRetryWritePrompt();
+      } else {
+        nextWord(!meldung && !streakBonus);
+      }
       if (meldung) {
         AudioModule.playDailyGoalSuccess();
         showDailyGoalCelebration(meldung, dailyProgress.streak);
@@ -4457,6 +4481,32 @@ function revealWord() {
     } finally {
       state.answerInProgress = false;
     }
+  }
+
+  function showRetryWritePrompt() {
+    const evalArea = document.getElementById('eval-area');
+    const wordTarget = document.getElementById('word-target');
+    evalArea.style.display = 'none';
+    // Bietet eine Aufforderung zum Nochmal-Schreiben an
+    document.getElementById('actionBarAfter').innerHTML = `
+      <div class="retry-write-container" style="display: flex; flex-direction: column; align-items: center; gap: 20px; padding: 20px; text-align: center;">
+        <div style="font-size: 18px; font-weight: 800; color: #334155;">Schreib das Wort nochmal! ✍️</div>
+        <button class="action-button correct image-action" style="width: 100%; margin: 0;" onclick="continueAfterRetryWrite()">
+          <span>Fertig!</span>
+        </button>
+      </div>
+    `;
+  }
+
+  function continueAfterRetryWrite() {
+    state.awaitingRetryWrite = false;
+    document.getElementById('actionBarAfter').innerHTML = `
+      <div id="eval-area" class="eval-grid" style="display: none;">
+        <button class="action-button wrong image-action" onclick="answer(false)"><img class="action-image" src="./momo-fehler-1.webp" alt=""><span>Leider falsch</span></button>
+        <button class="action-button correct image-action" onclick="answer(true)"><img class="action-image" src="./momo-richtig.webp" alt=""><span>Richtig! Weiter</span></button>
+      </div>
+    `;
+    nextWord(false);
   }
 
   async function addWord() {
@@ -5729,6 +5779,7 @@ function revealWord() {
     openGuide,
     toggleSound,
     answer,
+    continueAfterRetryWrite,
     addWord,
     deleteWord,
     toggleIntensiv,
@@ -5780,6 +5831,7 @@ window.handleInputKey = (e) => UIController.handleInputKey(e);
 window.checkDigitalAnswer = () => UIController.checkDigitalAnswer();
 window.proceedFromDigital = () => UIController.proceedFromDigital();
 window.answer = (c) => UIController.answer(c);
+window.continueAfterRetryWrite = () => UIController.continueAfterRetryWrite();
 window.addWord = () => UIController.addWord();
 window.renderWordList = () => UIController.renderWordList();
 document.addEventListener('click', (event) => {
