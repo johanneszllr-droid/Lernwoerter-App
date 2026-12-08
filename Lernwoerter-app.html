@@ -5,7 +5,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Lernwörter-App</title>
  <!-- Manuelle Versionsnummer, wird unter „Settings“ angezeigt. -->
- <meta name="app-version" content="1.4.11">
+ <meta name="app-version" content="1.4.12">
  <meta name="theme-color" content="#f8fafc">
  <link rel="icon" type="image/png" href="./Momo_Maus.png">
  <link rel="apple-touch-icon" href="./Momo_Maus.png">
@@ -555,6 +555,7 @@
     <button class="drawer-close" type="button" aria-label="Navigation schließen" onclick="UIController.closeNavigationMenu()">×</button>
    </div>
    <button class="nav-tab" id="nav-manage" data-tab="manage" onclick="showTab('manage')">📖 <span>Wörterbuch</span></button>
+   <button class="nav-tab" id="nav-logbuch" data-tab="logbuch" onclick="showTab('logbuch')">📊 <span>Logbuch</span></button>
    <button class="nav-tab" id="nav-storage" data-tab="storage" onclick="showTab('storage')">📋 <span>Reihenfolge der Aufträge</span></button>
    <button class="nav-tab" id="nav-data" data-tab="data" onclick="showTab('data')">⚙️ <span>Settings</span></button>
    <button class="nav-tab" id="nav-profiles" type="button" hidden onclick="UIController.openProfileDialog('verwalten')">👤 <span>Profile</span></button>
@@ -610,14 +611,14 @@
     </div>
 
     <div id="actionBarBefore" class="action-bar before">
-     <button class="action-button speak image-action" id="speak-button" onclick="speakCurrentWord()"><img class="action-image" src="./momo-vorlesen.webp" alt=""><span>Vorlesen</span></button>
+     <button class="action-button speak image-action" id="speak-button" onclick="speakCurrentWord()"><img class="action-image" src="./images/momo-vorlesen.webp" alt=""><span>Vorlesen</span></button>
      <button class="action-button peek image-action" id="peek-button" onclick="peekWord()"><img class="action-image" src="./momo-tipp_1.webp" alt=""><span>Tipp</span></button>
-     <button class="action-button primary image-action" id="dock-primary-btn" onclick="UIController.handlePrimaryAction()"><span id="primary-action-icon" class="action-icon"><img class="action-image" src="./momo-ergebnis.webp" alt=""></span><span id="primary-action-text">Lösung anzeigen</span></button>
+     <button class="action-button primary image-action" id="dock-primary-btn" onclick="UIController.handlePrimaryAction()"><span id="primary-action-icon" class="action-icon"><img class="action-image" src="./images/momo-ergebnis.webp" alt=""></span><span id="primary-action-text">Lösung anzeigen</span></button>
     </div>
     <div id="actionBarAfter" class="action-bar after" style="display: none;">
      <div id="eval-area" class="eval-grid" style="display: none;">
       <button class="action-button wrong image-action" onclick="answer(false)"><img class="action-image" src="./momo-fehler-1.webp" alt=""><span>Leider falsch</span></button>
-      <button class="action-button correct image-action" onclick="answer(true)"><img class="action-image" src="./momo-richtig.webp" alt=""><span>Richtig! Weiter</span></button>
+      <button class="action-button correct image-action" onclick="answer(true)"><img class="action-image" src="./images/momo-richtig.webp" alt=""><span>Richtig! Weiter</span></button>
      </div>
     </div>
    </section>
@@ -683,6 +684,40 @@
    <ul id="word-list"></ul>
   </section>
 
+  <section id="logbuch-tab" class="app-view" style="display: none;">
+   <div class="bento-panel">
+    <div class="panel-heading">
+     <h2>📊 Logbuch</h2>
+     <p>Lernfortschritt und die Wörter, die Ihrem Kind am meisten Schwierigkeiten bereiten.</p>
+    </div>
+    <div class="stats-container">
+     <div class="stats-overview">
+      <div class="stat-box">
+       <div class="stat-label">Insgesamt beantwortet</div>
+       <div class="stat-value" id="stat-total">0</div>
+      </div>
+      <div class="stat-box">
+       <div class="stat-label">✅ Richtig</div>
+       <div class="stat-value stat-correct" id="stat-correct">0</div>
+      </div>
+      <div class="stat-box">
+       <div class="stat-label">❌ Falsch</div>
+       <div class="stat-value stat-wrong" id="stat-wrong">0</div>
+      </div>
+      <div class="stat-box">
+       <div class="stat-label">Erfolgsquote</div>
+       <div class="stat-value" id="stat-rate">0%</div>
+      </div>
+     </div>
+     <div class="stats-difficult-words">
+      <h4>🎯 Die 10 schwierigsten Wörter:</h4>
+      <ol id="difficult-words-list" class="difficult-words-list"></ol>
+      <p id="stats-no-data" style="text-align: center; color: #94a3b8; font-size: 14px;">Noch keine Fehler registriert</p>
+     </div>
+    </div>
+   </div>
+  </section>
+
   <section id="storage-tab" class="app-view" style="display: none;">
    <div class="bento-panel">
     <div class="panel-heading">
@@ -721,7 +756,7 @@
      <p class="taler-hinweis">Steigt ein Wort in eine höhere Box, ist es mehr wert. Fällt es zurück, sinkt der Wert wieder.</p>
     </details>
     <div class="taler-panel" id="geldbeutel-panel" role="group" aria-label="Dein Geldbeutel">
-     <img class="geldbeutel-bild" src="./beutel-maeusekoenig.webp" alt="" width="72" height="71">
+     <img class="geldbeutel-bild" src="./images/beutel-maeusekoenig.webp" alt="" width="72" height="71">
      <div class="geldbeutel-text">
       <div class="taler-total"><strong id="dublonen-total">0</strong> <span id="dublonen-wort">Dublonen</span></div>
       <p id="dublonen-hinweis" class="taler-hinweis"></p>
@@ -794,34 +829,6 @@
       <label class="btn file-button">Lernstand importieren<input type="file" id="import-lernstand-file" accept=".json,application/json" onchange="UIController.importLernstandDatei(event)"></label>
      </div>
     </article>
-    <article class="data-card">
-     <div><div class="data-card-icon">📊</div><h3>Statistiken <span id="stats-profil-name"></span></h3><p>Lernfortschritt und die Wörter, die Ihrem Kind am meisten Schwierigkeiten bereiten.</p></div>
-     <div class="stats-container">
-      <div class="stats-overview">
-       <div class="stat-box">
-        <div class="stat-label">Insgesamt beantwortet</div>
-        <div class="stat-value" id="stat-total">0</div>
-       </div>
-       <div class="stat-box">
-        <div class="stat-label">✅ Richtig</div>
-        <div class="stat-value stat-correct" id="stat-correct">0</div>
-       </div>
-       <div class="stat-box">
-        <div class="stat-label">❌ Falsch</div>
-        <div class="stat-value stat-wrong" id="stat-wrong">0</div>
-       </div>
-       <div class="stat-box">
-        <div class="stat-label">Erfolgsquote</div>
-        <div class="stat-value" id="stat-rate">0%</div>
-       </div>
-      </div>
-      <div class="stats-difficult-words">
-       <h4>🎯 Die 10 schwierigsten Wörter:</h4>
-       <ol id="difficult-words-list" class="difficult-words-list"></ol>
-       <p id="stats-no-data" style="text-align: center; color: #94a3b8; font-size: 14px;">Noch keine Fehler registriert</p>
-      </div>
-     </div>
-    </article>
     <article class="data-card" id="komplett-card">
      <div><div class="data-card-icon">🛟</div><h3>Komplettsicherung</h3><p>Wortliste und alle Profile in einer Datei. Beim Wiederherstellen wird alles in diesem Browser durch die Sicherung ersetzt.</p></div>
      <div class="data-card-actions">
@@ -856,10 +863,10 @@
   </section>
  </div>
 
- <button id="pirat-rolle" class="pirat-rolle" type="button" onclick="UIController.piratOeffnen()" aria-label="Eine geheimnisvolle Schriftrolle. Antippen" hidden><img src="./schatzkarte-rolle.webp" alt=""><span>Psst …</span></button>
+ <button id="pirat-rolle" class="pirat-rolle" type="button" onclick="UIController.piratOeffnen()" aria-label="Eine geheimnisvolle Schriftrolle. Antippen" hidden><img src="./images/schatzkarte-rolle.webp" alt=""><span>Psst …</span></button>
  <dialog id="pirat-dialog" class="pirat-dialog" aria-label="Angebot des Piraten">
   <p id="pirat-text" class="pirat-blase" aria-live="polite"></p>
-  <img class="pirat-bild" src="./pirat-haendler.webp" alt="Ein Pirat hält dir eine Karte hin" width="560" height="397">
+  <img class="pirat-bild" src="./images/pirat-haendler.webp" alt="Ein Pirat hält dir eine Karte hin" width="560" height="397">
   <div id="pirat-angebot">
    <p id="pirat-beutel" class="pirat-beutel"></p>
    <div class="pirat-knoepfe">
@@ -3084,7 +3091,9 @@ const SchatzkarteModule = (() => {
     const ziel = entdeckt.length ? [entdeckt.at(-1)[2] + 52, entdeckt.at(-1)[3] + 22] : [HAFEN[0] + 48, HAFEN[1] - 8];
     s += `<g transform="translate(${ziel[0]} ${ziel[1]})">
       <ellipse cx="0" cy="16" rx="22" ry="5" fill="#2f6f7b" opacity=".35"/>
-      <text text-anchor="middle" font-size="40" y="14">⛵</text></g>`;
+      <svg x="-32" y="-32" width="64" height="64" viewBox="0 0 64 64" preserveAspectRatio="none">
+        <image x="-576" y="-512" width="1024" height="1024" href="./images/designer-sprites.png"/>
+      </svg></g>`;
 
     s += `<g transform="translate(40 575)">${MATERIAL.map((mat, k) => `<circle cx="${k * 92}" cy="0" r="7" fill="${mat.farbe}" stroke="#5b3a16" stroke-width="1.3"/><text x="${k * 92 + 12}" y="5" font-size="13" font-weight="700" fill="#5b3a16">${mat.name}</text>`).join('')}</g>`;
     return `<svg viewBox="0 0 960 620" role="img" aria-label="Schatzkarte: ${entdeckt.length} von ${inseln.length} Inseln entdeckt">${s}</svg>`;
@@ -3682,6 +3691,7 @@ const UIController = (() => {
       learn: { id: 'learn-tab', title: 'Entdecken' },
       hafen: { id: 'hafen-tab', title: 'Hafen' },
       manage: { id: 'manage-tab', title: 'Wörterbuch' },
+      logbuch: { id: 'logbuch-tab', title: 'Logbuch' },
       storage: { id: 'storage-tab', title: 'Reihenfolge der Aufträge' },
       treasure: { id: 'treasure-tab', title: 'Schatztruhe' },
       data: { id: 'data-tab', title: 'Settings' }
@@ -3697,10 +3707,11 @@ const UIController = (() => {
       else button.removeAttribute('aria-current');
     });
     if (tab === 'manage') resetWordListView();
+    if (tab === 'logbuch') renderStatistics();
     if (tab === 'storage') renderStorageWordList();
     if (tab === 'treasure') renderTreasureList();
     if (tab === 'hafen') renderHafen();
-    if (tab === 'data') { updateDailyGoalUI(); renderPiratEinstellung(); renderStatistics(); }
+    if (tab === 'data') { updateDailyGoalUI(); renderPiratEinstellung(); }
     zeigePiratRolle(tab);
     if (tab === 'learn') {
       const promotedWords = taeglichAuffuellen();
@@ -4067,7 +4078,7 @@ const UIController = (() => {
     state.retryAfterWrong = false;
     document.getElementById('primary-action-text').textContent = state.learningMode === 'paper' ? 'Lösung anzeigen' : 'Prüfen';
     const primaryActionIcon = document.getElementById('primary-action-icon');
-    primaryActionIcon.innerHTML = '<img class="action-image" src="./momo-ergebnis.webp" alt="">';
+    primaryActionIcon.innerHTML = '<img class="action-image" src="./images/momo-ergebnis.webp" alt="">';
 
     targetEl.className = 'word-display';
     targetEl.style.display = 'none';
@@ -4343,7 +4354,7 @@ function revealWord() {
         const primaryButton = document.getElementById('dock-primary-btn');
         primaryButton.classList.remove('digital-next');
         primaryButton.classList.add('image-action');
-        document.getElementById('primary-action-icon').innerHTML = '<img class="action-image" src="./momo-ergebnis.webp" alt="">';
+        document.getElementById('primary-action-icon').innerHTML = '<img class="action-image" src="./images/momo-ergebnis.webp" alt="">';
         document.getElementById('primary-action-text').textContent = 'Prüfen';
       }, 1500);
 
@@ -4503,7 +4514,7 @@ function revealWord() {
     document.getElementById('actionBarAfter').innerHTML = `
       <div id="eval-area" class="eval-grid" style="display: none;">
         <button class="action-button wrong image-action" onclick="answer(false)"><img class="action-image" src="./momo-fehler-1.webp" alt=""><span>Leider falsch</span></button>
-        <button class="action-button correct image-action" onclick="answer(true)"><img class="action-image" src="./momo-richtig.webp" alt=""><span>Richtig! Weiter</span></button>
+        <button class="action-button correct image-action" onclick="answer(true)"><img class="action-image" src="./images/momo-richtig.webp" alt=""><span>Richtig! Weiter</span></button>
       </div>
     `;
     nextWord(false);
@@ -5452,7 +5463,7 @@ function revealWord() {
     const gruende = neu.map(b => b.art === 'rang' ? `+${b.betrag} Dublonen für deinen neuen Rang ${b.rang}`
       : b.art === 'streak' ? `+${b.betrag} Dublonen für ${b.tage} Tage am Stück 🔥` : `+${b.betrag} Dublonen für dein Tagesziel`);
     const zeile = document.getElementById('celebration-bonus');
-    zeile.innerHTML = `<img class="celebration-beutel" src="./beutel-maeusekoenig.webp" alt=""><span>${gruende.join('<br>')}<br>Im Beutel: ${dublonenStand().toLocaleString('de-DE')}</span>`;
+    zeile.innerHTML = `<img class="celebration-beutel" src="./images/beutel-maeusekoenig.webp" alt=""><span>${gruende.join('<br>')}<br>Im Beutel: ${dublonenStand().toLocaleString('de-DE')}</span>`;
     zeile.hidden = false;
   }
 
