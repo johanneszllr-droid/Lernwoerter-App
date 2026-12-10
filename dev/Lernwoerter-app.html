@@ -82,6 +82,7 @@
  .learning-card-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 28px 0; text-align: center; }
  .emoji-badge { width: 160px; height: 160px; display: grid; place-items: center; border: 1px solid #e2e8f0; border-radius: 28px; background: linear-gradient(180deg,#f8fafc,#f1f5f9); box-shadow: inset 0 2px 8px rgba(15,23,42,.03); }
  .word-icon { font-size: 121px; line-height: 1; user-select: none; }
+ .word-icon img { display: block; width: 121px; height: 121px; object-fit: contain; pointer-events: none; }
  .learning-content { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 520px; gap: 10px; }
  .word-display { min-height: 50px; margin: 8px 0; color: #334155; font-size: clamp(2rem,6vw,3rem); font-weight: 800; letter-spacing: .02em; }
  .word-display.digital-result { font-size: clamp(2rem,7vw,3.4rem); color: #334155; letter-spacing: .04em; }
@@ -230,6 +231,14 @@
 .rang-balken i { position: absolute; inset: 0 auto 0 0; width: var(--rang, 0%); border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #fbbf24 60%, #fde68a); transition: width .6s ease; }
 .rang-balken span { position: relative; display: block; text-align: center; line-height: 22px; font-size: 12px; font-weight: 800; color: #312e81; }
 .rang-hinweis { margin: 8px 0 0; color: #475569; font-size: 12px; }
+.rang-gegenstaende { margin: 10px 0 0; }
+.rang-gegenstaende > p { margin: 0 0 6px; color: #312e81; font-size: 13px; font-weight: 800; }
+.rang-gegenstaende ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.rang-gegenstaende li { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border: 2px solid #c7d2fe; border-radius: 14px; background: #fff; font-size: 13px; font-weight: 800; color: #1e293b; }
+.rang-gegenstaende li img { width: 36px; height: 36px; object-fit: contain; }
+.rang-gegenstaende li small { display: block; font-size: 11px; font-weight: 700; color: #64748b; }
+.rang-gegenstaende li.da { border-color: #86efac; background: #f0fdf4; }
+.rang-gegenstaende li.fehlt img { filter: grayscale(1); opacity: .5; }
 .taler-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 0 0 16px; padding: 14px 16px; border: 2px solid #fcd34d; border-radius: 18px; background: linear-gradient(135deg, #fffbeb, #fef3c7); }
 .taler-total { display: flex; align-items: baseline; gap: 8px; color: #92400e; font-size: 18px; font-weight: 800; }
 .taler-total strong { font-size: clamp(30px, 8vw, 40px); color: #b45309; }
@@ -381,6 +390,10 @@
 .expedition-wasserzeichen span:nth-child(4) { bottom: 10px; right: 12px; }
 @media (max-width: 760px) { .expedition-wasserzeichen span { font-size: 44px; } }
 .learning-card.expedition-modus { border: 3px solid var(--m3); background: linear-gradient(180deg, var(--m2), #fff 38%); }
+/* Gegenstands-Wort beim Entdecken: Seekarte als Hintergrund (nicht bei Richtig/Falsch-Farbe) */
+.learning-card.seekarte:not(.wrong-bg):not(.correct-bg) { background: #f3e3b8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 560' preserveAspectRatio='xMidYMid slice'%3E %3Cdefs%3E%3CradialGradient id='p' cx='50%25' cy='45%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23fbf3dc'/%3E%3Cstop offset='.7' stop-color='%23f3e3b8'/%3E%3Cstop offset='1' stop-color='%23e2c98d'/%3E%3C/radialGradient%3E%3C/defs%3E %3Crect width='800' height='560' fill='url(%23p)'/%3E %3Cg stroke='%23a0743a' stroke-opacity='.16' stroke-width='1.2'%3E %3Cpath d='M0 80H800M0 160H800M0 240H800M0 320H800M0 400H800M0 480H800'/%3E %3Cpath d='M100 0V560M200 0V560M300 0V560M400 0V560M500 0V560M600 0V560M700 0V560'/%3E%3C/g%3E %3Cg fill='none' stroke='%233b82a6' stroke-opacity='.22' stroke-width='2.5' stroke-linecap='round'%3E %3Cpath d='M70 300q12-10 24 0t24 0M560 120q12-10 24 0t24 0M600 470q12-10 24 0t24 0M240 470q12-10 24 0t24 0M320 70q12-10 24 0t24 0'/%3E%3C/g%3E %3Cpath d='M60 520C180 470 210 380 320 360S520 300 600 200S700 90 760 60' fill='none' stroke='%239a3412' stroke-opacity='.28' stroke-width='3' stroke-dasharray='10 9' stroke-linecap='round'/%3E %3Cpath d='M730 40l18 20M748 40l-18 20' stroke='%23b91c1c' stroke-opacity='.4' stroke-width='5' stroke-linecap='round'/%3E %3Cpath d='M34 120c20-26 64-30 84-8s10 50-22 58-78-20-62-50z' fill='%23d9b874' fill-opacity='.45' stroke='%238a6a32' stroke-opacity='.3' stroke-width='2'/%3E %3Cg transform='translate(690 450)' stroke='%237c5a2a' stroke-opacity='.35' fill='none' stroke-width='2'%3E %3Ccircle r='58'/%3E%3Ccircle r='46' stroke-dasharray='3 5'/%3E %3Cpath d='M0-70L10-10 0 0-10-10ZM0 70L10 10 0 0-10 10ZM-70 0L-10-10 0 0-10 10ZM70 0L10-10 0 0 10 10Z' fill='%23a0743a' fill-opacity='.22'/%3E %3Cpath d='M-38-38L-6-6M38 38L6 6M38-38L6-6M-38 38L-6 6'/%3E%3C/g%3E %3Ctext x='690' y='368' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='700' fill='%237c5a2a' fill-opacity='.4'%3EN%3C/text%3E %3C/svg%3E") center / cover no-repeat; border-color: #d6b46a; }
+.learning-card.seekarte .learning-card-header { border-bottom-color: rgba(160,116,58,.25); }
+.learning-card.seekarte .emoji-badge { background: rgba(255,251,235,.75); border-color: #e7cf98; }
  .storage-word-text { flex: 1; min-width: 0; color: #1e293b; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
  .storage-order-actions { display: flex; gap: 5px; }
  .storage-order-actions .btn { min-width: 38px; min-height: 36px; padding: 5px 9px; border-radius: 9px; font-size: 17px; }
@@ -497,6 +510,7 @@
   .learning-card-main { padding: 22px 0; }
   .emoji-badge { width: 136px; height: 136px; border-radius: 23px; }
   .word-icon { font-size: 106px; }
+  .word-icon img { width: 106px; height: 106px; }
   .action-bar { gap: 7px; padding-top: 13px; }
   .action-bar.before { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .action-button { min-height: 52px; gap: 4px; padding: 8px 5px; font-size: 10px; flex-direction: column; }
@@ -2656,6 +2670,8 @@ const GEGENSTAND_DATEN = {
   ],
   // nicht baubare Grundstoffe je Rang: Übergang (F-34) für Kinder, die den Rang schon vor den Gegenständen hatten
   grundstoffeJeRang: {"Schiffsjunge": ["Stoff", "Schnur", "Leder", "Nagel", "Hammer", "Treibholz", "Säge", "Teer", "Hobel", "Schaufel", "Wabe"], "Matrose": ["Kompassgehäuse", "Kompassnadel", "Fernrohr", "Steuerrad", "Segel", "Tau", "Pottasche", "Kalk", "Quarzsand", "Lehm", "Kohle", "Stein", "Spitzhacke"], "Smutje": ["Hartkeks", "Gewürzbeutel", "Medizin", "Zitrone"], "Navigator": ["Sextant", "Seekarte", "Sturmsegel", "Rettungsring", "Sturmlaterne"], "Steuermann": ["Logbuch", "Schiffsglocke", "Galionsfigur", "Achterdeck", "Mast", "Fackel", "Fass", "Schwarzpulver"], "Kapitän": ["Kapitänskajüte", "Piratenkodex", "Kanone", "Eisen", "Kanonenkugel", "Pistole", "Enterhaken", "Harpune"], "Admiral": ["Gold", "Admiralssäbel", "Messing", "Krabbe", "Kleinkrake", "Muschel", "Seestern", "Koralle", "Fisch"]},
+  // verlangte Gegenstände je Rang (F-34): ab Box 2 nötig; die App zeigt sie bei der Rang-Anzeige
+  gegenstaendeJeRang: {"Schiffsjunge": ["Piratenhemd", "Stiefel"], "Matrose": ["Kompass", "Fernrohr"], "Smutje": ["Hartkeks", "Gewürzbeutel"], "Navigator": ["Sextant", "Seekarte"], "Steuermann": ["Steuerrad", "Logbuch"], "Kapitän": ["Kapitänskajüte", "Piratenkodex"], "Admiral": ["Goldkompass", "Admiralssäbel", "Meerwasseraquarium"]},
   // Bilddatei in images/items/ (ohne .webp); fehlt ein Eintrag, zeigt die App einen Platzhalter
   bilder: {"Schnur": "Schnur", "Piratenhemd": "Kleidung", "Leder": "Leder", "Nagel": "Nägel", "Hammer": "Hammer", "Stiefel": "Stiefel", "Treibholz": "Treibholz", "Säge": "Säge", "Planke": "Planke", "Teer": "Teer", "Boot": "Boot", "Hobel": "Hobel", "Brett": "Brett", "Paddel": "Paddel", "Ruderboot": "Ruderboot", "Schaufel": "Schaufel", "Wabe": "Wachs", "Kerze": "Kerze", "Kompassgehäuse": "Kompass_Gehäuse", "Kompassnadel": "Kompass_Nadel", "Kompass": "Kompass", "Fernrohr": "Fernrohr", "Steuerrad": "Steuerrad", "Segel": "Segel", "Tau": "Tau", "Küstensegler": "Küstenseegler", "Pottasche": "Pottasche", "Kalk": "Kalk", "Quarzsand": "Quarz", "Lehm": "Lehm", "Kohle": "Kohle", "Stein": "Stein", "Lehmofen": "Lehmofen", "Glas": "Glas", "Laterne": "Laterne", "Spitzhacke": "Spitzhake", "Medizin": "Medizin", "Zitrone": "Zitrusfrüchte", "Sextant": "Sextant", "Seekarte": "Karte", "Sturmsegel": "Sturmseegel", "Rettungsring": "Rettungsring", "Sturmlaterne": "Sturmlampe", "Logbuch": "Buch", "Schiffsglocke": "Schiffsglocke", "Galionsfigur": "Galleonsfigur", "Mast": "Mast", "Fregatte": "Fregatte", "Fackel": "Fackel", "Fass": "Fass", "Schwarzpulver": "Schwarzpulver", "Zündschnur": "Zündschnur", "Sprengladung": "Sprengladung", "Kanone": "Kanone", "Eisen": "Eisen", "Panzerung": "Panzerung", "Kanonenkugel": "Kanonenkugel", "Pistole": "Pistole", "Enterhaken": "Enterhaken", "Expeditionsschiff": "Expeditionsschiff", "Harpune": "Harpune", "Gold": "Gold", "Goldkompass": "Kompass_gold", "Admiralssäbel": "Säbel", "Messing": "Messing", "Aquarium": "Aquarium_leer", "Krabbe": "Krabbe", "Kleinkrake": "Krake_mini", "Muschel": "Muschel", "Seestern": "Seestern2", "Koralle": "Koralle", "Fisch": "Fisch", "Goldfisch": "Goldfisch", "Meerwasseraquarium": "Meerwasseraquarium"},
   // Wortdaten aus lernwoerter-blank.json: so kommt ein fehlendes Gegenstands-Wort in die Wörterliste
@@ -3995,7 +4011,13 @@ const UIController = (() => {
     state.learningMode = mode;
     document.getElementById('mode-paper-btn').classList.toggle('active', mode === 'paper');
     document.getElementById('mode-digital-btn').classList.toggle('active', mode === 'digital');
-    nextWord();
+    // Nach „Leider falsch“ im Papier-Modus ist das Wort schon bewertet: dann wie „Fertig!“ weiter
+    if (state.awaitingRetryWrite) { continueAfterRetryWrite(); return; }
+    // Sonst dasselbe Wort im neuen Modus zeigen (noch nichts bewertet).
+    // War die Lösung schon zu sehen, zählt das wie ein Tipp.
+    const loesungGesehen = state.helpUsed || document.getElementById('word-target').style.display !== 'none';
+    nextWord(false, true);
+    if (state.currentWordIndex !== -1) state.helpUsed = loesungGesehen;
   }
 
   function toggleBoxFilter(box, evt) {
@@ -4211,7 +4233,23 @@ const UIController = (() => {
     nextWord();
   }
 
-  function nextWord(autoSpeak = true) {
+  // Bild im Lernteil: Gegenstände (Piratenspiel) mit ihrem Bild, sonst das Emoji
+  function zeigeWortBild(word) {
+    const el = document.getElementById('word-emoji');
+    const wort = word?.stammdaten?.wort || '';
+    const emoji = word?.stammdaten?.emoji || EmojiModule.getForWord(wort);
+    const src = GegenstandModule.istGegenstand(wort) ? GegenstandModule.bild(WortIdModule.ohneArtikel(wort)) : null;
+    if (!src) { el.textContent = emoji; return; }
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = '';
+    img.draggable = false;
+    img.onerror = () => { el.textContent = emoji; };
+    el.replaceChildren(img);
+  }
+
+  // gleichesWort: aktuelles Wort behalten (z. B. beim Wechsel Papier/Digital)
+  function nextWord(autoSpeak = true, gleichesWort = false) {
     state.cardToken++;
     state.checkInProgress = false;
     state.helpUsed = false;
@@ -4229,7 +4267,7 @@ const UIController = (() => {
     const evalArea = document.getElementById('eval-area');
     const statusIcon = document.getElementById('status-icon');
 
-    cardEl.classList.remove('wrong-bg', 'correct-bg');
+    cardEl.classList.remove('wrong-bg', 'correct-bg', 'seekarte');
     cardEl.classList.remove('animate-card');
     void cardEl.offsetWidth;
     cardEl.classList.add('animate-card');
@@ -4259,7 +4297,8 @@ const UIController = (() => {
       return;
     }
 
-    state.currentWordIndex = pickNextWordIndex();
+    const behalten = gleichesWort && state.currentWordIndex >= 0 && state.currentWordIndex < state.words.length;
+    if (!behalten) state.currentWordIndex = pickNextWordIndex();
     updateExpeditionLook();
 
     // T-020: nichts mehr fällig → kein automatisches Nachrücken, das Kind holt selbst Nachschub
@@ -4293,7 +4332,8 @@ const UIController = (() => {
     const currentBox = current.userdaten?.box ?? 0;
     updateExampleSentence(current);
     document.getElementById('box-info').innerText = LeitnerModule.getBoxLabel(currentBox);
-    document.getElementById('word-emoji').innerText = current.stammdaten?.emoji || EmojiModule.getForWord(current.stammdaten.wort);
+    zeigeWortBild(current);
+    cardEl.classList.toggle('seekarte', GegenstandModule.istGegenstand(current.stammdaten.wort));
     document.getElementById('digital-feedback').style.display = 'none';
     document.getElementById('digital-next-area').style.display = 'none';
     document.getElementById('retry-hint').style.display = 'none';
@@ -4833,13 +4873,13 @@ function revealWord() {
         // Wort oder Lernregel geändert: Schwierigkeit neu berechnen (eine manuelle Stufe bleibt)
         w.stammdaten.schwierigkeit = SchwierigkeitModule.berechne(w.stammdaten);
         if (state.words[state.currentWordIndex] === w) {
-          document.getElementById('word-emoji').textContent = w.stammdaten.emoji;
+          zeigeWortBild(w);
           updateExampleSentence(w);
         }
         if (!await saveAndRefresh()) {
           w.stammdaten = previousStammdaten;
           if (state.words[state.currentWordIndex] === w) {
-            document.getElementById('word-emoji').textContent = w.stammdaten.emoji;
+            zeigeWortBild(w);
             updateExampleSentence(w);
           }
           alert('Die Wortdaten konnten nicht gespeichert werden.');
@@ -5726,7 +5766,22 @@ function revealWord() {
     panel.innerHTML = `<div class="rang-kopf"><span class="rang-emoji" aria-hidden="true">${rang.emoji}</span>
       <div><p class="rang-name">${rang.name}</p><p class="rang-sub">${naechster ? `Nächster Rang: ${naechster.emoji} ${naechster.name}` : 'Höchster Rang erreicht!'}</p></div></div>
       <div class="rang-balken" role="progressbar" aria-label="Fortschritt bis zum nächsten Rang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${prozent}" style="--rang:${prozent}%"><i></i><span>${naechster ? `${zahl(hoechst)} / ${zahl(naechster.ab)} ⭐` : `${zahl(hoechst)} ⭐`}</span></div>
+      ${naechster ? rangGegenstaendeHtml(naechster.name) : ''}
       <p class="rang-hinweis">${naechster ? `Noch ${zahl(fehlt)} ⭐ bis zum ${naechster.name}. ` : ''}Erfahrungspunkte (⭐) bekommst du für Wörter in deinen Boxen und für Münzen. Dein Rang geht nie verloren.</p>`;
+  }
+
+  // F-34: Gegenstände, die der nächste Rang außer den Sternen verlangt (vorhanden = Wort ab Box 2)
+  function rangGegenstaendeHtml(rangName) {
+    const namen = GEGENSTAND_DATEN.gegenstaendeJeRang?.[rangName] || [];
+    if (!namen.length) return '';
+    const besitz = new Set(ladeGegenstaende().map(g => g.name));
+    const eintraege = namen.map(name => {
+      const da = GegenstandModule.vorhanden(name, state.words);
+      const status = da ? '✅ hast du' : besitz.has(name) ? '❓ Wort lernen'
+        : GEGENSTAND_DATEN.rezepte.some(r => r.ergebnis === name) ? 'noch bauen' : 'noch finden';
+      return `<li class="${da ? 'da' : 'fehlt'}">${gegenstandBildHtml(name)}<span>${escapeHtml(name)}<small>${status}</small></span></li>`;
+    }).join('');
+    return `<div class="rang-gegenstaende"><p>Dafür brauchst du außerdem:</p><ul>${eintraege}</ul></div>`;
   }
 
   // Geldbeutel (F-29): Dublonen zum Ausgeben, getrennt von den Erfahrungspunkten.
