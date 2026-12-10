@@ -82,6 +82,7 @@
  .learning-card-main { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 28px 0; text-align: center; }
  .emoji-badge { width: 160px; height: 160px; display: grid; place-items: center; border: 1px solid #e2e8f0; border-radius: 28px; background: linear-gradient(180deg,#f8fafc,#f1f5f9); box-shadow: inset 0 2px 8px rgba(15,23,42,.03); }
  .word-icon { font-size: 121px; line-height: 1; user-select: none; }
+ .word-icon img { display: block; width: 121px; height: 121px; object-fit: contain; pointer-events: none; }
  .learning-content { display: flex; flex-direction: column; align-items: center; width: 100%; max-width: 520px; gap: 10px; }
  .word-display { min-height: 50px; margin: 8px 0; color: #334155; font-size: clamp(2rem,6vw,3rem); font-weight: 800; letter-spacing: .02em; }
  .word-display.digital-result { font-size: clamp(2rem,7vw,3.4rem); color: #334155; letter-spacing: .04em; }
@@ -497,6 +498,7 @@
   .learning-card-main { padding: 22px 0; }
   .emoji-badge { width: 136px; height: 136px; border-radius: 23px; }
   .word-icon { font-size: 106px; }
+  .word-icon img { width: 106px; height: 106px; }
   .action-bar { gap: 7px; padding-top: 13px; }
   .action-bar.before { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .action-button { min-height: 52px; gap: 4px; padding: 8px 5px; font-size: 10px; flex-direction: column; }
@@ -4217,6 +4219,21 @@ const UIController = (() => {
     nextWord();
   }
 
+  // Bild im Lernteil: Gegenstände (Piratenspiel) mit ihrem Bild, sonst das Emoji
+  function zeigeWortBild(word) {
+    const el = document.getElementById('word-emoji');
+    const wort = word?.stammdaten?.wort || '';
+    const emoji = word?.stammdaten?.emoji || EmojiModule.getForWord(wort);
+    const src = GegenstandModule.istGegenstand(wort) ? GegenstandModule.bild(WortIdModule.ohneArtikel(wort)) : null;
+    if (!src) { el.textContent = emoji; return; }
+    const img = document.createElement('img');
+    img.src = src;
+    img.alt = '';
+    img.draggable = false;
+    img.onerror = () => { el.textContent = emoji; };
+    el.replaceChildren(img);
+  }
+
   // gleichesWort: aktuelles Wort behalten (z. B. beim Wechsel Papier/Digital)
   function nextWord(autoSpeak = true, gleichesWort = false) {
     state.cardToken++;
@@ -4301,7 +4318,7 @@ const UIController = (() => {
     const currentBox = current.userdaten?.box ?? 0;
     updateExampleSentence(current);
     document.getElementById('box-info').innerText = LeitnerModule.getBoxLabel(currentBox);
-    document.getElementById('word-emoji').innerText = current.stammdaten?.emoji || EmojiModule.getForWord(current.stammdaten.wort);
+    zeigeWortBild(current);
     document.getElementById('digital-feedback').style.display = 'none';
     document.getElementById('digital-next-area').style.display = 'none';
     document.getElementById('retry-hint').style.display = 'none';
@@ -4841,13 +4858,13 @@ function revealWord() {
         // Wort oder Lernregel geändert: Schwierigkeit neu berechnen (eine manuelle Stufe bleibt)
         w.stammdaten.schwierigkeit = SchwierigkeitModule.berechne(w.stammdaten);
         if (state.words[state.currentWordIndex] === w) {
-          document.getElementById('word-emoji').textContent = w.stammdaten.emoji;
+          zeigeWortBild(w);
           updateExampleSentence(w);
         }
         if (!await saveAndRefresh()) {
           w.stammdaten = previousStammdaten;
           if (state.words[state.currentWordIndex] === w) {
-            document.getElementById('word-emoji').textContent = w.stammdaten.emoji;
+            zeigeWortBild(w);
             updateExampleSentence(w);
           }
           alert('Die Wortdaten konnten nicht gespeichert werden.');
