@@ -190,7 +190,7 @@ Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch s
 
 | Rang | ab Erfahrungspunkten |
 | --- | --- |
-| 🐀 Schiffsratte | 0 |
+| 🏴 blinder Passagier | 0 |
 | 🧒 Schiffsjunge | 100 |
 | ⚓ Matrose | 300 |
 | 🍲 Smutje | 700 |
