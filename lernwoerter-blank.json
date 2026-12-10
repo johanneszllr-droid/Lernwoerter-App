@@ -2564,7 +2564,7 @@
     "id": 1794431556864,
     "stammdaten": {
       "wort": "das Boot",
-      "beispielsatz": "Auf dem ruhigen See paddelt Momo mit seinem Vater in einem kleinen Boot.",
+      "beispielsatz": "Ein Boot kann man aus Planken, Nägeln und Teer bauen.",
       "artikel": "das",
       "wortart": "Substantiv",
       "plural": "Boote",
@@ -6328,6 +6328,789 @@
       "tags": [
         "Winter"
       ],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510885,
+    "stammdaten": {
+      "wort": "Piratenhemd",
+      "beispielsatz": "Ein Piratenhemd ist ein weites Hemd, das Piraten auf ihrem Schiff tragen.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Piratenhemden",
+      "emoji": "👕",
+      "strategie": [
+        "Zerlegen: Pirat + Hemd",
+        "Verlängern: die Hemden"
+      ],
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510886,
+    "stammdaten": {
+      "wort": "Treibholz",
+      "beispielsatz": "Treibholz ist Holz, das im Meer schwimmt und an den Strand gespült wird.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🪵",
+      "strategie": [
+        "Zerlegen: treiben + Holz"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510887,
+    "stammdaten": {
+      "wort": "Säge",
+      "beispielsatz": "Mit einer Säge kann man Holz in Stücke schneiden.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Sägen",
+      "emoji": "🪚",
+      "strategie": [
+        "Merkwort: Säge schreibt man mit ä"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510888,
+    "stammdaten": {
+      "wort": "Planke",
+      "beispielsatz": "Eine Planke kann man aus Treibholz mit einer Säge bauen.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Planken",
+      "emoji": "🪵",
+      "strategie": [
+        "Schwingen: Plan-ke"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510889,
+    "stammdaten": {
+      "wort": "Nagel",
+      "beispielsatz": "Mit einem Nagel und einem Hammer kann man zwei Bretter fest verbinden.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Nägel",
+      "emoji": "🔨",
+      "strategie": [
+        "Schwingen: Na-gel"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510890,
+    "stammdaten": {
+      "wort": "Teer",
+      "beispielsatz": "Teer ist eine schwarze, klebrige Masse, die ein Schiff wasserdicht macht.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🛢️",
+      "strategie": [
+        "Merkwort: Teer schreibt man mit ee"
+      ],
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510891,
+    "stammdaten": {
+      "wort": "Paddel",
+      "beispielsatz": "Mit einem Paddel schiebt man das Wasser weg, damit das Boot fährt.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Paddel",
+      "emoji": "🛶",
+      "strategie": [
+        "Schwingen: Pad-del"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510892,
+    "stammdaten": {
+      "wort": "Ruderboot",
+      "beispielsatz": "Ein Ruderboot baut man aus einem Boot und einem Paddel.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Ruderboote",
+      "emoji": "🚣",
+      "strategie": [
+        "Zerlegen: rudern + Boot",
+        "Merkwort: Boot schreibt man mit oo"
+      ],
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510893,
+    "stammdaten": {
+      "wort": "Kompassgehäuse",
+      "beispielsatz": "Das Kompassgehäuse ist die feste Dose, in der die Kompassnadel geschützt liegt.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Kompassgehäuse",
+      "emoji": "🧭",
+      "strategie": [
+        "Zerlegen: Kompass + Gehäuse",
+        "Ableiten: das Haus"
+      ],
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510894,
+    "stammdaten": {
+      "wort": "Kompassnadel",
+      "beispielsatz": "Die Kompassnadel ist ein kleiner Magnet und zeigt immer nach Norden.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Kompassnadeln",
+      "emoji": "🧭",
+      "strategie": [
+        "Zerlegen: Kompass + Nadel"
+      ],
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510895,
+    "stammdaten": {
+      "wort": "Kompass",
+      "beispielsatz": "Einen Kompass baut man aus einem Kompassgehäuse und einer Kompassnadel.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Kompasse",
+      "emoji": "🧭",
+      "strategie": [
+        "Verlängern: die Kompasse"
+      ],
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510896,
+    "stammdaten": {
+      "wort": "Fernrohr",
+      "beispielsatz": "Mit einem Fernrohr kann man Schiffe und Inseln sehen, die weit weg sind.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Fernrohre",
+      "emoji": "🔭",
+      "strategie": [
+        "Zerlegen: fern + Rohr",
+        "Merkwort: Rohr schreibt man mit h"
+      ],
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510897,
+    "stammdaten": {
+      "wort": "Steuerrad",
+      "beispielsatz": "Mit dem Steuerrad lenkt der Kapitän das Schiff nach links oder rechts.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Steuerräder",
+      "emoji": "☸️",
+      "strategie": [
+        "Zerlegen: steuern + Rad",
+        "Verlängern: die Räder"
+      ],
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510898,
+    "stammdaten": {
+      "wort": "Segel",
+      "beispielsatz": "Ein Segel ist ein großes Tuch, das den Wind fängt und das Schiff antreibt.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Segel",
+      "emoji": "⛵",
+      "strategie": [
+        "Schwingen: Se-gel"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510899,
+    "stammdaten": {
+      "wort": "Tau",
+      "beispielsatz": "Ein Tau ist ein dickes, starkes Seil, mit dem man Schiffe festbindet.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Taue",
+      "emoji": "🪢",
+      "strategie": [
+        "Verlängern: die Taue"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510900,
+    "stammdaten": {
+      "wort": "Küstensegler",
+      "beispielsatz": "Einen Küstensegler baut man aus Ruderboot, Steuerrad, Segel und Tau.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Küstensegler",
+      "emoji": "⛵",
+      "strategie": [
+        "Zerlegen: Küste + Segler"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510901,
+    "stammdaten": {
+      "wort": "Proviantsack",
+      "beispielsatz": "In einem Proviantsack nehmen Seeleute Essen für die lange Reise mit.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Proviantsäcke",
+      "emoji": "🎒",
+      "strategie": [
+        "Zerlegen: Proviant + Sack",
+        "Merkwort: Proviant schreibt man mit v"
+      ],
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510902,
+    "stammdaten": {
+      "wort": "Hartkeks",
+      "beispielsatz": "Ein Hartkeks ist ein sehr trockener Keks, der auf langen Seereisen nicht schimmelt.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Hartkekse",
+      "emoji": "🍪",
+      "strategie": [
+        "Zerlegen: hart + Keks",
+        "Verlängern: die Kekse"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510903,
+    "stammdaten": {
+      "wort": "Gewürzbeutel",
+      "beispielsatz": "In einem Gewürzbeutel bewahrt der Schiffskoch Pfeffer, Zimt und Salz auf.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Gewürzbeutel",
+      "emoji": "🧂",
+      "strategie": [
+        "Zerlegen: Gewürz + Beutel"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510904,
+    "stammdaten": {
+      "wort": "Medizin",
+      "beispielsatz": "Wenn ein Matrose krank ist, bekommt er vom Schiffsarzt eine Medizin.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "💊",
+      "strategie": [
+        "Merkwort: Medizin schreibt man ohne ie"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510905,
+    "stammdaten": {
+      "wort": "Zitrone",
+      "beispielsatz": "Seeleute essen gern eine Zitrone, weil sie viele Vitamine hat und gesund hält.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Zitronen",
+      "emoji": "🍋",
+      "strategie": [
+        "Schwingen: Zi-tro-ne"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510906,
+    "stammdaten": {
+      "wort": "Sextant",
+      "beispielsatz": "Ein Sextant ist ein Messgerät, mit dem Seeleute an der Sonne ihren Ort ablesen.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Sextanten",
+      "emoji": "🌞",
+      "strategie": [
+        "Merkwort: Sextant schreibt man mit x",
+        "Verlängern: die Sextanten"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510907,
+    "stammdaten": {
+      "wort": "Seekarte",
+      "beispielsatz": "Auf einer Seekarte sieht man Küsten, Inseln und gefährliche Felsen im Meer.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Seekarten",
+      "emoji": "🗺️",
+      "strategie": [
+        "Zerlegen: See + Karte",
+        "Merkwort: See schreibt man mit ee"
+      ],
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510908,
+    "stammdaten": {
+      "wort": "Sturmsegel",
+      "beispielsatz": "Ein Sturmsegel ist ein kleines, festes Segel, das man bei starkem Wind setzt.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Sturmsegel",
+      "emoji": "🌬️",
+      "strategie": [
+        "Zerlegen: Sturm + Segel"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510909,
+    "stammdaten": {
+      "wort": "Rettungsring",
+      "beispielsatz": "Ein Rettungsring schwimmt im Wasser und hält jemanden fest, der ins Meer fällt.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Rettungsringe",
+      "emoji": "🛟",
+      "strategie": [
+        "Zerlegen: Rettung + Ring",
+        "Ableiten: retten"
+      ],
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510910,
+    "stammdaten": {
+      "wort": "Logbuch",
+      "beispielsatz": "Im Logbuch schreibt der Kapitän jeden Tag auf, was auf der Reise passiert.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Logbücher",
+      "emoji": "📖",
+      "strategie": [
+        "Zerlegen: Log + Buch",
+        "Merkwort: Log endet mit g"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510911,
+    "stammdaten": {
+      "wort": "Schiffsglocke",
+      "beispielsatz": "Mit der Schiffsglocke gibt man an Bord Zeichen, zum Beispiel bei Nebel.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Schiffsglocken",
+      "emoji": "🔔",
+      "strategie": [
+        "Zerlegen: Schiff + Glocke"
+      ],
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510912,
+    "stammdaten": {
+      "wort": "Galionsfigur",
+      "beispielsatz": "Eine Galionsfigur ist eine geschnitzte Holzfigur vorne am Bug eines Schiffes.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Galionsfiguren",
+      "emoji": "🧜",
+      "strategie": [
+        "Zerlegen: Galion + Figur",
+        "Merkwort: Galion schreibt man mit einem l"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510913,
+    "stammdaten": {
+      "wort": "Achterdeck",
+      "beispielsatz": "Das Achterdeck ist der hintere, erhöhte Teil eines Schiffes, wo der Kapitän steht.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Achterdecks",
+      "emoji": "🚢",
+      "strategie": [
+        "Zerlegen: achter + Deck",
+        "Verlängern: die Decks"
+      ],
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510914,
+    "stammdaten": {
+      "wort": "Mast",
+      "beispielsatz": "Der Mast ist ein hoher Holzpfahl auf dem Schiff, an dem die Segel hängen.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Masten",
+      "emoji": "⛵",
+      "strategie": [
+        "Verlängern: die Masten"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510915,
+    "stammdaten": {
+      "wort": "Fregatte",
+      "beispielsatz": "Eine Fregatte baut man aus Küstensegler, Schiffsglocke, Galionsfigur, Achterdeck und Mast.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Fregatten",
+      "emoji": "🚢",
+      "strategie": [
+        "Schwingen: Fre-gat-te"
+      ],
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510916,
+    "stammdaten": {
+      "wort": "Kapitänskajüte",
+      "beispielsatz": "Die Kapitänskajüte ist das Zimmer, in dem der Kapitän auf dem Schiff wohnt.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Kapitänskajüten",
+      "emoji": "🛏️",
+      "strategie": [
+        "Zerlegen: Kapitän + Kajüte",
+        "Merkwort: Kajüte schreibt man mit j"
+      ],
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510917,
+    "stammdaten": {
+      "wort": "Piratenkodex",
+      "beispielsatz": "Der Piratenkodex ist eine Liste mit Regeln, an die sich alle Piraten halten.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Piratenkodexe",
+      "emoji": "📜",
+      "strategie": [
+        "Zerlegen: Pirat + Kodex",
+        "Merkwort: Kodex schreibt man mit x"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510918,
+    "stammdaten": {
+      "wort": "Kanone",
+      "beispielsatz": "Eine Kanone ist ein schweres Rohr auf Rädern, das große Kugeln weit schießt.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Kanonen",
+      "emoji": "💥",
+      "strategie": [
+        "Schwingen: Ka-no-ne"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510919,
+    "stammdaten": {
+      "wort": "Eisen",
+      "beispielsatz": "Eisen ist ein hartes Metall, aus dem man Anker und Nägel macht.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🔩",
+      "strategie": [
+        "Schwingen: Ei-sen"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510920,
+    "stammdaten": {
+      "wort": "Panzerung",
+      "beispielsatz": "Eine Panzerung baut man aus Planken und Eisen.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Panzerungen",
+      "emoji": "🛡️",
+      "strategie": [
+        "Schwingen: Pan-ze-rung"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510921,
+    "stammdaten": {
+      "wort": "Kanonenkugel",
+      "beispielsatz": "Eine Kanonenkugel ist eine schwere Kugel aus Eisen, die in die Kanone passt.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Kanonenkugeln",
+      "emoji": "⚫",
+      "strategie": [
+        "Zerlegen: Kanone + Kugel"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510922,
+    "stammdaten": {
+      "wort": "Schwarzpulver",
+      "beispielsatz": "Schwarzpulver ist ein Pulver, das laut knallt, wenn man es anzündet.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🧨",
+      "strategie": [
+        "Zerlegen: schwarz + Pulver",
+        "Merkwort: Pulver schreibt man mit v"
+      ],
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510923,
+    "stammdaten": {
+      "wort": "Pistole",
+      "beispielsatz": "Eine Pistole ist eine kleine Waffe, die Piraten am Gürtel tragen.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Pistolen",
+      "emoji": "🔫",
+      "strategie": [
+        "Schwingen: Pis-to-le"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510924,
+    "stammdaten": {
+      "wort": "Enterhaken",
+      "beispielsatz": "Ein Enterhaken ist ein Haken am Seil, mit dem man Schiffe heranzieht.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Enterhaken",
+      "emoji": "🪝",
+      "strategie": [
+        "Zerlegen: entern + Haken"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510925,
+    "stammdaten": {
+      "wort": "Expeditionsschiff",
+      "beispielsatz": "Ein Expeditionsschiff baut man aus einer Fregatte mit Panzerung und Kanonen. Dazu braucht man Kanonenkugeln, Schwarzpulver, Pistolen und Enterhaken.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Expeditionsschiffe",
+      "emoji": "🚢",
+      "strategie": [
+        "Zerlegen: Expedition + Schiff",
+        "Merkwort: Expedition schreibt man mit x"
+      ],
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510926,
+    "stammdaten": {
+      "wort": "Harpune",
+      "beispielsatz": "Eine Harpune ist ein langer Speer mit Seil, mit dem man große Fische fängt.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Harpunen",
+      "emoji": "🔱",
+      "strategie": [
+        "Schwingen: Har-pu-ne"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510927,
+    "stammdaten": {
+      "wort": "Gold",
+      "beispielsatz": "Gold ist ein glänzendes, gelbes Metall, aus dem man Münzen und Schmuck macht.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🪙",
+      "strategie": [
+        "Ableiten: golden"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510928,
+    "stammdaten": {
+      "wort": "Goldkompass",
+      "beispielsatz": "Einen Goldkompass baut man aus einem Kompass und viel Gold.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Goldkompasse",
+      "emoji": "🧭",
+      "strategie": [
+        "Zerlegen: Gold + Kompass",
+        "Verlängern: die Kompasse"
+      ],
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510929,
+    "stammdaten": {
+      "wort": "Admiralssäbel",
+      "beispielsatz": "Ein Admiralssäbel ist ein besonders schönes Schwert, das nur der Admiral trägt.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Admiralssäbel",
+      "emoji": "🗡️",
+      "strategie": [
+        "Zerlegen: Admiral + Säbel"
+      ],
+      "tags": [],
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
