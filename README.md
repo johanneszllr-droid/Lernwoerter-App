@@ -147,12 +147,12 @@ Im Hafen sieht Ihr Kind seine Expeditionen und alle seine Wörter als **Aufträg
 
 **🗺️ Schatzkarte öffnen:** Zeigt eine Karte mit dem Hafen und allen Inseln. Entdeckt ist eine Insel, sobald Ihr Kind die Seekarte dazu gekauft, dort eine Expedition begonnen oder eine Münze erobert hat; sie leuchtet dann in der Farbe der besten Münze. Alle anderen liegen ohne Namen im Nebel. Die Karte ist nur zum Anschauen.
 
-**🏴‍☠️ Der Pirat:** Sie wählen in **⚙️ Settings** unter *Pirat: nächste Insel*, welche Insel als Nächstes dran ist (z. B. *Winter* im Dezember), und legen den Preis fest (voreingestellt: 30 Dublonen). Sobald genug Dublonen im Beutel sind, taucht im Hafen und in der Schatztruhe unten eine Schriftrolle auf. Beim Antippen macht der Pirat sein Angebot und erzählt von einem angeblichen Schatz.
+**🏴‍☠️ Der Pirat:** Die nächste Insel wählt die App selbst: Es ist die erste noch verborgene Insel auf der Schatzkarte, die genug Wörter hat. Sie können in **⚙️ Settings** nur den Preis festlegen (voreingestellt: 30 Dublonen). Sobald genug Dublonen im Beutel sind, taucht im Hafen und in der Schatztruhe unten eine Schriftrolle auf. Beim Antippen macht der Pirat sein Angebot und erzählt von einem angeblichen Schatz.
 
-- **Abgemacht!** – die Dublonen werden abgezogen, und auf der Schatzkarte verzieht sich der Nebel. Erst jetzt sieht Ihr Kind, welche Insel es ist. Danach wählen Sie in den Settings die nächste.
+- **Abgemacht!** – die Dublonen werden abgezogen, und auf der Schatzkarte verzieht sich der Nebel. Erst jetzt sieht Ihr Kind, welche Insel es ist. Danach ist die nächste Insel dran, ohne dass Sie etwas wählen müssen.
 - **Lieber nicht** – es kostet nichts, der Pirat kommt am nächsten Tag wieder.
 
-Ohne gewählte Insel kommt der Pirat nicht. Inseln mit weniger als 3 Wörtern sind nicht wählbar, weil dort noch keine Expedition möglich ist. Auswahl und Preis gelten für das aktive Profil.
+Ist keine verborgene Insel mit genug Wörtern mehr übrig, kommt der Pirat nicht. Inseln mit weniger als 3 Wörtern werden übersprungen, weil dort noch keine Expedition möglich ist. Der Preis gilt für das aktive Profil.
 
 **Neue Wörter** kommen paketweise aus dem Wörterspeicher, nicht nach jedem Wort. Box 1 wird jeweils bis auf 10 Wörter aufgefüllt, in Ihrer Reihenfolge, und nur zu drei Zeitpunkten: wenn das **Tagesziel erreicht** ist, **einmal am Tag** beim ersten Öffnen von „Entdecken“ und wenn Ihr Kind selbst auf **📜 Neue Aufträge holen** tippt. Diesen Knopf gibt es nur, wenn heute keine Karte mehr dran ist und im Wörterspeicher noch Wörter warten. Welche Wörter neu dazugekommen sind, erfährt Ihr Kind bei der nächsten Erfolgsmeldung auf einer kleinen Karte „🗺️ Neu entdeckt“ (beim Tagesziel als eigener Schritt, bei der Zwischenbilanz direkt in der Meldung). Bei vielen Wörtern zeigt sie die ersten 12 und „und … weitere – alle im Hafen“. Über **Expeditionen** (siehe unten) kommen außerdem Wörter einer bestimmten Insel dazu.
 
@@ -187,6 +187,10 @@ Unter **☰** → **📋 Reihenfolge der Aufträge** legen Sie mit **↑**, **�
 Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch sortiert.
 
 **Rang:** Ganz oben steht der Rang Ihres Kindes mit einem Balken bis zum nächsten Rang. Er richtet sich nach dem **höchsten je erreichten Gesamtwert** (Erfahrungspunkte aus Wörtern + Münzen) und **sinkt nie**, auch wenn Wörter zurückfallen. Beim Aufstieg gibt es eine Meldung.
+
+Für den Aufstieg braucht Ihr Kind außer den Erfahrungspunkten auch die **Gegenstände**, die der nächste Rang verlangt (z. B. Piratenhemd und Stiefel für den Schiffsjungen). Sie stehen unter dem Balken. Ein Gegenstand zählt, sobald sein Wort einmal richtig geschrieben wurde (ab Box 2). Reichen die Punkte, fehlen aber Gegenstände, steht dort „Bereit zum Aufstieg!“; der Aufstieg kommt, sobald der letzte Gegenstand da ist.
+
+**Gegenstände finden:** Auf dem Weg zum nächsten Rang verteilen sich die Grundstoffe dieses Rangs gleichmäßig über die Erfahrungspunkte. Beispiel: Liegen 100 Punkte zwischen zwei Rängen und gibt es 5 Grundstoffe, kommt alle 20 Punkte einer dazu, in zufälliger Reihenfolge. Er landet als neuer Auftrag in Box 1. Aus den Grundstoffen baut Ihr Kind in der Werkstatt weitere Gegenstände.
 
 | Rang | ab Erfahrungspunkten |
 | --- | --- |
