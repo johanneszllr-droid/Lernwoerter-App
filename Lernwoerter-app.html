@@ -390,6 +390,10 @@
 .expedition-wasserzeichen span:nth-child(4) { bottom: 10px; right: 12px; }
 @media (max-width: 760px) { .expedition-wasserzeichen span { font-size: 44px; } }
 .learning-card.expedition-modus { border: 3px solid var(--m3); background: linear-gradient(180deg, var(--m2), #fff 38%); }
+/* Gegenstands-Wort beim Entdecken: Seekarte als Hintergrund (nicht bei Richtig/Falsch-Farbe) */
+.learning-card.seekarte:not(.wrong-bg):not(.correct-bg) { background: #f3e3b8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 800 560' preserveAspectRatio='xMidYMid slice'%3E %3Cdefs%3E%3CradialGradient id='p' cx='50%25' cy='45%25' r='75%25'%3E%3Cstop offset='0' stop-color='%23fbf3dc'/%3E%3Cstop offset='.7' stop-color='%23f3e3b8'/%3E%3Cstop offset='1' stop-color='%23e2c98d'/%3E%3C/radialGradient%3E%3C/defs%3E %3Crect width='800' height='560' fill='url(%23p)'/%3E %3Cg stroke='%23a0743a' stroke-opacity='.16' stroke-width='1.2'%3E %3Cpath d='M0 80H800M0 160H800M0 240H800M0 320H800M0 400H800M0 480H800'/%3E %3Cpath d='M100 0V560M200 0V560M300 0V560M400 0V560M500 0V560M600 0V560M700 0V560'/%3E%3C/g%3E %3Cg fill='none' stroke='%233b82a6' stroke-opacity='.22' stroke-width='2.5' stroke-linecap='round'%3E %3Cpath d='M70 300q12-10 24 0t24 0M560 120q12-10 24 0t24 0M600 470q12-10 24 0t24 0M240 470q12-10 24 0t24 0M320 70q12-10 24 0t24 0'/%3E%3C/g%3E %3Cpath d='M60 520C180 470 210 380 320 360S520 300 600 200S700 90 760 60' fill='none' stroke='%239a3412' stroke-opacity='.28' stroke-width='3' stroke-dasharray='10 9' stroke-linecap='round'/%3E %3Cpath d='M730 40l18 20M748 40l-18 20' stroke='%23b91c1c' stroke-opacity='.4' stroke-width='5' stroke-linecap='round'/%3E %3Cpath d='M34 120c20-26 64-30 84-8s10 50-22 58-78-20-62-50z' fill='%23d9b874' fill-opacity='.45' stroke='%238a6a32' stroke-opacity='.3' stroke-width='2'/%3E %3Cg transform='translate(690 450)' stroke='%237c5a2a' stroke-opacity='.35' fill='none' stroke-width='2'%3E %3Ccircle r='58'/%3E%3Ccircle r='46' stroke-dasharray='3 5'/%3E %3Cpath d='M0-70L10-10 0 0-10-10ZM0 70L10 10 0 0-10 10ZM-70 0L-10-10 0 0-10 10ZM70 0L10-10 0 0 10 10Z' fill='%23a0743a' fill-opacity='.22'/%3E %3Cpath d='M-38-38L-6-6M38 38L6 6M38-38L6-6M-38 38L-6 6'/%3E%3C/g%3E %3Ctext x='690' y='368' text-anchor='middle' font-family='Georgia,serif' font-size='22' font-weight='700' fill='%237c5a2a' fill-opacity='.4'%3EN%3C/text%3E %3C/svg%3E") center / cover no-repeat; border-color: #d6b46a; }
+.learning-card.seekarte .learning-card-header { border-bottom-color: rgba(160,116,58,.25); }
+.learning-card.seekarte .emoji-badge { background: rgba(255,251,235,.75); border-color: #e7cf98; }
  .storage-word-text { flex: 1; min-width: 0; color: #1e293b; font-size: 14px; font-weight: 700; overflow-wrap: anywhere; }
  .storage-order-actions { display: flex; gap: 5px; }
  .storage-order-actions .btn { min-width: 38px; min-height: 36px; padding: 5px 9px; border-radius: 9px; font-size: 17px; }
@@ -4263,7 +4267,7 @@ const UIController = (() => {
     const evalArea = document.getElementById('eval-area');
     const statusIcon = document.getElementById('status-icon');
 
-    cardEl.classList.remove('wrong-bg', 'correct-bg');
+    cardEl.classList.remove('wrong-bg', 'correct-bg', 'seekarte');
     cardEl.classList.remove('animate-card');
     void cardEl.offsetWidth;
     cardEl.classList.add('animate-card');
@@ -4329,6 +4333,7 @@ const UIController = (() => {
     updateExampleSentence(current);
     document.getElementById('box-info').innerText = LeitnerModule.getBoxLabel(currentBox);
     zeigeWortBild(current);
+    cardEl.classList.toggle('seekarte', GegenstandModule.istGegenstand(current.stammdaten.wort));
     document.getElementById('digital-feedback').style.display = 'none';
     document.getElementById('digital-next-area').style.display = 'none';
     document.getElementById('retry-hint').style.display = 'none';
