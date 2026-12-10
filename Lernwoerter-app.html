@@ -308,6 +308,32 @@
 .muenz-bild svg { display: block; width: 110px; height: auto; filter: drop-shadow(0 3px 4px rgba(0,0,0,.18)); }
 .muenz-name { font-weight: 800; color: #78350f; font-size: 14px; }
 .muenz-insel { font-size: 12px; color: #64748b; }
+/* Gegenstände und Werkstatt (F-32, F-33): Box 1 blass mit ❓, ab Box 2 vorhanden und ziehbar */
+.gegenstaende-bereich { margin: 14px 0 18px; }
+.gegenstaende-bereich h3 { margin: 0; font-size: 17px; }
+.werkstatt { position: sticky; top: 8px; z-index: 3; margin: 10px 0 12px; padding: 10px 12px; border: 3px dashed #b98f4a; border-radius: 16px; background: #fbf1d8; color: #4a3417; transition: background .15s, border-color .15s; }
+.werkstatt.ziel-aktiv { border-style: solid; border-color: #d97706; background: #fff1c2; }
+.werkstatt-kopf { font-weight: 800; }
+.werkstatt-teile { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; min-height: 52px; margin: 6px 0; }
+.werkstatt-leer { color: #8a6d3b; font-style: italic; }
+.werkstatt-teil { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 3px 10px 3px 4px; border: 1px solid #d9c08f; border-radius: 999px; background: #fff; color: #3b2a14; font: inherit; font-size: 14px; font-weight: 700; cursor: pointer; }
+.werkstatt-teil img { width: 36px; height: 36px; object-fit: contain; }
+.werkstatt-text { margin: 4px 0 8px; font-weight: 700; }
+.werkstatt-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+.werkstatt-knoepfe .btn { min-height: 44px; }
+.speicher-gegenstand { font-size: 12px; font-weight: 600; color: #92400e; white-space: nowrap; }
+.gegenstand-liste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+.gegenstand { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px 6px; border: 2px solid #e2d6bd; border-radius: 14px; background: #fff; color: #3b2a14; font: inherit; cursor: grab; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.gegenstand.neu { cursor: pointer; background: #f8f5ee; }
+.gegenstand.in-werkstatt { border-color: #d97706; background: #fff7e0; }
+.gegenstand-bild { position: relative; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
+.gegenstand-bild img { width: 64px; height: 64px; object-fit: contain; pointer-events: none; }
+.gegenstand.neu .gegenstand-bild img { filter: grayscale(1); opacity: .45; }
+.gegenstand-frage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 32px; }
+.gegenstand-name { font-size: 13px; font-weight: 700; line-height: 1.2; text-align: center; }
+.gegenstand-quelle { position: absolute; top: 4px; right: 6px; font-size: 13px; }
+.gegenstand-geist { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; display: flex; flex-direction: column; align-items: center; padding: 4px 6px; border-radius: 12px; background: rgba(255,255,255,.94); box-shadow: 0 8px 20px rgba(0,0,0,.25); font-size: 12px; font-weight: 700; }
+.gegenstand-geist img { width: 64px; height: 64px; object-fit: contain; }
 #celebration-muenze svg { display: block; width: 140px; height: auto; margin: 0 auto 6px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.2)); }
 #celebration-muenze[hidden] { display: none; }
 /* Expeditionen: gleich große Rechtecke je Insel in der Farbe der nächsten Münze.
@@ -767,6 +793,20 @@
      <ul id="muenz-liste" class="muenz-liste"></ul>
      <p id="muenz-leer" class="taler-hinweis">Noch keine Münze. Starte im Hafen eine Expedition zu einer Insel.</p>
     </div>
+    <div class="gegenstaende-bereich" id="gegenstaende-bereich" hidden>
+     <h3>🧭 Gegenstände</h3>
+     <p class="taler-hinweis">Zieh Gegenstände in die Werkstatt oder tipp sie an. Passen sie zusammen, kannst du etwas Neues bauen. Gegenstände mit ❓ liegen in Box 1: Lerne ihr Wort beim Entdecken, dann gehören sie dir.</p>
+     <div class="werkstatt" id="werkstatt" role="group" aria-label="Werkstatt">
+      <div class="werkstatt-kopf">🔨 Werkstatt</div>
+      <div id="werkstatt-teile" class="werkstatt-teile"></div>
+      <p id="werkstatt-text" class="werkstatt-text" aria-live="polite"></p>
+      <div class="werkstatt-knoepfe">
+       <button id="werkstatt-leeren" class="btn btn-secondary" type="button" onclick="UIController.werkstattLeeren()" hidden>Ausräumen</button>
+       <button id="werkstatt-bauen" class="btn btn-success" type="button" onclick="UIController.werkstattBauen()" hidden>Bauen! 🔨</button>
+      </div>
+     </div>
+     <ul id="gegenstand-liste" class="gegenstand-liste" aria-label="Deine Gegenstände"></ul>
+    </div>
     <p id="treasure-count" class="treasure-count" aria-live="polite"></p>
     <ul id="treasure-word-list" aria-label="Wörter in der Schatztruhe"></ul>
    </div>
@@ -876,6 +916,7 @@
   </div>
   <form id="pirat-abschied" method="dialog" class="pirat-knoepfe" hidden><button class="btn btn-success">Tschüss!</button></form>
  </dialog>
+
 
  <dialog id="karte-dialog" class="karte-dialog" aria-labelledby="karte-titel">
   <div class="karte-kopf">
@@ -1096,7 +1137,8 @@ const StorageModule = (() => {
       hoechststand: null,     // höchster je erreichter Gesamtwert (Rang), sinkt nie
       bonus: [],              // frühere Streak-Boni in Erfahrungspunkten (bis 06.12.2026), bleiben erhalten: [{ art: 'streak', datum, tage, taler }]
       dublonen: [],           // Geldbeutel, jede Buchung einzeln: [{ art: 'tagesziel' | 'streak' | 'rang' | 'seekarte', datum, betrag, tage?, rang?, insel? }]
-      pirat: { insel: null, preis: 30, pause: null } // Angebot des Piraten: Insel (von Eltern gewählt), Preis, Tag der letzten Ablehnung
+      pirat: { insel: null, preis: 30, pause: null }, // Angebot des Piraten: Insel (von Eltern gewählt), Preis, Tag der letzten Ablehnung
+      gegenstaende: []        // Gegenstände (F-32): [{ name, quelle, datum, box, letztePruefung, fehlerZaehler }], siehe GegenstandModule
     };
   }
 
@@ -1988,11 +2030,12 @@ const LeitnerModule = (() => {
     return eligible[Math.floor(Math.random() * eligible.length)].idx;
   }
 
-  function refillBoxOneFromStorage(wordList) {
+  // gesperrt(word): Wort darf (noch) nicht nachrücken, z. B. Gegenstands-Wörter, die das Kind nicht hat
+  function refillBoxOneFromStorage(wordList, gesperrt = () => false) {
     const promotedWords = [];
     let boxOneCount = wordList.filter(word => word.userdaten?.box === 1).length;
     while (boxOneCount < MAX_BOX_ONE_WORDS) {
-      const waitingWord = wordList.find(word => word.userdaten?.box === 0);
+      const waitingWord = wordList.find(word => word.userdaten?.box === 0 && !gesperrt(word));
       if (!waitingWord) break;
       waitingWord.userdaten.box = 1;
       promotedWords.push(waitingWord);
@@ -2569,6 +2612,134 @@ const RangModule = (() => {
     return { rang, naechster, prozent, fehlt: naechster ? naechster.ab - hoechststand : 0 };
   }
   return { RAENGE, index, stand };
+})();
+
+// ============================================================================
+// MODUL 4g: GEGENSTÄNDE (F-32, F-33, F-38; Stand 10.12.2026)
+// Jeder Gegenstand ist ein Lernwort der Wörterliste (gleiche Schreibweise). Bekommt das Kind ihn,
+// kommt sein Wort in Box 1 (❓) und wird ganz normal gelernt; ab Box 2 ist der Gegenstand „vorhanden“.
+// Solange das Kind ihn nicht hat, bleibt das Wort im Wörterspeicher gesperrt (rückt nicht nach Box 1).
+// Vorhandene Gegenstände lassen sich in der Werkstatt kombinieren; die Zutaten bleiben erhalten.
+// Gespeichert pro Profil im Feld `gegenstaende`: [{ name, quelle: 'gefunden' | 'getauscht' | 'gebaut', datum }]
+// Rezepte und Bilder kommen aus der Werkstatt (dashboard/spielwelt-daten.js).
+// ============================================================================
+// >>> GEGENSTAND-DATEN (erzeugt mit .claude/scripts/app_gegenstaende.py aus dashboard/spielwelt-daten.js, nicht von Hand ändern)
+const GEGENSTAND_DATEN = {
+  stand: "10.12.2026",
+  // alle Gegenstände der ersten Fassung in Board-Reihenfolge (F-38)
+  namen: ["Piratenhemd", "Stiefel", "Treibholz", "Säge", "Planke", "Nagel", "Teer", "Boot", "Paddel", "Ruderboot", "Kompassgehäuse", "Kompassnadel", "Kompass", "Fernrohr", "Steuerrad", "Segel", "Tau", "Küstensegler", "Proviantsack", "Hartkeks", "Gewürzbeutel", "Medizin", "Zitrone", "Sextant", "Seekarte", "Sturmsegel", "Rettungsring", "Logbuch", "Schiffsglocke", "Galionsfigur", "Achterdeck", "Mast", "Fregatte", "Kapitänskajüte", "Piratenkodex", "Kanone", "Eisen", "Panzerung", "Kanonenkugel", "Schwarzpulver", "Pistole", "Enterhaken", "Expeditionsschiff", "Harpune", "Gold", "Goldkompass", "Admiralssäbel"],
+  // Rezepte: Zutaten werden nicht verbraucht (F-33); schiff = Schiffs-Rezept
+  rezepte: [
+    {"ergebnis": "Planke", "zutaten": ["Treibholz", "Säge"]},
+    {"ergebnis": "Boot", "zutaten": ["Planke", "Nagel", "Teer"]},
+    {"ergebnis": "Ruderboot", "zutaten": ["Boot", "Paddel"], "schiff": true},
+    {"ergebnis": "Kompass", "zutaten": ["Kompassgehäuse", "Kompassnadel"]},
+    {"ergebnis": "Küstensegler", "zutaten": ["Ruderboot", "Steuerrad", "Segel", "Tau"], "schiff": true},
+    {"ergebnis": "Fregatte", "zutaten": ["Küstensegler", "Schiffsglocke", "Galionsfigur", "Achterdeck", "Mast"], "schiff": true},
+    {"ergebnis": "Panzerung", "zutaten": ["Planke", "Eisen"]},
+    {"ergebnis": "Expeditionsschiff", "zutaten": ["Fregatte", "Kanone", "Panzerung", "Kanonenkugel", "Schwarzpulver", "Pistole", "Enterhaken"], "schiff": true},
+    {"ergebnis": "Goldkompass", "zutaten": ["Kompass", "Gold"]}
+  ],
+  // Bilddatei in images/items/ (ohne .webp); fehlt ein Eintrag, zeigt die App einen Platzhalter
+  bilder: {"Piratenhemd": "Kleidung", "Stiefel": "Stiefel", "Treibholz": "Treibholz", "Säge": "Säge", "Planke": "Planke", "Nagel": "Nägel", "Teer": "Teer", "Boot": "Boot", "Paddel": "Paddel", "Ruderboot": "Ruderboot", "Kompassgehäuse": "Kompass_Gehäuse", "Kompassnadel": "Kompass_Nadel", "Kompass": "Kompass", "Fernrohr": "Fernrohr", "Steuerrad": "Steuerrad", "Segel": "Segel", "Tau": "Tau", "Küstensegler": "Küstenseegler", "Medizin": "Medizin", "Zitrone": "Zitrusfrüchte", "Sextant": "Sextant", "Seekarte": "Karte", "Sturmsegel": "Sturmseegel", "Rettungsring": "Rettungsring", "Logbuch": "Buch", "Schiffsglocke": "Schiffsglocke", "Galionsfigur": "Galleonsfigur", "Mast": "Mast", "Fregatte": "Fregatte", "Kanone": "Kanone", "Eisen": "Eisen", "Panzerung": "Panzerung", "Kanonenkugel": "Kanonenkugel", "Schwarzpulver": "Schwarzpulver", "Pistole": "Pistole", "Enterhaken": "Enterhaken", "Expeditionsschiff": "Expeditionsschiff", "Harpune": "Harpune", "Gold": "Gold", "Goldkompass": "Kompass_gold", "Admiralssäbel": "Säbel"},
+  // Wortdaten aus lernwoerter-blank.json: so kommt ein fehlendes Gegenstands-Wort in die Wörterliste
+  woerter: {
+    "Piratenhemd": {"id": 1795460510885, "stammdaten": {"wort": "Piratenhemd", "beispielsatz": "Ein Piratenhemd ist ein weites Hemd, das Piraten auf ihrem Schiff tragen.", "artikel": "das", "wortart": "Substantiv", "plural": "Piratenhemden", "emoji": "👕", "strategie": ["Zerlegen: Pirat + Hemd", "Verlängern: die Hemden"], "tags": [], "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Stiefel": {"id": 1795460510861, "stammdaten": {"wort": "Stiefel", "beispielsatz": "Momo stellt seine nassen Stiefel zum Trocknen neben die Heizung.", "artikel": "der", "wortart": "Substantiv", "plural": "Stiefel", "emoji": "👢", "strategie": ["Schwingen: Stie-fel"], "tags": ["Winter"], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Treibholz": {"id": 1795460510886, "stammdaten": {"wort": "Treibholz", "beispielsatz": "Treibholz ist Holz, das im Meer schwimmt und an den Strand gespült wird.", "artikel": "das", "wortart": "Substantiv", "plural": "", "emoji": "🪵", "strategie": ["Zerlegen: treiben + Holz"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Säge": {"id": 1795460510887, "stammdaten": {"wort": "Säge", "beispielsatz": "Mit einer Säge kann man Holz in Stücke schneiden.", "artikel": "die", "wortart": "Substantiv", "plural": "Sägen", "emoji": "🪚", "strategie": ["Merkwort: Säge schreibt man mit ä"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Planke": {"id": 1795460510888, "stammdaten": {"wort": "Planke", "beispielsatz": "Eine Planke kann man aus Treibholz mit einer Säge bauen.", "artikel": "die", "wortart": "Substantiv", "plural": "Planken", "emoji": "🪵", "strategie": ["Schwingen: Plan-ke"], "tags": [], "schwierigkeit": 1, "schwierigkeitManuell": null}},
+    "Nagel": {"id": 1795460510889, "stammdaten": {"wort": "Nagel", "beispielsatz": "Mit einem Nagel und einem Hammer kann man zwei Bretter fest verbinden.", "artikel": "der", "wortart": "Substantiv", "plural": "Nägel", "emoji": "🔨", "strategie": ["Schwingen: Na-gel"], "tags": [], "schwierigkeit": 1, "schwierigkeitManuell": null}},
+    "Teer": {"id": 1795460510890, "stammdaten": {"wort": "Teer", "beispielsatz": "Teer ist eine schwarze, klebrige Masse, die ein Schiff wasserdicht macht.", "artikel": "der", "wortart": "Substantiv", "plural": "", "emoji": "🛢️", "strategie": ["Merkwort: Teer schreibt man mit ee"], "tags": [], "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Boot": {"id": 1794431556864, "stammdaten": {"wort": "das Boot", "beispielsatz": "Ein Boot kann man aus Planken, Nägeln und Teer bauen.", "artikel": "das", "wortart": "Substantiv", "plural": "Boote", "emoji": "🛶", "strategie": ["Merkwort: Boot schreibt man mit oo"], "tags": ["Urlaub"], "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Paddel": {"id": 1795460510891, "stammdaten": {"wort": "Paddel", "beispielsatz": "Mit einem Paddel schiebt man das Wasser weg, damit das Boot fährt.", "artikel": "das", "wortart": "Substantiv", "plural": "Paddel", "emoji": "🛶", "strategie": ["Schwingen: Pad-del"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Ruderboot": {"id": 1795460510892, "stammdaten": {"wort": "Ruderboot", "beispielsatz": "Ein Ruderboot baut man aus einem Boot und einem Paddel.", "artikel": "das", "wortart": "Substantiv", "plural": "Ruderboote", "emoji": "🚣", "strategie": ["Zerlegen: rudern + Boot", "Merkwort: Boot schreibt man mit oo"], "tags": [], "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Kompassgehäuse": {"id": 1795460510893, "stammdaten": {"wort": "Kompassgehäuse", "beispielsatz": "Das Kompassgehäuse ist die feste Dose, in der die Kompassnadel geschützt liegt.", "artikel": "das", "wortart": "Substantiv", "plural": "Kompassgehäuse", "emoji": "🧭", "strategie": ["Zerlegen: Kompass + Gehäuse", "Ableiten: das Haus"], "tags": [], "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Kompassnadel": {"id": 1795460510894, "stammdaten": {"wort": "Kompassnadel", "beispielsatz": "Die Kompassnadel ist ein kleiner Magnet und zeigt immer nach Norden.", "artikel": "die", "wortart": "Substantiv", "plural": "Kompassnadeln", "emoji": "🧭", "strategie": ["Zerlegen: Kompass + Nadel"], "tags": [], "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Kompass": {"id": 1795460510895, "stammdaten": {"wort": "Kompass", "beispielsatz": "Einen Kompass baut man aus einem Kompassgehäuse und einer Kompassnadel.", "artikel": "der", "wortart": "Substantiv", "plural": "Kompasse", "emoji": "🧭", "strategie": ["Verlängern: die Kompasse"], "tags": [], "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Fernrohr": {"id": 1795460510896, "stammdaten": {"wort": "Fernrohr", "beispielsatz": "Mit einem Fernrohr kann man Schiffe und Inseln sehen, die weit weg sind.", "artikel": "das", "wortart": "Substantiv", "plural": "Fernrohre", "emoji": "🔭", "strategie": ["Zerlegen: fern + Rohr", "Merkwort: Rohr schreibt man mit h"], "tags": [], "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Steuerrad": {"id": 1795460510897, "stammdaten": {"wort": "Steuerrad", "beispielsatz": "Mit dem Steuerrad lenkt der Kapitän das Schiff nach links oder rechts.", "artikel": "das", "wortart": "Substantiv", "plural": "Steuerräder", "emoji": "☸️", "strategie": ["Zerlegen: steuern + Rad", "Verlängern: die Räder"], "tags": [], "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Segel": {"id": 1795460510898, "stammdaten": {"wort": "Segel", "beispielsatz": "Ein Segel ist ein großes Tuch, das den Wind fängt und das Schiff antreibt.", "artikel": "das", "wortart": "Substantiv", "plural": "Segel", "emoji": "⛵", "strategie": ["Schwingen: Se-gel"], "tags": [], "schwierigkeit": 1, "schwierigkeitManuell": null}},
+    "Tau": {"id": 1795460510899, "stammdaten": {"wort": "Tau", "beispielsatz": "Ein Tau ist ein dickes, starkes Seil, mit dem man Schiffe festbindet.", "artikel": "das", "wortart": "Substantiv", "plural": "Taue", "emoji": "🪢", "strategie": ["Verlängern: die Taue"], "tags": [], "schwierigkeit": 1, "schwierigkeitManuell": null}},
+    "Küstensegler": {"id": 1795460510900, "stammdaten": {"wort": "Küstensegler", "beispielsatz": "Einen Küstensegler baut man aus Ruderboot, Steuerrad, Segel und Tau.", "artikel": "der", "wortart": "Substantiv", "plural": "Küstensegler", "emoji": "⛵", "strategie": ["Zerlegen: Küste + Segler"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Proviantsack": {"id": 1795460510901, "stammdaten": {"wort": "Proviantsack", "beispielsatz": "In einem Proviantsack nehmen Seeleute Essen für die lange Reise mit.", "artikel": "der", "wortart": "Substantiv", "plural": "Proviantsäcke", "emoji": "🎒", "strategie": ["Zerlegen: Proviant + Sack", "Merkwort: Proviant schreibt man mit v"], "tags": [], "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Hartkeks": {"id": 1795460510902, "stammdaten": {"wort": "Hartkeks", "beispielsatz": "Ein Hartkeks ist ein sehr trockener Keks, der auf langen Seereisen nicht schimmelt.", "artikel": "der", "wortart": "Substantiv", "plural": "Hartkekse", "emoji": "🍪", "strategie": ["Zerlegen: hart + Keks", "Verlängern: die Kekse"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Gewürzbeutel": {"id": 1795460510903, "stammdaten": {"wort": "Gewürzbeutel", "beispielsatz": "In einem Gewürzbeutel bewahrt der Schiffskoch Pfeffer, Zimt und Salz auf.", "artikel": "der", "wortart": "Substantiv", "plural": "Gewürzbeutel", "emoji": "🧂", "strategie": ["Zerlegen: Gewürz + Beutel"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Medizin": {"id": 1795460510904, "stammdaten": {"wort": "Medizin", "beispielsatz": "Wenn ein Matrose krank ist, bekommt er vom Schiffsarzt eine Medizin.", "artikel": "die", "wortart": "Substantiv", "plural": "", "emoji": "💊", "strategie": ["Merkwort: Medizin schreibt man ohne ie"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Zitrone": {"id": 1795460510905, "stammdaten": {"wort": "Zitrone", "beispielsatz": "Seeleute essen gern eine Zitrone, weil sie viele Vitamine hat und gesund hält.", "artikel": "die", "wortart": "Substantiv", "plural": "Zitronen", "emoji": "🍋", "strategie": ["Schwingen: Zi-tro-ne"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Sextant": {"id": 1795460510906, "stammdaten": {"wort": "Sextant", "beispielsatz": "Ein Sextant ist ein Messgerät, mit dem Seeleute an der Sonne ihren Ort ablesen.", "artikel": "der", "wortart": "Substantiv", "plural": "Sextanten", "emoji": "🌞", "strategie": ["Merkwort: Sextant schreibt man mit x", "Verlängern: die Sextanten"], "tags": [], "schwierigkeit": 1, "schwierigkeitManuell": null}},
+    "Seekarte": {"id": 1795460510907, "stammdaten": {"wort": "Seekarte", "beispielsatz": "Auf einer Seekarte sieht man Küsten, Inseln und gefährliche Felsen im Meer.", "artikel": "die", "wortart": "Substantiv", "plural": "Seekarten", "emoji": "🗺️", "strategie": ["Zerlegen: See + Karte", "Merkwort: See schreibt man mit ee"], "tags": [], "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Sturmsegel": {"id": 1795460510908, "stammdaten": {"wort": "Sturmsegel", "beispielsatz": "Ein Sturmsegel ist ein kleines, festes Segel, das man bei starkem Wind setzt.", "artikel": "das", "wortart": "Substantiv", "plural": "Sturmsegel", "emoji": "🌬️", "strategie": ["Zerlegen: Sturm + Segel"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Rettungsring": {"id": 1795460510909, "stammdaten": {"wort": "Rettungsring", "beispielsatz": "Ein Rettungsring schwimmt im Wasser und hält jemanden fest, der ins Meer fällt.", "artikel": "der", "wortart": "Substantiv", "plural": "Rettungsringe", "emoji": "🛟", "strategie": ["Zerlegen: Rettung + Ring", "Ableiten: retten"], "tags": [], "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Logbuch": {"id": 1795460510910, "stammdaten": {"wort": "Logbuch", "beispielsatz": "Im Logbuch schreibt der Kapitän jeden Tag auf, was auf der Reise passiert.", "artikel": "das", "wortart": "Substantiv", "plural": "Logbücher", "emoji": "📖", "strategie": ["Zerlegen: Log + Buch", "Merkwort: Log endet mit g"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Schiffsglocke": {"id": 1795460510911, "stammdaten": {"wort": "Schiffsglocke", "beispielsatz": "Mit der Schiffsglocke gibt man an Bord Zeichen, zum Beispiel bei Nebel.", "artikel": "die", "wortart": "Substantiv", "plural": "Schiffsglocken", "emoji": "🔔", "strategie": ["Zerlegen: Schiff + Glocke"], "tags": [], "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Galionsfigur": {"id": 1795460510912, "stammdaten": {"wort": "Galionsfigur", "beispielsatz": "Eine Galionsfigur ist eine geschnitzte Holzfigur vorne am Bug eines Schiffes.", "artikel": "die", "wortart": "Substantiv", "plural": "Galionsfiguren", "emoji": "🧜", "strategie": ["Zerlegen: Galion + Figur", "Merkwort: Galion schreibt man mit einem l"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Achterdeck": {"id": 1795460510913, "stammdaten": {"wort": "Achterdeck", "beispielsatz": "Das Achterdeck ist der hintere, erhöhte Teil eines Schiffes, wo der Kapitän steht.", "artikel": "das", "wortart": "Substantiv", "plural": "Achterdecks", "emoji": "🚢", "strategie": ["Zerlegen: achter + Deck", "Verlängern: die Decks"], "tags": [], "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Mast": {"id": 1795460510914, "stammdaten": {"wort": "Mast", "beispielsatz": "Der Mast ist ein hoher Holzpfahl auf dem Schiff, an dem die Segel hängen.", "artikel": "der", "wortart": "Substantiv", "plural": "Masten", "emoji": "⛵", "strategie": ["Verlängern: die Masten"], "tags": [], "schwierigkeit": 1, "schwierigkeitManuell": null}},
+    "Fregatte": {"id": 1795460510915, "stammdaten": {"wort": "Fregatte", "beispielsatz": "Eine Fregatte baut man aus Küstensegler, Schiffsglocke, Galionsfigur, Achterdeck und Mast.", "artikel": "die", "wortart": "Substantiv", "plural": "Fregatten", "emoji": "🚢", "strategie": ["Schwingen: Fre-gat-te"], "tags": [], "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Kapitänskajüte": {"id": 1795460510916, "stammdaten": {"wort": "Kapitänskajüte", "beispielsatz": "Die Kapitänskajüte ist das Zimmer, in dem der Kapitän auf dem Schiff wohnt.", "artikel": "die", "wortart": "Substantiv", "plural": "Kapitänskajüten", "emoji": "🛏️", "strategie": ["Zerlegen: Kapitän + Kajüte", "Merkwort: Kajüte schreibt man mit j"], "tags": [], "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Piratenkodex": {"id": 1795460510917, "stammdaten": {"wort": "Piratenkodex", "beispielsatz": "Der Piratenkodex ist eine Liste mit Regeln, an die sich alle Piraten halten.", "artikel": "der", "wortart": "Substantiv", "plural": "Piratenkodexe", "emoji": "📜", "strategie": ["Zerlegen: Pirat + Kodex", "Merkwort: Kodex schreibt man mit x"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Kanone": {"id": 1795460510918, "stammdaten": {"wort": "Kanone", "beispielsatz": "Eine Kanone ist ein schweres Rohr auf Rädern, das große Kugeln weit schießt.", "artikel": "die", "wortart": "Substantiv", "plural": "Kanonen", "emoji": "💥", "strategie": ["Schwingen: Ka-no-ne"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Eisen": {"id": 1795460510919, "stammdaten": {"wort": "Eisen", "beispielsatz": "Eisen ist ein hartes Metall, aus dem man Anker und Nägel macht.", "artikel": "das", "wortart": "Substantiv", "plural": "", "emoji": "🔩", "strategie": ["Schwingen: Ei-sen"], "tags": [], "schwierigkeit": 1, "schwierigkeitManuell": null}},
+    "Panzerung": {"id": 1795460510920, "stammdaten": {"wort": "Panzerung", "beispielsatz": "Eine Panzerung baut man aus Planken und Eisen.", "artikel": "die", "wortart": "Substantiv", "plural": "Panzerungen", "emoji": "🛡️", "strategie": ["Schwingen: Pan-ze-rung"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Kanonenkugel": {"id": 1795460510921, "stammdaten": {"wort": "Kanonenkugel", "beispielsatz": "Eine Kanonenkugel ist eine schwere Kugel aus Eisen, die in die Kanone passt.", "artikel": "die", "wortart": "Substantiv", "plural": "Kanonenkugeln", "emoji": "⚫", "strategie": ["Zerlegen: Kanone + Kugel"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Schwarzpulver": {"id": 1795460510922, "stammdaten": {"wort": "Schwarzpulver", "beispielsatz": "Schwarzpulver ist ein Pulver, das laut knallt, wenn man es anzündet.", "artikel": "das", "wortart": "Substantiv", "plural": "", "emoji": "🧨", "strategie": ["Zerlegen: schwarz + Pulver", "Merkwort: Pulver schreibt man mit v"], "tags": [], "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Pistole": {"id": 1795460510923, "stammdaten": {"wort": "Pistole", "beispielsatz": "Eine Pistole ist eine kleine Waffe, die Piraten am Gürtel tragen.", "artikel": "die", "wortart": "Substantiv", "plural": "Pistolen", "emoji": "🔫", "strategie": ["Schwingen: Pis-to-le"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Enterhaken": {"id": 1795460510924, "stammdaten": {"wort": "Enterhaken", "beispielsatz": "Ein Enterhaken ist ein Haken am Seil, mit dem man Schiffe heranzieht.", "artikel": "der", "wortart": "Substantiv", "plural": "Enterhaken", "emoji": "🪝", "strategie": ["Zerlegen: entern + Haken"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Expeditionsschiff": {"id": 1795460510925, "stammdaten": {"wort": "Expeditionsschiff", "beispielsatz": "Ein Expeditionsschiff baut man aus einer Fregatte mit Panzerung und Kanonen. Dazu braucht man Kanonenkugeln, Schwarzpulver, Pistolen und Enterhaken.", "artikel": "das", "wortart": "Substantiv", "plural": "Expeditionsschiffe", "emoji": "🚢", "strategie": ["Zerlegen: Expedition + Schiff", "Merkwort: Expedition schreibt man mit x"], "tags": [], "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Harpune": {"id": 1795460510926, "stammdaten": {"wort": "Harpune", "beispielsatz": "Eine Harpune ist ein langer Speer mit Seil, mit dem man große Fische fängt.", "artikel": "die", "wortart": "Substantiv", "plural": "Harpunen", "emoji": "🔱", "strategie": ["Schwingen: Har-pu-ne"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Gold": {"id": 1795460510927, "stammdaten": {"wort": "Gold", "beispielsatz": "Gold ist ein glänzendes, gelbes Metall, aus dem man Münzen und Schmuck macht.", "artikel": "das", "wortart": "Substantiv", "plural": "", "emoji": "🪙", "strategie": ["Ableiten: golden"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Goldkompass": {"id": 1795460510928, "stammdaten": {"wort": "Goldkompass", "beispielsatz": "Einen Goldkompass baut man aus einem Kompass und viel Gold.", "artikel": "der", "wortart": "Substantiv", "plural": "Goldkompasse", "emoji": "🧭", "strategie": ["Zerlegen: Gold + Kompass", "Verlängern: die Kompasse"], "tags": [], "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Admiralssäbel": {"id": 1795460510929, "stammdaten": {"wort": "Admiralssäbel", "beispielsatz": "Ein Admiralssäbel ist ein besonders schönes Schwert, das nur der Admiral trägt.", "artikel": "der", "wortart": "Substantiv", "plural": "Admiralssäbel", "emoji": "🗡️", "strategie": ["Zerlegen: Admiral + Säbel"], "tags": [], "schwierigkeit": 4, "schwierigkeitManuell": null}}
+  }
+};
+// <<< GEGENSTAND-DATEN
+const GegenstandModule = (() => {
+  const D = GEGENSTAND_DATEN;
+  const QUELLEN = ['gefunden', 'getauscht', 'gebaut'];
+  // Prüft gespeicherte oder importierte Einträge; jeder Gegenstand existiert nur einmal (F-33)
+  function normalisiere(liste) {
+    if (!Array.isArray(liste)) return [];
+    const gesehen = new Set();
+    const ergebnis = [];
+    liste.forEach(g => {
+      const name = typeof g?.name === 'string' ? g.name.trim() : '';
+      if (!name || gesehen.has(name)) return;
+      gesehen.add(name);
+      ergebnis.push({ name, quelle: QUELLEN.includes(g.quelle) ? g.quelle : 'gefunden', datum: String(g.datum || '') });
+    });
+    return ergebnis;
+  }
+  const NAMEN = new Set(D.namen);
+  // Ist dieses Wort ein Gegenstand? (Vergleich ohne Artikel: Lernwort „das Boot“ = Gegenstand „Boot“)
+  const name = wort => WortIdModule.ohneArtikel(String(wort || ''));
+  const istGegenstand = wort => NAMEN.has(name(wort));
+  // Box des Gegenstands = Box seines Lernworts; vorhanden ab Box 2 (F-32)
+  const wortVon = (gegenstand, words) => (words || []).find(w => name(w.stammdaten?.wort) === gegenstand) || null;
+  const boxVon = (name, words) => wortVon(name, words)?.userdaten?.box ?? 0;
+  const vorhanden = (name, words) => boxVon(name, words) >= 2;
+  // Gegenstands-Wort im Wörterspeicher, das das Kind noch nicht bekommen hat: rückt nicht nach Box 1
+  const gesperrt = (word, besitz) => (word?.userdaten?.box ?? 0) === 0 && istGegenstand(word?.stammdaten?.wort) && !besitz.has(name(word.stammdaten.wort));
+  const schluessel = namen => [...namen].sort().join('|');
+  const REZEPT = new Map(D.rezepte.map(r => [schluessel(r.zutaten), r]));
+  // Rezept, dessen Zutaten genau diese Gegenstände sind (Reihenfolge egal)
+  const rezeptFuer = namen => REZEPT.get(schluessel(namen)) || null;
+  // Gibt es ein noch nicht gebautes Rezept, das alle diese Gegenstände und noch mehr braucht?
+  const fehltNochEtwas = (namen, besitz) => D.rezepte.some(r =>
+    !besitz.has(r.ergebnis) && r.zutaten.length > namen.length && namen.every(n => r.zutaten.includes(n)));
+  // Wie oft wird ein Gegenstand noch als Zutat gebraucht (Rezepte, deren Ergebnis fehlt)?
+  const nochGebraucht = (name, besitz) => D.rezepte.filter(r => !besitz.has(r.ergebnis) && r.zutaten.includes(name)).length;
+  // F-33: oft gebrauchte oben, nicht mehr benötigte wandern nach unten; sonst Board-Reihenfolge
+  function sortiert(liste) {
+    const besitz = new Set(liste.map(g => g.name));
+    const reihe = new Map(D.namen.map((n, i) => [n, i]));
+    return liste.slice().sort((a, b) => nochGebraucht(b.name, besitz) - nochGebraucht(a.name, besitz)
+      || (reihe.get(a.name) ?? 999) - (reihe.get(b.name) ?? 999) || a.name.localeCompare(b.name, 'de'));
+  }
+  const bild = name => D.bilder[name] ? `./images/items/${encodeURIComponent(D.bilder[name])}.webp` : null;
+  // Neues Wort-Objekt für einen Gegenstand, dessen Wort in der Wörterliste des Geräts fehlt
+  const neuesWort = name => D.woerter[name] ? { id: D.woerter[name].id, stammdaten: { ...D.woerter[name].stammdaten } } : null;
+  return { normalisiere, istGegenstand, wortVon, boxVon, vorhanden, gesperrt, neuesWort, rezeptFuer, fehltNochEtwas, nochGebraucht, sortiert, bild };
 })();
 
 // ============================================================================
@@ -3229,6 +3400,7 @@ const UIController = (() => {
   // Initialisierung beim Start
   async function init() {
     void loadBuildInfo();
+    initGegenstaende();
     const statusEl = document.getElementById('connection-status');
     const result = await StorageModule.load();
     serverMode = result.isServer;
@@ -3958,7 +4130,7 @@ const UIController = (() => {
   // Zeitpunkte: (1) Tagesziel erreicht, (2) erstes Öffnen von „Entdecken“ an einem Tag,
   // (3) Knopf „Neue Aufträge holen“, wenn nichts mehr fällig ist. Wartende Aufträge in Eltern-Reihenfolge.
   function box1Auffuellen() {
-    const neu = LeitnerModule.refillBoxOneFromStorage(state.words);
+    const neu = LeitnerModule.refillBoxOneFromStorage(state.words, gegenstandGesperrt());
     // Für die nächste Erfolgsmeldung merken: „Neu entdeckt: …“ (F-23: B0 → B1 = entdeckt)
     state.neuEntdeckt.push(...neu);
     return neu;
@@ -3974,7 +4146,7 @@ const UIController = (() => {
   function auftraegeHolenMoeglich() {
     return state.selectedBoxFilter === 'all'
       && LeitnerModule.pickNextIndex(state.words, 'all') === -1
-      && state.words.some(w => (w.userdaten?.box ?? 0) === 0);
+      && state.words.some(w => (w.userdaten?.box ?? 0) === 0 && !gegenstandGesperrt()(w));
   }
   async function auftraegeHolen() {
     const neu = box1Auffuellen();
@@ -4674,7 +4846,8 @@ function revealWord() {
       hoechststand: StorageModule.getProfilDaten('hoechststand') ?? null,
       bonus: StorageModule.getProfilDaten('bonus') || [],
       dublonen: StorageModule.getProfilDaten('dublonen') || [],
-      pirat: StorageModule.getProfilDaten('pirat') || null
+      pirat: StorageModule.getProfilDaten('pirat') || null,
+      gegenstaende: GegenstandModule.normalisiere(StorageModule.getProfilDaten('gegenstaende'))
     }, `Lernwoerter-Lernstand-${dateiName(profil?.name)}-${heuteText()}.json`);
   }
 
@@ -4952,7 +5125,8 @@ function revealWord() {
       hoechststand: Number.isFinite(daten.hoechststand) ? daten.hoechststand : null,
       bonus: Array.isArray(daten.bonus) ? daten.bonus : [],
       dublonen: Array.isArray(daten.dublonen) ? daten.dublonen : [],
-      pirat: daten.pirat && typeof daten.pirat === 'object' ? daten.pirat : null };
+      pirat: daten.pirat && typeof daten.pirat === 'object' ? daten.pirat : null,
+      gegenstaende: GegenstandModule.normalisiere(daten.gegenstaende) };
     if (!serverMode) felder.lernstand = lernstand; // ruhende Einträge aus der Datei bleiben erhalten
     StorageModule.setProfilDaten(felder);
     const words = StorageModule.zusammenstecken(
@@ -5096,8 +5270,10 @@ function revealWord() {
       return;
     }
 
+    const gesperrt = gegenstandGesperrt();
     ul.innerHTML = visibleWords.map(({ word, index }) => {
-      const wordText = escapeHtml(word.stammdaten.wort);
+      const wordText = escapeHtml(word.stammdaten.wort)
+        + (gesperrt(word) ? ' <span class="speicher-gegenstand" title="Gegenstand: rückt erst nach Box 1, wenn das Kind ihn findet, tauscht oder baut">🔒 Gegenstand</span>' : '');
       const emoji = escapeHtml(word.stammdaten?.emoji || EmojiModule.getForWord(word.stammdaten.wort));
       return `
       <li class="word-list-entry">
@@ -5538,9 +5714,207 @@ function revealWord() {
       + (bonus ? `<tr><td>Streak-Bonus (früher)</td><td>${zahl((StorageModule.getProfilDaten('bonus') || []).length)}</td><td></td><td><strong>${zahl(bonus)}</strong></td></tr>` : '');
   }
 
+  // ---------- Gegenstände und Werkstatt (F-32, F-33) ----------
+  // Die Werkstatt hält nur Namen vorhandener Gegenstände (ab Box 2); sie wird nicht gespeichert.
+  let werkstattInhalt = [];
+  let werkstattMeldung = '';
+  const QUELLE_SYMBOL = { gefunden: '🔎', getauscht: '🤝', gebaut: '🔨' };
+  const ladeGegenstaende = () => GegenstandModule.normalisiere(StorageModule.getProfilDaten('gegenstaende'));
+  const speichereGegenstaende = liste => StorageModule.setProfilDaten({ gegenstaende: liste });
+  // Prüft für das Nachrücken aus dem Wörterspeicher: Gegenstands-Wörter erst, wenn das Kind den Gegenstand hat
+  function gegenstandGesperrt() {
+    if (serverMode) return () => false;
+    const besitz = new Set(ladeGegenstaende().map(g => g.name));
+    return word => GegenstandModule.gesperrt(word, besitz);
+  }
+  const istVorhanden = name => GegenstandModule.vorhanden(name, state.words);
+
+  // Jeder Gegenstand des Kindes braucht sein Lernwort mindestens in Box 1 (F-32).
+  // Fehlt das Wort in der Wörterliste des Geräts, wird es aus den Gegenstands-Daten ergänzt.
+  // Gibt true zurück, wenn sich etwas geändert hat.
+  function gegenstandWoerterEinsortieren(liste) {
+    let geaendert = false;
+    liste.forEach(g => {
+      let word = GegenstandModule.wortVon(g.name, state.words);
+      if (!word) {
+        const vorlage = GegenstandModule.neuesWort(g.name);
+        if (!vorlage || state.words.some(w => String(w.id) === String(vorlage.id))) return;
+        word = { ...vorlage, userdaten: StorageModule.ruhenderLernstand(vorlage.id) || { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false } };
+        state.words.push(word);
+        geaendert = true;
+      }
+      if ((word.userdaten?.box ?? 0) === 0) {
+        word.userdaten = { ...word.userdaten, box: 1 };
+        state.neuEntdeckt.push(word);
+        geaendert = true;
+      }
+    });
+    return geaendert;
+  }
+
+  function gegenstandBildHtml(name) {
+    const src = GegenstandModule.bild(name);
+    return src ? `<img src="${src}" alt="" loading="lazy" draggable="false" onerror="this.replaceWith('🎁')">` : '🎁';
+  }
+
+  function renderGegenstaende() {
+    const liste = serverMode ? [] : ladeGegenstaende();
+    document.getElementById('gegenstaende-bereich').hidden = !liste.length;
+    if (!liste.length) return;
+    if (gegenstandWoerterEinsortieren(liste)) saveAndRefresh();
+    werkstattInhalt = werkstattInhalt.filter(n => liste.some(g => g.name === n) && istVorhanden(n));
+    document.getElementById('gegenstand-liste').innerHTML = GegenstandModule.sortiert(liste).map(g => {
+      const da = istVorhanden(g.name);
+      const hinweis = da ? 'ziehen oder antippen, um ihn in die Werkstatt zu legen' : 'neu: liegt in Box 1, lerne das Wort';
+      return `<li><button type="button" class="gegenstand${da ? '' : ' neu'}${werkstattInhalt.includes(g.name) ? ' in-werkstatt' : ''}"`
+        + ` data-gegenstand="${escapeHtml(g.name)}" aria-label="${escapeHtml(`${g.name}, ${hinweis}`)}">`
+        + `<span class="gegenstand-bild">${gegenstandBildHtml(g.name)}${da ? '' : '<span class="gegenstand-frage" aria-hidden="true">❓</span>'}</span>`
+        + `<span class="gegenstand-name">${escapeHtml(g.name)}</span>`
+        + `<span class="gegenstand-quelle" aria-hidden="true">${QUELLE_SYMBOL[g.quelle] || ''}</span></button></li>`;
+    }).join('');
+    renderWerkstatt(liste);
+  }
+
+  function renderWerkstatt(liste) {
+    const besitz = new Set(liste.map(g => g.name));
+    document.getElementById('werkstatt-teile').innerHTML = werkstattInhalt.length
+      ? werkstattInhalt.map(n => `<button type="button" class="werkstatt-teil" data-werkstatt-raus="${escapeHtml(n)}" aria-label="${escapeHtml(n)} wieder herausnehmen">`
+        + `${gegenstandBildHtml(n)}<span>${escapeHtml(n)}</span><span aria-hidden="true">✕</span></button>`).join('')
+      : '<span class="werkstatt-leer">Zieh Gegenstände hierher.</span>';
+    const rezept = werkstattInhalt.length >= 2 ? GegenstandModule.rezeptFuer(werkstattInhalt) : null;
+    const neu = rezept && !besitz.has(rezept.ergebnis);
+    let text;
+    if (werkstattMeldung) text = werkstattMeldung;
+    else if (werkstattInhalt.length < 2) text = 'Leg mindestens zwei Gegenstände hinein.';
+    else if (neu) text = `✨ Daraus wird: ${rezept.ergebnis}!`;
+    else if (rezept) text = `Das hast du schon: ${rezept.ergebnis}.`;
+    else if (GegenstandModule.fehltNochEtwas(werkstattInhalt, besitz)) text = 'Da fehlt noch etwas …';
+    else text = 'Daraus lässt sich nichts bauen.';
+    document.getElementById('werkstatt-text').textContent = text;
+    document.getElementById('werkstatt-bauen').hidden = !neu;
+    document.getElementById('werkstatt-leeren').hidden = !werkstattInhalt.length;
+  }
+
+  function inDieWerkstatt(name) {
+    if (!ladeGegenstaende().some(g => g.name === name) || !istVorhanden(name) || werkstattInhalt.includes(name)) return;
+    werkstattInhalt.push(name);
+    werkstattMeldung = '';
+    renderGegenstaende();
+  }
+  function ausDerWerkstatt(name) {
+    werkstattInhalt = werkstattInhalt.filter(n => n !== name);
+    werkstattMeldung = '';
+    renderGegenstaende();
+  }
+  function werkstattLeeren() {
+    werkstattInhalt = [];
+    werkstattMeldung = '';
+    renderGegenstaende();
+  }
+  // Antippen eines neuen Gegenstands (❓): erklärt, wie er „geborgen“ wird
+  function zeigeNeuHinweis(name) {
+    werkstattMeldung = `❓ ${name} liegt in Box 1. Lerne das Wort beim Entdecken, dann kannst du damit bauen.`;
+    renderGegenstaende();
+  }
+  // Baut den Gegenstand; die Zutaten bleiben erhalten (F-33), sein Wort kommt in Box 1 (F-32)
+  async function werkstattBauen() {
+    const liste = ladeGegenstaende();
+    const rezept = werkstattInhalt.length >= 2 ? GegenstandModule.rezeptFuer(werkstattInhalt) : null;
+    if (!rezept || liste.some(g => g.name === rezept.ergebnis)) return;
+    const neu = { name: rezept.ergebnis, quelle: 'gebaut', datum: DailyLearningModule.getLocalDate() };
+    if (!speichereGegenstaende([...liste, neu])) {
+      alert('Der Gegenstand konnte nicht gespeichert werden.');
+      return;
+    }
+    AudioModule.playSuccess();
+    werkstattInhalt = [];
+    werkstattMeldung = `🔨 Gebaut: ${rezept.ergebnis}! Das Wort liegt jetzt in Box 1. Lerne es beim Entdecken, dann kannst du damit weiterbauen.`;
+    renderGegenstaende();
+  }
+
+  // Ziehen mit Maus (sofort) und Finger (nach kurzem Festhalten, damit die Liste scrollbar bleibt).
+  // Antippen legt einen vorhandenen Gegenstand ebenfalls in die Werkstatt.
+  function initGegenstaende() {
+    const liste = document.getElementById('gegenstand-liste');
+    const werkstatt = document.getElementById('werkstatt');
+    let zug = null;
+    let klickSperreBis = 0;
+    const ueberWerkstatt = (x, y) => {
+      const r = werkstatt.getBoundingClientRect();
+      return x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+    };
+    function bewege(x, y) {
+      zug.x = x;
+      zug.y = y;
+      if (!zug.geist) return;
+      zug.geist.style.transform = `translate(${x - 38}px, ${y - 44}px)`;
+      werkstatt.classList.toggle('ziel-aktiv', ueberWerkstatt(x, y));
+    }
+    function starte() {
+      if (!zug) return;
+      zug.aktiv = true;
+      zug.geist = document.createElement('div');
+      zug.geist.className = 'gegenstand-geist';
+      zug.geist.innerHTML = `${gegenstandBildHtml(zug.name)}<span>${escapeHtml(zug.name)}</span>`;
+      document.body.append(zug.geist);
+      bewege(zug.x, zug.y);
+      if (zug.touch && navigator.vibrate) navigator.vibrate(15);
+    }
+    function ende(ablegen) {
+      if (!zug) return;
+      clearTimeout(zug.timer);
+      if (zug.aktiv) {
+        klickSperreBis = Date.now() + 400; // der folgende Klick gehört zum Ziehen
+        zug.geist?.remove();
+        werkstatt.classList.remove('ziel-aktiv');
+        if (ablegen && ueberWerkstatt(zug.x, zug.y)) inDieWerkstatt(zug.name);
+      }
+      zug = null;
+    }
+    liste.addEventListener('pointerdown', e => {
+      const knopf = e.target.closest('[data-gegenstand]');
+      if (!knopf || knopf.classList.contains('neu') || e.button > 0) return;
+      zug = { name: knopf.dataset.gegenstand, x: e.clientX, y: e.clientY, startX: e.clientX, startY: e.clientY, aktiv: false, touch: e.pointerType !== 'mouse' };
+      if (zug.touch) zug.timer = setTimeout(starte, 220);
+    });
+    document.addEventListener('pointermove', e => {
+      if (!zug) return;
+      const weit = Math.hypot(e.clientX - zug.startX, e.clientY - zug.startY) > 8;
+      if (!zug.aktiv) {
+        if (zug.touch) {
+          if (weit) { clearTimeout(zug.timer); zug = null; } // Wischen vor dem Festhalten = Scrollen
+        } else if (weit) {
+          bewege(e.clientX, e.clientY);
+          starte();
+        }
+        return;
+      }
+      e.preventDefault();
+      bewege(e.clientX, e.clientY);
+    });
+    document.addEventListener('pointerup', () => ende(true));
+    document.addEventListener('pointercancel', () => ende(false));
+    // Während des Ziehens mit dem Finger nicht scrollen
+    document.addEventListener('touchmove', e => { if (zug?.aktiv) e.preventDefault(); }, { passive: false });
+    liste.addEventListener('click', e => {
+      if (Date.now() < klickSperreBis) return;
+      const knopf = e.target.closest('[data-gegenstand]');
+      if (!knopf) return;
+      const name = knopf.dataset.gegenstand;
+      if (knopf.classList.contains('neu')) zeigeNeuHinweis(name);
+      else if (werkstattInhalt.includes(name)) ausDerWerkstatt(name);
+      else inDieWerkstatt(name);
+    });
+    document.getElementById('werkstatt-teile').addEventListener('click', e => {
+      const teil = e.target.closest('[data-werkstatt-raus]');
+      if (teil) ausDerWerkstatt(teil.dataset.werkstattRaus);
+    });
+  }
+
   // Zeigt alle Wörter aus Box 6 (Schatztruhe), alphabetisch ohne Artikel
   function renderTreasureList() {
     renderTaler();
+    renderGegenstaende();
     const ul = document.getElementById('treasure-word-list');
     const countText = document.getElementById('treasure-count');
     const ohneArtikel = text => String(text || '').replace(/^(der|die|das)\s+/i, '');
@@ -5782,6 +6156,8 @@ function revealWord() {
     piratOeffnen,
     piratKaufen,
     piratAblehnen,
+    werkstattLeeren,
+    werkstattBauen,
     setPiratInsel,
     setPiratPreis,
     celebrationWeiter,
