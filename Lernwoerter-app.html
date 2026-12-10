@@ -231,6 +231,14 @@
 .rang-balken i { position: absolute; inset: 0 auto 0 0; width: var(--rang, 0%); border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #fbbf24 60%, #fde68a); transition: width .6s ease; }
 .rang-balken span { position: relative; display: block; text-align: center; line-height: 22px; font-size: 12px; font-weight: 800; color: #312e81; }
 .rang-hinweis { margin: 8px 0 0; color: #475569; font-size: 12px; }
+.rang-gegenstaende { margin: 10px 0 0; }
+.rang-gegenstaende > p { margin: 0 0 6px; color: #312e81; font-size: 13px; font-weight: 800; }
+.rang-gegenstaende ul { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.rang-gegenstaende li { display: flex; align-items: center; gap: 6px; padding: 4px 10px 4px 4px; border: 2px solid #c7d2fe; border-radius: 14px; background: #fff; font-size: 13px; font-weight: 800; color: #1e293b; }
+.rang-gegenstaende li img { width: 36px; height: 36px; object-fit: contain; }
+.rang-gegenstaende li small { display: block; font-size: 11px; font-weight: 700; color: #64748b; }
+.rang-gegenstaende li.da { border-color: #86efac; background: #f0fdf4; }
+.rang-gegenstaende li.fehlt img { filter: grayscale(1); opacity: .5; }
 .taler-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 0 0 16px; padding: 14px 16px; border: 2px solid #fcd34d; border-radius: 18px; background: linear-gradient(135deg, #fffbeb, #fef3c7); }
 .taler-total { display: flex; align-items: baseline; gap: 8px; color: #92400e; font-size: 18px; font-weight: 800; }
 .taler-total strong { font-size: clamp(30px, 8vw, 40px); color: #b45309; }
@@ -2658,6 +2666,8 @@ const GEGENSTAND_DATEN = {
   ],
   // nicht baubare Grundstoffe je Rang: Übergang (F-34) für Kinder, die den Rang schon vor den Gegenständen hatten
   grundstoffeJeRang: {"Schiffsjunge": ["Stoff", "Schnur", "Leder", "Nagel", "Hammer", "Treibholz", "Säge", "Teer", "Hobel", "Schaufel", "Wabe"], "Matrose": ["Kompassgehäuse", "Kompassnadel", "Fernrohr", "Steuerrad", "Segel", "Tau", "Pottasche", "Kalk", "Quarzsand", "Lehm", "Kohle", "Stein", "Spitzhacke"], "Smutje": ["Hartkeks", "Gewürzbeutel", "Medizin", "Zitrone"], "Navigator": ["Sextant", "Seekarte", "Sturmsegel", "Rettungsring", "Sturmlaterne"], "Steuermann": ["Logbuch", "Schiffsglocke", "Galionsfigur", "Achterdeck", "Mast", "Fackel", "Fass", "Schwarzpulver"], "Kapitän": ["Kapitänskajüte", "Piratenkodex", "Kanone", "Eisen", "Kanonenkugel", "Pistole", "Enterhaken", "Harpune"], "Admiral": ["Gold", "Admiralssäbel", "Messing", "Krabbe", "Kleinkrake", "Muschel", "Seestern", "Koralle", "Fisch"]},
+  // verlangte Gegenstände je Rang (F-34): ab Box 2 nötig; die App zeigt sie bei der Rang-Anzeige
+  gegenstaendeJeRang: {"Schiffsjunge": ["Piratenhemd", "Stiefel"], "Matrose": ["Kompass", "Fernrohr"], "Smutje": ["Hartkeks", "Gewürzbeutel"], "Navigator": ["Sextant", "Seekarte"], "Steuermann": ["Steuerrad", "Logbuch"], "Kapitän": ["Kapitänskajüte", "Piratenkodex"], "Admiral": ["Goldkompass", "Admiralssäbel", "Meerwasseraquarium"]},
   // Bilddatei in images/items/ (ohne .webp); fehlt ein Eintrag, zeigt die App einen Platzhalter
   bilder: {"Schnur": "Schnur", "Piratenhemd": "Kleidung", "Leder": "Leder", "Nagel": "Nägel", "Hammer": "Hammer", "Stiefel": "Stiefel", "Treibholz": "Treibholz", "Säge": "Säge", "Planke": "Planke", "Teer": "Teer", "Boot": "Boot", "Hobel": "Hobel", "Brett": "Brett", "Paddel": "Paddel", "Ruderboot": "Ruderboot", "Schaufel": "Schaufel", "Wabe": "Wachs", "Kerze": "Kerze", "Kompassgehäuse": "Kompass_Gehäuse", "Kompassnadel": "Kompass_Nadel", "Kompass": "Kompass", "Fernrohr": "Fernrohr", "Steuerrad": "Steuerrad", "Segel": "Segel", "Tau": "Tau", "Küstensegler": "Küstenseegler", "Pottasche": "Pottasche", "Kalk": "Kalk", "Quarzsand": "Quarz", "Lehm": "Lehm", "Kohle": "Kohle", "Stein": "Stein", "Lehmofen": "Lehmofen", "Glas": "Glas", "Laterne": "Laterne", "Spitzhacke": "Spitzhake", "Medizin": "Medizin", "Zitrone": "Zitrusfrüchte", "Sextant": "Sextant", "Seekarte": "Karte", "Sturmsegel": "Sturmseegel", "Rettungsring": "Rettungsring", "Sturmlaterne": "Sturmlampe", "Logbuch": "Buch", "Schiffsglocke": "Schiffsglocke", "Galionsfigur": "Galleonsfigur", "Mast": "Mast", "Fregatte": "Fregatte", "Fackel": "Fackel", "Fass": "Fass", "Schwarzpulver": "Schwarzpulver", "Zündschnur": "Zündschnur", "Sprengladung": "Sprengladung", "Kanone": "Kanone", "Eisen": "Eisen", "Panzerung": "Panzerung", "Kanonenkugel": "Kanonenkugel", "Pistole": "Pistole", "Enterhaken": "Enterhaken", "Expeditionsschiff": "Expeditionsschiff", "Harpune": "Harpune", "Gold": "Gold", "Goldkompass": "Kompass_gold", "Admiralssäbel": "Säbel", "Messing": "Messing", "Aquarium": "Aquarium_leer", "Krabbe": "Krabbe", "Kleinkrake": "Krake_mini", "Muschel": "Muschel", "Seestern": "Seestern2", "Koralle": "Koralle", "Fisch": "Fisch", "Goldfisch": "Goldfisch", "Meerwasseraquarium": "Meerwasseraquarium"},
   // Wortdaten aus lernwoerter-blank.json: so kommt ein fehlendes Gegenstands-Wort in die Wörterliste
@@ -5751,7 +5761,22 @@ function revealWord() {
     panel.innerHTML = `<div class="rang-kopf"><span class="rang-emoji" aria-hidden="true">${rang.emoji}</span>
       <div><p class="rang-name">${rang.name}</p><p class="rang-sub">${naechster ? `Nächster Rang: ${naechster.emoji} ${naechster.name}` : 'Höchster Rang erreicht!'}</p></div></div>
       <div class="rang-balken" role="progressbar" aria-label="Fortschritt bis zum nächsten Rang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${prozent}" style="--rang:${prozent}%"><i></i><span>${naechster ? `${zahl(hoechst)} / ${zahl(naechster.ab)} ⭐` : `${zahl(hoechst)} ⭐`}</span></div>
+      ${naechster ? rangGegenstaendeHtml(naechster.name) : ''}
       <p class="rang-hinweis">${naechster ? `Noch ${zahl(fehlt)} ⭐ bis zum ${naechster.name}. ` : ''}Erfahrungspunkte (⭐) bekommst du für Wörter in deinen Boxen und für Münzen. Dein Rang geht nie verloren.</p>`;
+  }
+
+  // F-34: Gegenstände, die der nächste Rang außer den Sternen verlangt (vorhanden = Wort ab Box 2)
+  function rangGegenstaendeHtml(rangName) {
+    const namen = GEGENSTAND_DATEN.gegenstaendeJeRang?.[rangName] || [];
+    if (!namen.length) return '';
+    const besitz = new Set(ladeGegenstaende().map(g => g.name));
+    const eintraege = namen.map(name => {
+      const da = GegenstandModule.vorhanden(name, state.words);
+      const status = da ? '✅ hast du' : besitz.has(name) ? '❓ Wort lernen'
+        : GEGENSTAND_DATEN.rezepte.some(r => r.ergebnis === name) ? 'noch bauen' : 'noch finden';
+      return `<li class="${da ? 'da' : 'fehlt'}">${gegenstandBildHtml(name)}<span>${escapeHtml(name)}<small>${status}</small></span></li>`;
+    }).join('');
+    return `<div class="rang-gegenstaende"><p>Dafür brauchst du außerdem:</p><ul>${eintraege}</ul></div>`;
   }
 
   // Geldbeutel (F-29): Dublonen zum Ausgeben, getrennt von den Erfahrungspunkten.
