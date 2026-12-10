@@ -713,7 +713,7 @@
   <section id="logbuch-tab" class="app-view" style="display: none;">
    <div class="bento-panel">
     <div class="panel-heading">
-     <h2>📊 Logbuch</h2>
+     <h2>📊 Logbuch <span id="stats-profil-name"></span></h2>
      <p>Lernfortschritt und die Wörter, die Ihrem Kind am meisten Schwierigkeiten bereiten.</p>
     </div>
     <div class="stats-container">
@@ -1138,7 +1138,8 @@ const StorageModule = (() => {
       bonus: [],              // frühere Streak-Boni in Erfahrungspunkten (bis 06.12.2026), bleiben erhalten: [{ art: 'streak', datum, tage, taler }]
       dublonen: [],           // Geldbeutel, jede Buchung einzeln: [{ art: 'tagesziel' | 'streak' | 'rang' | 'seekarte', datum, betrag, tage?, rang?, insel? }]
       pirat: { insel: null, preis: 30, pause: null }, // Angebot des Piraten: Insel (von Eltern gewählt), Preis, Tag der letzten Ablehnung
-      gegenstaende: []        // Gegenstände (F-32): [{ name, quelle, datum, box, letztePruefung, fehlerZaehler }], siehe GegenstandModule
+      gegenstaende: [],       // Gegenstände (F-32): [{ name, quelle, datum, box, letztePruefung, fehlerZaehler }], siehe GegenstandModule
+      uebergang: null         // Datum, an dem der Übergang (F-34) die Grundstoffe bis zum Rang verteilt hat; danach nie wieder
     };
   }
 
@@ -2653,6 +2654,8 @@ const GEGENSTAND_DATEN = {
     {"ergebnis": "Goldfisch", "zutaten": ["Gold", "Fisch"]},
     {"ergebnis": "Meerwasseraquarium", "zutaten": ["Aquarium", "Krabbe", "Kleinkrake", "Muschel", "Seestern", "Koralle", "Goldfisch"]}
   ],
+  // nicht baubare Grundstoffe je Rang: Übergang (F-34) für Kinder, die den Rang schon vor den Gegenständen hatten
+  grundstoffeJeRang: {"Schiffsjunge": ["Stoff", "Schnur", "Leder", "Nagel", "Hammer", "Treibholz", "Säge", "Teer", "Hobel", "Schaufel", "Wabe"], "Matrose": ["Kompassgehäuse", "Kompassnadel", "Fernrohr", "Steuerrad", "Segel", "Tau", "Pottasche", "Kalk", "Quarzsand", "Lehm", "Kohle", "Stein", "Spitzhacke"], "Smutje": ["Hartkeks", "Gewürzbeutel", "Medizin", "Zitrone"], "Navigator": ["Sextant", "Seekarte", "Sturmsegel", "Rettungsring", "Sturmlaterne"], "Steuermann": ["Logbuch", "Schiffsglocke", "Galionsfigur", "Achterdeck", "Mast", "Fackel", "Fass", "Schwarzpulver"], "Kapitän": ["Kapitänskajüte", "Piratenkodex", "Kanone", "Eisen", "Kanonenkugel", "Pistole", "Enterhaken", "Harpune"], "Admiral": ["Gold", "Admiralssäbel", "Messing", "Krabbe", "Kleinkrake", "Muschel", "Seestern", "Koralle", "Fisch"]},
   // Bilddatei in images/items/ (ohne .webp); fehlt ein Eintrag, zeigt die App einen Platzhalter
   bilder: {"Schnur": "Schnur", "Piratenhemd": "Kleidung", "Leder": "Leder", "Nagel": "Nägel", "Hammer": "Hammer", "Stiefel": "Stiefel", "Treibholz": "Treibholz", "Säge": "Säge", "Planke": "Planke", "Teer": "Teer", "Boot": "Boot", "Hobel": "Hobel", "Brett": "Brett", "Paddel": "Paddel", "Ruderboot": "Ruderboot", "Schaufel": "Schaufel", "Wabe": "Wachs", "Kerze": "Kerze", "Kompassgehäuse": "Kompass_Gehäuse", "Kompassnadel": "Kompass_Nadel", "Kompass": "Kompass", "Fernrohr": "Fernrohr", "Steuerrad": "Steuerrad", "Segel": "Segel", "Tau": "Tau", "Küstensegler": "Küstenseegler", "Pottasche": "Pottasche", "Kalk": "Kalk", "Quarzsand": "Quarz", "Lehm": "Lehm", "Kohle": "Kohle", "Stein": "Stein", "Lehmofen": "Lehmofen", "Glas": "Glas", "Laterne": "Laterne", "Spitzhacke": "Spitzhake", "Medizin": "Medizin", "Zitrone": "Zitrusfrüchte", "Sextant": "Sextant", "Seekarte": "Karte", "Sturmsegel": "Sturmseegel", "Rettungsring": "Rettungsring", "Sturmlaterne": "Sturmlampe", "Logbuch": "Buch", "Schiffsglocke": "Schiffsglocke", "Galionsfigur": "Galleonsfigur", "Mast": "Mast", "Fregatte": "Fregatte", "Fackel": "Fackel", "Fass": "Fass", "Schwarzpulver": "Schwarzpulver", "Zündschnur": "Zündschnur", "Sprengladung": "Sprengladung", "Kanone": "Kanone", "Eisen": "Eisen", "Panzerung": "Panzerung", "Kanonenkugel": "Kanonenkugel", "Pistole": "Pistole", "Enterhaken": "Enterhaken", "Expeditionsschiff": "Expeditionsschiff", "Harpune": "Harpune", "Gold": "Gold", "Goldkompass": "Kompass_gold", "Admiralssäbel": "Säbel", "Messing": "Messing", "Aquarium": "Aquarium_leer", "Krabbe": "Krabbe", "Kleinkrake": "Krake_mini", "Muschel": "Muschel", "Seestern": "Seestern2", "Koralle": "Koralle", "Fisch": "Fisch", "Goldfisch": "Goldfisch", "Meerwasseraquarium": "Meerwasseraquarium"},
   // Wortdaten aus lernwoerter-blank.json: so kommt ein fehlendes Gegenstands-Wort in die Wörterliste
@@ -3494,6 +3497,7 @@ const UIController = (() => {
     if (taeglichAuffuellen().length > 0) changed = true;
     if (changed) await StorageModule.save(state.words);
     aktualisiereHoechststand(); // Höchststand für den Rang beim Start festhalten (ohne Meldung)
+    if (uebergangGrundstoffe()) await StorageModule.save(state.words);
     updateSoundControls(AudioModule.isEnabled());
     updateProfileUI();
     updateStats();
@@ -5796,6 +5800,22 @@ function revealWord() {
       }
     });
     return geaendert;
+  }
+
+  // Übergang (F-34): Ein Kind, das seinen Rang schon vor den Gegenständen erreicht hat, bekommt einmalig
+  // alle nicht baubaren Grundstoffe bis zu diesem Rang. Der Rang bleibt. Die Wörter kommen als ❓ in Box 1,
+  // auch wenn Box 1 dadurch mehr als 10 Wörter hat. Gibt true zurück, wenn sich Wörter geändert haben.
+  function uebergangGrundstoffe() {
+    if (serverMode || StorageModule.getProfilDaten('uebergang')) return false;
+    const rangIndex = RangModule.index(StorageModule.getProfilDaten('hoechststand') || 0);
+    const namen = RangModule.RAENGE.slice(1, rangIndex + 1).flatMap(r => GEGENSTAND_DATEN.grundstoffeJeRang[r.name] || []);
+    const liste = ladeGegenstaende();
+    const heute = DailyLearningModule.getLocalDate();
+    const neu = namen.filter(n => !liste.some(g => g.name === n)).map(name => ({ name, quelle: 'gefunden', datum: heute }));
+    const alle = [...liste, ...neu];
+    if (neu.length && !speichereGegenstaende(alle)) return false;
+    StorageModule.setProfilDaten({ uebergang: heute });
+    return neu.length > 0 && gegenstandWoerterEinsortieren(alle);
   }
 
   function gegenstandBildHtml(name) {

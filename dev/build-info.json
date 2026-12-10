@@ -1,5 +1,5 @@
 {
-  "commitName": "Punkte: Box 1 bringt 0 Erfahrungspunkte",
-  "commitHash": "c8a6065219ac",
-  "builtAt": "2026-12-10T15:10:47Z"
+  "commitName": "Fix: Logbuch zeigt den Profilnamen wieder (Platzhalter fehlte)",
+  "commitHash": "365ee36ae8f1",
+  "builtAt": "2026-12-10T15:32:10Z"
 }
