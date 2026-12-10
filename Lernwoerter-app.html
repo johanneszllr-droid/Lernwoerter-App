@@ -3995,7 +3995,13 @@ const UIController = (() => {
     state.learningMode = mode;
     document.getElementById('mode-paper-btn').classList.toggle('active', mode === 'paper');
     document.getElementById('mode-digital-btn').classList.toggle('active', mode === 'digital');
-    nextWord();
+    // Nach „Leider falsch“ im Papier-Modus ist das Wort schon bewertet: dann wie „Fertig!“ weiter
+    if (state.awaitingRetryWrite) { continueAfterRetryWrite(); return; }
+    // Sonst dasselbe Wort im neuen Modus zeigen (noch nichts bewertet).
+    // War die Lösung schon zu sehen, zählt das wie ein Tipp.
+    const loesungGesehen = state.helpUsed || document.getElementById('word-target').style.display !== 'none';
+    nextWord(false, true);
+    if (state.currentWordIndex !== -1) state.helpUsed = loesungGesehen;
   }
 
   function toggleBoxFilter(box, evt) {
@@ -4211,7 +4217,8 @@ const UIController = (() => {
     nextWord();
   }
 
-  function nextWord(autoSpeak = true) {
+  // gleichesWort: aktuelles Wort behalten (z. B. beim Wechsel Papier/Digital)
+  function nextWord(autoSpeak = true, gleichesWort = false) {
     state.cardToken++;
     state.checkInProgress = false;
     state.helpUsed = false;
@@ -4259,7 +4266,8 @@ const UIController = (() => {
       return;
     }
 
-    state.currentWordIndex = pickNextWordIndex();
+    const behalten = gleichesWort && state.currentWordIndex >= 0 && state.currentWordIndex < state.words.length;
+    if (!behalten) state.currentWordIndex = pickNextWordIndex();
     updateExpeditionLook();
 
     // T-020: nichts mehr fällig → kein automatisches Nachrücken, das Kind holt selbst Nachschub
