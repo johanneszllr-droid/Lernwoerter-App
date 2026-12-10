@@ -7114,5 +7114,537 @@
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
+  },
+  {
+    "id": 1795460510930,
+    "stammdaten": {
+      "wort": "Stoff",
+      "beispielsatz": "Aus Stoff und Schnur näht der Pirat ein einfaches Piratenhemd.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Stoffe",
+      "emoji": "🧵",
+      "strategie": [
+        "Verlängern: die Stoffe"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510931,
+    "stammdaten": {
+      "wort": "Schnur",
+      "beispielsatz": "Eine Schnur ist ein dünnes Seil, mit dem man Dinge zusammenbindet.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Schnüre",
+      "emoji": "🧶",
+      "strategie": [
+        "Verlängern: die Schnüre"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510932,
+    "stammdaten": {
+      "wort": "Leder",
+      "beispielsatz": "Aus Leder, Nägeln und einem Hammer macht man feste Stiefel.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Leder",
+      "emoji": "👢",
+      "strategie": [
+        "Schwingen: Le-der"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510933,
+    "stammdaten": {
+      "wort": "Hammer",
+      "beispielsatz": "Mit einem Hammer schlägt der Schiffszimmermann Nägel in die Planken.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Hämmer",
+      "emoji": "🔨",
+      "strategie": [
+        "Schwingen: Ham-mer"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510934,
+    "stammdaten": {
+      "wort": "Hobel",
+      "beispielsatz": "Mit einem Hobel macht man aus einer rauen Planke ein glattes Brett.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Hobel",
+      "emoji": "🪵",
+      "strategie": [
+        "Schwingen: Ho-bel"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510935,
+    "stammdaten": {
+      "wort": "Schaufel",
+      "beispielsatz": "Mit der Schaufel gräbt Momo am Strand nach einer Schatzkiste.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Schaufeln",
+      "emoji": "🏖️",
+      "strategie": [
+        "Schwingen: Schau-fel"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510936,
+    "stammdaten": {
+      "wort": "Wabe",
+      "beispielsatz": "In jeder Wabe aus Wachs bewahren die Bienen ihren süßen Honig auf.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Waben",
+      "emoji": "🍯",
+      "strategie": [
+        "Schwingen: Wa-be"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510937,
+    "stammdaten": {
+      "wort": "Pottasche",
+      "beispielsatz": "Pottasche ist ein weißes Pulver aus Holzasche, das man für Glas braucht.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🧪",
+      "strategie": [
+        "Zerlegen: Pott + Asche"
+      ],
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510938,
+    "stammdaten": {
+      "wort": "Kalk",
+      "beispielsatz": "Kalk ist ein weißer Stoff, den man für Glas und Mörtel braucht.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🪨",
+      "strategie": [
+        "Merkwort: Kalk endet mit k"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510939,
+    "stammdaten": {
+      "wort": "Quarzsand",
+      "beispielsatz": "Quarzsand ist sehr feiner, heller Sand, aus dem man Glas schmelzen kann.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🏖️",
+      "strategie": [
+        "Zerlegen: Quarz + Sand",
+        "Merkwort: Quarz schreibt man mit qu"
+      ],
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510940,
+    "stammdaten": {
+      "wort": "Lehm",
+      "beispielsatz": "Lehm ist weiche, braune Erde, aus der man Ziegel und Öfen baut.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🟫",
+      "strategie": [
+        "Merkwort: Lehm schreibt man mit h"
+      ],
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510941,
+    "stammdaten": {
+      "wort": "Kohle",
+      "beispielsatz": "Kohle ist schwarz und brennt im Ofen lange und sehr heiß.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Kohlen",
+      "emoji": "⚫",
+      "strategie": [
+        "Merkwort: Kohle schreibt man mit h"
+      ],
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510942,
+    "stammdaten": {
+      "wort": "Stein",
+      "beispielsatz": "Am Strand sammelt Momo einen glatten Stein für seinen Lehmofen.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Steine",
+      "emoji": "🪨",
+      "strategie": [
+        "Verlängern: die Steine"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510943,
+    "stammdaten": {
+      "wort": "Lehmofen",
+      "beispielsatz": "Einen Lehmofen baut man aus Lehm, Kohle und Stein.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Lehmöfen",
+      "emoji": "🧱",
+      "strategie": [
+        "Zerlegen: Lehm + Ofen",
+        "Merkwort: Lehm schreibt man mit h"
+      ],
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510944,
+    "stammdaten": {
+      "wort": "Laterne",
+      "beispielsatz": "Eine Laterne baut man aus einer Kerze und etwas Glas.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Laternen",
+      "emoji": "🏮",
+      "strategie": [
+        "Schwingen: La-ter-ne"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510945,
+    "stammdaten": {
+      "wort": "Spitzhacke",
+      "beispielsatz": "Mit der Spitzhacke schlagen die Piraten Steine aus dem Felsen.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Spitzhacken",
+      "emoji": "⛏️",
+      "strategie": [
+        "Zerlegen: spitz + Hacke"
+      ],
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510946,
+    "stammdaten": {
+      "wort": "Sturmlaterne",
+      "beispielsatz": "Eine Sturmlaterne leuchtet auch dann weiter, wenn starker Wind über das Deck weht.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Sturmlaternen",
+      "emoji": "🏮",
+      "strategie": [
+        "Zerlegen: Sturm + Laterne"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510947,
+    "stammdaten": {
+      "wort": "Fackel",
+      "beispielsatz": "Mit einer Fackel leuchten die Piraten in die dunkle Höhle.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Fackeln",
+      "emoji": "🔥",
+      "strategie": [
+        "Schwingen: Fa-ckel"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510948,
+    "stammdaten": {
+      "wort": "Fass",
+      "beispielsatz": "In einem Fass aus Holz nehmen die Piraten Trinkwasser mit auf die Reise.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Fässer",
+      "emoji": "🛢️",
+      "strategie": [
+        "Verlängern: die Fässer"
+      ],
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510949,
+    "stammdaten": {
+      "wort": "Zündschnur",
+      "beispielsatz": "Die Zündschnur brennt langsam ab, bevor es laut knallt.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Zündschnüre",
+      "emoji": "🧨",
+      "strategie": [
+        "Zerlegen: zünden + Schnur"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510950,
+    "stammdaten": {
+      "wort": "Sprengladung",
+      "beispielsatz": "Mit einer Sprengladung räumen die Piraten große Felsen aus dem Weg.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Sprengladungen",
+      "emoji": "💥",
+      "strategie": [
+        "Zerlegen: sprengen + Ladung"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510951,
+    "stammdaten": {
+      "wort": "Messing",
+      "beispielsatz": "Messing ist ein goldgelbes Metall, aus dem man Trompeten und Kompasse macht.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🎺",
+      "strategie": [
+        "Schwingen: Mes-sing"
+      ],
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510952,
+    "stammdaten": {
+      "wort": "Aquarium",
+      "beispielsatz": "Ein Aquarium baut man aus einer Wabe, Messing und Glas.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Aquarien",
+      "emoji": "🫧",
+      "strategie": [
+        "Merkwort: Aquarium schreibt man mit qu",
+        "Schwingen: A-qua-ri-um"
+      ],
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510953,
+    "stammdaten": {
+      "wort": "Krabbe",
+      "beispielsatz": "Die Krabbe läuft am Strand seitwärts zurück ins Wasser.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Krabben",
+      "emoji": "🦀",
+      "strategie": [
+        "Schwingen: Krab-be"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510954,
+    "stammdaten": {
+      "wort": "Kleinkrake",
+      "beispielsatz": "Ein Kleinkrake ist ein winziger Krake mit acht weichen Armen.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Kleinkraken",
+      "emoji": "🐙",
+      "strategie": [
+        "Zerlegen: klein + Krake"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510955,
+    "stammdaten": {
+      "wort": "Muschel",
+      "beispielsatz": "Am Strand findet Momo eine schöne Muschel mit rosa Streifen.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Muscheln",
+      "emoji": "🐚",
+      "strategie": [
+        "Schwingen: Mu-schel"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510956,
+    "stammdaten": {
+      "wort": "Seestern",
+      "beispielsatz": "Ein Seestern hat fünf Arme und lebt auf dem Meeresboden.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Seesterne",
+      "emoji": "⭐",
+      "strategie": [
+        "Zerlegen: See + Stern",
+        "Merkwort: See schreibt man mit ee"
+      ],
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510957,
+    "stammdaten": {
+      "wort": "Koralle",
+      "beispielsatz": "Eine Koralle sieht aus wie eine bunte Pflanze, ist aber ein Tier.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Korallen",
+      "emoji": "🪸",
+      "strategie": [
+        "Schwingen: Ko-ral-le"
+      ],
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510958,
+    "stammdaten": {
+      "wort": "Fisch",
+      "beispielsatz": "Der Schiffskoch brät einen frischen Fisch für die hungrigen Piraten.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Fische",
+      "emoji": "🐟",
+      "strategie": [
+        "Verlängern: die Fische"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510959,
+    "stammdaten": {
+      "wort": "Goldfisch",
+      "beispielsatz": "Einen Goldfisch bekommt man aus Gold und einem Fisch.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Goldfische",
+      "emoji": "🐠",
+      "strategie": [
+        "Zerlegen: Gold + Fisch"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510960,
+    "stammdaten": {
+      "wort": "Meerwasseraquarium",
+      "beispielsatz": "In ein Meerwasseraquarium kommen Krabbe, Kleinkrake, Muschel, Seestern, Koralle und Goldfisch.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Meerwasseraquarien",
+      "emoji": "🌊",
+      "strategie": [
+        "Zerlegen: Meer + Wasser + Aquarium",
+        "Merkwort: Meer schreibt man mit ee"
+      ],
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
   }
 ]
