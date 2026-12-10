@@ -612,12 +612,12 @@
 
     <div id="actionBarBefore" class="action-bar before">
      <button class="action-button speak image-action" id="speak-button" onclick="speakCurrentWord()"><img class="action-image" src="./images/momo-vorlesen.webp" alt=""><span>Vorlesen</span></button>
-     <button class="action-button peek image-action" id="peek-button" onclick="peekWord()"><img class="action-image" src="./momo-tipp_1.webp" alt=""><span>Tipp</span></button>
+     <button class="action-button peek image-action" id="peek-button" onclick="peekWord()"><img class="action-image" src="./images/momo-tipp_1.webp" alt=""><span>Tipp</span></button>
      <button class="action-button primary image-action" id="dock-primary-btn" onclick="UIController.handlePrimaryAction()"><span id="primary-action-icon" class="action-icon"><img class="action-image" src="./images/momo-ergebnis.webp" alt=""></span><span id="primary-action-text">Lösung anzeigen</span></button>
     </div>
     <div id="actionBarAfter" class="action-bar after" style="display: none;">
      <div id="eval-area" class="eval-grid" style="display: none;">
-      <button class="action-button wrong image-action" onclick="answer(false)"><img class="action-image" src="./momo-fehler-1.webp" alt=""><span>Leider falsch</span></button>
+      <button class="action-button wrong image-action" onclick="answer(false)"><img class="action-image" src="./images/momo-fehler-1.webp" alt=""><span>Leider falsch</span></button>
       <button class="action-button correct image-action" onclick="answer(true)"><img class="action-image" src="./images/momo-richtig.webp" alt=""><span>Richtig! Weiter</span></button>
      </div>
     </div>
@@ -4362,7 +4362,7 @@ function revealWord() {
     }
 
     document.getElementById('speak-button').style.display = 'none';
-    document.getElementById('primary-action-icon').innerHTML = '<img class="action-image" src="./maus_weiter_512-1.webp" alt="">';
+    document.getElementById('primary-action-icon').innerHTML = '<img class="action-image" src="./images/maus_weiter_512-1.webp" alt="">';
     document.getElementById('primary-action-text').textContent = 'Weiter';
     const primaryButton = document.getElementById('dock-primary-btn');
     primaryButton.classList.remove('image-action');
@@ -4513,7 +4513,7 @@ function revealWord() {
     state.awaitingRetryWrite = false;
     document.getElementById('actionBarAfter').innerHTML = `
       <div id="eval-area" class="eval-grid" style="display: none;">
-        <button class="action-button wrong image-action" onclick="answer(false)"><img class="action-image" src="./momo-fehler-1.webp" alt=""><span>Leider falsch</span></button>
+        <button class="action-button wrong image-action" onclick="answer(false)"><img class="action-image" src="./images/momo-fehler-1.webp" alt=""><span>Leider falsch</span></button>
         <button class="action-button correct image-action" onclick="answer(true)"><img class="action-image" src="./images/momo-richtig.webp" alt=""><span>Richtig! Weiter</span></button>
       </div>
     `;
