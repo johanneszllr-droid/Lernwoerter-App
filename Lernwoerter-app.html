@@ -4467,8 +4467,8 @@ function revealWord() {
         : dailyProgress.streak ? 'streak'
         : dailyProgress.zwischenbilanz ? 'zwischenbilanz' : null;
       updateStreakUI();
-      // Im Papier-Modus: vor dem nächsten Wort eine Aufforderung zum Nochmal-Schreiben anzeigen
-      if (state.learningMode === 'paper' && !meldung && !streakBonus) {
+      // Im Papier-Modus: nach einer falschen Antwort vor dem nächsten Wort zum Nochmal-Schreiben auffordern
+      if (state.learningMode === 'paper' && !isCorrect && !meldung && !streakBonus) {
         state.awaitingRetryWrite = true;
         showRetryWritePrompt();
       } else {
