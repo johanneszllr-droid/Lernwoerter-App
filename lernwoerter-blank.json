@@ -7876,5 +7876,375 @@
       "schwierigkeitManuell": null,
       "wortart": "Substantiv"
     }
+  },
+  {
+    "id": 1795460510961,
+    "stammdaten": {
+      "wort": "das Bullauge",
+      "beispielsatz": "Momo schaut durch das runde Bullauge auf das blaue Meer.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Bullaugen",
+      "emoji": "⭕",
+      "strategie": [
+        "Schwingen: Bul-lau-ge"
+      ],
+      "tags": [],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510962,
+    "stammdaten": {
+      "wort": "der Honig",
+      "beispielsatz": "Wenn man die Wabe durch ein Tuch presst, tropft süßer Honig heraus.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🍯",
+      "strategie": [
+        "Schwingen: Ho-nig",
+        "Merkwort: Honig endet mit g wie König"
+      ],
+      "tags": [
+        "Essen&Trinken"
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510963,
+    "stammdaten": {
+      "wort": "Sanduhr",
+      "beispielsatz": "Beim Zähneputzen dreht Momo die kleine Sanduhr einmal um.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Sanduhren",
+      "emoji": "⏳",
+      "strategie": [
+        "Zerlegen: Sand + Uhr",
+        "Merkwort: Uhr schreibt man mit h"
+      ],
+      "tags": [],
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510964,
+    "stammdaten": {
+      "wort": "Flaschenzug",
+      "beispielsatz": "Mit dem Flaschenzug hebt Momo die schwere Kiste ganz leicht hoch.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Flaschenzüge",
+      "emoji": "🏗️",
+      "strategie": [
+        "Zerlegen: Flasche + Zug",
+        "Verlängern: die Flaschenzüge"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510965,
+    "stammdaten": {
+      "wort": "Schiffskran",
+      "beispielsatz": "Der Schiffskran hebt die Fässer vom Hafen auf das Deck.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Schiffskräne",
+      "emoji": "🏗️",
+      "strategie": [
+        "Zerlegen: Schiff + Kran"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510966,
+    "stammdaten": {
+      "wort": "Mörser",
+      "beispielsatz": "Momo zerstößt die Muscheln im Mörser zu feinem Pulver.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Mörser",
+      "emoji": "🥣",
+      "strategie": [
+        "Schwingen: Mör-ser"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510967,
+    "stammdaten": {
+      "wort": "Seil",
+      "beispielsatz": "Momo bindet ein langes Seil an den Ast für seine Schaukel.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Seile",
+      "emoji": "🪢",
+      "strategie": [
+        "Merkwort: Seil schreibt man mit ei"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510968,
+    "stammdaten": {
+      "wort": "Kupfererz",
+      "beispielsatz": "Im Bergwerk findet Momo ein grünes Stück Kupfererz im Felsen.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Kupfererze",
+      "emoji": "🪨",
+      "strategie": [
+        "Zerlegen: Kupfer + Erz"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510969,
+    "stammdaten": {
+      "wort": "Kupfer",
+      "beispielsatz": "Momo findet im Bach einen Ring aus glänzendem Kupfer.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🟠",
+      "strategie": [
+        "Schwingen: Kup-fer"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510970,
+    "stammdaten": {
+      "wort": "Zinn",
+      "beispielsatz": "Momo putzt den alten Krug aus Zinn, bis er glänzt.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🥫",
+      "strategie": [
+        "Merkwort: Zinn schreibt man mit nn"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510971,
+    "stammdaten": {
+      "wort": "Ziegel",
+      "beispielsatz": "Momo schaut zu, wie Papa einen kaputten Ziegel aufs Dach setzt.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Ziegel",
+      "emoji": "🧱",
+      "strategie": [
+        "Schwingen: Zie-gel"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510972,
+    "stammdaten": {
+      "wort": "Blasebalg",
+      "beispielsatz": "Mit dem Blasebalg pustet Momo frische Luft in das Feuer.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Blasebälge",
+      "emoji": "💨",
+      "strategie": [
+        "Verlängern: die Blasebälge",
+        "Zerlegen: blasen + Balg"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510973,
+    "stammdaten": {
+      "wort": "Schmelzofen",
+      "beispielsatz": "Momo staunt, wie das Metall im Schmelzofen flüssig wird.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Schmelzöfen",
+      "emoji": "🔥",
+      "strategie": [
+        "Zerlegen: schmelzen + Ofen"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510974,
+    "stammdaten": {
+      "wort": "Bronze",
+      "beispielsatz": "Momo bekommt beim Wettlauf eine Medaille aus Bronze.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Bronzen",
+      "emoji": "🥉",
+      "strategie": [
+        "Schwingen: Bron-ze"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510975,
+    "stammdaten": {
+      "wort": "Eisenerz",
+      "beispielsatz": "Im Berg findet Momo braunes Eisenerz, das später geschmolzen wird.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Eisenerze",
+      "emoji": "🪨",
+      "strategie": [
+        "Zerlegen: Eisen + Erz"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510976,
+    "stammdaten": {
+      "wort": "Schamottstein",
+      "beispielsatz": "Im Ofen schützt ein dicker Schamottstein die Wand vor der Hitze.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Schamottsteine",
+      "emoji": "🧱",
+      "strategie": [
+        "Zerlegen: Schamotte + Stein"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510977,
+    "stammdaten": {
+      "wort": "Hochofen",
+      "beispielsatz": "Momo staunt über den riesigen Hochofen, in dem Eisen schmilzt.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Hochöfen",
+      "emoji": "🏭",
+      "strategie": [
+        "Zerlegen: hoch + Ofen"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510978,
+    "stammdaten": {
+      "wort": "Salpeter",
+      "beispielsatz": "Momo liest im Sachbuch, dass Salpeter früher für Feuerwerk gebraucht wurde.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🧪",
+      "strategie": [
+        "Schwingen: Sal-pe-ter"
+      ],
+      "tags": [],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510979,
+    "stammdaten": {
+      "wort": "Schwefel",
+      "beispielsatz": "Momo findet den gelben Schwefel spannend, aber er riecht sehr streng.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🟡",
+      "strategie": [
+        "Schwingen: Schwe-fel"
+      ],
+      "tags": [],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460510980,
+    "stammdaten": {
+      "wort": "Stahl",
+      "beispielsatz": "Momo poliert den Stahl seines Schwertes, bis er in der Sonne glänzt.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Stähle",
+      "emoji": "⚔️",
+      "strategie": [
+        "Merkwort: Stahl schreibt man mit h"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
   }
 ]
