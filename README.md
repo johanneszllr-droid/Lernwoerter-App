@@ -205,9 +205,9 @@ Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch s
 
 | Box 1 | Box 2 | Box 3 | Box 4 | Box 5 | Schatztruhe |
 |---|---|---|---|---|---|
-| 1 | 2 | 7 | 15 | 25 | 50 |
+| 0 | 2 | 7 | 15 | 25 | 50 |
 
-Beispiel: 10 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 10 + 10 + 300 = 320 Erfahrungspunkte. Wörter im Wörterspeicher bringen noch nichts. Der Stand wird jedes Mal aus den aktuellen Boxen berechnet: Steigt ein Wort auf, ist es mehr wert; fällt es nach einem Fehler zurück, sinkt der Stand wieder. Die Schwierigkeit eines Worts spielt für die Erfahrungspunkte keine Rolle. Jedes Profil hat seinen eigenen Stand der Erfahrungspunkte.
+Beispiel: 10 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 0 + 10 + 300 = 310 Erfahrungspunkte. Wörter im Wörterspeicher und in Box 1 bringen noch nichts: Punkte gibt es erst, wenn ein Wort einmal richtig geschrieben wurde und in Box 2 aufsteigt. Der Stand wird jedes Mal aus den aktuellen Boxen berechnet: Steigt ein Wort auf, ist es mehr wert; fällt es nach einem Fehler zurück, sinkt der Stand wieder. Die Schwierigkeit eines Worts spielt für die Erfahrungspunkte keine Rolle. Jedes Profil hat seinen eigenen Stand der Erfahrungspunkte.
 
 **Geldbeutel:** Unter dem Rang liegt der Beutel mit den **Dublonen**. Das ist Geld zum Ausgeben und zählt nicht für den Rang. Dublonen gibt es fürs Dranbleiben, nicht für die Menge:
 
