@@ -7646,5 +7646,235 @@
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
+  },
+  {
+    "id": 1795460510873,
+    "stammdaten": {
+      "wort": "der Januar",
+      "artikel": "der",
+      "plural": "",
+      "emoji": "🗓️",
+      "beispielsatz": "Im Januar ist der neue Jahresanfang und alle freuen sich auf 365 neue Tage.",
+      "strategie": [
+        "Schwingen: Ja-nu-ar"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null,
+      "wortart": "Substantiv"
+    }
+  },
+  {
+    "id": 1795460510874,
+    "stammdaten": {
+      "wort": "der Februar",
+      "artikel": "der",
+      "plural": "",
+      "emoji": "❄️",
+      "beispielsatz": "Der Februar ist oft der kälteste Monat, manchmal schneit es sehr viel.",
+      "strategie": [
+        "Schwingen: Fe-bru-ar"
+      ],
+      "tags": [
+        "Winter"
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null,
+      "wortart": "Substantiv"
+    }
+  },
+  {
+    "id": 1795460510875,
+    "stammdaten": {
+      "wort": "der März",
+      "artikel": "der",
+      "plural": "März",
+      "emoji": "🌱",
+      "beispielsatz": "Im März wird es wärmer und die ersten Blumen beginnen zu wachsen.",
+      "strategie": [
+        "Merkwort: März schreibt man mit ä"
+      ],
+      "tags": [
+        "Frühling"
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null,
+      "wortart": "Substantiv"
+    }
+  },
+  {
+    "id": 1795460510876,
+    "stammdaten": {
+      "wort": "der April",
+      "artikel": "der",
+      "plural": "",
+      "emoji": "🌧️",
+      "beispielsatz": "Im April gibt es oft Regen, aber auch schon warme Sonnentage.",
+      "strategie": [
+        "Schwingen: A-pril"
+      ],
+      "tags": [
+        "Frühling"
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null,
+      "wortart": "Substantiv"
+    }
+  },
+  {
+    "id": 1795460510877,
+    "stammdaten": {
+      "wort": "der Mai",
+      "artikel": "der",
+      "plural": "",
+      "emoji": "🌸",
+      "beispielsatz": "Der Mai ist wunderschön, überall blühen bunte Blumen auf der Wiese.",
+      "strategie": [
+        "Merkwort: Mai schreibt man mit ai"
+      ],
+      "tags": [
+        "Frühling"
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null,
+      "wortart": "Substantiv"
+    }
+  },
+  {
+    "id": 1795460510878,
+    "stammdaten": {
+      "wort": "der Juni",
+      "artikel": "der",
+      "plural": "",
+      "emoji": "☀️",
+      "beispielsatz": "Im Juni beginnt der Sommer und es wird endlich richtig warm und sonnig.",
+      "strategie": [
+        "Schwingen: Ju-ni"
+      ],
+      "tags": [
+        "Sommer"
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null,
+      "wortart": "Substantiv"
+    }
+  },
+  {
+    "id": 1795460510879,
+    "stammdaten": {
+      "wort": "der Juli",
+      "artikel": "der",
+      "plural": "",
+      "emoji": "🌞",
+      "beispielsatz": "Der Juli ist der wärmste Monat, viele Familien fahren in den Urlaub.",
+      "strategie": [
+        "Schwingen: Ju-li"
+      ],
+      "tags": [
+        "Sommer"
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null,
+      "wortart": "Substantiv"
+    }
+  },
+  {
+    "id": 1795460510880,
+    "stammdaten": {
+      "wort": "der August",
+      "artikel": "der",
+      "plural": "",
+      "emoji": "🏖️",
+      "beispielsatz": "Im August gehen viele Kinder gerne schwimmen und spielen im Garten.",
+      "strategie": [
+        "Schwingen: Au-gust"
+      ],
+      "tags": [
+        "Sommer"
+      ],
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null,
+      "wortart": "Substantiv"
+    }
+  },
+  {
+    "id": 1795460510881,
+    "stammdaten": {
+      "wort": "der September",
+      "artikel": "der",
+      "plural": "",
+      "emoji": "🍂",
+      "beispielsatz": "Im September wird es wieder kühler und die Schule geht los.",
+      "strategie": [
+        "Schwingen: Sep-tem-ber"
+      ],
+      "tags": [
+        "Herbst"
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null,
+      "wortart": "Substantiv"
+    }
+  },
+  {
+    "id": 1795460510882,
+    "stammdaten": {
+      "wort": "der Oktober",
+      "artikel": "der",
+      "plural": "Oktober",
+      "emoji": "🎃",
+      "beispielsatz": "Im Oktober fallen die bunten Blätter und es wird langsam kälter.",
+      "strategie": [
+        "Schwingen: Ok-to-ber"
+      ],
+      "tags": [
+        "Herbst"
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null,
+      "wortart": "Substantiv"
+    }
+  },
+  {
+    "id": 1795460510883,
+    "stammdaten": {
+      "wort": "der November",
+      "artikel": "der",
+      "plural": "",
+      "emoji": "🍂",
+      "beispielsatz": "Im November wird es dunkel und regnerisch, die Bäume sind fast kahl.",
+      "strategie": [
+        "Schwingen: No-vem-ber"
+      ],
+      "tags": [
+        "Herbst"
+      ],
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null,
+      "wortart": "Substantiv"
+    }
+  },
+  {
+    "id": 1795460510884,
+    "stammdaten": {
+      "wort": "der Dezember",
+      "artikel": "der",
+      "plural": "Dezember",
+      "emoji": "🎄",
+      "beispielsatz": "Im Dezember ist Weihnachten und alle freuen sich auf die Feiertage.",
+      "strategie": [
+        "Schwingen: De-zem-ber",
+        "Merkwort: Dezember schreibt man mit z"
+      ],
+      "tags": [
+        "Winter",
+        "Weihnachten"
+      ],
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null,
+      "wortart": "Substantiv"
+    }
   }
 ]
