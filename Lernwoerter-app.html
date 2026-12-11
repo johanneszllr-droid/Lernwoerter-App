@@ -2885,13 +2885,18 @@ const GEGENSTAND_DATEN = {
 const GegenstandModule = (() => {
   const D = GEGENSTAND_DATEN;
   const QUELLEN = ['gefunden', 'getauscht', 'gebaut'];
+  // Umbenannte Gegenstände: alter Name → neuer Name. Gespeicherte Inventare und importierte Sicherungen
+  // bekommen beim Laden den neuen Namen. Das Lernwort des alten Namens behält seinen Lernstand,
+  // das neue Lernwort kommt in Box 1 (siehe umbenennungUebernehmen im UIController).
+  const UMBENANNT = { 'Tau': 'Seil' };
+  const neuerName = name => UMBENANNT[name] || name;
   // Prüft gespeicherte oder importierte Einträge; jeder Gegenstand existiert nur einmal (F-33)
   function normalisiere(liste) {
     if (!Array.isArray(liste)) return [];
     const gesehen = new Set();
     const ergebnis = [];
     liste.forEach(g => {
-      const name = typeof g?.name === 'string' ? g.name.trim() : '';
+      const name = neuerName(typeof g?.name === 'string' ? g.name.trim() : '');
       if (!name || gesehen.has(name)) return;
       gesehen.add(name);
       ergebnis.push({ name, quelle: QUELLEN.includes(g.quelle) ? g.quelle : 'gefunden', datum: String(g.datum || '') });
@@ -2933,7 +2938,9 @@ const GegenstandModule = (() => {
   const emoji = name => D.woerter[name]?.stammdaten?.emoji || '🎁';
   // Neues Wort-Objekt für einen Gegenstand, dessen Wort in der Wörterliste des Geräts fehlt
   const neuesWort = name => D.woerter[name] ? { id: D.woerter[name].id, stammdaten: { ...D.woerter[name].stammdaten } } : null;
-  return { normalisiere, istGegenstand, wortVon, boxVon, vorhanden, gesperrt, neuesWort, rezeptFuer, fehltNochEtwas, nochGebraucht, sortiert, bild, emoji, ergebnisse, baubar };
+  // Enthält die gespeicherte Liste noch alte Namen?
+  const hatAlteNamen = liste => Array.isArray(liste) && liste.some(g => typeof g?.name === 'string' && UMBENANNT[g.name.trim()]);
+  return { normalisiere, hatAlteNamen, istGegenstand, wortVon, boxVon, vorhanden, gesperrt, neuesWort, rezeptFuer, fehltNochEtwas, nochGebraucht, sortiert, bild, emoji, ergebnisse, baubar };
 })();
 
 // ============================================================================
@@ -3678,6 +3685,7 @@ const UIController = (() => {
     if (taeglichAuffuellen().length > 0) changed = true;
     if (changed) await StorageModule.save(state.words);
     aktualisiereHoechststand(); // Höchststand für den Rang beim Start festhalten (ohne Meldung)
+    if (umbenennungUebernehmen()) await StorageModule.save(state.words);
     if (uebergangGrundstoffe()) await StorageModule.save(state.words);
     if (gegenstandeVerteilen()) await StorageModule.save(state.words);
     updateSoundControls(AudioModule.isEnabled());
@@ -6119,6 +6127,17 @@ function revealWord() {
       }
     });
     return geaendert;
+  }
+
+  // Umbenannte Gegenstände (z. B. Tau → Seil): Inventar mit neuem Namen speichern und das neue
+  // Lernwort als ❓ in Box 1 legen. Gibt true zurück, wenn sich Wörter geändert haben.
+  function umbenennungUebernehmen() {
+    if (serverMode) return false;
+    const roh = StorageModule.getProfilDaten('gegenstaende');
+    if (!GegenstandModule.hatAlteNamen(roh)) return false;
+    const liste = GegenstandModule.normalisiere(roh);
+    if (!speichereGegenstaende(liste)) return false;
+    return gegenstandWoerterEinsortieren(liste);
   }
 
   // Übergang (F-34): Ein Kind, das seinen Rang schon vor den Gegenständen erreicht hat, bekommt einmalig
