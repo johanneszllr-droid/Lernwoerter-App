@@ -24,7 +24,7 @@
  .app-shell { width: 100%; max-width: 1080px; margin: 0 auto; padding: 14px 18px 32px; display: flex; flex-direction: column; gap: 20px; }
  .app-header {
   position: sticky; top: 10px; z-index: 30; display: grid;
-  grid-template-columns: auto 1fr auto; align-items: center; gap: 8px;
+  grid-template-columns: minmax(0, 1fr); justify-items: start; align-items: center; gap: 6px;
   padding: 8px 10px; border: 1px solid rgba(226,232,240,.8); border-radius: 20px;
   background: rgba(255,255,255,.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
   box-shadow: 0 4px 20px -2px rgba(15,23,42,.05), 0 2px 6px -1px rgba(15,23,42,.03);
@@ -38,14 +38,22 @@
  .status-local { background: #fef3c7; color: #92400e; }
  .header-actions { justify-self: end; display: flex; align-items: center; gap: 8px; }
  .navigation-menu { position: relative; }
- .current-section { display: none; color: #334155; font-size: 14px; font-weight: 800; white-space: nowrap; }
+ .current-section { display: block; margin: 0 4px; color: #334155; font-size: 14px; font-weight: 800; white-space: nowrap; }
  .menu-toggle { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; gap: 0; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #334155; font-size: 23px; cursor: pointer; transition: background .18s ease, transform .18s ease; }
  .menu-toggle:hover, .menu-toggle[aria-expanded="true"] { background: #f1f5f9; }
  .menu-toggle:active { transform: scale(.94); }
  .menu-toggle:focus-visible, .nav-tab:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
- .main-nav { position: fixed; inset: 0 auto 0 0; z-index: 1100; width: min(300px, 86vw); display: flex; flex-direction: column; gap: 6px; padding: 18px 14px 14px; border-right: 1px solid rgba(226,232,240,.9); background: rgba(255,255,255,.98); box-shadow: 18px 0 45px rgba(15,23,42,.16); transform: translateX(-102%); transition: transform .28s cubic-bezier(.22,1,.36,1); }
- .main-nav.open { transform: translateX(0); }
+ /* Elternbereich und Profilwahl: Blatt von unten (Entwurf dashboard/kopfzeile-ansichten.html) */
+ .main-nav { position: fixed; inset: auto 0 0 0; z-index: 1100; width: min(520px, 100%); margin: 0 auto; max-height: 86vh; overflow-y: auto; display: flex; flex-direction: column; gap: 6px; padding: 14px 14px calc(16px + env(safe-area-inset-bottom)); border-radius: 26px 26px 0 0; border-top: 1px solid rgba(226,232,240,.9); background: rgba(255,255,255,.98); box-shadow: 0 -10px 40px rgba(15,23,42,.18); transform: translateY(105%); transition: transform .28s cubic-bezier(.22,1,.36,1); }
+ .main-nav.open { transform: translateY(0); }
  .main-nav[hidden] { display: none; }
+ .main-nav::before { content: ""; align-self: center; width: 44px; height: 5px; border-radius: 3px; background: #cbd5e1; margin-bottom: 4px; }
+ #sheet-profile { display: flex; flex-direction: column; gap: 8px; }
+ .sheet-profil-liste { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+ .sheet-profil { flex: 1 1 110px; min-height: 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 10px 6px; border: 3px solid #e2e8f0; border-radius: 16px; background: #fff; color: #1e293b; font: inherit; font-size: 14px; font-weight: 800; cursor: pointer; }
+ .sheet-profil .sheet-avatar { font-size: 38px; line-height: 1; }
+ .sheet-profil.aktiv { border-color: #6366f1; background: #eef2ff; }
+ .sheet-gruppe { margin: 10px 0 2px; color: #94a3b8; font-size: 12px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
  .drawer-header { min-height: 52px; display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; padding: 0 4px 12px 8px; border-bottom: 1px solid #f1f5f9; }
  .drawer-title { color: #1e293b; font-size: 15px; font-weight: 800; }
  .drawer-close { width: 38px; height: 38px; display: grid; place-items: center; border: 0; border-radius: 50%; background: transparent; color: #64748b; font-size: 22px; cursor: pointer; }
@@ -189,6 +197,11 @@
  .difficult-words-list li { padding: 8px 0; color: #475569; font-size: 13px; line-height: 1.6; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; }
  .difficult-words-list li:last-child { border-bottom: none; }
  .word-error-count { display: inline-block; min-width: 28px; padding: 2px 8px; border-radius: 6px; background: #fee2e2; color: #991b1b; font-weight: 700; font-size: 11px; text-align: center; }
+.stats-tage { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 0 0 18px; }
+.stats-tag { padding: 12px 14px; border-radius: 14px; background: #f8fafc; }
+.stats-tag h4 { margin: 0 0 6px; color: #1e293b; font-size: 15px; }
+.stats-tag-summe { display: block; margin-top: 2px; color: #64748b; font-size: 12px; font-weight: 600; }
+.stats-tag-leer { margin: 6px 0 0; color: #94a3b8; font-size: 12px; }
  .bento-panel { padding: 20px; }
  .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9; }
  .panel-heading h2 { margin: 0; color: #1e293b; font-size: 18px; font-weight: 800; }
@@ -230,6 +243,7 @@
 .rang-sub { margin: 2px 0 0; color: #4f46e5; font-size: 13px; font-weight: 700; }
 .rang-balken { position: relative; height: 22px; border-radius: 999px; background: #e0e7ff; box-shadow: inset 0 0 0 1px rgba(79,70,229,.18); overflow: hidden; }
 .rang-balken i { position: absolute; inset: 0 auto 0 0; width: var(--rang, 0%); border-radius: 999px; background: linear-gradient(90deg, #f59e0b, #fbbf24 60%, #fde68a); transition: width .6s ease; }
+.rang-balken b.rang-minus { position: absolute; top: 0; bottom: 0; left: var(--von); width: calc(var(--bis) - var(--von)); background: repeating-linear-gradient(45deg, rgba(220,38,38,.9) 0 6px, rgba(248,113,113,.6) 6px 12px); }
 .rang-balken span { position: relative; display: block; text-align: center; line-height: 22px; font-size: 12px; font-weight: 800; color: #312e81; }
 .rang-hinweis { margin: 8px 0 0; color: #475569; font-size: 12px; }
 .rang-gegenstaende { margin: 10px 0 0; }
@@ -322,7 +336,7 @@
 @keyframes gebaut-auftauchen { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .gebaut-liste li { animation: none; } }
 .setting-select { grid-column: 2; min-height: 44px; max-width: 46vw; padding: 9px 8px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; color: #1e293b; font-size: 16px; font-weight: 700; }
-@media (prefers-reduced-motion: reduce) { .pirat-rolle, .karte-nebel-weg { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .pirat-rolle, .karte-nebel-weg, .expedition-karte::after { animation: none; } }
 .schatzkarte-leer { margin: 0; font-style: italic; }
 .schaetze-bereich { margin: 14px 0 18px; }
 .schaetze-bereich h3 { margin: 0; font-size: 17px; }
@@ -371,10 +385,18 @@
    noch nicht eroberten Teil ab und weicht mit dem Fortschritt von links nach rechts (0 % ganz grau, 100 % glänzend).
    Der Text liegt über dem Schleier und bleibt so auf Grau und auf Materialfarbe lesbar. */
 .expedition-karte { position: relative; overflow: hidden; isolation: isolate; display: flex; align-items: center; gap: 12px; min-height: 72px; padding: 8px 12px; border: 2px solid var(--m3); border-radius: 14px; background: linear-gradient(135deg, var(--m2), color-mix(in srgb, var(--m1) 45%, var(--m2))); color: var(--mtext); text-align: left; font: inherit; cursor: pointer; }
-.expedition-karte::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(226,232,240,.35); -webkit-backdrop-filter: grayscale(1) brightness(1.08); backdrop-filter: grayscale(1) brightness(1.08); clip-path: inset(0 0 0 var(--fortschritt, 0%)); transition: clip-path .5s ease; }
+/* Unentdeckter Teil: dunkler Schleier (vorher zu hell, sah aus wie Silber). */
+.expedition-karte::before { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: rgba(51,65,85,.3); -webkit-backdrop-filter: grayscale(1) brightness(.8); backdrop-filter: grayscale(1) brightness(.8); clip-path: inset(0 0 0 var(--fortschritt, 0%)); transition: clip-path .5s ease; }
+/* Glanz: ein heller Streifen wandert über den eroberten Teil der Metall-Karten. Selten: alle 90 Sekunden,
+   und nur für 2,25 Sekunden (2,5 %). Jede Karte bekommt im Hafen einen eigenen Takt (--glanz-takt, 8 Sekunden
+   Abstand), damit nie zwei Karten gleichzeitig glänzen. */
+.expedition-karte:not(.gesperrt)::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(105deg, transparent 38%, rgba(255,255,255,.8) 50%, transparent 62%) 150% 0 / 250% 100% no-repeat; clip-path: inset(0 calc(100% - var(--fortschritt, 0%)) 0 0); animation: karte-glanz 90s linear infinite; animation-delay: calc(var(--glanz-takt, 0) * 8s); }
+@keyframes karte-glanz { 0% { background-position: 150% 0; } 2.5% { background-position: -50% 0; } 100% { background-position: 150% 0; } }
+.expedition-karte.gesperrt::after { display: none; }
 .expedition-karte .expedition-text { position: relative; z-index: 2; }
 .expedition-karte:hover { filter: brightness(1.03); }
 .expedition-karte:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+button.expedition-karte.gesperrt { cursor: pointer; }
 .expedition-karte.gesperrt { cursor: default; border-style: dashed; border-color: #94a3b8; background: #f8fafc; color: #334155; }
 .expedition-karte.gesperrt::before { display: none; }
 .expedition-muenze { position: relative; flex: 0 0 auto; width: 52px; height: 52px; }
@@ -386,12 +408,17 @@
 .expedition-stand { font-size: 12px; font-weight: 700; color: var(--mtext); }
 .expedition-karte.gesperrt .expedition-zeile1 { color: #1e293b; }
 .expedition-karte.gesperrt .expedition-stand { color: #475569; }
-/* Expeditions-Look beim Entdecken */
-.expedition-banner { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border: 2px solid var(--m3); border-radius: 18px; background: linear-gradient(135deg, var(--m2), #fff 60%); color: var(--mtext); font-weight: 800; }
-.expedition-banner[hidden] { display: none; }
-.expedition-banner .expedition-text { flex: 1; min-width: 0; }
-.expedition-banner .expedition-text small { display: block; font-weight: 700; opacity: .85; }
-.expedition-banner .btn { min-height: 38px; padding: 6px 12px; font-size: 13px; }
+/* Expeditions-Look beim Entdecken: Fortschrittsbalken oben in der Lernkarte (kein eigenes Banner mehr) */
+/* Kompakt in der Kopfzeile der Lernkarte, rechts neben „Lernbox“ und Boxbezeichnung */
+.expedition-fortschritt { flex: 1 1 0; min-width: 0; max-width: 300px; color: var(--mtext); }
+.expedition-fortschritt[hidden] { display: none; }
+.expedition-fortschritt-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; }
+.expedition-fortschritt-kopf > span { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.expedition-fortschritt-kopf small { flex: 0 0 auto; font-size: 11px; font-weight: 700; opacity: .85; }
+.expedition-balken { height: 8px; margin-top: 4px; border-radius: 999px; background: rgba(51,65,85,.15); overflow: hidden; }
+.expedition-balken-fuell { height: 100%; width: var(--fortschritt, 0%); border-radius: inherit; background: linear-gradient(90deg, var(--m1), var(--m3)); transition: width .5s ease; }
+.expedition-fortschritt-weiter { display: block; margin-top: 2px; font-size: 11px; font-weight: 700; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.expedition-fortschritt-weiter[hidden] { display: none; }
 .muenz-symbol { width: 34px; height: 34px; flex: 0 0 auto; }
 /* T-001: Insel-Symbol blass in allen vier Ecken; liegt über allem, fängt aber keine Klicks ab */
 .learning-card { position: relative; }
@@ -510,7 +537,7 @@
   .app-shell { padding: 10px 12px 96px; gap: 14px; }
   .kid-nav { position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 40; box-shadow: 0 8px 30px rgba(15,23,42,.18); background: rgba(255,255,255,.97); }
   .kid-tab { flex-direction: column; gap: 2px; min-height: 58px; font-size: 13px; }
-  .app-header { position: sticky; top: 6px; grid-template-columns: auto auto minmax(0, 1fr); gap: 9px; padding: 9px; border-radius: 19px; }
+  .app-header { position: sticky; top: 6px; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 6px; padding: 9px; border-radius: 19px; }
   .header-actions { gap: 6px; }
   .menu-toggle { width: 38px; height: 38px; padding: 0; font-size: 21px; }
   .audio-toggle { min-height: 38px; padding: 7px 9px; font-size: 11px; }
@@ -563,6 +590,13 @@
   .storage-note { align-items: flex-start; }
   .storage-note button { padding: 0; }
  }
+ /* Startbild: Momo kurz groß zeigen, dann verschwindet er (klickt nicht im Weg) */
+ .startlogo { position: fixed; inset: 0; z-index: 2000; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; background: #ffffff; transition: opacity .5s ease; pointer-events: none; }
+ .startlogo img { width: min(240px, 60vw); height: min(240px, 60vw); object-fit: contain; animation: startlogo-pop .6s cubic-bezier(.22,1,.36,1); }
+ .startlogo p { margin: 0; color: #312e81; font-size: 22px; font-weight: 900; }
+ .startlogo.weg { opacity: 0; }
+ @keyframes startlogo-pop { from { transform: scale(.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+ @media (prefers-reduced-motion: reduce) { .startlogo img { animation: none; } }
  </style>
 <script>
  // Besucherzähler (GoatCounter, ohne Cookies): zählt nur die veröffentlichte Version auf GitHub Pages,
@@ -578,23 +612,17 @@
 </script>
 </head>
 <body>
+ <div class="startlogo" id="startlogo" aria-hidden="true"><img src="./Momo_Maus.png" alt=""><p>Lernwörter-App</p></div>
+ <script>
+  // Startbild nach 1,5 Sekunden ausblenden und danach aus dem Dokument entfernen
+  setTimeout(() => { const s = document.getElementById('startlogo'); s.classList.add('weg'); setTimeout(() => s.remove(), 600); }, 1500);
+ </script>
  <div class="app-shell">
   <header class="app-header">
-    <div class="navigation-menu" id="navigation-menu">
-     <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Navigation öffnen" onclick="UIController.toggleNavigationMenu()">
-      <span aria-hidden="true">☰</span>
-     </button>
-    </div>
-   <span class="current-section" id="current-section" aria-live="polite">Entdecken</span>
-   <div class="brand-row">
-    <img class="brand-icon" src="./Momo_Maus.png" alt="Momo, das Logo der Lernwörter-App">
-    <div class="brand-copy">
-     <h1>Lernwörter-App</h1>
-    </div>
-   </div>
    <div class="status-row">
-    <button class="profile-chip" id="profile-chip" type="button" hidden onclick="UIController.openProfileDialog('verwalten')" aria-label="Aktives Profil, Profile verwalten"><span id="profile-chip-avatar" aria-hidden="true"></span><span id="profile-chip-name"></span></button><span class="streak-chip" id="streak-chip" hidden></span><span id="connection-status" class="status-badge status-local">Verbindung wird geprüft...</span>
+    <button class="profile-chip" id="profile-chip" type="button" hidden onclick="UIController.toggleNavigationMenu()" aria-haspopup="dialog" aria-expanded="false" aria-controls="main-nav" aria-label="Profil wechseln oder Elternbereich öffnen"><span id="profile-chip-avatar" aria-hidden="true"></span><span id="profile-chip-name"></span></button><span class="streak-chip" id="streak-chip" hidden></span><span id="connection-status" class="status-badge status-local">Verbindung wird geprüft...</span>
    </div>
+   <span class="current-section" id="current-section" aria-live="polite">Entdecken</span>
   </header>
 
   <nav class="kid-nav" id="kid-nav" aria-label="Orte">
@@ -605,9 +633,11 @@
 
   <nav class="main-nav" id="main-nav" aria-label="Hauptnavigation" hidden>
    <div class="drawer-header">
-    <span class="drawer-title">Hafenmeister <span class="drawer-sub">für Eltern</span></span>
+    <span class="drawer-title">Wer lernt heute?</span>
     <button class="drawer-close" type="button" aria-label="Navigation schließen" onclick="UIController.closeNavigationMenu()">×</button>
    </div>
+   <div id="sheet-profile"></div>
+   <p class="sheet-gruppe">Für Eltern</p>
    <button class="nav-tab" id="nav-manage" data-tab="manage" onclick="showTab('manage')">📖 <span>Wörterbuch</span></button>
    <button class="nav-tab" id="nav-logbuch" data-tab="logbuch" onclick="showTab('logbuch')">📊 <span>Logbuch</span></button>
    <button class="nav-tab" id="nav-storage" data-tab="storage" onclick="showTab('storage')">📋 <span>Reihenfolge der Aufträge</span></button>
@@ -628,7 +658,6 @@
     </div>
    </div>
 
-   <div class="expedition-banner" id="expedition-banner" hidden role="status"></div>
    <section class="card learning-card animate-card" id="learning-card">
     <div class="expedition-wasserzeichen" id="expedition-wasserzeichen" aria-hidden="true" hidden><span></span><span></span><span></span><span></span></div>
     <header class="learning-card-header">
@@ -637,6 +666,11 @@
        <span class="box-label">Lernbox</span>
        <div id="box-info">Wörterspeicher</div>
       </div>
+     </div>
+     <div class="expedition-fortschritt" id="expedition-fortschritt" role="status" hidden>
+      <div class="expedition-fortschritt-kopf"><span id="expedition-fortschritt-titel"></span><small id="expedition-fortschritt-zahlen"></small></div>
+      <div class="expedition-balken" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="expedition-balken"><div class="expedition-balken-fuell" id="expedition-balken-fuell"></div></div>
+      <small class="expedition-fortschritt-weiter" id="expedition-fortschritt-weiter"></small>
      </div>
      <div class="learning-card-controls">
       <span class="status-icon" id="status-icon" aria-hidden="true"></span>
@@ -763,6 +797,7 @@
        <div class="stat-value" id="stat-rate">0%</div>
       </div>
      </div>
+     <div class="stats-tage" id="stats-tage"></div>
      <div class="stats-difficult-words">
       <h4>🎯 Die 10 schwierigsten Wörter:</h4>
       <ol id="difficult-words-list" class="difficult-words-list"></ol>
@@ -2073,11 +2108,13 @@ const LeitnerModule = (() => {
   }
 
   // Aktualisiert Box und Zeitstempel eines Wort-Objekts nach einer Antwort
-  function evaluateAnswer(wordObj, isCorrect, wordList, skipPromotion = false, preserveBox = false) {
+  function evaluateAnswer(wordObj, isCorrect, wordList, skipPromotion = false, preserveBox = false, hadError = !isCorrect) {
     if (!wordObj.userdaten) {
       wordObj.userdaten = { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false };
     }
     wordObj.userdaten.letztePruefung = new Date().toISOString();
+    // Letzte Antwort für die Tagesansicht: „falsch“, wenn die Karte einen falschen Versuch hatte
+    wordObj.userdaten.letzteAntwort = hadError ? 'falsch' : 'richtig';
     // Jede falsche Antwort zählt, auch im Intensiv-Training und im Wörterspeicher
     if (!isCorrect) wordObj.userdaten.fehlerZaehler = (Number(wordObj.userdaten.fehlerZaehler) || 0) + 1;
 
@@ -2257,6 +2294,29 @@ const ExpeditionModule = (() => {
     const fehltD4 = Math.max(0, muenze.pflicht4 - d4);
     return { ok: !fehltWoerter && !fehltD4, fehltWoerter, fehltD4 };
   }
+  // F-37: Ausrüstung der Insel (Gebiet), die noch fehlt. Ohne sie startet keine Expedition.
+  function ausruestungFehlt(words, insel) {
+    return (GEGENSTAND_DATEN.ausruestungJeInsel?.[insel] || []).filter(n => !GegenstandModule.vorhanden(n, words));
+  }
+  // F-37: Rang des Gebiets der Insel, falls das Kind ihn noch nicht hat (rangNr = Index des aktuellen Rangs)
+  function rangFehlt(insel, rangNr) {
+    const noetig = GEGENSTAND_DATEN.rangJeInsel?.[insel];
+    const nr = RangModule.RAENGE.findIndex(r => r.name === noetig);
+    return nr > rangNr ? noetig : null;
+  }
+  // F-37: alles, was vor dem Start einer Expedition noch fehlt (Rang, Schiff, Gegenstände, Wörter). Leer = Start möglich.
+  function fehlende(words, insel, rangNr, muenze) {
+    const liste = [];
+    const rang = rangFehlt(insel, rangNr);
+    if (rang) liste.push(`Rang ${rang}`);
+    const schiff = GEGENSTAND_DATEN.schiffJeInsel?.[insel];
+    if (schiff && !GegenstandModule.vorhanden(schiff, words)) liste.push(`Schiff ${schiff}`);
+    liste.push(...ausruestungFehlt(words, insel));
+    const a = angebot(words, insel, muenze);
+    if (a.fehltWoerter) liste.push(`${a.fehltWoerter} ${a.fehltWoerter === 1 ? 'Wort' : 'Wörter'} mehr`);
+    if (a.fehltD4) liste.push(`${a.fehltD4} ${a.fehltD4 === 1 ? 'schweres Wort' : 'schwere Wörter'}`);
+    return liste;
+  }
 
   function mische(arr) {
     const a = arr.slice();
@@ -2284,9 +2344,9 @@ const ExpeditionModule = (() => {
     return reihenfolge.slice(0, muenze.woerter).map(w => w.id);
   }
 
-  function starte(words, daten, insel) {
+  function starte(words, daten, insel, rangNr) {
     const muenze = naechsteMuenze(daten, insel);
-    if (!muenze || !angebot(words, insel, muenze).ok) return null;
+    if (!muenze || fehlende(words, insel, rangNr, muenze).length) return null;
     const woerter = auswahl(words, daten, insel, muenze);
     // Truhen-Wörter zählen sofort als geschafft (F-17)
     const geschafft = woerter.filter(id => box(words.find(w => String(w.id) === String(id)) || {}) === 6);
@@ -2328,7 +2388,7 @@ const ExpeditionModule = (() => {
 
   const wertDerMuenzen = daten => daten.verdient.reduce((s, v) => s + (muenzeInfo(v.muenze)?.wert || 0), 0);
 
-  return { LEITER, wertDerMuenzen, leer, normalisiere, inseln, inselWoerter, muenzeInfo, naechsteMuenze, angebot, starte, fortschritt, offen, richtig };
+  return { LEITER, wertDerMuenzen, leer, normalisiere, inseln, inselWoerter, muenzeInfo, naechsteMuenze, angebot, ausruestungFehlt, rangFehlt, fehlende, starte, fortschritt, offen, richtig };
 })();
 
 // ============================================================================
@@ -2712,6 +2772,12 @@ const GEGENSTAND_DATEN = {
   grundstoffeJeRang: {"Schiffsjunge": ["Stoff", "Schnur", "Leder", "Nagel", "Hammer", "Treibholz", "Säge", "Teer", "Hobel", "Schaufel", "Wabe"], "Matrose": ["Kompassgehäuse", "Kompassnadel", "Pottasche", "Muschel", "Stein", "Quarzsand", "Lehm", "Steuerrad", "Seil", "Spitzhacke"], "Smutje": ["Hartkeks", "Gewürzbeutel", "Medizin", "Zitrone"], "Navigator": ["Sextant", "Seekarte", "Messing", "Rettungsring"], "Steuermann": ["Logbuch", "Kupfererz", "Zinn", "Gold", "Achterdeck", "Eisenerz", "Salpeter", "Schwefel"], "Kapitän": ["Kapitänskajüte", "Piratenkodex", "Kanone", "Kanonenkugel", "Pistole"], "Admiral": ["Admiralssäbel", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Fisch"]},
   // verlangte Gegenstände je Rang (F-34): ab Box 2 nötig; die App zeigt sie bei der Rang-Anzeige
   gegenstaendeJeRang: {"Schiffsjunge": ["Piratenhemd", "Stiefel"], "Matrose": ["Kompass", "Fernrohr"], "Smutje": ["Hartkeks", "Gewürzbeutel", "Sanduhr"], "Navigator": ["Sextant", "Seekarte"], "Steuermann": ["Steuerrad", "Logbuch"], "Kapitän": ["Kapitänskajüte", "Piratenkodex"], "Admiral": ["Goldkompass", "Admiralssäbel", "Meerwasseraquarium"]},
+  // Ausrüstung je Insel (F-37): alle nötig, bevor die Expedition startet (Gebiet der Insel)
+  // Rang je Insel (F-37): ab diesem Rang darf das Gebiet der Insel befahren werden
+  rangJeInsel: {"Tiere": "Schiffsjunge", "Winter": "Schiffsjunge", "Fußball": "Schiffsjunge", "Wald": "Schiffsjunge", "Natur": "Schiffsjunge", "Essen&Trinken": "Matrose", "Sport": "Matrose", "Sommer": "Matrose", "Frühling": "Smutje", "Herbst": "Smutje", "Urlaub": "Navigator", "Eishockey": "Navigator", "Fremdwörter": "Steuermann", "Autos": "Steuermann", "Technik": "Kapitän", "Weltall": "Kapitän", "Halloween": "Admiral", "Wüste": "Admiral", "Fasching": "Entdecker", "Länder": "Entdecker"},
+  // Schiff je Insel (F-37): nötig, um das Gebiet der Insel zu befahren
+  schiffJeInsel: {"Tiere": "Ruderboot", "Winter": "Ruderboot", "Fußball": "Ruderboot", "Wald": "Ruderboot", "Natur": "Ruderboot", "Essen&Trinken": "Küstensegler", "Sport": "Küstensegler", "Sommer": "Küstensegler", "Frühling": "Küstensegler", "Herbst": "Küstensegler", "Fremdwörter": "Fregatte", "Autos": "Fregatte", "Technik": "Expeditionsschiff", "Weltall": "Expeditionsschiff", "Halloween": "Expeditionsschiff", "Wüste": "Expeditionsschiff"},
+  ausruestungJeInsel: {"Tiere": ["Schaufel", "Kerze"], "Winter": ["Schaufel", "Kerze"], "Fußball": ["Schaufel", "Kerze"], "Wald": ["Schaufel", "Kerze"], "Natur": ["Schaufel", "Kerze"], "Essen&Trinken": ["Laterne", "Spitzhacke"], "Sport": ["Laterne", "Spitzhacke"], "Sommer": ["Laterne", "Spitzhacke"], "Frühling": ["Medizin", "Zitrone"], "Herbst": ["Medizin", "Zitrone"], "Urlaub": ["Sturmsegel", "Rettungsring", "Sturmlaterne"], "Eishockey": ["Sturmsegel", "Rettungsring", "Sturmlaterne"], "Fremdwörter": ["Fackel", "Sprengladung"], "Autos": ["Fackel", "Sprengladung"], "Technik": ["Harpune"], "Weltall": ["Harpune"], "Halloween": ["Waffen"], "Wüste": ["Waffen"]},
   // Bilddatei in images/items/ (ohne .webp); fehlt ein Eintrag, zeigt die App einen Platzhalter
   bilder: {"Schnur": "Schnur", "Piratenhemd": "Kleidung", "Leder": "Leder", "Nagel": "Nägel", "Hammer": "Hammer", "Stiefel": "Stiefel", "Treibholz": "Treibholz", "Säge": "Säge", "Planke": "Planke", "Teer": "Teer", "Boot": "Boot", "Hobel": "Hobel", "Brett": "Brett", "Paddel": "Paddel", "Ruderboot": "Ruderboot", "Schaufel": "Schaufel", "Wabe": "Wachs", "Wachs": "Wachs", "Kerze": "Kerze", "Kompassgehäuse": "Kompass_Gehäuse", "Kompassnadel": "Kompass_Nadel", "Kompass": "Kompass", "Pottasche": "Pottasche", "Muschel": "Muschel", "Stein": "Stein", "Kalk": "Kalk", "Quarzsand": "Quarz", "Lehm": "Lehm", "Lehmofen": "Lehmofen", "Kohle": "Kohle", "Glas": "Glas", "Fernrohr": "Fernrohr", "Steuerrad": "Steuerrad", "Segel": "Segel", "Seil": "Tau", "Küstensegler": "Küstenseegler", "Laterne": "Laterne", "Spitzhacke": "Spitzhake", "Sanduhr": "Sanduhr", "Medizin": "Medizin", "Zitrone": "Zitrusfrüchte", "Sextant": "Sextant", "Seekarte": "Karte", "Messing": "Messing", "Sturmsegel": "Sturmseegel", "Rettungsring": "Rettungsring", "Sturmlaterne": "Sturmlampe", "Logbuch": "Buch", "Kupfererz": "Kupfererz", "Kupfer": "Kupferblech", "Ziegel": "Ziegel", "Blasebalg": "Blasebalg", "Schmelzofen": "Schmelzofen_1", "Bronze": "Bronze", "Schiffsglocke": "Schiffsglocke", "Gold": "Gold", "Galionsfigur": "Galleonsfigur", "Mast": "Mast", "Fregatte": "Fregatte", "Fackel": "Fackel", "Eisenerz": "Eisenerz", "Schamottstein": "Schamotten", "Doppelter Blasebalg": "doppelter_Blasebalg", "Hochofen": "Hochofen", "Eisen": "Eisen", "Fass": "Fass", "Schwarzpulver": "Schwarzpulver", "Zündschnur": "Zündschnur", "Sprengladung": "Sprengladung", "Kanone": "Kanone", "Panzerung": "Panzerung", "Kanonenkugel": "Kanonenkugel", "Pistole": "Pistole", "Enterhaken": "Enterhaken", "Expeditionsschiff": "Expeditionsschiff", "Harpune": "Harpune", "Goldkompass": "Kompass_gold", "Admiralssäbel": "Säbel", "Aquarium": "Aquarium_leer", "Krabbe": "Krabbe", "Kleinkrake": "Krake_mini", "Seestern": "Seestern2", "Koralle": "Koralle", "Fisch": "Fisch", "Goldfisch": "Goldfisch", "Meerwasseraquarium": "Meerwasseraquarium"},
   // Wortdaten aus lernwoerter-blank.json: so kommt ein fehlendes Gegenstands-Wort in die Wörterliste
@@ -2743,6 +2809,7 @@ const GEGENSTAND_DATEN = {
     "Pottasche": {"id": 1795460510937, "stammdaten": {"wort": "Pottasche", "beispielsatz": "Pottasche ist ein weißes Pulver aus Holzasche, das man für Glas braucht.", "artikel": "die", "wortart": "Substantiv", "plural": "", "emoji": "🧪", "strategie": ["Zerlegen: Pott + Asche"], "tags": [], "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Muschel": {"id": 1795460510955, "stammdaten": {"wort": "Muschel", "beispielsatz": "Am Strand findet Momo eine schöne Muschel mit rosa Streifen.", "artikel": "die", "wortart": "Substantiv", "plural": "Muscheln", "emoji": "🐚", "strategie": ["Schwingen: Mu-schel"], "tags": [], "schwierigkeit": 1, "schwierigkeitManuell": null}},
     "Stein": {"id": 1795460510942, "stammdaten": {"wort": "Stein", "beispielsatz": "Am Strand sammelt Momo einen glatten Stein für seinen Lehmofen.", "artikel": "der", "wortart": "Substantiv", "plural": "Steine", "emoji": "🪨", "strategie": ["Verlängern: die Steine"], "tags": [], "schwierigkeit": 1, "schwierigkeitManuell": null}},
+    "Mörser": {"id": 1795460510966, "stammdaten": {"wort": "Mörser", "beispielsatz": "Momo zerstößt die Muscheln im Mörser zu feinem Pulver.", "artikel": "der", "wortart": "Substantiv", "plural": "Mörser", "emoji": "🥣", "strategie": ["Schwingen: Mör-ser"], "tags": [], "schwierigkeit": 1, "schwierigkeitManuell": null}},
     "Kalk": {"id": 1795460510938, "stammdaten": {"wort": "Kalk", "beispielsatz": "Kalk ist ein weißer Stoff, den man für Glas und Mörtel braucht.", "artikel": "der", "wortart": "Substantiv", "plural": "", "emoji": "🪨", "strategie": ["Merkwort: Kalk endet mit k"], "tags": [], "schwierigkeit": 1, "schwierigkeitManuell": null}},
     "Quarzsand": {"id": 1795460510939, "stammdaten": {"wort": "Quarzsand", "beispielsatz": "Quarzsand ist sehr feiner, heller Sand, aus dem man Glas schmelzen kann.", "artikel": "der", "wortart": "Substantiv", "plural": "", "emoji": "🏖️", "strategie": ["Zerlegen: Quarz + Sand", "Merkwort: Quarz schreibt man mit qu"], "tags": [], "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Lehm": {"id": 1795460510940, "stammdaten": {"wort": "Lehm", "beispielsatz": "Lehm ist weiche, braune Erde, aus der man Ziegel und Öfen baut.", "artikel": "der", "wortart": "Substantiv", "plural": "", "emoji": "🟫", "strategie": ["Merkwort: Lehm schreibt man mit h"], "tags": [], "schwierigkeit": 3, "schwierigkeitManuell": null}},
@@ -2752,6 +2819,7 @@ const GEGENSTAND_DATEN = {
     "Fernrohr": {"id": 1795460510896, "stammdaten": {"wort": "Fernrohr", "beispielsatz": "Mit einem Fernrohr kann man Schiffe und Inseln sehen, die weit weg sind.", "artikel": "das", "wortart": "Substantiv", "plural": "Fernrohre", "emoji": "🔭", "strategie": ["Zerlegen: fern + Rohr", "Merkwort: Rohr schreibt man mit h"], "tags": [], "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Steuerrad": {"id": 1795460510897, "stammdaten": {"wort": "Steuerrad", "beispielsatz": "Mit dem Steuerrad lenkt der Kapitän das Schiff nach links oder rechts.", "artikel": "das", "wortart": "Substantiv", "plural": "Steuerräder", "emoji": "☸️", "strategie": ["Zerlegen: steuern + Rad", "Verlängern: die Räder"], "tags": [], "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Segel": {"id": 1795460510898, "stammdaten": {"wort": "Segel", "beispielsatz": "Ein Segel ist ein großes Tuch, das den Wind fängt und das Schiff antreibt.", "artikel": "das", "wortart": "Substantiv", "plural": "Segel", "emoji": "⛵", "strategie": ["Schwingen: Se-gel"], "tags": [], "schwierigkeit": 1, "schwierigkeitManuell": null}},
+    "Seil": {"id": 1795460510967, "stammdaten": {"wort": "Seil", "beispielsatz": "Momo bindet ein langes Seil an den Ast für seine Schaukel.", "artikel": "das", "wortart": "Substantiv", "plural": "Seile", "emoji": "🪢", "strategie": ["Merkwort: Seil schreibt man mit ei"], "tags": [], "schwierigkeit": 1, "schwierigkeitManuell": null}},
     "Küstensegler": {"id": 1795460510900, "stammdaten": {"wort": "Küstensegler", "beispielsatz": "Einen Küstensegler baut man aus Ruderboot, Steuerrad, Segel und Tau.", "artikel": "der", "wortart": "Substantiv", "plural": "Küstensegler", "emoji": "⛵", "strategie": ["Zerlegen: Küste + Segler"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Laterne": {"id": 1795460510944, "stammdaten": {"wort": "Laterne", "beispielsatz": "Eine Laterne baut man aus einer Kerze und etwas Glas.", "artikel": "die", "wortart": "Substantiv", "plural": "Laternen", "emoji": "🏮", "strategie": ["Schwingen: La-ter-ne"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Spitzhacke": {"id": 1795460510945, "stammdaten": {"wort": "Spitzhacke", "beispielsatz": "Mit der Spitzhacke schlagen die Piraten Steine aus dem Felsen.", "artikel": "die", "wortart": "Substantiv", "plural": "Spitzhacken", "emoji": "⛏️", "strategie": ["Zerlegen: spitz + Hacke"], "tags": [], "schwierigkeit": 3, "schwierigkeitManuell": null}},
@@ -2767,6 +2835,13 @@ const GEGENSTAND_DATEN = {
     "Rettungsring": {"id": 1795460510909, "stammdaten": {"wort": "Rettungsring", "beispielsatz": "Ein Rettungsring schwimmt im Wasser und hält jemanden fest, der ins Meer fällt.", "artikel": "der", "wortart": "Substantiv", "plural": "Rettungsringe", "emoji": "🛟", "strategie": ["Zerlegen: Rettung + Ring", "Ableiten: retten"], "tags": [], "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Sturmlaterne": {"id": 1795460510946, "stammdaten": {"wort": "Sturmlaterne", "beispielsatz": "Eine Sturmlaterne leuchtet auch dann weiter, wenn starker Wind über das Deck weht.", "artikel": "die", "wortart": "Substantiv", "plural": "Sturmlaternen", "emoji": "🏮", "strategie": ["Zerlegen: Sturm + Laterne"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Logbuch": {"id": 1795460510910, "stammdaten": {"wort": "Logbuch", "beispielsatz": "Im Logbuch schreibt der Kapitän jeden Tag auf, was auf der Reise passiert.", "artikel": "das", "wortart": "Substantiv", "plural": "Logbücher", "emoji": "📖", "strategie": ["Zerlegen: Log + Buch", "Merkwort: Log endet mit g"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Kupfererz": {"id": 1795460510968, "stammdaten": {"wort": "Kupfererz", "beispielsatz": "Im Bergwerk findet Momo ein grünes Stück Kupfererz im Felsen.", "artikel": "das", "wortart": "Substantiv", "plural": "Kupfererze", "emoji": "🪨", "strategie": ["Zerlegen: Kupfer + Erz"], "tags": ["Technik"], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Kupfer": {"id": 1795460510969, "stammdaten": {"wort": "Kupfer", "beispielsatz": "Momo findet im Bach einen Ring aus glänzendem Kupfer.", "artikel": "das", "wortart": "Substantiv", "plural": "", "emoji": "🟠", "strategie": ["Schwingen: Kup-fer"], "tags": ["Technik"], "schwierigkeit": 1, "schwierigkeitManuell": null}},
+    "Zinn": {"id": 1795460510970, "stammdaten": {"wort": "Zinn", "beispielsatz": "Momo putzt den alten Krug aus Zinn, bis er glänzt.", "artikel": "das", "wortart": "Substantiv", "plural": "", "emoji": "🥫", "strategie": ["Merkwort: Zinn schreibt man mit nn"], "tags": ["Technik"], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Ziegel": {"id": 1795460510971, "stammdaten": {"wort": "Ziegel", "beispielsatz": "Momo schaut zu, wie Papa einen kaputten Ziegel aufs Dach setzt.", "artikel": "der", "wortart": "Substantiv", "plural": "Ziegel", "emoji": "🧱", "strategie": ["Schwingen: Zie-gel"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Blasebalg": {"id": 1795460510972, "stammdaten": {"wort": "Blasebalg", "beispielsatz": "Mit dem Blasebalg pustet Momo frische Luft in das Feuer.", "artikel": "der", "wortart": "Substantiv", "plural": "Blasebälge", "emoji": "💨", "strategie": ["Verlängern: die Blasebälge", "Zerlegen: blasen + Balg"], "tags": ["Technik"], "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Schmelzofen": {"id": 1795460510973, "stammdaten": {"wort": "Schmelzofen", "beispielsatz": "Momo staunt, wie das Metall im Schmelzofen flüssig wird.", "artikel": "der", "wortart": "Substantiv", "plural": "Schmelzöfen", "emoji": "🔥", "strategie": ["Zerlegen: schmelzen + Ofen"], "tags": ["Technik"], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Bronze": {"id": 1795460510974, "stammdaten": {"wort": "Bronze", "beispielsatz": "Momo bekommt beim Wettlauf eine Medaille aus Bronze.", "artikel": "die", "wortart": "Substantiv", "plural": "Bronzen", "emoji": "🥉", "strategie": ["Schwingen: Bron-ze"], "tags": ["Technik"], "schwierigkeit": 1, "schwierigkeitManuell": null}},
     "Schiffsglocke": {"id": 1795460510911, "stammdaten": {"wort": "Schiffsglocke", "beispielsatz": "Mit der Schiffsglocke gibt man an Bord Zeichen, zum Beispiel bei Nebel.", "artikel": "die", "wortart": "Substantiv", "plural": "Schiffsglocken", "emoji": "🔔", "strategie": ["Zerlegen: Schiff + Glocke"], "tags": [], "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Gold": {"id": 1795460510927, "stammdaten": {"wort": "Gold", "beispielsatz": "Gold ist ein glänzendes, gelbes Metall, aus dem man Münzen und Schmuck macht.", "artikel": "das", "wortart": "Substantiv", "plural": "", "emoji": "🪙", "strategie": ["Ableiten: golden"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Galionsfigur": {"id": 1795460510912, "stammdaten": {"wort": "Galionsfigur", "beispielsatz": "Eine Galionsfigur ist eine geschnitzte Holzfigur vorne am Bug eines Schiffes.", "artikel": "die", "wortart": "Substantiv", "plural": "Galionsfiguren", "emoji": "🧜", "strategie": ["Zerlegen: Galion + Figur", "Merkwort: Galion schreibt man mit einem l"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
@@ -2774,8 +2849,13 @@ const GEGENSTAND_DATEN = {
     "Mast": {"id": 1795460510914, "stammdaten": {"wort": "Mast", "beispielsatz": "Der Mast ist ein hoher Holzpfahl auf dem Schiff, an dem die Segel hängen.", "artikel": "der", "wortart": "Substantiv", "plural": "Masten", "emoji": "⛵", "strategie": ["Verlängern: die Masten"], "tags": [], "schwierigkeit": 1, "schwierigkeitManuell": null}},
     "Fregatte": {"id": 1795460510915, "stammdaten": {"wort": "Fregatte", "beispielsatz": "Eine Fregatte baut man aus Küstensegler, Schiffsglocke, Galionsfigur, Achterdeck und Mast.", "artikel": "die", "wortart": "Substantiv", "plural": "Fregatten", "emoji": "🚢", "strategie": ["Schwingen: Fre-gat-te"], "tags": [], "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Fackel": {"id": 1795460510947, "stammdaten": {"wort": "Fackel", "beispielsatz": "Mit einer Fackel leuchten die Piraten in die dunkle Höhle.", "artikel": "die", "wortart": "Substantiv", "plural": "Fackeln", "emoji": "🔥", "strategie": ["Schwingen: Fa-ckel"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Eisenerz": {"id": 1795460510975, "stammdaten": {"wort": "Eisenerz", "beispielsatz": "Im Berg findet Momo braunes Eisenerz, das später geschmolzen wird.", "artikel": "das", "wortart": "Substantiv", "plural": "Eisenerze", "emoji": "🪨", "strategie": ["Zerlegen: Eisen + Erz"], "tags": ["Technik"], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Schamottstein": {"id": 1795460510976, "stammdaten": {"wort": "Schamottstein", "beispielsatz": "Im Ofen schützt ein dicker Schamottstein die Wand vor der Hitze.", "artikel": "der", "wortart": "Substantiv", "plural": "Schamottsteine", "emoji": "🧱", "strategie": ["Zerlegen: Schamotte + Stein"], "tags": ["Technik"], "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Hochofen": {"id": 1795460510977, "stammdaten": {"wort": "Hochofen", "beispielsatz": "Momo staunt über den riesigen Hochofen, in dem Eisen schmilzt.", "artikel": "der", "wortart": "Substantiv", "plural": "Hochöfen", "emoji": "🏭", "strategie": ["Zerlegen: hoch + Ofen"], "tags": ["Technik"], "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Eisen": {"id": 1795460510919, "stammdaten": {"wort": "Eisen", "beispielsatz": "Eisen ist ein hartes Metall, aus dem man Anker und Nägel macht.", "artikel": "das", "wortart": "Substantiv", "plural": "", "emoji": "🔩", "strategie": ["Schwingen: Ei-sen"], "tags": [], "schwierigkeit": 1, "schwierigkeitManuell": null}},
     "Fass": {"id": 1795460510948, "stammdaten": {"wort": "Fass", "beispielsatz": "In einem Fass aus Holz nehmen die Piraten Trinkwasser mit auf die Reise.", "artikel": "das", "wortart": "Substantiv", "plural": "Fässer", "emoji": "🛢️", "strategie": ["Verlängern: die Fässer"], "tags": [], "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Salpeter": {"id": 1795460510978, "stammdaten": {"wort": "Salpeter", "beispielsatz": "Momo liest im Sachbuch, dass Salpeter früher für Feuerwerk gebraucht wurde.", "artikel": "der", "wortart": "Substantiv", "plural": "", "emoji": "🧪", "strategie": ["Schwingen: Sal-pe-ter"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Schwefel": {"id": 1795460510979, "stammdaten": {"wort": "Schwefel", "beispielsatz": "Momo findet den gelben Schwefel spannend, aber er riecht sehr streng.", "artikel": "der", "wortart": "Substantiv", "plural": "", "emoji": "🟡", "strategie": ["Schwingen: Schwe-fel"], "tags": [], "schwierigkeit": 1, "schwierigkeitManuell": null}},
     "Schwarzpulver": {"id": 1795460510922, "stammdaten": {"wort": "Schwarzpulver", "beispielsatz": "Schwarzpulver ist ein Pulver, das laut knallt, wenn man es anzündet.", "artikel": "das", "wortart": "Substantiv", "plural": "", "emoji": "🧨", "strategie": ["Zerlegen: schwarz + Pulver", "Merkwort: Pulver schreibt man mit v"], "tags": [], "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Zündschnur": {"id": 1795460510949, "stammdaten": {"wort": "Zündschnur", "beispielsatz": "Die Zündschnur brennt langsam ab, bevor es laut knallt.", "artikel": "die", "wortart": "Substantiv", "plural": "Zündschnüre", "emoji": "🧨", "strategie": ["Zerlegen: zünden + Schnur"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Sprengladung": {"id": 1795460510950, "stammdaten": {"wort": "Sprengladung", "beispielsatz": "Mit einer Sprengladung räumen die Piraten große Felsen aus dem Weg.", "artikel": "die", "wortart": "Substantiv", "plural": "Sprengladungen", "emoji": "💥", "strategie": ["Zerlegen: sprengen + Ladung"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
@@ -2785,6 +2865,7 @@ const GEGENSTAND_DATEN = {
     "Panzerung": {"id": 1795460510920, "stammdaten": {"wort": "Panzerung", "beispielsatz": "Eine Panzerung baut man aus Planken und Eisen.", "artikel": "die", "wortart": "Substantiv", "plural": "Panzerungen", "emoji": "🛡️", "strategie": ["Schwingen: Pan-ze-rung"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Kanonenkugel": {"id": 1795460510921, "stammdaten": {"wort": "Kanonenkugel", "beispielsatz": "Eine Kanonenkugel ist eine schwere Kugel aus Eisen, die in die Kanone passt.", "artikel": "die", "wortart": "Substantiv", "plural": "Kanonenkugeln", "emoji": "⚫", "strategie": ["Zerlegen: Kanone + Kugel"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Pistole": {"id": 1795460510923, "stammdaten": {"wort": "Pistole", "beispielsatz": "Eine Pistole ist eine kleine Waffe, die Piraten am Gürtel tragen.", "artikel": "die", "wortart": "Substantiv", "plural": "Pistolen", "emoji": "🔫", "strategie": ["Schwingen: Pis-to-le"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Stahl": {"id": 1795460510980, "stammdaten": {"wort": "Stahl", "beispielsatz": "Momo poliert den Stahl seines Schwertes, bis er in der Sonne glänzt.", "artikel": "der", "wortart": "Substantiv", "plural": "Stähle", "emoji": "⚔️", "strategie": ["Merkwort: Stahl schreibt man mit h"], "tags": ["Technik"], "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Enterhaken": {"id": 1795460510924, "stammdaten": {"wort": "Enterhaken", "beispielsatz": "Ein Enterhaken ist ein Haken am Seil, mit dem man Schiffe heranzieht.", "artikel": "der", "wortart": "Substantiv", "plural": "Enterhaken", "emoji": "🪝", "strategie": ["Zerlegen: entern + Haken"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Expeditionsschiff": {"id": 1795460510925, "stammdaten": {"wort": "Expeditionsschiff", "beispielsatz": "Ein Expeditionsschiff baut man aus einer Fregatte mit Panzerung und Kanonen. Dazu braucht man Kanonenkugeln, Schwarzpulver, Pistolen und Enterhaken.", "artikel": "das", "wortart": "Substantiv", "plural": "Expeditionsschiffe", "emoji": "🚢", "strategie": ["Zerlegen: Expedition + Schiff", "Merkwort: Expedition schreibt man mit x"], "tags": [], "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Harpune": {"id": 1795460510926, "stammdaten": {"wort": "Harpune", "beispielsatz": "Eine Harpune ist ein langer Speer mit Seil, mit dem man große Fische fängt.", "artikel": "die", "wortart": "Substantiv", "plural": "Harpunen", "emoji": "🔱", "strategie": ["Schwingen: Har-pu-ne"], "tags": [], "schwierigkeit": 2, "schwierigkeitManuell": null}},
@@ -3179,7 +3260,7 @@ const DailyLearningModule = (() => {
 
   // isCorrect: Antwort richtig oder falsch (für die Übersicht auf dem Geschafft-Bildschirm)
   // Ergebnis: completedNow = Tagesziel gerade erreicht; zwischenbilanz = 10 Karten seit der letzten Erfolgsmeldung
-  function recordCard(isCorrect) {
+  function recordCard(isCorrect, hadError = !isCorrect) {
     ensureToday();
     progress.count++;
     if (isCorrect) progress.correct++; else progress.wrong++;
@@ -3187,11 +3268,11 @@ const DailyLearningModule = (() => {
     if (completedNow) progress.celebrated = true;
     const zwischenbilanz = !completedNow && progress.count - progress.letzteMeldungBei >= ZWISCHENBILANZ_NACH;
     if (completedNow || zwischenbilanz) progress.letzteMeldungBei = progress.count;
-    // Tagesprotokoll: pro Tag (lokale Zeit) beantwortete und falsche Karten
+    // Tagesprotokoll: pro Tag (lokale Zeit) beantwortete Karten und Karten mit mindestens einem falschen Versuch
     const protokollVorher = StorageModule.getProfilDaten('protokoll') || {};
     const protokoll = { ...protokollVorher };
     const heute = protokoll[progress.date] || { beantwortet: 0, falsch: 0 };
-    protokoll[progress.date] = { beantwortet: heute.beantwortet + 1, falsch: heute.falsch + (isCorrect ? 0 : 1) };
+    protokoll[progress.date] = { beantwortet: heute.beantwortet + 1, falsch: heute.falsch + (hadError ? 1 : 0) };
     StorageModule.setProfilDaten({ protokoll });
     // Streak: Bei der ersten Karte des Tages kann es einen neuen Rekord oder ein Willkommen geben
     const streak = StreakModule.ereignis(protokollVorher, protokoll, progress.date);
@@ -3436,6 +3517,7 @@ const UIController = (() => {
     lastIntensiveWordId: null,
     checkInProgress: false, // true, solange eine digitale Eingabe geprüft wird
     retryAfterWrong: false, // true, wenn Kind nach falscher Antwort das Wort wiederholt
+    kartenFehler: false, // true, wenn die aktuelle Karte schon einen falschen Versuch hatte
     awaitingRetryWrite: false, // true, wenn Kind im Papier-Modus das Wort nochmal schreiben soll
     cardToken: 0            // zählt bei jeder neuen Karte hoch, um verspätete Ergebnisse zu erkennen
   };
@@ -3618,11 +3700,26 @@ const UIController = (() => {
     document.getElementById('lernstand-profil-name').textContent = aktivesProfil ? `von ${aktivesProfil.avatar} ${aktivesProfil.name}` : '';
     if (serverMode) document.getElementById('lernstand-beschreibung').textContent = 'Boxen, Fehlerzähler und Intensiv-Markierungen auf dem Server (für alle Geräte).';
     document.getElementById('nav-profiles').hidden = serverMode;
-    chip.hidden = serverMode;
-    if (serverMode) return;
+    // Der Chip öffnet immer das Blatt (Profilwahl und Elternbereich); im Server-Modus heißt er „Menü“
+    chip.hidden = false;
+    if (serverMode) {
+      document.getElementById('profile-chip-avatar').textContent = '☰';
+      document.getElementById('profile-chip-name').textContent = 'Menü';
+      renderSheetProfiles();
+      return;
+    }
     const aktiv = StorageModule.getAktivesProfil();
     document.getElementById('profile-chip-avatar').textContent = aktiv?.avatar || '';
     document.getElementById('profile-chip-name').textContent = aktiv?.name || '';
+    renderSheetProfiles();
+  }
+
+  // Blatt „Wer lernt heute?“: alle Profile zum Antippen; Neu und Verwalten über den Profil-Dialog
+  function renderSheetProfiles() {
+    const box = document.getElementById('sheet-profile');
+    if (serverMode) { box.innerHTML = ''; return; }
+    const { aktiv, profile } = StorageModule.getProfile();
+    box.innerHTML = `<div class="sheet-profil-liste">${profile.map(p => `<button class="sheet-profil${p.id === aktiv ? ' aktiv' : ''}" type="button" onclick="UIController.chooseProfile(${escapeHtml(JSON.stringify(p.id))})" aria-label="${escapeHtml(`Profil ${p.name} auswählen`)}"${p.id === aktiv ? ' aria-current="true"' : ''}><span class="sheet-avatar" aria-hidden="true">${escapeHtml(p.avatar)}</span><span>${escapeHtml(p.name)}</span></button>`).join('')}<button class="sheet-profil" type="button" onclick="UIController.openProfileDialog('verwalten')"><span class="sheet-avatar" aria-hidden="true">➕</span><span>Profile verwalten</span></button></div>`;
   }
 
   // mode: 'auswahl' (beim Start, nur auswählen) oder 'verwalten' (wechseln, anlegen, umbenennen, löschen)
@@ -3978,7 +4075,7 @@ const UIController = (() => {
   }
 
   function toggleNavigationMenu() {
-    const menuButton = document.getElementById('menu-toggle');
+    const menuButton = document.getElementById('profile-chip');
     const nav = document.getElementById('main-nav');
     const isOpen = menuButton.getAttribute('aria-expanded') === 'true';
     if (isOpen) {
@@ -3989,8 +4086,8 @@ const UIController = (() => {
     const backdrop = document.getElementById('menu-backdrop');
     backdrop.hidden = false;
     nav.hidden = false;
+    renderSheetProfiles();
     menuButton.setAttribute('aria-expanded', 'true');
-    menuButton.setAttribute('aria-label', 'Navigation schließen');
     requestAnimationFrame(() => {
       nav.classList.add('open');
       backdrop.classList.add('open');
@@ -3999,11 +4096,10 @@ const UIController = (() => {
 
   function closeNavigationMenu() {
     clearTimeout(menuCloseTimer);
-    const menuButton = document.getElementById('menu-toggle');
+    const menuButton = document.getElementById('profile-chip');
     const nav = document.getElementById('main-nav');
     const backdrop = document.getElementById('menu-backdrop');
     menuButton.setAttribute('aria-expanded', 'false');
-    menuButton.setAttribute('aria-label', 'Navigation öffnen');
     nav.classList.remove('open');
     backdrop.classList.remove('open');
     menuCloseTimer = setTimeout(() => {
@@ -4433,6 +4529,7 @@ const UIController = (() => {
     document.getElementById('digital-next-area').style.display = 'none';
     document.getElementById('retry-hint').style.display = 'none';
     state.retryAfterWrong = false;
+    state.kartenFehler = false;
     document.getElementById('primary-action-text').textContent = state.learningMode === 'paper' ? 'Lösung anzeigen' : 'Prüfen';
     const primaryActionIcon = document.getElementById('primary-action-icon');
     primaryActionIcon.innerHTML = '<img class="action-image" src="./images/momo-ergebnis.webp" alt="">';
@@ -4680,6 +4777,13 @@ function revealWord() {
         ${texte.map(t => `<div>${t}</div>`).join('')}
       `;
 
+      // Jeder falsche Versuch zählt für das Wort (Fehlerzähler) und macht die Karte zur Fehlkarte
+      state.kartenFehler = true;
+      const fehlWort = state.words[state.currentWordIndex];
+      fehlWort.userdaten ??= { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false };
+      fehlWort.userdaten.fehlerZaehler = (Number(fehlWort.userdaten.fehlerZaehler) || 0) + 1;
+      await saveAndRefresh();
+
       // Nach falscher Antwort: Lösung 1,5 Sekunden zeigen, dann direkt nochmal schreiben
       state.retryAfterWrong = true;
       state.checkInProgress = false;
@@ -4754,7 +4858,9 @@ function revealWord() {
     if (state.currentWordIndex === -1 || state.answerInProgress) return;
     state.answerInProgress = true;
     try {
-      const dailyProgress = DailyLearningModule.recordCard(isCorrect);
+      const hadError = !isCorrect || state.kartenFehler;
+      state.kartenFehler = false;
+      const dailyProgress = DailyLearningModule.recordCard(isCorrect, hadError);
       const streakBonus = dublonenStreak();
       const dublonenNeu = [dailyProgress.completedNow ? dublonenTagesziel() : null, streakBonus];
       // Taler-Stand vor der Bewertung merken (nur vor der ersten Karte des Tages)
@@ -4775,7 +4881,7 @@ function revealWord() {
       }
       const inExpedition = state.selectedBoxFilter === 'expedition';
       const ausSpeicher = (answeredWord.userdaten?.box ?? 0) === 0;
-      LeitnerModule.evaluateAnswer(answeredWord, isCorrect, state.words, skipPromotion, inIntensiveFilter);
+      LeitnerModule.evaluateAnswer(answeredWord, isCorrect, state.words, skipPromotion, inIntensiveFilter, hadError);
       // Expedition: Wörterspeicher-Wort richtig → direkt Box 2 (F-06)
       if (inExpedition && ausSpeicher && isCorrect && !state.helpUsed) answeredWord.userdaten.box = 2;
       if (inExpedition) state.lastExpeditionWordId = answeredWord.id;
@@ -5040,6 +5146,39 @@ function revealWord() {
     }, `Lernwoerter-Lernstand-${dateiName(profil?.name)}-${heuteText()}.json`);
   }
 
+  // Datum als Schlüssel „JJJJ-MM-TT“ in lokaler Zeit (wie im Tagesprotokoll)
+  function tagesSchluessel(datum) {
+    return `${datum.getFullYear()}-${String(datum.getMonth() + 1).padStart(2, '0')}-${String(datum.getDate()).padStart(2, '0')}`;
+  }
+
+  // Tagesansicht: Heute und Gestern aus dem Tagesprotokoll, dazu die Wörter mit ihrer letzten Antwort an diesem Tag
+  function renderTagesansicht(protokoll, woerter) {
+    const box = document.getElementById('stats-tage');
+    if (!box) return;
+    const heute = new Date();
+    const gestern = new Date(heute.getFullYear(), heute.getMonth(), heute.getDate() - 1);
+    box.innerHTML = [['Heute', heute], ['Gestern', gestern]].map(([name, datum]) => {
+      const schluessel = tagesSchluessel(datum);
+      const tag = protokoll[schluessel] || {};
+      const beantwortet = Number(tag.beantwortet) || 0;
+      const falsch = Number(tag.falsch) || 0;
+      const eintraege = woerter
+        .filter(w => w.userdaten?.letzteAntwort && w.userdaten.letztePruefung &&
+          tagesSchluessel(new Date(w.userdaten.letztePruefung)) === schluessel)
+        .map(w => `<li><span>${esc(w.stammdaten.emoji || '')} <strong>${esc(w.stammdaten.wort)}</strong></span>
+          <span>${w.userdaten.letzteAntwort === 'richtig' ? '✅ richtig' : '❌ falsch'}</span></li>`)
+        .join('');
+      const summe = beantwortet === 0
+        ? 'Keine Karten an diesem Tag'
+        : `${beantwortet} Karten · ${beantwortet - falsch} richtig · ${falsch} mit Fehler`;
+      return `<div class="stats-tag">
+          <h4>${name}<span class="stats-tag-summe">${summe}</span></h4>
+          <ul class="difficult-words-list">${eintraege}</ul>
+          ${beantwortet > 0 && !eintraege ? '<p class="stats-tag-leer">Alle Wörter von diesem Tag wurden später neu gelernt.</p>' : ''}
+        </div>`;
+    }).join('');
+  }
+
   function renderStatistics() {
     const profil = serverMode ? { name: 'Server' } : StorageModule.getAktivesProfil();
     const profilName = profil?.name || 'Unbekannt';
@@ -5062,6 +5201,7 @@ function revealWord() {
     document.getElementById('stat-wrong').textContent = totalFalsch;
     const rate = totalBeantwortet > 0 ? Math.round((totalRichtig / totalBeantwortet) * 100) : 0;
     document.getElementById('stat-rate').textContent = rate + '%';
+    renderTagesansicht(protokoll, state.words);
 
     const wordStats = state.words
       .filter(w => (w.userdaten?.fehlerZaehler ?? 0) > 0)
@@ -5304,6 +5444,7 @@ function revealWord() {
       lernstand[id] = {
         box: Number.isInteger(box) && box >= 0 && box <= 6 ? box : 0,
         letztePruefung: ud?.letztePruefung || null,
+        letzteAntwort: ud?.letzteAntwort === 'richtig' || ud?.letzteAntwort === 'falsch' ? ud.letzteAntwort : null,
         fehlerZaehler: Number(ud?.fehlerZaehler) || 0,
         intensiv: Boolean(ud?.intensiv)
       };
@@ -5645,6 +5786,8 @@ function revealWord() {
       : 'Hier siehst du deine neuen Aufträge.';
 
     document.getElementById('hafen-inhalt').innerHTML = teile.join('');
+    // Glanz-Takt: jede glänzende Expeditionskarte startet zu einem eigenen Zeitpunkt (siehe CSS karte-glanz)
+    document.querySelectorAll('#hafen-inhalt .expedition-karte:not(.gesperrt)').forEach((karte, nr) => karte.style.setProperty('--glanz-takt', nr));
   }
 
   // ---------------------------------------------------------------------------
@@ -5686,8 +5829,8 @@ function revealWord() {
     const anz = (n, eins, mehr) => `${n} ${n === 1 ? eins : mehr}`;
     // Münze in Materialfarbe; den Grauschleier legt die Karte über alles (--fortschritt an der Karte)
     const muenzBild = (insel, key) => `<span class="expedition-muenze" aria-hidden="true">${MuenzModule.svg(insel, key, 52)}</span>`;
-    const karte = ({ insel, key, prozent, zeile1, zeile2, label, klickbar, klasse = '' }) => klickbar
-      ? `<button type="button" class="expedition-karte muenze-${key} ${klasse}" style="--fortschritt:${prozent}%" onclick="UIController.expeditionAntippen(${escapeHtml(JSON.stringify(insel))})" aria-label="${escapeHtml(label)}">${muenzBild(insel, key)}<span class="expedition-text"><span class="expedition-zeile1">${zeile1}</span><span class="expedition-stand">${zeile2}</span></span></button>`
+    const karte = ({ insel, key, prozent, zeile1, zeile2, label, klickbar, klasse = '', aktion }) => klickbar
+      ? `<button type="button" class="expedition-karte muenze-${key} ${klasse}" style="--fortschritt:${prozent}%" onclick="${aktion || `UIController.expeditionAntippen(${escapeHtml(JSON.stringify(insel))})`}" aria-label="${escapeHtml(label)}">${muenzBild(insel, key)}<span class="expedition-text"><span class="expedition-zeile1">${zeile1}</span><span class="expedition-stand">${zeile2}</span></span></button>`
       : `<div class="expedition-karte muenze-${key} ${klasse}" style="--fortschritt:${prozent}%">${muenzBild(insel, key)}<span class="expedition-text"><span class="expedition-zeile1">${zeile1}</span><span class="expedition-stand">${zeile2}</span></span></div>`;
     const karten = inseln.map(insel => {
       const exp = daten.laufend[insel];
@@ -5706,11 +5849,13 @@ function revealWord() {
           zeile2: `${f.fertig} von ${f.gesamt} geschafft · ${f.prozent} %${weiter ? ` · weiter ${weiterText(weiter)}` : ''}`,
           label: `Expedition zur ${insel}-Insel, Ziel ${muenze.name}, ${f.fertig} von ${f.gesamt} Wörtern. Weiter üben` }) };
       }
-      const a = ExpeditionModule.angebot(state.words, insel, muenze);
-      if (!a.ok) {
-        const fehlt = a.fehltWoerter ? `Es fehlen noch ${anz(a.fehltWoerter, 'Wort', 'Wörter')}` : `Es fehlen noch ${anz(a.fehltD4, 'schweres Wort', 'schwere Wörter')}`;
-        return { sort: 2, html: karte({ insel, key: muenze.key, prozent: 0, klasse: 'gesperrt', klickbar: false,
-          zeile1: zeile1(muenze.woerter), zeile2: fehlt }) };
+      // F-37: Gesperrte Insel zeigt, was noch fehlt; Antippen nennt alle Voraussetzungen
+      const fehlt = ExpeditionModule.fehlende(state.words, insel, rangIndex(), muenze);
+      if (fehlt.length) {
+        return { sort: 2, html: karte({ insel, key: muenze.key, prozent: 0, klasse: 'gesperrt', klickbar: true,
+          aktion: `UIController.expeditionVoraussetzungen(${escapeHtml(JSON.stringify(insel))})`,
+          zeile1: zeile1(muenze.woerter), zeile2: `Dir fehlt: ${fehlt.join(', ')}`,
+          label: `Expedition zur ${insel}-Insel gesperrt. Dir fehlt: ${fehlt.join(', ')}. Antippen für Details` }) };
       }
       return { sort: 1, html: karte({ insel, key: muenze.key, prozent: 0, klickbar: true,
         zeile1: zeile1(muenze.woerter), zeile2: 'Tippen zum Starten',
@@ -5723,6 +5868,16 @@ function revealWord() {
     </section>`;
   }
 
+  // Gesperrte Insel angetippt: alle Voraussetzungen nennen, die noch fehlen
+  function expeditionVoraussetzungen(insel) {
+    const muenze = ExpeditionModule.naechsteMuenze(ladeExpeditionen(), insel);
+    if (!muenze) return;
+    const fehlt = ExpeditionModule.fehlende(state.words, insel, rangIndex(), muenze);
+    alert(fehlt.length
+      ? `Für die Expedition zur ${insel}-Insel fehlt noch:\n\n${fehlt.map(f => `• ${f}`).join('\n')}`
+      : `Die Expedition zur ${insel}-Insel kann starten. Tippe die Karte noch einmal an.`);
+  }
+
   // Antippen eines Insel-Rechtecks: laufende Expedition fortsetzen oder nach Rückfrage starten
   async function expeditionAntippen(insel) {
     const daten = ladeExpeditionen();
@@ -5730,7 +5885,7 @@ function revealWord() {
       const muenze = ExpeditionModule.naechsteMuenze(daten, insel);
       if (!muenze) return;
       if (!confirm(`Expedition zur ${insel}-Insel starten?\n\nZiel: ${muenze.name}-Münze\n${muenze.woerter} Wörter`)) return;
-      if (!ExpeditionModule.starte(state.words, daten, insel)) return;
+      if (!ExpeditionModule.starte(state.words, daten, insel, rangIndex())) return;
       if (!speichereExpeditionen(daten)) {
         alert('Die Expedition konnte nicht gespeichert werden.');
         return;
@@ -5743,25 +5898,16 @@ function revealWord() {
     nextWord();
   }
 
-  function expeditionVerlassen() {
-    state.expeditionInsel = null;
-    state.selectedBoxFilter = 'all';
-    document.querySelectorAll('.btn-filter').forEach((btn, i) => btn.classList.toggle('active', i === 0));
-    updateExpeditionLook();
-    // T-003: nach dem Beenden nichts vorlesen, das Kind startet selbst
-    nextWord(false);
-  }
 
-  // Banner und Farbe der Lernkarte im Expeditionsmodus
+  // Farbe der Lernkarte und Fortschrittsbalken im Expeditionsmodus (kein eigenes Banner mehr)
   function updateExpeditionLook() {
-    const banner = document.getElementById('expedition-banner');
     const karte = document.getElementById('learning-card');
+    const fortschritt = document.getElementById('expedition-fortschritt');
     karte.className = karte.className.replace(/\bmuenze-\w+\b/g, '').replace(/\s+/g, ' ').trim();
-    banner.className = 'expedition-banner';
     const exp = state.selectedBoxFilter === 'expedition' ? ladeExpeditionen().laufend[state.expeditionInsel] : null;
     const wasserzeichen = document.getElementById('expedition-wasserzeichen');
     if (!exp) {
-      banner.hidden = true;
+      fortschritt.hidden = true;
       wasserzeichen.hidden = true;
       karte.classList.remove('expedition-modus');
       return;
@@ -5771,10 +5917,18 @@ function revealWord() {
     wasserzeichen.hidden = false;
     const muenze = ExpeditionModule.muenzeInfo(exp.muenze);
     const f = ExpeditionModule.fortschritt(state.words, exp);
-    banner.classList.add('muenze-' + muenze.key);
+    const weiter = expeditionWeiterIn(exp);
     karte.classList.add('expedition-modus', 'muenze-' + muenze.key);
-    banner.innerHTML = `${muenzSymbol(muenze.key)}<span class="expedition-text">Expedition ${escapeHtml(state.expeditionInsel)}-Insel<small>Ziel: ${muenze.name} · ${f.fertig} von ${f.gesamt} Wörtern${(() => { const n = expeditionWeiterIn(exp); return n ? ` · heute nichts mehr dran, weiter ${weiterText(n)}` : ''; })()}</small></span><button class="btn btn-secondary" type="button" onclick="UIController.expeditionVerlassen()">Beenden</button>`;
-    banner.hidden = false;
+    fortschritt.classList.add('muenze-' + muenze.key);
+    fortschritt.style.setProperty('--fortschritt', f.prozent + '%');
+    document.getElementById('expedition-fortschritt-titel').textContent = `${state.expeditionInsel}-Insel · Ziel: ${muenze.name}`;
+    document.getElementById('expedition-fortschritt-zahlen').textContent = `${f.fertig} erledigt · ${f.gesamt - f.fertig} offen`;
+    document.getElementById('expedition-balken').setAttribute('aria-valuenow', String(f.prozent));
+    document.getElementById('expedition-balken').setAttribute('aria-label', `${f.fertig} von ${f.gesamt} Wörtern erledigt`);
+    const weiterEl = document.getElementById('expedition-fortschritt-weiter');
+    weiterEl.textContent = weiter ? `Heute nichts mehr dran, weiter ${weiterText(weiter)}` : '';
+    weiterEl.hidden = !weiter;
+    fortschritt.hidden = false;
   }
 
   // Frühere Streak-Boni in Erfahrungspunkten: kommen nicht mehr dazu, zählen aber weiter zu Gesamtwert und Rang
@@ -5866,10 +6020,15 @@ function revealWord() {
     const zahl = n => n.toLocaleString('de-DE');
     // Sterne reichen, aber Gegenstände fehlen (F-34)
     const bereit = naechster && fehlt === 0;
+    // Minus seit dem Höchststand: roter Abschnitt zwischen aktuellem Stand und Höchststand (Balken-Position wie RangModule.stand)
+    const aktuell = gesamtwert();
+    const position = x => naechster ? Math.max(0, Math.min(100, Math.floor(100 * (x - rang.ab) / (naechster.ab - rang.ab)))) : 100;
+    const minusHtml = aktuell < hoechst
+      ? `<b class="rang-minus" title="${zahl(hoechst - aktuell)} ⭐ weniger als im Höchststand" style="--von:${position(aktuell)}%;--bis:${prozent}%"></b>` : '';
     panel.hidden = false;
     panel.innerHTML = `<div class="rang-kopf"><span class="rang-emoji" aria-hidden="true">${rang.emoji}</span>
       <div><p class="rang-name">${rang.name}</p><p class="rang-sub">${naechster ? `Nächster Rang: ${naechster.emoji} ${naechster.name}` : 'Höchster Rang erreicht!'}</p></div></div>
-      <div class="rang-balken" role="progressbar" aria-label="Fortschritt bis zum nächsten Rang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${prozent}" style="--rang:${prozent}%"><i></i><span>${naechster ? `${zahl(hoechst)} / ${zahl(naechster.ab)} ⭐` : `${zahl(hoechst)} ⭐`}</span></div>
+      <div class="rang-balken" role="progressbar" aria-label="Fortschritt bis zum nächsten Rang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${prozent}" style="--rang:${prozent}%"><i></i>${minusHtml}<span>${naechster ? `${zahl(hoechst)} / ${zahl(naechster.ab)} ⭐` : `${zahl(hoechst)} ⭐`}</span></div>
       ${naechster ? rangGegenstaendeHtml(naechster.name) : ''}
       <p class="rang-hinweis">${bereit ? `<strong>Bereit zum Aufstieg!</strong> Die Sterne für den ${naechster.name} hast du schon. Jetzt fehlen nur noch die Gegenstände oben. `
         : naechster ? `Noch ${zahl(fehlt)} ⭐ bis zum ${naechster.name}. ` : ''}Erfahrungspunkte (⭐) bekommst du für Wörter in deinen Boxen und für Münzen. Dein Rang geht nie verloren.</p>`;
@@ -6467,7 +6626,7 @@ function revealWord() {
     renderStatistics,
     renderHafen,
     expeditionAntippen,
-    expeditionVerlassen,
+    expeditionVoraussetzungen,
     openProfileDialog,
     closeProfileDialog,
     chooseProfile,
@@ -6495,13 +6654,14 @@ window.continueAfterRetryWrite = () => UIController.continueAfterRetryWrite();
 window.addWord = () => UIController.addWord();
 window.renderWordList = () => UIController.renderWordList();
 document.addEventListener('click', (event) => {
-  const menu = document.getElementById('navigation-menu');
-  if (menu && !menu.contains(event.target)) UIController.closeNavigationMenu();
+  const blatt = document.getElementById('main-nav');
+  const chip = document.getElementById('profile-chip');
+  if (blatt && !blatt.contains(event.target) && !chip.contains(event.target)) UIController.closeNavigationMenu();
 });
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && document.getElementById('menu-toggle').getAttribute('aria-expanded') === 'true') {
+  if (event.key === 'Escape' && document.getElementById('profile-chip').getAttribute('aria-expanded') === 'true') {
     UIController.closeNavigationMenu();
-    document.getElementById('menu-toggle').focus();
+    document.getElementById('profile-chip').focus();
   }
 });
  </script>
