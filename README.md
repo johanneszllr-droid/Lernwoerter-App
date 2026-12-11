@@ -192,6 +192,10 @@ Für den Aufstieg braucht Ihr Kind außer den Erfahrungspunkten auch die **Gegen
 
 **Gegenstände finden:** Auf dem Weg zum nächsten Rang verteilen sich die Grundstoffe dieses Rangs gleichmäßig über die Erfahrungspunkte. Beispiel: Liegen 100 Punkte zwischen zwei Rängen und gibt es 5 Grundstoffe, kommt alle 20 Punkte einer dazu, in zufälliger Reihenfolge. Er landet als neuer Auftrag in Box 1. Aus den Grundstoffen baut Ihr Kind in der Werkstatt weitere Gegenstände.
 
+**Werkstatt:** Gegenstände werden in die Werkstatt gezogen oder dort angetippt. Passen sie zusammen, kann Ihr Kind etwas Neues bauen. Gegenstände mit ❓ liegen in Box 1: Das Kind lernt ihr Wort beim Entdecken, danach gehört der Gegenstand ihm (ab Box 2, ✅ *hast du*). Im Rang-Panel zeigt jeder verlangte Gegenstand seinen Status: ✅ *hast du*, ❓ *Wort lernen*, *noch bauen* oder *noch finden*.
+
+**Nachlieferung:** Hat Ihr Kind einen Rang schon erreicht, bevor es Gegenstände gab, bekommt es einmalig alle Grundstoffe bis zu diesem Rang. Sie kommen als ❓ in Box 1. Der Rang bleibt dabei unverändert.
+
 | Rang | ab Erfahrungspunkten |
 | --- | --- |
 | 🏴 blinder Passagier | 0 |
@@ -237,7 +241,7 @@ Lernen mehrere Kinder am selben Gerät, bekommt jedes ein eigenes **Profil** mit
 - **Verwalten:** Menü **☰** → **👤 Profile**: wechseln, **➕ Neues Profil**, **✏️** umbenennen (Name und Bild), **🗑️** löschen (mit Rückfrage; das letzte Profil bleibt immer erhalten).
 - Beim ersten Start nach dem Update wird der bisherige Lernstand automatisch zu **„Profil 1“** – nichts geht verloren.
 
-Profile gibt es nur im Lokal-Modus. Im Server-Modus teilen sich alle Geräte weiterhin einen gemeinsamen Lernstand.
+Profile gibt es im Lokal-Modus und im Server-Modus, sofern der Server Profile unterstützt (Speicherung über `/api/kv`). Ältere Server-Fassungen kennen keine Profile; dort teilen sich alle Geräte einen gemeinsamen Lernstand.
 
 ---
 
@@ -361,6 +365,9 @@ Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort
 | **🟢 / 🟡** | Server-Modus / Lokal-Modus (Speicherung im Browser) |
 | **✅ / ❌** | Richtige / falsche Antwort |
 | **📝** | Kein passendes Emoji für dieses Wort gefunden |
+| **❓** | Gegenstand, dessen Wort noch gelernt werden muss (liegt in Box 1) |
+| **✅ hast du** | Gegenstand, den Ihr Kind schon besitzt |
+| **🟠** | Server gerade nicht erreichbar |
 
 ---
 
@@ -370,12 +377,12 @@ Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort
 
 ### Speicherung: Server- und Lokal-Modus
 
-Beim Start ruft die App `GET /api/words` auf.
+Beim Start prüft die App zuerst, ob ein Server über `GET /api/kv` antwortet. Falls nicht, nutzt sie die ältere Schnittstelle `GET /api/words`. Gibt es keinen Server, arbeitet sie im Lokal-Modus.
 
-- **Server-Modus (🟢):** Ist der Endpunkt erreichbar (z. B. eigener Server auf einem Raspberry Pi), werden Wörter und Lernstände wie bisher als **eine** Liste im alten Format (`id`, `stammdaten`, `userdaten`) per `POST /api/words` zentral gespeichert und gelten für alle Geräte. Profile gibt es im Server-Modus nicht.
+- **Server-Modus (🟢):** Ist ein Server erreichbar (z. B. eigener Server auf einem Raspberry Pi), speichert die App Wortliste, Profile und Lernstände zentral. Sie liegen dann unter den Schlüsseln `lw_…` über `/api/kv/<Schlüssel>` auf dem Server und gelten für alle Geräte. Ältere Server, die nur `/api/words` kennen, speichern weiterhin **eine** Liste im alten Format (`id`, `stammdaten`, `userdaten`) per `POST /api/words`; dort gibt es keine Profile.
 - **Lokal-Modus (🟡):** Ohne Server speichert die App im `localStorage` des Browsers – das ist der Normalfall bei GitHub Pages.
 
-Alle Zugriffe auf den Browser-Speicher laufen über das `StorageModule` (Objekt `kv`), damit sich der Speicher später austauschen lässt (z. B. IndexedDB). Schlüssel im Lokal-Modus:
+Alle Zugriffe auf den Browser-Speicher laufen über das `StorageModule` (Objekt `kv`), damit sich der Speicher später austauschen lässt (z. B. IndexedDB). Schlüssel (im Lokal-Modus im Browser, im Server-Modus auf dem Server, mit gleichen Namen):
 
 | Schlüssel | Inhalt |
 | --- | --- |
