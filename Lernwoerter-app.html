@@ -239,6 +239,11 @@
 .rang-panel { margin: 0 0 16px; padding: 14px 16px; border: 2px solid #c7d2fe; border-radius: 18px; background: linear-gradient(135deg, #eef2ff, #f8fafc); }
 .rang-kopf { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
 .rang-emoji { font-size: 40px; line-height: 1; }
+img.rang-emoji { width: 72px; height: 72px; flex: 0 0 auto; object-fit: contain; }
+img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: contain; }
+.celebration-rangbild { width: 64px; height: 64px; flex: 0 0 auto; font-size: 44px; line-height: 64px; object-fit: contain; }
+#celebration-rang:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 12px; }
+#celebration-muenze .celebration-rang-gross { display: block; width: 150px; height: 150px; margin: 0 auto 4px; font-size: 90px; line-height: 150px; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,.2)); }
 .rang-name { margin: 0; color: #312e81; font-size: 22px; font-weight: 900; }
 .rang-sub { margin: 2px 0 0; color: #4f46e5; font-size: 13px; font-weight: 700; }
 .rang-balken { position: relative; height: 22px; border-radius: 999px; background: #e0e7ff; box-shadow: inset 0 0 0 1px rgba(79,70,229,.18); overflow: hidden; }
@@ -2680,12 +2685,12 @@ const RangModule = (() => {
   const RAENGE = [
     { ab: 0,     name: 'blinder Passagier', emoji: '🏴' },
     { ab: 100,   name: 'Schiffsjunge', emoji: '🧒' },
-    { ab: 300,   name: 'Matrose',      emoji: '⚓' },
-    { ab: 700,   name: 'Smutje',       emoji: '🍲' },
-    { ab: 1500,  name: 'Navigator',    emoji: '🗺️' },
-    { ab: 3000,  name: 'Steuermann',   emoji: '🧭' },
-    { ab: 6000,  name: 'Kapitän',      emoji: '🛳️' },
-    { ab: 12000, name: 'Admiral',      emoji: '👑' }
+    { ab: 300,   name: 'Matrose',      emoji: '⚓',  bild: 'Matrose' },
+    { ab: 700,   name: 'Smutje',       emoji: '🍲', bild: 'Smutje' },
+    { ab: 1500,  name: 'Navigator',    emoji: '🗺️', bild: 'Navigator' },
+    { ab: 3000,  name: 'Steuermann',   emoji: '🧭', bild: 'Steuermann' },
+    { ab: 6000,  name: 'Kapitän',      emoji: '🛳️', bild: 'Kapitaen' },
+    { ab: 12000, name: 'Admiral',      emoji: '👑', bild: 'Admiral' }
   ];
   function index(hoechststand) {
     let i = 0;
@@ -2699,7 +2704,13 @@ const RangModule = (() => {
     const prozent = naechster ? Math.max(0, Math.min(100, Math.floor(100 * (hoechststand - rang.ab) / (naechster.ab - rang.ab)))) : 100;
     return { rang, naechster, prozent, fehlt: naechster ? Math.max(0, naechster.ab - hoechststand) : 0 };
   }
-  return { RAENGE, index, stand };
+  // Bild des Rangs (images/raenge/), sonst das Emoji. klasse steuert die Größe.
+  function symbolHtml(rang, klasse) {
+    return rang.bild
+      ? `<img class="${klasse}" src="./images/raenge/${rang.bild}.webp" alt="" width="256" height="256">`
+      : `<span class="${klasse}" aria-hidden="true">${rang.emoji}</span>`;
+  }
+  return { RAENGE, index, stand, symbolHtml };
 })();
 
 // ============================================================================
@@ -4039,7 +4050,7 @@ const UIController = (() => {
   // Aufstieg im Rang: Zeile bei den Talern
   function zeigeAufstiegZeile(rang) {
     const zeile = document.getElementById('celebration-rang');
-    zeile.textContent = `Aufstieg! Du bist jetzt ${rang.emoji} ${rang.name}!`;
+    zeile.innerHTML = `${RangModule.symbolHtml(rang, 'celebration-rangbild')}<span>Aufstieg! Du bist jetzt ${rang.name}!</span>`;
     zeile.hidden = false;
   }
 
@@ -4927,7 +4938,10 @@ function revealWord() {
         nextWord(false);
         AudioModule.playDailyGoalSuccess();
         showDailyGoalCelebration('zwischenbilanz');
-        document.getElementById('celebration-title').textContent = `Aufstieg! ${aufstieg.emoji}`;
+        const rangBild = document.getElementById('celebration-muenze');
+        rangBild.innerHTML = RangModule.symbolHtml(aufstieg, 'celebration-rang-gross');
+        rangBild.hidden = false;
+        document.getElementById('celebration-title').textContent = 'Aufstieg!';
         document.getElementById('celebration-text').textContent = `Du bist jetzt ${aufstieg.name}! Sammle weiter ⭐ für den nächsten Rang.`;
         document.getElementById('celebration-result').hidden = true;
         document.getElementById('celebration-finish-btn').hidden = true;
@@ -6035,8 +6049,8 @@ function revealWord() {
     const minusHtml = aktuell < hoechst
       ? `<b class="rang-minus" title="${zahl(hoechst - aktuell)} ⭐ weniger als im Höchststand" style="--von:${position(aktuell)}%;--bis:${prozent}%"></b>` : '';
     panel.hidden = false;
-    panel.innerHTML = `<div class="rang-kopf"><span class="rang-emoji" aria-hidden="true">${rang.emoji}</span>
-      <div><p class="rang-name">${rang.name}</p><p class="rang-sub">${naechster ? `Nächster Rang: ${naechster.emoji} ${naechster.name}` : 'Höchster Rang erreicht!'}</p></div></div>
+    panel.innerHTML = `<div class="rang-kopf">${RangModule.symbolHtml(rang, 'rang-emoji')}
+      <div><p class="rang-name">${rang.name}</p><p class="rang-sub">${naechster ? `Nächster Rang: ${RangModule.symbolHtml(naechster, 'rang-mini')} ${naechster.name}` : 'Höchster Rang erreicht!'}</p></div></div>
       <div class="rang-balken" role="progressbar" aria-label="Fortschritt bis zum nächsten Rang" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${prozent}" style="--rang:${prozent}%"><i></i>${minusHtml}<span>${naechster ? `${zahl(hoechst)} / ${zahl(naechster.ab)} ⭐` : `${zahl(hoechst)} ⭐`}</span></div>
       ${naechster ? rangGegenstaendeHtml(naechster.name) : ''}
       <p class="rang-hinweis">${bereit ? `<strong>Bereit zum Aufstieg!</strong> Die Sterne für den ${naechster.name} hast du schon. Jetzt fehlen nur noch die Gegenstände oben. `
