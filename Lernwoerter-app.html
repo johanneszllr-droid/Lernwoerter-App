@@ -172,7 +172,8 @@
  .stats { align-self: center; padding: 8px 14px; border: 1px solid #e2e8f0; border-radius: 999px; background: rgba(255,255,255,.75); color: #64748b; font-size: 11px; font-weight: 700; text-align: center; }
  .storage-note { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 15px; border: 1px solid #fde68a; border-radius: 18px; background: #fffbeb; color: #78350f; font-size: 12px; }
  .storage-note p { margin: 0; line-height: 1.5; }
- .storage-note.storage-note-error { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
+ .storage-note[hidden] { display: none; }
+.storage-note.storage-note-error { border-color: #fca5a5; background: #fef2f2; color: #991b1b; }
  .storage-note.storage-note-error button { color: #b91c1c; }
  .storage-note button { flex: 0 0 auto; border: 0; background: transparent; color: #92400e; font-size: 12px; font-weight: 800; text-decoration: underline; cursor: pointer; }
  .stats-container { padding: 16px 0; }
@@ -3551,6 +3552,9 @@ const UIController = (() => {
     document.getElementById('clear-local-dictionary-button').disabled = serverMode;
     // Drei Fälle: neuer Server (alles wie im Browser, aber auf dem Server), alter Server (ohne Profile), Browser
     const aufServer = result.isServer || result.speicher === 'server';
+    // Auf dem Server liegt der Lernstand (nicht im Browser): Browsercache-Hinweis ausblenden
+    imServerSpeicher = aufServer;
+    document.getElementById('storage-note').hidden = aufServer;
     statusEl.innerText = result.isServer ? '🟢 Server-Modus (alt)'
       : aufServer ? '🟢 Server-Modus' : '🟡 Browser-Modus';
     statusEl.className = aufServer ? 'status-badge status-server' : 'status-badge status-local';
@@ -3749,14 +3753,17 @@ const UIController = (() => {
   // (im Server-Modus meldet das StorageModule den Fehler bereits selbst)
   const DEFAULT_STORAGE_NOTE = 'Deine Lernstände können beim Leeren des Browsercaches verloren gehen.';
   let saveWarningAlertShown = false;
+  let imServerSpeicher = false; // true, sobald init() den Lernstand auf dem Server erkannt hat
   function updateSaveWarning(saved) {
     const note = document.getElementById('storage-note');
     const noteText = document.getElementById('storage-note-text');
     if (saved || serverMode) {
+      note.hidden = imServerSpeicher; // auf dem Server kein Browsercache-Hinweis
       note.classList.remove('storage-note-error');
       noteText.textContent = DEFAULT_STORAGE_NOTE;
       return;
     }
+    note.hidden = false;
     note.classList.add('storage-note-error');
     noteText.textContent = 'Achtung: Dein Lernstand konnte nicht gespeichert werden! Bitte jetzt ein Backup erstellen.';
     if (!saveWarningAlertShown) {
