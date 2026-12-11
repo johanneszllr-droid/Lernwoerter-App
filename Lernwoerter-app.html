@@ -366,6 +366,21 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .speicher-gegenstand { font-size: 12px; font-weight: 600; color: #92400e; white-space: nowrap; }
 .gegenstand-liste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
 .gegenstand { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px 6px; border: 2px solid #e2d6bd; border-radius: 14px; background: #fff; color: #3b2a14; font: inherit; cursor: grab; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.gegenstand-liste li { position: relative; }
+.gegenstand-info { position: absolute; right: 4px; bottom: 4px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: #fff7e0; font-size: 16px; line-height: 28px; cursor: pointer; }
+.gegenstand-info:focus-visible { outline: 3px solid #d97706; }
+.bau-dialog { box-sizing: border-box; width: min(460px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 18px; border: 3px solid #5b3a12; border-radius: 18px; background: #fffaf0; color: #3b2a14; }
+.bau-dialog::backdrop { background: rgba(15,23,42,.75); }
+.bau-dialog h2 { margin: 0 0 6px; font-size: 22px; text-align: center; }
+.bau-baum, .bau-baum ul { list-style: none; margin: 0; padding: 0; }
+.bau-baum ul { margin-left: 22px; padding-left: 10px; border-left: 3px solid #e2d6bd; }
+.bau-baum li { margin: 6px 0; }
+.bau-teil { display: inline-flex; align-items: center; gap: 8px; font-weight: 700; }
+.bau-teil .bau-bild { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; font-size: 28px; }
+.bau-teil .bau-bild img { width: 40px; height: 40px; object-fit: contain; }
+.bau-teil small { font-weight: 600; color: #92400e; }
+.bau-grund { margin: 12px 0; font-size: 15px; text-align: center; }
+.bau-dialog .btn { display: block; margin: 0 auto; min-width: 160px; min-height: 48px; font-size: 18px; }
 .gegenstand.neu { cursor: pointer; background: #f8f5ee; }
 .gegenstand.in-werkstatt { border-color: #d97706; background: #fff7e0; }
 .gegenstand-bild { position: relative; width: 64px; height: 64px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
@@ -969,6 +984,12 @@ button.expedition-karte.gesperrt { cursor: pointer; }
   <ul id="gebaut-liste" class="gebaut-liste"></ul>
   <p class="gebaut-text">Das Wort liegt jetzt in Box 1. Lerne es beim Entdecken, dann kannst du damit weiterbauen.</p>
   <form method="dialog"><button class="btn btn-success">Super!</button></form>
+ </dialog>
+ <dialog id="bau-dialog" class="bau-dialog" aria-labelledby="bau-titel">
+  <h2 id="bau-titel"></h2>
+  <ul id="bau-baum" class="bau-baum"></ul>
+  <p id="bau-grund" class="bau-grund"></p>
+  <form method="dialog"><button class="btn btn-success">Verstanden</button></form>
  </dialog>
  <dialog id="pirat-dialog" class="pirat-dialog" aria-label="Angebot des Piraten">
   <p id="pirat-text" class="pirat-blase" aria-live="polite"></p>
@@ -2950,9 +2971,11 @@ const GegenstandModule = (() => {
   const emoji = name => D.woerter[name]?.stammdaten?.emoji || '🎁';
   // Neues Wort-Objekt für einen Gegenstand, dessen Wort in der Wörterliste des Geräts fehlt
   const neuesWort = name => D.woerter[name] ? { id: D.woerter[name].id, stammdaten: { ...D.woerter[name].stammdaten } } : null;
+  // Rezept, aus dem dieser Gegenstand entsteht (null bei Grundstoffen)
+  const rezeptVon = name => D.rezepte.find(r => ergebnisse(r).includes(name)) || null;
   // Enthält die gespeicherte Liste noch alte Namen?
   const hatAlteNamen = liste => Array.isArray(liste) && liste.some(g => typeof g?.name === 'string' && UMBENANNT[g.name.trim()]);
-  return { normalisiere, hatAlteNamen, istGegenstand, wortVon, boxVon, vorhanden, gesperrt, neuesWort, rezeptFuer, fehltNochEtwas, nochGebraucht, sortiert, bild, emoji, ergebnisse, baubar };
+  return { rezeptVon, normalisiere, hatAlteNamen, istGegenstand, wortVon, boxVon, vorhanden, gesperrt, neuesWort, rezeptFuer, fehltNochEtwas, nochGebraucht, sortiert, bild, emoji, ergebnisse, baubar };
 })();
 
 // ============================================================================
@@ -6219,7 +6242,10 @@ function revealWord() {
         + ` data-gegenstand="${escapeHtml(g.name)}" aria-label="${escapeHtml(`${g.name}, ${hinweis}`)}">`
         + `<span class="gegenstand-bild">${gegenstandBildHtml(g.name)}${da ? '' : '<span class="gegenstand-frage" aria-hidden="true">❓</span>'}</span>`
         + `<span class="gegenstand-name">${escapeHtml(g.name)}</span>`
-        + `<span class="gegenstand-quelle" aria-hidden="true">${QUELLE_SYMBOL[g.quelle] || ''}</span></button></li>`;
+        + `<span class="gegenstand-quelle" aria-hidden="true">${QUELLE_SYMBOL[g.quelle] || ''}</span></button>`
+        + (da && GegenstandModule.baubar(g.name)
+          ? `<button type="button" class="gegenstand-info" data-bauplan="${escapeHtml(g.name)}" aria-label="${escapeHtml(`Woraus wird ${g.name} gebaut?`)}" title="Woraus gebaut?">ℹ️</button>` : '')
+        + '</li>';
     }).join('');
     renderWerkstatt(liste);
   }
@@ -6285,6 +6311,23 @@ function revealWord() {
     werkstattMeldung = `🔨 Gebaut: ${neu.map(g => g.name).join(' und ')}! Lerne ${neu.length > 1 ? 'die Wörter' : 'das Wort'} beim Entdecken, dann kannst du damit weiterbauen.`;
     renderGegenstaende();
     zeigeGebaut(neu.map(g => g.name));
+  }
+  // Baum aus Zwischenstoffen und Grundstoffen eines gebauten Gegenstands (Rezepte werden nicht verbraucht, F-33)
+  function zeigeBauplan(name) {
+    const grund = new Set();
+    const teil = (n, pfad) => {
+      const r = GegenstandModule.rezeptVon(n);
+      const kopf = `<span class="bau-teil"><span class="bau-bild">${gegenstandBildHtml(n)}</span>${escapeHtml(n)}`
+        + `${r && pfad.length ? ' <small>Zwischenstoff</small>' : ''}</span>`;
+      if (!r || pfad.includes(n)) { if (pfad.length) grund.add(n); return `<li>${kopf}</li>`; }
+      return `<li>${kopf}<ul>${r.zutaten.map(z => teil(z, [...pfad, n])).join('')}</ul></li>`;
+    };
+    const r = GegenstandModule.rezeptVon(name);
+    document.getElementById('bau-titel').textContent = `🔨 So wird ${name} gebaut`;
+    document.getElementById('bau-baum').innerHTML = r.zutaten.map(z => teil(z, [name])).join('');
+    const namen = [...grund];
+    document.getElementById('bau-grund').textContent = `Grundstoffe, die du finden oder tauschen musst: ${namen.join(', ')}.`;
+    document.getElementById('bau-dialog').showModal();
   }
   function zeigeGebaut(namen) {
     document.getElementById('gebaut-titel').textContent = namen.length > 1 ? '🔨 Gebaut! Gleich zwei neue Gegenstände' : '🔨 Gebaut!';
@@ -6364,6 +6407,8 @@ function revealWord() {
     // Während des Ziehens mit dem Finger nicht scrollen
     document.addEventListener('touchmove', e => { if (zug?.aktiv) e.preventDefault(); }, { passive: false });
     liste.addEventListener('click', e => {
+      const info = e.target.closest('[data-bauplan]');
+      if (info) { zeigeBauplan(info.dataset.bauplan); return; }
       if (Date.now() < klickSperreBis) return;
       const knopf = e.target.closest('[data-gegenstand]');
       if (!knopf) return;
