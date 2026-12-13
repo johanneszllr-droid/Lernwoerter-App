@@ -6195,7 +6195,10 @@ function revealWord() {
 
   // F-40: Gegenstände verteilen sich gleichmäßig über die Sterne eines Rangsprungs. Hat ein Rang K Gegenstände
   // (grundstoffeJeRang) und liegen S Sterne zwischen dem Rang davor und diesem, kommt alle S/K Sterne ein
-  // Gegenstand dazu: in zufälliger Reihenfolge, nie doppelt. Alte Sterne zählen mit. Gibt true zurück, wenn etwas neu ist.
+  // Gegenstand dazu: nie doppelt, in der Reihenfolge, in der sie zum Bauen gebraucht werden (Board-Reihenfolge
+  // GEGENSTAND_DATEN.namen, z. B. erst Stoff und Schnur fürs Piratenhemd). Alte Sterne zählen mit.
+  // Gibt true zurück, wenn etwas neu ist.
+  const rangInBoard = name => { const i = GEGENSTAND_DATEN.namen.indexOf(name); return i < 0 ? Infinity : i; };
   function gegenstandeVerteilen() {
     if (serverMode) return false;
     const punkte = StorageModule.getProfilDaten('hoechststand') || 0;
@@ -6211,8 +6214,8 @@ function revealWord() {
       const faellig = Math.min(pool.length, Math.max(0, Math.floor((punkte - start) * pool.length / span)));
       let vorhanden = pool.filter(n => besitz.has(n)).length;
       while (vorhanden < faellig) {
-        const frei = pool.filter(n => !besitz.has(n));
-        const name = frei[Math.floor(Math.random() * frei.length)];
+        // nach Bedarf statt zufällig: der erste fehlende Grundstoff in Board-Reihenfolge (die folgt den Bauplänen)
+        const name = pool.filter(n => !besitz.has(n)).sort((a, b) => rangInBoard(a) - rangInBoard(b))[0];
         besitz.add(name);
         neu.push({ name, quelle: 'gefunden', datum: heute });
         vorhanden++;
