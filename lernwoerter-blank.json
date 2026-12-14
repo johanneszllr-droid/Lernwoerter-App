@@ -20683,5 +20683,25 @@
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
+  },
+  {
+    "id": 1795460511627,
+    "stammdaten": {
+      "wort": "der Papagei",
+      "beispielsatz": "Momo staunt, denn auf seiner Schulter landet ein bunter Papagei.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Papageien",
+      "emoji": "🦜",
+      "strategie": [
+        "Schwingen: Pa-pa-gei"
+      ],
+      "tags": [
+        "Tiere"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
   }
 ]
