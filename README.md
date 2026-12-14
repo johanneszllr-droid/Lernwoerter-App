@@ -9,29 +9,42 @@ Die App ist ein kostenloses, nicht kommerzielles Lernprojekt für private und sc
 1. [Schnellstart für Eltern](#schnellstart-für-eltern)
 2. [So läuft eine Lerneinheit ab](#so-läuft-eine-lerneinheit-ab)
 3. [Wörter verwalten](#wörter-verwalten)
-4. [Einstellungen](#einstellungen)
-5. [Lernstand sichern – wichtig!](#lernstand-sichern--wichtig)
-6. [Für Interessierte: Die Lernsystematik](#für-interessierte-die-lernsystematik)
-7. [Symbolverzeichnis](#symbolverzeichnis)
-8. [Technische Hinweise](#technische-hinweise)
-9. [Rechtlicher Hinweis](#rechtlicher-hinweis)
+4. [Profile: mehrere Kinder](#profile-mehrere-kinder)
+5. [Einstellungen](#einstellungen)
+6. [Lernstand sichern – wichtig!](#lernstand-sichern--wichtig)
+7. [Für Interessierte: Die Lernsystematik](#für-interessierte-die-lernsystematik)
+8. [Symbolverzeichnis](#symbolverzeichnis)
+9. [Technische Hinweise](#technische-hinweise)
+10. [Rechtlicher Hinweis](#rechtlicher-hinweis)
 
 ---
 
 ## Schnellstart für Eltern
 
 1. **App öffnen:** `https://johanneszllr-droid.github.io/Lernwoerter-App/Lernwoerter-app.html`
-2. **Wörterliste laden:** Menü **☰** → **⚙️ Settings** → **Web-Import: aktuellste Wörterliste vom Server abrufen** → **Importieren**.
-   Beim ersten Start enthält die App nur drei Beispielwörter.
-3. **Lernmodus wählen:** Im Bereich **🎯 Lernen** oben zwischen **✍️ Stift & Papier** und **⌨️ Digital** wählen (siehe unten).
-4. **Tagesziel festlegen** (optional): In **⚙️ Settings** unter *Tägliche Lerneinheit*, z. B. 5 oder 10 Karten pro Tag.
-5. **Auf dem Handy oder Tablet** kann die App wie eine normale App auf den Startbildschirm gelegt werden:
+2. **Wörterliste:** Beim ersten Start lädt die App die aktuelle Wörterliste automatisch. Neue Wörter holen Sie später über Menü **☰** → **⚙️ Settings** → **Web-Import: aktuellste Wörterliste abrufen**.
+3. **Mehrere Kinder?** Menü **☰** → **👤 Profile** → **➕ Neues Profil**. Jedes Kind hat dann seinen eigenen Lernstand (siehe [Profile](#profile-mehrere-kinder)).
+4. **Lernmodus wählen:** Im Bereich **🧭 Entdecken** oben zwischen **✍️ Stift & Papier** und **⌨️ Digital** wählen (siehe unten).
+5. **Tagesziel festlegen** (optional): In **⚙️ Settings** unter *Tägliche Lerneinheit*, z. B. 5 oder 10 Karten pro Tag.
+6. **Auf dem Handy oder Tablet** kann die App wie eine normale App auf den Startbildschirm gelegt werden:
    - iPhone/iPad: in Safari **Teilen** → **Zum Home-Bildschirm**
    - Android: im Browser-Menü **App installieren** bzw. **Zum Startbildschirm hinzufügen**
 
-> **Gut zu wissen:** Der Lernstand wird nur in dem Browser gespeichert, in dem die App benutzt wird. Lernt Ihr Kind auf mehreren Geräten, hat jedes Gerät einen eigenen Lernstand. Machen Sie regelmäßig ein Backup (siehe [Lernstand sichern](#lernstand-sichern--wichtig)).
+> **Gut zu wissen:** Der Lernstand wird nur in dem Browser gespeichert, in dem die App benutzt wird. Lernt Ihr Kind auf mehreren Geräten, hat jedes Gerät einen eigenen Lernstand. Machen Sie regelmäßig eine Sicherung (siehe [Lernstand sichern](#lernstand-sichern--wichtig)).
 
 ---
+
+## Die drei Orte für Ihr Kind
+
+Oben (auf dem Handy unten) stehen drei große Knöpfe. Mehr braucht Ihr Kind nicht:
+
+| Ort | Was dort passiert |
+| --- | --- |
+| **🧭 Entdecken** | Hier wird geübt (die Lernkarte, siehe unten). |
+| **⚓ Hafen** | Alle Aufträge (Wörter) auf einen Blick: aktive Aufträge, laufende Entdeckungen und wartende Aufträge, siehe [Hafen](#-hafen). |
+| **Schatztruhe** (Bild) | Gemeisterte Wörter und der Stand der Erfahrungspunkte, siehe [Schatztruhe](#schatztruhe). |
+
+Alles für Eltern liegt im Menü **☰** (*Hafenmeister*): Wörterbuch, Reihenfolge der Aufträge, Settings, Profile und diese Anleitung.
 
 ## So läuft eine Lerneinheit ab
 
@@ -65,7 +78,9 @@ Bei jeder neuen Karte liest die App **zuerst das Wort und danach den vollständi
    - *Doppelt, weil der Vokal kurz ist*
    - *Verlängern: die Schrän**k**e* (bei „Schrang“ statt „Schrank“)
    - *Ableiten: Hand → Hände*
-4. **Weiter** bewertet die Karte und zeigt die nächste.
+
+   Lösung und Hinweise bleiben stehen, bis Ihr Kind auf **Weiter** tippt (oder Enter drückt). So hat es Zeit, die Fehlerstellen in Ruhe anzuschauen. Danach schreibt es das Wort ein zweites Mal (**2. Versuch**). Die Karte zählt trotzdem als Fehler.
+4. Nach einer richtigen Eingabe bewertet **Weiter** die Karte und zeigt die nächste.
 
 ### Der Knopf „Tipp“
 
@@ -78,18 +93,31 @@ Bei jeder neuen Karte liest die App **zuerst das Wort und danach den vollständi
 | Filter | Was wird abgefragt? |
 | --- | --- |
 | **Alle** | Alle Wörter aus Box 1 bis 5, die gerade „fällig“ sind (normales Lernen). |
-| **🔥 Intensiv** | Nur die als Intensiv markierten Wörter – unabhängig davon, ob sie fällig sind. Die Box ändert sich dabei nicht. |
-| **Schatztruhe** | Bereits gemeisterte Wörter, zum gelegentlichen Auffrischen. |
+| **🎯 Intensiv** | Nur die als Intensiv markierten Wörter – unabhängig davon, ob sie fällig sind. Die Box ändert sich dabei nicht. Gedacht zur Vorbereitung auf einen Test, z. B. die Lernwörter der Woche vor dem Diktat. |
 
 Steht auf der Karte *„Alles gelernt (keine fällig)“*, hat Ihr Kind für heute alle fälligen Wörter geschafft.
 
 ### Das Tagesziel
 
 - Jede beantwortete Karte zählt – egal ob richtig oder falsch.
-- Ist das Tagesziel erreicht, erscheint eine **Erfolgsmeldung mit Ballons und Konfetti**. Die App liest dann nichts mehr vor und wartet, bis Ihr Kind sich entscheidet:
-  - **Weiterlernen** – die Meldung verschwindet und die nächste Karte wird vorgelesen.
-  - **Für heute fertig** – die App verabschiedet sich mit „Bis morgen!“. Über **Doch weiterlernen** geht es trotzdem weiter.
+- Ist das Tagesziel erreicht, erscheint eine **Erfolgsmeldung mit Ballons und Konfetti**. Die App liest dann nichts mehr vor. Ihr Kind klickt sich mit **Weiter** durch bis zu vier Schritte:
+  1. **Geschafft!** – mit Streak und dem Ergebnis des Tages.
+  2. **Deine Belohnung** – neuer Stand der Erfahrungspunkte (⭐), verdiente Dublonen und ggf. Rang-Aufstieg.
+  3. **Neu entdeckt** – eine kleine Karte mit den Wörtern, die seit der letzten Meldung neu in Box 1 gekommen sind. Ohne neue Wörter entfällt dieser Schritt.
+  4. **Wie geht es weiter?**
+     - **Weiterlernen** – die Meldung verschwindet und die nächste Karte wird vorgelesen.
+     - **Beenden** – die Meldung schließt sich, ohne dass etwas vorgelesen wird, und die App wechselt in den **Hafen**.
+- **Spätestens alle 10 Karten** kommt eine Erfolgsmeldung: Ist das Tagesziel noch nicht erreicht, eine **Zwischenbilanz** („Stark, weiter so! 💪 Schon 10 Karten geschafft. Noch 20 bis zu deinem Tagesziel.“), danach alle 10 Karten ein Lob fürs Weiterlernen („Wow, bist du fleißig! 🌟“). Gezählt wird ab der letzten Erfolgsmeldung. Beispiel Tagesziel 30: Meldungen nach 10, 20, 30 (Tagesziel), 40 … Karten; Tagesziel 5: nach 5 (Tagesziel), 15, 25 … Diese Meldungen bestehen aus einem einzigen Fenster; **Beenden** führt auch hier in den Hafen.
 - Am nächsten Tag beginnt der Zähler wieder bei null. Den Stand („Heute: 3 von 5“) sehen Sie in **⚙️ Settings**.
+
+### Der Streak 🔥 (Tage am Stück)
+
+- Ein Tag zählt für den Streak, sobald **mindestens eine Karte** beantwortet wurde. Oben in der Kopfzeile steht z. B. **🔥 5**. Ist heute noch nicht geübt, ist die Anzeige blass – der Streak reißt aber erst, wenn der Tag vorbei ist.
+- **Joker 🃏:** Pro Kalenderwoche (Montag bis Sonntag) rettet ein verpasster Tag den Streak automatisch, z. B. bei Krankheit. Der Joker-Tag selbst zählt nicht mit. Reißt der Streak trotzdem (zweiter verpasster Tag), gilt der Joker als nicht verbraucht.
+- **Neuer Rekord 🏆:** Übertrifft die laufende Serie die bisher längste (frühere) Serie, erscheint einmal die Meldung „Neuer Rekord! 🏆 8 Tage am Stück geübt“ – ab 3 Tagen. An den Folgetagen wächst nur still die Zahl.
+- **Willkommen zurück 🎉:** Nach einer Pause von mindestens 2 Tagen begrüßt die App Ihr Kind bei der ersten Karte mit „Schön, dass du wieder da bist! 🎉 Heute beginnt dein neuer Streak.“ – ohne Hinweis auf den verlorenen Streak.
+- Fällt eine Streak-Meldung mit dem Tagesziel zusammen, steht sie als Zusatzzeile in der „Geschafft!“-Meldung.
+- Streak, Rekord und Joker-Stand stehen in **⚙️ Settings** unter *Tägliche Lerneinheit*. Jedes Profil hat seinen eigenen Streak. Berechnet wird er aus dem Tagesprotokoll; es wird nichts zusätzlich gespeichert. Übungstage vor Einführung der Profile kennt die App nicht.
 
 ---
 
@@ -103,18 +131,119 @@ Hier sehen Sie alle Wörter, alphabetisch oder nach Box sortiert, mit Suchfeld.
 | --- | --- |
 | **＋ Hinzufügen** | Neues Wort anlegen. Es landet zuerst im **Wörterspeicher** (siehe unten) und rückt von dort in die Lernboxen nach. Für viele Wörter schlägt die App automatisch ein Emoji vor. |
 | **Edit** | Wort und Emoji ändern. Über **＋ Mehr** lassen sich Artikel, Wortart, Plural, **Beispielsatz** und **Rechtschreib-Strategie** eintragen (eine pro Zeile, z. B. „Verlängern: die Hunde“). Mit **Speichern** übernehmen. |
-| **🔥** | Wort für das Intensivtraining markieren bzw. die Markierung entfernen. |
+| **🎯** | Wort für das Intensivtraining markieren bzw. die Markierung entfernen. |
 | **📥** | Ein Wort aus Box 1 zurück in den Wörterspeicher schieben (z. B. wenn gerade zu viele neue Wörter geübt werden). |
 | **↑1** | Ein Wort aus dem Wörterspeicher an die erste Stelle setzen – es kommt dann als nächstes dran. |
 | **Löschen** | Wort nach Rückfrage entfernen. |
 
 **Tipp für gute Beispielsätze:** Das Lernwort sollte genau in der eingetragenen Form oder im Plural im Satz vorkommen. Nur dann kann die App es im Satz ausblenden. Sonst erscheint *„Dieser Satz wird ausgeblendet …“*.
 
-### 📦 Wörterspeicher
+### ⚓ Hafen
 
-Der Wörterspeicher ist die **Warteschlange** für neue Wörter. Damit Ihr Kind nicht mit zu vielen neuen Wörtern gleichzeitig überfordert wird, sind höchstens **15 Wörter in Box 1** aktiv. Sobald dort Platz frei wird, rückt automatisch das oberste Wort aus dem Wörterspeicher nach.
+Im Hafen sieht Ihr Kind seine Expeditionen und alle seine Wörter als **Aufträge**:
 
-Mit **↑**, **↓** und **↑1** legen Sie fest, in welcher Reihenfolge die Wörter nachrücken – praktisch, wenn z. B. die Wörter der aktuellen Schulwoche zuerst drankommen sollen.
+| Bereich | Box | Bedeutung |
+| --- | --- | --- |
+| **🏝️ Expeditionen** | – | Pro entdeckter Insel (Thema) ein Rechteck, siehe unten. Ohne entdeckte Insel fehlt dieser Bereich. |
+| **📜 Neue Aufträge** | Box 1 | Wörter, die gerade geübt werden (aus dem Hafen höchstens 10). |
+
+**🗺️ Schatzkarte öffnen:** Zeigt eine Karte mit dem Hafen und allen Inseln. Entdeckt ist eine Insel, sobald Ihr Kind die Seekarte dazu gekauft, dort eine Expedition begonnen oder eine Münze erobert hat; sie leuchtet dann in der Farbe der besten Münze. Alle anderen liegen ohne Namen im Nebel. Die Karte ist nur zum Anschauen.
+
+**🏴‍☠️ Der Pirat:** Die nächste Insel wählt die App selbst: Es ist die erste noch verborgene Insel auf der Schatzkarte, die genug Wörter hat. Sie können in **⚙️ Settings** nur den Preis festlegen (voreingestellt: 30 Dublonen). Sobald genug Dublonen im Beutel sind, taucht im Hafen und in der Schatztruhe unten eine Schriftrolle auf. Beim Antippen macht der Pirat sein Angebot und erzählt von einem angeblichen Schatz.
+
+- **Abgemacht!** – die Dublonen werden abgezogen, und auf der Schatzkarte verzieht sich der Nebel. Erst jetzt sieht Ihr Kind, welche Insel es ist. Danach ist die nächste Insel dran, ohne dass Sie etwas wählen müssen.
+- **Lieber nicht** – es kostet nichts, der Pirat kommt am nächsten Tag wieder.
+
+Ist keine verborgene Insel mit genug Wörtern mehr übrig, kommt der Pirat nicht. Inseln mit weniger als 3 Wörtern werden übersprungen, weil dort noch keine Expedition möglich ist. Der Preis gilt für das aktive Profil.
+
+**Neue Wörter** kommen paketweise aus dem Wörterspeicher, nicht nach jedem Wort. Box 1 wird jeweils bis auf 10 Wörter aufgefüllt, in Ihrer Reihenfolge, und nur zu drei Zeitpunkten: wenn das **Tagesziel erreicht** ist, **einmal am Tag** beim ersten Öffnen von „Entdecken“ und wenn Ihr Kind selbst auf **📜 Neue Aufträge holen** tippt. Diesen Knopf gibt es nur, wenn heute keine Karte mehr dran ist und im Wörterspeicher noch Wörter warten. Welche Wörter neu dazugekommen sind, erfährt Ihr Kind bei der nächsten Erfolgsmeldung auf einer kleinen Karte „🗺️ Neu entdeckt“ (beim Tagesziel als eigener Schritt, bei der Zwischenbilanz direkt in der Meldung). Bei vielen Wörtern zeigt sie die ersten 12 und „und … weitere – alle im Hafen“. Über **Expeditionen** (siehe unten) kommen außerdem Wörter einer bestimmten Insel dazu.
+
+#### 🏝️ Expeditionen (Münz-Challenges)
+
+Expeditionen gibt es nur auf **entdeckten Inseln**. Neue Inseln entdeckt Ihr Kind mit einer Seekarte vom Piraten (siehe oben).
+
+Jede Insel (Thema, z. B. Winter) hat eine **Münzleiter**, die der Reihe nach erobert wird:
+
+| Münze | Wörter | Wert |
+| --- | --- | --- |
+| Bronze | 3 | 25 Erfahrungspunkte |
+| Silber | 5 | 50 Erfahrungspunkte |
+| Gold | 5 (eher schwere) | 100 Erfahrungspunkte |
+| Diamant | 15 (davon mind. 5 sehr schwere) | 250 Erfahrungspunkte |
+| Atomic | 30 (davon mind. 10 sehr schwere) | 500 Erfahrungspunkte |
+
+- Jede Insel ist ein gleich großes **Rechteck in der Farbe der nächsten Münze**. Es ist grau; mit jedem richtig geschriebenen Wort wird mehr glänzende Münzfarbe frei, dazu steht z. B. „2 von 5 Wörtern · 40 %“. Ist heute kein Wort der Expedition mehr dran, steht dort, wann es weitergeht (z. B. „weiter morgen“). Hat eine Insel zu wenige passende Wörter, ist das Rechteck gestrichelt und zeigt, was fehlt.
+- **Antippen** startet die Expedition nach einer kurzen Rückfrage und wechselt zu **Entdecken im Expeditions-Look** (Münzfarbe, Münzsymbol, Knopf *Beenden*). Mehrere Inseln dürfen gleichzeitig laufen.
+- Beim Start werden zuerst Wörter ausgelost, die heute dran sind. Abgefragt werden nur Wörter, die nach dem Leitner-System dran sind; ein heute falsch oder mit Tipp geschriebenes Wort kommt erst morgen wieder. Ein richtig geschriebenes Wort kommt in der Expedition nie wieder; ein falsches kommt später nochmal. Sind alle Wörter einmal richtig (ohne Tipp), gibt es die Münze – sie liegt dann in der Schatztruhe und bleibt für immer.
+- Wörter aus dem Wörterspeicher dürfen dabei sein: richtig → direkt Box 2. Wörter aus der Schatztruhe werden nur genommen, wenn sonst Wörter fehlen, und zählen sofort als geschafft.
+- Welche Wörter „schwer“ sind, berechnet die App aus den Rechtschreib-Stolpersteinen (Feld `schwierigkeit` in der Wortliste, D1–D4). Ihr Kind sieht diese Einstufung nicht; sie dient nur der Wortauswahl der Expeditionen.
+
+### 📋 Reihenfolge der Aufträge (Wörterspeicher)
+
+Der Wörterspeicher ist die **Warteschlange** für neue Wörter. Damit Ihr Kind nicht mit zu vielen neuen Wörtern gleichzeitig überfordert wird, holt die App höchstens **10 Wörter in Box 1**. Fällt ein Wort nach einem Fehler zurück, darf Box 1 auch einmal mehr als 10 Wörter haben; nachgeholt wird dann erst wieder, wenn weniger als 10 darin liegen.
+
+Unter **☰** → **📋 Reihenfolge der Aufträge** legen Sie mit **↑**, **↓** und **↑1** fest, welche Wörter zuerst nachrücken – praktisch, wenn z. B. die Wörter der aktuellen Schulwoche zuerst drankommen sollen. Jedes Profil hat seine eigene Reihenfolge.
+
+### Schatztruhe
+
+Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch sortiert.
+
+**Rang:** Ganz oben steht der Rang Ihres Kindes mit einem Balken bis zum nächsten Rang. Er richtet sich nach dem **höchsten je erreichten Gesamtwert** (Erfahrungspunkte aus Wörtern + Münzen) und **sinkt nie**, auch wenn Wörter zurückfallen. Beim Aufstieg gibt es eine Meldung.
+
+Für den Aufstieg braucht Ihr Kind außer den Erfahrungspunkten auch die **Gegenstände**, die der nächste Rang verlangt (z. B. Piratenhemd und Stiefel für den Schiffsjungen). Sie stehen unter dem Balken. Ein Gegenstand zählt, sobald sein Wort einmal richtig geschrieben wurde (ab Box 2). Reichen die Punkte, fehlen aber Gegenstände, steht dort „Bereit zum Aufstieg!“; der Aufstieg kommt, sobald der letzte Gegenstand da ist.
+
+**Gegenstände finden:** Auf dem Weg zum nächsten Rang verteilen sich die Grundstoffe dieses Rangs gleichmäßig über die Erfahrungspunkte. Beispiel: Liegen 100 Punkte zwischen zwei Rängen und gibt es 5 Grundstoffe, kommt alle 20 Punkte einer dazu, in zufälliger Reihenfolge. Er landet als neuer Auftrag in Box 1. Aus den Grundstoffen baut Ihr Kind in der Werkstatt weitere Gegenstände.
+
+**Werkstatt:** Gegenstände werden in die Werkstatt gezogen oder dort angetippt. Passen sie zusammen, kann Ihr Kind etwas Neues bauen. Gegenstände mit ❓ liegen in Box 1: Das Kind lernt ihr Wort beim Entdecken, danach gehört der Gegenstand ihm (ab Box 2, ✅ *hast du*). Im Rang-Panel zeigt jeder verlangte Gegenstand seinen Status: ✅ *hast du*, ❓ *Wort lernen*, *noch bauen* oder *noch finden*.
+
+**Nachlieferung:** Hat Ihr Kind einen Rang schon erreicht, bevor es Gegenstände gab, bekommt es einmalig alle Grundstoffe bis zu diesem Rang. Sie kommen als ❓ in Box 1. Der Rang bleibt dabei unverändert.
+
+| Rang | ab Erfahrungspunkten |
+| --- | --- |
+| 🏴 blinder Passagier | 0 |
+| 🧒 Schiffsjunge | 100 |
+| ⚓ Matrose | 300 |
+| 🍲 Smutje | 700 |
+| 🗺️ Navigator | 1.500 |
+| 🧭 Steuermann | 3.000 |
+| 🛳️ Kapitän | 6.000 |
+| 👑 Admiral | 12.000 |
+
+**Schätze:** Die eroberten Münzen erscheinen als gezeichnete Münzen mit dem Bild der Insel.
+
+**Erfahrungspunkte (⭐):** In der App stehen sie als Stern, z. B. „10 / 100 ⭐“. Der Balken beim Rang zeigt den höchsten je erreichten Stand. Wie sich die Punkte aktuell zusammensetzen, zeigt darunter ein Klick auf *So wird gerechnet*. Jedes Wort ist je nach Box so viele Erfahrungspunkte wert:
+
+| Box 1 | Box 2 | Box 3 | Box 4 | Box 5 | Schatztruhe |
+|---|---|---|---|---|---|
+| 0 | 2 | 7 | 15 | 25 | 50 |
+
+Beispiel: 10 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 0 + 10 + 300 = 310 Erfahrungspunkte. Wörter im Wörterspeicher und in Box 1 bringen noch nichts: Punkte gibt es erst, wenn ein Wort einmal richtig geschrieben wurde und in Box 2 aufsteigt. Der Stand wird jedes Mal aus den aktuellen Boxen berechnet: Steigt ein Wort auf, ist es mehr wert; fällt es nach einem Fehler zurück, sinkt der Stand wieder. Die Schwierigkeit eines Worts spielt für die Erfahrungspunkte keine Rolle. Jedes Profil hat seinen eigenen Stand der Erfahrungspunkte.
+
+**Geldbeutel:** Unter dem Rang liegt der Beutel mit den **Dublonen**. Das ist Geld zum Ausgeben und zählt nicht für den Rang. Dublonen gibt es fürs Dranbleiben, nicht für die Menge:
+
+| Wofür | Dublonen |
+|---|---|
+| Tagesziel erreicht (höchstens einmal am Tag) | 10 |
+| je 7 Tage am Stück geübt (Streak) | 20 |
+| Aufstieg in einen neuen Rang (einmalig je Rang) | 25 |
+
+Fehler kosten keine Dublonen. Ausgeben kann Ihr Kind sie beim Piraten, siehe [Hafen](#-hafen). Den Streak-Bonus gab es früher in Erfahrungspunkten; bereits verdiente bleiben erhalten.
+
+Bei jeder **Erfolgsmeldung** (Tagesziel, Zwischenbilanz, Streak) sieht Ihr Kind, wie sich der Stand seit der letzten Erfolgsmeldung verändert hat – bei der ersten Meldung des Tages seit Tagesbeginn: „+32 ⭐! Jetzt hast du 117 ⭐.“ Sind Wörter zurückgefallen, steht dort freundlich „6 ⭐ weniger (jetzt 111 ⭐). Übe die Wörter weiter, dann kommen sie zurück!“
+
+---
+
+## Profile: mehrere Kinder
+
+Lernen mehrere Kinder am selben Gerät, bekommt jedes ein eigenes **Profil** mit Namen und Bild (z. B. 🦊 Lena, 🐻 Max). Ein Passwort gibt es nicht.
+
+- **Eigener Lernstand pro Profil:** Boxen, Wörterspeicher-Reihenfolge, Fehlerzähler, Intensiv-Markierungen, Tagesziel, Ton und das Tagesprotokoll gehören zum Profil. Profile sehen sich gegenseitig nicht und werden nie miteinander verglichen.
+- **Eine Wortliste für alle:** Ein neues Wort erscheint in allen Profilen im Wörterspeicher. Ändern Sie ein Wort (z. B. den Beispielsatz), gilt das für alle.
+- **Profil wählen:** Gibt es mehr als ein Profil, fragt die App beim Start *„Wer lernt heute?“*. Das aktive Profil steht oben in der Kopfzeile; ein Tipp darauf öffnet die Profilverwaltung.
+- **Verwalten:** Menü **☰** → **👤 Profile**: wechseln, **➕ Neues Profil**, **✏️** umbenennen (Name und Bild), **🗑️** löschen (mit Rückfrage; das letzte Profil bleibt immer erhalten).
+- Beim ersten Start nach dem Update wird der bisherige Lernstand automatisch zu **„Profil 1“** – nichts geht verloren.
+
+Profile gibt es im Lokal-Modus und im Server-Modus, sofern der Server Profile unterstützt (Speicherung über `/api/kv`). Ältere Server-Fassungen kennen keine Profile; dort teilen sich alle Geräte einen gemeinsamen Lernstand.
 
 ---
 
@@ -126,17 +255,19 @@ Unter **☰** → **⚙️ Settings**:
 | --- | --- |
 | **Ton an/aus** | Schaltet die Erfolgs- und Fehlertöne ein oder aus. Das Vorlesen ist davon nicht betroffen. |
 | **Tägliche Lerneinheit** | Anzahl der Karten pro Tag (Standard: 5). |
-| **JSON herunterladen** | Backup des gesamten Wörterbuchs mit Lernstand (siehe unten). |
-| **Lokale JSON-Datei importieren** | Ein Backup oder eine eigene Wortliste laden. |
-| **Web-Import** | Die aktuelle Start-Wörterliste laden. |
-| **Lernstände zurücksetzen** | Alle Wörter fangen wieder von vorn an (die ersten 15 in Box 1, der Rest im Wörterspeicher). Die Wörter selbst und die Intensiv-Markierungen bleiben erhalten. |
-| **Lokales Wörterbuch leeren** | Löscht alle Wörter in diesem Browser. Kann nicht rückgängig gemacht werden! |
+| **Nach einem Fehler** | **Zurück in Box 1** (Standard) oder **Eine Box zurück**. Gilt je Profil, siehe „Die Regeln“ unten. |
+| **📚 Wortliste** | **herunterladen**, **aus Datei importieren** oder per **Web-Import** die aktuelle Start-Wörterliste holen. Enthält nur die Wörter (mit Bild, Beispielsatz, Lernregel), keinen Lernstand. |
+| **📈 Lernstand** | Lernstand des **aktiven Profils** herunterladen oder importieren (ersetzt dessen bisherigen Lernstand, andere Profile bleiben unverändert). |
+| **🛟 Komplettsicherung** | Wortliste und **alle** Profile in einer Datei herunterladen bzw. wiederherstellen (siehe unten). |
+| **Lernstände zurücksetzen** | Alle Wörter des aktiven Profils fangen wieder von vorn an (die ersten 10 in Box 1, der Rest im Wörterspeicher). Die Wörter selbst und die Intensiv-Markierungen bleiben erhalten. |
+| **Lokales Wörterbuch leeren** | Leert die Wortliste in diesem Browser für alle Profile. Die Lernstände bleiben gespeichert und sind wieder da, wenn die Wörter erneut importiert werden. |
 
-Beim **Import** fragt die App nach:
+Beim **Import einer Wortliste** (Datei oder Web-Import) vergleicht die App die Datei mit der vorhandenen Liste:
 
-- **Hinzufügen / Aktualisieren:** Neue Wörter werden ergänzt, vorhandene Wörter behalten ihren Lernstand (außer die Datei bringt einen mit und *Lernfortschritt übernehmen* ist angehakt).
-- **Komplett ersetzen:** Das bisherige Wörterbuch wird vollständig durch die Datei ersetzt.
-- **Lernfortschritt übernehmen:** Angehakt = Boxen und Markierungen aus der Datei werden übernommen (z. B. beim Wiederherstellen eines Backups). Nicht angehakt = alle importierten Wörter starten im Wörterspeicher.
+- **Neue Wörter** werden ergänzt und landen in allen Profilen im Wörterspeicher.
+- **Gleiche Wörter** (gleiche ID oder gleiches Wort ohne Artikel) werden nie doppelt angelegt.
+- Haben gleiche Wörter **unterschiedliche Stammdaten** (z. B. ein anderes Bild oder einen anderen Beispielsatz), fragt die App einmal gesammelt: *„8 gleiche Wörter mit unterschiedlichen Stammdaten gefunden (Bild, Beispielsatz, Lernregel). Sollen diese aus der Datei übernommen werden?“* Unter **Welche Wörter?** sehen Sie die Liste. **Ja** übernimmt die Daten aus der Datei, **Nein** ergänzt nur die neuen Wörter. Die Lernstände bleiben in beiden Fällen unberührt.
+- Eine **Datei im alten Format** (frühere Backups mit Boxen) lässt sich weiter importieren. Mit dem Haken *Lernstand aus der Datei übernehmen* kommen ihre Boxen ins aktive Profil.
 
 ---
 
@@ -148,9 +279,13 @@ Der Lernstand wird **im Browser des Geräts** gespeichert. Er geht verloren, wen
 - ein anderer Browser oder ein anderes Gerät benutzt wird,
 - das Gerät zurückgesetzt wird.
 
-**Darum:** Machen Sie regelmäßig – z. B. einmal pro Woche – ein Backup: **⚙️ Settings** → **JSON herunterladen**. Die Datei heißt `Lernwoerter-Export-JJJJ-MM-TT.json`.
+**Darum:** Machen Sie regelmäßig – z. B. einmal pro Woche – eine Sicherung: **⚙️ Settings** → **🛟 Komplettsicherung** → **Sicherung herunterladen**. Die Datei heißt `Lernwoerter-Sicherung-JJJJ-MM-TT.json` und enthält die Wortliste und alle Profile.
 
-**Wiederherstellen oder auf ein anderes Gerät übertragen:** Datei auf das Gerät kopieren → **⚙️ Settings** → **Lokale JSON-Datei importieren** → *Komplett ersetzen* und *Lernfortschritt übernehmen* wählen → **Importieren**.
+**Wiederherstellen oder auf ein anderes Gerät übertragen:** Datei auf das Gerät kopieren → **⚙️ Settings** → **Sicherung wiederherstellen**. Achtung: Wortliste und alle Profile auf diesem Gerät werden durch die Sicherung ersetzt. Der vorherige Stand wird zur Sicherheit im Browser aufbewahrt.
+
+**Nur ein Kind übertragen:** Im Profil des Kindes **Lernstand herunterladen**, auf dem anderen Gerät das passende Profil wählen und **Lernstand importieren**.
+
+Beim Start bittet die App den Browser außerdem, ihre Daten dauerhaft aufzubewahren (`navigator.storage.persist()`). Ob der Browser das zusagt, entscheidet er selbst – eine Sicherung ersetzt das nicht.
 
 Kann die App den Lernstand einmal nicht speichern (z. B. weil der Browser-Speicher voll ist), erscheint eine Warnung und der Hinweis **💾 Lernstand** unter der Karte wird **rot**. Erstellen Sie dann sofort ein Backup.
 
@@ -165,25 +300,27 @@ Die App arbeitet wie ein Karteikasten mit mehreren Fächern („Boxen“). Jedes
 | Box | Bedeutung | Wann wird wieder abgefragt? |
 | --- | --- | --- |
 | **Wörterspeicher (Box 0)** | Warteschlange für neue Wörter | noch gar nicht |
-| **Box 1** | Neue oder noch unsichere Wörter (max. 15 aus dem Wörterspeicher) | sofort, immer wieder |
+| **Box 1** | Neue oder noch unsichere Wörter (aus dem Hafen max. 10; Nachschub paketweise beim Tagesziel, einmal am Tag oder per „Neue Aufträge holen“) | sofort, immer wieder |
 | **Box 2** | Einmal richtig geschrieben | nach 2 Tagen |
 | **Box 3** | Zweimal richtig | nach 7 Tagen |
 | **Box 4** | Dreimal richtig | nach 14 Tagen |
 | **Box 5** | Viermal richtig | nach 30 Tagen |
-| **Schatztruhe (Box 6)** | Gemeistert | nur noch im Filter *Schatztruhe* |
+| **Schatztruhe (Box 6)** | Gemeistert | nicht mehr (außer als Intensiv markiert oder zum Auffüllen einer Expedition) |
+
+Gezählt werden **Kalendertage**, nicht Stunden: Wurde ein Wort am Montagabend richtig geschrieben (Box 2), ist es ab Mittwoch früh wieder dran.
 
 **Die Regeln:**
 
 - **Richtig geschrieben** → das Wort rückt eine Box weiter (aus Box 5 in die Schatztruhe).
-- **Falsch geschrieben** → das Wort fällt **zurück in Box 1**, egal aus welcher Box. So wird es wieder häufig geübt.
+- **Falsch geschrieben** → das Wort fällt **zurück in Box 1**, egal aus welcher Box. So wird es wieder häufig geübt. In **⚙️ Settings** können Sie unter *Nach einem Fehler* stattdessen **Eine Box zurück** wählen: Dann fällt ein Wort z. B. aus Box 4 nur in Box 3 und aus der Schatztruhe in Box 5. Das ist weniger frustrierend, das Wort kommt aber seltener dran als in Box 1.
 - **Mit Tipp richtig** → das Wort bleibt in seiner Box.
-- **Im Intensiv-Filter** → die Box ändert sich nicht, egal ob richtig oder falsch.
+- **Im Intensiv-Filter** → die Box ändert sich nicht, egal ob richtig oder falsch. Deshalb gibt es dort keine Sterne. Die Erfolgsmeldung zählt im Intensiv-Training neu und zeigt die Dublonen, die seit Beginn des Trainings dazugekommen sind (z. B. fürs Tagesziel, denn Intensiv-Karten zählen dafür mit). Sterne aus dem normalen Üben davor erscheinen in der nächsten normalen Erfolgsmeldung.
 
 Der Grundgedanke: Wörter, die Ihr Kind sicher kann, kommen in immer größeren Abständen dran – gerade so, dass sie nicht vergessen werden. Unsichere Wörter werden dagegen oft geübt. Ein Wort, das nach Wochen noch sitzt, ist im Langzeitgedächtnis angekommen.
 
 ### Welches Wort kommt als nächstes?
 
-Im Filter *Alle* wählt die App zufällig aus den fälligen Wörtern aus. Wörter aus niedrigen Boxen kommen dabei häufiger dran: Ein Wort aus Box 1 wird fünfmal so oft gezogen wie eines aus Box 5.
+Im Filter *Alle* wählt die App rein zufällig aus allen Wörtern aus Box 1 bis 5, die heute dran sind. Jedes fällige Wort hat dieselbe Chance; wann ein Wort wieder dran ist, regeln allein die Abstände der Boxen.
 
 Im Intensiv-Filter kommt in einer Runde jedes markierte Wort möglichst einmal dran, ohne dass dasselbe Wort zweimal direkt hintereinander erscheint.
 
@@ -202,7 +339,7 @@ Die Hinweise orientieren sich an bekannten Rechtschreibstrategien aus der Grunds
 | **Verlängern** (b/p, d/t, g/k am Wortende) | Hund → die Hun**d**e, Schrank → die Schrän**k**e | *Verlängern: …* |
 | **Ableiten** (ä/e) | Hände ← Hand | *Ableiten: …* |
 
-Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort bei **Wiktionary** (de.wiktionary.org) nach. Dabei wird nur das Lernwort übertragen, keine persönlichen Daten. Ohne Internetverbindung erscheint ein allgemeiner Hinweis.
+Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort bei **Wiktionary** (de.wiktionary.org) nach. Dabei wird das Lernwort übertragen, kein Name und kein Lernstand. Wie bei jedem Seitenaufruf erhält Wikimedia (der Betreiber von Wiktionary) dabei aber technisch die IP-Adresse des Geräts. Bereits nachgeschlagene Wörter speichert die App zwischen und fragt sie nicht erneut ab. Ohne Internetverbindung erscheint ein allgemeiner Hinweis.
 
 ---
 
@@ -210,23 +347,30 @@ Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort
 
 | Symbol | Bedeutung |
 | --- | --- |
-| **☰ / ×** | Menü öffnen / schließen |
-| **🎯** | Lernen |
-| **📖** | Wörterbuch |
-| **📦** | Wörterspeicher |
+| **☰ / ×** | Menü für Eltern (Hafenmeister) öffnen / schließen |
+| **🧭** | Entdecken (üben) bzw. aktive Aufträge im Hafen |
+| **⚓** | Hafen |
+| **🏝️** | Insel (Thema) im Hafen |
+| **📖** | Wörterbuch (im Menü ☰) |
+| **📋** | Reihenfolge der Aufträge (im Menü ☰) |
+| **Truhe** (Bild) | Schatztruhe (sicher gekonnte Wörter, Stand der Erfahrungspunkte) |
+| **👤** | Profile verwalten (im Menü ☰) |
 | **⚙️** | Settings |
 | **📘** | Diese Anleitung öffnen (im Menü ☰) |
 | **✍️ / ⌨️** | Modus Stift & Papier / Digital |
-| **☆ / ⭐** | Wort ist nicht / ist für Intensivtraining markiert |
-| **🔥** | Intensiv-Markierung bzw. Intensiv-Filter |
+| **🔥** | Streak (Tage am Stück) |
+| **🎯** | Intensiv-Markierung bzw. Intensiv-Filter |
 | **🔊** | Beispielsatz kann angetippt und vorgelesen werden |
 | **↑ / ↓ / ↑1** | Wort im Wörterspeicher nach oben / unten / an die erste Stelle |
 | **📥** | Wort in den Wörterspeicher verschieben |
-| **📤** | Backup herunterladen |
+| **📚 / 📈 / 🛟** | Wortliste / Lernstand / Komplettsicherung (in den Settings) |
 | **💾** | Hinweis zum Lernstand (rot = Speichern fehlgeschlagen) |
 | **🟢 / 🟡** | Server-Modus / Lokal-Modus (Speicherung im Browser) |
 | **✅ / ❌** | Richtige / falsche Antwort |
 | **📝** | Kein passendes Emoji für dieses Wort gefunden |
+| **❓** | Gegenstand, dessen Wort noch gelernt werden muss (liegt in Box 1) |
+| **✅ hast du** | Gegenstand, den Ihr Kind schon besitzt |
+| **🟠** | Server gerade nicht erreichbar |
 
 ---
 
@@ -236,42 +380,72 @@ Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort
 
 ### Speicherung: Server- und Lokal-Modus
 
-Beim Start ruft die App `GET /api/words` auf.
+Beim Start prüft die App zuerst, ob ein Server über `GET /api/kv` antwortet. Falls nicht, nutzt sie die ältere Schnittstelle `GET /api/words`. Gibt es keinen Server, arbeitet sie im Lokal-Modus.
 
-- **Server-Modus (🟢):** Ist der Endpunkt erreichbar (z. B. eigener Server auf einem Raspberry Pi), werden Wörter und Lernstände per `POST /api/words` zentral gespeichert und gelten für alle Geräte, die diesen Server nutzen.
-- **Lokal-Modus (🟡):** Ohne Server speichert die App im `localStorage` des Browsers unter dem Schlüssel `leitner_words`. Das ist der Normalfall bei GitHub Pages.
+- **Server-Modus (🟢):** Ist ein Server erreichbar (z. B. eigener Server auf einem Raspberry Pi), speichert die App Wortliste, Profile und Lernstände zentral. Sie liegen dann unter den Schlüsseln `lw_…` über `/api/kv/<Schlüssel>` auf dem Server und gelten für alle Geräte. Ältere Server, die nur `/api/words` kennen, speichern weiterhin **eine** Liste im alten Format (`id`, `stammdaten`, `userdaten`) per `POST /api/words`; dort gibt es keine Profile.
+- **Lokal-Modus (🟡):** Ohne Server speichert die App im `localStorage` des Browsers – das ist der Normalfall bei GitHub Pages.
 
-Tagesziel, Ton-Einstellung und Wiktionary-Zwischenspeicher liegen immer im `localStorage` des Browsers. Der Wiktionary-Zwischenspeicher enthält nur die benötigten Zeilen (Grundform, Plural), damit der Browser-Speicher nicht vollläuft.
+Alle Zugriffe auf den Browser-Speicher laufen über das `StorageModule` (Objekt `kv`), damit sich der Speicher später austauschen lässt (z. B. IndexedDB). Schlüssel (im Lokal-Modus im Browser, im Server-Modus auf dem Server, mit gleichen Namen):
 
-### Datenformat (Backup / Import)
+| Schlüssel | Inhalt |
+| --- | --- |
+| `lw_wortliste` | `{ woerter: [{ id, stammdaten }] }` – die Wortliste für alle Profile |
+| `lw_profile` | `{ aktiv, profile: [{ id, name, avatar }] }` – Profilliste und aktives Profil |
+| `lw_profil_<id>` | Daten eines Profils (siehe unten) |
+| `lw_vor_wiederherstellung` | Stand vor dem letzten Wiederherstellen einer Komplettsicherung |
+| `wikt_v3_…` | Zwischenspeicher für Wiktionary (nur die benötigten Zeilen) |
+| `leitner_words`, `leitner_daily_learning`, `leitner_sound_enabled` | Daten der alten Fassung. Sie werden nur noch gelesen (Migration) und **nie gelöscht** – sie bleiben als Sicherung erhalten. |
 
-Die Datei ist ein JSON-Array (alternativ ein Objekt mit `words`-Array). Ein Eintrag:
+Jeder Datensatz enthält `schemaVersion` (derzeit `1`). Ein Profil-Datensatz:
 
 ```json
 {
-  "id": 1794588630940,
-  "stammdaten": {
-    "wort": "der Schrank",
-    "artikel": "der",
-    "wortart": "Substantiv",
-    "plural": "Schränke",
-    "emoji": "🗄️",
-    "beispielsatz": "Die Jacke hängt im Schrank.",
-    "strategie": ["Verlängern: die Schränke"]
-  },
-  "userdaten": {
-    "box": 1,
-    "letztePruefung": null,
-    "fehlerZaehler": 0,
-    "intensiv": false
-  }
+  "lernstand": { "1794588630940": { "box": 2, "letztePruefung": "2026-12-01T16:20:00.000Z", "fehlerZaehler": 1, "intensiv": false } },
+  "speicherReihenfolge": [1794588630941, "w-9f2c4a1b7e03"],
+  "einstellungen": { "tagesziel": 5, "ton": true },
+  "tagesfortschritt": { "date": "2026-12-03", "count": 3, "correct": 2, "wrong": 1, "celebrated": false },
+  "protokoll": { "2026-12-03": { "beantwortet": 3, "falsch": 1 } },
+  "schemaVersion": 1
 }
 ```
 
-- `id` muss eindeutig sein. Fehlende, doppelte oder ungültige IDs sowie ungültige Box-Werte werden beim Import und beim Start automatisch repariert.
-- `fehlerZaehler` wird mitgeführt und beim Zurücksetzen geleert, aktuell aber nicht hochgezählt.
-- `strategie` enthält 1–2 Rechtschreib-Hilfen nach FRESCH im Format `Regel: Text`. Erlaubte Regeln: `Schwingen`, `Verlängern`, `Ableiten`, `Zerlegen`, `Merkwort` (z. B. `Ableiten: backen` bei „Bäcker“). Ältere Dateien mit dem früheren Feld `besonderheiten` werden beim Import automatisch umgestellt.
-- Ein Import darf auch eine einfache Liste von Wörtern als Text enthalten (`["Haus", "Baum"]`).
+- **Lernstand ruht:** Wird ein Wort aus der Wortliste entfernt, bleibt sein Eintrag im `lernstand` stehen. Kommt das Wort (mit derselben ID) zurück, ist der Fortschritt wieder da.
+- **Migration:** Gibt es `leitner_words`, aber noch keine `lw_wortliste`, werden beim Start die Stammdaten zur Wortliste, die `userdaten` und die Wörterspeicher-Reihenfolge zum Lernstand von „Profil 1“ und Tagesziel/Ton zu dessen Einstellungen. Bestehende IDs bleiben unverändert.
+- **Testversion geschützt:** Läuft die App unter einem Pfad mit `/dev/`, beginnen alle Schlüssel mit `dev_` (z. B. `dev_lw_wortliste`). Die Testversion liest und verändert so nie den echten Lernstand; sie startet mit einem eigenen, leeren Lernstand.
+
+### Wort-IDs
+
+Bisherige Wörter behalten ihre Zahlen-ID. Neue Wörter (selbst angelegt oder ohne ID importiert) bekommen `"w-"` + die ersten 12 Zeichen von SHA-256 über das Wort ohne Artikel (getrimmt, exakte Groß-/Kleinschreibung), z. B. `w-9f2c4a1b7e03`. Die ID wird nur einmal beim Anlegen berechnet und bleibt auch bei späteren Korrekturen des Worts gleich. Ist sie schon mit einem anderen Wort belegt, wird `-2`, `-3` … angehängt.
+
+### Datenformat (Export / Import)
+
+Es gibt drei Dateiarten. Jede trägt ein Feld `format` und `schemaVersion`:
+
+| Datei | `format` | Inhalt |
+| --- | --- | --- |
+| `Lernwoerter-Wortliste-JJJJ-MM-TT.json` | `lernwoerter-wortliste` | `woerter: [{ id, stammdaten }]` |
+| `Lernwoerter-Lernstand-<Profil>-JJJJ-MM-TT.json` | `lernwoerter-lernstand` | `profil {name, avatar}`, `lernstand`, `speicherReihenfolge`, `einstellungen`, `tagesfortschritt`, `protokoll` |
+| `Lernwoerter-Sicherung-JJJJ-MM-TT.json` | `lernwoerter-sicherung` | `wortliste`, `profile`, `profilDaten: { <Profil-id>: … }` |
+
+Die `stammdaten` eines Worts:
+
+```json
+{
+  "wort": "der Schrank",
+  "artikel": "der",
+  "wortart": "Substantiv",
+  "plural": "Schränke",
+  "emoji": "🗄️",
+  "beispielsatz": "Die Jacke hängt im Schrank.",
+  "strategie": ["Verlängern: die Schränke"],
+  "tags": []
+}
+```
+
+- `strategie` enthält 1–2 Rechtschreib-Hilfen nach FRESCH im Format `Regel: Text`. Erlaubte Regeln: `Schwingen`, `Verlängern`, `Ableiten`, `Zerlegen`, `Merkwort`. Ältere Dateien mit dem früheren Feld `besonderheiten` werden beim Import automatisch umgestellt.
+- `tags` enthält Themen (z. B. `Tiere`, `Winter`); die Liste darf leer sein.
+- `fehlerZaehler` (im Lernstand) zählt bei jeder falschen Antwort hoch und wird beim Zurücksetzen geleert.
+- **Weiter importierbar** über „Wortliste aus Datei importieren“: das alte Format (JSON-Array oder Objekt mit `words`-Array, pro Eintrag `id`, `stammdaten`, `userdaten`), `lernwoerter-blank.json` und eine einfache Liste von Wörtern als Text (`["Haus", "Baum"]`). Fehlende, doppelte oder ungültige IDs sowie ungültige Box-Werte werden automatisch repariert.
 
 Die Start-Wörterliste für den **Web-Import** liegt als `lernwoerter-blank.json` im selben Verzeichnis wie die App (Groß-/Kleinschreibung des Dateinamens beachten).
 
@@ -288,7 +462,7 @@ Dann `http://localhost:8000/Lernwoerter-app.html` öffnen.
 ### Branches, Testversion und Versionierung
 
 - **`main`** enthält die veröffentlichte Version (GitHub Pages).
-- **`dev`** ist der Entwicklungsstand. Ein GitHub-Workflow kopiert jeden Push auf `dev` nach `main/dev/` – die Testversion ist unter `…/Lernwoerter-App/dev/Lernwoerter-app.html` erreichbar. Testversion und veröffentlichte Version liegen auf derselben Domain und teilen sich deshalb im selben Browser denselben Lernstand.
+- **`dev`** ist der Entwicklungsstand. Ein GitHub-Workflow kopiert jeden Push auf `dev` nach `main/dev/` – die Testversion ist unter `…/Lernwoerter-App/dev/Lernwoerter-app.html` erreichbar. Testversion und veröffentlichte Version liegen auf derselben Domain; die Testversion speichert aber nur unter Schlüsseln mit dem Präfix `dev_` und verändert den echten Lernstand deshalb nie.
 - Der Workflow erzeugt dabei `build-info.json` mit Commit-Titel, Kurz-Hash und Build-Zeit. Die App zeigt Version und Commit-Titel unter **Settings** an.
 - Die Versionsnummer wird von Hand im Meta-Feld `app-version` am Anfang von `Lernwoerter-app.html` gepflegt: Fehlerkorrektur → letzte Zahl, neue Funktion → mittlere Zahl, inkompatible Änderung → erste Zahl.
 
