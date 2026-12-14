@@ -253,6 +253,7 @@ Unter **☰** → **⚙️ Settings**:
 | --- | --- |
 | **Ton an/aus** | Schaltet die Erfolgs- und Fehlertöne ein oder aus. Das Vorlesen ist davon nicht betroffen. |
 | **Tägliche Lerneinheit** | Anzahl der Karten pro Tag (Standard: 5). |
+| **Nach einem Fehler** | **Zurück in Box 1** (Standard) oder **Eine Box zurück**. Gilt je Profil, siehe „Die Regeln“ unten. |
 | **📚 Wortliste** | **herunterladen**, **aus Datei importieren** oder per **Web-Import** die aktuelle Start-Wörterliste holen. Enthält nur die Wörter (mit Bild, Beispielsatz, Lernregel), keinen Lernstand. |
 | **📈 Lernstand** | Lernstand des **aktiven Profils** herunterladen oder importieren (ersetzt dessen bisherigen Lernstand, andere Profile bleiben unverändert). |
 | **🛟 Komplettsicherung** | Wortliste und **alle** Profile in einer Datei herunterladen bzw. wiederherstellen (siehe unten). |
@@ -309,7 +310,7 @@ Gezählt werden **Kalendertage**, nicht Stunden: Wurde ein Wort am Montagabend r
 **Die Regeln:**
 
 - **Richtig geschrieben** → das Wort rückt eine Box weiter (aus Box 5 in die Schatztruhe).
-- **Falsch geschrieben** → das Wort fällt **zurück in Box 1**, egal aus welcher Box. So wird es wieder häufig geübt.
+- **Falsch geschrieben** → das Wort fällt **zurück in Box 1**, egal aus welcher Box. So wird es wieder häufig geübt. In **⚙️ Settings** können Sie unter *Nach einem Fehler* stattdessen **Eine Box zurück** wählen: Dann fällt ein Wort z. B. aus Box 4 nur in Box 3 und aus der Schatztruhe in Box 5. Das ist weniger frustrierend, das Wort kommt aber seltener dran als in Box 1.
 - **Mit Tipp richtig** → das Wort bleibt in seiner Box.
 - **Im Intensiv-Filter** → die Box ändert sich nicht, egal ob richtig oder falsch.
 

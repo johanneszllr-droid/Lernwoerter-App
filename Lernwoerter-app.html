@@ -500,8 +500,9 @@ button.expedition-karte.gesperrt { cursor: pointer; }
  .setting-label { color: #334155; font-size: 14px; font-weight: 800; }
  .setting-description { margin: 0; color: #64748b; font-size: 12px; line-height: 1.45; }
  .setting-row + .setting-row { padding-top: 14px; border-top: 1px solid #e2e8f0; }
- .settings-sound-toggle, .setting-number-input { grid-column: 2; justify-self: end; width: var(--setting-control-width); }
+ .settings-sound-toggle, .setting-number-input, .setting-select { grid-column: 2; justify-self: end; width: var(--setting-control-width); }
  .settings-sound-toggle { justify-content: center; }
+ .setting-select { min-height: 44px; padding: 9px 8px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; color: #1e293b; font-size: 14px; font-weight: 700; }
  .setting-number-input { min-height: 44px; padding: 9px 8px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; color: #1e293b; font-size: 16px; font-weight: 700; text-align: center; }
  .data-card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
  .data-card-actions > * { width: 100%; }
@@ -920,6 +921,16 @@ button.expedition-karte.gesperrt { cursor: pointer; }
       </div>
       <input class="setting-number-input" id="daily-goal-input" type="number" min="1" step="1" value="5" onchange="UIController.setDailyGoal(this.value)">
      </div>
+     <div class="setting-row">
+      <div class="setting-copy">
+       <label class="setting-label" for="rueckfall-select">Nach einem Fehler</label>
+       <span class="setting-description">Wohin ein falsch geschriebenes Wort zurückfällt.</span>
+      </div>
+      <select class="setting-select" id="rueckfall-select" onchange="UIController.setRueckfall(this.value)">
+       <option value="box1">Zurück in Box 1</option>
+       <option value="eine">Eine Box zurück</option>
+      </select>
+     </div>
      <div class="setting-row" id="pirat-preis-einstellung">
       <div class="setting-copy">
        <label class="setting-label" for="pirat-preis">Preis einer Seekarte (Dublonen)</label>
@@ -1203,7 +1214,7 @@ const StorageModule = (() => {
   // Profile
   // lw_profile:          { aktiv, profile: [{ id, name, avatar }] }
   // lw_profil_<id>:      { lernstand: { <Wort-id>: userdaten }, speicherReihenfolge: [Wort-ids],
-  //                        einstellungen: { tagesziel, ton }, tagesfortschritt, protokoll: { Datum: { beantwortet, falsch } } }
+  //                        einstellungen: { tagesziel, ton, rueckfall }, tagesfortschritt, protokoll: { Datum: { beantwortet, falsch } } }
   // ---------------------------------------------------------------------------
   const DEFAULT_USERDATEN = { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false };
   let registry = null;
@@ -2134,7 +2145,9 @@ const LeitnerModule = (() => {
   }
 
   // Aktualisiert Box und Zeitstempel eines Wort-Objekts nach einer Antwort
-  function evaluateAnswer(wordObj, isCorrect, wordList, skipPromotion = false, preserveBox = false, hadError = !isCorrect) {
+  // rueckfall (Settings, je Profil): 'box1' = Fehler → zurück in Box 1 (Leitner, Voreinstellung),
+  // 'eine' = Fehler → nur eine Box zurück (aus der Schatztruhe nach Box 5), nie unter Box 1 (BR-13)
+  function evaluateAnswer(wordObj, isCorrect, wordList, skipPromotion = false, preserveBox = false, hadError = !isCorrect, rueckfall = 'box1') {
     if (!wordObj.userdaten) {
       wordObj.userdaten = { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false };
     }
@@ -2151,7 +2164,7 @@ const LeitnerModule = (() => {
       // Kein sofortiges Nachrücken: Der freie Platz bleibt frei, damit das Kind im Hafen
       // selbst einen Auftrag wählen kann (O-13). Nachgerückt wird erst, wenn nichts mehr dran ist.
     } else if (!preserveBox) {
-      wordObj.userdaten.box = currentBox > 1 ? 1 : currentBox;
+      if (currentBox > 1) wordObj.userdaten.box = rueckfall === 'eine' ? currentBox - 1 : 1;
     }
   }
 
@@ -4189,7 +4202,7 @@ const UIController = (() => {
     if (tab === 'storage') renderStorageWordList();
     if (tab === 'treasure') renderTreasureList();
     if (tab === 'hafen') renderHafen();
-    if (tab === 'data') { updateDailyGoalUI(); renderPiratEinstellung(); }
+    if (tab === 'data') { updateDailyGoalUI(); renderPiratEinstellung(); renderRueckfall(); }
     zeigePiratRolle(tab);
     if (tab === 'learn') {
       const promotedWords = taeglichAuffuellen();
@@ -4226,6 +4239,19 @@ const UIController = (() => {
     const result = AudioModule.toggle();
     updateSoundControls(result.enabled);
     if (!result.saved) alert('Die Ton-Einstellung konnte nicht gespeichert werden.');
+  }
+
+  // Settings (Eltern, je Profil): Rückfall nach einem Fehler (BR-13); fehlt der Wert, gilt „zurück in Box 1“
+  const rueckfallRegel = () => StorageModule.getProfilDaten('einstellungen')?.rueckfall === 'eine' ? 'eine' : 'box1';
+  function renderRueckfall() {
+    document.getElementById('rueckfall-select').value = rueckfallRegel();
+  }
+  function setRueckfall(wert) {
+    const einstellungen = StorageModule.getProfilDaten('einstellungen') || {};
+    if (!StorageModule.setProfilDaten({ einstellungen: { ...einstellungen, rueckfall: wert === 'eine' ? 'eine' : 'box1' } })) {
+      alert('Die Einstellung konnte nicht gespeichert werden.');
+    }
+    renderRueckfall();
   }
 
   function setDailyGoal(value) {
@@ -4930,7 +4956,7 @@ function revealWord() {
       }
       const inExpedition = state.selectedBoxFilter === 'expedition';
       const ausSpeicher = (answeredWord.userdaten?.box ?? 0) === 0;
-      LeitnerModule.evaluateAnswer(answeredWord, isCorrect, state.words, skipPromotion, inIntensiveFilter, hadError);
+      LeitnerModule.evaluateAnswer(answeredWord, isCorrect, state.words, skipPromotion, inIntensiveFilter, hadError, rueckfallRegel());
       // Expedition: Wörterspeicher-Wort richtig → direkt Box 2 (F-06)
       if (inExpedition && ausSpeicher && isCorrect && !state.helpUsed) answeredWord.userdaten.box = 2;
       if (inExpedition) state.lastExpeditionWordId = answeredWord.id;
@@ -6684,6 +6710,7 @@ function revealWord() {
     werkstattLeeren,
     werkstattBauen,
     setPiratPreis,
+    setRueckfall,
     celebrationWeiter,
     beendenZumHafen,
     closeCelebration,
