@@ -3606,6 +3606,7 @@ const UIController = (() => {
     pendingImport: null,
     intensiveRoundReviewedIds: new Set(),
     lastIntensiveWordId: null,
+    intensivDublonenBasis: null, // Dublonen im Beutel beim Start des Intensiv-Trainings (Erfolgsmeldung zählt ab da neu)
     checkInProgress: false, // true, solange eine digitale Eingabe geprüft wird
     retryAfterWrong: false, // true, wenn Kind nach falscher Antwort das Wort wiederholt
     zweiterVersuch: null, // nach falscher Antwort: startet beim Tippen auf „Weiter“ den 2. Versuch
@@ -3755,6 +3756,7 @@ const UIController = (() => {
     });
     state.currentWordIndex = -1;
     state.intensiveRoundReviewedIds = new Set();
+    state.intensivDublonenBasis = null;
     state.lastIntensiveWordId = null;
     state.neuEntdeckt = [];
     // Expeditionsmodus gehört zum Profil: bei jedem Profilwechsel und Import beenden
@@ -4058,16 +4060,27 @@ const UIController = (() => {
     entdeckt.hidden = !neu.length;
     document.getElementById('celebration-title').textContent = titel;
     document.getElementById('celebration-text').textContent = text;
-    // Taler: Veränderung seit der letzten Erfolgsmeldung (heute) und neuer Stand
-    const talerJetzt = TalerModule.berechne(state.words).gesamt;
-    const talerPlus = DailyLearningModule.talerAbrechnen(talerJetzt);
     const zahl = n => n.toLocaleString('de-DE');
     const talerZeile = document.getElementById('celebration-taler');
-    talerZeile.textContent = talerPlus > 0
-      ? `+${zahl(talerPlus)} ⭐!`
-      : talerPlus < 0
-        ? `${zahl(-talerPlus)} ⭐ weniger (jetzt ${zahl(talerJetzt)} ⭐). Übe die Wörter weiter, dann kommen sie zurück!`
-        : `Du hast ${zahl(talerJetzt)} ⭐.`;
+    let talerPlus = 0;
+    if (state.selectedBoxFilter === 'intensiv' && !serverMode) {
+      // Intensiv-Training bringt keine Sterne: hier zählen die Dublonen seit Beginn des Trainings. Die Sterne
+      // aus dem normalen Üben davor bleiben offen und erscheinen in der nächsten normalen Erfolgsmeldung.
+      const beutel = dublonenStand();
+      const plus = beutel - (state.intensivDublonenBasis ?? beutel);
+      talerZeile.textContent = plus > 0
+        ? `Intensiv-Training: keine Sterne, aber schon ${zahl(plus)} ${plus === 1 ? 'Dublone' : 'Dublonen'} gewonnen! 👛`
+        : `Im Intensiv-Training gibt es keine Sterne. Dublonen bekommst du für dein Tagesziel. 👛 Im Beutel: ${zahl(beutel)}`;
+    } else {
+      // Taler: Veränderung seit der letzten Erfolgsmeldung (heute) und neuer Stand
+      const talerJetzt = TalerModule.berechne(state.words).gesamt;
+      talerPlus = DailyLearningModule.talerAbrechnen(talerJetzt);
+      talerZeile.textContent = talerPlus > 0
+        ? `+${zahl(talerPlus)} ⭐!`
+        : talerPlus < 0
+          ? `${zahl(-talerPlus)} ⭐ weniger (jetzt ${zahl(talerJetzt)} ⭐). Übe die Wörter weiter, dann kommen sie zurück!`
+          : `Du hast ${zahl(talerJetzt)} ⭐.`;
+    }
     talerZeile.classList.toggle('weniger', talerPlus < 0);
     talerZeile.hidden = false;
     // Zusatzzeile: Streak-Ereignis (wenn es mit dem Tagesziel zusammenfällt), sonst der laufende Streak
@@ -4323,6 +4336,9 @@ const UIController = (() => {
   }
 
   function toggleBoxFilter(box, evt) {
+    // Intensiv-Training bringt keine Sterne (Wörter bleiben in ihrer Box). Die Erfolgsmeldung zählt dort
+    // neu und zeigt die Dublonen, die seit dem Start des Intensiv-Trainings dazugekommen sind.
+    if (box === 'intensiv' && state.selectedBoxFilter !== 'intensiv') state.intensivDublonenBasis = serverMode ? null : dublonenStand();
     state.selectedBoxFilter = box;
     state.expeditionInsel = null;
     document.querySelectorAll('.btn-filter').forEach(btn => btn.classList.remove('active'));
