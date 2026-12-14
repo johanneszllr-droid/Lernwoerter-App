@@ -314,7 +314,7 @@ Gezählt werden **Kalendertage**, nicht Stunden: Wurde ein Wort am Montagabend r
 - **Richtig geschrieben** → das Wort rückt eine Box weiter (aus Box 5 in die Schatztruhe).
 - **Falsch geschrieben** → das Wort fällt **zurück in Box 1**, egal aus welcher Box. So wird es wieder häufig geübt. In **⚙️ Settings** können Sie unter *Nach einem Fehler* stattdessen **Eine Box zurück** wählen: Dann fällt ein Wort z. B. aus Box 4 nur in Box 3 und aus der Schatztruhe in Box 5. Das ist weniger frustrierend, das Wort kommt aber seltener dran als in Box 1.
 - **Mit Tipp richtig** → das Wort bleibt in seiner Box.
-- **Im Intensiv-Filter** → die Box ändert sich nicht, egal ob richtig oder falsch.
+- **Im Intensiv-Filter** → die Box ändert sich nicht, egal ob richtig oder falsch. Deshalb gibt es dort keine Sterne. Die Erfolgsmeldung zählt im Intensiv-Training neu und zeigt die Dublonen, die seit Beginn des Trainings dazugekommen sind (z. B. fürs Tagesziel, denn Intensiv-Karten zählen dafür mit). Sterne aus dem normalen Üben davor erscheinen in der nächsten normalen Erfolgsmeldung.
 
 Der Grundgedanke: Wörter, die Ihr Kind sicher kann, kommen in immer größeren Abständen dran – gerade so, dass sie nicht vergessen werden. Unsichere Wörter werden dagegen oft geübt. Ein Wort, das nach Wochen noch sitzt, ist im Langzeitgedächtnis angekommen.
 

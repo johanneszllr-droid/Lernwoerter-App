@@ -344,11 +344,16 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .papagei-knopf { position: fixed; left: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: center; padding: 6px 10px; border: 0; background: none; cursor: pointer; animation: rolle-wackelt 2.4s ease-in-out infinite; }
 .papagei-knopf[hidden] { display: none; }
 .papagei-vogel { font-size: 48px; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+.papagei-vogel img { display: block; width: 60px; height: 60px; object-fit: contain; }
+/* F-47: Gefährte ohne Neuigkeit sitzt ruhig da */
+.papagei-knopf.ruhig { animation: none; }
+.papagei-knopf.ruhig span:last-child { background: #475569; }
 .papagei-knopf span:last-child { margin-top: 2px; padding: 2px 10px; border-radius: 999px; background: #047857; color: #fff; font-size: 14px; font-weight: 800; }
 .papagei-knopf:focus-visible { outline: 3px solid #a5b4fc; border-radius: 12px; }
 .papagei-dialog { box-sizing: border-box; width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 18px; border: 3px solid #047857; border-radius: 18px; background: linear-gradient(#065f46, #1e293b); color: #fff6df; }
 .papagei-dialog::backdrop { background: rgba(15,23,42,.75); }
 .papagei-gross { margin: 0 0 10px; font-size: 56px; text-align: center; }
+.papagei-gross img { width: 110px; height: 110px; object-fit: contain; vertical-align: middle; }
 .papagei-plaene { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
 .papagei-plaene li { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; padding: 10px; border-radius: 14px; background: #fffaf0; color: #3b2a14; }
 .papagei-plaene b { font-size: 22px; color: #92400e; }
@@ -1017,10 +1022,10 @@ button.expedition-karte.gesperrt { cursor: pointer; }
   <p id="bau-grund" class="bau-grund"></p>
   <form method="dialog"><button class="btn btn-success">Verstanden</button></form>
  </dialog>
- <button id="papagei-knopf" class="papagei-knopf" type="button" onclick="UIController.papageiOeffnen()" aria-label="Der Papagei bringt eine Nachricht. Antippen" hidden><span class="papagei-vogel" aria-hidden="true">🦜</span><span>Krraah!</span></button>
+ <button id="papagei-knopf" class="papagei-knopf" type="button" onclick="UIController.papageiOeffnen()" aria-label="Der Papagei bringt eine Nachricht. Antippen" hidden><span id="papagei-vogel" class="papagei-vogel" aria-hidden="true">🦜</span><span id="papagei-ruf">Krraah!</span></button>
  <dialog id="papagei-dialog" class="papagei-dialog" aria-label="Nachricht vom Papagei">
   <p id="papagei-text" class="pirat-blase" aria-live="polite"></p>
-  <p class="papagei-gross" aria-hidden="true">🦜📜</p>
+  <p id="papagei-gross" class="papagei-gross" aria-hidden="true">🦜📜</p>
   <ul id="papagei-plaene" class="papagei-plaene"></ul>
   <form method="dialog"><button class="btn btn-success">Danke, Papagei!</button></form>
  </dialog>
@@ -2775,14 +2780,14 @@ const RangModule = (() => {
 // kommt sein Wort in Box 1 (❓) und wird ganz normal gelernt; ab Box 2 ist der Gegenstand „vorhanden“.
 // Solange das Kind ihn nicht hat, bleibt das Wort im Wörterspeicher gesperrt (rückt nicht nach Box 1).
 // Vorhandene Gegenstände lassen sich in der Werkstatt kombinieren; die Zutaten bleiben erhalten.
-// Gespeichert pro Profil im Feld `gegenstaende`: [{ name, quelle: 'gefunden' | 'getauscht' | 'gebaut', datum }]
+// Gespeichert pro Profil im Feld `gegenstaende`: [{ name, quelle: 'gefunden' | 'getauscht' | 'gebaut' | 'zugeflogen', datum }]
 // Rezepte und Bilder kommen aus der Werkstatt (dashboard/spielwelt-daten.js).
 // ============================================================================
 // >>> GEGENSTAND-DATEN (erzeugt mit .claude/scripts/app_gegenstaende.py aus dashboard/spielwelt-daten.js, nicht von Hand ändern)
 const GEGENSTAND_DATEN = {
   stand: "10.12.2026",
   // alle Gegenstände der ersten Fassung in Board-Reihenfolge (F-38)
-  namen: ["Stoff", "Schnur", "Piratenhemd", "Leder", "Nagel", "Hammer", "Stiefel", "Treibholz", "Säge", "Planke", "Teer", "Boot", "Hobel", "Brett", "Paddel", "Ruderboot", "Schaufel", "Wabe", "Wachs", "Honig", "Kerze", "Kompassgehäuse", "Kompassnadel", "Kompass", "Pottasche", "Muschel", "Stein", "Mörser", "Kalk", "Quarzsand", "Lehm", "Lehmofen", "Kohle", "Glas", "Fernrohr", "Steuerrad", "Segel", "Seil", "Küstensegler", "Laterne", "Spitzhacke", "Hartkeks", "Gewürzbeutel", "Salz", "Sanduhr", "Kupfererz", "Kupfer", "Kupferkessel", "Medizin", "Zitrone", "Sextant", "Seekarte", "Zink", "Messing", "Sturmsegel", "Kork", "Rettungsring", "Sturmlaterne", "Logbuch", "Zinn", "Ziegel", "Blasebalg", "Schmelzofen", "Bronze", "Schiffsglocke", "Gold", "Galionsfigur", "Achterdeck", "Mast", "Fregatte", "Fackel", "Eisenerz", "Schamottstein", "Doppelter Blasebalg", "Hochofen", "Eisen", "Fass", "Salpeter", "Schwefel", "Schwarzpulver", "Zündschnur", "Sprengladung", "Kapitänskajüte", "Piratenkodex", "Kanone", "Panzerung", "Kanonenkugel", "Pistole", "Stahl", "Enterhaken", "Expeditionsschiff", "Harpune", "Goldkompass", "Admiralssäbel", "Aquarium", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Fisch", "Goldfisch", "Meerwasseraquarium"],
+  namen: ["Stoff", "Schnur", "Piratenhemd", "Leder", "Nagel", "Hammer", "Stiefel", "Treibholz", "Säge", "Planke", "Teer", "Boot", "Hobel", "Brett", "Paddel", "Ruderboot", "Schaufel", "Wabe", "Wachs", "Honig", "Kerze", "Kompassgehäuse", "Kompassnadel", "Kompass", "Pottasche", "Muschel", "Stein", "Mörser", "Kalk", "Quarzsand", "Lehm", "Lehmofen", "Kohle", "Glas", "Fernrohr", "Steuerrad", "Segel", "Seil", "Küstensegler", "Laterne", "Spitzhacke", "Hartkeks", "Gewürzbeutel", "Salz", "Sanduhr", "Kupfererz", "Kupfer", "Kupferkessel", "Medizin", "Zitrone", "Sextant", "Seekarte", "Zink", "Messing", "Sturmsegel", "Kork", "Rettungsring", "Sturmlaterne", "Logbuch", "Zinn", "Ziegel", "Blasebalg", "Schmelzofen", "Bronze", "Schiffsglocke", "Gold", "Galionsfigur", "Achterdeck", "Mast", "Fregatte", "Fackel", "Eisenerz", "Schamottstein", "Doppelter Blasebalg", "Hochofen", "Eisen", "Fass", "Salpeter", "Schwefel", "Schwarzpulver", "Zündschnur", "Sprengladung", "Kapitänskajüte", "Piratenkodex", "Kanone", "Panzerung", "Kanonenkugel", "Pistole", "Stahl", "Enterhaken", "Expeditionsschiff", "Harpune", "Goldkompass", "Admiralssäbel", "Aquarium", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Fisch", "Goldfisch", "Meerwasseraquarium", "Papagei"],
   // Rezepte: Zutaten werden nicht verbraucht (F-33); schiff = Schiffs-Rezept
   rezepte: [
     {"ergebnis": "Piratenhemd", "zutaten": ["Stoff", "Schnur"]},
@@ -2848,8 +2853,10 @@ const GEGENSTAND_DATEN = {
   // Schiff je Insel (F-37): nötig, um das Gebiet der Insel zu befahren
   schiffJeInsel: {"Tiere": "Ruderboot", "Winter": "Ruderboot", "Fußball": "Ruderboot", "Wald": "Ruderboot", "Natur": "Ruderboot", "Essen&Trinken": "Küstensegler", "Sport": "Küstensegler", "Sommer": "Küstensegler", "Frühling": "Küstensegler", "Herbst": "Küstensegler", "Fremdwörter": "Fregatte", "Autos": "Fregatte", "Technik": "Expeditionsschiff", "Weltall": "Expeditionsschiff", "Halloween": "Expeditionsschiff", "Wüste": "Expeditionsschiff"},
   ausruestungJeInsel: {"Tiere": ["Schaufel", "Kerze"], "Winter": ["Schaufel", "Kerze"], "Fußball": ["Schaufel", "Kerze"], "Wald": ["Schaufel", "Kerze"], "Natur": ["Schaufel", "Kerze"], "Essen&Trinken": ["Laterne", "Spitzhacke"], "Sport": ["Laterne", "Spitzhacke"], "Sommer": ["Laterne", "Spitzhacke"], "Frühling": ["Medizin", "Zitrone"], "Herbst": ["Medizin", "Zitrone"], "Urlaub": ["Sturmsegel", "Rettungsring", "Sturmlaterne"], "Eishockey": ["Sturmsegel", "Rettungsring", "Sturmlaterne"], "Fremdwörter": ["Fackel", "Sprengladung"], "Autos": ["Fackel", "Sprengladung"], "Technik": ["Harpune"], "Weltall": ["Harpune"], "Halloween": ["Waffen"], "Wüste": ["Waffen"]},
+  // Begleiter (F-47): Name → Rang, bei dessen Erreichen er zufliegt (Wort in Box 1, ab Box 2 Gefährte)
+  begleiter: {"Papagei": "Schiffsjunge"},
   // Bilddatei in images/items/ (ohne .webp); fehlt ein Eintrag, zeigt die App einen Platzhalter
-  bilder: {"Stoff": "Stoff", "Schnur": "Schnur", "Piratenhemd": "Kleidung", "Leder": "Leder", "Nagel": "Nägel", "Hammer": "Hammer", "Stiefel": "Stiefel", "Treibholz": "Treibholz", "Säge": "Säge", "Planke": "Planke", "Teer": "Teer", "Boot": "Boot", "Hobel": "Hobel", "Brett": "Brett", "Paddel": "Paddel", "Ruderboot": "Ruderboot", "Schaufel": "Schaufel", "Wabe": "Wabe", "Wachs": "Wachs", "Honig": "Honig", "Kerze": "Kerze", "Kompassgehäuse": "Kompassgehäuse", "Kompassnadel": "Kompassnadel", "Kompass": "Kompass", "Pottasche": "Pottasche", "Muschel": "Muschel", "Stein": "Stein", "Mörser": "Mörser", "Kalk": "Kalk", "Quarzsand": "Quarz", "Lehm": "Lehm", "Lehmofen": "Lehmofen", "Kohle": "Kohle", "Glas": "Glas", "Fernrohr": "Fernrohr", "Steuerrad": "Steuerrad", "Segel": "Segel", "Seil": "Tau", "Küstensegler": "Küstenseegler", "Laterne": "Laterne", "Spitzhacke": "Spitzhake", "Sanduhr": "Sanduhr", "Kupfererz": "Kupfererz", "Kupfer": "Kupferblech", "Kupferkessel": "Kupferkessel", "Medizin": "Medizin", "Zitrone": "Zitrusfrüchte", "Sextant": "Sextant", "Seekarte": "Karte", "Messing": "Messing", "Sturmsegel": "Sturmseegel", "Rettungsring": "Rettungsring", "Sturmlaterne": "Sturmlampe", "Logbuch": "Buch", "Ziegel": "Ziegel", "Blasebalg": "Blasebalg", "Schmelzofen": "Schmelzofen_1", "Bronze": "Bronze", "Schiffsglocke": "Schiffsglocke", "Gold": "Gold", "Galionsfigur": "Galleonsfigur", "Mast": "Mast", "Fregatte": "Fregatte", "Fackel": "Fackel", "Eisenerz": "Eisenerz", "Schamottstein": "Schamotten", "Doppelter Blasebalg": "doppelter_Blasebalg", "Hochofen": "Hochofen", "Eisen": "Eisen", "Fass": "Fass", "Salpeter": "Salpeter", "Schwefel": "Schwefel", "Schwarzpulver": "Schwarzpulver", "Zündschnur": "Zündschnur", "Sprengladung": "Sprengladung", "Kanone": "Kanone", "Panzerung": "Panzerung", "Kanonenkugel": "Kanonenkugel", "Pistole": "Pistole", "Stahl": "Stahl_1", "Enterhaken": "Enterhaken", "Expeditionsschiff": "Expeditionsschiff", "Harpune": "Harpune", "Goldkompass": "Kompass_gold", "Admiralssäbel": "Säbel", "Aquarium": "Aquarium_leer", "Krabbe": "Krabbe", "Kleinkrake": "Krake_mini", "Seestern": "Seestern2", "Koralle": "Koralle", "Fisch": "Fisch", "Goldfisch": "Goldfisch", "Meerwasseraquarium": "Meerwasseraquarium"},
+  bilder: {"Stoff": "Stoff", "Schnur": "Schnur", "Piratenhemd": "Kleidung", "Leder": "Leder", "Nagel": "Nägel", "Hammer": "Hammer", "Stiefel": "Stiefel", "Treibholz": "Treibholz", "Säge": "Säge", "Planke": "Planke", "Teer": "Teer", "Boot": "Boot", "Hobel": "Hobel", "Brett": "Brett", "Paddel": "Paddel", "Ruderboot": "Ruderboot", "Schaufel": "Schaufel", "Wabe": "Wabe", "Wachs": "Wachs", "Honig": "Honig", "Kerze": "Kerze", "Kompassgehäuse": "Kompassgehäuse", "Kompassnadel": "Kompassnadel", "Kompass": "Kompass", "Pottasche": "Pottasche", "Muschel": "Muschel", "Stein": "Stein", "Mörser": "Mörser", "Kalk": "Kalk", "Quarzsand": "Quarz", "Lehm": "Lehm", "Lehmofen": "Lehmofen", "Kohle": "Kohle", "Glas": "Glas", "Fernrohr": "Fernrohr", "Steuerrad": "Steuerrad", "Segel": "Segel", "Seil": "Tau", "Küstensegler": "Küstenseegler", "Laterne": "Laterne", "Spitzhacke": "Spitzhake", "Sanduhr": "Sanduhr", "Kupfererz": "Kupfererz", "Kupfer": "Kupferblech", "Kupferkessel": "Kupferkessel", "Medizin": "Medizin", "Zitrone": "Zitrusfrüchte", "Sextant": "Sextant", "Seekarte": "Karte", "Messing": "Messing", "Sturmsegel": "Sturmseegel", "Rettungsring": "Rettungsring", "Sturmlaterne": "Sturmlampe", "Logbuch": "Buch", "Ziegel": "Ziegel", "Blasebalg": "Blasebalg", "Schmelzofen": "Schmelzofen_1", "Bronze": "Bronze", "Schiffsglocke": "Schiffsglocke", "Gold": "Gold", "Galionsfigur": "Galleonsfigur", "Mast": "Mast", "Fregatte": "Fregatte", "Fackel": "Fackel", "Eisenerz": "Eisenerz", "Schamottstein": "Schamotten", "Doppelter Blasebalg": "doppelter_Blasebalg", "Hochofen": "Hochofen", "Eisen": "Eisen", "Fass": "Fass", "Salpeter": "Salpeter", "Schwefel": "Schwefel", "Schwarzpulver": "Schwarzpulver", "Zündschnur": "Zündschnur", "Sprengladung": "Sprengladung", "Kanone": "Kanone", "Panzerung": "Panzerung", "Kanonenkugel": "Kanonenkugel", "Pistole": "Pistole", "Stahl": "Stahl_1", "Enterhaken": "Enterhaken", "Expeditionsschiff": "Expeditionsschiff", "Harpune": "Harpune", "Goldkompass": "Kompass_gold", "Admiralssäbel": "Säbel", "Aquarium": "Aquarium_leer", "Krabbe": "Krabbe", "Kleinkrake": "Krake_mini", "Seestern": "Seestern2", "Koralle": "Koralle", "Fisch": "Fisch", "Goldfisch": "Goldfisch", "Meerwasseraquarium": "Meerwasseraquarium", "Papagei": "Papagei"},
   // Wortdaten aus lernwoerter-blank.json: so kommt ein fehlendes Gegenstands-Wort in die Wörterliste
   woerter: {
     "Stoff": {"id": 1795460510930, "stammdaten": {"wort": "Stoff", "beispielsatz": "Aus Stoff und Schnur näht der Pirat ein einfaches Piratenhemd.", "artikel": "der", "wortart": "Substantiv", "plural": "Stoffe", "emoji": "🧵", "strategie": ["Verlängern: die Stoffe"], "tags": [], "grundwortschatz": "3/4", "schwierigkeit": 2, "schwierigkeitManuell": null}},
@@ -2952,13 +2959,14 @@ const GEGENSTAND_DATEN = {
     "Koralle": {"id": 1795460510957, "stammdaten": {"wort": "Koralle", "beispielsatz": "Eine Koralle sieht aus wie eine bunte Pflanze, ist aber ein Tier.", "artikel": "die", "wortart": "Substantiv", "plural": "Korallen", "emoji": "🪸", "strategie": ["Schwingen: Ko-ral-le"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Fisch": {"id": 1795460510958, "stammdaten": {"wort": "Fisch", "beispielsatz": "Der Schiffskoch brät einen frischen Fisch für die hungrigen Piraten.", "artikel": "der", "wortart": "Substantiv", "plural": "Fische", "emoji": "🐟", "strategie": ["Verlängern: die Fische"], "tags": [], "grundwortschatz": "1/2", "schwierigkeit": 1, "schwierigkeitManuell": null}},
     "Goldfisch": {"id": 1795460510959, "stammdaten": {"wort": "Goldfisch", "beispielsatz": "Einen Goldfisch bekommt man aus Gold und einem Fisch.", "artikel": "der", "wortart": "Substantiv", "plural": "Goldfische", "emoji": "🐠", "strategie": ["Zerlegen: Gold + Fisch"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
-    "Meerwasseraquarium": {"id": 1795460510960, "stammdaten": {"wort": "Meerwasseraquarium", "beispielsatz": "In ein Meerwasseraquarium kommen Krabbe, Kleinkrake, Muschel, Seestern, Koralle und Goldfisch.", "artikel": "das", "wortart": "Substantiv", "plural": "Meerwasseraquarien", "emoji": "🌊", "strategie": ["Zerlegen: Meer + Wasser + Aquarium", "Merkwort: Meer schreibt man mit ee"], "tags": [], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}}
+    "Meerwasseraquarium": {"id": 1795460510960, "stammdaten": {"wort": "Meerwasseraquarium", "beispielsatz": "In ein Meerwasseraquarium kommen Krabbe, Kleinkrake, Muschel, Seestern, Koralle und Goldfisch.", "artikel": "das", "wortart": "Substantiv", "plural": "Meerwasseraquarien", "emoji": "🌊", "strategie": ["Zerlegen: Meer + Wasser + Aquarium", "Merkwort: Meer schreibt man mit ee"], "tags": [], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Papagei": {"id": 1795460511627, "stammdaten": {"wort": "der Papagei", "beispielsatz": "Momo staunt, denn auf seiner Schulter landet ein bunter Papagei.", "artikel": "der", "wortart": "Substantiv", "plural": "Papageien", "emoji": "🦜", "strategie": ["Schwingen: Pa-pa-gei"], "tags": ["Tiere"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}}
   }
 };
 // <<< GEGENSTAND-DATEN
 const GegenstandModule = (() => {
   const D = GEGENSTAND_DATEN;
-  const QUELLEN = ['gefunden', 'getauscht', 'gebaut'];
+  const QUELLEN = ['gefunden', 'getauscht', 'gebaut', 'zugeflogen'];
   // Umbenannte Gegenstände: alter Name → neuer Name. Gespeicherte Inventare und importierte Sicherungen
   // bekommen beim Laden den neuen Namen. Das Lernwort des alten Namens behält seinen Lernstand,
   // das neue Lernwort kommt in Box 1 (siehe umbenennungUebernehmen im UIController).
@@ -3598,6 +3606,7 @@ const UIController = (() => {
     pendingImport: null,
     intensiveRoundReviewedIds: new Set(),
     lastIntensiveWordId: null,
+    intensivDublonenBasis: null, // Dublonen im Beutel beim Start des Intensiv-Trainings (Erfolgsmeldung zählt ab da neu)
     checkInProgress: false, // true, solange eine digitale Eingabe geprüft wird
     retryAfterWrong: false, // true, wenn Kind nach falscher Antwort das Wort wiederholt
     zweiterVersuch: null, // nach falscher Antwort: startet beim Tippen auf „Weiter“ den 2. Versuch
@@ -3747,6 +3756,7 @@ const UIController = (() => {
     });
     state.currentWordIndex = -1;
     state.intensiveRoundReviewedIds = new Set();
+    state.intensivDublonenBasis = null;
     state.lastIntensiveWordId = null;
     state.neuEntdeckt = [];
     // Expeditionsmodus gehört zum Profil: bei jedem Profilwechsel und Import beenden
@@ -3765,6 +3775,7 @@ const UIController = (() => {
     if (umbenennungUebernehmen()) await StorageModule.save(state.words);
     if (uebergangGrundstoffe()) await StorageModule.save(state.words);
     if (gegenstandeVerteilen()) await StorageModule.save(state.words);
+    if (papageiZufliegen()) await StorageModule.save(state.words);
     updateSoundControls(AudioModule.isEnabled());
     updateProfileUI();
     updateStats();
@@ -4049,16 +4060,27 @@ const UIController = (() => {
     entdeckt.hidden = !neu.length;
     document.getElementById('celebration-title').textContent = titel;
     document.getElementById('celebration-text').textContent = text;
-    // Taler: Veränderung seit der letzten Erfolgsmeldung (heute) und neuer Stand
-    const talerJetzt = TalerModule.berechne(state.words).gesamt;
-    const talerPlus = DailyLearningModule.talerAbrechnen(talerJetzt);
     const zahl = n => n.toLocaleString('de-DE');
     const talerZeile = document.getElementById('celebration-taler');
-    talerZeile.textContent = talerPlus > 0
-      ? `+${zahl(talerPlus)} ⭐!`
-      : talerPlus < 0
-        ? `${zahl(-talerPlus)} ⭐ weniger (jetzt ${zahl(talerJetzt)} ⭐). Übe die Wörter weiter, dann kommen sie zurück!`
-        : `Du hast ${zahl(talerJetzt)} ⭐.`;
+    let talerPlus = 0;
+    if (state.selectedBoxFilter === 'intensiv' && !serverMode) {
+      // Intensiv-Training bringt keine Sterne: hier zählen die Dublonen seit Beginn des Trainings. Die Sterne
+      // aus dem normalen Üben davor bleiben offen und erscheinen in der nächsten normalen Erfolgsmeldung.
+      const beutel = dublonenStand();
+      const plus = beutel - (state.intensivDublonenBasis ?? beutel);
+      talerZeile.textContent = plus > 0
+        ? `Intensiv-Training: keine Sterne, aber schon ${zahl(plus)} ${plus === 1 ? 'Dublone' : 'Dublonen'} gewonnen! 👛`
+        : `Im Intensiv-Training gibt es keine Sterne. Dublonen bekommst du für dein Tagesziel. 👛 Im Beutel: ${zahl(beutel)}`;
+    } else {
+      // Taler: Veränderung seit der letzten Erfolgsmeldung (heute) und neuer Stand
+      const talerJetzt = TalerModule.berechne(state.words).gesamt;
+      talerPlus = DailyLearningModule.talerAbrechnen(talerJetzt);
+      talerZeile.textContent = talerPlus > 0
+        ? `+${zahl(talerPlus)} ⭐!`
+        : talerPlus < 0
+          ? `${zahl(-talerPlus)} ⭐ weniger (jetzt ${zahl(talerJetzt)} ⭐). Übe die Wörter weiter, dann kommen sie zurück!`
+          : `Du hast ${zahl(talerJetzt)} ⭐.`;
+    }
     talerZeile.classList.toggle('weniger', talerPlus < 0);
     talerZeile.hidden = false;
     // Zusatzzeile: Streak-Ereignis (wenn es mit dem Tagesziel zusammenfällt), sonst der laufende Streak
@@ -4112,10 +4134,13 @@ const UIController = (() => {
     document.getElementById(schritt === 'frage' ? 'celebration-continue-btn' : 'celebration-next-btn').focus();
   }
 
+  // F-47: beim letzten Aufstieg ist der Papagei zugeflogen (für die Erfolgsmeldung)
+  let papageiGeradeZugeflogen = false;
   // Aufstieg im Rang: Zeile bei den Talern
   function zeigeAufstiegZeile(rang) {
     const zeile = document.getElementById('celebration-rang');
-    zeile.innerHTML = `${RangModule.symbolHtml(rang, 'celebration-rangbild')}<span>Aufstieg! Du bist jetzt ${rang.name}!</span>`;
+    zeile.innerHTML = `${RangModule.symbolHtml(rang, 'celebration-rangbild')}<span>Aufstieg! Du bist jetzt ${rang.name}!`
+      + `${papageiGeradeZugeflogen ? ' 🦜 Ein Papagei ist dir zugeflogen!' : ''}</span>`;
     zeile.hidden = false;
   }
 
@@ -4311,6 +4336,9 @@ const UIController = (() => {
   }
 
   function toggleBoxFilter(box, evt) {
+    // Intensiv-Training bringt keine Sterne (Wörter bleiben in ihrer Box). Die Erfolgsmeldung zählt dort
+    // neu und zeigt die Dublonen, die seit dem Start des Intensiv-Trainings dazugekommen sind.
+    if (box === 'intensiv' && state.selectedBoxFilter !== 'intensiv') state.intensivDublonenBasis = serverMode ? null : dublonenStand();
     state.selectedBoxFilter = box;
     state.expeditionInsel = null;
     document.querySelectorAll('.btn-filter').forEach(btn => btn.classList.remove('active'));
@@ -5009,6 +5037,8 @@ function revealWord() {
       const aufstieg = aktualisiereHoechststand();
       if (aufstieg) dublonenNeu.push(...aufstieg.buchungen);
       if (gegenstandeVerteilen()) await saveAndRefresh();
+      papageiGeradeZugeflogen = papageiZufliegen();
+      if (papageiGeradeZugeflogen) await saveAndRefresh();
       if (gewonnen.length) {
         const ziel = gewonnen.find(g => g.insel === state.expeditionInsel) || gewonnen[0];
         if (state.selectedBoxFilter === 'expedition' && !ladeExpeditionen().laufend[state.expeditionInsel]) {
@@ -5033,7 +5063,8 @@ function revealWord() {
         rangBild.innerHTML = RangModule.symbolHtml(aufstieg, 'celebration-rang-gross');
         rangBild.hidden = false;
         document.getElementById('celebration-title').textContent = 'Aufstieg!';
-        document.getElementById('celebration-text').textContent = `Du bist jetzt ${aufstieg.name}! Sammle weiter ⭐ für den nächsten Rang.`;
+        document.getElementById('celebration-text').textContent = `Du bist jetzt ${aufstieg.name}! Sammle weiter ⭐ für den nächsten Rang.`
+          + (papageiGeradeZugeflogen ? ' 🦜 Und ein Papagei ist dir zugeflogen! Er wartet im Hafen auf dich.' : '');
         document.getElementById('celebration-result').hidden = true;
         document.getElementById('celebration-finish-btn').hidden = true;
         document.getElementById('celebration-continue-btn').textContent = 'Weiter';
@@ -5910,22 +5941,99 @@ function revealWord() {
     const gemeldet = papageiDaten();
     return papageiBauplaene().filter(name => gemeldet[name] !== heute);
   }
+  // F-47: Der Papagei als Begleiter. Drei Akte:
+  //  besucher   – das Kind hat ihn noch nicht: er kommt nur mit Bauplänen vorbei (F-46)
+  //  zugeflogen – ab Rang Schiffsjunge gehört er zu den Gegenständen, sein Wort liegt in Box 1 (❓)
+  //  gefaehrte  – Wort ab Box 2: er sitzt immer im Hafen und in der Schatztruhe, gibt Tipps und erklärt das Spiel
+  // Profilfeld `begleiter`: { begruesst, freund, tippTag, lageNr, erklNr, zuletzt }
+  const PAPAGEI = 'Papagei';
+  const begleiterDaten = () => StorageModule.getProfilDaten('begleiter') || {};
+  const begleiterMerken = neu => StorageModule.setProfilDaten({ begleiter: { ...begleiterDaten(), ...neu } });
+  function papageiPhase() {
+    if (serverMode || !ladeGegenstaende().some(g => g.name === PAPAGEI)) return 'besucher';
+    return istVorhanden(PAPAGEI) ? 'gefaehrte' : 'zugeflogen';
+  }
+  // Fliegt zu, sobald das Kind den Rang des Begleiters hat (auch nachträglich, wenn es ihn schon hatte).
+  // Gibt true zurück, wenn er gerade zugeflogen ist (sein Wort liegt dann in Box 1).
+  function papageiZufliegen() {
+    if (serverMode) return false;
+    const nr = RangModule.RAENGE.findIndex(r => r.name === GEGENSTAND_DATEN.begleiter?.[PAPAGEI]);
+    if (nr < 0 || rangIndex() < nr) return false;
+    const liste = ladeGegenstaende();
+    if (liste.some(g => g.name === PAPAGEI)) return false;
+    const neu = [{ name: PAPAGEI, quelle: 'zugeflogen', datum: DailyLearningModule.getLocalDate() }];
+    if (!speichereGegenstaende([...liste, ...neu])) return false;
+    gegenstandWoerterEinsortieren(neu);
+    return true;
+  }
+  const undListe = namen => namen.length > 1 ? `${namen.slice(0, -1).join(', ')} und ${namen.at(-1)}` : namen[0];
+  // Erklärungen zum Spiel, der Reihe nach (Funktion, weil die Dublonen-Werte erst weiter unten stehen)
+  const papageiErklaerungen = () => [
+    'Jedes Wort, das du richtig schreibst, rückt eine Box weiter. Nach Box 5 kommt es als Schatz in die Schatztruhe.',
+    'Ein Fehler ist nicht schlimm! Das Wort kommt dann einfach öfter dran, bis du es sicher kannst.',
+    'Sterne ⭐ bekommst du für Wörter in deinen Boxen. Je weiter hinten ein Wort liegt, desto mehr Sterne ist es wert.',
+    `Dublonen gibt es fürs Dranbleiben: ${DUBLONEN_TAGESZIEL} für dein Tagesziel, ${DUBLONEN_STREAK} für ${STREAK_BONUS_TAGE} Tage am Stück und ${DUBLONEN_RANG} für jeden neuen Rang.`,
+    'Dein Rang geht nie verloren, auch wenn mal ein paar Sterne fehlen.',
+    'In der Werkstatt in der Schatztruhe baust du neue Gegenstände. Die Zutaten bleiben dir dabei erhalten!',
+    'Ein Gegenstand mit ❓ gehört dir erst, wenn du sein Wort einmal richtig geschrieben hast. So wie ich!',
+    'Mit Dublonen kaufst du beim Piraten Seekarten. So entdeckst du neue Inseln.',
+    'Auf entdeckten Inseln kannst du im Hafen Expeditionen starten und Münzen erobern.',
+    'Lieber jeden Tag ein bisschen üben als einmal ganz viel. So bleiben die Wörter im Kopf!'
+  ];
+  // Tipps zur Lage: was das Kind gerade als Nächstes tun kann
+  function papageiLageTipps() {
+    const tipps = [];
+    const status = DailyLearningModule.getStatus();
+    const offen = status.goal - status.count;
+    if (offen > 0) tipps.push(`Heute fehlen dir noch ${offen} ${offen === 1 ? 'Wort' : 'Wörter'} bis zum Tagesziel. Dafür gibt es ${DUBLONEN_TAGESZIEL} Dublonen!`);
+    const neu = ladeGegenstaende().filter(g => g.name !== PAPAGEI && !istVorhanden(g.name)).map(g => g.name);
+    if (neu.length) tipps.push(neu.length > 1
+      ? `In Box 1 warten ${neu.length > 3 ? `${neu.slice(0, 3).join(', ')} und noch mehr` : undListe(neu)} mit Fragezeichen. Schreib die Wörter einmal richtig, dann gehören sie dir!`
+      : `In Box 1 wartet ${neu[0]} mit Fragezeichen. Schreib das Wort einmal richtig, dann gehört es dir!`);
+    const naechster = RangModule.RAENGE[rangIndex() + 1];
+    if (naechster) {
+      const fehlt = naechster.ab - (StorageModule.getProfilDaten('hoechststand') || 0);
+      const dinge = fehlendeGegenstaende(naechster.name);
+      if (fehlt > 0) tipps.push(`Bis zum nächsten Rang (${naechster.name}) fehlen dir noch ${fehlt.toLocaleString('de-DE')} ⭐.`
+        + (dinge.length ? ` Außerdem brauchst du: ${undListe(dinge)}.` : ''));
+      else if (dinge.length) tipps.push(`Die Sterne für den Rang ${naechster.name} hast du schon! Es fehlt nur noch: ${undListe(dinge)}.`);
+    }
+    if (piratDa()) tipps.push('Psst! Du hast genug Dublonen für eine Seekarte. Der Pirat wartet schon mit seiner Schriftrolle!');
+    const daten = ladeExpeditionen();
+    const insel = entdeckteInseln().map(x => x.insel).find(i => {
+      const muenze = ExpeditionModule.naechsteMuenze(daten, i);
+      return !daten.laufend[i] && muenze && !ExpeditionModule.fehlende(state.words, i, rangIndex(), muenze).length;
+    });
+    if (insel) tipps.push(`Auf der ${insel}-Insel wartet eine Münze auf dich! Starte im Hafen eine Expedition.`);
+    return tipps;
+  }
+  // Hat der Papagei etwas Neues zu sagen? (dann ruft und wackelt er)
+  function papageiHatNeues(phase = papageiPhase()) {
+    if (papageiNeu().length) return true;
+    const b = begleiterDaten();
+    if (phase === 'zugeflogen') return !b.begruesst;
+    if (phase === 'gefaehrte') return !b.freund || b.tippTag !== DailyLearningModule.getLocalDate();
+    return false;
+  }
   let papageiTab = null;
-  // Nur im Hafen und in der Schatztruhe, wie der Pirat
+  // Nur im Hafen und in der Schatztruhe, wie der Pirat. Als Gefährte sitzt er dort immer.
   function zeigePapagei(tab = papageiTab) {
     papageiTab = tab;
-    document.getElementById('papagei-knopf').hidden = !((tab === 'hafen' || tab === 'treasure') && papageiNeu().length);
+    const knopf = document.getElementById('papagei-knopf');
+    const phase = papageiPhase();
+    const neues = papageiHatNeues(phase);
+    knopf.hidden = !((tab === 'hafen' || tab === 'treasure') && (neues || phase === 'gefaehrte'));
+    if (knopf.hidden) return;
+    knopf.classList.toggle('ruhig', !neues);
+    document.getElementById('papagei-ruf').textContent = neues ? 'Krraah!' : 'Tipp?';
+    document.getElementById('papagei-vogel').innerHTML = phase === 'besucher' ? '🦜' : gegenstandBildHtml(PAPAGEI);
+    knopf.setAttribute('aria-label', phase === 'gefaehrte' && !neues ? 'Dein Papagei. Antippen für einen Tipp' : 'Der Papagei hat eine Nachricht. Antippen');
   }
-  function papageiOeffnen() {
-    const namen = papageiNeu();
-    if (!namen.length) return;
+  // Baupläne (F-46) als Liste „Zutaten = Ergebnis“; gibt den Satz für die Sprechblase zurück
+  function papageiBauplanText(namen) {
     // mit Artikel im Akkusativ: „für den Kompass“, „für das Glas“
     const mitArtikel = name => (GegenstandModule.wortVon(name, state.words)?.stammdaten?.wort || GegenstandModule.neuesWort(name)?.stammdaten?.wort || name).replace(/^der /, 'den ');
-    const teile = namen.map(mitArtikel);
-    const was = teile.length > 1 ? `${teile.slice(0, -1).join(', ')} und ${teile[teile.length - 1]}` : teile[0];
-    document.getElementById('papagei-text').textContent = namen.length > 1
-      ? `Krraah! Ich hab’s gesehen! Du hast schon alles für ${was}! Hier sind die Baupläne. Ab in die Werkstatt in der Schatztruhe!`
-      : `Krraah! Ich hab’s gesehen! Du hast schon alles für ${was}! Hier ist der Bauplan. Ab in die Werkstatt in der Schatztruhe!`;
+    const was = undListe(namen.map(mitArtikel));
     const teil = name => `<span class="papagei-teil"><span class="bau-bild">${gegenstandBildHtml(name)}</span>${escapeHtml(name)}</span>`;
     document.getElementById('papagei-plaene').innerHTML = namen.map(name => {
       const r = GegenstandModule.rezeptVon(name);
@@ -5933,7 +6041,47 @@ function revealWord() {
     }).join('');
     const heute = DailyLearningModule.getLocalDate();
     StorageModule.setProfilDaten({ papagei: { ...papageiDaten(), ...Object.fromEntries(namen.map(n => [n, heute])) } });
-    document.getElementById('papagei-knopf').hidden = true;
+    return `Du hast schon alles für ${was}! ${namen.length > 1 ? 'Hier sind die Baupläne.' : 'Hier ist der Bauplan.'} Ab in die Werkstatt in der Schatztruhe!`;
+  }
+  // Nächster Tipp: abwechselnd ein Tipp zur Lage und eine Erklärung, jeweils der Reihe nach
+  function papageiNaechsterTipp() {
+    const b = begleiterDaten();
+    const lage = papageiLageTipps();
+    const lageDran = lage.length && b.zuletzt !== 'lage';
+    const nr = Number.isSafeInteger(lageDran ? b.lageNr : b.erklNr) ? (lageDran ? b.lageNr : b.erklNr) : 0;
+    const text = lageDran ? lage[nr % lage.length] : papageiErklaerungen()[nr % papageiErklaerungen().length];
+    begleiterMerken({ [lageDran ? 'lageNr' : 'erklNr']: nr + 1, zuletzt: lageDran ? 'lage' : 'erkl', tippTag: DailyLearningModule.getLocalDate() });
+    return text;
+  }
+  function papageiOeffnen() {
+    const phase = papageiPhase();
+    const b = begleiterDaten();
+    const plaene = papageiNeu();
+    const vogel = gegenstandBildHtml(PAPAGEI);
+    let text, bild = `${vogel}💬`;
+    document.getElementById('papagei-plaene').innerHTML = '';
+    if (phase === 'zugeflogen' && !b.begruesst) {
+      text = `Krraah! Hallo, ${RangModule.RAENGE[rangIndex()].name}! Ich bin dir zugeflogen und will auf deinem Schiff bleiben. `
+        + 'Aber zuerst musst du meinen Namen richtig schreiben: Papagei! Ich warte in Box 1.';
+      bild = vogel;
+      begleiterMerken({ begruesst: DailyLearningModule.getLocalDate() });
+    } else if (phase === 'gefaehrte' && !b.freund) {
+      text = 'Krraah! Du hast meinen Namen richtig geschrieben! Jetzt bin ich dein Gefährte und bleibe bei dir. '
+        + 'Tipp mich an, wann immer du Hilfe brauchst. Ich erkläre dir alles!';
+      bild = `${vogel}❤️`;
+      begleiterMerken({ freund: DailyLearningModule.getLocalDate(), tippTag: DailyLearningModule.getLocalDate() });
+    } else if (plaene.length) {
+      text = `Krraah! Ich hab’s gesehen! ${papageiBauplanText(plaene)}`;
+      bild = phase === 'besucher' ? '🦜📜' : `${vogel}📜`;
+    } else if (phase === 'gefaehrte') {
+      text = `Krraah! ${papageiNaechsterTipp()}`;
+    } else if (phase === 'zugeflogen') {
+      text = 'Krraah! Schreib erst meinen Namen richtig, dann bleibe ich für immer bei dir. Ich warte in Box 1!';
+      bild = vogel;
+    } else return;
+    document.getElementById('papagei-text').textContent = text;
+    document.getElementById('papagei-gross').innerHTML = bild;
+    zeigePapagei();
     AudioModule.playDailyGoalSuccess();
     document.getElementById('papagei-dialog').showModal();
   }
@@ -6275,7 +6423,7 @@ function revealWord() {
   // Die Werkstatt hält nur Namen vorhandener Gegenstände (ab Box 2); sie wird nicht gespeichert.
   let werkstattInhalt = [];
   let werkstattMeldung = '';
-  const QUELLE_SYMBOL = { gefunden: '🔎', getauscht: '🤝', gebaut: '🔨' };
+  const QUELLE_SYMBOL = { gefunden: '🔎', getauscht: '🤝', gebaut: '🔨', zugeflogen: '🪶' };
   const ladeGegenstaende = () => GegenstandModule.normalisiere(StorageModule.getProfilDaten('gegenstaende'));
   const speichereGegenstaende = liste => StorageModule.setProfilDaten({ gegenstaende: liste });
   // Prüft für das Nachrücken aus dem Wörterspeicher: Gegenstands-Wörter erst, wenn das Kind den Gegenstand hat
