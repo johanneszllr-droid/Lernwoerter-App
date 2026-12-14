@@ -20629,5 +20629,23 @@
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
+  },
+  {
+    "id": 1795460511624,
+    "stammdaten": {
+      "wort": "Kupferkessel",
+      "beispielsatz": "Der Smutje kocht im großen Kupferkessel eine heiße Fischsuppe für alle Piraten.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Kupferkessel",
+      "emoji": "🍲",
+      "strategie": [
+        "Zerlegen: Kupfer + Kessel"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
   }
 ]
