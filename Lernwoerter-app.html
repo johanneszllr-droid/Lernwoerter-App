@@ -400,6 +400,14 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .bau-teil .bau-bild img { width: 40px; height: 40px; object-fit: contain; }
 .bau-teil small { font-weight: 600; color: #92400e; }
 .bau-grund { margin: 12px 0; font-size: 15px; text-align: center; }
+.expedition-karte .fehlt-reihe { display: inline-flex; flex-wrap: wrap; gap: 4px 10px; vertical-align: middle; }
+.expedition-karte .fehlt-mini { display: inline-flex; align-items: center; gap: 3px; font-weight: 700; }
+.expedition-karte .fehlt-mini .fehlt-bild, .expedition-karte .fehlt-mini img { width: 26px; height: 26px; object-fit: contain; font-size: 20px; line-height: 26px; text-align: center; }
+.insel-fehlt-dialog .rang-gegenstaende ul { flex-direction: column; margin: 8px 0 16px; }
+.insel-fehlt-dialog .rang-gegenstaende li { gap: 10px; padding: 6px 12px 6px 6px; font-size: 17px; }
+.insel-fehlt-dialog .fehlt-bild, .insel-fehlt-dialog li img { width: 56px; height: 56px; object-fit: contain; display: inline-flex; align-items: center; justify-content: center; font-size: 40px; }
+.insel-fehlt-dialog li small { font-size: 13px; }
+.insel-fehlt-dialog .rang-gegenstaende li.fehlt img { filter: none; opacity: 1; }
 .bau-dialog .btn { display: block; margin: 0 auto; min-width: 160px; min-height: 48px; font-size: 18px; }
 .gegenstand.neu { cursor: pointer; background: #f8f5ee; }
 .gegenstand.in-werkstatt { border-color: #d97706; background: #fff7e0; }
@@ -1015,6 +1023,11 @@ button.expedition-karte.gesperrt { cursor: pointer; }
   <ul id="gebaut-liste" class="gebaut-liste"></ul>
   <p class="gebaut-text">Das Wort liegt jetzt in Box 1. Lerne es beim Entdecken, dann kannst du damit weiterbauen.</p>
   <form method="dialog"><button class="btn btn-success">Super!</button></form>
+ </dialog>
+ <dialog id="insel-fehlt-dialog" class="bau-dialog insel-fehlt-dialog" aria-labelledby="insel-fehlt-titel">
+  <h2 id="insel-fehlt-titel"></h2>
+  <div class="rang-gegenstaende"><ul id="insel-fehlt-liste"></ul></div>
+  <form method="dialog"><button class="btn btn-success">Verstanden</button></form>
  </dialog>
  <dialog id="bau-dialog" class="bau-dialog" aria-labelledby="bau-titel">
   <h2 id="bau-titel"></h2>
@@ -2371,16 +2384,17 @@ const ExpeditionModule = (() => {
     return nr > rangNr ? noetig : null;
   }
   // F-37: alles, was vor dem Start einer Expedition noch fehlt (Rang, Schiff, Gegenstände, Wörter). Leer = Start möglich.
+  // Einträge: { art: 'rang' | 'schiff' | 'gegenstand' | 'woerter', name (Rang oder Gegenstand), text }
   function fehlende(words, insel, rangNr, muenze) {
     const liste = [];
     const rang = rangFehlt(insel, rangNr);
-    if (rang) liste.push(`Rang ${rang}`);
+    if (rang) liste.push({ art: 'rang', name: rang, text: `Rang ${rang}` });
     const schiff = GEGENSTAND_DATEN.schiffJeInsel?.[insel];
-    if (schiff && !GegenstandModule.vorhanden(schiff, words)) liste.push(`Schiff ${schiff}`);
-    liste.push(...ausruestungFehlt(words, insel));
+    if (schiff && !GegenstandModule.vorhanden(schiff, words)) liste.push({ art: 'schiff', name: schiff, text: `Schiff ${schiff}` });
+    liste.push(...ausruestungFehlt(words, insel).map(name => ({ art: 'gegenstand', name, text: name })));
     const a = angebot(words, insel, muenze);
-    if (a.fehltWoerter) liste.push(`${a.fehltWoerter} ${a.fehltWoerter === 1 ? 'Wort' : 'Wörter'} mehr`);
-    if (a.fehltD4) liste.push(`${a.fehltD4} ${a.fehltD4 === 1 ? 'schweres Wort' : 'schwere Wörter'}`);
+    if (a.fehltWoerter) liste.push({ art: 'woerter', text: `${a.fehltWoerter} ${a.fehltWoerter === 1 ? 'Wort' : 'Wörter'} mehr` });
+    if (a.fehltD4) liste.push({ art: 'woerter', text: `${a.fehltD4} ${a.fehltD4 === 1 ? 'schweres Wort' : 'schwere Wörter'}` });
     return liste;
   }
 
@@ -6190,8 +6204,8 @@ function revealWord() {
       if (fehlt.length) {
         return { sort: 2, html: karte({ insel, key: muenze.key, prozent: 0, klasse: 'gesperrt', klickbar: true,
           aktion: `UIController.expeditionVoraussetzungen(${escapeHtml(JSON.stringify(insel))})`,
-          zeile1: zeile1(muenze.woerter), zeile2: `Dir fehlt: ${fehlt.join(', ')}`,
-          label: `Expedition zur ${insel}-Insel gesperrt. Dir fehlt: ${fehlt.join(', ')}. Antippen für Details` }) };
+          zeile1: zeile1(muenze.woerter), zeile2: `Dir fehlt: <span class="fehlt-reihe">${fehlt.map(f => `<span class="fehlt-mini">${fehltBildHtml(f)}${escapeHtml(f.text)}</span>`).join('')}</span>`,
+          label: `Expedition zur ${insel}-Insel gesperrt. Dir fehlt: ${fehlt.map(f => f.text).join(', ')}. Antippen für Details` }) };
       }
       return { sort: 1, html: karte({ insel, key: muenze.key, prozent: 0, klickbar: true,
         zeile1: zeile1(muenze.woerter), zeile2: 'Tippen zum Starten',
@@ -6209,9 +6223,25 @@ function revealWord() {
     const muenze = ExpeditionModule.naechsteMuenze(ladeExpeditionen(), insel);
     if (!muenze) return;
     const fehlt = ExpeditionModule.fehlende(state.words, insel, rangIndex(), muenze);
-    alert(fehlt.length
-      ? `Für die Expedition zur ${insel}-Insel fehlt noch:\n\n${fehlt.map(f => `• ${f}`).join('\n')}`
-      : `Die Expedition zur ${insel}-Insel kann starten. Tippe die Karte noch einmal an.`);
+    if (!fehlt.length) {
+      alert(`Die Expedition zur ${insel}-Insel kann starten. Tippe die Karte noch einmal an.`);
+      return;
+    }
+    const status = f => f.art === 'rang' ? 'sammle ⭐ und steig auf'
+      : f.art === 'woerter' ? 'die Insel braucht mehr Wörter' : gegenstandStatus(f.name);
+    document.getElementById('insel-fehlt-titel').textContent = `🏝️ Für die ${insel}-Insel fehlt noch:`;
+    document.getElementById('insel-fehlt-liste').innerHTML = fehlt.map(f =>
+      `<li class="fehlt">${fehltBildHtml(f)}<span>${escapeHtml(f.text)}<small>${escapeHtml(status(f))}</small></span></li>`).join('');
+    document.getElementById('insel-fehlt-dialog').showModal();
+  }
+  // Bild zu einem fehlenden Teil: Rangbild, Gegenstands-/Schiffsbild oder ein Wörter-Symbol
+  function fehltBildHtml(f) {
+    if (f.art === 'rang') {
+      const rang = RangModule.RAENGE.find(r => r.name === f.name);
+      return rang ? RangModule.symbolHtml(rang, 'fehlt-bild') : '';
+    }
+    if (f.art === 'woerter') return '<span class="fehlt-bild" aria-hidden="true">📝</span>';
+    return `<span class="fehlt-bild">${gegenstandBildHtml(f.name)}</span>`;
   }
 
   // Antippen eines Insel-Rechtecks: laufende Expedition fortsetzen oder nach Rückfrage starten
@@ -6370,6 +6400,10 @@ function revealWord() {
         : naechster ? `Noch ${zahl(fehlt)} ⭐ bis zum ${naechster.name}. ` : ''}Erfahrungspunkte (⭐) bekommst du für Wörter in deinen Boxen und für Münzen. Dein Rang geht nie verloren.</p>`;
   }
 
+  // Was mit einem fehlenden Gegenstand zu tun ist: Wort lernen (schon bekommen, ❓), bauen oder finden
+  function gegenstandStatus(name, besitz = new Set(ladeGegenstaende().map(g => g.name))) {
+    return besitz.has(name) ? '❓ Wort lernen' : GegenstandModule.baubar(name) ? 'noch bauen' : 'noch finden';
+  }
   // F-34: Gegenstände, die der nächste Rang außer den Sternen verlangt (vorhanden = Wort ab Box 2)
   function rangGegenstaendeHtml(rangName) {
     const namen = GEGENSTAND_DATEN.gegenstaendeJeRang?.[rangName] || [];
@@ -6377,8 +6411,7 @@ function revealWord() {
     const besitz = new Set(ladeGegenstaende().map(g => g.name));
     const eintraege = namen.map(name => {
       const da = GegenstandModule.vorhanden(name, state.words);
-      const status = da ? '✅ hast du' : besitz.has(name) ? '❓ Wort lernen'
-        : GegenstandModule.baubar(name) ? 'noch bauen' : 'noch finden';
+      const status = da ? '✅ hast du' : gegenstandStatus(name, besitz);
       return `<li class="${da ? 'da' : 'fehlt'}">${gegenstandBildHtml(name)}<span>${escapeHtml(name)}<small>${status}</small></span></li>`;
     }).join('');
     return `<div class="rang-gegenstaende"><p>Dafür brauchst du außerdem:</p><ul>${eintraege}</ul></div>`;
