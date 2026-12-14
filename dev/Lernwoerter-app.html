@@ -319,7 +319,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .pirat-rolle span { margin-top: 2px; padding: 2px 10px; border-radius: 999px; background: #5b3a12; color: #fff6df; font-size: 14px; font-weight: 800; }
 .pirat-rolle:focus-visible { outline: 3px solid #a5b4fc; border-radius: 12px; }
 @keyframes rolle-wackelt { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-9deg); } 80% { transform: rotate(9deg); } 90% { transform: rotate(-5deg); } }
-.pirat-dialog { box-sizing: border-box; width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); padding: 18px; border: 3px solid #5b3a12; border-radius: 18px; background: linear-gradient(#33415c, #1e293b); color: #fff6df; }
+.pirat-dialog { box-sizing: border-box; width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); padding: 18px; border: 3px solid #5b3a12; border-radius: 18px; background: linear-gradient(rgba(15,23,42,.2), rgba(15,23,42,.35) 60%, rgba(15,23,42,.85)), url('./images/hafenlokal.webp') center / cover, #1e293b; color: #fff6df; }
 .pirat-dialog::backdrop { background: rgba(15,23,42,.75); }
 .pirat-blase { position: relative; margin: 0 0 18px; padding: 14px 16px; border-radius: 18px; background: #fffdf5; color: #3b2a14; font-size: 18px; font-weight: 700; line-height: 1.45; }
 .pirat-blase::after { content: ''; position: absolute; left: 52%; bottom: -15px; border: 8px solid transparent; border-top-color: #fffdf5; }
@@ -341,7 +341,22 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 @keyframes gebaut-auftauchen { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .gebaut-liste li { animation: none; } }
 .setting-select { grid-column: 2; min-height: 44px; max-width: 46vw; padding: 9px 8px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; color: #1e293b; font-size: 16px; font-weight: 700; }
-@media (prefers-reduced-motion: reduce) { .pirat-rolle, .karte-nebel-weg, .expedition-karte::after { animation: none; } }
+.papagei-knopf { position: fixed; left: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: center; padding: 6px 10px; border: 0; background: none; cursor: pointer; animation: rolle-wackelt 2.4s ease-in-out infinite; }
+.papagei-knopf[hidden] { display: none; }
+.papagei-vogel { font-size: 48px; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+.papagei-knopf span:last-child { margin-top: 2px; padding: 2px 10px; border-radius: 999px; background: #047857; color: #fff; font-size: 14px; font-weight: 800; }
+.papagei-knopf:focus-visible { outline: 3px solid #a5b4fc; border-radius: 12px; }
+.papagei-dialog { box-sizing: border-box; width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 18px; border: 3px solid #047857; border-radius: 18px; background: linear-gradient(#065f46, #1e293b); color: #fff6df; }
+.papagei-dialog::backdrop { background: rgba(15,23,42,.75); }
+.papagei-gross { margin: 0 0 10px; font-size: 56px; text-align: center; }
+.papagei-plaene { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
+.papagei-plaene li { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; padding: 10px; border-radius: 14px; background: #fffaf0; color: #3b2a14; }
+.papagei-plaene b { font-size: 22px; color: #92400e; }
+.papagei-teil { display: inline-flex; flex-direction: column; align-items: center; font-size: 14px; font-weight: 700; }
+.papagei-teil .bau-bild { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; font-size: 30px; }
+.papagei-teil .bau-bild img { width: 44px; height: 44px; object-fit: contain; }
+.papagei-dialog .btn { display: block; margin: 0 auto; min-width: 160px; min-height: 52px; font-size: 18px; }
+@media (prefers-reduced-motion: reduce) { .papagei-knopf, .pirat-rolle, .karte-nebel-weg, .expedition-karte::after { animation: none; } }
 .schatzkarte-leer { margin: 0; font-style: italic; }
 .schaetze-bereich { margin: 14px 0 18px; }
 .schaetze-bereich h3 { margin: 0; font-size: 17px; }
@@ -1001,6 +1016,13 @@ button.expedition-karte.gesperrt { cursor: pointer; }
   <ul id="bau-baum" class="bau-baum"></ul>
   <p id="bau-grund" class="bau-grund"></p>
   <form method="dialog"><button class="btn btn-success">Verstanden</button></form>
+ </dialog>
+ <button id="papagei-knopf" class="papagei-knopf" type="button" onclick="UIController.papageiOeffnen()" aria-label="Der Papagei bringt eine Nachricht. Antippen" hidden><span class="papagei-vogel" aria-hidden="true">🦜</span><span>Krraah!</span></button>
+ <dialog id="papagei-dialog" class="papagei-dialog" aria-label="Nachricht vom Papagei">
+  <p id="papagei-text" class="pirat-blase" aria-live="polite"></p>
+  <p class="papagei-gross" aria-hidden="true">🦜📜</p>
+  <ul id="papagei-plaene" class="papagei-plaene"></ul>
+  <form method="dialog"><button class="btn btn-success">Danke, Papagei!</button></form>
  </dialog>
  <dialog id="pirat-dialog" class="pirat-dialog" aria-label="Angebot des Piraten">
   <p id="pirat-text" class="pirat-blase" aria-live="polite"></p>
@@ -4205,6 +4227,7 @@ const UIController = (() => {
     if (tab === 'hafen') renderHafen();
     if (tab === 'data') { updateDailyGoalUI(); renderPiratEinstellung(); renderRueckfall(); }
     zeigePiratRolle(tab);
+    zeigePapagei(tab);
     if (tab === 'learn') {
       const promotedWords = taeglichAuffuellen();
       if (promotedWords.length > 0) {
@@ -5844,6 +5867,76 @@ function revealWord() {
     document.getElementById('pirat-rolle').hidden = true;
     piratSagt('Pah! Dann eben nicht. Aber ich komme wieder …', 'abschied');
   }
+  // F-46: Der Papagei bringt den Bauplan, wenn ein fehlender Bau das Spiel blockiert
+  // (Sterne für den nächsten Rang reichen, aber ein Rang-Gegenstand fehlt; oder eine entdeckte Insel
+  // hat den Rang, aber Schiff oder Ausrüstung fehlen) und alle Zutaten schon ab Box 2 vorhanden sind.
+  // Fehlt eine Zwischenstufe, meldet er die Zwischenstufe. Höchstens einmal am Tag je Gegenstand.
+  function blockierendeZiele() {
+    const ziele = [];
+    const rangNr = rangIndex();
+    const naechster = RangModule.RAENGE[rangNr + 1];
+    if (naechster && (StorageModule.getProfilDaten('hoechststand') || 0) >= naechster.ab) {
+      ziele.push(...(GEGENSTAND_DATEN.gegenstaendeJeRang?.[naechster.name] || []));
+    }
+    const daten = ladeExpeditionen();
+    entdeckteInseln().map(e => e.insel).forEach(insel => {
+      if (daten.laufend[insel] || !ExpeditionModule.naechsteMuenze(daten, insel)) return;
+      if (ExpeditionModule.rangFehlt(insel, rangNr)) return;
+      const schiff = GEGENSTAND_DATEN.schiffJeInsel?.[insel];
+      if (schiff) ziele.push(schiff);
+      ziele.push(...(GEGENSTAND_DATEN.ausruestungJeInsel?.[insel] || []));
+    });
+    return [...new Set(ziele)];
+  }
+  // Gegenstände, die das Kind jetzt bauen kann und die einen blockierenden Gegenstand näher bringen
+  function papageiBauplaene() {
+    if (serverMode) return [];
+    const besitz = new Set(ladeGegenstaende().map(g => g.name));
+    const treffer = new Set();
+    const suche = (name, pfad) => {
+      if (besitz.has(name) || istVorhanden(name) || pfad.includes(name)) return;
+      const r = GegenstandModule.rezeptVon(name);
+      if (!r) return;                                      // Grundstoff: muss gefunden werden
+      if (r.zutaten.every(istVorhanden)) { treffer.add(r.ergebnis); return; }
+      r.zutaten.forEach(z => suche(z, [...pfad, name]));
+    };
+    blockierendeZiele().forEach(z => suche(z, []));
+    return [...treffer];
+  }
+  const papageiDaten = () => StorageModule.getProfilDaten('papagei') || {};
+  // Gegenstände, die der Papagei heute noch nicht gemeldet hat
+  function papageiNeu() {
+    const heute = DailyLearningModule.getLocalDate();
+    const gemeldet = papageiDaten();
+    return papageiBauplaene().filter(name => gemeldet[name] !== heute);
+  }
+  let papageiTab = null;
+  // Nur im Hafen und in der Schatztruhe, wie der Pirat
+  function zeigePapagei(tab = papageiTab) {
+    papageiTab = tab;
+    document.getElementById('papagei-knopf').hidden = !((tab === 'hafen' || tab === 'treasure') && papageiNeu().length);
+  }
+  function papageiOeffnen() {
+    const namen = papageiNeu();
+    if (!namen.length) return;
+    // mit Artikel im Akkusativ: „für den Kompass“, „für das Glas“
+    const mitArtikel = name => (GegenstandModule.wortVon(name, state.words)?.stammdaten?.wort || GegenstandModule.neuesWort(name)?.stammdaten?.wort || name).replace(/^der /, 'den ');
+    const teile = namen.map(mitArtikel);
+    const was = teile.length > 1 ? `${teile.slice(0, -1).join(', ')} und ${teile[teile.length - 1]}` : teile[0];
+    document.getElementById('papagei-text').textContent = namen.length > 1
+      ? `Krraah! Ich hab’s gesehen! Du hast schon alles für ${was}! Hier sind die Baupläne. Ab in die Werkstatt in der Schatztruhe!`
+      : `Krraah! Ich hab’s gesehen! Du hast schon alles für ${was}! Hier ist der Bauplan. Ab in die Werkstatt in der Schatztruhe!`;
+    const teil = name => `<span class="papagei-teil"><span class="bau-bild">${gegenstandBildHtml(name)}</span>${escapeHtml(name)}</span>`;
+    document.getElementById('papagei-plaene').innerHTML = namen.map(name => {
+      const r = GegenstandModule.rezeptVon(name);
+      return `<li>${r.zutaten.map(teil).join('<b aria-hidden="true">+</b>')}<b aria-hidden="true">=</b>${GegenstandModule.ergebnisse(r).map(teil).join('<b aria-hidden="true">+</b>')}</li>`;
+    }).join('');
+    const heute = DailyLearningModule.getLocalDate();
+    StorageModule.setProfilDaten({ papagei: { ...papageiDaten(), ...Object.fromEntries(namen.map(n => [n, heute])) } });
+    document.getElementById('papagei-knopf').hidden = true;
+    AudioModule.playDailyGoalSuccess();
+    document.getElementById('papagei-dialog').showModal();
+  }
   // Settings (Eltern): nur der Preis für das aktive Profil (die Insel wählt das Spiel selbst)
   function renderPiratEinstellung() {
     document.getElementById('pirat-preis-einstellung').hidden = serverMode;
@@ -6362,6 +6455,7 @@ function revealWord() {
     werkstattInhalt = [];
     werkstattMeldung = `🔨 Gebaut: ${neu.map(g => g.name).join(' und ')}! Lerne ${neu.length > 1 ? 'die Wörter' : 'das Wort'} beim Entdecken, dann kannst du damit weiterbauen.`;
     renderGegenstaende();
+    zeigePapagei();
     zeigeGebaut(neu.map(g => g.name));
   }
   // Baum aus Zwischenstoffen und Grundstoffen eines gebauten Gegenstands (Rezepte werden nicht verbraucht, F-33)
@@ -6718,6 +6812,7 @@ function revealWord() {
     auftraegeHolen,
     schatzkarteOeffnen,
     piratOeffnen,
+    papageiOeffnen,
     piratKaufen,
     piratAblehnen,
     werkstattLeeren,
