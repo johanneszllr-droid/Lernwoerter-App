@@ -20647,5 +20647,23 @@
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
+  },
+  {
+    "id": 1795460511625,
+    "stammdaten": {
+      "wort": "Kork",
+      "beispielsatz": "Momo baut aus einem Stück Kork ein kleines Boot, das prima schwimmt.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Korke",
+      "emoji": "🪵",
+      "strategie": [
+        "Verlängern: die Korke"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
   }
 ]
