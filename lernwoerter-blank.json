@@ -20665,5 +20665,23 @@
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
+  },
+  {
+    "id": 1795460511626,
+    "stammdaten": {
+      "wort": "Zink",
+      "beispielsatz": "Der alte Eimer im Garten ist aus Zink und rostet deshalb nicht.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🪣",
+      "strategie": [
+        "Merkwort: Zink endet mit nk"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
   }
 ]
