@@ -3578,6 +3578,7 @@ const UIController = (() => {
     lastIntensiveWordId: null,
     checkInProgress: false, // true, solange eine digitale Eingabe geprüft wird
     retryAfterWrong: false, // true, wenn Kind nach falscher Antwort das Wort wiederholt
+    zweiterVersuch: null, // nach falscher Antwort: startet beim Tippen auf „Weiter“ den 2. Versuch
     kartenFehler: false, // true, wenn die aktuelle Karte schon einen falschen Versuch hatte
     awaitingRetryWrite: false, // true, wenn Kind im Papier-Modus das Wort nochmal schreiben soll
     cardToken: 0            // zählt bei jeder neuen Karte hoch, um verspätete Ergebnisse zu erkennen
@@ -4517,6 +4518,7 @@ const UIController = (() => {
   // gleichesWort: aktuelles Wort behalten (z. B. beim Wechsel Papier/Digital)
   function nextWord(autoSpeak = true, gleichesWort = false) {
     state.cardToken++;
+    state.zweiterVersuch = null;
     state.checkInProgress = false;
     state.helpUsed = false;
     clearTimeout(peekTimeout);
@@ -4859,7 +4861,8 @@ function revealWord() {
       fehlWort.userdaten.fehlerZaehler = (Number(fehlWort.userdaten.fehlerZaehler) || 0) + 1;
       await saveAndRefresh();
 
-      // Nach falscher Antwort: Lösung 1,5 Sekunden zeigen, dann direkt nochmal schreiben
+      // Nach falscher Antwort: Lösung und Hinweise bleiben stehen, bis das Kind auf „Weiter“ tippt;
+      // erst dann kommt der 2. Versuch (zweiterVersuch)
       state.retryAfterWrong = true;
       state.checkInProgress = false;
       state.pendingIsCorrect = false;
@@ -4869,7 +4872,8 @@ function revealWord() {
       document.getElementById('peek-button').style.display = 'none';
       document.getElementById('digital-next-area').style.display = 'none';
 
-      setTimeout(() => {
+      state.zweiterVersuch = () => {
+        state.zweiterVersuch = null;
         if (state.cardToken !== cardToken) return; // Karte hat sich geändert
 
         // Feedback und Lösung verstecken, Inputfeld freigeben
@@ -4892,8 +4896,15 @@ function revealWord() {
         primaryButton.classList.add('image-action');
         document.getElementById('primary-action-icon').innerHTML = '<img class="action-image" src="./images/momo-ergebnis.webp" alt="">';
         document.getElementById('primary-action-text').textContent = 'Prüfen';
-      }, 1500);
+      };
 
+      document.getElementById('primary-action-icon').innerHTML = '<img class="action-image" src="./images/maus_weiter_512-1.webp" alt="">';
+      document.getElementById('primary-action-text').textContent = 'Weiter';
+      const weiterButton = document.getElementById('dock-primary-btn');
+      weiterButton.classList.remove('image-action');
+      weiterButton.classList.add('digital-next');
+      weiterButton.style.display = 'flex';
+      weiterButton.focus();
       return;
     }
 
@@ -4922,7 +4933,9 @@ function revealWord() {
       return;
     }
 
-    if (document.getElementById('digital-input-area').style.display !== 'none') {
+    if (state.zweiterVersuch) {
+      state.zweiterVersuch();
+    } else if (document.getElementById('digital-input-area').style.display !== 'none') {
       checkDigitalAnswer();
     } else if (document.getElementById('digital-next-area').style.display !== 'none') {
       proceedFromDigital();

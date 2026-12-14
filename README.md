@@ -78,7 +78,9 @@ Bei jeder neuen Karte liest die App **zuerst das Wort und danach den vollständi
    - *Doppelt, weil der Vokal kurz ist*
    - *Verlängern: die Schrän**k**e* (bei „Schrang“ statt „Schrank“)
    - *Ableiten: Hand → Hände*
-4. **Weiter** bewertet die Karte und zeigt die nächste.
+
+   Lösung und Hinweise bleiben stehen, bis Ihr Kind auf **Weiter** tippt (oder Enter drückt). So hat es Zeit, die Fehlerstellen in Ruhe anzuschauen. Danach schreibt es das Wort ein zweites Mal (**2. Versuch**). Die Karte zählt trotzdem als Fehler.
+4. Nach einer richtigen Eingabe bewertet **Weiter** die Karte und zeigt die nächste.
 
 ### Der Knopf „Tipp“
 
