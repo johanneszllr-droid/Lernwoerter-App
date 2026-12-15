@@ -5395,7 +5395,7 @@ function revealWord() {
       const eintraege = woerter
         .filter(w => w.userdaten?.letzteAntwort && w.userdaten.letztePruefung &&
           tagesSchluessel(new Date(w.userdaten.letztePruefung)) === schluessel)
-        .map(w => `<li><span>${esc(w.stammdaten.emoji || '')} <strong>${esc(w.stammdaten.wort)}</strong></span>
+        .map(w => `<li><span>${escapeHtml(w.stammdaten.emoji || '')} <strong>${escapeHtml(w.stammdaten.wort)}</strong></span>
           <span>${w.userdaten.letzteAntwort === 'richtig' ? '✅ richtig' : '❌ falsch'}</span></li>`)
         .join('');
       const summe = beantwortet === 0
@@ -5453,7 +5453,7 @@ function revealWord() {
       noDataEl.style.display = 'none';
       wordStats.forEach((item, idx) => {
         const li = document.createElement('li');
-        li.innerHTML = `<span>${idx + 1}. ${esc(item.emoji)} <strong>${esc(item.wort)}</strong></span>
+        li.innerHTML = `<span>${idx + 1}. ${escapeHtml(item.emoji)} <strong>${escapeHtml(item.wort)}</strong></span>
           <span class="word-error-count">${item.fehlerZaehler}× falsch</span>`;
         listEl.appendChild(li);
       });
