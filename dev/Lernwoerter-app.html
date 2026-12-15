@@ -113,6 +113,10 @@
  .action-bar { display: grid; gap: 10px; padding-top: 18px; border-top: 1px solid #f1f5f9; }
  .action-bar.before { grid-template-columns: repeat(3,minmax(0,1fr)); }
  .action-bar.after { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ /* Feste Plätze: Vorlesen links, Tipp Mitte, Prüfen/Lösung rechts – auch wenn ein Knopf ausgeblendet ist */
+ #speak-button { grid-column: 1; }
+ #peek-button { grid-column: 2; }
+ #dock-primary-btn { grid-column: 3; }
  .action-button { min-width: 0; min-height: 54px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 12px; border: 1px solid transparent; border-radius: 16px; font-size: 13px; font-weight: 800; cursor: pointer; transition: transform .12s ease, background .15s ease; }
  #actionBarBefore .action-button { min-height: 74px; gap: 11px; padding: 14px 16px; font-size: 17px; }
  #actionBarBefore .action-button .action-icon { font-size: 19.5px; }

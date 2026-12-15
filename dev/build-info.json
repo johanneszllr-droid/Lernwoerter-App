@@ -1,5 +1,5 @@
 {
-  "commitName": "Expedition: fehlende Gegenstände mit Bildern zeigen",
-  "commitHash": "98d31a4e3c47",
-  "builtAt": "2026-12-14T20:21:12Z"
+  "commitName": "Fix: Prüfen-Knopf bleibt rechts, auch ohne Tipp-Knopf",
+  "commitHash": "b9d22aaea906",
+  "builtAt": "2026-12-15T09:49:31Z"
 }
