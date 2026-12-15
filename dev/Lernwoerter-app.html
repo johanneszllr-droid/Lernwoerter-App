@@ -587,10 +587,10 @@ button.expedition-karte.gesperrt { cursor: pointer; }
  @keyframes cardPop { 0% { transform: scale(.98) translateY(6px); opacity: .6; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
  .animate-card { animation: cardPop .28s cubic-bezier(.22,1,.36,1) forwards; }
  @media (max-width: 760px) {
-  .app-shell { padding: 10px 12px 96px; gap: 14px; }
+  .app-shell { padding: 8px 12px 96px; gap: 8px; }
   .kid-nav { position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 40; box-shadow: 0 8px 30px rgba(15,23,42,.18); background: rgba(255,255,255,.97); }
   .kid-tab { flex-direction: column; gap: 2px; min-height: 58px; font-size: 13px; }
-  .app-header { position: sticky; top: 6px; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 6px; padding: 9px; border-radius: 19px; }
+  .app-header { position: static; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 6px; padding: 9px; border-radius: 19px; }
   .header-actions { gap: 6px; }
   .menu-toggle { width: 38px; height: 38px; padding: 0; font-size: 21px; }
   .audio-toggle { min-height: 38px; padding: 7px 9px; font-size: 11px; }
@@ -599,12 +599,27 @@ button.expedition-karte.gesperrt { cursor: pointer; }
   .btn-mode { padding: 8px 7px; font-size: 11px; }
   .filter-bar { justify-content: center; }
   .learning-card { min-height: 420px; padding: 16px 14px; border-radius: 23px; }
-  .learning-card-header { padding-bottom: 12px; }
+  .learning-card-header { padding-bottom: 8px; }
   .box-info-group { gap: 7px; }
-  .learning-card-main { padding: 22px 0; }
-  .emoji-badge { width: 136px; height: 136px; border-radius: 23px; }
-  .word-icon { font-size: 106px; }
-  .word-icon img { width: 106px; height: 106px; }
+  .learning-card-main { padding: 10px 0; gap: 10px; }
+  .emoji-badge { width: 96px; height: 96px; border-radius: 20px; }
+  .word-icon { font-size: 72px; }
+  .word-icon img { width: 76px; height: 76px; }
+  /* Ort steht schon in der unteren Leiste; im Elternbereich bleibt der Titel */
+  body:has(.kid-tab.active) .current-section { display: none; }
+  /* Kompakte Schreibansicht bei offener Bildschirmtastatur */
+  body.schreibt .app-header, body.schreibt .kid-nav, body.schreibt .learning-toolbar, body.schreibt .learning-card-header, body.schreibt .papagei-knopf, body.schreibt .pirat-rolle { display: none; }
+  body.schreibt .app-shell { padding-top: 8px; }
+  body.schreibt .learning-card { min-height: 0; padding: 10px 12px; }
+  body.schreibt .learning-card-main { flex: none; padding: 0 0 10px; }
+  body.schreibt .emoji-badge { width: 84px; height: 84px; }
+  body.schreibt .word-icon { font-size: 62px; }
+  body.schreibt .word-icon img { width: 66px; height: 66px; }
+  body.schreibt .action-bar { padding-top: 8px; }
+  body.schreibt-eng .learning-card-main { gap: 6px; padding-bottom: 6px; }
+  body.schreibt-eng .emoji-badge { width: 44px; height: 44px; border-radius: 12px; }
+  body.schreibt-eng .word-icon { font-size: 32px; }
+  body.schreibt-eng .word-icon img { width: 34px; height: 34px; }
   .action-bar { gap: 7px; padding-top: 13px; }
   .action-bar.before { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .action-button { min-height: 52px; gap: 4px; padding: 8px 5px; font-size: 10px; flex-direction: column; }
@@ -3612,6 +3627,48 @@ const SchatzkarteModule = (() => {
   }
 
   return { svg, namen: NAMEN.map(([name]) => name) };
+})();
+
+// Handy: kompakte Schreibansicht, solange die Bildschirmtastatur offen ist (Klasse „schreibt“,
+// Regeln im CSS unter 760 Pixel Breite). Reicht der Platz nicht, wird das Bild noch kleiner („schreibt-eng“).
+(() => {
+  const klein = window.matchMedia('(max-width: 760px)');
+  const sicht = window.visualViewport;
+  if (!sicht) return;
+  let endeTimer = null;
+  let breite = window.innerWidth;
+  let volleHoehe = window.innerHeight;
+
+  // Nur der Cursor im Feld reicht nicht: Die App setzt ihn bei jedem Wort selbst hinein.
+  // Manche Browser verkleinern mit der Tastatur das ganze Fenster, darum Vergleich mit der größten Höhe.
+  function tastaturOffen() {
+    if (window.innerWidth !== breite) {
+      breite = window.innerWidth;
+      volleHoehe = window.innerHeight;
+    }
+    volleHoehe = Math.max(volleHoehe, window.innerHeight);
+    return klein.matches && document.activeElement?.id === 'user-input'
+      && volleHoehe - sicht.height * sicht.scale > 120;
+  }
+
+  function pruefen() {
+    const klassen = document.body.classList;
+    clearTimeout(endeTimer);
+    if (!tastaturOffen()) {
+      // Kurz warten: Der Tipp auf „Prüfen“ soll nicht auf der wieder erscheinenden Leiste landen
+      endeTimer = setTimeout(() => klassen.remove('schreibt', 'schreibt-eng'), 400);
+      return;
+    }
+    const neu = !klassen.contains('schreibt');
+    klassen.add('schreibt');
+    klassen.remove('schreibt-eng');
+    const unten = document.getElementById('actionBarBefore').getBoundingClientRect().bottom + window.scrollY;
+    klassen.toggle('schreibt-eng', unten > sicht.height);
+    if (neu) window.scrollTo(0, 0);
+  }
+  sicht.addEventListener('resize', pruefen);
+  document.addEventListener('focusin', pruefen);
+  document.addEventListener('focusout', pruefen);
 })();
 
 const UIController = (() => {
