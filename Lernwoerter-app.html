@@ -2408,7 +2408,8 @@ const ExpeditionModule = (() => {
     return a;
   }
   // Wörter für die Münze auswählen (beim Start festgelegt):
-  // erst Wörter ab der bevorzugten Stufe (schwerere immer erlaubt), dann von oben nach unten auffüllen;
+  // Bronze/Silber (Stufe 1): erst Stufe-1-Wörter, nur bei Mangel aufwärts (2, 3, 4).
+  // Gold/Diamant/Atomic: erst Wörter ab der bevorzugten Stufe (schwerere immer erlaubt), dann von oben nach unten auffüllen;
   // innerhalb einer Gruppe heute fällige zuerst, dann noch nicht in früheren Münzen gewesene (O-24), sonst zufällig;
   // Truhen-Wörter (B6) nur zum Auffüllen (F-17).
   function auswahl(words, daten, insel, muenze) {
@@ -2419,6 +2420,11 @@ const ExpeditionModule = (() => {
     const vorrang = w => (LeitnerModule.isDue(w) ? 0 : 2) + (schonDran.has(String(w.id)) ? 1 : 0);
     const sortiert = liste => mische(liste).sort((x, y) => vorrang(x) - vorrang(y));
     const ordne = liste => {
+      if (muenze.stufe === 1) {
+        const reihe = [];
+        for (let d = 1; d <= 4; d++) reihe.push(...sortiert(liste.filter(w => dWert(w) === d)));
+        return reihe;
+      }
       const bevorzugt = sortiert(liste.filter(w => dWert(w) >= muenze.stufe));
       const auffuellen = [];
       for (let d = muenze.stufe - 1; d >= 1; d--) auffuellen.push(...sortiert(liste.filter(w => dWert(w) === d)));
