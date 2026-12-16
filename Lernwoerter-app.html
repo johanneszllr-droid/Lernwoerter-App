@@ -201,6 +201,14 @@
  .difficult-words-list li { padding: 8px 0; color: #475569; font-size: 13px; line-height: 1.6; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; }
  .difficult-words-list li:last-child { border-bottom: none; }
  .word-error-count { display: inline-block; min-width: 28px; padding: 2px 8px; border-radius: 6px; background: #fee2e2; color: #991b1b; font-weight: 700; font-size: 11px; text-align: center; }
+ .word-error-count.ohne-fehler { background: #f1f5f9; color: #475569; }
+ .intensiv-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 8px; }
+ .intensiv-kopf h4 { margin: 0; }
+ .intensiv-kopf label { display: flex; align-items: center; gap: 8px; color: #64748b; font-size: 12px; font-weight: 700; }
+ .intensiv-kopf select { min-height: 44px; max-width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; color: #1e293b; font-size: 16px; font-weight: 700; }
+ .intensiv-wort { min-width: 0; overflow-wrap: anywhere; }
+ .intensiv-wort small { display: block; color: #64748b; font-size: 12px; }
+ #intensiv-liste .word-error-count { flex: 0 0 auto; margin-left: 10px; }
 .stats-tage { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 0 0 18px; }
 .stats-tag { padding: 12px 14px; border-radius: 14px; background: #f8fafc; }
 .stats-tag h4 { margin: 0 0 6px; color: #1e293b; font-size: 15px; }
@@ -881,6 +889,19 @@ button.expedition-karte.gesperrt { cursor: pointer; }
       </div>
      </div>
      <div class="stats-tage" id="stats-tage"></div>
+     <div class="stats-difficult-words" id="intensiv-uebersicht">
+      <div class="intensiv-kopf">
+       <h4>⭐ Aktive Intensivwörter <span id="intensiv-anzahl"></span></h4>
+       <label>Sortierung
+        <select id="intensiv-sortierung" onchange="UIController.renderIntensivUebersicht()">
+         <option value="fehler" selected>Meiste Fehler zuerst</option>
+         <option value="alpha">Alphabetisch</option>
+        </select>
+       </label>
+      </div>
+      <ul id="intensiv-liste" class="difficult-words-list"></ul>
+      <p id="intensiv-leer" class="stats-tag-leer" hidden>Zurzeit ist kein Wort als Intensiv markiert. Markieren können Sie Wörter im Wörterbuch.</p>
+     </div>
      <div class="stats-difficult-words">
       <h4>🎯 Die 10 schwierigsten Wörter:</h4>
       <ol id="difficult-words-list" class="difficult-words-list"></ol>
@@ -5644,6 +5665,29 @@ function revealWord() {
     }).join('');
   }
 
+  // Intensivwörter (Elternbereich): alle markierten Wörter des aktiven Profils mit Box, letzter Antwort und Fehlern
+  function renderIntensivUebersicht() {
+    const ohneArtikel = w => String(w.stammdaten?.wort || '').replace(/^(der|die|das|ein|eine)\s+/i, '');
+    const fehler = w => Number(w.userdaten?.fehlerZaehler) || 0;
+    const alphabetisch = (a, b) => ohneArtikel(a).localeCompare(ohneArtikel(b), 'de');
+    const nachFehlern = document.getElementById('intensiv-sortierung').value === 'fehler';
+    const woerter = state.words
+      .filter(w => w.userdaten?.intensiv === true)
+      .sort((a, b) => (nachFehlern ? fehler(b) - fehler(a) : 0) || alphabetisch(a, b));
+
+    document.getElementById('intensiv-anzahl').textContent = `(${woerter.length})`;
+    document.getElementById('intensiv-leer').hidden = woerter.length > 0;
+    document.getElementById('intensiv-liste').innerHTML = woerter.map(w => {
+      const letzte = { richtig: ' · zuletzt ✅ richtig', falsch: ' · zuletzt ❌ falsch' }[w.userdaten.letzteAntwort] || '';
+      const anzahl = fehler(w);
+      return `<li>
+          <span class="intensiv-wort">${escapeHtml(w.stammdaten.emoji || '')} <strong>${escapeHtml(w.stammdaten.wort)}</strong>
+           <small>${escapeHtml(LeitnerModule.getBoxLabel(w.userdaten.box ?? 0))}${letzte}</small></span>
+          <span class="word-error-count${anzahl === 0 ? ' ohne-fehler' : ''}">${anzahl}× falsch</span>
+        </li>`;
+    }).join('');
+  }
+
   function renderStatistics() {
     const profil = serverMode ? { name: 'Server' } : StorageModule.getAktivesProfil();
     const profilName = profil?.name || 'Unbekannt';
@@ -5667,6 +5711,7 @@ function revealWord() {
     const rate = totalBeantwortet > 0 ? Math.round((totalRichtig / totalBeantwortet) * 100) : 0;
     document.getElementById('stat-rate').textContent = rate + '%';
     renderTagesansicht(protokoll, state.words);
+    renderIntensivUebersicht();
 
     const wordStats = state.words
       .filter(w => (w.userdaten?.fehlerZaehler ?? 0) > 0)
@@ -7338,6 +7383,7 @@ function revealWord() {
     renderWordList,
     renderStorageWordList,
     renderStatistics,
+    renderIntensivUebersicht,
     renderHafen,
     expeditionAntippen,
     expeditionVoraussetzungen,

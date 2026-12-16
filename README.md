@@ -138,6 +138,10 @@ Hier sehen Sie alle Wörter, alphabetisch oder nach Box sortiert, mit Suchfeld.
 
 **Tipp für gute Beispielsätze:** Das Lernwort sollte genau in der eingetragenen Form oder im Plural im Satz vorkommen. Nur dann kann die App es im Satz ausblenden. Sonst erscheint *„Dieser Satz wird ausgeblendet …“*.
 
+### 📊 Logbuch: aktive Intensivwörter
+
+Im Elternbereich zeigt das **Logbuch** unter *„Aktive Intensivwörter“* alle Wörter, die für das aktive Profil gerade als Intensiv markiert sind – jeweils mit Box, letzter Antwort und Fehlerzahl. Sortieren lässt sich die Liste nach **Meiste Fehler zuerst** (so sehen Sie die größten Lücken oben) oder **Alphabetisch** (ohne Artikel, „der Apfel“ steht also unter A). Die Fehlerzahl zählt alle falschen Antworten seit Beginn bzw. seit dem letzten Zurücksetzen der Lernstände, nicht nur die aus dem Intensivtraining.
+
 ### ⚓ Hafen
 
 Im Hafen sieht Ihr Kind seine Expeditionen und alle seine Wörter als **Aufträge**:
