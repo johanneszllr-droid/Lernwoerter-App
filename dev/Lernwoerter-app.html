@@ -691,11 +691,9 @@ button.expedition-karte.gesperrt { cursor: pointer; }
  /* Saison-Skin Weihnachten „Hafenweihnacht“ (Vorschau: Werkstatt, dashboard/skin-weihnachten.html).
     Reine Deko, nur aktiv mit body.skin-weihnachten (SaisonModule) */
  .momo-bild { position: relative; display: inline-flex; flex: 0 0 auto; }
- .saison-schalter .sound-switch-indicator { margin-left: auto; }
- .saison-schalter small { display: block; color: #64748b; font-size: 12px; font-weight: 600; }
- .saison-schalter[aria-checked="true"] .sound-switch-indicator { background: #4f46e5; }
- .saison-schalter[aria-checked="true"] .sound-switch-indicator::after { transform: translateX(16px); }
- .saison-schalter:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+ .settings-schalter[aria-checked="true"] .sound-switch-indicator { background: #4f46e5; }
+ .settings-schalter[aria-checked="true"] .sound-switch-indicator::after { transform: translateX(16px); }
+ .settings-schalter:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
  .saison-szene { display: none; }
  .saison-karte-bild { position: relative; z-index: 2; flex: 0 0 52px; font-size: 38px; line-height: 52px; text-align: center; }
  .saison-gewinn { font-size: 96px; line-height: 1.2; }
@@ -773,8 +771,6 @@ button.expedition-karte.gesperrt { cursor: pointer; }
    <button class="nav-tab" id="nav-logbuch" data-tab="logbuch" onclick="showTab('logbuch')">📊 <span>Logbuch</span></button>
    <button class="nav-tab" id="nav-storage" data-tab="storage" onclick="showTab('storage')">📋 <span>Reihenfolge der Aufträge</span></button>
    <button class="nav-tab" id="nav-data" data-tab="data" onclick="showTab('data')">⚙️ <span>Settings</span></button>
-   <button class="nav-tab saison-schalter" id="satz-vorlesen-schalter" type="button" role="switch" aria-checked="true" onclick="UIController.toggleSatzVorlesen()">🔊 <span>Satz automatisch vorlesen<small>Das Wort wird immer vorgelesen</small></span><span class="sound-switch-indicator" aria-hidden="true"></span></button>
-   <button class="nav-tab saison-schalter" id="saison-schalter" type="button" role="switch" aria-checked="true" onclick="UIController.toggleSaisonSkin()">🎄 <span>Saison-Skin<small id="saison-hinweis"></small></span><span class="sound-switch-indicator" aria-hidden="true"></span></button>
    <button class="nav-tab" id="nav-profiles" type="button" hidden onclick="UIController.openProfileDialog('verwalten')">👤 <span>Profile</span></button>
    <button class="nav-tab" id="nav-guide" type="button" onclick="UIController.openGuide()">📘 <span>Anleitung</span></button>
   </nav>
@@ -1049,6 +1045,24 @@ button.expedition-karte.gesperrt { cursor: pointer; }
      </div>
      <div class="setting-row">
       <div class="setting-copy">
+       <span class="setting-label" id="satz-vorlesen-schalter-label">Satz automatisch vorlesen</span>
+       <span class="setting-description" id="satz-vorlesen-hinweis">Liest bei jeder neuen Karte nach dem Wort auch den Beispielsatz vor.</span>
+      </div>
+      <button class="audio-toggle settings-sound-toggle settings-schalter" id="satz-vorlesen-schalter" type="button" role="switch" aria-checked="true" aria-labelledby="satz-vorlesen-schalter-label" aria-describedby="satz-vorlesen-hinweis" onclick="UIController.toggleSatzVorlesen()">
+       <span class="sound-switch-indicator" aria-hidden="true"></span>
+      </button>
+     </div>
+     <div class="setting-row">
+      <div class="setting-copy">
+       <span class="setting-label" id="saison-schalter-label">Saison-Skin</span>
+       <span class="setting-description" id="saison-hinweis"></span>
+      </div>
+      <button class="audio-toggle settings-sound-toggle settings-schalter" id="saison-schalter" type="button" role="switch" aria-checked="true" aria-labelledby="saison-schalter-label" aria-describedby="saison-hinweis" onclick="UIController.toggleSaisonSkin()">
+       <span class="sound-switch-indicator" aria-hidden="true"></span>
+      </button>
+     </div>
+     <div class="setting-row">
+      <div class="setting-copy">
        <label class="setting-label" for="daily-goal-input">Tägliche Lerneinheit (Karten)</label>
        <p id="daily-goal-progress" class="setting-description" aria-live="polite"></p>
        <p id="streak-info" class="setting-description"></p>
@@ -1064,12 +1078,6 @@ button.expedition-karte.gesperrt { cursor: pointer; }
        <option value="box1">Zurück in Box 1</option>
        <option value="eine">Eine Box zurück</option>
       </select>
-     </div>
-     <div class="setting-row" id="pirat-preis-einstellung">
-      <div class="setting-copy">
-       <label class="setting-label" for="pirat-preis">Preis einer Seekarte (Dublonen)</label>
-      </div>
-      <input class="setting-number-input" id="pirat-preis" type="number" min="1" step="1" value="30" onchange="UIController.setPiratPreis(this.value)">
      </div>
     </div>
    </article>
@@ -1382,7 +1390,7 @@ const StorageModule = (() => {
       rang: null,             // erreichter Rang (Index in RangModule.RAENGE), F-34: Sterne und Gegenstände; fehlt er, gilt der Rang des Höchststands
       bonus: [],             // frühere Streak-Boni in Erfahrungspunkten (bis 06.12.2026), bleiben erhalten: [{ art: 'streak', datum, tage, taler }]
       dublonen: [],           // Geldbeutel, jede Buchung einzeln: [{ art: 'tagesziel' | 'streak' | 'rang' | 'seekarte', datum, betrag, tage?, rang?, insel? }]
-      pirat: { insel: null, preis: 30, pause: null }, // Angebot des Piraten: Insel (von Eltern gewählt), Preis, Tag der letzten Ablehnung
+      pirat: { pause: null }, // Pirat: Tag der letzten Ablehnung
       gegenstaende: [],       // Gegenstände (F-32): [{ name, quelle, datum, box, letztePruefung, fehlerZaehler }], siehe GegenstandModule
       uebergang: null         // Datum, an dem der Übergang (F-34) die Grundstoffe bis zum Rang verteilt hat; danach nie wieder
     };
@@ -4712,7 +4720,7 @@ const UIController = (() => {
     if (tab === 'storage') renderStorageWordList();
     if (tab === 'treasure') renderTreasureList();
     if (tab === 'hafen') renderHafen();
-    if (tab === 'data') { updateDailyGoalUI(); renderPiratEinstellung(); renderRueckfall(); }
+    if (tab === 'data') { updateDailyGoalUI(); renderRueckfall(); }
     zeigePiratRolle(tab);
     zeigePapagei(tab);
     if (tab === 'learn') {
@@ -4752,7 +4760,7 @@ const UIController = (() => {
     if (!result.saved) alert('Die Ton-Einstellung konnte nicht gespeichert werden.');
   }
 
-  // Elternmenü (je Profil): Saison-Skin an/aus (F-07); fehlt der Wert, ist er an
+  // Settings (Eltern, je Profil): Saison-Skin an/aus (F-07); fehlt der Wert, ist er an
   const saisonSkinAn = () => StorageModule.getProfilDaten('einstellungen')?.saisonSkin !== false;
   function renderSaisonSkin() {
     const an = saisonSkinAn();
@@ -4829,7 +4837,7 @@ const UIController = (() => {
     renderSaisonSkin();
   }
 
-  // Elternmenü (je Profil): Beispielsatz bei jeder neuen Karte automatisch vorlesen; fehlt der Wert, ist es an
+  // Settings (Eltern, je Profil): Beispielsatz bei jeder neuen Karte automatisch vorlesen; fehlt der Wert, ist es an
   const satzVorlesenAn = () => StorageModule.getProfilDaten('einstellungen')?.satzVorlesen !== false;
   function renderSatzVorlesen() {
     document.getElementById('satz-vorlesen-schalter').setAttribute('aria-checked', String(satzVorlesenAn()));
@@ -4925,7 +4933,7 @@ const UIController = (() => {
   }
 
   // Beim ersten Anzeigen einer Karte: erst das Wort, danach den vollständigen Beispielsatz vorlesen
-  // (den Satz nur, wenn er im Elternmenü nicht ausgeschaltet ist)
+  // (den Satz nur, wenn er in den Settings nicht ausgeschaltet ist)
   function speakCurrentWordWithSentence() {
     const current = state.words[state.currentWordIndex];
     if (state.currentWordIndex === -1 || !current) return;
@@ -6440,7 +6448,7 @@ function revealWord() {
   }
 
   // ---------------------------------------------------------------------------
-  // PIRAT (T-038): verkauft Seekarten. Eltern wählen Insel und Preis in den Settings; die Schriftrolle erscheint,
+  // PIRAT (T-038): verkauft Seekarten zum festen Preis. Die Insel wählt das Spiel selbst; die Schriftrolle erscheint,
   // sobald genug Dublonen im Beutel sind. Welche Insel es ist, erfährt das Kind erst nach dem Kauf.
   // ---------------------------------------------------------------------------
   const PIRAT_PREIS = 30;
@@ -6466,10 +6474,8 @@ function revealWord() {
     'Wüste': 'Dort liegt ein vergessener Palast voller Edelsteine. Nimm genug Wasser mit!',
     'Länder': 'Dort liegen Schätze aus aller Welt. Wie die dahin kamen? Keine Ahnung!'
   };
-  const piratDaten = () => {
-    const p = StorageModule.getProfilDaten('pirat') || {};
-    return { preis: Number.isSafeInteger(p.preis) && p.preis > 0 ? p.preis : PIRAT_PREIS, pause: p.pause || null };
-  };
+  // Ältere Profile haben hier noch einen eigenen Preis gespeichert; er gilt nicht mehr
+  const piratDaten = () => ({ pause: StorageModule.getProfilDaten('pirat')?.pause || null });
   // Inseln, die der Pirat noch verkaufen kann, in der Reihenfolge der Schatzkarte
   function verdeckteInseln() {
     const entdeckt = new Set(entdeckteInseln().map(e => e.insel));
@@ -6482,8 +6488,8 @@ function revealWord() {
   const piratInsel = () => verdeckteInseln().find(genugWoerter) || null;
   function piratDa() {
     if (serverMode) return false;
-    const { preis, pause } = piratDaten();
-    return Boolean(piratInsel()) && dublonenStand() >= preis && pause !== DailyLearningModule.getLocalDate();
+    const { pause } = piratDaten();
+    return Boolean(piratInsel()) && dublonenStand() >= PIRAT_PREIS && pause !== DailyLearningModule.getLocalDate();
   }
   // Nur im Hafen und in der Schatztruhe, damit beim Üben nichts ablenkt
   function zeigePiratRolle(tab) {
@@ -6497,20 +6503,18 @@ function revealWord() {
   function piratOeffnen() {
     if (!piratDa()) return;
     const insel = piratInsel();
-    const { preis } = piratDaten();
     const schatz = PIRAT_SCHATZ[insel] || 'Dort soll ein riesiger Schatz liegen. Angeblich.';
-    piratSagt(`Psst … he, du! Ja, du mit dem dicken Beutel! Ich habe da zufällig eine Seekarte gefunden. Frag nicht, wo. Sie führt zu einer geheimen Insel. ${schatz} Für dich nur ${preis} Dublonen, und wir haben uns nie gesehen!`, 'angebot');
+    piratSagt(`Psst … he, du! Ja, du mit dem dicken Beutel! Ich habe da zufällig eine Seekarte gefunden. Frag nicht, wo. Sie führt zu einer geheimen Insel. ${schatz} Für dich nur ${PIRAT_PREIS} Dublonen, und wir haben uns nie gesehen!`, 'angebot');
     document.getElementById('pirat-beutel').textContent = `In deinem Beutel: ${dublonenStand().toLocaleString('de-DE')} Dublonen`;
     document.getElementById('pirat-dialog').showModal();
   }
   function piratKaufen() {
     if (!piratDa()) return;
     const insel = piratInsel();
-    const { preis } = piratDaten();
-    const buchung = { art: 'seekarte', datum: DailyLearningModule.getLocalDate(), betrag: -preis, insel };
+    const buchung = { art: 'seekarte', datum: DailyLearningModule.getLocalDate(), betrag: -PIRAT_PREIS, insel };
     const vorher = { dublonen: dublonenListe(), pirat: piratDaten() };
     // Bezahlen und Aufdecken in einem Schritt speichern
-    if (!StorageModule.setProfilDaten({ dublonen: [...vorher.dublonen, buchung], pirat: { preis, pause: null } })) {
+    if (!StorageModule.setProfilDaten({ dublonen: [...vorher.dublonen, buchung], pirat: { pause: null } })) {
       StorageModule.setProfilDaten(vorher);
       alert('Der Kauf konnte nicht gespeichert werden. Deine Dublonen sind noch da.');
       return;
@@ -6714,19 +6718,6 @@ function revealWord() {
     AudioModule.playDailyGoalSuccess();
     document.getElementById('papagei-dialog').showModal();
   }
-  // Settings (Eltern): nur der Preis für das aktive Profil (die Insel wählt das Spiel selbst)
-  function renderPiratEinstellung() {
-    document.getElementById('pirat-preis-einstellung').hidden = serverMode;
-    if (serverMode) return;
-    document.getElementById('pirat-preis').value = piratDaten().preis;
-  }
-  function setPiratPreis(wert) {
-    const preis = Number(wert);
-    if (!Number.isSafeInteger(preis) || preis < 1) alert('Bitte gib eine positive ganze Zahl als Preis ein.');
-    else if (!StorageModule.setProfilDaten({ pirat: { ...piratDaten(), preis } })) alert('Der Preis konnte nicht gespeichert werden.');
-    renderPiratEinstellung();
-  }
-
   function renderHafen() {
     const box = w => w.userdaten?.box ?? 0;
     const sortiereAlpha = (a, b) => WortIdModule.ohneArtikel(a.stammdaten.wort).localeCompare(WortIdModule.ohneArtikel(b.stammdaten.wort), 'de');
@@ -7639,7 +7630,6 @@ function revealWord() {
     piratAblehnen,
     werkstattLeeren,
     werkstattBauen,
-    setPiratPreis,
     setRueckfall,
     celebrationWeiter,
     beendenZumHafen,
