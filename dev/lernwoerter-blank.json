@@ -20615,7 +20615,7 @@
     "id": 1795460510925,
     "stammdaten": {
       "wort": "Expeditionsschiff",
-      "beispielsatz": "Ein Expeditionsschiff baut man aus einer Fregatte mit Panzerung und Kanonen. Dazu braucht man Kanonenkugeln, Schwarzpulver, Pistolen und Enterhaken.",
+      "beispielsatz": "Ein Expeditionsschiff baut man aus einer Fregatte mit Panzerung und Kanonen. Dazu braucht man Kanonenkugeln, Schwarzpulver und Enterhaken.",
       "artikel": "das",
       "wortart": "Substantiv",
       "plural": "Expeditionsschiffe",
@@ -20701,6 +20701,414 @@
       ],
       "grundwortschatz": null,
       "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511628,
+    "stammdaten": {
+      "wort": "U-Boot",
+      "beispielsatz": "Momo taucht mit dem U-Boot zu den bunten Fischen hinab.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "U-Boote",
+      "emoji": "🤿",
+      "strategie": [
+        "Zerlegen: U + Boot",
+        "Merkwort: U-Boot schreibt man mit Bindestrich und oo"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511629,
+    "stammdaten": {
+      "wort": "Doppelter Blasebalg",
+      "beispielsatz": "Doppelter Blasebalg steht auf dem Schild neben dem großen Ofen.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Doppelte Blasebälge",
+      "emoji": "💨",
+      "strategie": [
+        "Verlängern: die Blasebälge",
+        "Merkwort: doppelt schreibt man mit pp"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511630,
+    "stammdaten": {
+      "wort": "Dreispitz",
+      "beispielsatz": "Momo trägt beim Piratenfest einen schwarzen Dreispitz auf dem Kopf.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Dreispitze",
+      "emoji": "🎩",
+      "strategie": [
+        "Zerlegen: drei + Spitze"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511631,
+    "stammdaten": {
+      "wort": "Blei",
+      "beispielsatz": "Das kleine Gewicht an der Angel ist aus Blei und schwer.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🎣",
+      "strategie": [
+        "Merkwort: Blei schreibt man mit ei"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511632,
+    "stammdaten": {
+      "wort": "Linse",
+      "beispielsatz": "Durch die Linse der Lupe sieht Momo den Käfer ganz groß.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Linsen",
+      "emoji": "🔍",
+      "strategie": [
+        "Schwingen: Lin-se"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511633,
+    "stammdaten": {
+      "wort": "Teleskop",
+      "beispielsatz": "Mit dem Teleskop schaut Momo am Abend den hellen Mond an.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Teleskope",
+      "emoji": "🔭",
+      "strategie": [
+        "Schwingen: Te-le-skop",
+        "Verlängern: die Teleskope"
+      ],
+      "tags": [
+        "Weltall",
+        "Fremdwörter",
+        "Technik"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511634,
+    "stammdaten": {
+      "wort": "Taschenuhr",
+      "beispielsatz": "Opa zieht seine alte Taschenuhr aus der Jacke und schaut nach der Zeit.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Taschenuhren",
+      "emoji": "⌚",
+      "strategie": [
+        "Zerlegen: Tasche + Uhr",
+        "Merkwort: Uhr schreibt man mit h"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511635,
+    "stammdaten": {
+      "wort": "Schiffschronometer",
+      "beispielsatz": "Das Schiffschronometer zeigt dem Kapitän auch bei hohen Wellen die genaue Zeit.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Schiffschronometer",
+      "emoji": "⏱️",
+      "strategie": [
+        "Zerlegen: Schiff + Chronometer",
+        "Merkwort: Chronometer schreibt man mit Ch"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Technik"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511636,
+    "stammdaten": {
+      "wort": "Ambra",
+      "beispielsatz": "Momo findet am Strand ein Stück Ambra, das besonders gut duftet.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Ambras",
+      "emoji": "🏖️",
+      "strategie": [
+        "Schwingen: Am-bra"
+      ],
+      "tags": [
+        "Natur",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511637,
+    "stammdaten": {
+      "wort": "Süßholz",
+      "beispielsatz": "Aus Süßholz macht man leckere Lakritze für Momo und seine Freunde.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🍬",
+      "strategie": [
+        "Zerlegen: süß + Holz",
+        "Merkwort: süß schreibt man mit ß"
+      ],
+      "tags": [
+        "Essen&Trinken",
+        "Natur"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511638,
+    "stammdaten": {
+      "wort": "Duftöl",
+      "beispielsatz": "Das Duftöl riecht wunderbar nach Orangen und frischen Blumen.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Duftöle",
+      "emoji": "🌸",
+      "strategie": [
+        "Zerlegen: Duft + Öl"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511639,
+    "stammdaten": {
+      "wort": "Flakon",
+      "beispielsatz": "In dem kleinen Flakon aus Glas ist ein feiner Duft für Oma.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Flakons",
+      "emoji": "🧴",
+      "strategie": [
+        "Merkwort: Flakon schreibt man mit k und endet mit on"
+      ],
+      "tags": [
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511640,
+    "stammdaten": {
+      "wort": "Parfüm",
+      "beispielsatz": "Mamas Parfüm duftet wie ein großer Strauß roter Rosen.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Parfüme",
+      "emoji": "🌹",
+      "strategie": [
+        "Merkwort: Parfüm schreibt man mit f und ü"
+      ],
+      "tags": [
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511641,
+    "stammdaten": {
+      "wort": "Globus",
+      "beispielsatz": "Auf dem Globus sucht Momo das Land, in dem die Kängurus leben.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Globen",
+      "emoji": "🌍",
+      "strategie": [
+        "Schwingen: Glo-bus"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Länder"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511642,
+    "stammdaten": {
+      "wort": "Astrolabium",
+      "beispielsatz": "Mit dem Astrolabium lesen Seefahrer an den Sternen ihren Weg ab.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Astrolabien",
+      "emoji": "✨",
+      "strategie": [
+        "Schwingen: As-tro-la-bi-um"
+      ],
+      "tags": [
+        "Weltall",
+        "Fremdwörter",
+        "Technik"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511643,
+    "stammdaten": {
+      "wort": "Stechzirkel",
+      "beispielsatz": "Momo misst mit dem Stechzirkel den Weg auf der Seekarte.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Stechzirkel",
+      "emoji": "📐",
+      "strategie": [
+        "Zerlegen: stechen + Zirkel"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511644,
+    "stammdaten": {
+      "wort": "Schatzkarte",
+      "beispielsatz": "Auf der Schatzkarte zeigt ein rotes Kreuz, wo das Gold liegt.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Schatzkarten",
+      "emoji": "🗺️",
+      "strategie": [
+        "Zerlegen: Schatz + Karte",
+        "Merkwort: Schatz schreibt man mit tz"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511645,
+    "stammdaten": {
+      "wort": "Kraken-Ei",
+      "beispielsatz": "Aus dem Kraken-Ei schlüpft bald ein winziger und neugieriger Krake.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Kraken-Eier",
+      "emoji": "🐙",
+      "strategie": [
+        "Zerlegen: Kraken + Ei",
+        "Merkwort: Kraken-Ei schreibt man mit Bindestrich"
+      ],
+      "tags": [
+        "Tiere"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511646,
+    "stammdaten": {
+      "wort": "Kristallschädel",
+      "beispielsatz": "In der Höhle funkelt ein Kristallschädel bunt im Licht der Lampe.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Kristallschädel",
+      "emoji": "💎",
+      "strategie": [
+        "Zerlegen: Kristall + Schädel",
+        "Merkwort: Schädel schreibt man mit ä"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795460511647,
+    "stammdaten": {
+      "wort": "Walskelett",
+      "beispielsatz": "Im Museum hängt ein riesiges Walskelett hoch oben an der Decke.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Walskelette",
+      "emoji": "🐋",
+      "strategie": [
+        "Zerlegen: Wal + Skelett",
+        "Verlängern: die Skelette"
+      ],
+      "tags": [
+        "Tiere"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
   }

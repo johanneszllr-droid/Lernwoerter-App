@@ -57,7 +57,7 @@ Auf jeder Karte sehen Sie:
 - **in der Mitte** ein Bild (Emoji) zum Wort und – falls vorhanden – einen **Beispielsatz**, in dem das Lernwort durch `_____` ersetzt ist,
 - **unten** die Knöpfe **Vorlesen**, **Tipp** und **Lösung anzeigen** bzw. **Prüfen**.
 
-Bei jeder neuen Karte liest die App **zuerst das Wort und danach den vollständigen Beispielsatz** vor. Der Knopf **Vorlesen** wiederholt das Wort. Ein Tipp auf den Beispielsatz (🔊) liest den ganzen Satz noch einmal vor.
+Bei jeder neuen Karte liest die App **zuerst das Wort und danach den vollständigen Beispielsatz** vor. Der Knopf **Vorlesen** wiederholt das Wort. Ein Tipp auf den Beispielsatz (🔊) liest den ganzen Satz noch einmal vor. Soll der Satz nicht automatisch kommen, schalten Sie im Menü **☰** unter *Für Eltern* **🔊 Satz automatisch vorlesen** aus.
 
 > Hinweis: Manche Browser erlauben das automatische Vorlesen erst, nachdem einmal irgendwo auf die Seite getippt wurde. Bei der allerersten Karte also ggf. einmal auf **Vorlesen** tippen.
 
@@ -79,7 +79,7 @@ Bei jeder neuen Karte liest die App **zuerst das Wort und danach den vollständi
    - *Verlängern: die Schrän**k**e* (bei „Schrang“ statt „Schrank“)
    - *Ableiten: Hand → Hände*
 
-   Lösung und Hinweise bleiben stehen, bis Ihr Kind auf **Weiter** tippt (oder Enter drückt). So hat es Zeit, die Fehlerstellen in Ruhe anzuschauen. Danach schreibt es das Wort ein zweites Mal (**2. Versuch**). Die Karte zählt trotzdem als Fehler.
+   Lösung und Hinweise bleiben stehen, bis Ihr Kind auf **Weiter** tippt (oder Enter drückt). So hat es Zeit, die Fehlerstellen in Ruhe anzuschauen. Danach schreibt es das Wort ein zweites Mal (**2. Versuch**). Das ist nur zum Üben: Die Karte zählt trotzdem als Fehler, und das Wort fällt zurück (siehe „Die Regeln“ unten).
 4. Nach einer richtigen Eingabe bewertet **Weiter** die Karte und zeigt die nächste.
 
 ### Der Knopf „Tipp“
@@ -138,6 +138,10 @@ Hier sehen Sie alle Wörter, alphabetisch oder nach Box sortiert, mit Suchfeld.
 
 **Tipp für gute Beispielsätze:** Das Lernwort sollte genau in der eingetragenen Form oder im Plural im Satz vorkommen. Nur dann kann die App es im Satz ausblenden. Sonst erscheint *„Dieser Satz wird ausgeblendet …“*.
 
+### 📊 Logbuch: aktive Intensivwörter
+
+Im Elternbereich zeigt das **Logbuch** unter *„Aktive Intensivwörter“* alle Wörter, die für das aktive Profil gerade als Intensiv markiert sind – jeweils mit Box, letzter Antwort und Fehlerzahl. Sortieren lässt sich die Liste nach **Meiste Fehler zuerst** (so sehen Sie die größten Lücken oben) oder **Alphabetisch** (ohne Artikel, „der Apfel“ steht also unter A). Die Fehlerzahl zählt alle falschen Antworten seit Beginn bzw. seit dem letzten Zurücksetzen der Lernstände, nicht nur die aus dem Intensivtraining.
+
 ### ⚓ Hafen
 
 Im Hafen sieht Ihr Kind seine Expeditionen und alle seine Wörter als **Aufträge**:
@@ -147,7 +151,7 @@ Im Hafen sieht Ihr Kind seine Expeditionen und alle seine Wörter als **Aufträg
 | **🏝️ Expeditionen** | – | Pro entdeckter Insel (Thema) ein Rechteck, siehe unten. Ohne entdeckte Insel fehlt dieser Bereich. |
 | **📜 Neue Aufträge** | Box 1 | Wörter, die gerade geübt werden (aus dem Hafen höchstens 10). |
 
-**🗺️ Schatzkarte öffnen:** Zeigt eine Karte mit dem Hafen und allen Inseln. Entdeckt ist eine Insel, sobald Ihr Kind die Seekarte dazu gekauft, dort eine Expedition begonnen oder eine Münze erobert hat; sie leuchtet dann in der Farbe der besten Münze. Alle anderen liegen ohne Namen im Nebel. Die Karte ist nur zum Anschauen.
+**🗺️ Schatzkarte öffnen:** Zeigt eine Karte mit dem Hafen und allen Inseln. Entdeckt ist eine Insel, sobald Ihr Kind die Seekarte dazu gekauft, dort eine Expedition begonnen oder eine Münze erobert hat; sie leuchtet dann in der Farbe der besten Münze. Alle anderen liegen ohne Namen im Nebel. Die ganze Karte ist in acht Gebiete aufgeteilt, vom Küstengebiet bis zum Niemandsland; jede Insel liegt in ihrem Gebiet, und jedes Gebiet hat seine eigene Zeichnung, zum Beispiel einen Wal oder einen Kraken. Die Gebietsnamen sind auch dort zu sehen, wo noch Nebel liegt. Die Karte ist nur zum Anschauen.
 
 **🏴‍☠️ Der Pirat:** Die nächste Insel wählt die App selbst: Es ist die erste noch verborgene Insel auf der Schatzkarte, die genug Wörter hat. Sie können in **⚙️ Settings** nur den Preis festlegen (voreingestellt: 30 Dublonen). Sobald genug Dublonen im Beutel sind, taucht im Hafen und in der Schatztruhe unten eine Schriftrolle auf. Beim Antippen macht der Pirat sein Angebot und erzählt von einem angeblichen Schatz.
 
@@ -264,6 +268,10 @@ Unter **☰** → **⚙️ Settings**:
 | **Lernstände zurücksetzen** | Alle Wörter des aktiven Profils fangen wieder von vorn an (die ersten 10 in Box 1, der Rest im Wörterspeicher). Die Wörter selbst und die Intensiv-Markierungen bleiben erhalten. |
 | **Lokales Wörterbuch leeren** | Leert die Wortliste in diesem Browser für alle Profile. Die Lernstände bleiben gespeichert und sind wieder da, wenn die Wörter erneut importiert werden. |
 
+**🔊 Satz automatisch vorlesen:** Diesen Schalter finden Sie direkt im Menü **☰** unter *Für Eltern*. Ist er aus, liest die App bei einer neuen Karte nur noch das Wort vor. Ein Tipp auf den Beispielsatz liest ihn weiterhin vor. Der Schalter ist zuerst eingeschaltet; die Einstellung gilt je Profil.
+
+**🎄 Saison-Skin:** Diesen Schalter finden Sie direkt im Menü **☰** unter *Für Eltern*. Vom 1. Dezember bis 6. Januar zeigt die App einen verschneiten Hafen, und Momo und der Papagei tragen Weihnachtsmützen. Das ist nur Schmuck, am Lernen ändert sich nichts. Der Skin ist zuerst eingeschaltet; die Einstellung gilt je Profil.
+
 Beim **Import einer Wortliste** (Datei oder Web-Import) vergleicht die App die Datei mit der vorhandenen Liste:
 
 - **Neue Wörter** werden ergänzt und landen in allen Profilen im Wörterspeicher.
@@ -315,6 +323,7 @@ Gezählt werden **Kalendertage**, nicht Stunden: Wurde ein Wort am Montagabend r
 
 - **Richtig geschrieben** → das Wort rückt eine Box weiter (aus Box 5 in die Schatztruhe).
 - **Falsch geschrieben** → das Wort fällt **zurück in Box 1**, egal aus welcher Box. So wird es wieder häufig geübt. In **⚙️ Settings** können Sie unter *Nach einem Fehler* stattdessen **Eine Box zurück** wählen: Dann fällt ein Wort z. B. aus Box 4 nur in Box 3 und aus der Schatztruhe in Box 5. Das ist weniger frustrierend, das Wort kommt aber seltener dran als in Box 1.
+- **Erst im 2. Versuch richtig** (Modus Digital) → zählt wie falsch geschrieben. Über die Box entscheidet immer der erste Versuch. Auch für eine Expedition zählt das Wort dann noch nicht.
 - **Mit Tipp richtig** → das Wort bleibt in seiner Box.
 - **Im Intensiv-Filter** → die Box ändert sich nicht, egal ob richtig oder falsch. Deshalb gibt es dort keine Sterne. Die Erfolgsmeldung zählt im Intensiv-Training neu und zeigt die Dublonen, die seit Beginn des Trainings dazugekommen sind (z. B. fürs Tagesziel, denn Intensiv-Karten zählen dafür mit). Sterne aus dem normalen Üben davor erscheinen in der nächsten normalen Erfolgsmeldung.
 
