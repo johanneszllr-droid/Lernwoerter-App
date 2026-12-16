@@ -1079,12 +1079,6 @@ button.expedition-karte.gesperrt { cursor: pointer; }
        <option value="eine">Eine Box zurück</option>
       </select>
      </div>
-     <div class="setting-row" id="pirat-preis-einstellung">
-      <div class="setting-copy">
-       <label class="setting-label" for="pirat-preis">Preis einer Seekarte (Dublonen)</label>
-      </div>
-      <input class="setting-number-input" id="pirat-preis" type="number" min="1" step="1" value="30" onchange="UIController.setPiratPreis(this.value)">
-     </div>
     </div>
    </article>
    <div class="data-grid">
@@ -1396,7 +1390,7 @@ const StorageModule = (() => {
       rang: null,             // erreichter Rang (Index in RangModule.RAENGE), F-34: Sterne und Gegenstände; fehlt er, gilt der Rang des Höchststands
       bonus: [],             // frühere Streak-Boni in Erfahrungspunkten (bis 06.12.2026), bleiben erhalten: [{ art: 'streak', datum, tage, taler }]
       dublonen: [],           // Geldbeutel, jede Buchung einzeln: [{ art: 'tagesziel' | 'streak' | 'rang' | 'seekarte', datum, betrag, tage?, rang?, insel? }]
-      pirat: { insel: null, preis: 30, pause: null }, // Angebot des Piraten: Insel (von Eltern gewählt), Preis, Tag der letzten Ablehnung
+      pirat: { pause: null }, // Pirat: Tag der letzten Ablehnung
       gegenstaende: [],       // Gegenstände (F-32): [{ name, quelle, datum, box, letztePruefung, fehlerZaehler }], siehe GegenstandModule
       uebergang: null         // Datum, an dem der Übergang (F-34) die Grundstoffe bis zum Rang verteilt hat; danach nie wieder
     };
@@ -4726,7 +4720,7 @@ const UIController = (() => {
     if (tab === 'storage') renderStorageWordList();
     if (tab === 'treasure') renderTreasureList();
     if (tab === 'hafen') renderHafen();
-    if (tab === 'data') { updateDailyGoalUI(); renderPiratEinstellung(); renderRueckfall(); }
+    if (tab === 'data') { updateDailyGoalUI(); renderRueckfall(); }
     zeigePiratRolle(tab);
     zeigePapagei(tab);
     if (tab === 'learn') {
@@ -6454,7 +6448,7 @@ function revealWord() {
   }
 
   // ---------------------------------------------------------------------------
-  // PIRAT (T-038): verkauft Seekarten. Eltern wählen Insel und Preis in den Settings; die Schriftrolle erscheint,
+  // PIRAT (T-038): verkauft Seekarten zum festen Preis. Die Insel wählt das Spiel selbst; die Schriftrolle erscheint,
   // sobald genug Dublonen im Beutel sind. Welche Insel es ist, erfährt das Kind erst nach dem Kauf.
   // ---------------------------------------------------------------------------
   const PIRAT_PREIS = 30;
@@ -6480,10 +6474,8 @@ function revealWord() {
     'Wüste': 'Dort liegt ein vergessener Palast voller Edelsteine. Nimm genug Wasser mit!',
     'Länder': 'Dort liegen Schätze aus aller Welt. Wie die dahin kamen? Keine Ahnung!'
   };
-  const piratDaten = () => {
-    const p = StorageModule.getProfilDaten('pirat') || {};
-    return { preis: Number.isSafeInteger(p.preis) && p.preis > 0 ? p.preis : PIRAT_PREIS, pause: p.pause || null };
-  };
+  // Ältere Profile haben hier noch einen eigenen Preis gespeichert; er gilt nicht mehr
+  const piratDaten = () => ({ pause: StorageModule.getProfilDaten('pirat')?.pause || null });
   // Inseln, die der Pirat noch verkaufen kann, in der Reihenfolge der Schatzkarte
   function verdeckteInseln() {
     const entdeckt = new Set(entdeckteInseln().map(e => e.insel));
@@ -6496,8 +6488,8 @@ function revealWord() {
   const piratInsel = () => verdeckteInseln().find(genugWoerter) || null;
   function piratDa() {
     if (serverMode) return false;
-    const { preis, pause } = piratDaten();
-    return Boolean(piratInsel()) && dublonenStand() >= preis && pause !== DailyLearningModule.getLocalDate();
+    const { pause } = piratDaten();
+    return Boolean(piratInsel()) && dublonenStand() >= PIRAT_PREIS && pause !== DailyLearningModule.getLocalDate();
   }
   // Nur im Hafen und in der Schatztruhe, damit beim Üben nichts ablenkt
   function zeigePiratRolle(tab) {
@@ -6511,20 +6503,18 @@ function revealWord() {
   function piratOeffnen() {
     if (!piratDa()) return;
     const insel = piratInsel();
-    const { preis } = piratDaten();
     const schatz = PIRAT_SCHATZ[insel] || 'Dort soll ein riesiger Schatz liegen. Angeblich.';
-    piratSagt(`Psst … he, du! Ja, du mit dem dicken Beutel! Ich habe da zufällig eine Seekarte gefunden. Frag nicht, wo. Sie führt zu einer geheimen Insel. ${schatz} Für dich nur ${preis} Dublonen, und wir haben uns nie gesehen!`, 'angebot');
+    piratSagt(`Psst … he, du! Ja, du mit dem dicken Beutel! Ich habe da zufällig eine Seekarte gefunden. Frag nicht, wo. Sie führt zu einer geheimen Insel. ${schatz} Für dich nur ${PIRAT_PREIS} Dublonen, und wir haben uns nie gesehen!`, 'angebot');
     document.getElementById('pirat-beutel').textContent = `In deinem Beutel: ${dublonenStand().toLocaleString('de-DE')} Dublonen`;
     document.getElementById('pirat-dialog').showModal();
   }
   function piratKaufen() {
     if (!piratDa()) return;
     const insel = piratInsel();
-    const { preis } = piratDaten();
-    const buchung = { art: 'seekarte', datum: DailyLearningModule.getLocalDate(), betrag: -preis, insel };
+    const buchung = { art: 'seekarte', datum: DailyLearningModule.getLocalDate(), betrag: -PIRAT_PREIS, insel };
     const vorher = { dublonen: dublonenListe(), pirat: piratDaten() };
     // Bezahlen und Aufdecken in einem Schritt speichern
-    if (!StorageModule.setProfilDaten({ dublonen: [...vorher.dublonen, buchung], pirat: { preis, pause: null } })) {
+    if (!StorageModule.setProfilDaten({ dublonen: [...vorher.dublonen, buchung], pirat: { pause: null } })) {
       StorageModule.setProfilDaten(vorher);
       alert('Der Kauf konnte nicht gespeichert werden. Deine Dublonen sind noch da.');
       return;
@@ -6728,19 +6718,6 @@ function revealWord() {
     AudioModule.playDailyGoalSuccess();
     document.getElementById('papagei-dialog').showModal();
   }
-  // Settings (Eltern): nur der Preis für das aktive Profil (die Insel wählt das Spiel selbst)
-  function renderPiratEinstellung() {
-    document.getElementById('pirat-preis-einstellung').hidden = serverMode;
-    if (serverMode) return;
-    document.getElementById('pirat-preis').value = piratDaten().preis;
-  }
-  function setPiratPreis(wert) {
-    const preis = Number(wert);
-    if (!Number.isSafeInteger(preis) || preis < 1) alert('Bitte gib eine positive ganze Zahl als Preis ein.');
-    else if (!StorageModule.setProfilDaten({ pirat: { ...piratDaten(), preis } })) alert('Der Preis konnte nicht gespeichert werden.');
-    renderPiratEinstellung();
-  }
-
   function renderHafen() {
     const box = w => w.userdaten?.box ?? 0;
     const sortiereAlpha = (a, b) => WortIdModule.ohneArtikel(a.stammdaten.wort).localeCompare(WortIdModule.ohneArtikel(b.stammdaten.wort), 'de');
@@ -7653,7 +7630,6 @@ function revealWord() {
     piratAblehnen,
     werkstattLeeren,
     werkstattBauen,
-    setPiratPreis,
     setRueckfall,
     celebrationWeiter,
     beendenZumHafen,
