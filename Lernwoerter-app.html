@@ -691,11 +691,9 @@ button.expedition-karte.gesperrt { cursor: pointer; }
  /* Saison-Skin Weihnachten „Hafenweihnacht“ (Vorschau: Werkstatt, dashboard/skin-weihnachten.html).
     Reine Deko, nur aktiv mit body.skin-weihnachten (SaisonModule) */
  .momo-bild { position: relative; display: inline-flex; flex: 0 0 auto; }
- .saison-schalter .sound-switch-indicator { margin-left: auto; }
- .saison-schalter small { display: block; color: #64748b; font-size: 12px; font-weight: 600; }
- .saison-schalter[aria-checked="true"] .sound-switch-indicator { background: #4f46e5; }
- .saison-schalter[aria-checked="true"] .sound-switch-indicator::after { transform: translateX(16px); }
- .saison-schalter:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+ .settings-schalter[aria-checked="true"] .sound-switch-indicator { background: #4f46e5; }
+ .settings-schalter[aria-checked="true"] .sound-switch-indicator::after { transform: translateX(16px); }
+ .settings-schalter:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
  .saison-szene { display: none; }
  .saison-karte-bild { position: relative; z-index: 2; flex: 0 0 52px; font-size: 38px; line-height: 52px; text-align: center; }
  .saison-gewinn { font-size: 96px; line-height: 1.2; }
@@ -773,8 +771,6 @@ button.expedition-karte.gesperrt { cursor: pointer; }
    <button class="nav-tab" id="nav-logbuch" data-tab="logbuch" onclick="showTab('logbuch')">📊 <span>Logbuch</span></button>
    <button class="nav-tab" id="nav-storage" data-tab="storage" onclick="showTab('storage')">📋 <span>Reihenfolge der Aufträge</span></button>
    <button class="nav-tab" id="nav-data" data-tab="data" onclick="showTab('data')">⚙️ <span>Settings</span></button>
-   <button class="nav-tab saison-schalter" id="satz-vorlesen-schalter" type="button" role="switch" aria-checked="true" onclick="UIController.toggleSatzVorlesen()">🔊 <span>Satz automatisch vorlesen<small>Das Wort wird immer vorgelesen</small></span><span class="sound-switch-indicator" aria-hidden="true"></span></button>
-   <button class="nav-tab saison-schalter" id="saison-schalter" type="button" role="switch" aria-checked="true" onclick="UIController.toggleSaisonSkin()">🎄 <span>Saison-Skin<small id="saison-hinweis"></small></span><span class="sound-switch-indicator" aria-hidden="true"></span></button>
    <button class="nav-tab" id="nav-profiles" type="button" hidden onclick="UIController.openProfileDialog('verwalten')">👤 <span>Profile</span></button>
    <button class="nav-tab" id="nav-guide" type="button" onclick="UIController.openGuide()">📘 <span>Anleitung</span></button>
   </nav>
@@ -1044,6 +1040,24 @@ button.expedition-karte.gesperrt { cursor: pointer; }
        <span class="setting-description">Schaltet alle Audio-Rückmeldungen um.</span>
       </div>
       <button class="audio-toggle settings-sound-toggle" data-sound-button aria-label="Ton ausschalten" aria-pressed="true" title="Ton ausschalten" onclick="UIController.toggleSound()">
+       <span class="sound-switch-indicator" aria-hidden="true"></span>
+      </button>
+     </div>
+     <div class="setting-row">
+      <div class="setting-copy">
+       <span class="setting-label" id="satz-vorlesen-schalter-label">Satz automatisch vorlesen</span>
+       <span class="setting-description" id="satz-vorlesen-hinweis">Liest bei jeder neuen Karte nach dem Wort auch den Beispielsatz vor.</span>
+      </div>
+      <button class="audio-toggle settings-sound-toggle settings-schalter" id="satz-vorlesen-schalter" type="button" role="switch" aria-checked="true" aria-labelledby="satz-vorlesen-schalter-label" aria-describedby="satz-vorlesen-hinweis" onclick="UIController.toggleSatzVorlesen()">
+       <span class="sound-switch-indicator" aria-hidden="true"></span>
+      </button>
+     </div>
+     <div class="setting-row">
+      <div class="setting-copy">
+       <span class="setting-label" id="saison-schalter-label">Saison-Skin</span>
+       <span class="setting-description" id="saison-hinweis"></span>
+      </div>
+      <button class="audio-toggle settings-sound-toggle settings-schalter" id="saison-schalter" type="button" role="switch" aria-checked="true" aria-labelledby="saison-schalter-label" aria-describedby="saison-hinweis" onclick="UIController.toggleSaisonSkin()">
        <span class="sound-switch-indicator" aria-hidden="true"></span>
       </button>
      </div>
@@ -4752,7 +4766,7 @@ const UIController = (() => {
     if (!result.saved) alert('Die Ton-Einstellung konnte nicht gespeichert werden.');
   }
 
-  // Elternmenü (je Profil): Saison-Skin an/aus (F-07); fehlt der Wert, ist er an
+  // Settings (Eltern, je Profil): Saison-Skin an/aus (F-07); fehlt der Wert, ist er an
   const saisonSkinAn = () => StorageModule.getProfilDaten('einstellungen')?.saisonSkin !== false;
   function renderSaisonSkin() {
     const an = saisonSkinAn();
@@ -4829,7 +4843,7 @@ const UIController = (() => {
     renderSaisonSkin();
   }
 
-  // Elternmenü (je Profil): Beispielsatz bei jeder neuen Karte automatisch vorlesen; fehlt der Wert, ist es an
+  // Settings (Eltern, je Profil): Beispielsatz bei jeder neuen Karte automatisch vorlesen; fehlt der Wert, ist es an
   const satzVorlesenAn = () => StorageModule.getProfilDaten('einstellungen')?.satzVorlesen !== false;
   function renderSatzVorlesen() {
     document.getElementById('satz-vorlesen-schalter').setAttribute('aria-checked', String(satzVorlesenAn()));
@@ -4925,7 +4939,7 @@ const UIController = (() => {
   }
 
   // Beim ersten Anzeigen einer Karte: erst das Wort, danach den vollständigen Beispielsatz vorlesen
-  // (den Satz nur, wenn er im Elternmenü nicht ausgeschaltet ist)
+  // (den Satz nur, wenn er in den Settings nicht ausgeschaltet ist)
   function speakCurrentWordWithSentence() {
     const current = state.words[state.currentWordIndex];
     if (state.currentWordIndex === -1 || !current) return;

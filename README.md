@@ -57,7 +57,7 @@ Auf jeder Karte sehen Sie:
 - **in der Mitte** ein Bild (Emoji) zum Wort und – falls vorhanden – einen **Beispielsatz**, in dem das Lernwort durch `_____` ersetzt ist,
 - **unten** die Knöpfe **Vorlesen**, **Tipp** und **Lösung anzeigen** bzw. **Prüfen**.
 
-Bei jeder neuen Karte liest die App **zuerst das Wort und danach den vollständigen Beispielsatz** vor. Der Knopf **Vorlesen** wiederholt das Wort. Ein Tipp auf den Beispielsatz (🔊) liest den ganzen Satz noch einmal vor. Soll der Satz nicht automatisch kommen, schalten Sie im Menü **☰** unter *Für Eltern* **🔊 Satz automatisch vorlesen** aus.
+Bei jeder neuen Karte liest die App **zuerst das Wort und danach den vollständigen Beispielsatz** vor. Der Knopf **Vorlesen** wiederholt das Wort. Ein Tipp auf den Beispielsatz (🔊) liest den ganzen Satz noch einmal vor. Soll der Satz nicht automatisch kommen, schalten Sie in **⚙️ Settings** *Satz automatisch vorlesen* aus.
 
 > Hinweis: Manche Browser erlauben das automatische Vorlesen erst, nachdem einmal irgendwo auf die Seite getippt wurde. Bei der allerersten Karte also ggf. einmal auf **Vorlesen** tippen.
 
@@ -260,6 +260,8 @@ Unter **☰** → **⚙️ Settings**:
 | Einstellung | Bedeutung |
 | --- | --- |
 | **Ton an/aus** | Schaltet die Erfolgs- und Fehlertöne ein oder aus. Das Vorlesen ist davon nicht betroffen. |
+| **Satz automatisch vorlesen** | Ist der Schalter aus, liest die App bei einer neuen Karte nur noch das Wort vor. Ein Tipp auf den Beispielsatz liest ihn weiterhin vor. Zuerst eingeschaltet, gilt je Profil. |
+| **Saison-Skin** | Vom 1. Dezember bis 6. Januar zeigt die App einen verschneiten Hafen, und Momo und der Papagei tragen Weihnachtsmützen. Freigeschaltet wird der Skin jedes Jahr neu: Das Kind schreibt in dieser Zeit **4 verschiedene Weihnachtswörter** im ersten Versuch und ohne Tipp richtig. Im **Hafen** gibt es dafür die Karte „Weihnachts-Skin“. Wörter, die eigentlich noch nicht dran sind, bleiben dabei in ihrer Box. Zuerst eingeschaltet, gilt je Profil. |
 | **Tägliche Lerneinheit** | Anzahl der Karten pro Tag (Standard: 5). |
 | **Nach einem Fehler** | **Zurück in Box 1** (Standard) oder **Eine Box zurück**. Gilt je Profil, siehe „Die Regeln“ unten. |
 | **📚 Wortliste** | **herunterladen**, **aus Datei importieren** oder per **Web-Import** die aktuelle Start-Wörterliste holen. Enthält nur die Wörter (mit Bild, Beispielsatz, Lernregel), keinen Lernstand. |
@@ -267,10 +269,6 @@ Unter **☰** → **⚙️ Settings**:
 | **🛟 Komplettsicherung** | Wortliste und **alle** Profile in einer Datei herunterladen bzw. wiederherstellen (siehe unten). |
 | **Lernstände zurücksetzen** | Alle Wörter des aktiven Profils fangen wieder von vorn an (die ersten 10 in Box 1, der Rest im Wörterspeicher). Die Wörter selbst und die Intensiv-Markierungen bleiben erhalten. |
 | **Lokales Wörterbuch leeren** | Leert die Wortliste in diesem Browser für alle Profile. Die Lernstände bleiben gespeichert und sind wieder da, wenn die Wörter erneut importiert werden. |
-
-**🔊 Satz automatisch vorlesen:** Diesen Schalter finden Sie direkt im Menü **☰** unter *Für Eltern*. Ist er aus, liest die App bei einer neuen Karte nur noch das Wort vor. Ein Tipp auf den Beispielsatz liest ihn weiterhin vor. Der Schalter ist zuerst eingeschaltet; die Einstellung gilt je Profil.
-
-**🎄 Saison-Skin:** Diesen Schalter finden Sie direkt im Menü **☰** unter *Für Eltern*. Vom 1. Dezember bis 6. Januar zeigt die App einen verschneiten Hafen, und Momo und der Papagei tragen Weihnachtsmützen. Freigeschaltet wird der Skin jedes Jahr neu: Das Kind schreibt in dieser Zeit **4 verschiedene Weihnachtswörter** im ersten Versuch und ohne Tipp richtig. Im **Hafen** gibt es dafür die Karte „Weihnachts-Skin“. Wörter, die eigentlich noch nicht dran sind, bleiben dabei in ihrer Box. Der Skin ist zuerst eingeschaltet; die Einstellung gilt je Profil.
 
 Beim **Import einer Wortliste** (Datei oder Web-Import) vergleicht die App die Datei mit der vorhandenen Liste:
 
