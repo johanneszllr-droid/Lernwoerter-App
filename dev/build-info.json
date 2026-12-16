@@ -1,5 +1,5 @@
 {
-  "commitName": "Fix: Logbuch zeigt die schwierigsten Wörter und die Tagesansicht wieder",
-  "commitHash": "509d1fe97537",
-  "builtAt": "2026-12-15T11:32:37Z"
+  "commitName": "Fix: ℹ️-Knopf verdeckt den Namen der Gegenstände nicht mehr",
+  "commitHash": "6177259f45e7",
+  "builtAt": "2026-12-16T20:32:29Z"
 }
