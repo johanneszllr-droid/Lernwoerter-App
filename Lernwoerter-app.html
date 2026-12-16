@@ -688,6 +688,42 @@ button.expedition-karte.gesperrt { cursor: pointer; }
  .startlogo.weg { opacity: 0; }
  @keyframes startlogo-pop { from { transform: scale(.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
  @media (prefers-reduced-motion: reduce) { .startlogo img { animation: none; } }
+ /* Saison-Skin Weihnachten „Hafenweihnacht“ (Vorschau: Werkstatt, dashboard/skin-weihnachten.html).
+    Reine Deko, nur aktiv mit body.skin-weihnachten (SaisonModule) */
+ .momo-bild { position: relative; display: inline-flex; flex: 0 0 auto; }
+ .saison-schalter .sound-switch-indicator { margin-left: auto; }
+ .saison-schalter small { display: block; color: #64748b; font-size: 12px; font-weight: 600; }
+ .saison-schalter[aria-checked="true"] .sound-switch-indicator { background: #4f46e5; }
+ .saison-schalter[aria-checked="true"] .sound-switch-indicator::after { transform: translateX(16px); }
+ .saison-schalter:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+ .saison-szene { display: none; }
+ body.skin-weihnachten {
+  --muetze: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 90%22%3E%3Cpath d=%22M14 70Q22 12 60 10Q86 14 91 46Q74 34 70 40L86 70Z%22 fill=%22%23cf1f2b%22/%3E%3Cpath d=%22M70 40Q66 54 76 70%22 fill=%22none%22 stroke=%22%239f1239%22 stroke-width=%223%22/%3E%3Crect x=%226%22 y=%2264%22 width=%2288%22 height=%2222%22 rx=%2211%22 fill=%22%23fff%22 stroke=%22%23d5dde6%22 stroke-width=%222%22/%3E%3Ccircle cx=%2290%22 cy=%2250%22 r=%2210%22 fill=%22%23fff%22 stroke=%22%23d5dde6%22 stroke-width=%222%22/%3E%3C/svg%3E');
+  --schneehaube: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 340 27%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M6 20Q4 5 26 4Q90 0 170 3T316 4Q336 5 334 20Q326 28 318 18Q306 12 296 19Q284 28 272 17Q240 11 214 16Q204 26 192 16Q150 11 120 16Q108 27 96 17Q70 11 52 17Q42 27 30 18Q16 14 6 20Z%22 fill=%22%23fff%22 stroke=%22%23c9dcec%22 stroke-width=%221.2%22/%3E%3C/svg%3E');
+  --lichterkette: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 320 24%22%3E%3Cpath d=%22M0 2Q40 20 80 4Q120 20 160 4Q200 20 240 4Q280 20 320 2%22 fill=%22none%22 stroke=%22%2314532d%22 stroke-width=%222%22/%3E%3Ccircle cx=%2220%22 cy=%2212%22 r=%225%22 fill=%22%23dc2626%22/%3E%3Ccircle cx=%2260%22 cy=%2213%22 r=%225%22 fill=%22%23fbbf24%22/%3E%3Ccircle cx=%22100%22 cy=%2213%22 r=%225%22 fill=%22%2322c55e%22/%3E%3Ccircle cx=%22140%22 cy=%2213%22 r=%225%22 fill=%22%23fbbf24%22/%3E%3Ccircle cx=%22180%22 cy=%2213%22 r=%225%22 fill=%22%23dc2626%22/%3E%3Ccircle cx=%22220%22 cy=%2213%22 r=%225%22 fill=%22%23fbbf24%22/%3E%3Ccircle cx=%22260%22 cy=%2213%22 r=%225%22 fill=%22%2322c55e%22/%3E%3Ccircle cx=%22300%22 cy=%2212%22 r=%225%22 fill=%22%23dc2626%22/%3E%3C/svg%3E');
+  background: linear-gradient(#14264f 0%, #28497d 60%, #6d94b8 100%) fixed;
+ }
+ .skin-weihnachten .saison-szene { display: block; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+ .saison-szene svg { position: absolute; left: 50%; bottom: 110px; width: 100%; min-width: 480px; max-width: 760px; height: auto; overflow: visible; transform: translateX(-50%); }
+ @media (min-width: 1081px) { .saison-szene svg { left: auto; right: 0; width: 560px; transform: none; } }
+ .saison-szene::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 111px; background: #23466f; }
+ .saison-szene i { position: absolute; z-index: 1; top: -10px; border-radius: 50%; background: #fff; animation: schneefall linear infinite; }
+ @keyframes schneefall { to { transform: translate(24px, calc(100vh + 20px)); } }
+ .skin-weihnachten .app-header::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -15px; height: 24px; background: var(--lichterkette) center / 320px 24px repeat-x; pointer-events: none; }
+ .skin-weihnachten .app-header, .skin-weihnachten .kid-nav, .skin-weihnachten #stats { background: #fff; }
+ .skin-weihnachten .learning-card { overflow: visible; }
+ .skin-weihnachten .learning-card::before, .skin-weihnachten #hafen-tab > .bento-panel::before, .skin-weihnachten #treasure-tab > .bento-panel::before { content: ""; position: absolute; left: 4px; right: 4px; top: -10px; height: 26px; background: var(--schneehaube) center / 100% 100% no-repeat; pointer-events: none; }
+ .skin-weihnachten .momo-bild::after, .skin-weihnachten .papagei-vogel::after { content: ""; position: absolute; left: var(--mx); top: var(--my); width: 40%; aspect-ratio: 10 / 9; background: var(--muetze) center / contain no-repeat; transform: translate(-50%, -82%) rotate(var(--mw)); pointer-events: none; }
+ .skin-weihnachten .papagei-vogel { position: relative; --mx: 57%; --my: 14%; --mw: 8deg; }
+ .momo-vorlesen { --mx: 36%; --my: 21%; --mw: -4deg; }
+ .momo-tipp_1 { --mx: 33%; --my: 29%; --mw: -14deg; }
+ .momo-ergebnis { --mx: 44%; --my: 19%; --mw: -12deg; }
+ .momo-richtig { --mx: 45%; --my: 25%; --mw: -14deg; }
+ .momo-fehler-1 { --mx: 37%; --my: 26%; --mw: -16deg; }
+ .maus_weiter_512-1 { --mx: 36%; --my: 18%; --mw: -12deg; }
+ @media (max-width: 760px) { .skin-weihnachten .app-shell { gap: 14px; } }
+ body.schreibt .saison-szene { display: none; }
+ @media (prefers-reduced-motion: reduce) { .saison-szene i { top: var(--ruhe); animation: none; } }
  </style>
 <script>
  // Besucherzähler (GoatCounter, ohne Cookies): zählt nur die veröffentlichte Version auf GitHub Pages,
@@ -708,6 +744,8 @@ button.expedition-karte.gesperrt { cursor: pointer; }
   // Startbild nach 1,5 Sekunden ausblenden und danach aus dem Dokument entfernen
   setTimeout(() => { const s = document.getElementById('startlogo'); s.classList.add('weg'); setTimeout(() => s.remove(), 600); }, 1500);
  </script>
+ <!-- Hintergrund des Saison-Skins, nur sichtbar mit body.skin-weihnachten -->
+ <div class="saison-szene" id="saison-szene" aria-hidden="true"><svg  viewBox="0 0 370 330" aria-hidden="true"><path d="M-3000 150H1V330H-3000zM369 110H3000V330H369z" fill="#b9cfe2"/><path d="M0 150Q70 85 150 140T370 110V330H0Z" fill="#b9cfe2"/><path d="M-3000 185H1V330H-3000zM369 160H3000V330H369z" fill="#e6f0f8"/><path d="M0 185Q90 135 190 175T370 160V330H0Z" fill="#e6f0f8"/><path d="M-3000 215H3000V330H-3000Z" fill="#23466f"/><path d="M312 98h26l6 92h-38z" fill="#fff"/><path d="M309 128h32l2 20h-36z" fill="#b91c1c"/><path d="M314 78h22v20h-22z" fill="#fde68a"/><path d="M308 80l17-16 17 16z" fill="#b91c1c"/><g transform="translate(58 192) scale(1)"><path d="M-3 0h6v7h-6z" fill="#4a2b12"/><path d="M-20 0L0-28L20 0zM-16-16L0-42L16-16zM-11-32L0-54L11-32z" fill="#14532d"/><path d="M-11-32L0-54L11-32Q5-36 0-32Q-5-36-11-32z" fill="#fff"/><path d="M0-63l2.4 5 5.6.6-4.200 3.700 1.200 5.500-5-2.900-5 2.900 1.200-5.500-4.200-3.700 5.600-.6z" fill="#fcd34d"/><g fill="#dc2626"><circle cx="-8" cy="-6" r="2.600"/><circle cx="5" cy="-20" r="2.600"/></g><g fill="#fcd34d"><circle cx="8" cy="-5" r="2.600"/><circle cx="-5" cy="-21" r="2.600"/><circle cx="1" cy="-36" r="2.200"/></g></g><path d="M95 208h130l-18 34H115z" fill="#6b3f1d"/><path d="M158 100h5v108h-5z" fill="#4a2b12"/><path d="M167 118q42 34 2 76z" fill="#f8fafc"/><path d="M154 124q-34 32-2 68z" fill="#e2e8f0"/><path d="M98 206L160 100L222 206" fill="none" stroke="#0f172a"/><g fill="#fcd34d"><circle cx="160" cy="98" r="5"/><circle cx="139" cy="136" r="3.5"/><circle cx="118" cy="172" r="3.5"/><circle cx="181" cy="136" r="3.5"/><circle cx="202" cy="172" r="3.5"/></g><g class="xm-mehr"><g fill="#fff"><circle cx="20" cy="70" r="1.500"/><circle cx="92" cy="88" r="1.500"/><circle cx="205" cy="72" r="1.500"/><circle cx="290" cy="66" r="1.500"/></g><g transform="translate(18 196) scale(0.75)"><path d="M-3 0h6v7h-6z" fill="#4a2b12"/><path d="M-20 0L0-28L20 0zM-16-16L0-42L16-16zM-11-32L0-54L11-32z" fill="#14532d"/><path d="M-11-32L0-54L11-32Q5-36 0-32Q-5-36-11-32z" fill="#fff"/><path d="M0-63l2.4 5 5.6.6-4.200 3.700 1.200 5.500-5-2.900-5 2.900 1.200-5.500-4.200-3.700 5.600-.6z" fill="#fcd34d"/><g fill="#dc2626"><circle cx="-8" cy="-6" r="2.600"/><circle cx="5" cy="-20" r="2.600"/></g><g fill="#fcd34d"><circle cx="8" cy="-5" r="2.600"/><circle cx="-5" cy="-21" r="2.600"/><circle cx="1" cy="-36" r="2.200"/></g></g><g transform="translate(92 186) scale(0.6)"><path d="M-3 0h6v7h-6z" fill="#4a2b12"/><path d="M-20 0L0-28L20 0zM-16-16L0-42L16-16zM-11-32L0-54L11-32z" fill="#14532d"/><path d="M-11-32L0-54L11-32Q5-36 0-32Q-5-36-11-32z" fill="#fff"/><path d="M0-63l2.4 5 5.6.6-4.200 3.700 1.200 5.500-5-2.900-5 2.900 1.200-5.500-4.200-3.700 5.600-.6z" fill="#fcd34d"/><g fill="#dc2626"><circle cx="-8" cy="-6" r="2.600"/><circle cx="5" cy="-20" r="2.600"/></g><g fill="#fcd34d"><circle cx="8" cy="-5" r="2.600"/><circle cx="-5" cy="-21" r="2.600"/><circle cx="1" cy="-36" r="2.200"/></g></g><g transform="translate(285 180) scale(0.6)"><path d="M-3 0h6v7h-6z" fill="#4a2b12"/><path d="M-20 0L0-28L20 0zM-16-16L0-42L16-16zM-11-32L0-54L11-32z" fill="#14532d"/><path d="M-11-32L0-54L11-32Q5-36 0-32Q-5-36-11-32z" fill="#fff"/><path d="M0-63l2.4 5 5.6.6-4.200 3.700 1.200 5.500-5-2.900-5 2.900 1.200-5.500-4.200-3.700 5.600-.6z" fill="#fcd34d"/><g fill="#dc2626"><circle cx="-8" cy="-6" r="2.600"/><circle cx="5" cy="-20" r="2.600"/></g><g fill="#fcd34d"><circle cx="8" cy="-5" r="2.600"/><circle cx="-5" cy="-21" r="2.600"/><circle cx="1" cy="-36" r="2.200"/></g></g><g transform="translate(266 211) scale(0.85)"><path d="M-12-30L-25-40M12-30L25-42" stroke="#4a2b12" stroke-width="2.500"/><g fill="#fff" stroke="#a9c1d6" stroke-width="1.200"><circle cy="-13" r="15"/><circle cy="-33" r="11.500"/><circle cy="-50" r="9"/></g><path d="M-9-43Q0-38 9-43L9-39Q0-34-9-39zM4-39l5 12-5 1-4-12z" fill="#dc2626"/><g fill="#0f172a"><circle cx="-3" cy="-52" r="1.400"/><circle cx="4" cy="-52" r="1.400"/><circle cy="-29" r="1.500"/><circle cy="-15" r="1.500"/></g><path d="M0-50l10 2.500-10 1.500z" fill="#f97316"/><path d="M-15-56Q-10-72 0-70Q10-72 15-56Q0-62-15-56z" fill="#1e293b"/><path d="M-15-56Q0-62 15-56" fill="none" stroke="#fcd34d" stroke-width="1.500"/><circle cy="-65" r="2.500" fill="#fff"/></g><g transform="translate(18 214) scale(0.5)"><path d="M-12-30L-25-40M12-30L25-42" stroke="#4a2b12" stroke-width="2.500"/><g fill="#fff" stroke="#a9c1d6" stroke-width="1.200"><circle cy="-13" r="15"/><circle cy="-33" r="11.500"/><circle cy="-50" r="9"/></g><path d="M-9-43Q0-38 9-43L9-39Q0-34-9-39zM4-39l5 12-5 1-4-12z" fill="#dc2626"/><g fill="#0f172a"><circle cx="-3" cy="-52" r="1.400"/><circle cx="4" cy="-52" r="1.400"/><circle cy="-29" r="1.500"/><circle cy="-15" r="1.500"/></g><path d="M0-50l10 2.500-10 1.500z" fill="#f97316"/><path d="M-11-57h22v3h-22zM-7-70h14v13h-14z" fill="#1e293b"/><path d="M-7-61h14v3h-14z" fill="#dc2626"/></g><g transform="translate(252 112) rotate(-8)"><g fill="#fff" stroke="#c9dcec"><path d="M-3-6Q-26-26-27-6Q-25 9-3 5z"/><path d="M3-6Q26-26 27-6Q25 9 3 5z"/></g><path d="M0-12L-14 24Q0 30 14 24z" fill="#fef3c7" stroke="#fbbf24"/><path d="M-5-4L-15 6M5-4L14-11" stroke="#f2c49b" stroke-width="3.500" stroke-linecap="round"/><circle cy="-17" r="8" fill="#f2c49b"/><path d="M-8.500-15Q-9-27 0-26Q9-27 8.500-15Q4-22-8.500-15z" fill="#b45309"/><ellipse cy="-30" rx="8" ry="2.500" fill="none" stroke="#fcd34d" stroke-width="2"/><g fill="#0f172a"><circle cx="-3" cy="-16" r="1"/><circle cx="3" cy="-16" r="1"/></g><path d="M-2.500-13Q0-11 2.500-13" fill="none" stroke="#9f1239"/><path d="M17-20l2 4 4.500.5-3.400 3 1 4.500-4.100-2.400-4.100 2.400 1-4.500-3.400-3 4.500-.5z" fill="#fcd34d"/></g><path d="M112 196h14v12h-14z" fill="#dc2626"/><path d="M118 196h2v12h-2z" fill="#fcd34d"/><path d="M127 199h11v9h-11z" fill="#22c55e"/><path d="M131.500 199h2v9h-2z" fill="#fff"/><path d="M190 195h13v13h-13z" fill="#7c3aed"/><path d="M195.500 195h2v13h-2z" fill="#fcd34d"/><circle cx="325" cy="114" r="8" fill="none" stroke="#15803d" stroke-width="4"/><path d="M325 122l-5 5v-7zM325 122l5 5v-7z" fill="#dc2626"/></g></svg></div>
  <div class="app-shell">
   <header class="app-header">
    <div class="status-row">
@@ -733,6 +771,7 @@ button.expedition-karte.gesperrt { cursor: pointer; }
    <button class="nav-tab" id="nav-logbuch" data-tab="logbuch" onclick="showTab('logbuch')">📊 <span>Logbuch</span></button>
    <button class="nav-tab" id="nav-storage" data-tab="storage" onclick="showTab('storage')">📋 <span>Reihenfolge der Aufträge</span></button>
    <button class="nav-tab" id="nav-data" data-tab="data" onclick="showTab('data')">⚙️ <span>Settings</span></button>
+   <button class="nav-tab saison-schalter" id="saison-schalter" type="button" role="switch" aria-checked="true" onclick="UIController.toggleSaisonSkin()">🎄 <span>Saison-Skin<small id="saison-hinweis"></small></span><span class="sound-switch-indicator" aria-hidden="true"></span></button>
    <button class="nav-tab" id="nav-profiles" type="button" hidden onclick="UIController.openProfileDialog('verwalten')">👤 <span>Profile</span></button>
    <button class="nav-tab" id="nav-guide" type="button" onclick="UIController.openGuide()">📘 <span>Anleitung</span></button>
   </nav>
@@ -790,14 +829,14 @@ button.expedition-karte.gesperrt { cursor: pointer; }
     </div>
 
     <div id="actionBarBefore" class="action-bar before">
-     <button class="action-button speak image-action" id="speak-button" onclick="speakCurrentWord()"><img class="action-image" src="./images/momo-vorlesen.webp" alt=""><span>Vorlesen</span></button>
-     <button class="action-button peek image-action" id="peek-button" onclick="peekWord()"><img class="action-image" src="./images/momo-tipp_1.webp" alt=""><span>Tipp</span></button>
-     <button class="action-button primary image-action" id="dock-primary-btn" onclick="UIController.handlePrimaryAction()"><span id="primary-action-icon" class="action-icon"><img class="action-image" src="./images/momo-ergebnis.webp" alt=""></span><span id="primary-action-text">Lösung anzeigen</span></button>
+     <button class="action-button speak image-action" id="speak-button" onclick="speakCurrentWord()"><span class="momo-bild momo-vorlesen"><img class="action-image" src="./images/momo-vorlesen.webp" alt=""></span><span>Vorlesen</span></button>
+     <button class="action-button peek image-action" id="peek-button" onclick="peekWord()"><span class="momo-bild momo-tipp_1"><img class="action-image" src="./images/momo-tipp_1.webp" alt=""></span><span>Tipp</span></button>
+     <button class="action-button primary image-action" id="dock-primary-btn" onclick="UIController.handlePrimaryAction()"><span id="primary-action-icon" class="action-icon"><span class="momo-bild momo-ergebnis"><img class="action-image" src="./images/momo-ergebnis.webp" alt=""></span></span><span id="primary-action-text">Lösung anzeigen</span></button>
     </div>
     <div id="actionBarAfter" class="action-bar after" style="display: none;">
      <div id="eval-area" class="eval-grid" style="display: none;">
-      <button class="action-button wrong image-action" onclick="answer(false)"><img class="action-image" src="./images/momo-fehler-1.webp" alt=""><span>Leider falsch</span></button>
-      <button class="action-button correct image-action" onclick="answer(true)"><img class="action-image" src="./images/momo-richtig.webp" alt=""><span>Richtig! Weiter</span></button>
+      <button class="action-button wrong image-action" onclick="answer(false)"><span class="momo-bild momo-fehler-1"><img class="action-image" src="./images/momo-fehler-1.webp" alt=""></span><span>Leider falsch</span></button>
+      <button class="action-button correct image-action" onclick="answer(true)"><span class="momo-bild momo-richtig"><img class="action-image" src="./images/momo-richtig.webp" alt=""></span><span>Richtig! Weiter</span></button>
      </div>
     </div>
    </section>
@@ -3914,6 +3953,37 @@ const SchatzkarteModule = (() => {
   document.addEventListener('focusout', pruefen);
 })();
 
+// ---------------------------------------------------------------------------
+// SaisonModule: Saison-Skins (F-07), reine Deko. Welcher Skin gerade Saison hat, hängt nur am Datum.
+// ---------------------------------------------------------------------------
+const SaisonModule = (() => {
+  // von/bis als Monat * 100 + Tag, beide Tage eingeschlossen; von > bis heißt: über den Jahreswechsel
+  const SAISONS = [{ id: 'weihnachten', name: 'Weihnachten', von: 1201, bis: 106, bisText: '6. Januar' }];
+
+  function aktuelle(datum = new Date()) {
+    const tag = (datum.getMonth() + 1) * 100 + datum.getDate();
+    return SAISONS.find(s => s.von <= s.bis ? tag >= s.von && tag <= s.bis : tag >= s.von || tag <= s.bis) || null;
+  }
+
+  function schneeflocken() {
+    const szene = document.getElementById('saison-szene');
+    if (szene.querySelector('i')) return;
+    for (let i = 0; i < 26; i++) {
+      const flocke = document.createElement('i');
+      const groesse = 3 + (i * 7) % 5, dauer = 9 + (i * 5) % 8;
+      flocke.style.cssText = `left:${(i * 37) % 100}%;width:${groesse}px;height:${groesse}px;animation-duration:${dauer}s;animation-delay:-${(i * 2.7) % dauer}s;--ruhe:${(i * 61) % 100}%`;
+      szene.append(flocke);
+    }
+  }
+
+  function anwenden(eingeschaltet, saison = aktuelle()) {
+    SAISONS.forEach(s => document.body.classList.toggle('skin-' + s.id, eingeschaltet && s === saison));
+    if (eingeschaltet && saison) schneeflocken();
+  }
+
+  return { aktuelle, anwenden };
+})();
+
 const UIController = (() => {
   // Gekapselter State
   const state = {
@@ -4101,6 +4171,7 @@ const UIController = (() => {
     if (gegenstandeVerteilen()) await StorageModule.save(state.words);
     if (papageiZufliegen()) await StorageModule.save(state.words);
     updateSoundControls(AudioModule.isEnabled());
+    renderSaisonSkin();
     updateProfileUI();
     updateStats();
   }
@@ -4614,6 +4685,22 @@ const UIController = (() => {
     if (!result.saved) alert('Die Ton-Einstellung konnte nicht gespeichert werden.');
   }
 
+  // Elternmenü (je Profil): Saison-Skin an/aus (F-07); fehlt der Wert, ist er an
+  const saisonSkinAn = () => StorageModule.getProfilDaten('einstellungen')?.saisonSkin !== false;
+  function renderSaisonSkin() {
+    const an = saisonSkinAn();
+    const saison = SaisonModule.aktuelle();
+    SaisonModule.anwenden(an, saison);
+    document.getElementById('saison-schalter').setAttribute('aria-checked', String(an));
+    document.getElementById('saison-hinweis').textContent = saison ? `${saison.name}, bis ${saison.bisText}` : 'Zurzeit ist keine Saison';
+  }
+  function toggleSaisonSkin() {
+    if (!StorageModule.setEinstellung('saisonSkin', !saisonSkinAn())) {
+      alert('Die Einstellung konnte nicht gespeichert werden.');
+    }
+    renderSaisonSkin();
+  }
+
   // Settings (Eltern, je Profil): Rückfall nach einem Fehler (BR-13); fehlt der Wert, gilt „zurück in Box 1“
   const rueckfallRegel = () => StorageModule.getProfilDaten('einstellungen')?.rueckfall === 'eine' ? 'eine' : 'box1';
   function renderRueckfall() {
@@ -5003,7 +5090,7 @@ const UIController = (() => {
     state.kartenFehler = false;
     document.getElementById('primary-action-text').textContent = state.learningMode === 'paper' ? 'Lösung anzeigen' : 'Prüfen';
     const primaryActionIcon = document.getElementById('primary-action-icon');
-    primaryActionIcon.innerHTML = '<img class="action-image" src="./images/momo-ergebnis.webp" alt="">';
+    primaryActionIcon.innerHTML = '<span class="momo-bild momo-ergebnis"><img class="action-image" src="./images/momo-ergebnis.webp" alt=""></span>';
 
     targetEl.className = 'word-display';
     targetEl.style.display = 'none';
@@ -5288,11 +5375,11 @@ function revealWord() {
         const primaryButton = document.getElementById('dock-primary-btn');
         primaryButton.classList.remove('digital-next');
         primaryButton.classList.add('image-action');
-        document.getElementById('primary-action-icon').innerHTML = '<img class="action-image" src="./images/momo-ergebnis.webp" alt="">';
+        document.getElementById('primary-action-icon').innerHTML = '<span class="momo-bild momo-ergebnis"><img class="action-image" src="./images/momo-ergebnis.webp" alt=""></span>';
         document.getElementById('primary-action-text').textContent = 'Prüfen';
       };
 
-      document.getElementById('primary-action-icon').innerHTML = '<img class="action-image" src="./images/maus_weiter_512-1.webp" alt="">';
+      document.getElementById('primary-action-icon').innerHTML = '<span class="momo-bild maus_weiter_512-1"><img class="action-image" src="./images/maus_weiter_512-1.webp" alt=""></span>';
       document.getElementById('primary-action-text').textContent = 'Weiter';
       const weiterButton = document.getElementById('dock-primary-btn');
       weiterButton.classList.remove('image-action');
@@ -5303,7 +5390,7 @@ function revealWord() {
     }
 
     document.getElementById('speak-button').style.display = 'none';
-    document.getElementById('primary-action-icon').innerHTML = '<img class="action-image" src="./images/maus_weiter_512-1.webp" alt="">';
+    document.getElementById('primary-action-icon').innerHTML = '<span class="momo-bild maus_weiter_512-1"><img class="action-image" src="./images/maus_weiter_512-1.webp" alt=""></span>';
     document.getElementById('primary-action-text').textContent = 'Weiter';
     const primaryButton = document.getElementById('dock-primary-btn');
     primaryButton.classList.remove('image-action');
@@ -5467,8 +5554,8 @@ function revealWord() {
     state.awaitingRetryWrite = false;
     document.getElementById('actionBarAfter').innerHTML = `
       <div id="eval-area" class="eval-grid" style="display: none;">
-        <button class="action-button wrong image-action" onclick="answer(false)"><img class="action-image" src="./images/momo-fehler-1.webp" alt=""><span>Leider falsch</span></button>
-        <button class="action-button correct image-action" onclick="answer(true)"><img class="action-image" src="./images/momo-richtig.webp" alt=""><span>Richtig! Weiter</span></button>
+        <button class="action-button wrong image-action" onclick="answer(false)"><span class="momo-bild momo-fehler-1"><img class="action-image" src="./images/momo-fehler-1.webp" alt=""></span><span>Leider falsch</span></button>
+        <button class="action-button correct image-action" onclick="answer(true)"><span class="momo-bild momo-richtig"><img class="action-image" src="./images/momo-richtig.webp" alt=""></span><span>Richtig! Weiter</span></button>
       </div>
     `;
     nextWord(false);
@@ -7362,6 +7449,7 @@ function revealWord() {
     closeCelebration,
     openGuide,
     toggleSound,
+    toggleSaisonSkin,
     answer,
     continueAfterRetryWrite,
     addWord,

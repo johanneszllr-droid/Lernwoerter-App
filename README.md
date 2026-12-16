@@ -268,6 +268,8 @@ Unter **☰** → **⚙️ Settings**:
 | **Lernstände zurücksetzen** | Alle Wörter des aktiven Profils fangen wieder von vorn an (die ersten 10 in Box 1, der Rest im Wörterspeicher). Die Wörter selbst und die Intensiv-Markierungen bleiben erhalten. |
 | **Lokales Wörterbuch leeren** | Leert die Wortliste in diesem Browser für alle Profile. Die Lernstände bleiben gespeichert und sind wieder da, wenn die Wörter erneut importiert werden. |
 
+**🎄 Saison-Skin:** Diesen Schalter finden Sie direkt im Menü **☰** unter *Für Eltern*. Vom 1. Dezember bis 6. Januar zeigt die App einen verschneiten Hafen, und Momo und der Papagei tragen Weihnachtsmützen. Das ist nur Schmuck, am Lernen ändert sich nichts. Der Skin ist zuerst eingeschaltet; die Einstellung gilt je Profil.
+
 Beim **Import einer Wortliste** (Datei oder Web-Import) vergleicht die App die Datei mit der vorhandenen Liste:
 
 - **Neue Wörter** werden ergänzt und landen in allen Profilen im Wörterspeicher.
