@@ -270,7 +270,7 @@ Unter **☰** → **⚙️ Settings**:
 
 **🔊 Satz automatisch vorlesen:** Diesen Schalter finden Sie direkt im Menü **☰** unter *Für Eltern*. Ist er aus, liest die App bei einer neuen Karte nur noch das Wort vor. Ein Tipp auf den Beispielsatz liest ihn weiterhin vor. Der Schalter ist zuerst eingeschaltet; die Einstellung gilt je Profil.
 
-**🎄 Saison-Skin:** Diesen Schalter finden Sie direkt im Menü **☰** unter *Für Eltern*. Vom 1. Dezember bis 6. Januar zeigt die App einen verschneiten Hafen, und Momo und der Papagei tragen Weihnachtsmützen. Das ist nur Schmuck, am Lernen ändert sich nichts. Der Skin ist zuerst eingeschaltet; die Einstellung gilt je Profil.
+**🎄 Saison-Skin:** Diesen Schalter finden Sie direkt im Menü **☰** unter *Für Eltern*. Vom 1. Dezember bis 6. Januar zeigt die App einen verschneiten Hafen, und Momo und der Papagei tragen Weihnachtsmützen. Freigeschaltet wird der Skin jedes Jahr neu: Das Kind schreibt in dieser Zeit **4 verschiedene Weihnachtswörter** im ersten Versuch und ohne Tipp richtig. Im **Hafen** gibt es dafür die Karte „Weihnachts-Skin“. Wörter, die eigentlich noch nicht dran sind, bleiben dabei in ihrer Box. Der Skin ist zuerst eingeschaltet; die Einstellung gilt je Profil.
 
 Beim **Import einer Wortliste** (Datei oder Web-Import) vergleicht die App die Datei mit der vorhandenen Liste:
 
