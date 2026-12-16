@@ -771,6 +771,7 @@ button.expedition-karte.gesperrt { cursor: pointer; }
    <button class="nav-tab" id="nav-logbuch" data-tab="logbuch" onclick="showTab('logbuch')">📊 <span>Logbuch</span></button>
    <button class="nav-tab" id="nav-storage" data-tab="storage" onclick="showTab('storage')">📋 <span>Reihenfolge der Aufträge</span></button>
    <button class="nav-tab" id="nav-data" data-tab="data" onclick="showTab('data')">⚙️ <span>Settings</span></button>
+   <button class="nav-tab saison-schalter" id="satz-vorlesen-schalter" type="button" role="switch" aria-checked="true" onclick="UIController.toggleSatzVorlesen()">🔊 <span>Satz automatisch vorlesen<small>Das Wort wird immer vorgelesen</small></span><span class="sound-switch-indicator" aria-hidden="true"></span></button>
    <button class="nav-tab saison-schalter" id="saison-schalter" type="button" role="switch" aria-checked="true" onclick="UIController.toggleSaisonSkin()">🎄 <span>Saison-Skin<small id="saison-hinweis"></small></span><span class="sound-switch-indicator" aria-hidden="true"></span></button>
    <button class="nav-tab" id="nav-profiles" type="button" hidden onclick="UIController.openProfileDialog('verwalten')">👤 <span>Profile</span></button>
    <button class="nav-tab" id="nav-guide" type="button" onclick="UIController.openGuide()">📘 <span>Anleitung</span></button>
@@ -4172,6 +4173,7 @@ const UIController = (() => {
     if (papageiZufliegen()) await StorageModule.save(state.words);
     updateSoundControls(AudioModule.isEnabled());
     renderSaisonSkin();
+    renderSatzVorlesen();
     updateProfileUI();
     updateStats();
   }
@@ -4701,6 +4703,18 @@ const UIController = (() => {
     renderSaisonSkin();
   }
 
+  // Elternmenü (je Profil): Beispielsatz bei jeder neuen Karte automatisch vorlesen; fehlt der Wert, ist es an
+  const satzVorlesenAn = () => StorageModule.getProfilDaten('einstellungen')?.satzVorlesen !== false;
+  function renderSatzVorlesen() {
+    document.getElementById('satz-vorlesen-schalter').setAttribute('aria-checked', String(satzVorlesenAn()));
+  }
+  function toggleSatzVorlesen() {
+    if (!StorageModule.setEinstellung('satzVorlesen', !satzVorlesenAn())) {
+      alert('Die Einstellung konnte nicht gespeichert werden.');
+    }
+    renderSatzVorlesen();
+  }
+
   // Settings (Eltern, je Profil): Rückfall nach einem Fehler (BR-13); fehlt der Wert, gilt „zurück in Box 1“
   const rueckfallRegel = () => StorageModule.getProfilDaten('einstellungen')?.rueckfall === 'eine' ? 'eine' : 'box1';
   function renderRueckfall() {
@@ -4785,10 +4799,11 @@ const UIController = (() => {
   }
 
   // Beim ersten Anzeigen einer Karte: erst das Wort, danach den vollständigen Beispielsatz vorlesen
+  // (den Satz nur, wenn er im Elternmenü nicht ausgeschaltet ist)
   function speakCurrentWordWithSentence() {
     const current = state.words[state.currentWordIndex];
     if (state.currentWordIndex === -1 || !current) return;
-    speakWord(current.stammdaten.wort, current.stammdaten.beispielsatz);
+    speakWord(current.stammdaten.wort, satzVorlesenAn() ? current.stammdaten.beispielsatz : '');
   }
 
   function pickNextWordIndex() {
@@ -7450,6 +7465,7 @@ function revealWord() {
     openGuide,
     toggleSound,
     toggleSaisonSkin,
+    toggleSatzVorlesen,
     answer,
     continueAfterRetryWrite,
     addWord,

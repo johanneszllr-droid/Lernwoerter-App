@@ -57,7 +57,7 @@ Auf jeder Karte sehen Sie:
 - **in der Mitte** ein Bild (Emoji) zum Wort und – falls vorhanden – einen **Beispielsatz**, in dem das Lernwort durch `_____` ersetzt ist,
 - **unten** die Knöpfe **Vorlesen**, **Tipp** und **Lösung anzeigen** bzw. **Prüfen**.
 
-Bei jeder neuen Karte liest die App **zuerst das Wort und danach den vollständigen Beispielsatz** vor. Der Knopf **Vorlesen** wiederholt das Wort. Ein Tipp auf den Beispielsatz (🔊) liest den ganzen Satz noch einmal vor.
+Bei jeder neuen Karte liest die App **zuerst das Wort und danach den vollständigen Beispielsatz** vor. Der Knopf **Vorlesen** wiederholt das Wort. Ein Tipp auf den Beispielsatz (🔊) liest den ganzen Satz noch einmal vor. Soll der Satz nicht automatisch kommen, schalten Sie im Menü **☰** unter *Für Eltern* **🔊 Satz automatisch vorlesen** aus.
 
 > Hinweis: Manche Browser erlauben das automatische Vorlesen erst, nachdem einmal irgendwo auf die Seite getippt wurde. Bei der allerersten Karte also ggf. einmal auf **Vorlesen** tippen.
 
@@ -267,6 +267,8 @@ Unter **☰** → **⚙️ Settings**:
 | **🛟 Komplettsicherung** | Wortliste und **alle** Profile in einer Datei herunterladen bzw. wiederherstellen (siehe unten). |
 | **Lernstände zurücksetzen** | Alle Wörter des aktiven Profils fangen wieder von vorn an (die ersten 10 in Box 1, der Rest im Wörterspeicher). Die Wörter selbst und die Intensiv-Markierungen bleiben erhalten. |
 | **Lokales Wörterbuch leeren** | Leert die Wortliste in diesem Browser für alle Profile. Die Lernstände bleiben gespeichert und sind wieder da, wenn die Wörter erneut importiert werden. |
+
+**🔊 Satz automatisch vorlesen:** Diesen Schalter finden Sie direkt im Menü **☰** unter *Für Eltern*. Ist er aus, liest die App bei einer neuen Karte nur noch das Wort vor. Ein Tipp auf den Beispielsatz liest ihn weiterhin vor. Der Schalter ist zuerst eingeschaltet; die Einstellung gilt je Profil.
 
 **🎄 Saison-Skin:** Diesen Schalter finden Sie direkt im Menü **☰** unter *Für Eltern*. Vom 1. Dezember bis 6. Januar zeigt die App einen verschneiten Hafen, und Momo und der Papagei tragen Weihnachtsmützen. Das ist nur Schmuck, am Lernen ändert sich nichts. Der Skin ist zuerst eingeschaltet; die Einstellung gilt je Profil.
 
