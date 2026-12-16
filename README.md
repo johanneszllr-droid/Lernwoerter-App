@@ -79,7 +79,7 @@ Bei jeder neuen Karte liest die App **zuerst das Wort und danach den vollständi
    - *Verlängern: die Schrän**k**e* (bei „Schrang“ statt „Schrank“)
    - *Ableiten: Hand → Hände*
 
-   Lösung und Hinweise bleiben stehen, bis Ihr Kind auf **Weiter** tippt (oder Enter drückt). So hat es Zeit, die Fehlerstellen in Ruhe anzuschauen. Danach schreibt es das Wort ein zweites Mal (**2. Versuch**). Die Karte zählt trotzdem als Fehler.
+   Lösung und Hinweise bleiben stehen, bis Ihr Kind auf **Weiter** tippt (oder Enter drückt). So hat es Zeit, die Fehlerstellen in Ruhe anzuschauen. Danach schreibt es das Wort ein zweites Mal (**2. Versuch**). Das ist nur zum Üben: Die Karte zählt trotzdem als Fehler, und das Wort fällt zurück (siehe „Die Regeln“ unten).
 4. Nach einer richtigen Eingabe bewertet **Weiter** die Karte und zeigt die nächste.
 
 ### Der Knopf „Tipp“
@@ -319,6 +319,7 @@ Gezählt werden **Kalendertage**, nicht Stunden: Wurde ein Wort am Montagabend r
 
 - **Richtig geschrieben** → das Wort rückt eine Box weiter (aus Box 5 in die Schatztruhe).
 - **Falsch geschrieben** → das Wort fällt **zurück in Box 1**, egal aus welcher Box. So wird es wieder häufig geübt. In **⚙️ Settings** können Sie unter *Nach einem Fehler* stattdessen **Eine Box zurück** wählen: Dann fällt ein Wort z. B. aus Box 4 nur in Box 3 und aus der Schatztruhe in Box 5. Das ist weniger frustrierend, das Wort kommt aber seltener dran als in Box 1.
+- **Erst im 2. Versuch richtig** (Modus Digital) → zählt wie falsch geschrieben. Über die Box entscheidet immer der erste Versuch. Auch für eine Expedition zählt das Wort dann noch nicht.
 - **Mit Tipp richtig** → das Wort bleibt in seiner Box.
 - **Im Intensiv-Filter** → die Box ändert sich nicht, egal ob richtig oder falsch. Deshalb gibt es dort keine Sterne. Die Erfolgsmeldung zählt im Intensiv-Training neu und zeigt die Dublonen, die seit Beginn des Trainings dazugekommen sind (z. B. fürs Tagesziel, denn Intensiv-Karten zählen dafür mit). Sterne aus dem normalen Üben davor erscheinen in der nächsten normalen Erfolgsmeldung.
 

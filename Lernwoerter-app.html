@@ -2261,8 +2261,9 @@ const LeitnerModule = (() => {
     // Jede falsche Antwort zählt, auch im Intensiv-Training und im Wörterspeicher
     if (!isCorrect) wordObj.userdaten.fehlerZaehler = (Number(wordObj.userdaten.fehlerZaehler) || 0) + 1;
 
+    // Über die Box entscheidet der erste Versuch: Richtig erst im 2. Versuch (hadError) zählt wie falsch
     const currentBox = wordObj.userdaten.box ?? 0;
-    if (isCorrect) {
+    if (isCorrect && !hadError) {
       if (skipPromotion || currentBox === 0) return false;
       wordObj.userdaten.box = currentBox === 5 ? 6 : Math.min(6, currentBox + 1);
       // Kein sofortiges Nachrücken: Der freie Platz bleibt frei, damit das Kind im Hafen
@@ -4654,8 +4655,13 @@ const UIController = (() => {
     // Sonst dasselbe Wort im neuen Modus zeigen (noch nichts bewertet).
     // War die Lösung schon zu sehen, zählt das wie ein Tipp.
     const loesungGesehen = state.helpUsed || document.getElementById('word-target').style.display !== 'none';
+    // Ein falscher Versuch auf dieser Karte bleibt auch nach dem Moduswechsel ein Fehler.
+    const kartenFehler = state.kartenFehler;
     nextWord(false, true);
-    if (state.currentWordIndex !== -1) state.helpUsed = loesungGesehen;
+    if (state.currentWordIndex !== -1) {
+      state.helpUsed = loesungGesehen;
+      state.kartenFehler = kartenFehler;
+    }
   }
 
   function toggleBoxFilter(box, evt) {
@@ -5359,11 +5365,11 @@ function revealWord() {
       const ausSpeicher = (answeredWord.userdaten?.box ?? 0) === 0;
       LeitnerModule.evaluateAnswer(answeredWord, isCorrect, state.words, skipPromotion, inIntensiveFilter, hadError, rueckfallRegel());
       // Expedition: Wörterspeicher-Wort richtig → direkt Box 2 (F-06)
-      if (inExpedition && ausSpeicher && isCorrect && !state.helpUsed) answeredWord.userdaten.box = 2;
+      if (inExpedition && ausSpeicher && !hadError && !state.helpUsed) answeredWord.userdaten.box = 2;
       if (inExpedition) state.lastExpeditionWordId = answeredWord.id;
-      // Richtig ohne Tipp zählt in allen laufenden Expeditionen; richtige Wörter kommen dort nie wieder
+      // Im ersten Versuch richtig und ohne Tipp zählt in allen laufenden Expeditionen; richtige Wörter kommen dort nie wieder
       let gewonnen = [];
-      if (isCorrect && !state.helpUsed && !inIntensiveFilter && !serverMode) {
+      if (!hadError && !state.helpUsed && !inIntensiveFilter && !serverMode) {
         const daten = ladeExpeditionen();
         gewonnen = ExpeditionModule.richtig(state.words, daten, answeredWord.id);
         if (!speichereExpeditionen(daten)) alert('Der Expeditions-Fortschritt konnte nicht gespeichert werden.');
