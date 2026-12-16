@@ -196,6 +196,8 @@ Für den Aufstieg braucht Ihr Kind außer den Erfahrungspunkten auch die **Gegen
 
 **Werkstatt:** Gegenstände werden in die Werkstatt gezogen oder dort angetippt. Passen sie zusammen, kann Ihr Kind etwas Neues bauen. Gegenstände mit ❓ liegen in Box 1: Das Kind lernt ihr Wort beim Entdecken, danach gehört der Gegenstand ihm (ab Box 2, ✅ *hast du*). Im Rang-Panel zeigt jeder verlangte Gegenstand seinen Status: ✅ *hast du*, ❓ *Wort lernen*, *noch bauen* oder *noch finden*.
 
+**Sammlung:** Die Gegenstände sind in zwei Bereiche geteilt. Unter **🔨 Für die Werkstatt** liegen zuerst die neuen Gegenstände mit ❓, dann alles, was Ihr Kind noch für ein Rezept, einen Rang oder ein neues Gebiet braucht. Was nirgends mehr gebraucht wird, wandert in die zugeklappte **📚 Sammlung**. Beispiel: Die Stiefel liegen dort, sobald Ihr Kind Schiffsjunge ist. Es geht nichts verloren: Wird ein Gegenstand wieder gebraucht, kommt er von selbst zurück.
+
 **Nachlieferung:** Hat Ihr Kind einen Rang schon erreicht, bevor es Gegenstände gab, bekommt es einmalig alle Grundstoffe bis zu diesem Rang. Sie kommen als ❓ in Box 1. Der Rang bleibt dabei unverändert.
 
 | Rang | ab Erfahrungspunkten |

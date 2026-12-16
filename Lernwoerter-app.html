@@ -391,6 +391,17 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .gegenstand-liste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
 .gegenstand { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px 6px; border: 2px solid #e2d6bd; border-radius: 14px; background: #fff; color: #3b2a14; font: inherit; cursor: grab; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .gegenstand-liste li { position: relative; }
+/* Werkstatt und Sammlung (V-42): oben, was noch gebraucht wird; Fertiges zugeklappt als Album */
+.gegenstand-titel { margin: 12px 0 8px; font-size: 15px; }
+.gegenstand-titel small, .sammlung summary small { color: #64748b; font-size: 13px; font-weight: 700; }
+.sammlung { margin-top: 14px; padding: 0 12px; border: 2px solid #fcd34d; border-radius: 16px; background: #fffaf0; }
+.sammlung summary { display: flex; align-items: center; gap: 8px; min-height: 52px; color: #3b2a14; font-size: 15px; font-weight: 800; cursor: pointer; list-style: none; }
+.sammlung summary::-webkit-details-marker { display: none; }
+.sammlung summary::after { content: '▸'; margin-left: auto; color: #64748b; font-size: 20px; }
+.sammlung[open] summary::after { content: '▾'; }
+.sammlung summary:focus-visible { outline: 3px solid #d97706; outline-offset: 2px; border-radius: 12px; }
+.sammlung-gruppe { margin: 10px 0 6px; color: #92400e; font-size: 13px; font-weight: 800; }
+.sammlung .gegenstand-liste:last-child { padding-bottom: 12px; }
 .gegenstand-info { position: absolute; right: 4px; bottom: 4px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: #fff7e0; font-size: 16px; line-height: 28px; cursor: pointer; }
 .gegenstand-info:focus-visible { outline: 3px solid #d97706; }
 .bau-dialog { box-sizing: border-box; width: min(460px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 18px; border: 3px solid #5b3a12; border-radius: 18px; background: #fffaf0; color: #3b2a14; }
@@ -936,7 +947,16 @@ button.expedition-karte.gesperrt { cursor: pointer; }
        <button id="werkstatt-bauen" class="btn btn-success" type="button" onclick="UIController.werkstattBauen()" hidden>Bauen! 🔨</button>
       </div>
      </div>
-     <ul id="gegenstand-liste" class="gegenstand-liste" aria-label="Deine Gegenstände"></ul>
+     <div id="gegenstand-bereiche">
+      <div id="gebraucht-bereich">
+       <h4 class="gegenstand-titel">🔨 Für die Werkstatt <small id="gebraucht-anzahl"></small></h4>
+       <ul id="gegenstand-liste" class="gegenstand-liste" aria-label="Gegenstände, die du noch brauchst"></ul>
+      </div>
+      <details id="sammlung" class="sammlung">
+       <summary><span>📚 Sammlung <small id="sammlung-anzahl"></small></span></summary>
+       <div id="sammlung-album"></div>
+      </details>
+     </div>
     </div>
     <p id="treasure-count" class="treasure-count" aria-live="polite"></p>
     <ul id="treasure-word-list" aria-label="Wörter in der Schatztruhe"></ul>
@@ -3043,12 +3063,44 @@ const GegenstandModule = (() => {
     !besitz.has(r.ergebnis) && r.zutaten.length > namen.length && namen.every(n => r.zutaten.includes(n)));
   // Wie oft wird ein Gegenstand noch als Zutat gebraucht (Rezepte, deren Ergebnis fehlt)?
   const nochGebraucht = (name, besitz) => D.rezepte.filter(r => !besitz.has(r.ergebnis) && r.zutaten.includes(name)).length;
-  // F-33: oft gebrauchte oben, nicht mehr benötigte wandern nach unten; sonst Board-Reihenfolge
-  function sortiert(liste) {
+  // Album-Gruppen der Sammlung (V-42). Was in keiner Gruppe steht, erscheint unter „Baustoffe und Material“.
+  const ALBUM = [
+    ['👕 Kleidung und Ausrüstung', ['Piratenhemd', 'Stiefel', 'Enterhaken', 'Rettungsring']],
+    ['⛵ Boote und Schiffsteile', ['Boot', 'Paddel', 'Ruderboot', 'Küstensegler', 'Fregatte', 'Expeditionsschiff', 'Steuerrad', 'Segel', 'Sturmsegel', 'Mast',
+      'Schiffsglocke', 'Galionsfigur', 'Achterdeck', 'Kapitänskajüte', 'Panzerung']],
+    ['🧭 Navigation', ['Kompassgehäuse', 'Kompassnadel', 'Kompass', 'Goldkompass', 'Fernrohr', 'Sextant', 'Seekarte', 'Logbuch', 'Sanduhr']],
+    ['🔦 Werkzeug und Licht', ['Hammer', 'Säge', 'Hobel', 'Schaufel', 'Spitzhacke', 'Mörser', 'Kerze', 'Laterne', 'Sturmlaterne', 'Fackel', 'Lehmofen',
+      'Blasebalg', 'Doppelter Blasebalg', 'Schmelzofen', 'Hochofen']],
+    ['🍋 Vorräte', ['Honig', 'Hartkeks', 'Gewürzbeutel', 'Salz', 'Medizin', 'Zitrone', 'Kupferkessel', 'Fass']],
+    ['⚔️ Verteidigung', ['Kanone', 'Kanonenkugel', 'Pistole', 'Harpune', 'Admiralssäbel', 'Schwarzpulver', 'Zündschnur', 'Sprengladung']],
+    ['🐠 Tiere und Meer', ['Papagei', 'Muschel', 'Krabbe', 'Kleinkrake', 'Seestern', 'Koralle', 'Fisch', 'Goldfisch', 'Aquarium', 'Meerwasseraquarium']],
+    ['📜 Besonderes', ['Piratenkodex']]
+  ];
+  const ALBUM_REST = '🪵 Baustoffe und Material';
+  // Teilt die Gegenstände des Kindes auf (V-42, F-33); wird bei jeder Anzeige neu berechnet, Gegenstände wandern also von selbst.
+  // gebraucht: ❓-Gegenstände zuerst, dann alles, was noch für ein Rezept (auch Schiffe), einen späteren Rang oder ein
+  //            noch nicht offenes Gebiet nötig ist; am häufigsten Gebrauchtes oben.
+  // sammlung:  der Rest als Gruppen [{ titel, liste }]. rangNr = Index des aktuellen Rangs.
+  function aufteilen(liste, words, rangNr) {
     const besitz = new Set(liste.map(g => g.name));
     const reihe = new Map(D.namen.map((n, i) => [n, i]));
-    return liste.slice().sort((a, b) => nochGebraucht(b.name, besitz) - nochGebraucht(a.name, besitz)
-      || (reihe.get(a.name) ?? 999) - (reihe.get(b.name) ?? 999) || a.name.localeCompare(b.name, 'de'));
+    const nachBoard = (a, b) => (reihe.get(a.name) ?? 999) - (reihe.get(b.name) ?? 999) || a.name.localeCompare(b.name, 'de');
+    const fuerRang = new Set(RangModule.RAENGE.slice(rangNr + 1).flatMap(r => D.gegenstaendeJeRang?.[r.name] || []));
+    const fuerGebiet = new Set();
+    Object.keys(D.rangJeInsel || {}).forEach(insel => {
+      const noetig = [D.schiffJeInsel?.[insel], ...(D.ausruestungJeInsel?.[insel] || [])].filter(Boolean);
+      const offen = !ExpeditionModule.rangFehlt(insel, rangNr) && noetig.every(n => vorhanden(n, words));
+      if (!offen) noetig.forEach(n => fuerGebiet.add(n));
+    });
+    const bedarf = new Map(liste.map(g => [g.name, nochGebraucht(g.name, besitz) + fuerRang.has(g.name) + fuerGebiet.has(g.name)]));
+    const neu = new Set(liste.filter(g => !vorhanden(g.name, words)).map(g => g.name));
+    const gebraucht = liste.filter(g => neu.has(g.name) || bedarf.get(g.name) > 0)
+      .sort((a, b) => neu.has(b.name) - neu.has(a.name) || bedarf.get(b.name) - bedarf.get(a.name) || nachBoard(a, b));
+    const fertig = liste.filter(g => !gebraucht.includes(g)).sort(nachBoard);
+    const gruppeVon = name => ALBUM.find(([, namen]) => namen.includes(name))?.[0] || ALBUM_REST;
+    const sammlung = [...ALBUM.map(([titel]) => titel), ALBUM_REST]
+      .map(titel => ({ titel, liste: fertig.filter(g => gruppeVon(g.name) === titel) })).filter(g => g.liste.length);
+    return { gebraucht, sammlung };
   }
   // Alle Ergebnisse eines Rezepts: Hauptergebnis und weitere („auch“, z. B. Wachs und Honig aus der Wabe)
   const ergebnisse = r => [r.ergebnis, ...(r.auch || [])];
@@ -3063,7 +3115,7 @@ const GegenstandModule = (() => {
   const rezeptVon = name => D.rezepte.find(r => ergebnisse(r).includes(name)) || null;
   // Enthält die gespeicherte Liste noch alte Namen?
   const hatAlteNamen = liste => Array.isArray(liste) && liste.some(g => typeof g?.name === 'string' && UMBENANNT[g.name.trim()]);
-  return { rezeptVon, normalisiere, hatAlteNamen, istGegenstand, wortVon, boxVon, vorhanden, gesperrt, neuesWort, rezeptFuer, fehltNochEtwas, nochGebraucht, sortiert, bild, emoji, ergebnisse, baubar };
+  return { rezeptVon, normalisiere, hatAlteNamen, istGegenstand, wortVon, boxVon, vorhanden, gesperrt, neuesWort, rezeptFuer, fehltNochEtwas, nochGebraucht, aufteilen, bild, emoji, ergebnisse, baubar };
 })();
 
 // ============================================================================
@@ -6628,7 +6680,7 @@ function revealWord() {
     if (!liste.length) return;
     if (gegenstandWoerterEinsortieren(liste)) saveAndRefresh();
     werkstattInhalt = werkstattInhalt.filter(n => liste.some(g => g.name === n) && istVorhanden(n));
-    document.getElementById('gegenstand-liste').innerHTML = GegenstandModule.sortiert(liste).map(g => {
+    const karte = g => {
       const da = istVorhanden(g.name);
       const hinweis = da ? 'ziehen oder antippen, um ihn in die Werkstatt zu legen' : 'neu: liegt in Box 1, lerne das Wort';
       return `<li><button type="button" class="gegenstand${da ? '' : ' neu'}${werkstattInhalt.includes(g.name) ? ' in-werkstatt' : ''}"`
@@ -6639,7 +6691,15 @@ function revealWord() {
         + (da && GegenstandModule.baubar(g.name)
           ? `<button type="button" class="gegenstand-info" data-bauplan="${escapeHtml(g.name)}" aria-label="${escapeHtml(`Woraus wird ${g.name} gebaut?`)}" title="Woraus gebaut?">ℹ️</button>` : '')
         + '</li>';
-    }).join('');
+    };
+    const { gebraucht, sammlung } = GegenstandModule.aufteilen(liste, state.words, rangIndex());
+    document.getElementById('gebraucht-bereich').hidden = !gebraucht.length;
+    document.getElementById('gebraucht-anzahl').textContent = `(${gebraucht.length})`;
+    document.getElementById('gegenstand-liste').innerHTML = gebraucht.map(karte).join('');
+    document.getElementById('sammlung').hidden = !sammlung.length;
+    document.getElementById('sammlung-anzahl').textContent = `(${liste.length - gebraucht.length})`;
+    document.getElementById('sammlung-album').innerHTML = sammlung.map(gruppe =>
+      `<h4 class="sammlung-gruppe">${escapeHtml(gruppe.titel)}</h4><ul class="gegenstand-liste" aria-label="${escapeHtml(gruppe.titel)}">${gruppe.liste.map(karte).join('')}</ul>`).join('');
     renderWerkstatt(liste);
   }
 
@@ -6739,7 +6799,7 @@ function revealWord() {
   // Ziehen mit Maus (sofort) und Finger (nach kurzem Festhalten, damit die Liste scrollbar bleibt).
   // Antippen legt einen vorhandenen Gegenstand ebenfalls in die Werkstatt.
   function initGegenstaende() {
-    const liste = document.getElementById('gegenstand-liste');
+    const liste = document.getElementById('gegenstand-bereiche'); // Werkstatt-Liste und Sammlung
     const werkstatt = document.getElementById('werkstatt');
     let zug = null;
     let klickSperreBis = 0;
