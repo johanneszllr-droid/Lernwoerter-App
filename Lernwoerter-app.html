@@ -313,8 +313,9 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .karte-schliessen { width: 44px; min-width: 44px; height: 44px; padding: 0; background: #ead09a; color: #5b3a12; font-size: 18px; }
 .karte-flaeche { overflow-x: auto; border-radius: 12px; }
 .karte-flaeche svg { display: block; width: 100%; min-width: 760px; height: auto; }
-.karte-insel-name { font: 800 15px system-ui, sans-serif; fill: #3b2a14; paint-order: stroke; stroke: #f8ecd0; stroke-width: 4px; }
+.karte-insel-name { font: 700 16px Georgia, serif; fill: #3b2a14; paint-order: stroke; stroke: #f8ecd0; stroke-width: 4px; }
 .karte-insel-emoji { font-size: 30px; }
+.karte-gebiet-name { font: italic 700 19px Georgia, serif; letter-spacing: .5px; fill: #4a3017; filter: sepia(.55); paint-order: stroke; stroke: #f8ecd0; stroke-width: 4px; }
 .karte-nebel-weg { opacity: 0; pointer-events: none; animation: nebel-weg 2.6s ease-in .5s backwards; }
 @keyframes nebel-weg { from { opacity: 1; } to { opacity: 0; } }
 .pirat-rolle { position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: center; padding: 6px 10px; border: 0; background: none; cursor: pointer; animation: rolle-wackelt 2.4s ease-in-out infinite; }
@@ -2391,9 +2392,12 @@ const ExpeditionModule = (() => {
     }
     return ergebnis;
   }
+  // Saison-Etiketten sind keine Inseln (F-07: Fasching wird ein Saison-Skin), der Pirat verkauft sie nicht
+  const SAISON_ETIKETTEN = ['Fasching'];
   function inseln(words) {
     const set = new Set();
     words.forEach(w => (w.stammdaten?.tags || []).forEach(t => set.add(t)));
+    SAISON_ETIKETTEN.forEach(t => set.delete(t));
     return [...set].sort((a, b) => a.localeCompare(b, 'de'));
   }
   const inselWoerter = (words, insel) => words.filter(w => (w.stammdaten?.tags || []).includes(insel));
@@ -3522,9 +3526,20 @@ const SchatzkarteModule = (() => {
   // Inseln wie im MuenzModule (THEMEN): Name + Symbol, feste Plätze auf der Karte
   const NAMEN = [
     ['Tiere','🦊'], ['Winter','❄️'], ['Fußball','⚽'], ['Wald','🌲'], ['Natur','🌼'], ['Essen&Trinken','🍎'],
-    ['Sport','🏃'], ['Sommer','☀️'], ['Frühling','🌷'], ['Herbst','🍂'], ['Urlaub','🏖️'], ['Eishockey','🏒'],
+    ['Sport','🏃'], ['Sommer','☀️'], ['Frühling','🌷'], ['Herbst','🍂'], ['Urlaub','🏖️'],
     ['Fremdwörter','💬'], ['Autos','🚗'], ['Technik','⚙️'], ['Weltall','🚀'], ['Halloween','🎃'], ['Wüste','🌵'],
-    ['Fasching','🎭'], ['Länder','🌍']
+    ['Länder','🌍'], ['Eishockey','🏒']
+  ];
+  // Gebiete (F-35) wie in dashboard/spielwelt-daten.js; ihre Plätze auf der Karte stehen in gebietsGrenzen()
+  const GEBIETE = [
+    { name: 'Küstengebiet', symbol: '🏖️' },
+    { name: 'Offenes Wasser', symbol: '🌊' },
+    { name: 'Skorbut-Gebiet', symbol: '🍋' },
+    { name: 'Wirbelsturm', symbol: '🌀' },
+    { name: 'Tiefsee', symbol: '🌑' },
+    { name: 'Krakengebiet', symbol: '🐙' },
+    { name: 'Piratengebiet', symbol: '☠️' },
+    { name: 'Niemandsland', symbol: '💀' }
   ];
   // Münzleiter wie im ExpeditionModule (Farben wie .muenze-*)
   const MATERIAL = [
@@ -3534,25 +3549,29 @@ const SchatzkarteModule = (() => {
     { name: 'Diamant', dunkel: '#0369a1', farbe: '#38bdf8', hell: '#e0f7ff' },
     { name: 'Atomic', dunkel: '#15803d',  farbe: '#22c55e', hell: '#d9ffb3' }
   ];
-  const HAFEN = [80, 640];
-  const REIHE_Y = [612, 440, 300, 170];
+  const HAFEN = [80, 688];
+  // Feste Plätze der 19 Inseln auf dem Brettspiel-Weg: Schlangenlinie, je Gebiet höchstens 3 Inseln
+  const INSEL_PLAETZE = [
+    [192, 672], [320, 644], [446, 672],   [588, 672], [722, 644], [856, 668],  // Küstengebiet, Offenes Wasser
+    [856, 476], [722, 500], [588, 496],   [398, 480], [204, 498],              // Skorbut-Gebiet, Wirbelsturm
+    [208, 322], [384, 300],   [606, 322], [810, 302],                          // Tiefsee, Krakengebiet
+    [790, 134], [602, 146],   [366, 130], [170, 146]                           // Piratengebiet, Niemandsland
+  ];
+  const REIHE_ABSTAND = 175;
   const schiffBild = anzahl => {
-    const name = anzahl >= 15 ? 'Expeditionsschiff'
-      : anzahl >= 13 ? 'Fregatte'
-      : anzahl >= 6 ? 'Küstensegler'
+    const name = anzahl >= 18 && GEGENSTAND_DATEN.bilder['U-Boot'] ? 'U-Boot' // erst, wenn es ein Bild gibt
+      : anzahl >= 14 ? 'Expeditionsschiff'
+      : anzahl >= 12 ? 'Fregatte'
+      : anzahl >= 4 ? 'Küstensegler'
       : 'Ruderboot';
     return `./images/items/${encodeURIComponent(GEGENSTAND_DATEN.bilder[name])}.webp`;
   };
-  const plaetze = (liste, extraReihen) => {
-    const versatz = zufall(42);
-    return liste.map(([name, emoji], i) => {
-      const reihe = Math.floor(i / 5), k = i % 5, spalte = reihe % 2 === 0 ? k : 4 - k;
-      const x = 200 + spalte * 148 + Math.round((versatz() - 0.5) * 44);
-      const basisY = REIHE_Y[reihe] ?? REIHE_Y[3] - (reihe - 3) * 140;
-      const y = basisY + extraReihen * 140 + Math.round((versatz() - 0.5) * 34);
-      return [name, emoji, x, y];
-    });
-  };
+  // Inseln über die 19 festen hinaus (eigene Etiketten) liegen in Fünferreihen oberhalb der Gebiete
+  const plaetze = (liste, extraReihen) => liste.map(([name, emoji], i) => {
+    const n = i - INSEL_PLAETZE.length, reihe = Math.floor(n / 5) + 1;
+    const [x, y] = INSEL_PLAETZE[i] || [200 + (n % 5) * 148, 135 - reihe * REIHE_ABSTAND];
+    return [name, emoji, x, y + extraReihen * REIHE_ABSTAND];
+  });
   function route(punkte) {
     let d = `M${punkte[0][0]},${punkte[0][1]}`;
     for (let i = 1; i < punkte.length; i++) {
@@ -3585,28 +3604,145 @@ const SchatzkarteModule = (() => {
     return d + 'Z';
   }
 
+  // Papier im Stil der alten Seekarte (Vorlage: Bilder/items-webp/Seekarte.webp), alles in Tusche-Braun:
+  // defs + grund (unter den Gebieten) und netz (Gitter, Kurslinien, Windrose, Skalenrahmen über den Gebieten)
+  function seekartenPapier(hoehe) {
+    const T = '#5a3d1c', L = 22, B = 916, H = hoehe - 44, sx = B / 8, sy = H / 8, rx = 892, ry = 72;
+    const flecken = [[0, 0, 190, 130], [960, 30, 130, 170], [0, hoehe, 240, 120], [960, hoehe, 210, 150], [0, hoehe * .45, 70, 190], [960, hoehe * .6, 60, 170], [560, hoehe, 230, 46], [420, 0, 260, 40]];
+    const defs = `
+      <radialGradient id="seekarte-papier" cx="50%" cy="48%" r="78%">
+        <stop offset="0" stop-color="#f8eed6"/><stop offset=".65" stop-color="#eedcb6"/><stop offset="1" stop-color="#cfa970"/>
+      </radialGradient>
+      <radialGradient id="seekarte-fleck"><stop offset="0" stop-color="#8a5a26" stop-opacity=".5"/><stop offset=".6" stop-color="#a87840" stop-opacity=".2"/><stop offset="1" stop-color="#a87840" stop-opacity="0"/></radialGradient>
+      <radialGradient id="seekarte-land" cx="42%" cy="36%" r="75%"><stop offset="0" stop-color="#f3e2b8"/><stop offset="1" stop-color="#cfad6e"/></radialGradient>
+      <pattern id="seekarte-wellen" width="212" height="146" patternUnits="userSpaceOnUse">
+        <path d="M30 40 q6 -4 12 0 t12 0 t12 0 M38 46 q6 -4 12 0 t12 0 M136 112 q6 -4 12 0 t12 0 t12 0 M144 118 q6 -4 12 0 t12 0" fill="none" stroke="${T}" stroke-width="1" stroke-linecap="round" opacity=".4"/>
+      </pattern>
+      <clipPath id="seekarte-feld"><rect x="${L}" y="${L}" width="${B}" height="${H}"/></clipPath>`;
+    const grund = `<rect width="960" height="${hoehe}" fill="url(#seekarte-papier)"/>
+      ${flecken.map(([x, y, a, b]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="url(#seekarte-fleck)"/>`).join('')}
+      <rect x="${L}" y="${L}" width="${B}" height="${H}" fill="url(#seekarte-wellen)"/>`;
+    let gitter = '', zahlen = '', kurse = '', rose = '';
+    for (let i = 1; i < 8; i++) gitter += `M${L + i * sx},${L} V${L + H} M${L},${(L + i * sy).toFixed(1)} H${L + B} `;
+    for (let i = 0; i < 8; i++) {
+      zahlen += `<text x="${L + (i + .5) * sx}" y="11">${10 + i * 10}</text>
+        <text transform="translate(11 ${(L + (i + .5) * sy).toFixed(1)}) rotate(-90)">${50 - i * 5}</text>`;
+    }
+    for (let i = 0; i < 16; i++) {
+      const w = i * Math.PI / 8;
+      kurse += `M${rx},${ry} L${(rx + Math.cos(w) * 1500).toFixed(0)},${(ry + Math.sin(w) * 1500).toFixed(0)} `;
+    }
+    // Windrose: kurze Strahlen zuerst, die vier Hauptrichtungen obenauf; jeder Strahl halb hell, halb dunkel
+    for (const [start, schritt, lang, breit] of [[22.5, 45, 17, 3], [45, 90, 22, 4.5], [0, 90, 30, 5.5]]) {
+      for (let w = start; w < 360; w += schritt) rose += `<g transform="rotate(${w})"><path d="M0 ${-lang} L${breit} ${-breit} L0 0 Z" fill="${T}"/><path d="M0 ${-lang} L${-breit} ${-breit} L0 0 Z" fill="#f8eed6"/><path d="M0 ${-lang} L${breit} ${-breit} L0 0 L${-breit} ${-breit} Z" fill="none" stroke="${T}" stroke-width=".8"/></g>`;
+    }
+    const netz = `<g clip-path="url(#seekarte-feld)" fill="none" stroke="${T}"><path d="${gitter}" stroke-width=".8" opacity=".3"/><path d="${kurse}" stroke-width=".8" opacity=".2"/></g>
+      <rect x="18" y="18" width="924" height="${hoehe - 36}" fill="none" stroke="${T}" stroke-width="5" stroke-dasharray="${sx / 2} ${sx / 2}" opacity=".75"/>
+      <path d="M15 15 H945 V${hoehe - 15} H15 Z M21.5 21.5 H938.5 V${hoehe - 21.5} H21.5 Z" fill="none" stroke="${T}" stroke-width="1.2"/>
+      <g font-family="Georgia, serif" font-size="10" text-anchor="middle" fill="${T}" opacity=".8">${zahlen}</g>
+      <g transform="translate(${rx} ${ry})"><circle r="25" fill="#f3e4c0" stroke="${T}" stroke-width="1.2"/><circle r="21" fill="none" stroke="${T}" stroke-width=".7"/>${rose}<circle r="3" fill="#f8eed6" stroke="${T}"/>
+        <g font-family="Georgia, serif" font-size="11" font-weight="700" text-anchor="middle" fill="${T}"><text y="-33">N</text><text y="42">S</text><text x="-37" y="4">W</text><text x="37" y="4">O</text></g></g>`;
+    return { defs, grund, netz };
+  }
+  // Küste in Tusche: zwei feine Wasserlinien um die Insel, wie auf alten Seekarten
+  const kueste = (x, y, r, seed) => [1.16, 1.32].map((f, i) => `<path d="${umriss(x, y, r, seed, f)}" fill="none" stroke="#5a3d1c" stroke-width="1" opacity="${[.5, .28][i]}"/>`).join('');
+  // Tuschezeichnung je Gebiet (statt Farbflächen): Platz auf der Karte + Zeichnung um den Nullpunkt
+  function gebietsBilder(versatzY) {
+    const T = '#5a3d1c', P = '#f3e6c6';
+    const wasser = y => `<path d="M-40 ${y} q5 -3 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0" stroke-width="1"/>`;
+    const arm = (d, b = 5) => `<path d="${d}" stroke-width="${b}"/><path d="${d}" stroke="${P}" stroke-width="${b - 2.6}"/>`;
+    const punkt = (x, y, r = 1.2) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${T}" stroke="none"/>`;
+    const bilder = [
+      // Küstengebiet: Leuchtturm und Palme am Strand
+      [424, 601, 1, `<path d="M-42 26 Q-20 13 0 16 Q22 12 42 26" fill="${P}"/>
+        <path d="M6 17 L10 -14 H20 L24 17 Z" fill="${P}"/><path d="M9 -5 H21 L22 4 H8 Z" fill="${T}" stroke="none" opacity=".7"/>
+        <path d="M8 -14 H22 M11 -14 V-23 H19 V-14 M9 -23 L15 -30 L21 -23 Z M15 -22 V-15 M26 -20 L36 -24 M26 -17 H38 M4 -21 L-3 -26"/>
+        <path d="M-20 18 C-18 5 -20 -3 -15 -11 M-17 18 C-15 5 -17 -3 -13 -11"/><path d="M-14 -11 C-22 -20 -31 -16 -34 -7 C-28 -12 -21 -13 -14 -11 C-21 -11 -27 -6 -27 2 C-23 -5 -19 -8 -14 -11 C-12 -20 -4 -20 -1 -12 C-6 -15 -10 -14 -14 -11 C-8 -11 -4 -6 -4 1 C-7 -5 -10 -8 -14 -11 C-16 -21 -23 -25 -29 -22 C-22 -20 -18 -17 -14 -11" fill="${P}" stroke-width="1.2"/>${wasser(30)}`],
+      // Offenes Wasser: Wal mit Fontäne
+      [772, 594, .95, `<path d="M-36 8 C-36 -12 -14 -18 4 -11 C16 -6 24 2 31 -4 C29 -11 24 -13 21 -19 C29 -20 34 -16 36 -11 C39 -16 45 -18 50 -16 C48 -9 42 -5 38 -3 C36 10 20 18 2 18 C-18 18 -34 18 -36 8 Z" fill="${P}"/>
+        <path d="M-36 6 C-29 10 -22 9 -17 4"/>${punkt(-20, -2, 1.6)}<path d="M-30 14 C-20 11 -10 12 -2 17 M-22 16 C-14 14 -8 15 -5 17 M-8 6 C-6 12 0 13 4 10 C2 6 -3 4 -8 6" stroke-width="1"/>
+        <path d="M-13 -16 C-13 -25 -20 -30 -26 -26 M-13 -16 C-13 -26 -6 -31 0 -27 M-13 -20 V-29"/>${wasser(22)}`],
+      // Skorbut-Gebiet: Zitrone mit Scheibe
+      [750, 424, .95, `<path d="M-31 3 C-28 -14 -8 -20 5 -9 C9 -9 12 -7 13 -3 C11 0 9 1 8 4 C2 19 -20 20 -28 9 Z" fill="${P}"/><path d="M-30 4 C-40 0 -44 -10 -41 -18 C-32 -15 -27 -6 -30 4 M-30 4 C-34 -3 -37 -9 -41 -18" fill="${P}" stroke-width="1.2"/>
+        ${[[-18, -5], [-10, -9], [-2, -6], [-14, 3], [-6, 1], [-20, 6]].map(([x, y]) => punkt(x, y, .9)).join('')}<path d="M-24 11 C-16 16 -6 15 0 10" stroke-width="1"/>
+        <circle cx="25" cy="9" r="16" fill="${P}"/><circle cx="25" cy="9" r="12.5" stroke-width="1"/><path d="${[0, 45, 90, 135].map(w => { const c = Math.cos(w * Math.PI / 180) * 12.5, d = Math.sin(w * Math.PI / 180) * 12.5; return `M${(25 - c).toFixed(1)} ${(9 - d).toFixed(1)} L${(25 + c).toFixed(1)} ${(9 + d).toFixed(1)}`; }).join(' ')}" stroke-width="1"/>`],
+      // Wirbelsturm: Windhose über dem Meer
+      [303, 448, 1.05, `<path d="M-35 -31 C-25 -14 -12 -2 -9 12 C-8 18 -6 22 -3 25 H5 C6 18 8 10 13 2 C20 -8 30 -16 35 -31 Z" fill="${P}" stroke="none"/>
+        <ellipse cx="0" cy="-31" rx="35" ry="7" fill="${P}"/><ellipse cx="2" cy="-31" rx="22" ry="3.5" stroke-width="1"/><path d="M-35 -31 C-32 -20 24 -14 29 -22 M-27 -20 C-24 -9 20 -5 22 -12 M-18 -9 C-16 0 13 3 15 -3 M-11 2 C-10 9 9 11 10 5 M-8 12 C-7 17 6 18 7 13 M-5 20 C-4 24 5 24 6 20"/>
+        <path d="M-35 -31 C-33 -25 -30 -22 -27 -20 M-22 -13 L-18 -9 M35 -31 C34 -27 32 -24 29 -22 M25 -17 L22 -12 M18 -7 L15 -3 M-13 -3 L-11 2 M12 1 L10 5"/><path d="M-12 27 C-20 25 -22 17 -17 14 M13 27 C21 25 23 17 18 14 M-22 28 C-28 27 -29 22 -27 20 M23 28 C29 27 30 22 28 20" stroke-width="1.2"/>${wasser(31)}`],
+      // Tiefsee: Seeschlange
+      [258, 256, 1, `<path d="M-34 8 C-35 -8 -32 -18 -22 -18 C-14 -18 -10 -12 -15 -10 L-24 -9 C-27 -6 -26 2 -25 8 M-12 8 C-10 -10 6 -10 8 8 M-6 8 C-4 -3 1 -3 2 8 M17 8 C18 -5 28 -5 30 8 M22 8 C23 2 25 2 25 8 M37 8 C38 0 40 -6 46 -10 M46 -10 l-7 -1 M46 -10 l1 -7"/>${punkt(-21, -14, 1)}${wasser(12)}`],
+      // Krakengebiet: Krake
+      [706, 270, 1.05, `${arm('M-10 0 C-18 14 -35 12 -37 -2 C-38 -11 -27 -13 -27 -5')}${arm('M10 0 C18 14 35 12 37 -2 C38 -11 27 -13 27 -5')}${arm('M-7 4 C-10 20 -24 23 -33 17')}${arm('M7 4 C10 20 24 23 33 17')}${arm('M-3 5 C-3 17 -7 24 -15 26')}${arm('M3 5 C3 17 7 24 15 26')}
+        <path d="M-12 5 C-14 -2 -20 -10 -18 -20 C-16 -31 -8 -36 0 -36 C8 -36 16 -31 18 -20 C20 -10 14 -2 12 5 C6 9 -6 9 -12 5 Z" fill="${P}"/><ellipse cx="-6" cy="-5" rx="3.4" ry="4" fill="${P}"/><ellipse cx="6" cy="-5" rx="3.4" ry="4" fill="${P}"/>${punkt(-5.5, -4, 1.7)}${punkt(5.5, -4, 1.7)}
+        <path d="M-4 3 Q0 5 4 3 M-11 -20 C-10 -26 -6 -30 -2 -31" stroke-width="1"/>${punkt(7, -24)}${punkt(11, -18)}${punkt(4, -18, .9)}`],
+      // Piratengebiet: Piratenschiff mit Totenkopf-Segel
+      [698, 84, 1, `<path d="M-10 9 V-41 M13 8 V-30 M34 2 L45 -6 M13 -26 L40 -2" stroke-width="1.3"/><path d="M-10 -41 Q-16 -44 -21 -40 Q-26 -37 -31 -40 V-31 Q-26 -28 -21 -31 Q-16 -35 -10 -32 Z" fill="${T}"/>
+        <path d="M-25 -26 Q-10 -21 4 -26 Q8 -12 3 0 Q-10 6 -24 0 Q-19 -12 -25 -26 Z" fill="${P}"/><path d="M7 -22 Q15 -19 25 -22 Q29 -10 24 0 Q15 4 7 0 Q11 -10 7 -22 Z" fill="${P}"/>
+        <path d="M-16 -4 L-4 -10 M-16 -10 L-4 -4"/><path d="M-15 -14 C-15 -21 -5 -21 -5 -14 C-5 -12 -7 -11 -7 -9 H-13 C-13 -11 -15 -12 -15 -14 Z" fill="${P}" stroke-width="1.2"/>${punkt(-12, -14)}${punkt(-8, -14)}
+        <path d="M-34 4 L-27 24 H24 C30 18 34 10 36 2 L22 5 L20 10 H-20 L-22 4 Z" fill="${P}"/><path d="M-29 15 H30" stroke-width="1"/>${[-18, -8, 2, 12].map(x => `<rect x="${x}" y="17.5" width="4" height="3.4" fill="${T}" stroke="none"/>`).join('')}${wasser(27)}`],
+      // Niemandsland: Totenkopf mit gekreuzten Knochen
+      [268, 88, 1.05, `${arm('M-30 2 L30 24', 6)}${arm('M30 2 L-30 24', 6)}${[[-31, 1], [31, 1], [-31, 25], [31, 25]].map(([x, y]) => `<circle cx="${x}" cy="${y - 2.6}" r="3.2" fill="${P}"/><circle cx="${x + Math.sign(x) * 1.5}" cy="${y + 2.6}" r="3.2" fill="${P}"/>`).join('')}
+        <path d="M-19 -8 C-21 -34 21 -34 19 -8 C19 -1 14 2 11 4 V14 C5 17 -5 17 -11 14 V4 C-14 2 -19 -1 -19 -8 Z" fill="${P}"/><ellipse cx="-8" cy="-8" rx="5" ry="5.6" fill="${T}"/><ellipse cx="8" cy="-8" rx="5" ry="5.6" fill="${T}"/>
+        <path d="M0 -2 L-2.8 4 H2.8 Z" fill="${T}"/><path d="M-6 8.5 V15 M-2 8.5 V16 M2 8.5 V16 M6 8.5 V15 M-9 8.5 H9 M8 -27 L5 -22 L9 -19" stroke-width="1"/>`]
+    ];
+    return bilder.map(([x, y, groesse, bild]) => `<g transform="translate(${x} ${y + versatzY}) scale(${groesse})" fill="none" stroke="${T}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".7">${bild}</g>`).join('');
+  }
+
+  // Teilt das ganze Meer lückenlos in die acht Gebiete: vier Reihen mit je zwei Gebieten.
+  // Nachbarn teilen sich dieselbe gewellte Grenzlinie. Ergebnis: grenzen (Pfade) und namen:
+  // Platz für den Gebietsnamen oben links. Passt zu INSEL_PLAETZE; Änderungen in App und dashboard/schatzkarte.html.
+  function gebietsGrenzen(hoehe, versatzY, oben) {
+    const L = 22, R = 938;
+    const reihen = [ // von unten nach oben; x = Grenze zwischen links und rechts, y = Oberkante der Reihe
+      { x: 515, y: 565 + versatzY, links: 'Küstengebiet', rechts: 'Offenes Wasser' },
+      { x: 505, y: 390 + versatzY, links: 'Wirbelsturm', rechts: 'Skorbut-Gebiet' },
+      { x: 480, y: 215 + versatzY, links: 'Tiefsee', rechts: 'Krakengebiet' },
+      { x: 480, y: oben, links: 'Niemandsland', rechts: 'Piratengebiet' }
+    ];
+    const rnd = zufall(7), grenzen = [], namen = {};
+    const text = pkt => pkt.map(q => q.map(z => z.toFixed(1)).join(',')).join(' L');
+    const welle = (ax, ay, bx, by) => {
+      const n = Math.max(1, Math.round(Math.hypot(bx - ax, by - ay) / 22)), pkt = [];
+      for (let i = 0; i <= n; i++) {
+        const w = i === 0 || i === n ? 0 : (i % 2 ? 1 : -1) * (2 + rnd() * 3);
+        pkt.push([ax + (bx - ax) * i / n + (ax === bx ? w : 0), ay + (by - ay) * i / n + (ax === bx ? 0 : w)]);
+      }
+      return pkt;
+    };
+    let untenY = hoehe - 22;
+    reihen.forEach((reihe, i) => {
+      // Oberkante läuft durch die Ecken dieser und der nächsten Reihe, damit alle Grenzen genau anschließen
+      const ecken = [...new Set([L, reihe.x, reihen[i + 1]?.x ?? reihe.x, R])].sort((a, b) => a - b);
+      const kante = reihe.y <= L ? ecken.map(x => [x, reihe.y]) : ecken.slice(1).flatMap((x, k) => welle(ecken[k], reihe.y, x, reihe.y));
+      const mitte = welle(reihe.x, reihe.y, reihe.x, untenY);
+      namen[reihe.links] = { x: L + 16, y: reihe.y + 28 };
+      namen[reihe.rechts] = { x: reihe.x + 16, y: reihe.y + 28 };
+      grenzen.push(`M${text(mitte)}`);
+      if (reihe.y > L) grenzen.push(`M${text(kante)}`);
+      untenY = reihe.y;
+    });
+    return { grenzen, namen };
+  }
+
   // stand: entdeckte Inseln in der Reihenfolge der Entdeckung, [{ insel, stufe }] (stufe 0 = noch keine Münze, 1–5 = höchste Münze)
   // neu: Name der gerade gekauften Insel, über ihr verzieht sich der Nebel
   function svg(stand, neu = null) {
     const bekannt = new Set(NAMEN.map(([name]) => name));
     const inselListe = [...NAMEN, ...stand.filter(e => !bekannt.has(e.insel)).map(e => [e.insel, '🏝️'])];
-    const extraReihen = Math.max(0, Math.ceil(inselListe.length / 5) - REIHE_Y.length);
-    const hoehe = 760 + extraReihen * 140;
-    const hafen = [HAFEN[0], HAFEN[1] + extraReihen * 140];
+    const extraReihen = Math.max(0, Math.ceil((inselListe.length - INSEL_PLAETZE.length) / 5));
+    const hoehe = 780 + extraReihen * REIHE_ABSTAND;
+    const hafen = [HAFEN[0], HAFEN[1] + extraReihen * REIHE_ABSTAND];
     const inseln = plaetze(inselListe, extraReihen);
     const entdeckt = stand.map(e => inseln.find(([name]) => name === e.insel));
     const namen = new Set(stand.map(e => e.insel));
     const nebel = inseln.filter(([name]) => !namen.has(name));
     const bewegt = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const anleger = [hafen, ...inseln.map(([, , x, y]) => [x, y + 30])];
+    const papier = seekartenPapier(hoehe);
     let s = `
     <defs>
-      <radialGradient id="karte-pergament" cx="50%" cy="45%" r="75%">
-        <stop offset="0" stop-color="#fbf1d8"/><stop offset=".7" stop-color="#f0dcae"/><stop offset="1" stop-color="#c9a466"/>
-      </radialGradient>
-      <radialGradient id="karte-meer" cx="50%" cy="50%" r="70%">
-        <stop offset="0" stop-color="#bfe3e8" stop-opacity=".75"/><stop offset="1" stop-color="#8cc5cf" stop-opacity=".55"/>
-      </radialGradient>
+      ${papier.defs}
       <filter id="karte-nebel" x="-40%" y="-40%" width="180%" height="180%">
         <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="t"/>
         <feDisplacementMap in="SourceGraphic" in2="t" scale="26"/>
@@ -3619,21 +3755,17 @@ const SchatzkarteModule = (() => {
         <stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/>
         ${bewegt ? '<animateTransform attributeName="gradientTransform" type="translate" values="-1 -1; 1 1" dur="3.2s" repeatCount="indefinite"/>' : ''}
       </linearGradient>
-      <pattern id="karte-wellen" width="60" height="26" patternUnits="userSpaceOnUse">
-        <path d="M4 14 q8 -7 16 0 t16 0" fill="none" stroke="#6aa9b5" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
-      </pattern>
     </defs>
-    <rect width="960" height="${hoehe}" fill="url(#karte-pergament)"/>
-    <rect x="22" y="22" width="916" height="${hoehe - 44}" rx="14" fill="url(#karte-meer)"/>
-    <rect x="22" y="22" width="916" height="${hoehe - 44}" rx="14" fill="url(#karte-wellen)"/>
-    <rect x="14" y="14" width="932" height="${hoehe - 28}" rx="18" fill="none" stroke="#8a6232" stroke-width="3" stroke-dasharray="2 6" opacity=".6"/>
+    ${papier.grund}
   `;
 
-    // Kompassrose oben rechts
-    s += `<g transform="translate(890 70)" opacity=".75">
-      <circle r="26" fill="#f8ecd0" stroke="#8a6232" stroke-width="2"/>
-      <path d="M0 -24 L5 0 L0 24 L-5 0 Z" fill="#8a3b1e"/><path d="M-24 0 L0 -5 L24 0 L0 5 Z" fill="#8a6232"/>
-      <text y="-30" text-anchor="middle" font-size="13" font-weight="800" fill="#5b3a16">N</text></g>`;
+    // Gebiete: Grenzen und Tuschezeichnungen; das ganze Meer ist aufgeteilt, jede Insel liegt in ihrem Gebiet (unter dem Nebel)
+    const versatzY = extraReihen * REIHE_ABSTAND;
+    const { grenzen, namen: gebietsNamen } = gebietsGrenzen(hoehe, versatzY, extraReihen ? 40 + versatzY : 22);
+    s += `<g clip-path="url(#seekarte-feld)">
+      <path d="${grenzen.join(' ')}" fill="none" stroke="#f8eed6" stroke-width="5" stroke-linejoin="round" opacity=".5"/>
+      <path d="${grenzen.join(' ')}" fill="none" stroke="#5a3d1c" stroke-width="1.8" stroke-dasharray="12 5 2 5" stroke-linejoin="round"/></g>`;
+    s += papier.netz + gebietsBilder(versatzY);
 
     // Gepunkteter Spielbrett-Weg bleibt auch im Nebel sichtbar.
     const ganzeRoute = route(anleger);
@@ -3644,15 +3776,15 @@ const SchatzkarteModule = (() => {
     const rn = zufall(99);
     let wolken = '';
     for (const [, , x, y] of nebel) {
-      for (let i = 0; i < 3; i++) wolken += `<ellipse cx="${x + (rn() - .5) * 100}" cy="${y + (rn() - .5) * 60}" rx="${45 + rn() * 35}" ry="${22 + rn() * 16}" fill="#f4f6f8" opacity="${.35 + rn() * .25}"/>`;
+      for (let i = 0; i < 3; i++) wolken += `<ellipse cx="${x + (rn() - .5) * 100}" cy="${y + (rn() - .5) * 60}" rx="${45 + rn() * 35}" ry="${22 + rn() * 16}" fill="#fdf6e3" opacity="${.35 + rn() * .25}"/>`;
     }
     s += `<g filter="url(#karte-nebel)">${wolken}</g>`;
     // Nebel-Inseln: grauer, verschwommener Umriss mit „?“, kein Name
     for (const [name, , x, y] of nebel) {
       const nr = inseln.findIndex(([insel]) => insel === name) + 1;
-      s += `<path d="${umriss(x, y, 38, seedVon(name))}" fill="#a7b1ba" opacity=".7" filter="url(#karte-weich)"/>
-        <text x="${x}" y="${y + 10}" text-anchor="middle" font-size="28" font-weight="800" fill="#ffffff" opacity=".85">?</text>
-        ${nummer(x, y, nr, '#94a3b8')}`;
+      s += `<path d="${umriss(x, y, 38, seedVon(name))}" fill="#d3bc88" stroke="#5a3d1c" stroke-width="1.3" stroke-dasharray="4 4" opacity=".75"/>
+        <text x="${x}" y="${y + 10}" text-anchor="middle" font-size="28" font-weight="800" font-family="Georgia, serif" fill="#5a3d1c" opacity=".7">?</text>
+        ${nummer(x, y, nr, '#9a8154')}`;
     }
 
     // Entdeckte Strecke in der Reihenfolge des persönlichen Lernstands.
@@ -3670,13 +3802,13 @@ const SchatzkarteModule = (() => {
       const aussen = umriss(x, y, 42, seed), innen = umriss(x, y - 2, 42, seed, .72);
       // Schimmer rund um die Insel in der Münzfarbe (Atomic pulsiert)
       if (m) s += `<path d="${umriss(x, y, 42, seed, 1.15)}" fill="${m.farbe}" opacity=".45" filter="url(#karte-weich)">${stufe === 5 && bewegt ? '<animate attributeName="opacity" values=".25;.7;.25" dur="1.8s" repeatCount="indefinite"/>' : ''}</path>`;
-      s += `<path d="${umriss(x, y + 3, 44, seed)}" fill="#3f8f9e" opacity=".25"/>`;
+      s += kueste(x, y, 42, seed);
       s += m
-        ? `<path d="${aussen}" fill="url(#karte-mat${stufe})" stroke="${m.dunkel}" stroke-width="2"/>
+        ? `<path d="${aussen}" fill="url(#karte-mat${stufe})" stroke="#5a3d1c" stroke-width="1.8"/>
            <path d="${innen}" fill="${m.hell}" opacity=".35"/>
            <path d="${aussen}" fill="url(#karte-glanz)"/>`
-        : `<path d="${aussen}" fill="#e9cf8f" stroke="#b98f4a" stroke-width="2"/>
-           <path d="${innen}" fill="#7fb769"/>`;
+        : `<path d="${aussen}" fill="url(#seekarte-land)" stroke="#5a3d1c" stroke-width="1.8"/>
+           <path d="${innen}" fill="none" stroke="#5a3d1c" stroke-width=".9" stroke-dasharray="2 4" opacity=".55"/>`;
       s += `<text x="${x}" y="${y + 10}" text-anchor="middle" class="karte-insel-emoji">${emoji}</text>
         <text x="${x}" y="${y + 52}" text-anchor="middle" class="karte-insel-name">${esc(name.replace('&', ' & '))}</text>
         ${nummer(x, y, nr, '#a3361f')}`;
@@ -3684,25 +3816,31 @@ const SchatzkarteModule = (() => {
 
     // Hafen
     s += `<g transform="translate(${hafen[0]} ${hafen[1]})">
-      <path d="${umriss(0, 0, 34, 5)}" fill="#e9cf8f" stroke="#b98f4a" stroke-width="2"/>
+      <path d="${umriss(0, 0, 34, 5)}" fill="url(#seekarte-land)" stroke="#5a3d1c" stroke-width="1.8"/>
       <text y="11" text-anchor="middle" font-size="30">⚓</text>
       <text y="-30" text-anchor="middle" class="karte-insel-name">Hafen</text>
       <text y="46" text-anchor="middle" font-size="14" font-weight="800" fill="#7a2414">START</text></g>`;
 
     // Nebel über der gerade aufgedeckten Insel, verschwindet per CSS
     const frisch = entdeckt.find(([name]) => name === neu);
-    if (frisch) s += `<g class="karte-nebel-weg" data-x="${frisch[2]}"><ellipse cx="${frisch[2]}" cy="${frisch[3] + 8}" rx="82" ry="62" fill="#e8ecef"/>
-      <text x="${frisch[2]}" y="${frisch[3] + 20}" text-anchor="middle" font-size="40" font-weight="800" fill="#8a96a3">?</text></g>`;
+    if (frisch) s += `<g class="karte-nebel-weg" data-x="${frisch[2]}"><ellipse cx="${frisch[2]}" cy="${frisch[3] + 8}" rx="82" ry="62" fill="#f6ebd0"/>
+      <text x="${frisch[2]}" y="${frisch[3] + 20}" text-anchor="middle" font-size="40" font-weight="800" fill="#5a3d1c">?</text></g>`;
 
     // Schiff an der zuletzt entdeckten Insel (sonst im Hafen)
     const schiffOrt = entdeckt.length ? [entdeckt.at(-1)[2] + 58, entdeckt.at(-1)[3] - 22] : [hafen[0] + 48, hafen[1] - 8];
-    const schiffGroesse = stand.length > 5 ? 96 : 72;
+    const schiffGroesse = stand.length > 3 ? 96 : 72;
     s += `<g transform="translate(${schiffOrt[0]} ${schiffOrt[1]})">
-      <ellipse cx="0" cy="16" rx="22" ry="5" fill="#2f6f7b" opacity=".35"/>
+      <ellipse cx="0" cy="16" rx="22" ry="5" fill="#5a3d1c" opacity=".3"/>
       <image x="${-schiffGroesse / 2}" y="${18 - schiffGroesse}" width="${schiffGroesse}" height="${schiffGroesse}" preserveAspectRatio="xMidYMid meet" href="${schiffBild(stand.length)}"/>
     </g>`;
 
-    s += `<g transform="translate(40 ${hoehe - 25})">${MATERIAL.map((mat, k) => `<circle cx="${k * 92}" cy="0" r="7" fill="${mat.farbe}" stroke="#5b3a16" stroke-width="1.3"/><text x="${k * 92 + 12}" y="5" font-size="13" font-weight="700" fill="#5b3a16">${mat.name}</text>`).join('')}</g>`;
+    // Gebietsnamen oben links in jedem Gebiet, über Nebel und Schiff
+    for (const g of GEBIETE) {
+      const { x, y } = gebietsNamen[g.name];
+      s += `<text x="${x}" y="${y}" class="karte-gebiet-name">${g.symbol} ${g.name}</text>`;
+    }
+
+    s += `<g transform="translate(150 ${hoehe - 34})">${MATERIAL.map((mat, k) => `<circle cx="${k * 92}" cy="0" r="7" fill="${mat.farbe}" stroke="#5b3a16" stroke-width="1.3"/><text x="${k * 92 + 12}" y="5" font-size="13" font-weight="700" fill="#5b3a16">${mat.name}</text>`).join('')}</g>`;
     return `<svg viewBox="0 0 960 ${hoehe}" role="img" aria-label="Schatzkarte: ${entdeckt.length} von ${inseln.length} Inseln entdeckt">${s}</svg>`;
   }
 
@@ -5995,7 +6133,6 @@ function revealWord() {
     'Weltall': 'Dort ist ein echtes Stück vom Mond vergraben. Es leuchtet sogar!',
     'Halloween': 'Dort hütet ein Gespenst seine Truhe. Es ist aber ganz nett. Glaube ich.',
     'Wüste': 'Dort liegt ein vergessener Palast voller Edelsteine. Nimm genug Wasser mit!',
-    'Fasching': 'Dort liegt die Maske eines Königs, ganz aus Gold. Ich habe sie nie angefasst. Nie!',
     'Länder': 'Dort liegen Schätze aus aller Welt. Wie die dahin kamen? Keine Ahnung!'
   };
   const piratDaten = () => {

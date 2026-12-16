@@ -147,7 +147,7 @@ Im Hafen sieht Ihr Kind seine Expeditionen und alle seine Wörter als **Aufträg
 | **🏝️ Expeditionen** | – | Pro entdeckter Insel (Thema) ein Rechteck, siehe unten. Ohne entdeckte Insel fehlt dieser Bereich. |
 | **📜 Neue Aufträge** | Box 1 | Wörter, die gerade geübt werden (aus dem Hafen höchstens 10). |
 
-**🗺️ Schatzkarte öffnen:** Zeigt eine Karte mit dem Hafen und allen Inseln. Entdeckt ist eine Insel, sobald Ihr Kind die Seekarte dazu gekauft, dort eine Expedition begonnen oder eine Münze erobert hat; sie leuchtet dann in der Farbe der besten Münze. Alle anderen liegen ohne Namen im Nebel. Die Karte ist nur zum Anschauen.
+**🗺️ Schatzkarte öffnen:** Zeigt eine Karte mit dem Hafen und allen Inseln. Entdeckt ist eine Insel, sobald Ihr Kind die Seekarte dazu gekauft, dort eine Expedition begonnen oder eine Münze erobert hat; sie leuchtet dann in der Farbe der besten Münze. Alle anderen liegen ohne Namen im Nebel. Die ganze Karte ist in acht Gebiete aufgeteilt, vom Küstengebiet bis zum Niemandsland; jede Insel liegt in ihrem Gebiet, und jedes Gebiet hat seine eigene Zeichnung, zum Beispiel einen Wal oder einen Kraken. Die Gebietsnamen sind auch dort zu sehen, wo noch Nebel liegt. Die Karte ist nur zum Anschauen.
 
 **🏴‍☠️ Der Pirat:** Die nächste Insel wählt die App selbst: Es ist die erste noch verborgene Insel auf der Schatzkarte, die genug Wörter hat. Sie können in **⚙️ Settings** nur den Preis festlegen (voreingestellt: 30 Dublonen). Sobald genug Dublonen im Beutel sind, taucht im Hafen und in der Schatztruhe unten eine Schriftrolle auf. Beim Antippen macht der Pirat sein Angebot und erzählt von einem angeblichen Schatz.
 
