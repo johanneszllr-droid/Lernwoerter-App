@@ -304,6 +304,8 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .schatzkarte-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 14px; }
 .schatzkarte-liste li { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px dashed rgba(122,90,44,.35); font-size: 17px; }
 .hafen-emoji { flex: 0 0 auto; width: 1.6em; font-size: 1.25rem; line-height: 1; text-align: center; background: none; border: 0; }
+.hafen-emoji img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+.schatzkarte-mini.kompakt .hafen-emoji { width: 24px; }
 .karte-oeffnen { display: block; width: 100%; min-height: 52px; margin: 16px 0 22px; border: 2px solid #b98f4a; background: #f6e6bf; color: #5b3a12; font-size: 18px; font-weight: 800; }
 .karte-dialog { box-sizing: border-box; width: min(1000px, calc(100vw - 16px)); max-width: none; max-height: calc(100dvh - 16px); padding: 14px; border: 3px solid #b98f4a; border-radius: 18px; background: #fbf1d8; color: #4a3417; }
 .karte-dialog::backdrop { background: rgba(15,23,42,.6); }
@@ -522,6 +524,7 @@ button.expedition-karte.gesperrt { cursor: pointer; }
  .word-list-input { width: auto; min-width: 0; flex: 1; padding: 6px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #1e293b; font-size: 16px; font-weight: 700; text-align: left; outline: none; }
  .word-list-input:not([readonly]) { border-color: #a5b4fc; background: #f8fafc; }
  .word-list-emoji { flex: 0 0 34px; width: 34px; padding: 3px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #1e293b; font-size: 1.15rem; text-align: center; outline: none; }
+ .word-list-emoji img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
  .word-list-emoji:not([readonly]) { border-color: #a5b4fc; background: #f8fafc; }
  .word-details-editor { display: grid; gap: 10px; padding: 14px; border: 1px solid #c7d2fe; border-radius: 14px; background: #f8faff; }
  .word-details-editor[hidden] { display: none; }
@@ -4850,12 +4853,26 @@ const UIController = (() => {
     nextWord();
   }
 
-  // Bild im Lernteil: Gegenstände (Piratenspiel) mit ihrem Bild, sonst das Emoji
+  // Bild eines Lernworts: Gegenstände (Piratenspiel) haben ein eigenes Bild (src), alle anderen nur das Emoji
+  function wortBild(word) {
+    const wort = word?.stammdaten?.wort || '';
+    return {
+      emoji: word?.stammdaten?.emoji || EmojiModule.getForWord(wort),
+      src: GegenstandModule.istGegenstand(wort) ? GegenstandModule.bild(WortIdModule.ohneArtikel(wort)) : null
+    };
+  }
+  // Dasselbe als HTML für Listen (Hafen, Schatztruhe, Wörterspeicher); lädt das Bild nicht, erscheint das Emoji
+  function wortBildHtml(word) {
+    const { emoji, src } = wortBild(word);
+    return src
+      ? `<img src="${src}" alt="" loading="lazy" draggable="false" data-emoji="${escapeHtml(emoji)}" onerror="this.replaceWith(this.dataset.emoji)">`
+      : escapeHtml(emoji);
+  }
+
+  // Bild im Lernteil
   function zeigeWortBild(word) {
     const el = document.getElementById('word-emoji');
-    const wort = word?.stammdaten?.wort || '';
-    const emoji = word?.stammdaten?.emoji || EmojiModule.getForWord(wort);
-    const src = GegenstandModule.istGegenstand(wort) ? GegenstandModule.bild(WortIdModule.ohneArtikel(wort)) : null;
+    const { emoji, src } = wortBild(word);
     if (!src) { el.textContent = emoji; return; }
     const img = document.createElement('img');
     img.src = src;
@@ -6053,10 +6070,9 @@ function revealWord() {
     ul.innerHTML = visibleWords.map(({ word, index }) => {
       const wordText = escapeHtml(word.stammdaten.wort)
         + (gesperrt(word) ? ' <span class="speicher-gegenstand" title="Gegenstand: rückt erst nach Box 1, wenn das Kind ihn findet, tauscht oder baut">🔒 Gegenstand</span>' : '');
-      const emoji = escapeHtml(word.stammdaten?.emoji || EmojiModule.getForWord(word.stammdaten.wort));
       return `
       <li class="word-list-entry">
-       <span class="word-list-emoji" aria-hidden="true">${emoji}</span>
+       <span class="word-list-emoji" aria-hidden="true">${wortBildHtml(word)}</span>
        <span class="storage-word-text">${wordText}</span>
        <div class="storage-order-actions">
         <button class="btn btn-secondary" id="storage-move-up-${index}" type="button" aria-label="${escapeHtml(`„${word.stammdaten.wort}“ nach oben verschieben`)}" title="Nach oben" onclick="UIController.moveStorageWord(${index}, -1)" ${index === 0 ? 'disabled' : ''}>↑</button>
@@ -6074,8 +6090,7 @@ function revealWord() {
   // ---------------------------------------------------------------------------
 
   function hafenWortHtml(word) {
-    const emoji = escapeHtml(word.stammdaten?.emoji || EmojiModule.getForWord(word.stammdaten.wort));
-    return `<span class="hafen-emoji" aria-hidden="true">${emoji}</span><span class="hafen-wort">${escapeHtml(word.stammdaten.wort)}</span>`;
+    return `<span class="hafen-emoji" aria-hidden="true">${wortBildHtml(word)}</span><span class="hafen-wort">${escapeHtml(word.stammdaten.wort)}</span>`;
   }
 
   // Schatzkarte: entdeckt = Seekarte gekauft, Münze erobert oder Expedition begonnen, sortiert nach dem ersten Datum
@@ -7059,8 +7074,7 @@ function revealWord() {
     }
     countText.textContent = words.length === 1 ? '1 Wort in deiner Schatztruhe' : `${words.length} Wörter in deiner Schatztruhe`;
     ul.innerHTML = words.map(word => {
-      const emoji = escapeHtml(word.stammdaten?.emoji || EmojiModule.getForWord(word.stammdaten.wort));
-      return `<li class="word-list-entry"><span class="word-list-emoji" aria-hidden="true">${emoji}</span><span class="storage-word-text">${escapeHtml(word.stammdaten.wort)}</span></li>`;
+      return `<li class="word-list-entry"><span class="word-list-emoji" aria-hidden="true">${wortBildHtml(word)}</span><span class="storage-word-text">${escapeHtml(word.stammdaten.wort)}</span></li>`;
     }).join('');
   }
 
