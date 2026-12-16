@@ -113,6 +113,10 @@
  .action-bar { display: grid; gap: 10px; padding-top: 18px; border-top: 1px solid #f1f5f9; }
  .action-bar.before { grid-template-columns: repeat(3,minmax(0,1fr)); }
  .action-bar.after { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ /* Feste Plätze: Vorlesen links, Tipp Mitte, Prüfen/Lösung rechts – auch wenn ein Knopf ausgeblendet ist */
+ #speak-button { grid-column: 1; }
+ #peek-button { grid-column: 2; }
+ #dock-primary-btn { grid-column: 3; }
  .action-button { min-width: 0; min-height: 54px; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 11px 12px; border: 1px solid transparent; border-radius: 16px; font-size: 13px; font-weight: 800; cursor: pointer; transition: transform .12s ease, background .15s ease; }
  #actionBarBefore .action-button { min-height: 74px; gap: 11px; padding: 14px 16px; font-size: 17px; }
  #actionBarBefore .action-button .action-icon { font-size: 19.5px; }
@@ -197,6 +201,14 @@
  .difficult-words-list li { padding: 8px 0; color: #475569; font-size: 13px; line-height: 1.6; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #f1f5f9; }
  .difficult-words-list li:last-child { border-bottom: none; }
  .word-error-count { display: inline-block; min-width: 28px; padding: 2px 8px; border-radius: 6px; background: #fee2e2; color: #991b1b; font-weight: 700; font-size: 11px; text-align: center; }
+ .word-error-count.ohne-fehler { background: #f1f5f9; color: #475569; }
+ .intensiv-kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-bottom: 8px; }
+ .intensiv-kopf h4 { margin: 0; }
+ .intensiv-kopf label { display: flex; align-items: center; gap: 8px; color: #64748b; font-size: 12px; font-weight: 700; }
+ .intensiv-kopf select { min-height: 44px; max-width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; color: #1e293b; font-size: 16px; font-weight: 700; }
+ .intensiv-wort { min-width: 0; overflow-wrap: anywhere; }
+ .intensiv-wort small { display: block; color: #64748b; font-size: 12px; }
+ #intensiv-liste .word-error-count { flex: 0 0 auto; margin-left: 10px; }
 .stats-tage { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin: 0 0 18px; }
 .stats-tag { padding: 12px 14px; border-radius: 14px; background: #f8fafc; }
 .stats-tag h4 { margin: 0 0 6px; color: #1e293b; font-size: 15px; }
@@ -300,6 +312,8 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .schatzkarte-liste { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px 14px; }
 .schatzkarte-liste li { display: flex; align-items: center; gap: 8px; padding: 4px 0; border-bottom: 1px dashed rgba(122,90,44,.35); font-size: 17px; }
 .hafen-emoji { flex: 0 0 auto; width: 1.6em; font-size: 1.25rem; line-height: 1; text-align: center; background: none; border: 0; }
+.hafen-emoji img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
+.schatzkarte-mini.kompakt .hafen-emoji { width: 24px; }
 .karte-oeffnen { display: block; width: 100%; min-height: 52px; margin: 16px 0 22px; border: 2px solid #b98f4a; background: #f6e6bf; color: #5b3a12; font-size: 18px; font-weight: 800; }
 .karte-dialog { box-sizing: border-box; width: min(1000px, calc(100vw - 16px)); max-width: none; max-height: calc(100dvh - 16px); padding: 14px; border: 3px solid #b98f4a; border-radius: 18px; background: #fbf1d8; color: #4a3417; }
 .karte-dialog::backdrop { background: rgba(15,23,42,.6); }
@@ -309,17 +323,18 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .karte-schliessen { width: 44px; min-width: 44px; height: 44px; padding: 0; background: #ead09a; color: #5b3a12; font-size: 18px; }
 .karte-flaeche { overflow-x: auto; border-radius: 12px; }
 .karte-flaeche svg { display: block; width: 100%; min-width: 760px; height: auto; }
-.karte-insel-name { font: 800 15px system-ui, sans-serif; fill: #3b2a14; paint-order: stroke; stroke: #f8ecd0; stroke-width: 4px; }
+.karte-insel-name { font: 700 16px Georgia, serif; fill: #3b2a14; paint-order: stroke; stroke: #f8ecd0; stroke-width: 4px; }
 .karte-insel-emoji { font-size: 30px; }
+.karte-gebiet-name { font: italic 700 19px Georgia, serif; letter-spacing: .5px; fill: #4a3017; filter: sepia(.55); paint-order: stroke; stroke: #f8ecd0; stroke-width: 4px; }
 .karte-nebel-weg { opacity: 0; pointer-events: none; animation: nebel-weg 2.6s ease-in .5s backwards; }
 @keyframes nebel-weg { from { opacity: 1; } to { opacity: 0; } }
 .pirat-rolle { position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: center; padding: 6px 10px; border: 0; background: none; cursor: pointer; animation: rolle-wackelt 2.4s ease-in-out infinite; }
 .pirat-rolle[hidden], .setting-row[hidden], #pirat-angebot[hidden], .pirat-knoepfe[hidden] { display: none; }
-.pirat-rolle img { width: 54px; height: auto; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
+.pirat-rolle img { width: auto; height: 80px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
 .pirat-rolle span { margin-top: 2px; padding: 2px 10px; border-radius: 999px; background: #5b3a12; color: #fff6df; font-size: 14px; font-weight: 800; }
 .pirat-rolle:focus-visible { outline: 3px solid #a5b4fc; border-radius: 12px; }
 @keyframes rolle-wackelt { 0%, 60%, 100% { transform: rotate(0); } 70% { transform: rotate(-9deg); } 80% { transform: rotate(9deg); } 90% { transform: rotate(-5deg); } }
-.pirat-dialog { box-sizing: border-box; width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); padding: 18px; border: 3px solid #5b3a12; border-radius: 18px; background: linear-gradient(rgba(15,23,42,.2), rgba(15,23,42,.35) 60%, rgba(15,23,42,.85)), url('./images/hafenlokal.webp') center / cover, #1e293b; color: #fff6df; }
+.pirat-dialog { box-sizing: border-box; width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); padding: 18px; border: 3px solid #5b3a12; border-radius: 18px; background: linear-gradient(to top, #10151f 75px, rgba(15,23,42,.35) 175px, rgba(15,23,42,.2) 350px, #10151f 418px), url('./images/hafenlokal.webp') center bottom 70px / 640px auto no-repeat, #10151f; color: #fff6df; }
 .pirat-dialog::backdrop { background: rgba(15,23,42,.75); }
 .pirat-blase { position: relative; margin: 0 0 18px; padding: 14px 16px; border-radius: 18px; background: #fffdf5; color: #3b2a14; font-size: 18px; font-weight: 700; line-height: 1.45; }
 .pirat-blase::after { content: ''; position: absolute; left: 52%; bottom: -15px; border: 8px solid transparent; border-top-color: #fffdf5; }
@@ -344,7 +359,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .papagei-knopf { position: fixed; left: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: center; padding: 6px 10px; border: 0; background: none; cursor: pointer; animation: rolle-wackelt 2.4s ease-in-out infinite; }
 .papagei-knopf[hidden] { display: none; }
 .papagei-vogel { font-size: 48px; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
-.papagei-vogel img { display: block; width: 60px; height: 60px; object-fit: contain; }
+.papagei-vogel img { display: block; width: 80px; height: 80px; object-fit: contain; }
 /* F-47: Gefährte ohne Neuigkeit sitzt ruhig da */
 .papagei-knopf.ruhig { animation: none; }
 .papagei-knopf.ruhig span:last-child { background: #475569; }
@@ -387,7 +402,18 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .gegenstand-liste { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
 .gegenstand { position: relative; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 8px 4px 6px; border: 2px solid #e2d6bd; border-radius: 14px; background: #fff; color: #3b2a14; font: inherit; cursor: grab; touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .gegenstand-liste li { position: relative; }
-.gegenstand-info { position: absolute; right: 4px; bottom: 4px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: #fff7e0; font-size: 16px; line-height: 28px; cursor: pointer; }
+/* Werkstatt und Sammlung (V-42): oben, was noch gebraucht wird; Fertiges zugeklappt als Album */
+.gegenstand-titel { margin: 12px 0 8px; font-size: 15px; }
+.gegenstand-titel small, .sammlung summary small { color: #64748b; font-size: 13px; font-weight: 700; }
+.sammlung { margin-top: 14px; padding: 0 12px; border: 2px solid #fcd34d; border-radius: 16px; background: #fffaf0; }
+.sammlung summary { display: flex; align-items: center; gap: 8px; min-height: 52px; color: #3b2a14; font-size: 15px; font-weight: 800; cursor: pointer; list-style: none; }
+.sammlung summary::-webkit-details-marker { display: none; }
+.sammlung summary::after { content: '▸'; margin-left: auto; color: #64748b; font-size: 20px; }
+.sammlung[open] summary::after { content: '▾'; }
+.sammlung summary:focus-visible { outline: 3px solid #d97706; outline-offset: 2px; border-radius: 12px; }
+.sammlung-gruppe { margin: 10px 0 6px; color: #92400e; font-size: 13px; font-weight: 800; }
+.sammlung .gegenstand-liste:last-child { padding-bottom: 12px; }
+.gegenstand-info { position: absolute; left: 4px; top: 4px; width: 28px; height: 28px; padding: 0; border: 0; border-radius: 50%; background: #fff7e0; font-size: 16px; line-height: 28px; cursor: pointer; }
 .gegenstand-info:focus-visible { outline: 3px solid #d97706; }
 .bau-dialog { box-sizing: border-box; width: min(460px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 18px; border: 3px solid #5b3a12; border-radius: 18px; background: #fffaf0; color: #3b2a14; }
 .bau-dialog::backdrop { background: rgba(15,23,42,.75); }
@@ -506,6 +532,7 @@ button.expedition-karte.gesperrt { cursor: pointer; }
  .word-list-input { width: auto; min-width: 0; flex: 1; padding: 6px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #1e293b; font-size: 16px; font-weight: 700; text-align: left; outline: none; }
  .word-list-input:not([readonly]) { border-color: #a5b4fc; background: #f8fafc; }
  .word-list-emoji { flex: 0 0 34px; width: 34px; padding: 3px; border: 1px solid transparent; border-radius: 8px; background: transparent; color: #1e293b; font-size: 1.15rem; text-align: center; outline: none; }
+ .word-list-emoji img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
  .word-list-emoji:not([readonly]) { border-color: #a5b4fc; background: #f8fafc; }
  .word-details-editor { display: grid; gap: 10px; padding: 14px; border: 1px solid #c7d2fe; border-radius: 14px; background: #f8faff; }
  .word-details-editor[hidden] { display: none; }
@@ -583,10 +610,10 @@ button.expedition-karte.gesperrt { cursor: pointer; }
  @keyframes cardPop { 0% { transform: scale(.98) translateY(6px); opacity: .6; } 100% { transform: scale(1) translateY(0); opacity: 1; } }
  .animate-card { animation: cardPop .28s cubic-bezier(.22,1,.36,1) forwards; }
  @media (max-width: 760px) {
-  .app-shell { padding: 10px 12px 96px; gap: 14px; }
+  .app-shell { padding: 8px 12px 96px; gap: 8px; }
   .kid-nav { position: fixed; left: 8px; right: 8px; bottom: calc(8px + env(safe-area-inset-bottom)); z-index: 40; box-shadow: 0 8px 30px rgba(15,23,42,.18); background: rgba(255,255,255,.97); }
   .kid-tab { flex-direction: column; gap: 2px; min-height: 58px; font-size: 13px; }
-  .app-header { position: sticky; top: 6px; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 6px; padding: 9px; border-radius: 19px; }
+  .app-header { position: static; grid-template-columns: minmax(0, 1fr); justify-items: start; gap: 6px; padding: 9px; border-radius: 19px; }
   .header-actions { gap: 6px; }
   .menu-toggle { width: 38px; height: 38px; padding: 0; font-size: 21px; }
   .audio-toggle { min-height: 38px; padding: 7px 9px; font-size: 11px; }
@@ -595,12 +622,27 @@ button.expedition-karte.gesperrt { cursor: pointer; }
   .btn-mode { padding: 8px 7px; font-size: 11px; }
   .filter-bar { justify-content: center; }
   .learning-card { min-height: 420px; padding: 16px 14px; border-radius: 23px; }
-  .learning-card-header { padding-bottom: 12px; }
+  .learning-card-header { padding-bottom: 8px; }
   .box-info-group { gap: 7px; }
-  .learning-card-main { padding: 22px 0; }
-  .emoji-badge { width: 136px; height: 136px; border-radius: 23px; }
-  .word-icon { font-size: 106px; }
-  .word-icon img { width: 106px; height: 106px; }
+  .learning-card-main { padding: 10px 0; gap: 10px; }
+  .emoji-badge { width: 96px; height: 96px; border-radius: 20px; }
+  .word-icon { font-size: 72px; }
+  .word-icon img { width: 76px; height: 76px; }
+  /* Ort steht schon in der unteren Leiste; im Elternbereich bleibt der Titel */
+  body:has(.kid-tab.active) .current-section { display: none; }
+  /* Kompakte Schreibansicht bei offener Bildschirmtastatur */
+  body.schreibt .app-header, body.schreibt .kid-nav, body.schreibt .learning-toolbar, body.schreibt .learning-card-header, body.schreibt .papagei-knopf, body.schreibt .pirat-rolle { display: none; }
+  body.schreibt .app-shell { padding-top: 8px; }
+  body.schreibt .learning-card { min-height: 0; padding: 10px 12px; }
+  body.schreibt .learning-card-main { flex: none; padding: 0 0 10px; }
+  body.schreibt .emoji-badge { width: 84px; height: 84px; }
+  body.schreibt .word-icon { font-size: 62px; }
+  body.schreibt .word-icon img { width: 66px; height: 66px; }
+  body.schreibt .action-bar { padding-top: 8px; }
+  body.schreibt-eng .learning-card-main { gap: 6px; padding-bottom: 6px; }
+  body.schreibt-eng .emoji-badge { width: 44px; height: 44px; border-radius: 12px; }
+  body.schreibt-eng .word-icon { font-size: 32px; }
+  body.schreibt-eng .word-icon img { width: 34px; height: 34px; }
   .action-bar { gap: 7px; padding-top: 13px; }
   .action-bar.before { grid-template-columns: repeat(3,minmax(0,1fr)); }
   .action-button { min-height: 52px; gap: 4px; padding: 8px 5px; font-size: 10px; flex-direction: column; }
@@ -646,6 +688,64 @@ button.expedition-karte.gesperrt { cursor: pointer; }
  .startlogo.weg { opacity: 0; }
  @keyframes startlogo-pop { from { transform: scale(.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
  @media (prefers-reduced-motion: reduce) { .startlogo img { animation: none; } }
+ /* Saison-Skin Weihnachten „Hafenweihnacht“ (Vorschau: Werkstatt, dashboard/skin-weihnachten.html).
+    Reine Deko, nur aktiv mit body.skin-weihnachten (SaisonModule) */
+ .momo-bild { position: relative; display: inline-flex; flex: 0 0 auto; }
+ .settings-schalter[aria-checked="true"] .sound-switch-indicator { background: #4f46e5; }
+ .settings-schalter[aria-checked="true"] .sound-switch-indicator::after { transform: translateX(16px); }
+ .settings-schalter:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+ .saison-szene { display: none; }
+ .saison-karte-bild { position: relative; z-index: 2; flex: 0 0 52px; font-size: 38px; line-height: 52px; text-align: center; }
+ .saison-gewinn { font-size: 96px; line-height: 1.2; }
+ body.skin-weihnachten {
+  --muetze: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 90%22%3E%3Cpath d=%22M14 70Q22 12 60 10Q86 14 91 46Q74 34 70 40L86 70Z%22 fill=%22%23cf1f2b%22/%3E%3Cpath d=%22M70 40Q66 54 76 70%22 fill=%22none%22 stroke=%22%239f1239%22 stroke-width=%223%22/%3E%3Crect x=%226%22 y=%2264%22 width=%2288%22 height=%2222%22 rx=%2211%22 fill=%22%23fff%22 stroke=%22%23d5dde6%22 stroke-width=%222%22/%3E%3Ccircle cx=%2290%22 cy=%2250%22 r=%2210%22 fill=%22%23fff%22 stroke=%22%23d5dde6%22 stroke-width=%222%22/%3E%3C/svg%3E');
+  --schneehaube: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 340 27%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M6 20Q4 5 26 4Q90 0 170 3T316 4Q336 5 334 20Q326 28 318 18Q306 12 296 19Q284 28 272 17Q240 11 214 16Q204 26 192 16Q150 11 120 16Q108 27 96 17Q70 11 52 17Q42 27 30 18Q16 14 6 20Z%22 fill=%22%23fff%22 stroke=%22%23c9dcec%22 stroke-width=%221.2%22/%3E%3C/svg%3E');
+  --lichterkette: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 320 24%22%3E%3Cpath d=%22M0 2Q40 20 80 4Q120 20 160 4Q200 20 240 4Q280 20 320 2%22 fill=%22none%22 stroke=%22%2314532d%22 stroke-width=%222%22/%3E%3Ccircle cx=%2220%22 cy=%2212%22 r=%225%22 fill=%22%23dc2626%22/%3E%3Ccircle cx=%2260%22 cy=%2213%22 r=%225%22 fill=%22%23fbbf24%22/%3E%3Ccircle cx=%22100%22 cy=%2213%22 r=%225%22 fill=%22%2322c55e%22/%3E%3Ccircle cx=%22140%22 cy=%2213%22 r=%225%22 fill=%22%23fbbf24%22/%3E%3Ccircle cx=%22180%22 cy=%2213%22 r=%225%22 fill=%22%23dc2626%22/%3E%3Ccircle cx=%22220%22 cy=%2213%22 r=%225%22 fill=%22%23fbbf24%22/%3E%3Ccircle cx=%22260%22 cy=%2213%22 r=%225%22 fill=%22%2322c55e%22/%3E%3Ccircle cx=%22300%22 cy=%2212%22 r=%225%22 fill=%22%23dc2626%22/%3E%3C/svg%3E');
+  background: linear-gradient(#14264f 0%, #28497d 60%, #6d94b8 100%) fixed;
+ }
+ .skin-weihnachten .saison-szene { display: block; position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+ /* Breite Bildschirme: je eine Szene im freien Rand links und rechts neben den Feldern (Inhalt 1044px breit) */
+ .saison-links, .saison-rechts { position: absolute; bottom: 0; width: calc((100% - 1044px) / 2); height: min(100%, 820px); overflow: visible; }
+ .saison-links { left: 0; }
+ .saison-rechts { right: 0; }
+ /* Schmalere Bildschirme haben keinen Rand: Hafen am Seitenende, dazu Figuren auf der Schneekante der Felder */
+ .saison-hafen, .saison-figur { display: none; }
+ .skin-weihnachten .saison-figur { display: block; position: absolute; height: 58px; width: auto; pointer-events: none; }
+ .skin-weihnachten .saison-figur-links, .skin-weihnachten .saison-figur-rechts { bottom: calc(100% - 4px); }
+ .saison-figur-links { left: 36%; }
+ .saison-figur-rechts { right: 36%; }
+ .skin-weihnachten .saison-figur-kopf { top: 14px; right: 18px; height: 64px; }
+ @media (max-width: 1239px) {
+  .saison-links, .saison-rechts { display: none; }
+  body.skin-weihnachten { --hafen-hoehe: min(58vw, 290px); }
+  .skin-weihnachten .app-shell { min-height: calc(100vh - var(--hafen-hoehe)); padding-bottom: 12px; }
+  .skin-weihnachten .saison-hafen { display: block; overflow: hidden; pointer-events: none; }
+  .saison-hafen svg { display: block; height: var(--hafen-hoehe); margin: 0 auto; overflow: visible; }
+ }
+ @media (max-width: 760px) {
+  .skin-weihnachten .saison-hafen { padding-bottom: calc(76px + env(safe-area-inset-bottom)); }
+  .skin-weihnachten .saison-figur-links, .skin-weihnachten .saison-figur-rechts { height: 54px; }
+  .saison-figur-links { left: 14px; }
+  .saison-figur-rechts { right: 14px; }
+ }
+ .saison-szene i { position: absolute; z-index: 1; top: -10px; border-radius: 50%; background: #fff; animation: schneefall linear infinite; }
+ @keyframes schneefall { to { transform: translate(24px, calc(100vh + 20px)); } }
+ .skin-weihnachten .app-header::after { content: ""; position: absolute; left: 12px; right: 12px; bottom: -15px; height: 24px; background: var(--lichterkette) center / 320px 24px repeat-x; pointer-events: none; }
+ .skin-weihnachten .app-header, .skin-weihnachten .kid-nav, .skin-weihnachten #stats { background: #fff; }
+ .skin-weihnachten .learning-card { overflow: visible; }
+ .skin-weihnachten .learning-card::before, .skin-weihnachten #hafen-tab > .bento-panel::before, .skin-weihnachten #treasure-tab > .bento-panel::before { content: ""; position: absolute; left: 4px; right: 4px; top: -10px; height: 26px; background: var(--schneehaube) center / 100% 100% no-repeat; pointer-events: none; }
+ .skin-weihnachten .momo-bild::after, .skin-weihnachten .papagei-vogel::after { content: ""; position: absolute; left: var(--mx); top: var(--my); width: 40%; aspect-ratio: 10 / 9; background: var(--muetze) center / contain no-repeat; transform: translate(-50%, -82%) rotate(var(--mw)); pointer-events: none; }
+ .skin-weihnachten .papagei-vogel { position: relative; --mx: 57%; --my: 14%; --mw: 8deg; }
+ .momo-vorlesen { --mx: 36%; --my: 21%; --mw: -4deg; }
+ .momo-tipp_1 { --mx: 33%; --my: 29%; --mw: -14deg; }
+ .momo-ergebnis { --mx: 44%; --my: 19%; --mw: -12deg; }
+ .momo-richtig { --mx: 45%; --my: 25%; --mw: -14deg; }
+ .momo-fehler-1 { --mx: 37%; --my: 26%; --mw: -16deg; }
+ .maus_weiter_512-1 { --mx: 36%; --my: 18%; --mw: -12deg; }
+ @media (max-width: 760px) { .skin-weihnachten .app-shell { gap: 14px; } }
+ body.schreibt .saison-szene, body.schreibt .saison-hafen, body.schreibt .saison-figur { display: none; }
+ body.schreibt .app-shell { min-height: 0; }
+ @media (prefers-reduced-motion: reduce) { .saison-szene i { top: var(--ruhe); animation: none; } }
  </style>
 <script>
  // Besucherzähler (GoatCounter, ohne Cookies): zählt nur die veröffentlichte Version auf GitHub Pages,
@@ -666,6 +766,8 @@ button.expedition-karte.gesperrt { cursor: pointer; }
   // Startbild nach 1,5 Sekunden ausblenden und danach aus dem Dokument entfernen
   setTimeout(() => { const s = document.getElementById('startlogo'); s.classList.add('weg'); setTimeout(() => s.remove(), 600); }, 1500);
  </script>
+ <!-- Hintergrund des Saison-Skins, nur sichtbar mit body.skin-weihnachten -->
+ <div class="saison-szene" id="saison-szene" aria-hidden="true"><svg width="0" height="0" style="position:absolute"><defs><g id="sx-baum"><path d="M-3 0h6v7h-6z" fill="#4a2b12"/><path d="M-20 0L0-28L20 0zM-16-16L0-42L16-16zM-11-32L0-54L11-32z" fill="#14532d"/><path d="M-11-32L0-54L11-32Q5-36 0-32Q-5-36-11-32z" fill="#fff"/><path d="M0-63l2.4 5 5.6.6-4.200 3.700 1.200 5.500-5-2.900-5 2.900 1.200-5.500-4.200-3.700 5.600-.6z" fill="#fcd34d"/><g fill="#dc2626"><circle cx="-8" cy="-6" r="2.600"/><circle cx="5" cy="-20" r="2.600"/></g><g fill="#fcd34d"><circle cx="8" cy="-5" r="2.600"/><circle cx="-5" cy="-21" r="2.600"/><circle cx="1" cy="-36" r="2.200"/></g></g><g id="sx-kapitaen"><path d="M-12-30L-25-40M12-30L25-42" stroke="#4a2b12" stroke-width="2.500"/><g fill="#fff" stroke="#a9c1d6" stroke-width="1.200"><circle cy="-13" r="15"/><circle cy="-33" r="11.500"/><circle cy="-50" r="9"/></g><path d="M-9-43Q0-38 9-43L9-39Q0-34-9-39zM4-39l5 12-5 1-4-12z" fill="#dc2626"/><g fill="#0f172a"><circle cx="-3" cy="-52" r="1.400"/><circle cx="4" cy="-52" r="1.400"/><circle cy="-29" r="1.500"/><circle cy="-15" r="1.500"/></g><path d="M0-50l10 2.500-10 1.500z" fill="#f97316"/><path d="M-15-56Q-10-72 0-70Q10-72 15-56Q0-62-15-56z" fill="#1e293b"/><path d="M-15-56Q0-62 15-56" fill="none" stroke="#fcd34d" stroke-width="1.500"/><circle cy="-65" r="2.500" fill="#fff"/></g><g id="sx-mann"><path d="M-12-30L-25-40M12-30L25-42" stroke="#4a2b12" stroke-width="2.500"/><g fill="#fff" stroke="#a9c1d6" stroke-width="1.200"><circle cy="-13" r="15"/><circle cy="-33" r="11.500"/><circle cy="-50" r="9"/></g><path d="M-9-43Q0-38 9-43L9-39Q0-34-9-39zM4-39l5 12-5 1-4-12z" fill="#dc2626"/><g fill="#0f172a"><circle cx="-3" cy="-52" r="1.400"/><circle cx="4" cy="-52" r="1.400"/><circle cy="-29" r="1.500"/><circle cy="-15" r="1.500"/></g><path d="M0-50l10 2.500-10 1.500z" fill="#f97316"/><path d="M-11-57h22v3h-22zM-7-70h14v13h-14z" fill="#1e293b"/><path d="M-7-61h14v3h-14z" fill="#dc2626"/></g><g id="sx-engel"><g fill="#fff" stroke="#c9dcec"><path d="M-3-6Q-26-26-27-6Q-25 9-3 5z"/><path d="M3-6Q26-26 27-6Q25 9 3 5z"/></g><path d="M0-12L-14 24Q0 30 14 24z" fill="#fef3c7" stroke="#fbbf24"/><path d="M-5-4L-15 6M5-4L14-11" stroke="#f2c49b" stroke-width="3.500" stroke-linecap="round"/><circle cy="-17" r="8" fill="#f2c49b"/><path d="M-8.500-15Q-9-27 0-26Q9-27 8.500-15Q4-22-8.500-15z" fill="#b45309"/><ellipse cy="-30" rx="8" ry="2.500" fill="none" stroke="#fcd34d" stroke-width="2"/><g fill="#0f172a"><circle cx="-3" cy="-16" r="1"/><circle cx="3" cy="-16" r="1"/></g><path d="M-2.500-13Q0-11 2.500-13" fill="none" stroke="#9f1239"/><path d="M17-20l2 4 4.500.5-3.400 3 1 4.500-4.100-2.400-4.100 2.400 1-4.500-3.400-3 4.500-.5z" fill="#fcd34d"/></g><g id="sx-gaben"><path d="M-20-18h20v18h-20z" fill="#dc2626"/><path d="M-12-18h4v18h-4z" fill="#fcd34d"/><path d="M2-13h16v13H2z" fill="#22c55e"/><path d="M8-13h4v13H8z" fill="#fff"/><path d="M-14-30h14v12h-14z" fill="#7c3aed"/><path d="M-9-30h4v12h-4z" fill="#fcd34d"/></g><g id="sx-schiff"><g transform="translate(-160 -208)"><path d="M95 208h130l-18 34H115z" fill="#6b3f1d"/><path d="M158 100h5v108h-5z" fill="#4a2b12"/><path d="M167 118q42 34 2 76z" fill="#f8fafc"/><path d="M154 124q-34 32-2 68z" fill="#e2e8f0"/><path d="M98 206L160 100L222 206" fill="none" stroke="#0f172a"/><g fill="#fcd34d"><circle cx="160" cy="98" r="5"/><circle cx="139" cy="136" r="3.5"/><circle cx="118" cy="172" r="3.5"/><circle cx="181" cy="136" r="3.5"/><circle cx="202" cy="172" r="3.5"/></g><path d="M112 196h14v12h-14z" fill="#dc2626"/><path d="M118 196h2v12h-2z" fill="#fcd34d"/><path d="M127 199h11v9h-11z" fill="#22c55e"/><path d="M131.500 199h2v9h-2z" fill="#fff"/><path d="M190 195h13v13h-13z" fill="#7c3aed"/><path d="M195.500 195h2v13h-2z" fill="#fcd34d"/></g></g><g id="sx-turm"><g transform="translate(-325 -190)"><path d="M312 98h26l6 92h-38z" fill="#fff"/><path d="M309 128h32l2 20h-36z" fill="#b91c1c"/><path d="M314 78h22v20h-22z" fill="#fde68a"/><path d="M308 80l17-16 17 16z" fill="#b91c1c"/><circle cx="325" cy="114" r="8" fill="none" stroke="#15803d" stroke-width="4"/><path d="M325 122l-5 5v-7zM325 122l5 5v-7z" fill="#dc2626"/></g></g></defs></svg><svg class="saison-links" viewBox="0 0 160 400" preserveAspectRatio="xMidYMax meet"><path d="M-3000 248H3000V310H-3000z" fill="#b9cfe2"/><path d="M-3000 249H0Q50 205 100 240T160 249V280H-3000z" fill="#b9cfe2"/><path d="M-3000 280H3000V310H-3000z" fill="#e6f0f8"/><path d="M0 281Q45 250 90 275T160 281V300H0z" fill="#e6f0f8"/><path d="M-3000 310H3000V3000H-3000z" fill="#23466f"/><g transform="translate(28 52) scale(.8)"><path d="M0-9l2.600 5.600 6.200.700-4.600 4.200 1.300 6.100-5.500-3.100-5.500 3.100 1.300-6.100-4.600-4.200 6.200-.700z" fill="#fcd34d"/></g><use href="#sx-engel" transform="translate(84 120) scale(1.25) rotate(-8)"/><use href="#sx-baum" transform="translate(24 296) scale(1)"/><use href="#sx-mann" transform="translate(136 304) scale(0.8)"/><use href="#sx-schiff" transform="translate(80 342) scale(1)"/></svg><svg class="saison-rechts" viewBox="0 0 160 400" preserveAspectRatio="xMidYMax meet"><path d="M0 249Q60 200 110 232T160 249V290H0z" fill="#b9cfe2"/><path d="M0 281Q70 245 160 281V310H0z" fill="#e6f0f8"/><g transform="translate(44 84)"><path d="M6-24A25 25 0 1 0 24 10A20 20 0 0 1 6-24z" fill="#fde68a"/></g><g transform="translate(100 60) scale(.7)"><path d="M0-9l2.600 5.600 6.200.700-4.600 4.200 1.300 6.100-5.500-3.100-5.500 3.100 1.300-6.100-4.600-4.200 6.200-.700z" fill="#fcd34d"/></g><use href="#sx-turm" transform="translate(112 292) scale(1.3)"/><use href="#sx-baum" transform="translate(72 284) scale(0.75)"/><use href="#sx-kapitaen" transform="translate(38 306) scale(1.15)"/><use href="#sx-gaben" transform="translate(96 308) scale(0.9)"/></svg></div>
  <div class="app-shell">
   <header class="app-header">
    <div class="status-row">
@@ -708,6 +810,7 @@ button.expedition-karte.gesperrt { cursor: pointer; }
    </div>
 
    <section class="card learning-card animate-card" id="learning-card">
+    <svg class="saison-figur saison-figur-links" viewBox="-26 -74 96 78" aria-hidden="true" focusable="false"><use href="#sx-baum" transform="translate(0 -4) scale(1.05)"/><use href="#sx-mann" transform="translate(44 0) scale(0.9)"/></svg><svg class="saison-figur saison-figur-rechts" viewBox="-30 -74 96 78" aria-hidden="true" focusable="false"><use href="#sx-kapitaen" transform="translate(0 0) scale(1)"/><use href="#sx-gaben" transform="translate(42 0) scale(1)"/></svg>
     <div class="expedition-wasserzeichen" id="expedition-wasserzeichen" aria-hidden="true" hidden><span></span><span></span><span></span><span></span></div>
     <header class="learning-card-header">
      <div class="box-info-group">
@@ -748,14 +851,14 @@ button.expedition-karte.gesperrt { cursor: pointer; }
     </div>
 
     <div id="actionBarBefore" class="action-bar before">
-     <button class="action-button speak image-action" id="speak-button" onclick="speakCurrentWord()"><img class="action-image" src="./images/momo-vorlesen.webp" alt=""><span>Vorlesen</span></button>
-     <button class="action-button peek image-action" id="peek-button" onclick="peekWord()"><img class="action-image" src="./images/momo-tipp_1.webp" alt=""><span>Tipp</span></button>
-     <button class="action-button primary image-action" id="dock-primary-btn" onclick="UIController.handlePrimaryAction()"><span id="primary-action-icon" class="action-icon"><img class="action-image" src="./images/momo-ergebnis.webp" alt=""></span><span id="primary-action-text">Lösung anzeigen</span></button>
+     <button class="action-button speak image-action" id="speak-button" onclick="speakCurrentWord()"><span class="momo-bild momo-vorlesen"><img class="action-image" src="./images/momo-vorlesen.webp" alt=""></span><span>Vorlesen</span></button>
+     <button class="action-button peek image-action" id="peek-button" onclick="peekWord()"><span class="momo-bild momo-tipp_1"><img class="action-image" src="./images/momo-tipp_1.webp" alt=""></span><span>Tipp</span></button>
+     <button class="action-button primary image-action" id="dock-primary-btn" onclick="UIController.handlePrimaryAction()"><span id="primary-action-icon" class="action-icon"><span class="momo-bild momo-ergebnis"><img class="action-image" src="./images/momo-ergebnis.webp" alt=""></span></span><span id="primary-action-text">Lösung anzeigen</span></button>
     </div>
     <div id="actionBarAfter" class="action-bar after" style="display: none;">
      <div id="eval-area" class="eval-grid" style="display: none;">
-      <button class="action-button wrong image-action" onclick="answer(false)"><img class="action-image" src="./images/momo-fehler-1.webp" alt=""><span>Leider falsch</span></button>
-      <button class="action-button correct image-action" onclick="answer(true)"><img class="action-image" src="./images/momo-richtig.webp" alt=""><span>Richtig! Weiter</span></button>
+      <button class="action-button wrong image-action" onclick="answer(false)"><span class="momo-bild momo-fehler-1"><img class="action-image" src="./images/momo-fehler-1.webp" alt=""></span><span>Leider falsch</span></button>
+      <button class="action-button correct image-action" onclick="answer(true)"><span class="momo-bild momo-richtig"><img class="action-image" src="./images/momo-richtig.webp" alt=""></span><span>Richtig! Weiter</span></button>
      </div>
     </div>
    </section>
@@ -847,6 +950,19 @@ button.expedition-karte.gesperrt { cursor: pointer; }
       </div>
      </div>
      <div class="stats-tage" id="stats-tage"></div>
+     <div class="stats-difficult-words" id="intensiv-uebersicht">
+      <div class="intensiv-kopf">
+       <h4>⭐ Aktive Intensivwörter <span id="intensiv-anzahl"></span></h4>
+       <label>Sortierung
+        <select id="intensiv-sortierung" onchange="UIController.renderIntensivUebersicht()">
+         <option value="fehler" selected>Meiste Fehler zuerst</option>
+         <option value="alpha">Alphabetisch</option>
+        </select>
+       </label>
+      </div>
+      <ul id="intensiv-liste" class="difficult-words-list"></ul>
+      <p id="intensiv-leer" class="stats-tag-leer" hidden>Zurzeit ist kein Wort als Intensiv markiert. Markieren können Sie Wörter im Wörterbuch.</p>
+     </div>
      <div class="stats-difficult-words">
       <h4>🎯 Die 10 schwierigsten Wörter:</h4>
       <ol id="difficult-words-list" class="difficult-words-list"></ol>
@@ -871,6 +987,7 @@ button.expedition-karte.gesperrt { cursor: pointer; }
 
   <section id="hafen-tab" class="app-view" style="display: none;">
    <div class="bento-panel">
+    <svg class="saison-figur saison-figur-kopf" viewBox="-70 -114 140 152" aria-hidden="true" focusable="false"><use href="#sx-schiff" transform="translate(0 0) scale(1)"/></svg>
     <div class="panel-heading">
      <div><h2>⚓ Hafen</h2><p id="hafen-einleitung">Hier siehst du deine neuen Aufträge.</p></div>
     </div>
@@ -881,6 +998,7 @@ button.expedition-karte.gesperrt { cursor: pointer; }
 
   <section id="treasure-tab" class="app-view" style="display: none;">
    <div class="bento-panel">
+    <svg class="saison-figur saison-figur-kopf" viewBox="-26 -74 78 78" aria-hidden="true" focusable="false"><use href="#sx-baum" transform="translate(0 -4) scale(1.05)"/><use href="#sx-gaben" transform="translate(32 0) scale(0.95)"/></svg>
     <div class="panel-heading">
      <div><h2><svg class="truhe-icon" viewBox="0 0 64 56" aria-hidden="true" focusable="false"><rect x="6" y="22" width="52" height="30" rx="6" fill="#B7791F" stroke="#5C3A0A" stroke-width="3"/><path d="M6 28 Q6 6 32 6 Q58 6 58 28 Z" fill="#D69E2E" stroke="#5C3A0A" stroke-width="3"/><rect x="27" y="24" width="10" height="12" rx="2" fill="#F2B705" stroke="#5C3A0A" stroke-width="2.5"/></svg> Schatztruhe</h2><p>Diese Wörter kannst du schon sicher schreiben.</p></div>
     </div>
@@ -917,7 +1035,16 @@ button.expedition-karte.gesperrt { cursor: pointer; }
        <button id="werkstatt-bauen" class="btn btn-success" type="button" onclick="UIController.werkstattBauen()" hidden>Bauen! 🔨</button>
       </div>
      </div>
-     <ul id="gegenstand-liste" class="gegenstand-liste" aria-label="Deine Gegenstände"></ul>
+     <div id="gegenstand-bereiche">
+      <div id="gebraucht-bereich">
+       <h4 class="gegenstand-titel">🔨 Für die Werkstatt <small id="gebraucht-anzahl"></small></h4>
+       <ul id="gegenstand-liste" class="gegenstand-liste" aria-label="Gegenstände, die du noch brauchst"></ul>
+      </div>
+      <details id="sammlung" class="sammlung">
+       <summary><span>📚 Sammlung <small id="sammlung-anzahl"></small></span></summary>
+       <div id="sammlung-album"></div>
+      </details>
+     </div>
     </div>
     <p id="treasure-count" class="treasure-count" aria-live="polite"></p>
     <ul id="treasure-word-list" aria-label="Wörter in der Schatztruhe"></ul>
@@ -943,6 +1070,24 @@ button.expedition-karte.gesperrt { cursor: pointer; }
      </div>
      <div class="setting-row">
       <div class="setting-copy">
+       <span class="setting-label" id="satz-vorlesen-schalter-label">Satz automatisch vorlesen</span>
+       <span class="setting-description" id="satz-vorlesen-hinweis">Liest bei jeder neuen Karte nach dem Wort auch den Beispielsatz vor.</span>
+      </div>
+      <button class="audio-toggle settings-sound-toggle settings-schalter" id="satz-vorlesen-schalter" type="button" role="switch" aria-checked="true" aria-labelledby="satz-vorlesen-schalter-label" aria-describedby="satz-vorlesen-hinweis" onclick="UIController.toggleSatzVorlesen()">
+       <span class="sound-switch-indicator" aria-hidden="true"></span>
+      </button>
+     </div>
+     <div class="setting-row">
+      <div class="setting-copy">
+       <span class="setting-label" id="saison-schalter-label">Saison-Skin</span>
+       <span class="setting-description" id="saison-hinweis"></span>
+      </div>
+      <button class="audio-toggle settings-sound-toggle settings-schalter" id="saison-schalter" type="button" role="switch" aria-checked="true" aria-labelledby="saison-schalter-label" aria-describedby="saison-hinweis" onclick="UIController.toggleSaisonSkin()">
+       <span class="sound-switch-indicator" aria-hidden="true"></span>
+      </button>
+     </div>
+     <div class="setting-row">
+      <div class="setting-copy">
        <label class="setting-label" for="daily-goal-input">Tägliche Lerneinheit (Karten)</label>
        <p id="daily-goal-progress" class="setting-description" aria-live="polite"></p>
        <p id="streak-info" class="setting-description"></p>
@@ -958,12 +1103,6 @@ button.expedition-karte.gesperrt { cursor: pointer; }
        <option value="box1">Zurück in Box 1</option>
        <option value="eine">Eine Box zurück</option>
       </select>
-     </div>
-     <div class="setting-row" id="pirat-preis-einstellung">
-      <div class="setting-copy">
-       <label class="setting-label" for="pirat-preis">Preis einer Seekarte (Dublonen)</label>
-      </div>
-      <input class="setting-number-input" id="pirat-preis" type="number" min="1" step="1" value="30" onchange="UIController.setPiratPreis(this.value)">
      </div>
     </div>
    </article>
@@ -1016,6 +1155,8 @@ button.expedition-karte.gesperrt { cursor: pointer; }
    </article>
   </section>
  </div>
+ <!-- Saison-Skin auf Handy und Tablet: der Hafen liegt am Seitenende statt hinter den Feldern -->
+ <div class="saison-hafen" aria-hidden="true"><svg viewBox="0 0 370 215"><path d="M-3000 108H3000V170H-3000z" fill="#b9cfe2"/><path d="M0 108Q70 45 150 95T370 108V150H0z" fill="#b9cfe2"/><path d="M-3000 140H3000V170H-3000z" fill="#e6f0f8"/><path d="M0 140Q90 95 190 130T370 140V160H0z" fill="#e6f0f8"/><path d="M-3000 170H3000V3000H-3000z" fill="#23466f"/><use href="#sx-turm" transform="translate(325 148) scale(1.05)"/><use href="#sx-baum" transform="translate(18 152) scale(0.75)"/><use href="#sx-baum" transform="translate(54 150) scale(1)"/><use href="#sx-baum" transform="translate(286 142) scale(0.6)"/><use href="#sx-mann" transform="translate(88 164) scale(0.7)"/><use href="#sx-schiff" transform="translate(165 166) scale(1)"/><use href="#sx-engel" transform="translate(248 58) scale(0.95) rotate(-8)"/><use href="#sx-kapitaen" transform="translate(262 168) scale(0.85)"/><use href="#sx-gaben" transform="translate(300 164) scale(0.6)"/></svg></div>
 
  <button id="pirat-rolle" class="pirat-rolle" type="button" onclick="UIController.piratOeffnen()" aria-label="Eine geheimnisvolle Schriftrolle. Antippen" hidden><img src="./images/schatzkarte-rolle.webp" alt=""><span>Psst …</span></button>
  <dialog id="gebaut-dialog" class="gebaut-dialog" aria-labelledby="gebaut-titel">
@@ -1276,7 +1417,7 @@ const StorageModule = (() => {
       rang: null,             // erreichter Rang (Index in RangModule.RAENGE), F-34: Sterne und Gegenstände; fehlt er, gilt der Rang des Höchststands
       bonus: [],             // frühere Streak-Boni in Erfahrungspunkten (bis 06.12.2026), bleiben erhalten: [{ art: 'streak', datum, tage, taler }]
       dublonen: [],           // Geldbeutel, jede Buchung einzeln: [{ art: 'tagesziel' | 'streak' | 'rang' | 'seekarte', datum, betrag, tage?, rang?, insel? }]
-      pirat: { insel: null, preis: 30, pause: null }, // Angebot des Piraten: Insel (von Eltern gewählt), Preis, Tag der letzten Ablehnung
+      pirat: { pause: null }, // Pirat: Tag der letzten Ablehnung
       gegenstaende: [],       // Gegenstände (F-32): [{ name, quelle, datum, box, letztePruefung, fehlerZaehler }], siehe GegenstandModule
       uebergang: null         // Datum, an dem der Übergang (F-34) die Grundstoffe bis zum Rang verteilt hat; danach nie wieder
     };
@@ -2197,8 +2338,9 @@ const LeitnerModule = (() => {
     // Jede falsche Antwort zählt, auch im Intensiv-Training und im Wörterspeicher
     if (!isCorrect) wordObj.userdaten.fehlerZaehler = (Number(wordObj.userdaten.fehlerZaehler) || 0) + 1;
 
+    // Über die Box entscheidet der erste Versuch: Richtig erst im 2. Versuch (hadError) zählt wie falsch
     const currentBox = wordObj.userdaten.box ?? 0;
-    if (isCorrect) {
+    if (isCorrect && !hadError) {
       if (skipPromotion || currentBox === 0) return false;
       wordObj.userdaten.box = currentBox === 5 ? 6 : Math.min(6, currentBox + 1);
       // Kein sofortiges Nachrücken: Der freie Platz bleibt frei, damit das Kind im Hafen
@@ -2352,9 +2494,12 @@ const ExpeditionModule = (() => {
     }
     return ergebnis;
   }
+  // Saison-Etiketten sind keine Inseln (F-07: Fasching wird ein Saison-Skin), der Pirat verkauft sie nicht
+  const SAISON_ETIKETTEN = ['Fasching'];
   function inseln(words) {
     const set = new Set();
     words.forEach(w => (w.stammdaten?.tags || []).forEach(t => set.add(t)));
+    SAISON_ETIKETTEN.forEach(t => set.delete(t));
     return [...set].sort((a, b) => a.localeCompare(b, 'de'));
   }
   const inselWoerter = (words, insel) => words.filter(w => (w.stammdaten?.tags || []).includes(insel));
@@ -2404,7 +2549,8 @@ const ExpeditionModule = (() => {
     return a;
   }
   // Wörter für die Münze auswählen (beim Start festgelegt):
-  // erst Wörter ab der bevorzugten Stufe (schwerere immer erlaubt), dann von oben nach unten auffüllen;
+  // Bronze/Silber (Stufe 1): erst Stufe-1-Wörter, nur bei Mangel aufwärts (2, 3, 4).
+  // Gold/Diamant/Atomic: erst Wörter ab der bevorzugten Stufe (schwerere immer erlaubt), dann von oben nach unten auffüllen;
   // innerhalb einer Gruppe heute fällige zuerst, dann noch nicht in früheren Münzen gewesene (O-24), sonst zufällig;
   // Truhen-Wörter (B6) nur zum Auffüllen (F-17).
   function auswahl(words, daten, insel, muenze) {
@@ -2415,6 +2561,11 @@ const ExpeditionModule = (() => {
     const vorrang = w => (LeitnerModule.isDue(w) ? 0 : 2) + (schonDran.has(String(w.id)) ? 1 : 0);
     const sortiert = liste => mische(liste).sort((x, y) => vorrang(x) - vorrang(y));
     const ordne = liste => {
+      if (muenze.stufe === 1) {
+        const reihe = [];
+        for (let d = 1; d <= 4; d++) reihe.push(...sortiert(liste.filter(w => dWert(w) === d)));
+        return reihe;
+      }
       const bevorzugt = sortiert(liste.filter(w => dWert(w) >= muenze.stufe));
       const auffuellen = [];
       for (let d = muenze.stufe - 1; d >= 1; d--) auffuellen.push(...sortiert(liste.filter(w => dWert(w) === d)));
@@ -2801,7 +2952,7 @@ const RangModule = (() => {
 const GEGENSTAND_DATEN = {
   stand: "10.12.2026",
   // alle Gegenstände der ersten Fassung in Board-Reihenfolge (F-38)
-  namen: ["Stoff", "Schnur", "Piratenhemd", "Leder", "Nagel", "Hammer", "Stiefel", "Treibholz", "Säge", "Planke", "Teer", "Boot", "Hobel", "Brett", "Paddel", "Ruderboot", "Schaufel", "Wabe", "Wachs", "Honig", "Kerze", "Kompassgehäuse", "Kompassnadel", "Kompass", "Pottasche", "Muschel", "Stein", "Mörser", "Kalk", "Quarzsand", "Lehm", "Lehmofen", "Kohle", "Glas", "Fernrohr", "Steuerrad", "Segel", "Seil", "Küstensegler", "Laterne", "Spitzhacke", "Hartkeks", "Gewürzbeutel", "Salz", "Sanduhr", "Kupfererz", "Kupfer", "Kupferkessel", "Medizin", "Zitrone", "Sextant", "Seekarte", "Zink", "Messing", "Sturmsegel", "Kork", "Rettungsring", "Sturmlaterne", "Logbuch", "Zinn", "Ziegel", "Blasebalg", "Schmelzofen", "Bronze", "Schiffsglocke", "Gold", "Galionsfigur", "Achterdeck", "Mast", "Fregatte", "Fackel", "Eisenerz", "Schamottstein", "Doppelter Blasebalg", "Hochofen", "Eisen", "Fass", "Salpeter", "Schwefel", "Schwarzpulver", "Zündschnur", "Sprengladung", "Kapitänskajüte", "Piratenkodex", "Kanone", "Panzerung", "Kanonenkugel", "Pistole", "Stahl", "Enterhaken", "Expeditionsschiff", "Harpune", "Goldkompass", "Admiralssäbel", "Aquarium", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Fisch", "Goldfisch", "Meerwasseraquarium", "Papagei"],
+  namen: ["Stoff", "Schnur", "Piratenhemd", "Leder", "Nagel", "Hammer", "Stiefel", "Treibholz", "Säge", "Planke", "Teer", "Boot", "Hobel", "Brett", "Paddel", "Ruderboot", "Schaufel", "Wabe", "Wachs", "Honig", "Kerze", "Kompassgehäuse", "Kompassnadel", "Kompass", "Pottasche", "Muschel", "Stein", "Mörser", "Kalk", "Quarzsand", "Lehm", "Lehmofen", "Kohle", "Glas", "Fernrohr", "Steuerrad", "Segel", "Seil", "Küstensegler", "Laterne", "Spitzhacke", "Hartkeks", "Gewürzbeutel", "Salz", "Sanduhr", "Kupfererz", "Kupfer", "Kupferkessel", "Medizin", "Zitrone", "Sextant", "Seekarte", "Zink", "Messing", "Sturmsegel", "Kork", "Rettungsring", "Sturmlaterne", "Logbuch", "Zinn", "Ziegel", "Blasebalg", "Schmelzofen", "Bronze", "Schiffsglocke", "Gold", "Galionsfigur", "Achterdeck", "Mast", "Fregatte", "Fackel", "Fass", "Salpeter", "Schwefel", "Schwarzpulver", "Zündschnur", "Sprengladung", "Kapitänskajüte", "Piratenkodex", "Kanone", "Eisenerz", "Schamottstein", "Doppelter Blasebalg", "Hochofen", "Eisen", "Panzerung", "Kanonenkugel", "Stahl", "Enterhaken", "Expeditionsschiff", "Harpune", "Goldkompass", "Admiralssäbel", "Pistole", "Aquarium", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Fisch", "Goldfisch", "Meerwasseraquarium", "Dreispitz", "Blei", "Linse", "Teleskop", "Taschenuhr", "Schiffschronometer", "Ambra", "Süßholz", "Duftöl", "Flakon", "Parfüm", "Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett", "U-Boot", "Papagei"],
   // Rezepte: Zutaten werden nicht verbraucht (F-33); schiff = Schiffs-Rezept
   rezepte: [
     {"ergebnis": "Piratenhemd", "zutaten": ["Stoff", "Schnur"]},
@@ -2839,38 +2990,46 @@ const GEGENSTAND_DATEN = {
     {"ergebnis": "Mast", "zutaten": ["Planke", "Seil"]},
     {"ergebnis": "Fregatte", "zutaten": ["Küstensegler", "Schiffsglocke", "Galionsfigur", "Achterdeck", "Mast"], "schiff": true},
     {"ergebnis": "Fackel", "zutaten": ["Brett", "Teer", "Stoff"]},
+    {"ergebnis": "Fass", "zutaten": ["Brett", "Kupfer"]},
+    {"ergebnis": "Schwarzpulver", "zutaten": ["Salpeter", "Schwefel", "Kohle"]},
+    {"ergebnis": "Zündschnur", "zutaten": ["Schnur", "Schwarzpulver"]},
+    {"ergebnis": "Sprengladung", "zutaten": ["Fass", "Schwarzpulver", "Zündschnur"]},
     {"ergebnis": "Schamottstein", "zutaten": ["Lehm", "Quarzsand"]},
     {"ergebnis": "Doppelter Blasebalg", "zutaten": ["Blasebalg", "Messing", "Leder"]},
     {"ergebnis": "Hochofen", "zutaten": ["Schamottstein", "Bronze", "Doppelter Blasebalg"]},
     {"ergebnis": "Eisen", "zutaten": ["Eisenerz", "Kohle", "Hochofen"]},
-    {"ergebnis": "Fass", "zutaten": ["Brett", "Eisen"]},
-    {"ergebnis": "Schwarzpulver", "zutaten": ["Salpeter", "Schwefel", "Kohle"]},
-    {"ergebnis": "Zündschnur", "zutaten": ["Schnur", "Schwarzpulver"]},
-    {"ergebnis": "Sprengladung", "zutaten": ["Fass", "Schwarzpulver", "Zündschnur"]},
     {"ergebnis": "Panzerung", "zutaten": ["Planke", "Eisen"]},
     {"ergebnis": "Stahl", "zutaten": ["Eisen", "Kohle", "Hochofen"]},
     {"ergebnis": "Enterhaken", "zutaten": ["Stahl", "Seil"]},
-    {"ergebnis": "Expeditionsschiff", "zutaten": ["Fregatte", "Kanone", "Panzerung", "Kanonenkugel", "Schwarzpulver", "Pistole", "Enterhaken"], "schiff": true},
+    {"ergebnis": "Expeditionsschiff", "zutaten": ["Fregatte", "Kanone", "Panzerung", "Kanonenkugel", "Schwarzpulver", "Enterhaken"], "schiff": true},
     {"ergebnis": "Harpune", "zutaten": ["Brett", "Eisen", "Stahl"]},
     {"ergebnis": "Goldkompass", "zutaten": ["Kompass", "Gold"]},
     {"ergebnis": "Aquarium", "zutaten": ["Wachs", "Messing", "Glas"]},
     {"ergebnis": "Goldfisch", "zutaten": ["Gold", "Fisch"]},
-    {"ergebnis": "Meerwasseraquarium", "zutaten": ["Aquarium", "Krabbe", "Kleinkrake", "Muschel", "Seestern", "Koralle", "Goldfisch"]}
+    {"ergebnis": "Meerwasseraquarium", "zutaten": ["Aquarium", "Krabbe", "Kleinkrake", "Muschel", "Seestern", "Koralle", "Goldfisch"]},
+    {"ergebnis": "Linse", "zutaten": ["Glas", "Blei", "Hochofen", "Kohle"]},
+    {"ergebnis": "Teleskop", "zutaten": ["Linse", "Messing", "Gold"]},
+    {"ergebnis": "Taschenuhr", "zutaten": ["Sanduhr", "Messing", "Stahl"]},
+    {"ergebnis": "Schiffschronometer", "zutaten": ["Taschenuhr", "Brett", "Gold"]},
+    {"ergebnis": "Duftöl", "zutaten": ["Ambra", "Süßholz", "Zitrone"]},
+    {"ergebnis": "Flakon", "zutaten": ["Blei", "Glas", "Messing"]},
+    {"ergebnis": "Parfüm", "zutaten": ["Duftöl", "Flakon"]},
+    {"ergebnis": "U-Boot", "zutaten": ["Expeditionsschiff", "Stahl", "Messing", "Glas", "Fernrohr"], "schiff": true}
   ],
   // nicht baubare Grundstoffe je Rang: Übergang (F-34) für Kinder, die den Rang schon vor den Gegenständen hatten
-  grundstoffeJeRang: {"Schiffsjunge": ["Stoff", "Schnur", "Leder", "Nagel", "Hammer", "Treibholz", "Säge", "Teer", "Hobel", "Schaufel", "Wabe"], "Matrose": ["Kompassgehäuse", "Kompassnadel", "Pottasche", "Muschel", "Stein", "Quarzsand", "Lehm", "Steuerrad", "Seil", "Spitzhacke"], "Smutje": ["Hartkeks", "Gewürzbeutel", "Salz", "Kupfererz", "Medizin", "Zitrone"], "Navigator": ["Sextant", "Seekarte", "Zink", "Kork"], "Steuermann": ["Logbuch", "Zinn", "Gold", "Achterdeck", "Eisenerz", "Salpeter", "Schwefel"], "Kapitän": ["Kapitänskajüte", "Piratenkodex", "Kanone", "Kanonenkugel", "Pistole"], "Admiral": ["Admiralssäbel", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Fisch"]},
+  grundstoffeJeRang: {"Schiffsjunge": ["Stoff", "Schnur", "Leder", "Nagel", "Hammer", "Treibholz", "Säge", "Teer", "Hobel", "Schaufel", "Wabe"], "Matrose": ["Kompassgehäuse", "Kompassnadel", "Pottasche", "Muschel", "Stein", "Quarzsand", "Lehm", "Steuerrad", "Seil", "Spitzhacke"], "Smutje": ["Hartkeks", "Gewürzbeutel", "Salz", "Kupfererz", "Medizin", "Zitrone"], "Navigator": ["Sextant", "Seekarte", "Zink", "Kork"], "Steuermann": ["Logbuch", "Zinn", "Gold", "Achterdeck", "Salpeter", "Schwefel"], "Kapitän": ["Kapitänskajüte", "Piratenkodex", "Kanone", "Eisenerz", "Kanonenkugel"], "Admiral": ["Admiralssäbel", "Pistole", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Fisch", "Dreispitz", "Blei", "Ambra", "Süßholz"], "Entdecker": ["Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett"]},
   // verlangte Gegenstände je Rang (F-34): ab Box 2 nötig; die App zeigt sie bei der Rang-Anzeige
-  gegenstaendeJeRang: {"Schiffsjunge": ["Piratenhemd", "Stiefel"], "Matrose": ["Kompass", "Fernrohr"], "Smutje": ["Hartkeks", "Gewürzbeutel", "Salz", "Sanduhr", "Kupferkessel"], "Navigator": ["Sextant", "Seekarte"], "Steuermann": ["Steuerrad", "Logbuch"], "Kapitän": ["Kapitänskajüte", "Piratenkodex"], "Admiral": ["Goldkompass", "Admiralssäbel", "Meerwasseraquarium"]},
+  gegenstaendeJeRang: {"Schiffsjunge": ["Piratenhemd", "Stiefel"], "Matrose": ["Kompass", "Fernrohr"], "Smutje": ["Hartkeks", "Gewürzbeutel", "Salz", "Sanduhr", "Kupferkessel"], "Navigator": ["Sextant", "Seekarte"], "Steuermann": ["Steuerrad", "Logbuch"], "Kapitän": ["Kapitänskajüte", "Piratenkodex"], "Admiral": ["Goldkompass", "Admiralssäbel", "Pistole", "Meerwasseraquarium", "Dreispitz", "Teleskop", "Schiffschronometer", "Parfüm"], "Entdecker": ["Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett"]},
   // Ausrüstung je Insel (F-37): alle nötig, bevor die Expedition startet (Gebiet der Insel)
   // Rang je Insel (F-37): ab diesem Rang darf das Gebiet der Insel befahren werden
-  rangJeInsel: {"Tiere": "Schiffsjunge", "Winter": "Schiffsjunge", "Fußball": "Schiffsjunge", "Wald": "Schiffsjunge", "Natur": "Schiffsjunge", "Essen&Trinken": "Matrose", "Sport": "Matrose", "Sommer": "Matrose", "Frühling": "Smutje", "Herbst": "Smutje", "Urlaub": "Navigator", "Eishockey": "Navigator", "Fremdwörter": "Steuermann", "Autos": "Steuermann", "Technik": "Kapitän", "Weltall": "Kapitän", "Halloween": "Admiral", "Wüste": "Admiral", "Fasching": "Entdecker", "Länder": "Entdecker"},
+  rangJeInsel: {"Tiere": "Schiffsjunge", "Winter": "Schiffsjunge", "Fußball": "Schiffsjunge", "Wald": "Matrose", "Natur": "Matrose", "Essen&Trinken": "Matrose", "Sport": "Smutje", "Sommer": "Smutje", "Frühling": "Smutje", "Herbst": "Navigator", "Urlaub": "Navigator", "Fremdwörter": "Steuermann", "Autos": "Steuermann", "Technik": "Kapitän", "Weltall": "Kapitän", "Halloween": "Admiral", "Wüste": "Admiral", "Länder": "Entdecker", "Eishockey": "Entdecker"},
   // Schiff je Insel (F-37): nötig, um das Gebiet der Insel zu befahren
-  schiffJeInsel: {"Tiere": "Ruderboot", "Winter": "Ruderboot", "Fußball": "Ruderboot", "Wald": "Ruderboot", "Natur": "Ruderboot", "Essen&Trinken": "Küstensegler", "Sport": "Küstensegler", "Sommer": "Küstensegler", "Frühling": "Küstensegler", "Herbst": "Küstensegler", "Fremdwörter": "Fregatte", "Autos": "Fregatte", "Technik": "Expeditionsschiff", "Weltall": "Expeditionsschiff", "Halloween": "Expeditionsschiff", "Wüste": "Expeditionsschiff"},
-  ausruestungJeInsel: {"Tiere": ["Schaufel", "Kerze"], "Winter": ["Schaufel", "Kerze"], "Fußball": ["Schaufel", "Kerze"], "Wald": ["Schaufel", "Kerze"], "Natur": ["Schaufel", "Kerze"], "Essen&Trinken": ["Laterne", "Spitzhacke"], "Sport": ["Laterne", "Spitzhacke"], "Sommer": ["Laterne", "Spitzhacke"], "Frühling": ["Medizin", "Zitrone"], "Herbst": ["Medizin", "Zitrone"], "Urlaub": ["Sturmsegel", "Rettungsring", "Sturmlaterne"], "Eishockey": ["Sturmsegel", "Rettungsring", "Sturmlaterne"], "Fremdwörter": ["Fackel", "Sprengladung"], "Autos": ["Fackel", "Sprengladung"], "Technik": ["Harpune"], "Weltall": ["Harpune"], "Halloween": ["Waffen"], "Wüste": ["Waffen"]},
+  schiffJeInsel: {"Tiere": "Ruderboot", "Winter": "Ruderboot", "Fußball": "Ruderboot", "Wald": "Küstensegler", "Natur": "Küstensegler", "Essen&Trinken": "Küstensegler", "Sport": "Küstensegler", "Sommer": "Küstensegler", "Frühling": "Küstensegler", "Fremdwörter": "Fregatte", "Autos": "Fregatte", "Technik": "Expeditionsschiff", "Weltall": "Expeditionsschiff", "Halloween": "Expeditionsschiff", "Wüste": "Expeditionsschiff", "Länder": "U-Boot", "Eishockey": "U-Boot"},
+  ausruestungJeInsel: {"Tiere": ["Schaufel", "Kerze"], "Winter": ["Schaufel", "Kerze"], "Fußball": ["Schaufel", "Kerze"], "Wald": ["Laterne", "Spitzhacke"], "Natur": ["Laterne", "Spitzhacke"], "Essen&Trinken": ["Laterne", "Spitzhacke"], "Sport": ["Medizin", "Zitrone"], "Sommer": ["Medizin", "Zitrone"], "Frühling": ["Medizin", "Zitrone"], "Herbst": ["Sturmsegel", "Rettungsring", "Sturmlaterne"], "Urlaub": ["Sturmsegel", "Rettungsring", "Sturmlaterne"], "Fremdwörter": ["Fackel", "Sprengladung"], "Autos": ["Fackel", "Sprengladung"], "Technik": ["Harpune"], "Weltall": ["Harpune"], "Halloween": ["Waffen"], "Wüste": ["Waffen"]},
   // Begleiter (F-47): Name → Rang, bei dessen Erreichen er zufliegt (Wort in Box 1, ab Box 2 Gefährte)
   begleiter: {"Papagei": "Schiffsjunge"},
   // Bilddatei in images/items/ (ohne .webp); fehlt ein Eintrag, zeigt die App einen Platzhalter
-  bilder: {"Stoff": "Stoff", "Schnur": "Schnur", "Piratenhemd": "Kleidung", "Leder": "Leder", "Nagel": "Nägel", "Hammer": "Hammer", "Stiefel": "Stiefel", "Treibholz": "Treibholz", "Säge": "Säge", "Planke": "Planke", "Teer": "Teer", "Boot": "Boot", "Hobel": "Hobel", "Brett": "Brett", "Paddel": "Paddel", "Ruderboot": "Ruderboot", "Schaufel": "Schaufel", "Wabe": "Wabe", "Wachs": "Wachs", "Honig": "Honig", "Kerze": "Kerze", "Kompassgehäuse": "Kompassgehäuse", "Kompassnadel": "Kompassnadel", "Kompass": "Kompass", "Pottasche": "Pottasche", "Muschel": "Muschel", "Stein": "Stein", "Mörser": "Mörser", "Kalk": "Kalk", "Quarzsand": "Quarz", "Lehm": "Lehm", "Lehmofen": "Lehmofen", "Kohle": "Kohle", "Glas": "Glas", "Fernrohr": "Fernrohr", "Steuerrad": "Steuerrad", "Segel": "Segel", "Seil": "Tau", "Küstensegler": "Küstenseegler", "Laterne": "Laterne", "Spitzhacke": "Spitzhake", "Sanduhr": "Sanduhr", "Kupfererz": "Kupfererz", "Kupfer": "Kupferblech", "Kupferkessel": "Kupferkessel", "Medizin": "Medizin", "Zitrone": "Zitrusfrüchte", "Sextant": "Sextant", "Seekarte": "Karte", "Messing": "Messing", "Sturmsegel": "Sturmseegel", "Rettungsring": "Rettungsring", "Sturmlaterne": "Sturmlampe", "Logbuch": "Buch", "Ziegel": "Ziegel", "Blasebalg": "Blasebalg", "Schmelzofen": "Schmelzofen_1", "Bronze": "Bronze", "Schiffsglocke": "Schiffsglocke", "Gold": "Gold", "Galionsfigur": "Galleonsfigur", "Mast": "Mast", "Fregatte": "Fregatte", "Fackel": "Fackel", "Eisenerz": "Eisenerz", "Schamottstein": "Schamotten", "Doppelter Blasebalg": "doppelter_Blasebalg", "Hochofen": "Hochofen", "Eisen": "Eisen", "Fass": "Fass", "Salpeter": "Salpeter", "Schwefel": "Schwefel", "Schwarzpulver": "Schwarzpulver", "Zündschnur": "Zündschnur", "Sprengladung": "Sprengladung", "Kanone": "Kanone", "Panzerung": "Panzerung", "Kanonenkugel": "Kanonenkugel", "Pistole": "Pistole", "Stahl": "Stahl_1", "Enterhaken": "Enterhaken", "Expeditionsschiff": "Expeditionsschiff", "Harpune": "Harpune", "Goldkompass": "Kompass_gold", "Admiralssäbel": "Säbel", "Aquarium": "Aquarium_leer", "Krabbe": "Krabbe", "Kleinkrake": "Krake_mini", "Seestern": "Seestern2", "Koralle": "Koralle", "Fisch": "Fisch", "Goldfisch": "Goldfisch", "Meerwasseraquarium": "Meerwasseraquarium", "Papagei": "Papagei"},
+  bilder: {"Stoff": "Stoff", "Schnur": "Schnur", "Piratenhemd": "Kleidung", "Leder": "Leder", "Nagel": "Nägel", "Hammer": "Hammer", "Stiefel": "Stiefel", "Treibholz": "Treibholz", "Säge": "Säge", "Planke": "Planke", "Teer": "Teer", "Boot": "Boot", "Hobel": "Hobel", "Brett": "Brett", "Paddel": "Paddel", "Ruderboot": "Ruderboot", "Schaufel": "Schaufel", "Wabe": "Wabe", "Wachs": "Wachs", "Honig": "Honig", "Kerze": "Kerze", "Kompassgehäuse": "Kompassgehäuse", "Kompassnadel": "Kompassnadel", "Kompass": "Kompass", "Pottasche": "Pottasche", "Muschel": "Muschel", "Stein": "Stein", "Mörser": "Mörser", "Kalk": "Kalk", "Quarzsand": "Quarz", "Lehm": "Lehm", "Lehmofen": "Lehmofen", "Kohle": "Kohle", "Glas": "Glas", "Fernrohr": "Fernrohr", "Steuerrad": "Steuerrad", "Segel": "Segel", "Seil": "Tau", "Küstensegler": "Küstenseegler", "Laterne": "Laterne", "Spitzhacke": "Spitzhake", "Hartkeks": "Hartkeks", "Gewürzbeutel": "Gewürzbeutel", "Salz": "Salz", "Sanduhr": "Sanduhr", "Kupfererz": "Kupfererz", "Kupfer": "Kupferblech", "Kupferkessel": "Kupferkessel", "Medizin": "Medizin", "Zitrone": "Zitrusfrüchte", "Sextant": "Sextant", "Seekarte": "Karte", "Zink": "Zink", "Messing": "Messing", "Sturmsegel": "Sturmseegel", "Kork": "Kork", "Rettungsring": "Rettungsring", "Sturmlaterne": "Sturmlampe", "Logbuch": "Buch", "Zinn": "Zinn", "Ziegel": "Ziegel", "Blasebalg": "Blasebalg", "Schmelzofen": "Schmelzofen_1", "Bronze": "Bronze", "Schiffsglocke": "Schiffsglocke", "Gold": "Gold", "Galionsfigur": "Galleonsfigur", "Mast": "Mast", "Fregatte": "Fregatte", "Fackel": "Fackel", "Fass": "Fass", "Salpeter": "Salpeter", "Schwefel": "Schwefel", "Schwarzpulver": "Schwarzpulver", "Zündschnur": "Zündschnur", "Sprengladung": "Sprengladung", "Kapitänskajüte": "Kapitänskajüte", "Piratenkodex": "Piratenkodex", "Kanone": "Kanone", "Eisenerz": "Eisenerz", "Schamottstein": "Schamotten", "Doppelter Blasebalg": "doppelter_Blasebalg", "Hochofen": "Hochofen", "Eisen": "Eisen", "Panzerung": "Panzerung", "Kanonenkugel": "Kanonenkugel", "Stahl": "Stahl_1", "Enterhaken": "Enterhaken", "Expeditionsschiff": "Expeditionsschiff", "Harpune": "Harpune", "Goldkompass": "Kompass_gold", "Admiralssäbel": "Säbel", "Pistole": "Pistole", "Aquarium": "Aquarium_leer", "Krabbe": "Krabbe", "Kleinkrake": "Krake_mini", "Seestern": "Seestern2", "Koralle": "Koralle", "Fisch": "Fisch", "Goldfisch": "Goldfisch", "Meerwasseraquarium": "Meerwasseraquarium", "Dreispitz": "Hut", "Blei": "Blei", "Linse": "Linse", "Taschenuhr": "Taschenuhr", "Ambra": "Ambra", "Süßholz": "Süßholz", "Duftöl": "Duftöl", "Flakon": "Flakon", "Parfüm": "Parfüm", "Globus": "Globus", "Astrolabium": "Astrolabium", "Stechzirkel": "Stechzirkel", "Schatzkarte": "Schatzkarte", "Kraken-Ei": "Kraken-Ei", "Kristallschädel": "Kristallschädel", "Walskelett": "Walskelett", "U-Boot": "Uboot", "Papagei": "Papagei"},
   // Wortdaten aus lernwoerter-blank.json: so kommt ein fehlendes Gegenstands-Wort in die Wörterliste
   woerter: {
     "Stoff": {"id": 1795460510930, "stammdaten": {"wort": "Stoff", "beispielsatz": "Aus Stoff und Schnur näht der Pirat ein einfaches Piratenhemd.", "artikel": "der", "wortart": "Substantiv", "plural": "Stoffe", "emoji": "🧵", "strategie": ["Verlängern: die Stoffe"], "tags": [], "grundwortschatz": "3/4", "schwierigkeit": 2, "schwierigkeitManuell": null}},
@@ -2944,10 +3103,6 @@ const GEGENSTAND_DATEN = {
     "Mast": {"id": 1795460510914, "stammdaten": {"wort": "Mast", "beispielsatz": "Der Mast ist ein hoher Holzpfahl auf dem Schiff, an dem die Segel hängen.", "artikel": "der", "wortart": "Substantiv", "plural": "Masten", "emoji": "⛵", "strategie": ["Verlängern: die Masten"], "tags": [], "grundwortschatz": null, "schwierigkeit": 1, "schwierigkeitManuell": null}},
     "Fregatte": {"id": 1795460510915, "stammdaten": {"wort": "Fregatte", "beispielsatz": "Eine Fregatte baut man aus Küstensegler, Schiffsglocke, Galionsfigur, Achterdeck und Mast.", "artikel": "die", "wortart": "Substantiv", "plural": "Fregatten", "emoji": "🚢", "strategie": ["Schwingen: Fre-gat-te"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Fackel": {"id": 1795460510947, "stammdaten": {"wort": "Fackel", "beispielsatz": "Mit einer Fackel leuchten die Piraten in die dunkle Höhle.", "artikel": "die", "wortart": "Substantiv", "plural": "Fackeln", "emoji": "🔥", "strategie": ["Schwingen: Fa-ckel"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
-    "Eisenerz": {"id": 1795460510975, "stammdaten": {"wort": "Eisenerz", "beispielsatz": "Im Berg findet Momo braunes Eisenerz, das später geschmolzen wird.", "artikel": "das", "wortart": "Substantiv", "plural": "Eisenerze", "emoji": "🪨", "strategie": ["Zerlegen: Eisen + Erz"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
-    "Schamottstein": {"id": 1795460510976, "stammdaten": {"wort": "Schamottstein", "beispielsatz": "Im Ofen schützt ein dicker Schamottstein die Wand vor der Hitze.", "artikel": "der", "wortart": "Substantiv", "plural": "Schamottsteine", "emoji": "🧱", "strategie": ["Zerlegen: Schamotte + Stein"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
-    "Hochofen": {"id": 1795460510977, "stammdaten": {"wort": "Hochofen", "beispielsatz": "Momo staunt über den riesigen Hochofen, in dem Eisen schmilzt.", "artikel": "der", "wortart": "Substantiv", "plural": "Hochöfen", "emoji": "🏭", "strategie": ["Zerlegen: hoch + Ofen"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
-    "Eisen": {"id": 1795460510919, "stammdaten": {"wort": "Eisen", "beispielsatz": "Eisen ist ein hartes Metall, aus dem man Anker und Nägel macht.", "artikel": "das", "wortart": "Substantiv", "plural": "", "emoji": "🔩", "strategie": ["Schwingen: Ei-sen"], "tags": [], "grundwortschatz": null, "schwierigkeit": 1, "schwierigkeitManuell": null}},
     "Fass": {"id": 1795460510948, "stammdaten": {"wort": "Fass", "beispielsatz": "In einem Fass aus Holz nehmen die Piraten Trinkwasser mit auf die Reise.", "artikel": "das", "wortart": "Substantiv", "plural": "Fässer", "emoji": "🛢️", "strategie": ["Verlängern: die Fässer"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Salpeter": {"id": 1795460510978, "stammdaten": {"wort": "Salpeter", "beispielsatz": "Momo liest im Sachbuch, dass Salpeter früher für Feuerwerk gebraucht wurde.", "artikel": "der", "wortart": "Substantiv", "plural": "", "emoji": "🧪", "strategie": ["Schwingen: Sal-pe-ter"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Schwefel": {"id": 1795460510979, "stammdaten": {"wort": "Schwefel", "beispielsatz": "Momo findet den gelben Schwefel spannend, aber er riecht sehr streng.", "artikel": "der", "wortart": "Substantiv", "plural": "", "emoji": "🟡", "strategie": ["Schwingen: Schwe-fel"], "tags": [], "grundwortschatz": null, "schwierigkeit": 1, "schwierigkeitManuell": null}},
@@ -2957,15 +3112,20 @@ const GEGENSTAND_DATEN = {
     "Kapitänskajüte": {"id": 1795460510916, "stammdaten": {"wort": "Kapitänskajüte", "beispielsatz": "Die Kapitänskajüte ist das Zimmer, in dem der Kapitän auf dem Schiff wohnt.", "artikel": "die", "wortart": "Substantiv", "plural": "Kapitänskajüten", "emoji": "🛏️", "strategie": ["Zerlegen: Kapitän + Kajüte", "Merkwort: Kajüte schreibt man mit j"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Piratenkodex": {"id": 1795460510917, "stammdaten": {"wort": "Piratenkodex", "beispielsatz": "Der Piratenkodex ist eine Liste mit Regeln, an die sich alle Piraten halten.", "artikel": "der", "wortart": "Substantiv", "plural": "Piratenkodexe", "emoji": "📜", "strategie": ["Zerlegen: Pirat + Kodex", "Merkwort: Kodex schreibt man mit x"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Kanone": {"id": 1795460510918, "stammdaten": {"wort": "Kanone", "beispielsatz": "Eine Kanone ist ein schweres Rohr auf Rädern, das große Kugeln weit schießt.", "artikel": "die", "wortart": "Substantiv", "plural": "Kanonen", "emoji": "💥", "strategie": ["Schwingen: Ka-no-ne"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Eisenerz": {"id": 1795460510975, "stammdaten": {"wort": "Eisenerz", "beispielsatz": "Im Berg findet Momo braunes Eisenerz, das später geschmolzen wird.", "artikel": "das", "wortart": "Substantiv", "plural": "Eisenerze", "emoji": "🪨", "strategie": ["Zerlegen: Eisen + Erz"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Schamottstein": {"id": 1795460510976, "stammdaten": {"wort": "Schamottstein", "beispielsatz": "Im Ofen schützt ein dicker Schamottstein die Wand vor der Hitze.", "artikel": "der", "wortart": "Substantiv", "plural": "Schamottsteine", "emoji": "🧱", "strategie": ["Zerlegen: Schamotte + Stein"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Doppelter Blasebalg": {"id": 1795460511629, "stammdaten": {"wort": "Doppelter Blasebalg", "beispielsatz": "Doppelter Blasebalg steht auf dem Schild neben dem großen Ofen.", "artikel": "der", "wortart": "Substantiv", "plural": "Doppelte Blasebälge", "emoji": "💨", "strategie": ["Verlängern: die Blasebälge", "Merkwort: doppelt schreibt man mit pp"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Hochofen": {"id": 1795460510977, "stammdaten": {"wort": "Hochofen", "beispielsatz": "Momo staunt über den riesigen Hochofen, in dem Eisen schmilzt.", "artikel": "der", "wortart": "Substantiv", "plural": "Hochöfen", "emoji": "🏭", "strategie": ["Zerlegen: hoch + Ofen"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Eisen": {"id": 1795460510919, "stammdaten": {"wort": "Eisen", "beispielsatz": "Eisen ist ein hartes Metall, aus dem man Anker und Nägel macht.", "artikel": "das", "wortart": "Substantiv", "plural": "", "emoji": "🔩", "strategie": ["Schwingen: Ei-sen"], "tags": [], "grundwortschatz": null, "schwierigkeit": 1, "schwierigkeitManuell": null}},
     "Panzerung": {"id": 1795460510920, "stammdaten": {"wort": "Panzerung", "beispielsatz": "Eine Panzerung baut man aus Planken und Eisen.", "artikel": "die", "wortart": "Substantiv", "plural": "Panzerungen", "emoji": "🛡️", "strategie": ["Schwingen: Pan-ze-rung"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Kanonenkugel": {"id": 1795460510921, "stammdaten": {"wort": "Kanonenkugel", "beispielsatz": "Eine Kanonenkugel ist eine schwere Kugel aus Eisen, die in die Kanone passt.", "artikel": "die", "wortart": "Substantiv", "plural": "Kanonenkugeln", "emoji": "⚫", "strategie": ["Zerlegen: Kanone + Kugel"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
-    "Pistole": {"id": 1795460510923, "stammdaten": {"wort": "Pistole", "beispielsatz": "Eine Pistole ist eine kleine Waffe, die Piraten am Gürtel tragen.", "artikel": "die", "wortart": "Substantiv", "plural": "Pistolen", "emoji": "🔫", "strategie": ["Schwingen: Pis-to-le"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Stahl": {"id": 1795460510980, "stammdaten": {"wort": "Stahl", "beispielsatz": "Momo poliert den Stahl seines Schwertes, bis er in der Sonne glänzt.", "artikel": "der", "wortart": "Substantiv", "plural": "Stähle", "emoji": "⚔️", "strategie": ["Merkwort: Stahl schreibt man mit h"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Enterhaken": {"id": 1795460510924, "stammdaten": {"wort": "Enterhaken", "beispielsatz": "Ein Enterhaken ist ein Haken am Seil, mit dem man Schiffe heranzieht.", "artikel": "der", "wortart": "Substantiv", "plural": "Enterhaken", "emoji": "🪝", "strategie": ["Zerlegen: entern + Haken"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
-    "Expeditionsschiff": {"id": 1795460510925, "stammdaten": {"wort": "Expeditionsschiff", "beispielsatz": "Ein Expeditionsschiff baut man aus einer Fregatte mit Panzerung und Kanonen. Dazu braucht man Kanonenkugeln, Schwarzpulver, Pistolen und Enterhaken.", "artikel": "das", "wortart": "Substantiv", "plural": "Expeditionsschiffe", "emoji": "🚢", "strategie": ["Zerlegen: Expedition + Schiff", "Merkwort: Expedition schreibt man mit x"], "tags": [], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Expeditionsschiff": {"id": 1795460510925, "stammdaten": {"wort": "Expeditionsschiff", "beispielsatz": "Ein Expeditionsschiff baut man aus einer Fregatte mit Panzerung und Kanonen. Dazu braucht man Kanonenkugeln, Schwarzpulver und Enterhaken.", "artikel": "das", "wortart": "Substantiv", "plural": "Expeditionsschiffe", "emoji": "🚢", "strategie": ["Zerlegen: Expedition + Schiff", "Merkwort: Expedition schreibt man mit x"], "tags": [], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Harpune": {"id": 1795460510926, "stammdaten": {"wort": "Harpune", "beispielsatz": "Eine Harpune ist ein langer Speer mit Seil, mit dem man große Fische fängt.", "artikel": "die", "wortart": "Substantiv", "plural": "Harpunen", "emoji": "🔱", "strategie": ["Schwingen: Har-pu-ne"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Goldkompass": {"id": 1795460510928, "stammdaten": {"wort": "Goldkompass", "beispielsatz": "Einen Goldkompass baut man aus einem Kompass und viel Gold.", "artikel": "der", "wortart": "Substantiv", "plural": "Goldkompasse", "emoji": "🧭", "strategie": ["Zerlegen: Gold + Kompass", "Verlängern: die Kompasse"], "tags": [], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Admiralssäbel": {"id": 1795460510929, "stammdaten": {"wort": "Admiralssäbel", "beispielsatz": "Ein Admiralssäbel ist ein besonders schönes Schwert, das nur der Admiral trägt.", "artikel": "der", "wortart": "Substantiv", "plural": "Admiralssäbel", "emoji": "🗡️", "strategie": ["Zerlegen: Admiral + Säbel"], "tags": [], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Pistole": {"id": 1795460510923, "stammdaten": {"wort": "Pistole", "beispielsatz": "Eine Pistole ist eine kleine Waffe, die Piraten am Gürtel tragen.", "artikel": "die", "wortart": "Substantiv", "plural": "Pistolen", "emoji": "🔫", "strategie": ["Schwingen: Pis-to-le"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Aquarium": {"id": 1795460510952, "stammdaten": {"wort": "Aquarium", "beispielsatz": "Ein Aquarium baut man aus einer Wabe, Messing und Glas.", "artikel": "das", "wortart": "Substantiv", "plural": "Aquarien", "emoji": "🫧", "strategie": ["Merkwort: Aquarium schreibt man mit qu", "Schwingen: A-qua-ri-um"], "tags": [], "grundwortschatz": "3/4", "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Krabbe": {"id": 1795460510953, "stammdaten": {"wort": "Krabbe", "beispielsatz": "Die Krabbe läuft am Strand seitwärts zurück ins Wasser.", "artikel": "die", "wortart": "Substantiv", "plural": "Krabben", "emoji": "🦀", "strategie": ["Schwingen: Krab-be"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Kleinkrake": {"id": 1795460510954, "stammdaten": {"wort": "Kleinkrake", "beispielsatz": "Ein Kleinkrake ist ein winziger Krake mit acht weichen Armen.", "artikel": "der", "wortart": "Substantiv", "plural": "Kleinkraken", "emoji": "🐙", "strategie": ["Zerlegen: klein + Krake"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
@@ -2974,6 +3134,25 @@ const GEGENSTAND_DATEN = {
     "Fisch": {"id": 1795460510958, "stammdaten": {"wort": "Fisch", "beispielsatz": "Der Schiffskoch brät einen frischen Fisch für die hungrigen Piraten.", "artikel": "der", "wortart": "Substantiv", "plural": "Fische", "emoji": "🐟", "strategie": ["Verlängern: die Fische"], "tags": [], "grundwortschatz": "1/2", "schwierigkeit": 1, "schwierigkeitManuell": null}},
     "Goldfisch": {"id": 1795460510959, "stammdaten": {"wort": "Goldfisch", "beispielsatz": "Einen Goldfisch bekommt man aus Gold und einem Fisch.", "artikel": "der", "wortart": "Substantiv", "plural": "Goldfische", "emoji": "🐠", "strategie": ["Zerlegen: Gold + Fisch"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Meerwasseraquarium": {"id": 1795460510960, "stammdaten": {"wort": "Meerwasseraquarium", "beispielsatz": "In ein Meerwasseraquarium kommen Krabbe, Kleinkrake, Muschel, Seestern, Koralle und Goldfisch.", "artikel": "das", "wortart": "Substantiv", "plural": "Meerwasseraquarien", "emoji": "🌊", "strategie": ["Zerlegen: Meer + Wasser + Aquarium", "Merkwort: Meer schreibt man mit ee"], "tags": [], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Dreispitz": {"id": 1795460511630, "stammdaten": {"wort": "Dreispitz", "beispielsatz": "Momo trägt beim Piratenfest einen schwarzen Dreispitz auf dem Kopf.", "artikel": "der", "wortart": "Substantiv", "plural": "Dreispitze", "emoji": "🎩", "strategie": ["Zerlegen: drei + Spitze"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Blei": {"id": 1795460511631, "stammdaten": {"wort": "Blei", "beispielsatz": "Das kleine Gewicht an der Angel ist aus Blei und schwer.", "artikel": "das", "wortart": "Substantiv", "plural": "", "emoji": "🎣", "strategie": ["Merkwort: Blei schreibt man mit ei"], "tags": [], "grundwortschatz": null, "schwierigkeit": 1, "schwierigkeitManuell": null}},
+    "Linse": {"id": 1795460511632, "stammdaten": {"wort": "Linse", "beispielsatz": "Durch die Linse der Lupe sieht Momo den Käfer ganz groß.", "artikel": "die", "wortart": "Substantiv", "plural": "Linsen", "emoji": "🔍", "strategie": ["Schwingen: Lin-se"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 1, "schwierigkeitManuell": null}},
+    "Teleskop": {"id": 1795460511633, "stammdaten": {"wort": "Teleskop", "beispielsatz": "Mit dem Teleskop schaut Momo am Abend den hellen Mond an.", "artikel": "das", "wortart": "Substantiv", "plural": "Teleskope", "emoji": "🔭", "strategie": ["Schwingen: Te-le-skop", "Verlängern: die Teleskope"], "tags": ["Weltall", "Fremdwörter", "Technik"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Taschenuhr": {"id": 1795460511634, "stammdaten": {"wort": "Taschenuhr", "beispielsatz": "Opa zieht seine alte Taschenuhr aus der Jacke und schaut nach der Zeit.", "artikel": "die", "wortart": "Substantiv", "plural": "Taschenuhren", "emoji": "⌚", "strategie": ["Zerlegen: Tasche + Uhr", "Merkwort: Uhr schreibt man mit h"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Schiffschronometer": {"id": 1795460511635, "stammdaten": {"wort": "Schiffschronometer", "beispielsatz": "Das Schiffschronometer zeigt dem Kapitän auch bei hohen Wellen die genaue Zeit.", "artikel": "das", "wortart": "Substantiv", "plural": "Schiffschronometer", "emoji": "⏱️", "strategie": ["Zerlegen: Schiff + Chronometer", "Merkwort: Chronometer schreibt man mit Ch"], "tags": ["Fremdwörter", "Technik"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Ambra": {"id": 1795460511636, "stammdaten": {"wort": "Ambra", "beispielsatz": "Momo findet am Strand ein Stück Ambra, das besonders gut duftet.", "artikel": "die", "wortart": "Substantiv", "plural": "Ambras", "emoji": "🏖️", "strategie": ["Schwingen: Am-bra"], "tags": ["Natur", "Fremdwörter"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Süßholz": {"id": 1795460511637, "stammdaten": {"wort": "Süßholz", "beispielsatz": "Aus Süßholz macht man leckere Lakritze für Momo und seine Freunde.", "artikel": "das", "wortart": "Substantiv", "plural": "", "emoji": "🍬", "strategie": ["Zerlegen: süß + Holz", "Merkwort: süß schreibt man mit ß"], "tags": ["Essen&Trinken", "Natur"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Duftöl": {"id": 1795460511638, "stammdaten": {"wort": "Duftöl", "beispielsatz": "Das Duftöl riecht wunderbar nach Orangen und frischen Blumen.", "artikel": "das", "wortart": "Substantiv", "plural": "Duftöle", "emoji": "🌸", "strategie": ["Zerlegen: Duft + Öl"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Flakon": {"id": 1795460511639, "stammdaten": {"wort": "Flakon", "beispielsatz": "In dem kleinen Flakon aus Glas ist ein feiner Duft für Oma.", "artikel": "der", "wortart": "Substantiv", "plural": "Flakons", "emoji": "🧴", "strategie": ["Merkwort: Flakon schreibt man mit k und endet mit on"], "tags": ["Fremdwörter"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Parfüm": {"id": 1795460511640, "stammdaten": {"wort": "Parfüm", "beispielsatz": "Mamas Parfüm duftet wie ein großer Strauß roter Rosen.", "artikel": "das", "wortart": "Substantiv", "plural": "Parfüme", "emoji": "🌹", "strategie": ["Merkwort: Parfüm schreibt man mit f und ü"], "tags": ["Fremdwörter"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Globus": {"id": 1795460511641, "stammdaten": {"wort": "Globus", "beispielsatz": "Auf dem Globus sucht Momo das Land, in dem die Kängurus leben.", "artikel": "der", "wortart": "Substantiv", "plural": "Globen", "emoji": "🌍", "strategie": ["Schwingen: Glo-bus"], "tags": ["Fremdwörter", "Länder"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Astrolabium": {"id": 1795460511642, "stammdaten": {"wort": "Astrolabium", "beispielsatz": "Mit dem Astrolabium lesen Seefahrer an den Sternen ihren Weg ab.", "artikel": "das", "wortart": "Substantiv", "plural": "Astrolabien", "emoji": "✨", "strategie": ["Schwingen: As-tro-la-bi-um"], "tags": ["Weltall", "Fremdwörter", "Technik"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Stechzirkel": {"id": 1795460511643, "stammdaten": {"wort": "Stechzirkel", "beispielsatz": "Momo misst mit dem Stechzirkel den Weg auf der Seekarte.", "artikel": "der", "wortart": "Substantiv", "plural": "Stechzirkel", "emoji": "📐", "strategie": ["Zerlegen: stechen + Zirkel"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Schatzkarte": {"id": 1795460511644, "stammdaten": {"wort": "Schatzkarte", "beispielsatz": "Auf der Schatzkarte zeigt ein rotes Kreuz, wo das Gold liegt.", "artikel": "die", "wortart": "Substantiv", "plural": "Schatzkarten", "emoji": "🗺️", "strategie": ["Zerlegen: Schatz + Karte", "Merkwort: Schatz schreibt man mit tz"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Kraken-Ei": {"id": 1795460511645, "stammdaten": {"wort": "Kraken-Ei", "beispielsatz": "Aus dem Kraken-Ei schlüpft bald ein winziger und neugieriger Krake.", "artikel": "das", "wortart": "Substantiv", "plural": "Kraken-Eier", "emoji": "🐙", "strategie": ["Zerlegen: Kraken + Ei", "Merkwort: Kraken-Ei schreibt man mit Bindestrich"], "tags": ["Tiere"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Kristallschädel": {"id": 1795460511646, "stammdaten": {"wort": "Kristallschädel", "beispielsatz": "In der Höhle funkelt ein Kristallschädel bunt im Licht der Lampe.", "artikel": "der", "wortart": "Substantiv", "plural": "Kristallschädel", "emoji": "💎", "strategie": ["Zerlegen: Kristall + Schädel", "Merkwort: Schädel schreibt man mit ä"], "tags": [], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Walskelett": {"id": 1795460511647, "stammdaten": {"wort": "Walskelett", "beispielsatz": "Im Museum hängt ein riesiges Walskelett hoch oben an der Decke.", "artikel": "das", "wortart": "Substantiv", "plural": "Walskelette", "emoji": "🐋", "strategie": ["Zerlegen: Wal + Skelett", "Verlängern: die Skelette"], "tags": ["Tiere"], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "U-Boot": {"id": 1795460511628, "stammdaten": {"wort": "U-Boot", "beispielsatz": "Momo taucht mit dem U-Boot zu den bunten Fischen hinab.", "artikel": "das", "wortart": "Substantiv", "plural": "U-Boote", "emoji": "🤿", "strategie": ["Zerlegen: U + Boot", "Merkwort: U-Boot schreibt man mit Bindestrich und oo"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Papagei": {"id": 1795460511627, "stammdaten": {"wort": "der Papagei", "beispielsatz": "Momo staunt, denn auf seiner Schulter landet ein bunter Papagei.", "artikel": "der", "wortart": "Substantiv", "plural": "Papageien", "emoji": "🦜", "strategie": ["Schwingen: Pa-pa-gei"], "tags": ["Tiere"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}}
   }
 };
@@ -3018,12 +3197,44 @@ const GegenstandModule = (() => {
     !besitz.has(r.ergebnis) && r.zutaten.length > namen.length && namen.every(n => r.zutaten.includes(n)));
   // Wie oft wird ein Gegenstand noch als Zutat gebraucht (Rezepte, deren Ergebnis fehlt)?
   const nochGebraucht = (name, besitz) => D.rezepte.filter(r => !besitz.has(r.ergebnis) && r.zutaten.includes(name)).length;
-  // F-33: oft gebrauchte oben, nicht mehr benötigte wandern nach unten; sonst Board-Reihenfolge
-  function sortiert(liste) {
+  // Album-Gruppen der Sammlung (V-42). Was in keiner Gruppe steht, erscheint unter „Baustoffe und Material“.
+  const ALBUM = [
+    ['👕 Kleidung und Ausrüstung', ['Piratenhemd', 'Stiefel', 'Enterhaken', 'Rettungsring']],
+    ['⛵ Boote und Schiffsteile', ['Boot', 'Paddel', 'Ruderboot', 'Küstensegler', 'Fregatte', 'Expeditionsschiff', 'U-Boot', 'Steuerrad', 'Segel', 'Sturmsegel', 'Mast',
+      'Schiffsglocke', 'Galionsfigur', 'Achterdeck', 'Kapitänskajüte', 'Panzerung']],
+    ['🧭 Navigation', ['Kompassgehäuse', 'Kompassnadel', 'Kompass', 'Goldkompass', 'Fernrohr', 'Sextant', 'Seekarte', 'Logbuch', 'Sanduhr']],
+    ['🔦 Werkzeug und Licht', ['Hammer', 'Säge', 'Hobel', 'Schaufel', 'Spitzhacke', 'Mörser', 'Kerze', 'Laterne', 'Sturmlaterne', 'Fackel', 'Lehmofen',
+      'Blasebalg', 'Doppelter Blasebalg', 'Schmelzofen', 'Hochofen']],
+    ['🍋 Vorräte', ['Honig', 'Hartkeks', 'Gewürzbeutel', 'Salz', 'Medizin', 'Zitrone', 'Kupferkessel', 'Fass']],
+    ['⚔️ Verteidigung', ['Kanone', 'Kanonenkugel', 'Pistole', 'Harpune', 'Admiralssäbel', 'Schwarzpulver', 'Zündschnur', 'Sprengladung']],
+    ['🐠 Tiere und Meer', ['Papagei', 'Muschel', 'Krabbe', 'Kleinkrake', 'Seestern', 'Koralle', 'Fisch', 'Goldfisch', 'Aquarium', 'Meerwasseraquarium']],
+    ['📜 Besonderes', ['Piratenkodex']]
+  ];
+  const ALBUM_REST = '🪵 Baustoffe und Material';
+  // Teilt die Gegenstände des Kindes auf (V-42, F-33); wird bei jeder Anzeige neu berechnet, Gegenstände wandern also von selbst.
+  // gebraucht: ❓-Gegenstände zuerst, dann alles, was noch für ein Rezept (auch Schiffe), einen späteren Rang oder ein
+  //            noch nicht offenes Gebiet nötig ist; am häufigsten Gebrauchtes oben.
+  // sammlung:  der Rest als Gruppen [{ titel, liste }]. rangNr = Index des aktuellen Rangs.
+  function aufteilen(liste, words, rangNr) {
     const besitz = new Set(liste.map(g => g.name));
     const reihe = new Map(D.namen.map((n, i) => [n, i]));
-    return liste.slice().sort((a, b) => nochGebraucht(b.name, besitz) - nochGebraucht(a.name, besitz)
-      || (reihe.get(a.name) ?? 999) - (reihe.get(b.name) ?? 999) || a.name.localeCompare(b.name, 'de'));
+    const nachBoard = (a, b) => (reihe.get(a.name) ?? 999) - (reihe.get(b.name) ?? 999) || a.name.localeCompare(b.name, 'de');
+    const fuerRang = new Set(RangModule.RAENGE.slice(rangNr + 1).flatMap(r => D.gegenstaendeJeRang?.[r.name] || []));
+    const fuerGebiet = new Set();
+    Object.keys(D.rangJeInsel || {}).forEach(insel => {
+      const noetig = [D.schiffJeInsel?.[insel], ...(D.ausruestungJeInsel?.[insel] || [])].filter(Boolean);
+      const offen = !ExpeditionModule.rangFehlt(insel, rangNr) && noetig.every(n => vorhanden(n, words));
+      if (!offen) noetig.forEach(n => fuerGebiet.add(n));
+    });
+    const bedarf = new Map(liste.map(g => [g.name, nochGebraucht(g.name, besitz) + fuerRang.has(g.name) + fuerGebiet.has(g.name)]));
+    const neu = new Set(liste.filter(g => !vorhanden(g.name, words)).map(g => g.name));
+    const gebraucht = liste.filter(g => neu.has(g.name) || bedarf.get(g.name) > 0)
+      .sort((a, b) => neu.has(b.name) - neu.has(a.name) || bedarf.get(b.name) - bedarf.get(a.name) || nachBoard(a, b));
+    const fertig = liste.filter(g => !gebraucht.includes(g)).sort(nachBoard);
+    const gruppeVon = name => ALBUM.find(([, namen]) => namen.includes(name))?.[0] || ALBUM_REST;
+    const sammlung = [...ALBUM.map(([titel]) => titel), ALBUM_REST]
+      .map(titel => ({ titel, liste: fertig.filter(g => gruppeVon(g.name) === titel) })).filter(g => g.liste.length);
+    return { gebraucht, sammlung };
   }
   // Alle Ergebnisse eines Rezepts: Hauptergebnis und weitere („auch“, z. B. Wachs und Honig aus der Wabe)
   const ergebnisse = r => [r.ergebnis, ...(r.auch || [])];
@@ -3038,7 +3249,7 @@ const GegenstandModule = (() => {
   const rezeptVon = name => D.rezepte.find(r => ergebnisse(r).includes(name)) || null;
   // Enthält die gespeicherte Liste noch alte Namen?
   const hatAlteNamen = liste => Array.isArray(liste) && liste.some(g => typeof g?.name === 'string' && UMBENANNT[g.name.trim()]);
-  return { rezeptVon, normalisiere, hatAlteNamen, istGegenstand, wortVon, boxVon, vorhanden, gesperrt, neuesWort, rezeptFuer, fehltNochEtwas, nochGebraucht, sortiert, bild, emoji, ergebnisse, baubar };
+  return { rezeptVon, normalisiere, hatAlteNamen, istGegenstand, wortVon, boxVon, vorhanden, gesperrt, neuesWort, rezeptFuer, fehltNochEtwas, nochGebraucht, aufteilen, bild, emoji, ergebnisse, baubar };
 })();
 
 // ============================================================================
@@ -3417,9 +3628,20 @@ const SchatzkarteModule = (() => {
   // Inseln wie im MuenzModule (THEMEN): Name + Symbol, feste Plätze auf der Karte
   const NAMEN = [
     ['Tiere','🦊'], ['Winter','❄️'], ['Fußball','⚽'], ['Wald','🌲'], ['Natur','🌼'], ['Essen&Trinken','🍎'],
-    ['Sport','🏃'], ['Sommer','☀️'], ['Frühling','🌷'], ['Herbst','🍂'], ['Urlaub','🏖️'], ['Eishockey','🏒'],
+    ['Sport','🏃'], ['Sommer','☀️'], ['Frühling','🌷'], ['Herbst','🍂'], ['Urlaub','🏖️'],
     ['Fremdwörter','💬'], ['Autos','🚗'], ['Technik','⚙️'], ['Weltall','🚀'], ['Halloween','🎃'], ['Wüste','🌵'],
-    ['Fasching','🎭'], ['Länder','🌍']
+    ['Länder','🌍'], ['Eishockey','🏒']
+  ];
+  // Gebiete (F-35) wie in dashboard/spielwelt-daten.js; ihre Plätze auf der Karte stehen in gebietsGrenzen()
+  const GEBIETE = [
+    { name: 'Küstengebiet', symbol: '🏖️' },
+    { name: 'Offenes Wasser', symbol: '🌊' },
+    { name: 'Skorbut-Gebiet', symbol: '🍋' },
+    { name: 'Wirbelsturm', symbol: '🌀' },
+    { name: 'Tiefsee', symbol: '🌑' },
+    { name: 'Krakengebiet', symbol: '🐙' },
+    { name: 'Piratengebiet', symbol: '☠️' },
+    { name: 'Niemandsland', symbol: '💀' }
   ];
   // Münzleiter wie im ExpeditionModule (Farben wie .muenze-*)
   const MATERIAL = [
@@ -3429,25 +3651,29 @@ const SchatzkarteModule = (() => {
     { name: 'Diamant', dunkel: '#0369a1', farbe: '#38bdf8', hell: '#e0f7ff' },
     { name: 'Atomic', dunkel: '#15803d',  farbe: '#22c55e', hell: '#d9ffb3' }
   ];
-  const HAFEN = [80, 640];
-  const REIHE_Y = [612, 440, 300, 170];
+  const HAFEN = [80, 688];
+  // Feste Plätze der 19 Inseln auf dem Brettspiel-Weg: Schlangenlinie, je Gebiet höchstens 3 Inseln
+  const INSEL_PLAETZE = [
+    [192, 672], [320, 644], [446, 672],   [588, 672], [722, 644], [856, 668],  // Küstengebiet, Offenes Wasser
+    [856, 476], [722, 500], [588, 496],   [398, 480], [204, 498],              // Skorbut-Gebiet, Wirbelsturm
+    [208, 322], [384, 300],   [606, 322], [810, 302],                          // Tiefsee, Krakengebiet
+    [790, 134], [602, 146],   [366, 130], [170, 146]                           // Piratengebiet, Niemandsland
+  ];
+  const REIHE_ABSTAND = 175;
   const schiffBild = anzahl => {
-    const name = anzahl >= 15 ? 'Expeditionsschiff'
-      : anzahl >= 13 ? 'Fregatte'
-      : anzahl >= 6 ? 'Küstensegler'
+    const name = anzahl >= 18 && GEGENSTAND_DATEN.bilder['U-Boot'] ? 'U-Boot' // erst, wenn es ein Bild gibt
+      : anzahl >= 14 ? 'Expeditionsschiff'
+      : anzahl >= 12 ? 'Fregatte'
+      : anzahl >= 4 ? 'Küstensegler'
       : 'Ruderboot';
     return `./images/items/${encodeURIComponent(GEGENSTAND_DATEN.bilder[name])}.webp`;
   };
-  const plaetze = (liste, extraReihen) => {
-    const versatz = zufall(42);
-    return liste.map(([name, emoji], i) => {
-      const reihe = Math.floor(i / 5), k = i % 5, spalte = reihe % 2 === 0 ? k : 4 - k;
-      const x = 200 + spalte * 148 + Math.round((versatz() - 0.5) * 44);
-      const basisY = REIHE_Y[reihe] ?? REIHE_Y[3] - (reihe - 3) * 140;
-      const y = basisY + extraReihen * 140 + Math.round((versatz() - 0.5) * 34);
-      return [name, emoji, x, y];
-    });
-  };
+  // Inseln über die 19 festen hinaus (eigene Etiketten) liegen in Fünferreihen oberhalb der Gebiete
+  const plaetze = (liste, extraReihen) => liste.map(([name, emoji], i) => {
+    const n = i - INSEL_PLAETZE.length, reihe = Math.floor(n / 5) + 1;
+    const [x, y] = INSEL_PLAETZE[i] || [200 + (n % 5) * 148, 135 - reihe * REIHE_ABSTAND];
+    return [name, emoji, x, y + extraReihen * REIHE_ABSTAND];
+  });
   function route(punkte) {
     let d = `M${punkte[0][0]},${punkte[0][1]}`;
     for (let i = 1; i < punkte.length; i++) {
@@ -3480,28 +3706,145 @@ const SchatzkarteModule = (() => {
     return d + 'Z';
   }
 
+  // Papier im Stil der alten Seekarte (Vorlage: Bilder/items-webp/Seekarte.webp), alles in Tusche-Braun:
+  // defs + grund (unter den Gebieten) und netz (Gitter, Kurslinien, Windrose, Skalenrahmen über den Gebieten)
+  function seekartenPapier(hoehe) {
+    const T = '#5a3d1c', L = 22, B = 916, H = hoehe - 44, sx = B / 8, sy = H / 8, rx = 892, ry = 72;
+    const flecken = [[0, 0, 190, 130], [960, 30, 130, 170], [0, hoehe, 240, 120], [960, hoehe, 210, 150], [0, hoehe * .45, 70, 190], [960, hoehe * .6, 60, 170], [560, hoehe, 230, 46], [420, 0, 260, 40]];
+    const defs = `
+      <radialGradient id="seekarte-papier" cx="50%" cy="48%" r="78%">
+        <stop offset="0" stop-color="#f8eed6"/><stop offset=".65" stop-color="#eedcb6"/><stop offset="1" stop-color="#cfa970"/>
+      </radialGradient>
+      <radialGradient id="seekarte-fleck"><stop offset="0" stop-color="#8a5a26" stop-opacity=".5"/><stop offset=".6" stop-color="#a87840" stop-opacity=".2"/><stop offset="1" stop-color="#a87840" stop-opacity="0"/></radialGradient>
+      <radialGradient id="seekarte-land" cx="42%" cy="36%" r="75%"><stop offset="0" stop-color="#f3e2b8"/><stop offset="1" stop-color="#cfad6e"/></radialGradient>
+      <pattern id="seekarte-wellen" width="212" height="146" patternUnits="userSpaceOnUse">
+        <path d="M30 40 q6 -4 12 0 t12 0 t12 0 M38 46 q6 -4 12 0 t12 0 M136 112 q6 -4 12 0 t12 0 t12 0 M144 118 q6 -4 12 0 t12 0" fill="none" stroke="${T}" stroke-width="1" stroke-linecap="round" opacity=".4"/>
+      </pattern>
+      <clipPath id="seekarte-feld"><rect x="${L}" y="${L}" width="${B}" height="${H}"/></clipPath>`;
+    const grund = `<rect width="960" height="${hoehe}" fill="url(#seekarte-papier)"/>
+      ${flecken.map(([x, y, a, b]) => `<ellipse cx="${x}" cy="${y}" rx="${a}" ry="${b}" fill="url(#seekarte-fleck)"/>`).join('')}
+      <rect x="${L}" y="${L}" width="${B}" height="${H}" fill="url(#seekarte-wellen)"/>`;
+    let gitter = '', zahlen = '', kurse = '', rose = '';
+    for (let i = 1; i < 8; i++) gitter += `M${L + i * sx},${L} V${L + H} M${L},${(L + i * sy).toFixed(1)} H${L + B} `;
+    for (let i = 0; i < 8; i++) {
+      zahlen += `<text x="${L + (i + .5) * sx}" y="11">${10 + i * 10}</text>
+        <text transform="translate(11 ${(L + (i + .5) * sy).toFixed(1)}) rotate(-90)">${50 - i * 5}</text>`;
+    }
+    for (let i = 0; i < 16; i++) {
+      const w = i * Math.PI / 8;
+      kurse += `M${rx},${ry} L${(rx + Math.cos(w) * 1500).toFixed(0)},${(ry + Math.sin(w) * 1500).toFixed(0)} `;
+    }
+    // Windrose: kurze Strahlen zuerst, die vier Hauptrichtungen obenauf; jeder Strahl halb hell, halb dunkel
+    for (const [start, schritt, lang, breit] of [[22.5, 45, 17, 3], [45, 90, 22, 4.5], [0, 90, 30, 5.5]]) {
+      for (let w = start; w < 360; w += schritt) rose += `<g transform="rotate(${w})"><path d="M0 ${-lang} L${breit} ${-breit} L0 0 Z" fill="${T}"/><path d="M0 ${-lang} L${-breit} ${-breit} L0 0 Z" fill="#f8eed6"/><path d="M0 ${-lang} L${breit} ${-breit} L0 0 L${-breit} ${-breit} Z" fill="none" stroke="${T}" stroke-width=".8"/></g>`;
+    }
+    const netz = `<g clip-path="url(#seekarte-feld)" fill="none" stroke="${T}"><path d="${gitter}" stroke-width=".8" opacity=".3"/><path d="${kurse}" stroke-width=".8" opacity=".2"/></g>
+      <rect x="18" y="18" width="924" height="${hoehe - 36}" fill="none" stroke="${T}" stroke-width="5" stroke-dasharray="${sx / 2} ${sx / 2}" opacity=".75"/>
+      <path d="M15 15 H945 V${hoehe - 15} H15 Z M21.5 21.5 H938.5 V${hoehe - 21.5} H21.5 Z" fill="none" stroke="${T}" stroke-width="1.2"/>
+      <g font-family="Georgia, serif" font-size="10" text-anchor="middle" fill="${T}" opacity=".8">${zahlen}</g>
+      <g transform="translate(${rx} ${ry})"><circle r="25" fill="#f3e4c0" stroke="${T}" stroke-width="1.2"/><circle r="21" fill="none" stroke="${T}" stroke-width=".7"/>${rose}<circle r="3" fill="#f8eed6" stroke="${T}"/>
+        <g font-family="Georgia, serif" font-size="11" font-weight="700" text-anchor="middle" fill="${T}"><text y="-33">N</text><text y="42">S</text><text x="-37" y="4">W</text><text x="37" y="4">O</text></g></g>`;
+    return { defs, grund, netz };
+  }
+  // Küste in Tusche: zwei feine Wasserlinien um die Insel, wie auf alten Seekarten
+  const kueste = (x, y, r, seed) => [1.16, 1.32].map((f, i) => `<path d="${umriss(x, y, r, seed, f)}" fill="none" stroke="#5a3d1c" stroke-width="1" opacity="${[.5, .28][i]}"/>`).join('');
+  // Tuschezeichnung je Gebiet (statt Farbflächen): Platz auf der Karte + Zeichnung um den Nullpunkt
+  function gebietsBilder(versatzY) {
+    const T = '#5a3d1c', P = '#f3e6c6';
+    const wasser = y => `<path d="M-40 ${y} q5 -3 10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0 t10 0" stroke-width="1"/>`;
+    const arm = (d, b = 5) => `<path d="${d}" stroke-width="${b}"/><path d="${d}" stroke="${P}" stroke-width="${b - 2.6}"/>`;
+    const punkt = (x, y, r = 1.2) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${T}" stroke="none"/>`;
+    const bilder = [
+      // Küstengebiet: Leuchtturm und Palme am Strand
+      [424, 601, 1, `<path d="M-42 26 Q-20 13 0 16 Q22 12 42 26" fill="${P}"/>
+        <path d="M6 17 L10 -14 H20 L24 17 Z" fill="${P}"/><path d="M9 -5 H21 L22 4 H8 Z" fill="${T}" stroke="none" opacity=".7"/>
+        <path d="M8 -14 H22 M11 -14 V-23 H19 V-14 M9 -23 L15 -30 L21 -23 Z M15 -22 V-15 M26 -20 L36 -24 M26 -17 H38 M4 -21 L-3 -26"/>
+        <path d="M-20 18 C-18 5 -20 -3 -15 -11 M-17 18 C-15 5 -17 -3 -13 -11"/><path d="M-14 -11 C-22 -20 -31 -16 -34 -7 C-28 -12 -21 -13 -14 -11 C-21 -11 -27 -6 -27 2 C-23 -5 -19 -8 -14 -11 C-12 -20 -4 -20 -1 -12 C-6 -15 -10 -14 -14 -11 C-8 -11 -4 -6 -4 1 C-7 -5 -10 -8 -14 -11 C-16 -21 -23 -25 -29 -22 C-22 -20 -18 -17 -14 -11" fill="${P}" stroke-width="1.2"/>${wasser(30)}`],
+      // Offenes Wasser: Wal mit Fontäne
+      [772, 594, .95, `<path d="M-36 8 C-36 -12 -14 -18 4 -11 C16 -6 24 2 31 -4 C29 -11 24 -13 21 -19 C29 -20 34 -16 36 -11 C39 -16 45 -18 50 -16 C48 -9 42 -5 38 -3 C36 10 20 18 2 18 C-18 18 -34 18 -36 8 Z" fill="${P}"/>
+        <path d="M-36 6 C-29 10 -22 9 -17 4"/>${punkt(-20, -2, 1.6)}<path d="M-30 14 C-20 11 -10 12 -2 17 M-22 16 C-14 14 -8 15 -5 17 M-8 6 C-6 12 0 13 4 10 C2 6 -3 4 -8 6" stroke-width="1"/>
+        <path d="M-13 -16 C-13 -25 -20 -30 -26 -26 M-13 -16 C-13 -26 -6 -31 0 -27 M-13 -20 V-29"/>${wasser(22)}`],
+      // Skorbut-Gebiet: Zitrone mit Scheibe
+      [750, 424, .95, `<path d="M-31 3 C-28 -14 -8 -20 5 -9 C9 -9 12 -7 13 -3 C11 0 9 1 8 4 C2 19 -20 20 -28 9 Z" fill="${P}"/><path d="M-30 4 C-40 0 -44 -10 -41 -18 C-32 -15 -27 -6 -30 4 M-30 4 C-34 -3 -37 -9 -41 -18" fill="${P}" stroke-width="1.2"/>
+        ${[[-18, -5], [-10, -9], [-2, -6], [-14, 3], [-6, 1], [-20, 6]].map(([x, y]) => punkt(x, y, .9)).join('')}<path d="M-24 11 C-16 16 -6 15 0 10" stroke-width="1"/>
+        <circle cx="25" cy="9" r="16" fill="${P}"/><circle cx="25" cy="9" r="12.5" stroke-width="1"/><path d="${[0, 45, 90, 135].map(w => { const c = Math.cos(w * Math.PI / 180) * 12.5, d = Math.sin(w * Math.PI / 180) * 12.5; return `M${(25 - c).toFixed(1)} ${(9 - d).toFixed(1)} L${(25 + c).toFixed(1)} ${(9 + d).toFixed(1)}`; }).join(' ')}" stroke-width="1"/>`],
+      // Wirbelsturm: Windhose über dem Meer
+      [303, 448, 1.05, `<path d="M-35 -31 C-25 -14 -12 -2 -9 12 C-8 18 -6 22 -3 25 H5 C6 18 8 10 13 2 C20 -8 30 -16 35 -31 Z" fill="${P}" stroke="none"/>
+        <ellipse cx="0" cy="-31" rx="35" ry="7" fill="${P}"/><ellipse cx="2" cy="-31" rx="22" ry="3.5" stroke-width="1"/><path d="M-35 -31 C-32 -20 24 -14 29 -22 M-27 -20 C-24 -9 20 -5 22 -12 M-18 -9 C-16 0 13 3 15 -3 M-11 2 C-10 9 9 11 10 5 M-8 12 C-7 17 6 18 7 13 M-5 20 C-4 24 5 24 6 20"/>
+        <path d="M-35 -31 C-33 -25 -30 -22 -27 -20 M-22 -13 L-18 -9 M35 -31 C34 -27 32 -24 29 -22 M25 -17 L22 -12 M18 -7 L15 -3 M-13 -3 L-11 2 M12 1 L10 5"/><path d="M-12 27 C-20 25 -22 17 -17 14 M13 27 C21 25 23 17 18 14 M-22 28 C-28 27 -29 22 -27 20 M23 28 C29 27 30 22 28 20" stroke-width="1.2"/>${wasser(31)}`],
+      // Tiefsee: Seeschlange
+      [258, 256, 1, `<path d="M-34 8 C-35 -8 -32 -18 -22 -18 C-14 -18 -10 -12 -15 -10 L-24 -9 C-27 -6 -26 2 -25 8 M-12 8 C-10 -10 6 -10 8 8 M-6 8 C-4 -3 1 -3 2 8 M17 8 C18 -5 28 -5 30 8 M22 8 C23 2 25 2 25 8 M37 8 C38 0 40 -6 46 -10 M46 -10 l-7 -1 M46 -10 l1 -7"/>${punkt(-21, -14, 1)}${wasser(12)}`],
+      // Krakengebiet: Krake
+      [706, 270, 1.05, `${arm('M-10 0 C-18 14 -35 12 -37 -2 C-38 -11 -27 -13 -27 -5')}${arm('M10 0 C18 14 35 12 37 -2 C38 -11 27 -13 27 -5')}${arm('M-7 4 C-10 20 -24 23 -33 17')}${arm('M7 4 C10 20 24 23 33 17')}${arm('M-3 5 C-3 17 -7 24 -15 26')}${arm('M3 5 C3 17 7 24 15 26')}
+        <path d="M-12 5 C-14 -2 -20 -10 -18 -20 C-16 -31 -8 -36 0 -36 C8 -36 16 -31 18 -20 C20 -10 14 -2 12 5 C6 9 -6 9 -12 5 Z" fill="${P}"/><ellipse cx="-6" cy="-5" rx="3.4" ry="4" fill="${P}"/><ellipse cx="6" cy="-5" rx="3.4" ry="4" fill="${P}"/>${punkt(-5.5, -4, 1.7)}${punkt(5.5, -4, 1.7)}
+        <path d="M-4 3 Q0 5 4 3 M-11 -20 C-10 -26 -6 -30 -2 -31" stroke-width="1"/>${punkt(7, -24)}${punkt(11, -18)}${punkt(4, -18, .9)}`],
+      // Piratengebiet: Piratenschiff mit Totenkopf-Segel
+      [698, 84, 1, `<path d="M-10 9 V-41 M13 8 V-30 M34 2 L45 -6 M13 -26 L40 -2" stroke-width="1.3"/><path d="M-10 -41 Q-16 -44 -21 -40 Q-26 -37 -31 -40 V-31 Q-26 -28 -21 -31 Q-16 -35 -10 -32 Z" fill="${T}"/>
+        <path d="M-25 -26 Q-10 -21 4 -26 Q8 -12 3 0 Q-10 6 -24 0 Q-19 -12 -25 -26 Z" fill="${P}"/><path d="M7 -22 Q15 -19 25 -22 Q29 -10 24 0 Q15 4 7 0 Q11 -10 7 -22 Z" fill="${P}"/>
+        <path d="M-16 -4 L-4 -10 M-16 -10 L-4 -4"/><path d="M-15 -14 C-15 -21 -5 -21 -5 -14 C-5 -12 -7 -11 -7 -9 H-13 C-13 -11 -15 -12 -15 -14 Z" fill="${P}" stroke-width="1.2"/>${punkt(-12, -14)}${punkt(-8, -14)}
+        <path d="M-34 4 L-27 24 H24 C30 18 34 10 36 2 L22 5 L20 10 H-20 L-22 4 Z" fill="${P}"/><path d="M-29 15 H30" stroke-width="1"/>${[-18, -8, 2, 12].map(x => `<rect x="${x}" y="17.5" width="4" height="3.4" fill="${T}" stroke="none"/>`).join('')}${wasser(27)}`],
+      // Niemandsland: Totenkopf mit gekreuzten Knochen
+      [268, 88, 1.05, `${arm('M-30 2 L30 24', 6)}${arm('M30 2 L-30 24', 6)}${[[-31, 1], [31, 1], [-31, 25], [31, 25]].map(([x, y]) => `<circle cx="${x}" cy="${y - 2.6}" r="3.2" fill="${P}"/><circle cx="${x + Math.sign(x) * 1.5}" cy="${y + 2.6}" r="3.2" fill="${P}"/>`).join('')}
+        <path d="M-19 -8 C-21 -34 21 -34 19 -8 C19 -1 14 2 11 4 V14 C5 17 -5 17 -11 14 V4 C-14 2 -19 -1 -19 -8 Z" fill="${P}"/><ellipse cx="-8" cy="-8" rx="5" ry="5.6" fill="${T}"/><ellipse cx="8" cy="-8" rx="5" ry="5.6" fill="${T}"/>
+        <path d="M0 -2 L-2.8 4 H2.8 Z" fill="${T}"/><path d="M-6 8.5 V15 M-2 8.5 V16 M2 8.5 V16 M6 8.5 V15 M-9 8.5 H9 M8 -27 L5 -22 L9 -19" stroke-width="1"/>`]
+    ];
+    return bilder.map(([x, y, groesse, bild]) => `<g transform="translate(${x} ${y + versatzY}) scale(${groesse})" fill="none" stroke="${T}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" opacity=".7">${bild}</g>`).join('');
+  }
+
+  // Teilt das ganze Meer lückenlos in die acht Gebiete: vier Reihen mit je zwei Gebieten.
+  // Nachbarn teilen sich dieselbe gewellte Grenzlinie. Ergebnis: grenzen (Pfade) und namen:
+  // Platz für den Gebietsnamen oben links. Passt zu INSEL_PLAETZE; Änderungen in App und dashboard/schatzkarte.html.
+  function gebietsGrenzen(hoehe, versatzY, oben) {
+    const L = 22, R = 938;
+    const reihen = [ // von unten nach oben; x = Grenze zwischen links und rechts, y = Oberkante der Reihe
+      { x: 515, y: 565 + versatzY, links: 'Küstengebiet', rechts: 'Offenes Wasser' },
+      { x: 505, y: 390 + versatzY, links: 'Wirbelsturm', rechts: 'Skorbut-Gebiet' },
+      { x: 480, y: 215 + versatzY, links: 'Tiefsee', rechts: 'Krakengebiet' },
+      { x: 480, y: oben, links: 'Niemandsland', rechts: 'Piratengebiet' }
+    ];
+    const rnd = zufall(7), grenzen = [], namen = {};
+    const text = pkt => pkt.map(q => q.map(z => z.toFixed(1)).join(',')).join(' L');
+    const welle = (ax, ay, bx, by) => {
+      const n = Math.max(1, Math.round(Math.hypot(bx - ax, by - ay) / 22)), pkt = [];
+      for (let i = 0; i <= n; i++) {
+        const w = i === 0 || i === n ? 0 : (i % 2 ? 1 : -1) * (2 + rnd() * 3);
+        pkt.push([ax + (bx - ax) * i / n + (ax === bx ? w : 0), ay + (by - ay) * i / n + (ax === bx ? 0 : w)]);
+      }
+      return pkt;
+    };
+    let untenY = hoehe - 22;
+    reihen.forEach((reihe, i) => {
+      // Oberkante läuft durch die Ecken dieser und der nächsten Reihe, damit alle Grenzen genau anschließen
+      const ecken = [...new Set([L, reihe.x, reihen[i + 1]?.x ?? reihe.x, R])].sort((a, b) => a - b);
+      const kante = reihe.y <= L ? ecken.map(x => [x, reihe.y]) : ecken.slice(1).flatMap((x, k) => welle(ecken[k], reihe.y, x, reihe.y));
+      const mitte = welle(reihe.x, reihe.y, reihe.x, untenY);
+      namen[reihe.links] = { x: L + 16, y: reihe.y + 28 };
+      namen[reihe.rechts] = { x: reihe.x + 16, y: reihe.y + 28 };
+      grenzen.push(`M${text(mitte)}`);
+      if (reihe.y > L) grenzen.push(`M${text(kante)}`);
+      untenY = reihe.y;
+    });
+    return { grenzen, namen };
+  }
+
   // stand: entdeckte Inseln in der Reihenfolge der Entdeckung, [{ insel, stufe }] (stufe 0 = noch keine Münze, 1–5 = höchste Münze)
   // neu: Name der gerade gekauften Insel, über ihr verzieht sich der Nebel
   function svg(stand, neu = null) {
     const bekannt = new Set(NAMEN.map(([name]) => name));
     const inselListe = [...NAMEN, ...stand.filter(e => !bekannt.has(e.insel)).map(e => [e.insel, '🏝️'])];
-    const extraReihen = Math.max(0, Math.ceil(inselListe.length / 5) - REIHE_Y.length);
-    const hoehe = 760 + extraReihen * 140;
-    const hafen = [HAFEN[0], HAFEN[1] + extraReihen * 140];
+    const extraReihen = Math.max(0, Math.ceil((inselListe.length - INSEL_PLAETZE.length) / 5));
+    const hoehe = 780 + extraReihen * REIHE_ABSTAND;
+    const hafen = [HAFEN[0], HAFEN[1] + extraReihen * REIHE_ABSTAND];
     const inseln = plaetze(inselListe, extraReihen);
     const entdeckt = stand.map(e => inseln.find(([name]) => name === e.insel));
     const namen = new Set(stand.map(e => e.insel));
     const nebel = inseln.filter(([name]) => !namen.has(name));
     const bewegt = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const anleger = [hafen, ...inseln.map(([, , x, y]) => [x, y + 30])];
+    const papier = seekartenPapier(hoehe);
     let s = `
     <defs>
-      <radialGradient id="karte-pergament" cx="50%" cy="45%" r="75%">
-        <stop offset="0" stop-color="#fbf1d8"/><stop offset=".7" stop-color="#f0dcae"/><stop offset="1" stop-color="#c9a466"/>
-      </radialGradient>
-      <radialGradient id="karte-meer" cx="50%" cy="50%" r="70%">
-        <stop offset="0" stop-color="#bfe3e8" stop-opacity=".75"/><stop offset="1" stop-color="#8cc5cf" stop-opacity=".55"/>
-      </radialGradient>
+      ${papier.defs}
       <filter id="karte-nebel" x="-40%" y="-40%" width="180%" height="180%">
         <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="4" result="t"/>
         <feDisplacementMap in="SourceGraphic" in2="t" scale="26"/>
@@ -3514,21 +3857,17 @@ const SchatzkarteModule = (() => {
         <stop offset=".35" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".75"/><stop offset=".65" stop-color="#fff" stop-opacity="0"/>
         ${bewegt ? '<animateTransform attributeName="gradientTransform" type="translate" values="-1 -1; 1 1" dur="3.2s" repeatCount="indefinite"/>' : ''}
       </linearGradient>
-      <pattern id="karte-wellen" width="60" height="26" patternUnits="userSpaceOnUse">
-        <path d="M4 14 q8 -7 16 0 t16 0" fill="none" stroke="#6aa9b5" stroke-width="1.4" stroke-linecap="round" opacity=".45"/>
-      </pattern>
     </defs>
-    <rect width="960" height="${hoehe}" fill="url(#karte-pergament)"/>
-    <rect x="22" y="22" width="916" height="${hoehe - 44}" rx="14" fill="url(#karte-meer)"/>
-    <rect x="22" y="22" width="916" height="${hoehe - 44}" rx="14" fill="url(#karte-wellen)"/>
-    <rect x="14" y="14" width="932" height="${hoehe - 28}" rx="18" fill="none" stroke="#8a6232" stroke-width="3" stroke-dasharray="2 6" opacity=".6"/>
+    ${papier.grund}
   `;
 
-    // Kompassrose oben rechts
-    s += `<g transform="translate(890 70)" opacity=".75">
-      <circle r="26" fill="#f8ecd0" stroke="#8a6232" stroke-width="2"/>
-      <path d="M0 -24 L5 0 L0 24 L-5 0 Z" fill="#8a3b1e"/><path d="M-24 0 L0 -5 L24 0 L0 5 Z" fill="#8a6232"/>
-      <text y="-30" text-anchor="middle" font-size="13" font-weight="800" fill="#5b3a16">N</text></g>`;
+    // Gebiete: Grenzen und Tuschezeichnungen; das ganze Meer ist aufgeteilt, jede Insel liegt in ihrem Gebiet (unter dem Nebel)
+    const versatzY = extraReihen * REIHE_ABSTAND;
+    const { grenzen, namen: gebietsNamen } = gebietsGrenzen(hoehe, versatzY, extraReihen ? 40 + versatzY : 22);
+    s += `<g clip-path="url(#seekarte-feld)">
+      <path d="${grenzen.join(' ')}" fill="none" stroke="#f8eed6" stroke-width="5" stroke-linejoin="round" opacity=".5"/>
+      <path d="${grenzen.join(' ')}" fill="none" stroke="#5a3d1c" stroke-width="1.8" stroke-dasharray="12 5 2 5" stroke-linejoin="round"/></g>`;
+    s += papier.netz + gebietsBilder(versatzY);
 
     // Gepunkteter Spielbrett-Weg bleibt auch im Nebel sichtbar.
     const ganzeRoute = route(anleger);
@@ -3539,15 +3878,15 @@ const SchatzkarteModule = (() => {
     const rn = zufall(99);
     let wolken = '';
     for (const [, , x, y] of nebel) {
-      for (let i = 0; i < 3; i++) wolken += `<ellipse cx="${x + (rn() - .5) * 100}" cy="${y + (rn() - .5) * 60}" rx="${45 + rn() * 35}" ry="${22 + rn() * 16}" fill="#f4f6f8" opacity="${.35 + rn() * .25}"/>`;
+      for (let i = 0; i < 3; i++) wolken += `<ellipse cx="${x + (rn() - .5) * 100}" cy="${y + (rn() - .5) * 60}" rx="${45 + rn() * 35}" ry="${22 + rn() * 16}" fill="#fdf6e3" opacity="${.35 + rn() * .25}"/>`;
     }
     s += `<g filter="url(#karte-nebel)">${wolken}</g>`;
     // Nebel-Inseln: grauer, verschwommener Umriss mit „?“, kein Name
     for (const [name, , x, y] of nebel) {
       const nr = inseln.findIndex(([insel]) => insel === name) + 1;
-      s += `<path d="${umriss(x, y, 38, seedVon(name))}" fill="#a7b1ba" opacity=".7" filter="url(#karte-weich)"/>
-        <text x="${x}" y="${y + 10}" text-anchor="middle" font-size="28" font-weight="800" fill="#ffffff" opacity=".85">?</text>
-        ${nummer(x, y, nr, '#94a3b8')}`;
+      s += `<path d="${umriss(x, y, 38, seedVon(name))}" fill="#d3bc88" stroke="#5a3d1c" stroke-width="1.3" stroke-dasharray="4 4" opacity=".75"/>
+        <text x="${x}" y="${y + 10}" text-anchor="middle" font-size="28" font-weight="800" font-family="Georgia, serif" fill="#5a3d1c" opacity=".7">?</text>
+        ${nummer(x, y, nr, '#9a8154')}`;
     }
 
     // Entdeckte Strecke in der Reihenfolge des persönlichen Lernstands.
@@ -3565,13 +3904,13 @@ const SchatzkarteModule = (() => {
       const aussen = umriss(x, y, 42, seed), innen = umriss(x, y - 2, 42, seed, .72);
       // Schimmer rund um die Insel in der Münzfarbe (Atomic pulsiert)
       if (m) s += `<path d="${umriss(x, y, 42, seed, 1.15)}" fill="${m.farbe}" opacity=".45" filter="url(#karte-weich)">${stufe === 5 && bewegt ? '<animate attributeName="opacity" values=".25;.7;.25" dur="1.8s" repeatCount="indefinite"/>' : ''}</path>`;
-      s += `<path d="${umriss(x, y + 3, 44, seed)}" fill="#3f8f9e" opacity=".25"/>`;
+      s += kueste(x, y, 42, seed);
       s += m
-        ? `<path d="${aussen}" fill="url(#karte-mat${stufe})" stroke="${m.dunkel}" stroke-width="2"/>
+        ? `<path d="${aussen}" fill="url(#karte-mat${stufe})" stroke="#5a3d1c" stroke-width="1.8"/>
            <path d="${innen}" fill="${m.hell}" opacity=".35"/>
            <path d="${aussen}" fill="url(#karte-glanz)"/>`
-        : `<path d="${aussen}" fill="#e9cf8f" stroke="#b98f4a" stroke-width="2"/>
-           <path d="${innen}" fill="#7fb769"/>`;
+        : `<path d="${aussen}" fill="url(#seekarte-land)" stroke="#5a3d1c" stroke-width="1.8"/>
+           <path d="${innen}" fill="none" stroke="#5a3d1c" stroke-width=".9" stroke-dasharray="2 4" opacity=".55"/>`;
       s += `<text x="${x}" y="${y + 10}" text-anchor="middle" class="karte-insel-emoji">${emoji}</text>
         <text x="${x}" y="${y + 52}" text-anchor="middle" class="karte-insel-name">${esc(name.replace('&', ' & '))}</text>
         ${nummer(x, y, nr, '#a3361f')}`;
@@ -3579,29 +3918,170 @@ const SchatzkarteModule = (() => {
 
     // Hafen
     s += `<g transform="translate(${hafen[0]} ${hafen[1]})">
-      <path d="${umriss(0, 0, 34, 5)}" fill="#e9cf8f" stroke="#b98f4a" stroke-width="2"/>
+      <path d="${umriss(0, 0, 34, 5)}" fill="url(#seekarte-land)" stroke="#5a3d1c" stroke-width="1.8"/>
       <text y="11" text-anchor="middle" font-size="30">⚓</text>
       <text y="-30" text-anchor="middle" class="karte-insel-name">Hafen</text>
       <text y="46" text-anchor="middle" font-size="14" font-weight="800" fill="#7a2414">START</text></g>`;
 
     // Nebel über der gerade aufgedeckten Insel, verschwindet per CSS
     const frisch = entdeckt.find(([name]) => name === neu);
-    if (frisch) s += `<g class="karte-nebel-weg" data-x="${frisch[2]}"><ellipse cx="${frisch[2]}" cy="${frisch[3] + 8}" rx="82" ry="62" fill="#e8ecef"/>
-      <text x="${frisch[2]}" y="${frisch[3] + 20}" text-anchor="middle" font-size="40" font-weight="800" fill="#8a96a3">?</text></g>`;
+    if (frisch) s += `<g class="karte-nebel-weg" data-x="${frisch[2]}"><ellipse cx="${frisch[2]}" cy="${frisch[3] + 8}" rx="82" ry="62" fill="#f6ebd0"/>
+      <text x="${frisch[2]}" y="${frisch[3] + 20}" text-anchor="middle" font-size="40" font-weight="800" fill="#5a3d1c">?</text></g>`;
 
     // Schiff an der zuletzt entdeckten Insel (sonst im Hafen)
     const schiffOrt = entdeckt.length ? [entdeckt.at(-1)[2] + 58, entdeckt.at(-1)[3] - 22] : [hafen[0] + 48, hafen[1] - 8];
-    const schiffGroesse = stand.length > 5 ? 96 : 72;
+    const schiffGroesse = stand.length > 3 ? 96 : 72;
     s += `<g transform="translate(${schiffOrt[0]} ${schiffOrt[1]})">
-      <ellipse cx="0" cy="16" rx="22" ry="5" fill="#2f6f7b" opacity=".35"/>
+      <ellipse cx="0" cy="16" rx="22" ry="5" fill="#5a3d1c" opacity=".3"/>
       <image x="${-schiffGroesse / 2}" y="${18 - schiffGroesse}" width="${schiffGroesse}" height="${schiffGroesse}" preserveAspectRatio="xMidYMid meet" href="${schiffBild(stand.length)}"/>
     </g>`;
 
-    s += `<g transform="translate(40 ${hoehe - 25})">${MATERIAL.map((mat, k) => `<circle cx="${k * 92}" cy="0" r="7" fill="${mat.farbe}" stroke="#5b3a16" stroke-width="1.3"/><text x="${k * 92 + 12}" y="5" font-size="13" font-weight="700" fill="#5b3a16">${mat.name}</text>`).join('')}</g>`;
+    // Gebietsnamen oben links in jedem Gebiet, über Nebel und Schiff
+    for (const g of GEBIETE) {
+      const { x, y } = gebietsNamen[g.name];
+      s += `<text x="${x}" y="${y}" class="karte-gebiet-name">${g.symbol} ${g.name}</text>`;
+    }
+
+    s += `<g transform="translate(150 ${hoehe - 34})">${MATERIAL.map((mat, k) => `<circle cx="${k * 92}" cy="0" r="7" fill="${mat.farbe}" stroke="#5b3a16" stroke-width="1.3"/><text x="${k * 92 + 12}" y="5" font-size="13" font-weight="700" fill="#5b3a16">${mat.name}</text>`).join('')}</g>`;
     return `<svg viewBox="0 0 960 ${hoehe}" role="img" aria-label="Schatzkarte: ${entdeckt.length} von ${inseln.length} Inseln entdeckt">${s}</svg>`;
   }
 
   return { svg, namen: NAMEN.map(([name]) => name) };
+})();
+
+// Handy: kompakte Schreibansicht, solange die Bildschirmtastatur offen ist (Klasse „schreibt“,
+// Regeln im CSS unter 760 Pixel Breite). Reicht der Platz nicht, wird das Bild noch kleiner („schreibt-eng“).
+(() => {
+  const klein = window.matchMedia('(max-width: 760px)');
+  const sicht = window.visualViewport;
+  if (!sicht) return;
+  let endeTimer = null;
+  let breite = window.innerWidth;
+  let volleHoehe = window.innerHeight;
+
+  // Nur der Cursor im Feld reicht nicht: Die App setzt ihn bei jedem Wort selbst hinein.
+  // Manche Browser verkleinern mit der Tastatur das ganze Fenster, darum Vergleich mit der größten Höhe.
+  function tastaturOffen() {
+    if (window.innerWidth !== breite) {
+      breite = window.innerWidth;
+      volleHoehe = window.innerHeight;
+    }
+    volleHoehe = Math.max(volleHoehe, window.innerHeight);
+    return klein.matches && document.activeElement?.id === 'user-input'
+      && volleHoehe - sicht.height * sicht.scale > 120;
+  }
+
+  function pruefen() {
+    const klassen = document.body.classList;
+    clearTimeout(endeTimer);
+    if (!tastaturOffen()) {
+      // Kurz warten: Der Tipp auf „Prüfen“ soll nicht auf der wieder erscheinenden Leiste landen
+      endeTimer = setTimeout(() => klassen.remove('schreibt', 'schreibt-eng'), 400);
+      return;
+    }
+    const neu = !klassen.contains('schreibt');
+    klassen.add('schreibt');
+    klassen.remove('schreibt-eng');
+    const unten = document.getElementById('actionBarBefore').getBoundingClientRect().bottom + window.scrollY;
+    klassen.toggle('schreibt-eng', unten > sicht.height);
+    if (neu) window.scrollTo(0, 0);
+  }
+  sicht.addEventListener('resize', pruefen);
+  document.addEventListener('focusin', pruefen);
+  document.addEventListener('focusout', pruefen);
+})();
+
+// ---------------------------------------------------------------------------
+// SaisonModule: Saison-Skins (F-07, F-49), reine Deko. Jeder Skin hat einen festen Zeitraum und wird jedes
+// Jahr neu freigeschaltet: 4 verschiedene Themenwörter, im Zeitraum im ersten Versuch richtig geschrieben.
+// ---------------------------------------------------------------------------
+const SaisonModule = (() => {
+  const ZIEL = 4;
+  // Reihenfolge = Vorrang bei Überschneidung. von/bis als Monat * 100 + Tag, beide Tage eingeschlossen;
+  // von > bis heißt: über den Jahreswechsel. vorOstern: Tage vor Ostersonntag (bewegliches Fest).
+  // Themenwörter: alle Wörter mit dem Etikett `name` und zusätzlich die Wörter in `woerter` (ohne Artikel).
+  // fertig: false = Gestaltung (body.skin-<id>) fehlt noch; der Skin wird nirgends angeboten.
+  const SAISONS = [
+    { id: 'silvester', name: 'Silvester', skin: 'Silvester', emoji: '🎆', von: 1228, bis: 106, fertig: false,
+      woerter: ['Silvester', 'Uhr', 'Glück', 'glücklich', 'Jahr', 'Januar', 'Dezember'] },
+    { id: 'weihnachten', name: 'Weihnachten', skin: 'Weihnachts', emoji: '🎄', von: 1201, bis: 106, fertig: true,
+      woerter: ['Weihnachten', 'Weihnachtsbaum', 'Advent', 'Adventskalender', 'Engel', 'Geschenk', 'Kerze', 'Stern', 'Kranz'] },
+    { id: 'halloween', name: 'Halloween', skin: 'Halloween', emoji: '🎃', von: 1015, bis: 1102, fertig: false,
+      woerter: ['Hexe', 'Gespenst', 'Kürbisse', 'Spinne', 'Nacht', 'süß', 'Süßigkeit'] },
+    { id: 'fasching', name: 'Fasching', skin: 'Faschings', emoji: '🎭', vorOstern: [59, 46], fertig: false,
+      woerter: ['Hexe', 'Clown', 'verkleiden', 'lustig'] }
+  ];
+
+  // Ostersonntag (gregorianisch, Formel nach Meeus/Jones/Butcher)
+  function ostersonntag(jahr) {
+    const a = jahr % 19, b = Math.floor(jahr / 100), c = jahr % 100;
+    const h = (19 * a + b - Math.floor(b / 4) - Math.floor((8 * b + 13) / 25) + 15) % 30;
+    const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7;
+    const n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+    return new Date(jahr, Math.floor(n / 31) - 1, n % 31 + 1);
+  }
+  // Zeitraum, der im Jahr `jahr` beginnt
+  function zeitraum(s, jahr) {
+    if (s.vorOstern) {
+      const tagVorOstern = tage => { const t = ostersonntag(jahr); t.setDate(t.getDate() - tage); return t; };
+      return { von: tagVorOstern(s.vorOstern[0]), bis: tagVorOstern(s.vorOstern[1]) };
+    }
+    const tag = (j, mt) => new Date(j, Math.floor(mt / 100) - 1, mt % 100);
+    return { von: tag(jahr, s.von), bis: tag(s.von > s.bis ? jahr + 1 : jahr, s.bis) };
+  }
+  // Alle Saisons, die an diesem Tag laufen. schluessel enthält das Startjahr („weihnachten-2026“, auch noch im Januar 2027)
+  function laufende(datum = new Date(), alle = false) {
+    const heute = new Date(datum.getFullYear(), datum.getMonth(), datum.getDate());
+    return SAISONS.filter(s => alle || s.fertig).flatMap(s => [heute.getFullYear(), heute.getFullYear() - 1].flatMap(jahr => {
+      const z = zeitraum(s, jahr);
+      return heute >= z.von && heute <= z.bis
+        ? [{ ...s, schluessel: `${s.id}-${jahr}`, bisText: z.bis.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }) }] : [];
+    }));
+  }
+
+  // Spielstand im Profil: { 'weihnachten-2026': [Wort-IDs] }
+  function normalisiere(roh) {
+    const ergebnis = {};
+    if (roh && typeof roh === 'object') Object.entries(roh).forEach(([k, ids]) => {
+      if (Array.isArray(ids)) ergebnis[k] = [...new Set(ids.map(String))].slice(0, ZIEL);
+    });
+    return ergebnis;
+  }
+  const geschafft = (daten, saison) => daten[saison.schluessel] || [];
+  const frei = (daten, saison) => geschafft(daten, saison).length >= ZIEL;
+  function istThemenwort(saison, word) {
+    const wort = WortIdModule.ohneArtikel(word.stammdaten?.wort || '').toLocaleLowerCase('de');
+    return (word.stammdaten?.tags || []).includes(saison.name) || saison.woerter.some(w => w.toLocaleLowerCase('de') === wort);
+  }
+  // Themenwörter, die in dieser Saison noch nicht gezählt haben
+  const offen = (words, daten, saison) => words.filter(w => istThemenwort(saison, w) && !geschafft(daten, saison).includes(String(w.id)));
+  // Richtig geschriebenes Wort zählt in allen laufenden Saisons; gibt die gerade freigeschalteten zurück
+  function richtig(daten, word, datum) {
+    return laufende(datum).filter(saison => {
+      if (frei(daten, saison) || !istThemenwort(saison, word) || geschafft(daten, saison).includes(String(word.id))) return false;
+      daten[saison.schluessel] = [...geschafft(daten, saison), String(word.id)];
+      return frei(daten, saison);
+    });
+  }
+
+  function schneeflocken() {
+    const szene = document.getElementById('saison-szene');
+    if (szene.querySelector('i')) return;
+    for (let i = 0; i < 26; i++) {
+      const flocke = document.createElement('i');
+      const groesse = 3 + (i * 7) % 5, dauer = 9 + (i * 5) % 8;
+      flocke.style.cssText = `left:${(i * 37) % 100}%;width:${groesse}px;height:${groesse}px;animation-duration:${dauer}s;animation-delay:-${(i * 2.7) % dauer}s;--ruhe:${(i * 61) % 100}%`;
+      szene.append(flocke);
+    }
+  }
+
+  // Zeigt den Skin der Saison (null = keiner)
+  function anwenden(saison) {
+    SAISONS.forEach(s => document.body.classList.toggle('skin-' + s.id, s.id === saison?.id));
+    if (saison?.id === 'weihnachten') schneeflocken();
+  }
+
+  return { ZIEL, laufende, normalisiere, geschafft, frei, offen, richtig, anwenden };
 })();
 
 const UIController = (() => {
@@ -3612,6 +4092,7 @@ const UIController = (() => {
     answerInProgress: false,
     selectedBoxFilter: 'all',
     neuEntdeckt: [],             // seit der letzten Erfolgsmeldung nachgerückte Wörter (Wort-Objekte, für die Mini-Schatzkarte)
+    saisonId: null,              // Saison, deren Wörter geübt werden, wenn selectedBoxFilter === 'saison'
     expeditionInsel: null,       // Insel der Expedition, wenn selectedBoxFilter === 'expedition'
     lastExpeditionWordId: null,
     learningMode: 'paper',
@@ -3774,7 +4255,7 @@ const UIController = (() => {
     state.lastIntensiveWordId = null;
     state.neuEntdeckt = [];
     // Expeditionsmodus gehört zum Profil: bei jedem Profilwechsel und Import beenden
-    if (state.selectedBoxFilter === 'expedition') {
+    if (['expedition', 'saison'].includes(state.selectedBoxFilter)) {
       state.selectedBoxFilter = 'all';
       document.querySelectorAll('.btn-filter').forEach((btn, i) => btn.classList.toggle('active', i === 0));
     }
@@ -3791,6 +4272,8 @@ const UIController = (() => {
     if (gegenstandeVerteilen()) await StorageModule.save(state.words);
     if (papageiZufliegen()) await StorageModule.save(state.words);
     updateSoundControls(AudioModule.isEnabled());
+    renderSaisonSkin();
+    renderSatzVorlesen();
     updateProfileUI();
     updateStats();
   }
@@ -4234,7 +4717,7 @@ const UIController = (() => {
 
   async function showTab(tab, optionen = {}) {
     closeNavigationMenu();
-    if (tab === 'learn' && !optionen.expedition && state.selectedBoxFilter === 'expedition') {
+    if (tab === 'learn' && ((!optionen.expedition && state.selectedBoxFilter === 'expedition') || (!optionen.saison && state.selectedBoxFilter === 'saison'))) {
       state.selectedBoxFilter = 'all';
       state.expeditionInsel = null;
       document.querySelectorAll('.btn-filter').forEach((btn, i) => btn.classList.toggle('active', i === 0));
@@ -4264,7 +4747,7 @@ const UIController = (() => {
     if (tab === 'storage') renderStorageWordList();
     if (tab === 'treasure') renderTreasureList();
     if (tab === 'hafen') renderHafen();
-    if (tab === 'data') { updateDailyGoalUI(); renderPiratEinstellung(); renderRueckfall(); }
+    if (tab === 'data') { updateDailyGoalUI(); renderRueckfall(); }
     zeigePiratRolle(tab);
     zeigePapagei(tab);
     if (tab === 'learn') {
@@ -4302,6 +4785,95 @@ const UIController = (() => {
     const result = AudioModule.toggle();
     updateSoundControls(result.enabled);
     if (!result.saved) alert('Die Ton-Einstellung konnte nicht gespeichert werden.');
+  }
+
+  // Settings (Eltern, je Profil): Saison-Skin an/aus (F-07); fehlt der Wert, ist er an
+  const saisonSkinAn = () => StorageModule.getProfilDaten('einstellungen')?.saisonSkin !== false;
+  function renderSaisonSkin() {
+    const an = saisonSkinAn();
+    const daten = ladeSaison();
+    const laufende = SaisonModule.laufende();
+    const aktiv = laufende.find(s => SaisonModule.frei(daten, s)) || null;
+    SaisonModule.anwenden(an ? aktiv : null);
+    document.getElementById('saison-schalter').setAttribute('aria-checked', String(an));
+    document.getElementById('saison-hinweis').textContent = laufende.map(s => SaisonModule.frei(daten, s)
+      ? `${s.name}: freigeschaltet bis ${s.bisText}`
+      : `${s.name}: ${SaisonModule.geschafft(daten, s).length} von ${SaisonModule.ZIEL} Wörtern geschafft, möglich bis ${s.bisText}`).join(' · ') || 'Zurzeit ist keine Saison';
+  }
+
+  // Saison-Skin freischalten (F-49)
+  const ladeSaison = () => SaisonModule.normalisiere(StorageModule.getProfilDaten('saison'));
+  // Wörter, die heute noch gefragt werden können: zuerst fällige, dann noch nicht fällige, zuletzt die der Schatztruhe
+  function saisonKandidaten(saison) {
+    const gesperrt = gegenstandGesperrt();
+    const heute = DailyLearningModule.getLocalDate();
+    const rang = w => LeitnerModule.isDue(w) ? 0 : (w.userdaten?.box ?? 0) === 6 ? 2 : 1;
+    const offen = SaisonModule.offen(state.words, ladeSaison(), saison).filter(w => !gesperrt(w)
+      && !(w.userdaten?.letztePruefung && tagesSchluessel(new Date(w.userdaten.letztePruefung)) === heute));
+    const bester = Math.min(...offen.map(rang));
+    return offen.filter(w => rang(w) === bester);
+  }
+  const aktiveSaison = () => SaisonModule.laufende().find(s => s.id === state.saisonId) || null;
+  function saisonHtml() {
+    if (!saisonSkinAn()) return '';
+    const daten = ladeSaison();
+    const gesperrt = gegenstandGesperrt();
+    const karten = SaisonModule.laufende().map(s => {
+      const fertig = SaisonModule.geschafft(daten, s).length;
+      const bild = `<span class="saison-karte-bild" aria-hidden="true">${s.emoji}</span>`;
+      const karte = (tag, attribute, zeile) => `<${tag} class="expedition-karte muenze-gold" ${attribute} style="--fortschritt:${fertig / SaisonModule.ZIEL * 100}%">${bild}<span class="expedition-text"><span class="expedition-zeile1">${s.skin}-Skin</span><span class="expedition-stand">${zeile}</span></span></${tag}>`;
+      if (SaisonModule.frei(daten, s)) return karte('div', '', `Freigeschaltet bis ${s.bisText} ✓`);
+      // Zu wenige Themenwörter in der Wortliste: nicht anbieten, das Kind könnte es nicht schaffen
+      if (fertig + SaisonModule.offen(state.words, daten, s).filter(w => !gesperrt(w)).length < SaisonModule.ZIEL) return '';
+      const stand = `${fertig} von ${SaisonModule.ZIEL} Wörtern geschafft`;
+      return saisonKandidaten(s).length
+        ? karte('button', `type="button" onclick="UIController.saisonUeben('${s.id}')"`, `${stand} · Tippen zum Üben`)
+        : karte('div', '', `${stand} · weiter morgen`);
+    }).join('');
+    return karten && `<section class="hafen-bereich" aria-labelledby="hafen-saison-titel">
+      <h3 id="hafen-saison-titel">🎁 Schmück deinen Hafen</h3>
+      <p class="hafen-hinweis">Schreib ${SaisonModule.ZIEL} passende Wörter richtig, dann verwandelt sich die App.</p>
+      <div class="expeditionen-grid">${karten}</div>
+    </section>`;
+  }
+  async function saisonUeben(id) {
+    state.saisonId = id;
+    state.expeditionInsel = null;
+    state.selectedBoxFilter = 'saison';
+    document.querySelectorAll('.btn-filter').forEach(btn => btn.classList.remove('active'));
+    await showTab('learn', { saison: true });
+    nextWord();
+  }
+  // Zusatztext, falls der Skin zusammen mit einer Münze freigeschaltet wird
+  const saisonText = s => `Du hast ${SaisonModule.ZIEL} Wörter richtig geschrieben. Der ${s.skin}-Skin bleibt bis ${s.bisText}.`;
+  function showSaisonGewinn(saison) {
+    showDailyGoalCelebration('zwischenbilanz');
+    const bild = document.getElementById('celebration-muenze');
+    bild.innerHTML = `<span class="saison-gewinn" aria-hidden="true">${saison.emoji}</span>`;
+    bild.hidden = false;
+    document.getElementById('celebration-title').textContent = `${saison.skin}-Skin freigeschaltet!`;
+    document.getElementById('celebration-text').textContent = saisonText(saison);
+    document.getElementById('celebration-result').hidden = true;
+    document.getElementById('celebration-finish-btn').hidden = true;
+    document.getElementById('celebration-continue-btn').textContent = 'Weiter';
+  }
+  function toggleSaisonSkin() {
+    if (!StorageModule.setEinstellung('saisonSkin', !saisonSkinAn())) {
+      alert('Die Einstellung konnte nicht gespeichert werden.');
+    }
+    renderSaisonSkin();
+  }
+
+  // Settings (Eltern, je Profil): Beispielsatz bei jeder neuen Karte automatisch vorlesen; fehlt der Wert, ist es an
+  const satzVorlesenAn = () => StorageModule.getProfilDaten('einstellungen')?.satzVorlesen !== false;
+  function renderSatzVorlesen() {
+    document.getElementById('satz-vorlesen-schalter').setAttribute('aria-checked', String(satzVorlesenAn()));
+  }
+  function toggleSatzVorlesen() {
+    if (!StorageModule.setEinstellung('satzVorlesen', !satzVorlesenAn())) {
+      alert('Die Einstellung konnte nicht gespeichert werden.');
+    }
+    renderSatzVorlesen();
   }
 
   // Settings (Eltern, je Profil): Rückfall nach einem Fehler (BR-13); fehlt der Wert, gilt „zurück in Box 1“
@@ -4345,8 +4917,13 @@ const UIController = (() => {
     // Sonst dasselbe Wort im neuen Modus zeigen (noch nichts bewertet).
     // War die Lösung schon zu sehen, zählt das wie ein Tipp.
     const loesungGesehen = state.helpUsed || document.getElementById('word-target').style.display !== 'none';
+    // Ein falscher Versuch auf dieser Karte bleibt auch nach dem Moduswechsel ein Fehler.
+    const kartenFehler = state.kartenFehler;
     nextWord(false, true);
-    if (state.currentWordIndex !== -1) state.helpUsed = loesungGesehen;
+    if (state.currentWordIndex !== -1) {
+      state.helpUsed = loesungGesehen;
+      state.kartenFehler = kartenFehler;
+    }
   }
 
   function toggleBoxFilter(box, evt) {
@@ -4383,10 +4960,11 @@ const UIController = (() => {
   }
 
   // Beim ersten Anzeigen einer Karte: erst das Wort, danach den vollständigen Beispielsatz vorlesen
+  // (den Satz nur, wenn er in den Settings nicht ausgeschaltet ist)
   function speakCurrentWordWithSentence() {
     const current = state.words[state.currentWordIndex];
     if (state.currentWordIndex === -1 || !current) return;
-    speakWord(current.stammdaten.wort, current.stammdaten.beispielsatz);
+    speakWord(current.stammdaten.wort, satzVorlesenAn() ? current.stammdaten.beispielsatz : '');
   }
 
   function pickNextWordIndex() {
@@ -4399,6 +4977,11 @@ const UIController = (() => {
       const ohneLetztes = kandidaten.filter(w => w.id !== state.lastExpeditionWordId);
       const auswahl = ohneLetztes.length ? ohneLetztes : kandidaten;
       return state.words.indexOf(auswahl[Math.floor(Math.random() * auswahl.length)]);
+    }
+    if (state.selectedBoxFilter === 'saison') {
+      const saison = aktiveSaison();
+      const kandidaten = saison ? saisonKandidaten(saison) : [];
+      return kandidaten.length ? state.words.indexOf(kandidaten[Math.floor(Math.random() * kandidaten.length)]) : -1;
     }
     if (state.selectedBoxFilter !== 'intensiv') {
       return LeitnerModule.pickNextIndex(state.words, state.selectedBoxFilter);
@@ -4565,12 +5148,26 @@ const UIController = (() => {
     nextWord();
   }
 
-  // Bild im Lernteil: Gegenstände (Piratenspiel) mit ihrem Bild, sonst das Emoji
+  // Bild eines Lernworts: Gegenstände (Piratenspiel) haben ein eigenes Bild (src), alle anderen nur das Emoji
+  function wortBild(word) {
+    const wort = word?.stammdaten?.wort || '';
+    return {
+      emoji: word?.stammdaten?.emoji || EmojiModule.getForWord(wort),
+      src: GegenstandModule.istGegenstand(wort) ? GegenstandModule.bild(WortIdModule.ohneArtikel(wort)) : null
+    };
+  }
+  // Dasselbe als HTML für Listen (Hafen, Schatztruhe, Wörterspeicher); lädt das Bild nicht, erscheint das Emoji
+  function wortBildHtml(word) {
+    const { emoji, src } = wortBild(word);
+    return src
+      ? `<img src="${src}" alt="" loading="lazy" draggable="false" data-emoji="${escapeHtml(emoji)}" onerror="this.replaceWith(this.dataset.emoji)">`
+      : escapeHtml(emoji);
+  }
+
+  // Bild im Lernteil
   function zeigeWortBild(word) {
     const el = document.getElementById('word-emoji');
-    const wort = word?.stammdaten?.wort || '';
-    const emoji = word?.stammdaten?.emoji || EmojiModule.getForWord(wort);
-    const src = GegenstandModule.istGegenstand(wort) ? GegenstandModule.bild(WortIdModule.ohneArtikel(wort)) : null;
+    const { emoji, src } = wortBild(word);
     if (!src) { el.textContent = emoji; return; }
     const img = document.createElement('img');
     img.src = src;
@@ -4640,6 +5237,8 @@ const UIController = (() => {
     if (state.currentWordIndex === -1) {
       document.getElementById('box-info').innerText = state.selectedBoxFilter === 'expedition'
         ? 'Expedition: für heute geschafft!'
+        : state.selectedBoxFilter === 'saison'
+        ? 'Für heute geschafft, morgen geht es weiter!'
         : state.selectedBoxFilter === 'all'
         ? 'Alles gelernt (keine fällig)'
         : state.selectedBoxFilter === 'intensiv'
@@ -4674,7 +5273,7 @@ const UIController = (() => {
     state.kartenFehler = false;
     document.getElementById('primary-action-text').textContent = state.learningMode === 'paper' ? 'Lösung anzeigen' : 'Prüfen';
     const primaryActionIcon = document.getElementById('primary-action-icon');
-    primaryActionIcon.innerHTML = '<img class="action-image" src="./images/momo-ergebnis.webp" alt="">';
+    primaryActionIcon.innerHTML = '<span class="momo-bild momo-ergebnis"><img class="action-image" src="./images/momo-ergebnis.webp" alt=""></span>';
 
     targetEl.className = 'word-display';
     targetEl.style.display = 'none';
@@ -4959,11 +5558,11 @@ function revealWord() {
         const primaryButton = document.getElementById('dock-primary-btn');
         primaryButton.classList.remove('digital-next');
         primaryButton.classList.add('image-action');
-        document.getElementById('primary-action-icon').innerHTML = '<img class="action-image" src="./images/momo-ergebnis.webp" alt="">';
+        document.getElementById('primary-action-icon').innerHTML = '<span class="momo-bild momo-ergebnis"><img class="action-image" src="./images/momo-ergebnis.webp" alt=""></span>';
         document.getElementById('primary-action-text').textContent = 'Prüfen';
       };
 
-      document.getElementById('primary-action-icon').innerHTML = '<img class="action-image" src="./images/maus_weiter_512-1.webp" alt="">';
+      document.getElementById('primary-action-icon').innerHTML = '<span class="momo-bild maus_weiter_512-1"><img class="action-image" src="./images/maus_weiter_512-1.webp" alt=""></span>';
       document.getElementById('primary-action-text').textContent = 'Weiter';
       const weiterButton = document.getElementById('dock-primary-btn');
       weiterButton.classList.remove('image-action');
@@ -4974,7 +5573,7 @@ function revealWord() {
     }
 
     document.getElementById('speak-button').style.display = 'none';
-    document.getElementById('primary-action-icon').innerHTML = '<img class="action-image" src="./images/maus_weiter_512-1.webp" alt="">';
+    document.getElementById('primary-action-icon').innerHTML = '<span class="momo-bild maus_weiter_512-1"><img class="action-image" src="./images/maus_weiter_512-1.webp" alt=""></span>';
     document.getElementById('primary-action-text').textContent = 'Weiter';
     const primaryButton = document.getElementById('dock-primary-btn');
     primaryButton.classList.remove('image-action');
@@ -5034,16 +5633,34 @@ function revealWord() {
       }
       const inExpedition = state.selectedBoxFilter === 'expedition';
       const ausSpeicher = (answeredWord.userdaten?.box ?? 0) === 0;
-      LeitnerModule.evaluateAnswer(answeredWord, isCorrect, state.words, skipPromotion, inIntensiveFilter, hadError, rueckfallRegel());
+      // Saison-Wörter, die eigentlich noch nicht dran sind, bleiben in ihrer Box (richtig wie falsch)
+      const inSaison = state.selectedBoxFilter === 'saison';
+      const boxBleibt = inIntensiveFilter || (inSaison && !LeitnerModule.isDue(answeredWord));
+      LeitnerModule.evaluateAnswer(answeredWord, isCorrect, state.words, skipPromotion || boxBleibt, boxBleibt, hadError, rueckfallRegel());
       // Expedition: Wörterspeicher-Wort richtig → direkt Box 2 (F-06)
-      if (inExpedition && ausSpeicher && isCorrect && !state.helpUsed) answeredWord.userdaten.box = 2;
+      if ((inExpedition || inSaison) && ausSpeicher && !hadError && !state.helpUsed) answeredWord.userdaten.box = 2;
       if (inExpedition) state.lastExpeditionWordId = answeredWord.id;
-      // Richtig ohne Tipp zählt in allen laufenden Expeditionen; richtige Wörter kommen dort nie wieder
+      // Im ersten Versuch richtig und ohne Tipp zählt in allen laufenden Expeditionen; richtige Wörter kommen dort nie wieder
       let gewonnen = [];
-      if (isCorrect && !state.helpUsed && !inIntensiveFilter && !serverMode) {
+      if (!hadError && !state.helpUsed && !inIntensiveFilter && !serverMode) {
         const daten = ladeExpeditionen();
         gewonnen = ExpeditionModule.richtig(state.words, daten, answeredWord.id);
         if (!speichereExpeditionen(daten)) alert('Der Expeditions-Fortschritt konnte nicht gespeichert werden.');
+      }
+      // Saison-Skin (F-49): zählt auch beim normalen Üben, aber nicht im Intensiv-Training
+      let saisonNeu = null;
+      if (!hadError && !state.helpUsed && !inIntensiveFilter) {
+        const daten = ladeSaison();
+        saisonNeu = SaisonModule.richtig(daten, answeredWord)[0] || null;
+        if (!StorageModule.setProfilDaten({ saison: daten })) alert('Der Fortschritt für den Saison-Skin konnte nicht gespeichert werden.');
+        if (!saisonSkinAn()) saisonNeu = null; // von den Eltern ausgeschaltet: keine Meldung
+        if (saisonNeu) {
+          renderSaisonSkin();
+          if (inSaison) {
+            state.selectedBoxFilter = 'all';
+            document.querySelectorAll('.btn-filter').forEach((btn, i) => btn.classList.toggle('active', i === 0));
+          }
+        }
       }
       // T-020 (1): Ende der Lerneinheit – mit dem Tagesziel Box 1 auffüllen (erscheint in „Neu entdeckt“)
       if (dailyProgress.completedNow) box1Auffuellen();
@@ -5064,6 +5681,16 @@ function revealWord() {
         nextWord(false);
         AudioModule.playDailyGoalSuccess();
         showMuenzGewinn(ziel.insel, ziel.muenze);
+        if (saisonNeu) document.getElementById('celebration-text').textContent += ` ${saisonNeu.emoji} ${saisonText(saisonNeu)}`;
+        if (aufstieg) zeigeAufstiegZeile(aufstieg);
+        zeigeDublonenZeile(dublonenNeu);
+        return;
+      }
+      if (saisonNeu) {
+        updateStreakUI();
+        nextWord(false);
+        AudioModule.playDailyGoalSuccess();
+        showSaisonGewinn(saisonNeu);
         if (aufstieg) zeigeAufstiegZeile(aufstieg);
         zeigeDublonenZeile(dublonenNeu);
         return;
@@ -5138,8 +5765,8 @@ function revealWord() {
     state.awaitingRetryWrite = false;
     document.getElementById('actionBarAfter').innerHTML = `
       <div id="eval-area" class="eval-grid" style="display: none;">
-        <button class="action-button wrong image-action" onclick="answer(false)"><img class="action-image" src="./images/momo-fehler-1.webp" alt=""><span>Leider falsch</span></button>
-        <button class="action-button correct image-action" onclick="answer(true)"><img class="action-image" src="./images/momo-richtig.webp" alt=""><span>Richtig! Weiter</span></button>
+        <button class="action-button wrong image-action" onclick="answer(false)"><span class="momo-bild momo-fehler-1"><img class="action-image" src="./images/momo-fehler-1.webp" alt=""></span><span>Leider falsch</span></button>
+        <button class="action-button correct image-action" onclick="answer(true)"><span class="momo-bild momo-richtig"><img class="action-image" src="./images/momo-richtig.webp" alt=""></span><span>Richtig! Weiter</span></button>
       </div>
     `;
     nextWord(false);
@@ -5305,6 +5932,7 @@ function revealWord() {
       bonus: StorageModule.getProfilDaten('bonus') || [],
       dublonen: StorageModule.getProfilDaten('dublonen') || [],
       pirat: StorageModule.getProfilDaten('pirat') || null,
+      saison: ladeSaison(),
       gegenstaende: GegenstandModule.normalisiere(StorageModule.getProfilDaten('gegenstaende'))
     }, `Lernwoerter-Lernstand-${dateiName(profil?.name)}-${heuteText()}.json`);
   }
@@ -5328,7 +5956,7 @@ function revealWord() {
       const eintraege = woerter
         .filter(w => w.userdaten?.letzteAntwort && w.userdaten.letztePruefung &&
           tagesSchluessel(new Date(w.userdaten.letztePruefung)) === schluessel)
-        .map(w => `<li><span>${esc(w.stammdaten.emoji || '')} <strong>${esc(w.stammdaten.wort)}</strong></span>
+        .map(w => `<li><span>${escapeHtml(w.stammdaten.emoji || '')} <strong>${escapeHtml(w.stammdaten.wort)}</strong></span>
           <span>${w.userdaten.letzteAntwort === 'richtig' ? '✅ richtig' : '❌ falsch'}</span></li>`)
         .join('');
       const summe = beantwortet === 0
@@ -5339,6 +5967,29 @@ function revealWord() {
           <ul class="difficult-words-list">${eintraege}</ul>
           ${beantwortet > 0 && !eintraege ? '<p class="stats-tag-leer">Alle Wörter von diesem Tag wurden später neu gelernt.</p>' : ''}
         </div>`;
+    }).join('');
+  }
+
+  // Intensivwörter (Elternbereich): alle markierten Wörter des aktiven Profils mit Box, letzter Antwort und Fehlern
+  function renderIntensivUebersicht() {
+    const ohneArtikel = w => String(w.stammdaten?.wort || '').replace(/^(der|die|das|ein|eine)\s+/i, '');
+    const fehler = w => Number(w.userdaten?.fehlerZaehler) || 0;
+    const alphabetisch = (a, b) => ohneArtikel(a).localeCompare(ohneArtikel(b), 'de');
+    const nachFehlern = document.getElementById('intensiv-sortierung').value === 'fehler';
+    const woerter = state.words
+      .filter(w => w.userdaten?.intensiv === true)
+      .sort((a, b) => (nachFehlern ? fehler(b) - fehler(a) : 0) || alphabetisch(a, b));
+
+    document.getElementById('intensiv-anzahl').textContent = `(${woerter.length})`;
+    document.getElementById('intensiv-leer').hidden = woerter.length > 0;
+    document.getElementById('intensiv-liste').innerHTML = woerter.map(w => {
+      const letzte = { richtig: ' · zuletzt ✅ richtig', falsch: ' · zuletzt ❌ falsch' }[w.userdaten.letzteAntwort] || '';
+      const anzahl = fehler(w);
+      return `<li>
+          <span class="intensiv-wort">${escapeHtml(w.stammdaten.emoji || '')} <strong>${escapeHtml(w.stammdaten.wort)}</strong>
+           <small>${escapeHtml(LeitnerModule.getBoxLabel(w.userdaten.box ?? 0))}${letzte}</small></span>
+          <span class="word-error-count${anzahl === 0 ? ' ohne-fehler' : ''}">${anzahl}× falsch</span>
+        </li>`;
     }).join('');
   }
 
@@ -5365,6 +6016,7 @@ function revealWord() {
     const rate = totalBeantwortet > 0 ? Math.round((totalRichtig / totalBeantwortet) * 100) : 0;
     document.getElementById('stat-rate').textContent = rate + '%';
     renderTagesansicht(protokoll, state.words);
+    renderIntensivUebersicht();
 
     const wordStats = state.words
       .filter(w => (w.userdaten?.fehlerZaehler ?? 0) > 0)
@@ -5386,7 +6038,7 @@ function revealWord() {
       noDataEl.style.display = 'none';
       wordStats.forEach((item, idx) => {
         const li = document.createElement('li');
-        li.innerHTML = `<span>${idx + 1}. ${esc(item.emoji)} <strong>${esc(item.wort)}</strong></span>
+        li.innerHTML = `<span>${idx + 1}. ${escapeHtml(item.emoji)} <strong>${escapeHtml(item.wort)}</strong></span>
           <span class="word-error-count">${item.fehlerZaehler}× falsch</span>`;
         listEl.appendChild(li);
       });
@@ -5620,6 +6272,7 @@ function revealWord() {
       bonus: Array.isArray(daten.bonus) ? daten.bonus : [],
       dublonen: Array.isArray(daten.dublonen) ? daten.dublonen : [],
       pirat: daten.pirat && typeof daten.pirat === 'object' ? daten.pirat : null,
+      saison: SaisonModule.normalisiere(daten.saison),
       gegenstaende: GegenstandModule.normalisiere(daten.gegenstaende) };
     if (!serverMode) felder.lernstand = lernstand; // ruhende Einträge aus der Datei bleiben erhalten
     StorageModule.setProfilDaten(felder);
@@ -5768,10 +6421,9 @@ function revealWord() {
     ul.innerHTML = visibleWords.map(({ word, index }) => {
       const wordText = escapeHtml(word.stammdaten.wort)
         + (gesperrt(word) ? ' <span class="speicher-gegenstand" title="Gegenstand: rückt erst nach Box 1, wenn das Kind ihn findet, tauscht oder baut">🔒 Gegenstand</span>' : '');
-      const emoji = escapeHtml(word.stammdaten?.emoji || EmojiModule.getForWord(word.stammdaten.wort));
       return `
       <li class="word-list-entry">
-       <span class="word-list-emoji" aria-hidden="true">${emoji}</span>
+       <span class="word-list-emoji" aria-hidden="true">${wortBildHtml(word)}</span>
        <span class="storage-word-text">${wordText}</span>
        <div class="storage-order-actions">
         <button class="btn btn-secondary" id="storage-move-up-${index}" type="button" aria-label="${escapeHtml(`„${word.stammdaten.wort}“ nach oben verschieben`)}" title="Nach oben" onclick="UIController.moveStorageWord(${index}, -1)" ${index === 0 ? 'disabled' : ''}>↑</button>
@@ -5789,8 +6441,7 @@ function revealWord() {
   // ---------------------------------------------------------------------------
 
   function hafenWortHtml(word) {
-    const emoji = escapeHtml(word.stammdaten?.emoji || EmojiModule.getForWord(word.stammdaten.wort));
-    return `<span class="hafen-emoji" aria-hidden="true">${emoji}</span><span class="hafen-wort">${escapeHtml(word.stammdaten.wort)}</span>`;
+    return `<span class="hafen-emoji" aria-hidden="true">${wortBildHtml(word)}</span><span class="hafen-wort">${escapeHtml(word.stammdaten.wort)}</span>`;
   }
 
   // Schatzkarte: entdeckt = Seekarte gekauft, Münze erobert oder Expedition begonnen, sortiert nach dem ersten Datum
@@ -5824,7 +6475,7 @@ function revealWord() {
   }
 
   // ---------------------------------------------------------------------------
-  // PIRAT (T-038): verkauft Seekarten. Eltern wählen Insel und Preis in den Settings; die Schriftrolle erscheint,
+  // PIRAT (T-038): verkauft Seekarten zum festen Preis. Die Insel wählt das Spiel selbst; die Schriftrolle erscheint,
   // sobald genug Dublonen im Beutel sind. Welche Insel es ist, erfährt das Kind erst nach dem Kauf.
   // ---------------------------------------------------------------------------
   const PIRAT_PREIS = 30;
@@ -5848,13 +6499,10 @@ function revealWord() {
     'Weltall': 'Dort ist ein echtes Stück vom Mond vergraben. Es leuchtet sogar!',
     'Halloween': 'Dort hütet ein Gespenst seine Truhe. Es ist aber ganz nett. Glaube ich.',
     'Wüste': 'Dort liegt ein vergessener Palast voller Edelsteine. Nimm genug Wasser mit!',
-    'Fasching': 'Dort liegt die Maske eines Königs, ganz aus Gold. Ich habe sie nie angefasst. Nie!',
     'Länder': 'Dort liegen Schätze aus aller Welt. Wie die dahin kamen? Keine Ahnung!'
   };
-  const piratDaten = () => {
-    const p = StorageModule.getProfilDaten('pirat') || {};
-    return { preis: Number.isSafeInteger(p.preis) && p.preis > 0 ? p.preis : PIRAT_PREIS, pause: p.pause || null };
-  };
+  // Ältere Profile haben hier noch einen eigenen Preis gespeichert; er gilt nicht mehr
+  const piratDaten = () => ({ pause: StorageModule.getProfilDaten('pirat')?.pause || null });
   // Inseln, die der Pirat noch verkaufen kann, in der Reihenfolge der Schatzkarte
   function verdeckteInseln() {
     const entdeckt = new Set(entdeckteInseln().map(e => e.insel));
@@ -5867,8 +6515,8 @@ function revealWord() {
   const piratInsel = () => verdeckteInseln().find(genugWoerter) || null;
   function piratDa() {
     if (serverMode) return false;
-    const { preis, pause } = piratDaten();
-    return Boolean(piratInsel()) && dublonenStand() >= preis && pause !== DailyLearningModule.getLocalDate();
+    const { pause } = piratDaten();
+    return Boolean(piratInsel()) && dublonenStand() >= PIRAT_PREIS && pause !== DailyLearningModule.getLocalDate();
   }
   // Nur im Hafen und in der Schatztruhe, damit beim Üben nichts ablenkt
   function zeigePiratRolle(tab) {
@@ -5882,20 +6530,18 @@ function revealWord() {
   function piratOeffnen() {
     if (!piratDa()) return;
     const insel = piratInsel();
-    const { preis } = piratDaten();
     const schatz = PIRAT_SCHATZ[insel] || 'Dort soll ein riesiger Schatz liegen. Angeblich.';
-    piratSagt(`Psst … he, du! Ja, du mit dem dicken Beutel! Ich habe da zufällig eine Seekarte gefunden. Frag nicht, wo. Sie führt zu einer geheimen Insel. ${schatz} Für dich nur ${preis} Dublonen, und wir haben uns nie gesehen!`, 'angebot');
+    piratSagt(`Psst … he, du! Ja, du mit dem dicken Beutel! Ich habe da zufällig eine Seekarte gefunden. Frag nicht, wo. Sie führt zu einer geheimen Insel. ${schatz} Für dich nur ${PIRAT_PREIS} Dublonen, und wir haben uns nie gesehen!`, 'angebot');
     document.getElementById('pirat-beutel').textContent = `In deinem Beutel: ${dublonenStand().toLocaleString('de-DE')} Dublonen`;
     document.getElementById('pirat-dialog').showModal();
   }
   function piratKaufen() {
     if (!piratDa()) return;
     const insel = piratInsel();
-    const { preis } = piratDaten();
-    const buchung = { art: 'seekarte', datum: DailyLearningModule.getLocalDate(), betrag: -preis, insel };
+    const buchung = { art: 'seekarte', datum: DailyLearningModule.getLocalDate(), betrag: -PIRAT_PREIS, insel };
     const vorher = { dublonen: dublonenListe(), pirat: piratDaten() };
     // Bezahlen und Aufdecken in einem Schritt speichern
-    if (!StorageModule.setProfilDaten({ dublonen: [...vorher.dublonen, buchung], pirat: { preis, pause: null } })) {
+    if (!StorageModule.setProfilDaten({ dublonen: [...vorher.dublonen, buchung], pirat: { pause: null } })) {
       StorageModule.setProfilDaten(vorher);
       alert('Der Kauf konnte nicht gespeichert werden. Deine Dublonen sind noch da.');
       return;
@@ -6099,19 +6745,6 @@ function revealWord() {
     AudioModule.playDailyGoalSuccess();
     document.getElementById('papagei-dialog').showModal();
   }
-  // Settings (Eltern): nur der Preis für das aktive Profil (die Insel wählt das Spiel selbst)
-  function renderPiratEinstellung() {
-    document.getElementById('pirat-preis-einstellung').hidden = serverMode;
-    if (serverMode) return;
-    document.getElementById('pirat-preis').value = piratDaten().preis;
-  }
-  function setPiratPreis(wert) {
-    const preis = Number(wert);
-    if (!Number.isSafeInteger(preis) || preis < 1) alert('Bitte gib eine positive ganze Zahl als Preis ein.');
-    else if (!StorageModule.setProfilDaten({ pirat: { ...piratDaten(), preis } })) alert('Der Preis konnte nicht gespeichert werden.');
-    renderPiratEinstellung();
-  }
-
   function renderHafen() {
     const box = w => w.userdaten?.box ?? 0;
     const sortiereAlpha = (a, b) => WortIdModule.ohneArtikel(a.stammdaten.wort).localeCompare(WortIdModule.ohneArtikel(b.stammdaten.wort), 'de');
@@ -6130,6 +6763,8 @@ function revealWord() {
     </section>`);
     if (!serverMode) teile.push('<button type="button" class="btn karte-oeffnen" onclick="UIController.schatzkarteOeffnen()">🗺️ Schatzkarte öffnen</button>');
     const expeditionen = expeditionenHtml();
+    const saison = saisonHtml();
+    if (saison) teile.push(saison);
     if (expeditionen) teile.push(expeditionen);
     document.getElementById('hafen-einleitung').textContent = expeditionen
       ? 'Hier siehst du deine neuen Aufträge und deine Expeditionen zu den Inseln.'
@@ -6272,6 +6907,23 @@ function revealWord() {
     karte.className = karte.className.replace(/\bmuenze-\w+\b/g, '').replace(/\s+/g, ' ').trim();
     const exp = state.selectedBoxFilter === 'expedition' ? ladeExpeditionen().laufend[state.expeditionInsel] : null;
     const wasserzeichen = document.getElementById('expedition-wasserzeichen');
+    fortschritt.className = 'expedition-fortschritt'; // Münzfarbe der vorigen Runde entfernen
+    const saison = state.selectedBoxFilter === 'saison' ? aktiveSaison() : null;
+    if (saison) {
+      const fertig = SaisonModule.geschafft(ladeSaison(), saison).length;
+      const prozent = fertig / SaisonModule.ZIEL * 100;
+      karte.classList.remove('expedition-modus');
+      wasserzeichen.hidden = true;
+      fortschritt.classList.add('muenze-gold');
+      fortschritt.style.setProperty('--fortschritt', prozent + '%');
+      document.getElementById('expedition-fortschritt-titel').textContent = `${saison.emoji} ${saison.skin}-Skin`;
+      document.getElementById('expedition-fortschritt-zahlen').textContent = `${fertig} von ${SaisonModule.ZIEL} Wörtern`;
+      document.getElementById('expedition-balken').setAttribute('aria-valuenow', String(prozent));
+      document.getElementById('expedition-balken').setAttribute('aria-label', `${fertig} von ${SaisonModule.ZIEL} Wörtern geschafft`);
+      document.getElementById('expedition-fortschritt-weiter').hidden = true;
+      fortschritt.hidden = false;
+      return;
+    }
     if (!exp) {
       fortschritt.hidden = true;
       wasserzeichen.hidden = true;
@@ -6561,7 +7213,7 @@ function revealWord() {
     if (!liste.length) return;
     if (gegenstandWoerterEinsortieren(liste)) saveAndRefresh();
     werkstattInhalt = werkstattInhalt.filter(n => liste.some(g => g.name === n) && istVorhanden(n));
-    document.getElementById('gegenstand-liste').innerHTML = GegenstandModule.sortiert(liste).map(g => {
+    const karte = g => {
       const da = istVorhanden(g.name);
       const hinweis = da ? 'ziehen oder antippen, um ihn in die Werkstatt zu legen' : 'neu: liegt in Box 1, lerne das Wort';
       return `<li><button type="button" class="gegenstand${da ? '' : ' neu'}${werkstattInhalt.includes(g.name) ? ' in-werkstatt' : ''}"`
@@ -6572,7 +7224,15 @@ function revealWord() {
         + (da && GegenstandModule.baubar(g.name)
           ? `<button type="button" class="gegenstand-info" data-bauplan="${escapeHtml(g.name)}" aria-label="${escapeHtml(`Woraus wird ${g.name} gebaut?`)}" title="Woraus gebaut?">ℹ️</button>` : '')
         + '</li>';
-    }).join('');
+    };
+    const { gebraucht, sammlung } = GegenstandModule.aufteilen(liste, state.words, rangIndex());
+    document.getElementById('gebraucht-bereich').hidden = !gebraucht.length;
+    document.getElementById('gebraucht-anzahl').textContent = `(${gebraucht.length})`;
+    document.getElementById('gegenstand-liste').innerHTML = gebraucht.map(karte).join('');
+    document.getElementById('sammlung').hidden = !sammlung.length;
+    document.getElementById('sammlung-anzahl').textContent = `(${liste.length - gebraucht.length})`;
+    document.getElementById('sammlung-album').innerHTML = sammlung.map(gruppe =>
+      `<h4 class="sammlung-gruppe">${escapeHtml(gruppe.titel)}</h4><ul class="gegenstand-liste" aria-label="${escapeHtml(gruppe.titel)}">${gruppe.liste.map(karte).join('')}</ul>`).join('');
     renderWerkstatt(liste);
   }
 
@@ -6672,7 +7332,7 @@ function revealWord() {
   // Ziehen mit Maus (sofort) und Finger (nach kurzem Festhalten, damit die Liste scrollbar bleibt).
   // Antippen legt einen vorhandenen Gegenstand ebenfalls in die Werkstatt.
   function initGegenstaende() {
-    const liste = document.getElementById('gegenstand-liste');
+    const liste = document.getElementById('gegenstand-bereiche'); // Werkstatt-Liste und Sammlung
     const werkstatt = document.getElementById('werkstatt');
     let zug = null;
     let klickSperreBis = 0;
@@ -6767,8 +7427,7 @@ function revealWord() {
     }
     countText.textContent = words.length === 1 ? '1 Wort in deiner Schatztruhe' : `${words.length} Wörter in deiner Schatztruhe`;
     ul.innerHTML = words.map(word => {
-      const emoji = escapeHtml(word.stammdaten?.emoji || EmojiModule.getForWord(word.stammdaten.wort));
-      return `<li class="word-list-entry"><span class="word-list-emoji" aria-hidden="true">${emoji}</span><span class="storage-word-text">${escapeHtml(word.stammdaten.wort)}</span></li>`;
+      return `<li class="word-list-entry"><span class="word-list-emoji" aria-hidden="true">${wortBildHtml(word)}</span><span class="storage-word-text">${escapeHtml(word.stammdaten.wort)}</span></li>`;
     }).join('');
   }
 
@@ -6998,13 +7657,15 @@ function revealWord() {
     piratAblehnen,
     werkstattLeeren,
     werkstattBauen,
-    setPiratPreis,
     setRueckfall,
     celebrationWeiter,
     beendenZumHafen,
     closeCelebration,
     openGuide,
     toggleSound,
+    toggleSaisonSkin,
+    saisonUeben,
+    toggleSatzVorlesen,
     answer,
     continueAfterRetryWrite,
     addWord,
@@ -7032,6 +7693,7 @@ function revealWord() {
     renderWordList,
     renderStorageWordList,
     renderStatistics,
+    renderIntensivUebersicht,
     renderHafen,
     expeditionAntippen,
     expeditionVoraussetzungen,
