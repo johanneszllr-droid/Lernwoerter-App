@@ -697,6 +697,8 @@ button.expedition-karte.gesperrt { cursor: pointer; }
  .saison-schalter[aria-checked="true"] .sound-switch-indicator::after { transform: translateX(16px); }
  .saison-schalter:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
  .saison-szene { display: none; }
+ .saison-karte-bild { position: relative; z-index: 2; flex: 0 0 52px; font-size: 38px; line-height: 52px; text-align: center; }
+ .saison-gewinn { font-size: 96px; line-height: 1.2; }
  body.skin-weihnachten {
   --muetze: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 90%22%3E%3Cpath d=%22M14 70Q22 12 60 10Q86 14 91 46Q74 34 70 40L86 70Z%22 fill=%22%23cf1f2b%22/%3E%3Cpath d=%22M70 40Q66 54 76 70%22 fill=%22none%22 stroke=%22%239f1239%22 stroke-width=%223%22/%3E%3Crect x=%226%22 y=%2264%22 width=%2288%22 height=%2222%22 rx=%2211%22 fill=%22%23fff%22 stroke=%22%23d5dde6%22 stroke-width=%222%22/%3E%3Ccircle cx=%2290%22 cy=%2250%22 r=%2210%22 fill=%22%23fff%22 stroke=%22%23d5dde6%22 stroke-width=%222%22/%3E%3C/svg%3E');
   --schneehaube: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 340 27%22 preserveAspectRatio=%22none%22%3E%3Cpath d=%22M6 20Q4 5 26 4Q90 0 170 3T316 4Q336 5 334 20Q326 28 318 18Q306 12 296 19Q284 28 272 17Q240 11 214 16Q204 26 192 16Q150 11 120 16Q108 27 96 17Q70 11 52 17Q42 27 30 18Q16 14 6 20Z%22 fill=%22%23fff%22 stroke=%22%23c9dcec%22 stroke-width=%221.2%22/%3E%3C/svg%3E');
@@ -3955,15 +3957,76 @@ const SchatzkarteModule = (() => {
 })();
 
 // ---------------------------------------------------------------------------
-// SaisonModule: Saison-Skins (F-07), reine Deko. Welcher Skin gerade Saison hat, hängt nur am Datum.
+// SaisonModule: Saison-Skins (F-07, F-49), reine Deko. Jeder Skin hat einen festen Zeitraum und wird jedes
+// Jahr neu freigeschaltet: 4 verschiedene Themenwörter, im Zeitraum im ersten Versuch richtig geschrieben.
 // ---------------------------------------------------------------------------
 const SaisonModule = (() => {
-  // von/bis als Monat * 100 + Tag, beide Tage eingeschlossen; von > bis heißt: über den Jahreswechsel
-  const SAISONS = [{ id: 'weihnachten', name: 'Weihnachten', von: 1201, bis: 106, bisText: '6. Januar' }];
+  const ZIEL = 4;
+  // Reihenfolge = Vorrang bei Überschneidung. von/bis als Monat * 100 + Tag, beide Tage eingeschlossen;
+  // von > bis heißt: über den Jahreswechsel. vorOstern: Tage vor Ostersonntag (bewegliches Fest).
+  // Themenwörter: alle Wörter mit dem Etikett `name` und zusätzlich die Wörter in `woerter` (ohne Artikel).
+  // fertig: false = Gestaltung (body.skin-<id>) fehlt noch; der Skin wird nirgends angeboten.
+  const SAISONS = [
+    { id: 'silvester', name: 'Silvester', skin: 'Silvester', emoji: '🎆', von: 1228, bis: 106, fertig: false,
+      woerter: ['Silvester', 'Uhr', 'Glück', 'glücklich', 'Jahr', 'Januar', 'Dezember'] },
+    { id: 'weihnachten', name: 'Weihnachten', skin: 'Weihnachts', emoji: '🎄', von: 1201, bis: 106, fertig: true,
+      woerter: ['Weihnachten', 'Weihnachtsbaum', 'Advent', 'Adventskalender', 'Engel', 'Geschenk', 'Kerze', 'Stern', 'Kranz'] },
+    { id: 'halloween', name: 'Halloween', skin: 'Halloween', emoji: '🎃', von: 1015, bis: 1102, fertig: false,
+      woerter: ['Hexe', 'Gespenst', 'Kürbisse', 'Spinne', 'Nacht', 'süß', 'Süßigkeit'] },
+    { id: 'fasching', name: 'Fasching', skin: 'Faschings', emoji: '🎭', vorOstern: [59, 46], fertig: false,
+      woerter: ['Hexe', 'Clown', 'verkleiden', 'lustig'] }
+  ];
 
-  function aktuelle(datum = new Date()) {
-    const tag = (datum.getMonth() + 1) * 100 + datum.getDate();
-    return SAISONS.find(s => s.von <= s.bis ? tag >= s.von && tag <= s.bis : tag >= s.von || tag <= s.bis) || null;
+  // Ostersonntag (gregorianisch, Formel nach Meeus/Jones/Butcher)
+  function ostersonntag(jahr) {
+    const a = jahr % 19, b = Math.floor(jahr / 100), c = jahr % 100;
+    const h = (19 * a + b - Math.floor(b / 4) - Math.floor((8 * b + 13) / 25) + 15) % 30;
+    const l = (32 + 2 * (b % 4) + 2 * Math.floor(c / 4) - h - c % 4) % 7;
+    const n = h + l - 7 * Math.floor((a + 11 * h + 22 * l) / 451) + 114;
+    return new Date(jahr, Math.floor(n / 31) - 1, n % 31 + 1);
+  }
+  // Zeitraum, der im Jahr `jahr` beginnt
+  function zeitraum(s, jahr) {
+    if (s.vorOstern) {
+      const tagVorOstern = tage => { const t = ostersonntag(jahr); t.setDate(t.getDate() - tage); return t; };
+      return { von: tagVorOstern(s.vorOstern[0]), bis: tagVorOstern(s.vorOstern[1]) };
+    }
+    const tag = (j, mt) => new Date(j, Math.floor(mt / 100) - 1, mt % 100);
+    return { von: tag(jahr, s.von), bis: tag(s.von > s.bis ? jahr + 1 : jahr, s.bis) };
+  }
+  // Alle Saisons, die an diesem Tag laufen. schluessel enthält das Startjahr („weihnachten-2026“, auch noch im Januar 2027)
+  function laufende(datum = new Date(), alle = false) {
+    const heute = new Date(datum.getFullYear(), datum.getMonth(), datum.getDate());
+    return SAISONS.filter(s => alle || s.fertig).flatMap(s => [heute.getFullYear(), heute.getFullYear() - 1].flatMap(jahr => {
+      const z = zeitraum(s, jahr);
+      return heute >= z.von && heute <= z.bis
+        ? [{ ...s, schluessel: `${s.id}-${jahr}`, bisText: z.bis.toLocaleDateString('de-DE', { day: 'numeric', month: 'long' }) }] : [];
+    }));
+  }
+
+  // Spielstand im Profil: { 'weihnachten-2026': [Wort-IDs] }
+  function normalisiere(roh) {
+    const ergebnis = {};
+    if (roh && typeof roh === 'object') Object.entries(roh).forEach(([k, ids]) => {
+      if (Array.isArray(ids)) ergebnis[k] = [...new Set(ids.map(String))].slice(0, ZIEL);
+    });
+    return ergebnis;
+  }
+  const geschafft = (daten, saison) => daten[saison.schluessel] || [];
+  const frei = (daten, saison) => geschafft(daten, saison).length >= ZIEL;
+  function istThemenwort(saison, word) {
+    const wort = WortIdModule.ohneArtikel(word.stammdaten?.wort || '').toLocaleLowerCase('de');
+    return (word.stammdaten?.tags || []).includes(saison.name) || saison.woerter.some(w => w.toLocaleLowerCase('de') === wort);
+  }
+  // Themenwörter, die in dieser Saison noch nicht gezählt haben
+  const offen = (words, daten, saison) => words.filter(w => istThemenwort(saison, w) && !geschafft(daten, saison).includes(String(w.id)));
+  // Richtig geschriebenes Wort zählt in allen laufenden Saisons; gibt die gerade freigeschalteten zurück
+  function richtig(daten, word, datum) {
+    return laufende(datum).filter(saison => {
+      if (frei(daten, saison) || !istThemenwort(saison, word) || geschafft(daten, saison).includes(String(word.id))) return false;
+      daten[saison.schluessel] = [...geschafft(daten, saison), String(word.id)];
+      return frei(daten, saison);
+    });
   }
 
   function schneeflocken() {
@@ -3977,12 +4040,13 @@ const SaisonModule = (() => {
     }
   }
 
-  function anwenden(eingeschaltet, saison = aktuelle()) {
-    SAISONS.forEach(s => document.body.classList.toggle('skin-' + s.id, eingeschaltet && s === saison));
-    if (eingeschaltet && saison) schneeflocken();
+  // Zeigt den Skin der Saison (null = keiner)
+  function anwenden(saison) {
+    SAISONS.forEach(s => document.body.classList.toggle('skin-' + s.id, s.id === saison?.id));
+    if (saison?.id === 'weihnachten') schneeflocken();
   }
 
-  return { aktuelle, anwenden };
+  return { ZIEL, laufende, normalisiere, geschafft, frei, offen, richtig, anwenden };
 })();
 
 const UIController = (() => {
@@ -3993,6 +4057,7 @@ const UIController = (() => {
     answerInProgress: false,
     selectedBoxFilter: 'all',
     neuEntdeckt: [],             // seit der letzten Erfolgsmeldung nachgerückte Wörter (Wort-Objekte, für die Mini-Schatzkarte)
+    saisonId: null,              // Saison, deren Wörter geübt werden, wenn selectedBoxFilter === 'saison'
     expeditionInsel: null,       // Insel der Expedition, wenn selectedBoxFilter === 'expedition'
     lastExpeditionWordId: null,
     learningMode: 'paper',
@@ -4155,7 +4220,7 @@ const UIController = (() => {
     state.lastIntensiveWordId = null;
     state.neuEntdeckt = [];
     // Expeditionsmodus gehört zum Profil: bei jedem Profilwechsel und Import beenden
-    if (state.selectedBoxFilter === 'expedition') {
+    if (['expedition', 'saison'].includes(state.selectedBoxFilter)) {
       state.selectedBoxFilter = 'all';
       document.querySelectorAll('.btn-filter').forEach((btn, i) => btn.classList.toggle('active', i === 0));
     }
@@ -4617,7 +4682,7 @@ const UIController = (() => {
 
   async function showTab(tab, optionen = {}) {
     closeNavigationMenu();
-    if (tab === 'learn' && !optionen.expedition && state.selectedBoxFilter === 'expedition') {
+    if (tab === 'learn' && ((!optionen.expedition && state.selectedBoxFilter === 'expedition') || (!optionen.saison && state.selectedBoxFilter === 'saison'))) {
       state.selectedBoxFilter = 'all';
       state.expeditionInsel = null;
       document.querySelectorAll('.btn-filter').forEach((btn, i) => btn.classList.toggle('active', i === 0));
@@ -4691,10 +4756,71 @@ const UIController = (() => {
   const saisonSkinAn = () => StorageModule.getProfilDaten('einstellungen')?.saisonSkin !== false;
   function renderSaisonSkin() {
     const an = saisonSkinAn();
-    const saison = SaisonModule.aktuelle();
-    SaisonModule.anwenden(an, saison);
+    const daten = ladeSaison();
+    const laufende = SaisonModule.laufende();
+    const aktiv = laufende.find(s => SaisonModule.frei(daten, s)) || null;
+    SaisonModule.anwenden(an ? aktiv : null);
     document.getElementById('saison-schalter').setAttribute('aria-checked', String(an));
-    document.getElementById('saison-hinweis').textContent = saison ? `${saison.name}, bis ${saison.bisText}` : 'Zurzeit ist keine Saison';
+    document.getElementById('saison-hinweis').textContent = laufende.map(s => SaisonModule.frei(daten, s)
+      ? `${s.name}: freigeschaltet bis ${s.bisText}`
+      : `${s.name}: ${SaisonModule.geschafft(daten, s).length} von ${SaisonModule.ZIEL} Wörtern geschafft, möglich bis ${s.bisText}`).join(' · ') || 'Zurzeit ist keine Saison';
+  }
+
+  // Saison-Skin freischalten (F-49)
+  const ladeSaison = () => SaisonModule.normalisiere(StorageModule.getProfilDaten('saison'));
+  // Wörter, die heute noch gefragt werden können: zuerst fällige, dann noch nicht fällige, zuletzt die der Schatztruhe
+  function saisonKandidaten(saison) {
+    const gesperrt = gegenstandGesperrt();
+    const heute = DailyLearningModule.getLocalDate();
+    const rang = w => LeitnerModule.isDue(w) ? 0 : (w.userdaten?.box ?? 0) === 6 ? 2 : 1;
+    const offen = SaisonModule.offen(state.words, ladeSaison(), saison).filter(w => !gesperrt(w)
+      && !(w.userdaten?.letztePruefung && tagesSchluessel(new Date(w.userdaten.letztePruefung)) === heute));
+    const bester = Math.min(...offen.map(rang));
+    return offen.filter(w => rang(w) === bester);
+  }
+  const aktiveSaison = () => SaisonModule.laufende().find(s => s.id === state.saisonId) || null;
+  function saisonHtml() {
+    if (!saisonSkinAn()) return '';
+    const daten = ladeSaison();
+    const gesperrt = gegenstandGesperrt();
+    const karten = SaisonModule.laufende().map(s => {
+      const fertig = SaisonModule.geschafft(daten, s).length;
+      const bild = `<span class="saison-karte-bild" aria-hidden="true">${s.emoji}</span>`;
+      const karte = (tag, attribute, zeile) => `<${tag} class="expedition-karte muenze-gold" ${attribute} style="--fortschritt:${fertig / SaisonModule.ZIEL * 100}%">${bild}<span class="expedition-text"><span class="expedition-zeile1">${s.skin}-Skin</span><span class="expedition-stand">${zeile}</span></span></${tag}>`;
+      if (SaisonModule.frei(daten, s)) return karte('div', '', `Freigeschaltet bis ${s.bisText} ✓`);
+      // Zu wenige Themenwörter in der Wortliste: nicht anbieten, das Kind könnte es nicht schaffen
+      if (fertig + SaisonModule.offen(state.words, daten, s).filter(w => !gesperrt(w)).length < SaisonModule.ZIEL) return '';
+      const stand = `${fertig} von ${SaisonModule.ZIEL} Wörtern geschafft`;
+      return saisonKandidaten(s).length
+        ? karte('button', `type="button" onclick="UIController.saisonUeben('${s.id}')"`, `${stand} · Tippen zum Üben`)
+        : karte('div', '', `${stand} · weiter morgen`);
+    }).join('');
+    return karten && `<section class="hafen-bereich" aria-labelledby="hafen-saison-titel">
+      <h3 id="hafen-saison-titel">🎁 Schmück deinen Hafen</h3>
+      <p class="hafen-hinweis">Schreib ${SaisonModule.ZIEL} passende Wörter richtig, dann verwandelt sich die App.</p>
+      <div class="expeditionen-grid">${karten}</div>
+    </section>`;
+  }
+  async function saisonUeben(id) {
+    state.saisonId = id;
+    state.expeditionInsel = null;
+    state.selectedBoxFilter = 'saison';
+    document.querySelectorAll('.btn-filter').forEach(btn => btn.classList.remove('active'));
+    await showTab('learn', { saison: true });
+    nextWord();
+  }
+  // Zusatztext, falls der Skin zusammen mit einer Münze freigeschaltet wird
+  const saisonText = s => `Du hast ${SaisonModule.ZIEL} Wörter richtig geschrieben. Der ${s.skin}-Skin bleibt bis ${s.bisText}.`;
+  function showSaisonGewinn(saison) {
+    showDailyGoalCelebration('zwischenbilanz');
+    const bild = document.getElementById('celebration-muenze');
+    bild.innerHTML = `<span class="saison-gewinn" aria-hidden="true">${saison.emoji}</span>`;
+    bild.hidden = false;
+    document.getElementById('celebration-title').textContent = `${saison.skin}-Skin freigeschaltet!`;
+    document.getElementById('celebration-text').textContent = saisonText(saison);
+    document.getElementById('celebration-result').hidden = true;
+    document.getElementById('celebration-finish-btn').hidden = true;
+    document.getElementById('celebration-continue-btn').textContent = 'Weiter';
   }
   function toggleSaisonSkin() {
     if (!StorageModule.setEinstellung('saisonSkin', !saisonSkinAn())) {
@@ -4816,6 +4942,11 @@ const UIController = (() => {
       const ohneLetztes = kandidaten.filter(w => w.id !== state.lastExpeditionWordId);
       const auswahl = ohneLetztes.length ? ohneLetztes : kandidaten;
       return state.words.indexOf(auswahl[Math.floor(Math.random() * auswahl.length)]);
+    }
+    if (state.selectedBoxFilter === 'saison') {
+      const saison = aktiveSaison();
+      const kandidaten = saison ? saisonKandidaten(saison) : [];
+      return kandidaten.length ? state.words.indexOf(kandidaten[Math.floor(Math.random() * kandidaten.length)]) : -1;
     }
     if (state.selectedBoxFilter !== 'intensiv') {
       return LeitnerModule.pickNextIndex(state.words, state.selectedBoxFilter);
@@ -5071,6 +5202,8 @@ const UIController = (() => {
     if (state.currentWordIndex === -1) {
       document.getElementById('box-info').innerText = state.selectedBoxFilter === 'expedition'
         ? 'Expedition: für heute geschafft!'
+        : state.selectedBoxFilter === 'saison'
+        ? 'Für heute geschafft, morgen geht es weiter!'
         : state.selectedBoxFilter === 'all'
         ? 'Alles gelernt (keine fällig)'
         : state.selectedBoxFilter === 'intensiv'
@@ -5465,9 +5598,12 @@ function revealWord() {
       }
       const inExpedition = state.selectedBoxFilter === 'expedition';
       const ausSpeicher = (answeredWord.userdaten?.box ?? 0) === 0;
-      LeitnerModule.evaluateAnswer(answeredWord, isCorrect, state.words, skipPromotion, inIntensiveFilter, hadError, rueckfallRegel());
+      // Saison-Wörter, die eigentlich noch nicht dran sind, bleiben in ihrer Box (richtig wie falsch)
+      const inSaison = state.selectedBoxFilter === 'saison';
+      const boxBleibt = inIntensiveFilter || (inSaison && !LeitnerModule.isDue(answeredWord));
+      LeitnerModule.evaluateAnswer(answeredWord, isCorrect, state.words, skipPromotion || boxBleibt, boxBleibt, hadError, rueckfallRegel());
       // Expedition: Wörterspeicher-Wort richtig → direkt Box 2 (F-06)
-      if (inExpedition && ausSpeicher && !hadError && !state.helpUsed) answeredWord.userdaten.box = 2;
+      if ((inExpedition || inSaison) && ausSpeicher && !hadError && !state.helpUsed) answeredWord.userdaten.box = 2;
       if (inExpedition) state.lastExpeditionWordId = answeredWord.id;
       // Im ersten Versuch richtig und ohne Tipp zählt in allen laufenden Expeditionen; richtige Wörter kommen dort nie wieder
       let gewonnen = [];
@@ -5475,6 +5611,21 @@ function revealWord() {
         const daten = ladeExpeditionen();
         gewonnen = ExpeditionModule.richtig(state.words, daten, answeredWord.id);
         if (!speichereExpeditionen(daten)) alert('Der Expeditions-Fortschritt konnte nicht gespeichert werden.');
+      }
+      // Saison-Skin (F-49): zählt auch beim normalen Üben, aber nicht im Intensiv-Training
+      let saisonNeu = null;
+      if (!hadError && !state.helpUsed && !inIntensiveFilter) {
+        const daten = ladeSaison();
+        saisonNeu = SaisonModule.richtig(daten, answeredWord)[0] || null;
+        if (!StorageModule.setProfilDaten({ saison: daten })) alert('Der Fortschritt für den Saison-Skin konnte nicht gespeichert werden.');
+        if (!saisonSkinAn()) saisonNeu = null; // von den Eltern ausgeschaltet: keine Meldung
+        if (saisonNeu) {
+          renderSaisonSkin();
+          if (inSaison) {
+            state.selectedBoxFilter = 'all';
+            document.querySelectorAll('.btn-filter').forEach((btn, i) => btn.classList.toggle('active', i === 0));
+          }
+        }
       }
       // T-020 (1): Ende der Lerneinheit – mit dem Tagesziel Box 1 auffüllen (erscheint in „Neu entdeckt“)
       if (dailyProgress.completedNow) box1Auffuellen();
@@ -5495,6 +5646,16 @@ function revealWord() {
         nextWord(false);
         AudioModule.playDailyGoalSuccess();
         showMuenzGewinn(ziel.insel, ziel.muenze);
+        if (saisonNeu) document.getElementById('celebration-text').textContent += ` ${saisonNeu.emoji} ${saisonText(saisonNeu)}`;
+        if (aufstieg) zeigeAufstiegZeile(aufstieg);
+        zeigeDublonenZeile(dublonenNeu);
+        return;
+      }
+      if (saisonNeu) {
+        updateStreakUI();
+        nextWord(false);
+        AudioModule.playDailyGoalSuccess();
+        showSaisonGewinn(saisonNeu);
         if (aufstieg) zeigeAufstiegZeile(aufstieg);
         zeigeDublonenZeile(dublonenNeu);
         return;
@@ -5736,6 +5897,7 @@ function revealWord() {
       bonus: StorageModule.getProfilDaten('bonus') || [],
       dublonen: StorageModule.getProfilDaten('dublonen') || [],
       pirat: StorageModule.getProfilDaten('pirat') || null,
+      saison: ladeSaison(),
       gegenstaende: GegenstandModule.normalisiere(StorageModule.getProfilDaten('gegenstaende'))
     }, `Lernwoerter-Lernstand-${dateiName(profil?.name)}-${heuteText()}.json`);
   }
@@ -6075,6 +6237,7 @@ function revealWord() {
       bonus: Array.isArray(daten.bonus) ? daten.bonus : [],
       dublonen: Array.isArray(daten.dublonen) ? daten.dublonen : [],
       pirat: daten.pirat && typeof daten.pirat === 'object' ? daten.pirat : null,
+      saison: SaisonModule.normalisiere(daten.saison),
       gegenstaende: GegenstandModule.normalisiere(daten.gegenstaende) };
     if (!serverMode) felder.lernstand = lernstand; // ruhende Einträge aus der Datei bleiben erhalten
     StorageModule.setProfilDaten(felder);
@@ -6582,6 +6745,8 @@ function revealWord() {
     </section>`);
     if (!serverMode) teile.push('<button type="button" class="btn karte-oeffnen" onclick="UIController.schatzkarteOeffnen()">🗺️ Schatzkarte öffnen</button>');
     const expeditionen = expeditionenHtml();
+    const saison = saisonHtml();
+    if (saison) teile.push(saison);
     if (expeditionen) teile.push(expeditionen);
     document.getElementById('hafen-einleitung').textContent = expeditionen
       ? 'Hier siehst du deine neuen Aufträge und deine Expeditionen zu den Inseln.'
@@ -6724,6 +6889,23 @@ function revealWord() {
     karte.className = karte.className.replace(/\bmuenze-\w+\b/g, '').replace(/\s+/g, ' ').trim();
     const exp = state.selectedBoxFilter === 'expedition' ? ladeExpeditionen().laufend[state.expeditionInsel] : null;
     const wasserzeichen = document.getElementById('expedition-wasserzeichen');
+    fortschritt.className = 'expedition-fortschritt'; // Münzfarbe der vorigen Runde entfernen
+    const saison = state.selectedBoxFilter === 'saison' ? aktiveSaison() : null;
+    if (saison) {
+      const fertig = SaisonModule.geschafft(ladeSaison(), saison).length;
+      const prozent = fertig / SaisonModule.ZIEL * 100;
+      karte.classList.remove('expedition-modus');
+      wasserzeichen.hidden = true;
+      fortschritt.classList.add('muenze-gold');
+      fortschritt.style.setProperty('--fortschritt', prozent + '%');
+      document.getElementById('expedition-fortschritt-titel').textContent = `${saison.emoji} ${saison.skin}-Skin`;
+      document.getElementById('expedition-fortschritt-zahlen').textContent = `${fertig} von ${SaisonModule.ZIEL} Wörtern`;
+      document.getElementById('expedition-balken').setAttribute('aria-valuenow', String(prozent));
+      document.getElementById('expedition-balken').setAttribute('aria-label', `${fertig} von ${SaisonModule.ZIEL} Wörtern geschafft`);
+      document.getElementById('expedition-fortschritt-weiter').hidden = true;
+      fortschritt.hidden = false;
+      return;
+    }
     if (!exp) {
       fortschritt.hidden = true;
       wasserzeichen.hidden = true;
@@ -7465,6 +7647,7 @@ function revealWord() {
     openGuide,
     toggleSound,
     toggleSaisonSkin,
+    saisonUeben,
     toggleSatzVorlesen,
     answer,
     continueAfterRetryWrite,
