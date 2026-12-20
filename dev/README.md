@@ -481,6 +481,21 @@ Dann `http://localhost:8000/Lernwoerter-app.html` öffnen.
 
 ---
 
+## Datenschutz
+
+Wörter, Profile und Lernstände bleiben im Speicher des Browsers. Es gibt kein Konto. Nur wer die App auf einem eigenen Server betreibt (Server-Modus), speichert sie dort.
+
+Diese Stellen außerhalb des Geräts werden angesprochen:
+
+| Dienst | Wann | Was übertragen wird |
+|---|---|---|
+| **GitHub Pages** (USA) | beim Öffnen der App | IP-Adresse; GitHub speichert sie aus Sicherheitsgründen |
+| **GoatCounter** (Irland, Server in Deutschland und Finnland) | beim Öffnen der veröffentlichten App, nicht in der Testversion und nicht auf eigenen Servern | Abruf eines unsichtbaren Zählbilds: technisch IP-Adresse sowie Angaben zu Browser und Sprache. Daraus entsteht eine Statistik, z. B. Aufrufe, Browser und Land. Keine Cookies, kein fremdes Skript; die IP-Adresse wird nach Angaben des Anbieters nicht gespeichert ([Datenschutz bei GoatCounter](https://www.goatcounter.com/help/privacy)) |
+| **Wiktionary** (Wikimedia, USA) | für Rechtschreib-Hinweise | das Lernwort und technisch die IP-Adresse |
+| **Sprachausgabe des Browsers** | beim Vorlesen | je nach Browser und Stimme der vorgelesene Text an den Anbieter des Browsers |
+
+Namen und Lernstände werden an keinen dieser Dienste übertragen.
+
 ## Rechtlicher Hinweis
 
 Entwickelt von Johannes Zöllner. Die App ist ein kostenloses Lernprojekt für private und bildungsbezogene Zwecke. Kommerzielle Nutzung, gewerblicher Weiterverkauf oder ungenehmigte Weiterverbreitung des Codes beziehungsweise veränderter Versionen sind laut App-Lizenzhinweis nicht gestattet.
