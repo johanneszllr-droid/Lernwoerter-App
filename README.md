@@ -125,11 +125,11 @@ Steht auf der Karte *„Alles gelernt (keine fällig)“*, hat Ihr Kind für heu
 
 ### 📖 Wörterbuch
 
-Hier sehen Sie alle Wörter, alphabetisch oder nach Box sortiert, mit Suchfeld.
+Hier sehen Sie alle Wörter, alphabetisch oder nach Box sortiert. Das Feld **Wort suchen oder hinzufügen** sucht schon beim Tippen und klappt alle Boxen mit Treffern auf.
 
 | Aktion | Bedeutung |
 | --- | --- |
-| **＋ Hinzufügen** | Neues Wort anlegen. Es landet zuerst im **Wörterspeicher** (siehe unten) und rückt von dort in die Lernboxen nach. Für viele Wörter schlägt die App automatisch ein Emoji vor. |
+| **＋ „…“ hinzufügen** | Erscheint unter dem Suchfeld, wenn das eingegebene Wort noch fehlt, und legt es an. Es landet zuerst im **Wörterspeicher** (siehe unten) und rückt von dort in die Lernboxen nach. Für viele Wörter schlägt die App automatisch ein Emoji vor. |
 | **Edit** | Wort und Emoji ändern. Über **＋ Mehr** lassen sich Artikel, Wortart, Plural, **Beispielsatz** und **Rechtschreib-Strategie** eintragen (eine pro Zeile, z. B. „Verlängern: die Hunde“). Mit **Speichern** übernehmen. |
 | **🎯** | Wort für das Intensivtraining markieren bzw. die Markierung entfernen. |
 | **📥** | Ein Wort aus Box 1 zurück in den Wörterspeicher schieben (z. B. wenn gerade zu viele neue Wörter geübt werden). |
