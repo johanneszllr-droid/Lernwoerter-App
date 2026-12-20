@@ -496,6 +496,8 @@ Diese Stellen außerhalb des Geräts werden angesprochen:
 
 Namen und Lernstände werden an keinen dieser Dienste übertragen.
 
+Kontakt: Johannes Zöllner, [lernwoerter-app@web.de](mailto:lernwoerter-app@web.de)
+
 ## Rechtlicher Hinweis
 
 Entwickelt von Johannes Zöllner. Die App ist ein kostenloses Lernprojekt für private und bildungsbezogene Zwecke. Kommerzielle Nutzung, gewerblicher Weiterverkauf oder ungenehmigte Weiterverbreitung des Codes beziehungsweise veränderter Versionen sind laut App-Lizenzhinweis nicht gestattet.
