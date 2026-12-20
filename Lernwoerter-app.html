@@ -3034,6 +3034,9 @@ const GEGENSTAND_DATEN = {
   // Schiff je Insel (F-37): nötig, um das Gebiet der Insel zu befahren
   schiffJeInsel: {"Tiere": "Ruderboot", "Winter": "Ruderboot", "Fußball": "Ruderboot", "Wald": "Küstensegler", "Natur": "Küstensegler", "Essen&Trinken": "Küstensegler", "Sport": "Küstensegler", "Sommer": "Küstensegler", "Frühling": "Küstensegler", "Fremdwörter": "Fregatte", "Autos": "Fregatte", "Technik": "Expeditionsschiff", "Weltall": "Expeditionsschiff", "Halloween": "Expeditionsschiff", "Wüste": "Expeditionsschiff", "Länder": "U-Boot", "Eishockey": "U-Boot"},
   ausruestungJeInsel: {"Tiere": ["Schaufel", "Kerze"], "Winter": ["Schaufel", "Kerze"], "Fußball": ["Schaufel", "Kerze"], "Wald": ["Laterne", "Spitzhacke"], "Natur": ["Laterne", "Spitzhacke"], "Essen&Trinken": ["Laterne", "Spitzhacke"], "Sport": ["Medizin", "Zitrone"], "Sommer": ["Medizin", "Zitrone"], "Frühling": ["Medizin", "Zitrone"], "Herbst": ["Sturmsegel", "Rettungsring", "Sturmlaterne"], "Urlaub": ["Sturmsegel", "Rettungsring", "Sturmlaterne"], "Fremdwörter": ["Fackel", "Sprengladung"], "Autos": ["Fackel", "Sprengladung"], "Technik": ["Harpune"], "Weltall": ["Harpune"], "Halloween": ["Waffen"], "Wüste": ["Waffen"]},
+  // Gebiet je Insel und je Gebiet die Erklärung des Papageis, warum man Schiff und Ausrüstung braucht
+  gebietJeInsel: {"Tiere": "Küstengebiet", "Winter": "Küstengebiet", "Fußball": "Küstengebiet", "Wald": "Offenes Wasser", "Natur": "Offenes Wasser", "Essen&Trinken": "Offenes Wasser", "Sport": "Skorbut-Gebiet", "Sommer": "Skorbut-Gebiet", "Frühling": "Skorbut-Gebiet", "Herbst": "Wirbelsturm", "Urlaub": "Wirbelsturm", "Fremdwörter": "Tiefsee", "Autos": "Tiefsee", "Technik": "Krakengebiet", "Weltall": "Krakengebiet", "Halloween": "Piratengebiet", "Wüste": "Piratengebiet", "Länder": "Niemandsland", "Eishockey": "Niemandsland"},
+  gebietWarum: {"Küstengebiet": "Arrr, das Küstengebiet! Da ist das Wasser flach und zahm wie ein Goldfisch. Dafür reicht ein Ruderboot! Die alten Piraten haben ihre Schätze hier tief im Sand vergraben. Mit bloßen Händen würdest du ewig buddeln, darum brauchst du eine Schaufel! Und die Kerze leuchtet dir in finsteren Höhlen.", "Offenes Wasser": "Ahoi, offenes Wasser! Hier ist weit und breit kein Land in Sicht. Bis dahin rudern? Da fallen dir ja die Arme ab! Hiss lieber das Segel vom Küstensegler, dann schiebt dich der Wind. Die Laterne pustet kein Wind aus. Und die Inseln hier sind aus hartem Fels, da hilft keine Schaufel! Die Schätze stecken im Stein, und nur die Spitzhacke klopft sie heraus.", "Skorbut-Gebiet": "Hör gut zu, Schiffskamerad! Bis ins Skorbut-Gebiet segelt man viele Wochen. Wer so lange kein frisches Obst futtert, wird krank. Das nennen Piraten Skorbut! Darum: Zitronen an Bord! Und Medizin, falls doch einer schlappmacht.", "Wirbelsturm": "Beim Klabautermann! Im Wirbelsturm heult der Wind. Ein normales Segel reißt da in Fetzen, also her mit dem Sturmsegel! Geht einer über Bord, wirfst du ihm den Rettungsring zu. Und die Sturmlaterne leuchtet dir sogar bei Blitz und Donner.", "Tiefsee": "Festhalten! In der Tiefsee sind die Wellen so hoch wie ein Haus. Kleine Boote kippen da um wie Nussschalen, nur die große Fregatte hält das aus. Die Fackel leuchtet dir in die finsteren Höhlen. Aber pass auf: Riesige Felsbrocken versperren die Eingänge! Die sind zu schwer zum Wegschieben und zu hart für die Spitzhacke. Darum brauchst du eine Sprengladung. KAWUMM, und der Weg ist frei!", "Krakengebiet": "Psst, nicht so laut! Im Krakengebiet wohnt ein riesiger Krake. Mit seinen Armen schnappt er sich ganze Schiffe! Nur das Expeditionsschiff mit seiner Panzerung ist stark genug. Und mit der Harpune hältst du das Biest auf Abstand. Brrr!", "Piratengebiet": "Arrr, das Piratengebiet! Hier lauern fremde Piraten auf Beute, diese Halunken! Gegen dein Expeditionsschiff mit Panzerung und Kanonen haben sie keine Chance. Und mit deinen Waffen verteidigst du deinen Schatz.", "Niemandsland": "Ins Niemandsland hat sich noch kein Pirat getraut! Oben lauern Stürme, Kraken und Halunken. Aber mit dem U-Boot tauchst du einfach unter allem hindurch. Blubb, blubb!"},
   // Begleiter (F-47): Name → Rang, bei dessen Erreichen er zufliegt (Wort in Box 1, ab Box 2 Gefährte)
   begleiter: {"Papagei": "Schiffsjunge"},
   // Bilddatei in images/items/ (ohne .webp); fehlt ein Eintrag, zeigt die App einen Platzhalter
@@ -6649,6 +6652,13 @@ function revealWord() {
     gegenstandWoerterEinsortieren(neu);
     return true;
   }
+  // mit Artikel im Akkusativ: „für den Kompass“, „für das Glas“ (Artikel aus dem Wort oder aus dem Feld artikel)
+  const mitArtikel = name => {
+    const s = (GegenstandModule.wortVon(name, state.words) || GegenstandModule.neuesWort(name))?.stammdaten;
+    const wort = s?.wort || name;
+    const artikel = !/^(der|die|das) /.test(wort) && ['der', 'die', 'das'].includes(s?.artikel) ? `${s.artikel} ` : '';
+    return (artikel + wort).replace(/^der /, 'den ');
+  };
   const undListe = namen => namen.length > 1 ? `${namen.slice(0, -1).join(', ')} und ${namen.at(-1)}` : namen[0];
   // Erklärungen zum Spiel, der Reihe nach (Funktion, weil die Dublonen-Werte erst weiter unten stehen)
   const papageiErklaerungen = () => [
@@ -6661,8 +6671,13 @@ function revealWord() {
     'Ein Gegenstand mit ❓ gehört dir erst, wenn du sein Wort einmal richtig geschrieben hast. So wie ich!',
     'Mit Dublonen kaufst du beim Piraten Seekarten. So entdeckst du neue Inseln.',
     'Auf entdeckten Inseln kannst du im Hafen Expeditionen starten und Münzen erobern.',
-    'Lieber jeden Tag ein bisschen üben als einmal ganz viel. So bleiben die Wörter im Kopf!'
+    'Lieber jeden Tag ein bisschen üben als einmal ganz viel. So bleiben die Wörter im Kopf!',
+    'Merk dir eins, Schiffskamerad: Jedes Meeresgebiet hat seine eigenen Gefahren. Darum braucht jedes sein eigenes Schiff und seine eigene Ausrüstung. Frag mich, ich weiß alles darüber!',
+    ...papageiGebiete().map(g => GEGENSTAND_DATEN.gebietWarum[g])
   ];
+  // Gebiete der entdeckten Inseln (je einmal, in Reihenfolge der Karte), für die es eine Erklärung gibt
+  const papageiGebiete = () => [...new Set(entdeckteInseln().map(e => GEGENSTAND_DATEN.gebietJeInsel?.[e.insel]))]
+    .filter(g => GEGENSTAND_DATEN.gebietWarum?.[g]);
   // Tipps zur Lage: was das Kind gerade als Nächstes tun kann
   function papageiLageTipps() {
     const tipps = [];
@@ -6688,6 +6703,18 @@ function revealWord() {
       return !daten.laufend[i] && muenze && !ExpeditionModule.fehlende(state.words, i, rangIndex(), muenze).length;
     });
     if (insel) tipps.push(`Auf der ${insel}-Insel wartet eine Münze auf dich! Starte im Hafen eine Expedition.`);
+    // Fehlen auf einer entdeckten Insel Schiff oder Ausrüstung, erklärt er, wozu man sie im Gebiet braucht (je Gebiet einmal)
+    const erklaert = new Set();
+    entdeckteInseln().map(x => x.insel).forEach(i => {
+      const gebiet = GEGENSTAND_DATEN.gebietJeInsel?.[i];
+      const warum = GEGENSTAND_DATEN.gebietWarum?.[gebiet];
+      if (!warum || erklaert.has(gebiet) || daten.laufend[i] || !ExpeditionModule.naechsteMuenze(daten, i)) return;
+      const schiff = GEGENSTAND_DATEN.schiffJeInsel?.[i];
+      const fehlt = [...(schiff && !istVorhanden(schiff) ? [schiff] : []), ...ExpeditionModule.ausruestungFehlt(state.words, i)];
+      if (!fehlt.length) return;
+      erklaert.add(gebiet);
+      tipps.push(`Ohne ${undListe(fehlt.map(mitArtikel))} segeln wir nicht zur ${i}-Insel! Warum, fragst du? ${warum}`);
+    });
     return tipps;
   }
   // Hat der Papagei etwas Neues zu sagen? (dann ruft und wackelt er)
@@ -6714,8 +6741,6 @@ function revealWord() {
   }
   // Baupläne (F-46) als Liste „Zutaten = Ergebnis“; gibt den Satz für die Sprechblase zurück
   function papageiBauplanText(namen) {
-    // mit Artikel im Akkusativ: „für den Kompass“, „für das Glas“
-    const mitArtikel = name => (GegenstandModule.wortVon(name, state.words)?.stammdaten?.wort || GegenstandModule.neuesWort(name)?.stammdaten?.wort || name).replace(/^der /, 'den ');
     const was = undListe(namen.map(mitArtikel));
     const teil = name => `<span class="papagei-teil"><span class="bau-bild">${gegenstandBildHtml(name)}</span>${escapeHtml(name)}</span>`;
     document.getElementById('papagei-plaene').innerHTML = namen.map(name => {
