@@ -353,6 +353,14 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .gebaut-liste .gebaut-wort { margin-top: 6px; font-size: 32px; font-weight: 800; }
 .gebaut-text { margin: 10px 0 16px; font-size: 16px; }
 .gebaut-dialog .btn { min-width: 160px; min-height: 52px; font-size: 18px; }
+/* Taufe: Das Kind schreibt den Namen des gebauten Gegenstands (richtig → sofort Box 2) */
+.gebaut-knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.gebaut-eingabe-zeile { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.gebaut-eingabe { box-sizing: border-box; width: 210px; max-width: 60vw; padding: 8px 10px; border: 2px solid #5b3a12; border-radius: 10px; font-size: 24px; font-weight: 700; text-align: center; }
+.gebaut-vorlesen { min-width: 44px; min-height: 44px; border: 0; border-radius: 10px; background: #f3e3c3; font-size: 22px; cursor: pointer; }
+.gebaut-liste .gebaut-wort.richtig { color: #15803d; }
+.gebaut-liste .gebaut-wort.falsch { color: #b91c1c; }
+.gebaut-liste .gebaut-falsch-eingabe { font-size: 16px; color: #b91c1c; text-decoration: line-through; }
 @keyframes gebaut-auftauchen { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .gebaut-liste li { animation: none; } }
 .setting-select { grid-column: 2; min-height: 44px; max-width: 46vw; padding: 9px 8px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; color: #1e293b; font-size: 16px; font-weight: 700; }
@@ -1155,9 +1163,15 @@ button.expedition-karte.gesperrt { cursor: pointer; }
  <button id="pirat-rolle" class="pirat-rolle" type="button" onclick="UIController.piratOeffnen()" aria-label="Eine geheimnisvolle Schriftrolle. Antippen" hidden><img src="./images/schatzkarte-rolle.webp" alt=""><span>Psst …</span></button>
  <dialog id="gebaut-dialog" class="gebaut-dialog" aria-labelledby="gebaut-titel">
   <h2 id="gebaut-titel">🔨 Gebaut!</h2>
-  <ul id="gebaut-liste" class="gebaut-liste"></ul>
-  <p class="gebaut-text">Das Wort liegt jetzt in Box 1. Lerne es beim Entdecken, dann kannst du damit weiterbauen.</p>
-  <form method="dialog"><button class="btn btn-success">Super!</button></form>
+  <form id="gebaut-taufe" onsubmit="event.preventDefault(); UIController.gegenstandTaufen()">
+   <ul id="gebaut-liste" class="gebaut-liste"></ul>
+   <p class="gebaut-text"></p>
+   <div class="gebaut-knoepfe">
+    <button id="gebaut-taufen" type="submit" class="btn btn-success">⚓ Taufen!</button>
+    <button id="gebaut-spaeter" type="button" class="btn btn-secondary" onclick="document.getElementById('gebaut-dialog').close()">Später</button>
+    <button id="gebaut-fertig" type="button" class="btn btn-success" onclick="document.getElementById('gebaut-dialog').close()">Super!</button>
+   </div>
+  </form>
  </dialog>
  <dialog id="insel-fehlt-dialog" class="bau-dialog insel-fehlt-dialog" aria-labelledby="insel-fehlt-titel">
   <h2 id="insel-fehlt-titel"></h2>
@@ -5404,6 +5418,24 @@ function revealWord() {
     return marks;
   }
 
+  // Artikel und Wort werden getrennt geprüft (beim Üben und bei der Taufe eines gebauten Gegenstands):
+  // - Der Artikel darf weggelassen werden. Wird er geschrieben, muss er stimmen.
+  // - Am Anfang großgeschrieben ("Das Geld") zählt er als richtig, wie am Satzanfang.
+  function antwortRichtig(targetWord, userInput) {
+    const articlePattern = /^(der|die|das|ein|eine)\s+/i;
+    const targetArticleMatch = targetWord.match(articlePattern);
+    const inputArticleMatch = userInput.match(articlePattern);
+    const targetArticle = targetArticleMatch ? targetArticleMatch[1] : '';
+    const inputArticle = inputArticleMatch ? inputArticleMatch[1] : '';
+    const wordWithoutArticle = targetArticleMatch ? targetWord.slice(targetArticleMatch[0].length) : targetWord;
+    const inputWithoutArticle = inputArticleMatch ? userInput.slice(inputArticleMatch[0].length) : userInput;
+    const capitalizedTargetArticle = targetArticle ? targetArticle[0].toUpperCase() + targetArticle.slice(1) : '';
+    const articleWrong = inputArticle !== '' &&
+      inputArticle !== targetArticle && inputArticle !== capitalizedTargetArticle;
+    const wordWrong = inputWithoutArticle !== wordWithoutArticle;
+    return { richtig: !articleWrong && !wordWrong, articleWrong, wordWrong, targetArticle, inputArticle, wordWithoutArticle, inputWithoutArticle };
+  }
+
   async function checkDigitalAnswer() {
     if (state.currentWordIndex === -1) return;
 
@@ -5421,21 +5453,7 @@ function revealWord() {
 
     const targetWord = state.words[state.currentWordIndex].stammdaten.wort;
     updateExampleSentence(state.words[state.currentWordIndex], true);
-    // Artikel und Wort werden getrennt geprüft:
-    // - Der Artikel darf weggelassen werden. Wird er geschrieben, muss er stimmen.
-    // - Am Anfang großgeschrieben ("Das Geld") zählt er als richtig, wie am Satzanfang.
-    const articlePattern = /^(der|die|das|ein|eine)\s+/i;
-    const targetArticleMatch = targetWord.match(articlePattern);
-    const inputArticleMatch = userInput.match(articlePattern);
-    const targetArticle = targetArticleMatch ? targetArticleMatch[1] : '';
-    const inputArticle = inputArticleMatch ? inputArticleMatch[1] : '';
-    const wordWithoutArticle = targetArticleMatch ? targetWord.slice(targetArticleMatch[0].length) : targetWord;
-    const inputWithoutArticle = inputArticleMatch ? userInput.slice(inputArticleMatch[0].length) : userInput;
-    const capitalizedTargetArticle = targetArticle ? targetArticle[0].toUpperCase() + targetArticle.slice(1) : '';
-    const articleWrong = inputArticle !== '' &&
-      inputArticle !== targetArticle && inputArticle !== capitalizedTargetArticle;
-    const wordWrong = inputWithoutArticle !== wordWithoutArticle;
-    const isCorrect = !articleWrong && !wordWrong;
+    const { richtig: isCorrect, articleWrong, wordWrong, targetArticle, inputArticle, wordWithoutArticle, inputWithoutArticle } = antwortRichtig(targetWord, userInput);
     state.pendingIsCorrect = isCorrect;
 
     const cardEl = document.getElementById('learning-card');
@@ -7280,7 +7298,7 @@ function revealWord() {
     renderGegenstaende();
   }
   // Baut den Gegenstand (bei manchen Rezepten mehrere, z. B. Wachs und Honig); die Zutaten bleiben erhalten (F-33),
-  // die Wörter kommen in Box 1 (F-32). Danach Ton und einmal groß: Bild und Wort jedes neuen Gegenstands.
+  // die Wörter kommen in Box 1 (F-32). Danach Ton und einmal groß das Bild, dazu die Taufe (zeigeGebaut, F-51).
   async function werkstattBauen() {
     const liste = ladeGegenstaende();
     const rezept = werkstattInhalt.length >= 2 ? GegenstandModule.rezeptFuer(werkstattInhalt) : null;
@@ -7294,7 +7312,7 @@ function revealWord() {
       return;
     }
     werkstattInhalt = [];
-    werkstattMeldung = `🔨 Gebaut: ${neu.map(g => g.name).join(' und ')}! Lerne ${neu.length > 1 ? 'die Wörter' : 'das Wort'} beim Entdecken, dann kannst du damit weiterbauen.`;
+    werkstattMeldung = `🔨 Gebaut: ${neu.map(g => g.name).join(' und ')}!`;
     renderGegenstaende();
     zeigePapagei();
     zeigeGebaut(neu.map(g => g.name));
@@ -7316,17 +7334,62 @@ function revealWord() {
     document.getElementById('bau-grund').textContent = `Grundstoffe, die du finden oder tauschen musst: ${namen.join(', ')}.`;
     document.getElementById('bau-dialog').showModal();
   }
+  // Taufe: Gebaute Gegenstände, deren Wort noch in Box 1 liegt, bekommen gleich hier ihren Namen.
+  // Richtig geschrieben → Box 2, der Gegenstand gehört sofort dem Kind. Falsch oder „Später“ → bleibt in Box 1.
+  let taufNamen = [];
+  const taufWort = name => GegenstandModule.wortVon(name, state.words);
   function zeigeGebaut(namen) {
-    document.getElementById('gebaut-titel').textContent = namen.length > 1 ? '🔨 Gebaut! Gleich zwei neue Gegenstände' : '🔨 Gebaut!';
+    taufNamen = namen.filter(n => (taufWort(n)?.userdaten?.box ?? 0) <= 1);
+    const zwei = namen.length > 1;
+    document.getElementById('gebaut-titel').textContent = zwei ? '🔨 Gebaut! Gleich zwei neue Gegenstände' : '🔨 Gebaut!';
     document.getElementById('gebaut-liste').innerHTML = namen.map(name => {
-      const wort = GegenstandModule.wortVon(name, state.words)?.stammdaten?.wort || name;
-      return `<li><span class="gebaut-bild">${gegenstandBildHtml(name)}</span><span class="gebaut-wort">${escapeHtml(wort)}</span></li>`;
+      const wort = taufWort(name)?.stammdaten?.wort || name;
+      const unten = taufNamen.includes(name)
+        ? `<span class="gebaut-eingabe-zeile"><input class="gebaut-eingabe" data-taufe="${escapeHtml(name)}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Schreib den Namen des neuen Gegenstands">`
+          + `<button type="button" class="gebaut-vorlesen" data-vorlesen="${escapeHtml(wort)}" aria-label="Namen vorlesen" title="Vorlesen">🔊</button></span>`
+        : `<span class="gebaut-wort">${escapeHtml(wort)}</span>`;
+      return `<li><span class="gebaut-bild">${gegenstandBildHtml(name)}</span>${unten}</li>`;
     }).join('');
-    document.querySelector('#gebaut-dialog .gebaut-text').textContent = namen.length > 1
-      ? 'Die Wörter liegen jetzt in Box 1. Lerne sie beim Entdecken, dann kannst du damit weiterbauen.'
-      : 'Das Wort liegt jetzt in Box 1. Lerne es beim Entdecken, dann kannst du damit weiterbauen.';
+    document.querySelectorAll('#gebaut-liste [data-vorlesen]').forEach(k => k.addEventListener('click', () => speakWord(k.dataset.vorlesen)));
+    const taufe = taufNamen.length > 0;
+    document.querySelector('#gebaut-dialog .gebaut-text').textContent = !taufe ? 'Du kannst gleich damit weiterbauen.'
+      : taufNamen.length > 1 ? 'Gib ihnen ihre Namen! Schreibst du sie richtig, gehören sie sofort dir.'
+      : 'Gib ihm seinen Namen! Schreibst du ihn richtig, gehört er sofort dir.';
+    document.getElementById('gebaut-taufen').hidden = !taufe;
+    document.getElementById('gebaut-spaeter').hidden = !taufe;
+    document.getElementById('gebaut-fertig').hidden = taufe;
     AudioModule.playDailyGoalSuccess();
     document.getElementById('gebaut-dialog').showModal();
+    document.querySelector('#gebaut-liste .gebaut-eingabe')?.focus();
+  }
+  async function gegenstandTaufen() {
+    const felder = [...document.querySelectorAll('#gebaut-liste .gebaut-eingabe')];
+    const leer = felder.find(f => !f.value.trim());
+    if (!felder.length || leer) { leer?.focus(); return; }
+    let alleRichtig = true;
+    felder.forEach(feld => {
+      const word = taufWort(feld.dataset.taufe);
+      if (!word) return;
+      const eingabe = feld.value.trim();
+      const richtig = antwortRichtig(word.stammdaten.wort, eingabe).richtig;
+      if (!richtig) alleRichtig = false;
+      // wie eine Karte beim Üben: richtig → Box 2, falsch → bleibt in Box 1 (Fehler zählt)
+      LeitnerModule.evaluateAnswer(word, richtig, state.words, false, false, !richtig, rueckfallRegel());
+      feld.closest('.gebaut-eingabe-zeile').outerHTML = `<span class="gebaut-wort ${richtig ? 'richtig' : 'falsch'}">${richtig ? '✓' : '✗'} ${escapeHtml(word.stammdaten.wort)}</span>`
+        + (richtig ? '' : `<span class="gebaut-falsch-eingabe">${escapeHtml(eingabe)}</span>`);
+    });
+    alleRichtig ? AudioModule.playSuccess() : AudioModule.playError();
+    document.querySelector('#gebaut-dialog .gebaut-text').textContent = alleRichtig
+      ? (felder.length > 1 ? '⚓ Getauft! Jetzt gehören sie dir. Du kannst gleich damit weiterbauen.' : '⚓ Getauft! Jetzt gehört er dir. Du kannst gleich damit weiterbauen.')
+      : 'Fast! So schreibt man es richtig. Was noch nicht stimmt, liegt in Box 1: Lerne es beim Entdecken, dann gehört es dir.';
+    document.getElementById('gebaut-taufen').hidden = true;
+    document.getElementById('gebaut-spaeter').hidden = true;
+    document.getElementById('gebaut-fertig').hidden = false;
+    document.getElementById('gebaut-fertig').focus();
+    taufNamen = [];
+    if (!await saveAndRefresh()) alert('Die Taufe konnte nicht gespeichert werden.');
+    renderGegenstaende();
+    zeigePapagei();
   }
 
   // Ziehen mit Maus (sofort) und Finger (nach kurzem Festhalten, damit die Liste scrollbar bleibt).
@@ -7665,6 +7728,7 @@ function revealWord() {
     piratAblehnen,
     werkstattLeeren,
     werkstattBauen,
+    gegenstandTaufen,
     setRueckfall,
     celebrationWeiter,
     beendenZumHafen,
