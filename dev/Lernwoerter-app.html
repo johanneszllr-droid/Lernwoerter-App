@@ -218,9 +218,6 @@
  .panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #f1f5f9; }
  .panel-heading h2 { margin: 0; color: #1e293b; font-size: 18px; font-weight: 800; }
  .panel-heading p { margin: 5px 0 0; color: #64748b; font-size: 12px; line-height: 1.5; }
- .new-word-form { display: flex; align-items: center; justify-content: center; gap: 8px; }
- .new-word-form input { flex: 1; min-width: 0; min-height: 48px; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 14px; background: #f8fafc; font-size: 15px; outline: none; }
- .new-word-form input:focus { border-color: #6366f1; background: white; }
  .btn, .btn-secondary, .btn-success, .btn-danger, .btn-warning { min-height: 44px; padding: 10px 16px; border: 0; border-radius: 13px; font-size: 13px; font-weight: 800; cursor: pointer; }
  .btn { background: #4f46e5; color: white; }
  .btn-secondary { background: #f1f5f9; color: #475569; }
@@ -234,6 +231,9 @@
  .word-search label { color: #64748b; font-size: 12px; font-weight: 700; }
  .word-search input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 12px; background: white; color: #1e293b; outline: none; }
  .word-search input:focus { border-color: #6366f1; }
+ .word-add-button { width: 100%; margin-top: 8px; overflow-wrap: anywhere; }
+ .word-add-button[hidden], .word-group-actions[hidden] { display: none; }
+ .word-group-toggle:disabled { cursor: default; }
  .word-group-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
  .word-group-actions .btn { min-height: 38px; padding: 7px 11px; border-radius: 11px; font-size: 12px; }
  #sort-select { min-height: 38px; padding: 7px 10px; border: 1px solid #e2e8f0; border-radius: 11px; background: white; color: #475569; font-size: 12px; }
@@ -676,8 +676,6 @@ button.expedition-karte.gesperrt { cursor: pointer; }
   .status-row { gap: 6px; }
   .profile-chip { gap: 6px; padding-right: 11px; font-size: 16px; }
   #profile-chip-avatar { width: 30px; height: 30px; font-size: 21px; }
-  .new-word-form { align-items: stretch; flex-direction: column; }
-  .new-word-form .btn { width: 100%; }
   .storage-note { align-items: flex-start; }
   .storage-note button { padding: 0; }
  }
@@ -893,18 +891,8 @@ button.expedition-karte.gesperrt { cursor: pointer; }
   </main>
 
   <section id="manage-tab" class="app-view" style="display: none;">
-   <div class="bento-panel">
-    <div class="panel-heading">
-     <div><h2>Wörterbuch & Editor</h2><p>Wörter hinzufügen, Intensiv-Markierungen setzen und Einträge bearbeiten.</p></div>
-    </div>
-    <div class="new-word-form">
-     <input type="search" id="new-word" placeholder="Neues Wort eingeben..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" onkeydown="if(event.key==='Enter') addWord()">
-     <button class="btn" onclick="addWord()">＋ Hinzufügen</button>
-    </div>
-   </div>
-
    <div class="manage-header">
-    <h2>Alle Wörter</h2>
+    <h2>Wörterbuch & Editor</h2>
     <div>
      <label for="sort-select" style="color: #64748b; font-size: 12px; font-weight: 700; margin-right: 5px;">Sortierung</label>
      <select id="sort-select" onchange="renderWordList()">
@@ -914,10 +902,11 @@ button.expedition-karte.gesperrt { cursor: pointer; }
     </div>
    </div>
    <div class="word-search">
-    <label for="word-search">Wörter suchen</label>
-    <input type="search" id="word-search" placeholder="Wort, Artikel oder Plural eingeben..." autocomplete="off" oninput="renderWordList()">
+    <label for="word-search">Wort suchen oder hinzufügen</label>
+    <input type="search" id="word-search" placeholder="Wort eingeben..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" oninput="renderWordList()">
    </div>
-   <div class="word-group-actions" aria-label="Gruppensteuerung">
+   <button class="btn word-add-button" type="button" id="word-add-btn" onclick="addWord()" hidden></button>
+   <div class="word-group-actions" id="word-group-actions" aria-label="Gruppensteuerung">
     <button class="btn btn-secondary" type="button" onclick="UIController.setWordGroupsCollapsed(true)">Alle zuklappen</button>
     <button class="btn btn-secondary" type="button" onclick="UIController.setWordGroupsCollapsed(false)">Alle aufklappen</button>
    </div>
@@ -5772,14 +5761,18 @@ function revealWord() {
     nextWord(false);
   }
 
+  // Gleiches Wort auch mit oder ohne Artikel erkennen („Kürbisse“ = „die Kürbisse“)
+  function findeGleichesWort(text) {
+    const vergleich = wort => WortIdModule.ohneArtikel(wort).toLocaleLowerCase('de');
+    return state.words.find(w => vergleich(w.stammdaten.wort) === vergleich(text));
+  }
+
   async function addWord() {
-    const input = document.getElementById('new-word');
+    const input = document.getElementById('word-search');
     const val = input.value.trim();
     if (!val) return;
 
-    // Gleiches Wort auch mit oder ohne Artikel erkennen („Kürbisse“ = „die Kürbisse“)
-    const vergleich = text => WortIdModule.ohneArtikel(text).toLocaleLowerCase('de');
-    const existingWord = state.words.find(w => vergleich(w.stammdaten.wort) === vergleich(val));
+    const existingWord = findeGleichesWort(val);
 
     if (existingWord && WortIdModule.ohneArtikel(existingWord.stammdaten.wort) === WortIdModule.ohneArtikel(val)) {
       alert(`„${existingWord.stammdaten.wort}“ steht schon im Wörterbuch (${LeitnerModule.getBoxLabel(existingWord.userdaten?.box ?? 0)}).`);
@@ -5804,9 +5797,11 @@ function revealWord() {
       if (state.currentWordIndex >= 0) state.currentWordIndex++;
     }
 
-    input.value = '';
     await saveAndRefresh();
     renderWordList();
+    // Das neue Wort bleibt als Treffer sichtbar; Weitertippen ersetzt es durch das nächste
+    input.focus();
+    input.select();
   }
 
   async function deleteWord(id) {
@@ -7527,7 +7522,14 @@ function revealWord() {
   function renderWordList() {
     const ul = document.getElementById('word-list');
     const sortBy = document.getElementById('sort-select').value;
-    const searchTerm = document.getElementById('word-search').value.trim().toLocaleLowerCase('de');
+    const eingabe = document.getElementById('word-search').value.trim();
+    // „der Igel“ findet auch „Igel“
+    const searchTerm = WortIdModule.ohneArtikel(eingabe).toLocaleLowerCase('de');
+    // Maßgeblich ist das genaue Wort, nicht die Trefferzahl: „Haus“ findet auch „Haustür“
+    const addButton = document.getElementById('word-add-btn');
+    addButton.hidden = !searchTerm || Boolean(findeGleichesWort(eingabe));
+    addButton.textContent = `＋ „${eingabe}“ hinzufügen`;
+    document.getElementById('word-group-actions').hidden = Boolean(searchTerm);
     const cleanForSort = str => (str || '').toLowerCase().replace(/^(der|die|das|ein|eine)\s+/i, '');
     const storageWords = state.words.filter(word => word.userdaten?.box === 0);
 
@@ -7563,7 +7565,8 @@ function revealWord() {
 
     ul.innerHTML = groups.map((group, index) => {
       const { key, label, words } = group;
-      const collapsed = collapsedWordGroups.has(key);
+      // Beim Suchen sind alle Gruppen mit Treffern offen; danach gilt wieder der gemerkte Zustand
+      const collapsed = !searchTerm && collapsedWordGroups.has(key);
       const groupId = `word-group-${index}`;
       const countLabel = words.length === 1 ? '1 Wort' : `${words.length} Wörter`;
       const entries = words.map(word => {
@@ -7618,10 +7621,10 @@ function revealWord() {
 
       return `
       <li class="word-group">
-       <button type="button" class="word-group-toggle" aria-expanded="${!collapsed}" aria-controls="${groupId}" data-group-key="${escapeHtml(key)}" onclick="UIController.toggleWordGroup(this.dataset.groupKey)">
+       <button type="button" class="word-group-toggle" aria-expanded="${!collapsed}" aria-controls="${groupId}" data-group-key="${escapeHtml(key)}" onclick="UIController.toggleWordGroup(this.dataset.groupKey)" ${searchTerm ? 'disabled' : ''}>
         <span class="word-group-label">${escapeHtml(label)}</span>
         <span class="word-group-count">${countLabel}</span>
-        <span class="word-group-indicator" aria-hidden="true">${collapsed ? '+' : '−'}</span>
+        <span class="word-group-indicator" aria-hidden="true">${searchTerm ? '' : collapsed ? '+' : '−'}</span>
        </button>
        <ul class="word-group-content" id="${groupId}" ${collapsed ? 'hidden' : ''}>${entries}</ul>
       </li>`;
