@@ -746,15 +746,13 @@ button.expedition-karte.gesperrt { cursor: pointer; }
  @media (prefers-reduced-motion: reduce) { .saison-szene i { top: var(--ruhe); animation: none; } }
  </style>
 <script>
- // Besucherzähler (GoatCounter, ohne Cookies): zählt nur die veröffentlichte Version auf GitHub Pages,
+ // Besucherzähler (GoatCounter): ruft einmal pro Aufruf ein unsichtbares Zählbild ab, ohne fremdes Skript und ohne Cookies.
+ // Mitgeschickt wird nur der feste Seitenname. Zählt nur die veröffentlichte Version auf GitHub Pages,
  // nicht die Testversion (/dev/), nicht lokal und nicht auf einem eigenen Server.
  if (location.hostname === 'johanneszllr-droid.github.io' && !location.pathname.includes('/Lernwoerter-App/dev/')) {
-  window.goatcounter = { endpoint: 'https://joez86.goatcounter.com/count' };
-  const counterScript = document.createElement('script');
-  counterScript.async = true;
-  counterScript.src = 'https://gc.zgo.at/count.js';
-  counterScript.dataset.goatcounter = 'https://joez86.goatcounter.com/count';
-  document.head.appendChild(counterScript);
+  const zaehlbild = new Image(1, 1);
+  zaehlbild.referrerPolicy = 'no-referrer';
+  zaehlbild.src = 'https://joez86.goatcounter.com/count?p=/Lernwoerter-app.html';
  }
 </script>
 </head>
