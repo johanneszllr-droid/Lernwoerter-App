@@ -383,6 +383,48 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .papagei-plaene { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
 .papagei-plaene li { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; padding: 10px; border-radius: 14px; background: #fffaf0; color: #3b2a14; }
 .papagei-plaene b { font-size: 22px; color: #92400e; }
+.papagei-plaene-titel { margin: 0 0 8px; color: #fff; font-size: 17px; text-align: center; }
+.papagei-plaene-titel[hidden] { display: none; }
+/* Flaschenpost (F-54): bringt neue Baupläne; Rufknopf unten in der Mitte, Fenster mit dem Hafenbecken */
+.post-knopf { position: fixed; left: calc(50% - 50px); width: 100px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: center; padding: 6px 0; border: 0; background: none; cursor: pointer; }
+.post-knopf[hidden] { display: none; }
+.post-knopf img { width: 72px; height: 72px; object-fit: contain; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); animation: rolle-wackelt 2.4s ease-in-out infinite; }
+.post-knopf span { margin-top: 2px; padding: 2px 10px; border-radius: 999px; background: #0e7490; color: #fff; font-size: 14px; font-weight: 800; }
+.post-knopf:focus-visible { outline: 3px solid #a5b4fc; border-radius: 12px; }
+.post-dialog { box-sizing: border-box; width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 16px; border: 3px solid #0e7490; border-radius: 18px; background: linear-gradient(#123047, #0f172a); text-align: center; }
+.post-dialog::backdrop { background: rgba(15,23,42,.75); }
+.post-dialog .btn { display: block; margin: 0 auto; min-width: 180px; min-height: 52px; font-size: 18px; }
+.post-dialog .btn[hidden] { display: none; }
+.post-szene { position: relative; height: 170px; margin: -16px -16px 14px; overflow: hidden; border-radius: 15px 15px 0 0; background: linear-gradient(rgba(15,23,42,.1) 70%, #123047), url('./images/hafenbecken.webp') 68% 80% / 175% auto no-repeat; }
+.post-titel { position: absolute; left: 0; right: 0; top: 10px; margin: 0; color: #e0f2fe; font-size: 20px; font-weight: 800; text-shadow: 0 1px 4px #000; }
+/* Die Flasche treibt aus der Ferne heran, wird größer und schaukelt dann halb im Wasser */
+.post-treiben { position: absolute; inset: 0; transform-origin: 50% 132px; animation: post-heran 6s ease-out both; }
+.post-schwimmt { position: absolute; left: 50%; top: 67px; width: 84px; height: 65px; margin-left: -42px; overflow: hidden; transform-origin: 50% 100%; animation: post-schaukeln 3.2s ease-in-out infinite; }
+.post-schwimmt img { display: block; width: 84px; height: auto; transform: rotate(-62deg) translate(-6px, 8px); filter: drop-shadow(0 3px 4px rgba(0,0,0,.6)); }
+.post-spiegel { position: absolute; left: 50%; top: 132px; width: 70px; height: 22px; margin-left: -35px; overflow: hidden; opacity: .28; filter: blur(1.5px); transform: scaleY(-1); animation: post-schaukeln 3.2s ease-in-out infinite; }
+.post-spiegel img { width: 70px; transform: rotate(-62deg) translate(-4px, 4px); }
+.post-schaum { position: absolute; left: 50%; top: 126px; width: 120px; height: 12px; margin-left: -60px; border-radius: 50%; background: radial-gradient(rgba(224,242,254,.55), rgba(224,242,254,.15) 55%, transparent 72%); animation: post-welle 3.2s ease-in-out infinite; }
+@keyframes post-heran { 0% { transform: translate(-70px, -40px) scale(.3); opacity: 0; } 8% { opacity: 1; } 100% { transform: none; opacity: 1; } }
+@keyframes post-schaukeln { 0%, 100% { transform: translateY(0) rotate(-6deg); } 50% { transform: translateY(-4px) rotate(6deg); } }
+@keyframes post-welle { 0%, 100% { transform: scaleX(1); opacity: .9; } 50% { transform: scaleX(.8); opacity: .5; } }
+.post-brief { animation: post-aufklappen .5s ease-out; }
+.post-brief[hidden] { display: none; }
+@keyframes post-aufklappen { from { opacity: 0; transform: translateY(14px) scale(.96); } }
+.post-papagei { margin: 10px 0 12px; color: #e0f2fe; font-size: 15px; }
+/* Der Brief als Schatzkarte: Pergament mit Flecken und gerissenem Rand, Kompassrose, Weg zum ✕ */
+.schatzbrief { position: relative; padding: 22px 20px 16px; text-align: left; color: #3b2a14; font-family: Georgia, "Times New Roman", serif;
+  background: radial-gradient(circle at 15% 20%, rgba(146,64,14,.18), transparent 30%), radial-gradient(circle at 85% 78%, rgba(146,64,14,.22), transparent 35%), radial-gradient(circle at 70% 8%, rgba(120,53,15,.14), transparent 25%), #f3e2b5;
+  box-shadow: inset 0 0 40px rgba(120,53,15,.45);
+  clip-path: polygon(0% 3%, 6% 0%, 14% 2%, 24% 0%, 37% 2%, 49% 0%, 61% 2%, 73% 0%, 86% 2%, 100% 0%, 98% 12%, 100% 26%, 98% 41%, 100% 57%, 98% 72%, 100% 87%, 98% 100%, 85% 98%, 72% 100%, 58% 98%, 45% 100%, 31% 98%, 18% 100%, 5% 98%, 0% 100%, 2% 85%, 0% 70%, 2% 54%, 0% 38%, 2% 22%); }
+.schatzbrief::before { content: ""; position: absolute; right: 12px; top: 10px; width: 48px; height: 48px; opacity: .55; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='30' fill='none' stroke='%237c2d12' stroke-width='3'/%3E%3Cpath d='M50 4L58 42L96 50L58 58L50 96L42 58L4 50L42 42Z' fill='%237c2d12'/%3E%3Cpath d='M50 4L58 42L50 50ZM96 50L58 58L50 50ZM50 96L42 58L50 50ZM4 50L42 42L50 50Z' fill='%23f3e2b5'/%3E%3C/svg%3E") center / contain no-repeat; }
+.schatzbrief p { margin: 0 0 10px; padding-right: 48px; font-size: 16px; line-height: 1.4; font-style: italic; }
+.schatzbrief .schatzbrief-gruss { margin: 6px 0 0; padding-right: 0; text-align: right; font-size: 14px; }
+.schatz-plaene { margin: 4px 0 10px; padding: 0; list-style: none; display: grid; gap: 12px; }
+.schatz-plaene li { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; padding: 8px 2px; border-top: 2px dashed rgba(124,45,18,.55); border-bottom: 2px dashed rgba(124,45,18,.55); }
+.schatz-plaene b { font-size: 22px; color: #7c2d12; }
+.schatz-ziel { position: relative; display: inline-flex; gap: 6px; }
+.schatz-ziel::after { content: "✕"; position: absolute; top: -8px; right: -10px; color: #b91c1c; font: 900 26px/1 Georgia, serif; transform: rotate(-8deg); pointer-events: none; }
 .papagei-teil { display: inline-flex; flex-direction: column; align-items: center; font-size: 14px; font-weight: 700; }
 .papagei-teil .bau-bild { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; font-size: 30px; }
 .papagei-teil .bau-bild img { width: 44px; height: 44px; object-fit: contain; }
@@ -392,7 +434,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .papagei-blaettern[hidden] { display: none; }
 .papagei-blaettern button { min-width: 48px; min-height: 44px; border: 0; border-radius: 12px; background: rgba(255,255,255,.9); color: #065f46; font-size: 20px; cursor: pointer; }
 .papagei-blaettern button:focus-visible { outline: 3px solid #a5b4fc; }
-@media (prefers-reduced-motion: reduce) { .papagei-knopf, .pirat-rolle, .karte-nebel-weg, .expedition-karte::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .papagei-knopf, .pirat-rolle, .karte-nebel-weg, .expedition-karte::after, .post-knopf img, .post-treiben, .post-schwimmt, .post-spiegel, .post-schaum, .post-brief { animation: none; } }
 .schatzkarte-leer { margin: 0; font-style: italic; }
 .schaetze-bereich { margin: 14px 0 18px; }
 .schaetze-bereich h3 { margin: 0; font-size: 17px; }
@@ -647,7 +689,7 @@ button.expedition-karte.gesperrt { cursor: pointer; }
   /* Ort steht schon in der unteren Leiste; im Elternbereich bleibt der Titel */
   body:has(.kid-tab.active) .current-section { display: none; }
   /* Kompakte Schreibansicht bei offener Bildschirmtastatur */
-  body.schreibt .app-header, body.schreibt .kid-nav, body.schreibt .learning-toolbar, body.schreibt .learning-card-header, body.schreibt .papagei-knopf, body.schreibt .pirat-rolle { display: none; }
+  body.schreibt .app-header, body.schreibt .kid-nav, body.schreibt .learning-toolbar, body.schreibt .learning-card-header, body.schreibt .papagei-knopf, body.schreibt .post-knopf, body.schreibt .pirat-rolle { display: none; }
   body.schreibt .app-shell { padding-top: 8px; }
   body.schreibt .learning-card { min-height: 0; padding: 10px 12px; }
   body.schreibt .learning-card-main { flex: none; padding: 0 0 10px; }
@@ -1197,6 +1239,7 @@ button.expedition-karte.gesperrt { cursor: pointer; }
  <dialog id="papagei-dialog" class="papagei-dialog" aria-label="Nachricht vom Papagei">
   <p id="papagei-text" class="pirat-blase" aria-live="polite"></p>
   <p id="papagei-gross" class="papagei-gross" aria-hidden="true">🦜📜</p>
+  <h3 id="papagei-plaene-titel" class="papagei-plaene-titel" hidden>📜 Deine Baupläne</h3>
   <ul id="papagei-plaene" class="papagei-plaene"></ul>
   <div id="papagei-blaettern" class="papagei-blaettern" hidden>
    <button type="button" onclick="UIController.papageiBlaettern(-1)" aria-label="Vorheriger Tipp">◀</button>
@@ -1204,6 +1247,16 @@ button.expedition-karte.gesperrt { cursor: pointer; }
    <button type="button" onclick="UIController.papageiBlaettern(1)" aria-label="Nächster Tipp">▶</button>
   </div>
   <form method="dialog"><button class="btn btn-success">Danke, Papagei!</button></form>
+ </dialog>
+ <button id="post-knopf" class="post-knopf" type="button" onclick="UIController.flaschenpostOeffnen()" aria-label="Eine Flaschenpost ist angekommen. Antippen" hidden><img src="./images/flaschenpost.webp" alt=""><span>Post!</span></button>
+ <dialog id="post-dialog" class="post-dialog" aria-label="Flaschenpost">
+  <div class="post-szene" aria-hidden="true"><p class="post-titel">🌊 Eine Flaschenpost treibt heran!</p><div class="post-treiben"><span class="post-schaum"></span><div class="post-spiegel"><img src="./images/flaschenpost.webp" alt=""></div><div class="post-schwimmt"><img src="./images/flaschenpost.webp" alt=""></div></div></div>
+  <button id="post-oeffnen" class="btn btn-success" type="button" onclick="UIController.flaschenpostLesen()">Flaschenpost öffnen</button>
+  <div id="post-brief" class="post-brief" hidden>
+   <div class="schatzbrief"><p id="post-text"></p><ul id="post-plaene" class="schatz-plaene"></ul><p class="schatzbrief-gruss">– ein alter Schiffsbaumeister</p></div>
+   <p id="post-papagei" class="post-papagei"></p>
+   <button class="btn btn-success" type="button" onclick="UIController.flaschenpostZurWerkstatt()">Ab in die Werkstatt!</button>
+  </div>
  </dialog>
  <dialog id="pirat-dialog" class="pirat-dialog" aria-label="Angebot des Piraten">
   <p id="pirat-text" class="pirat-blase" aria-live="polite"></p>
@@ -6634,15 +6687,65 @@ function revealWord() {
     blockierendeZiele().forEach(z => suche(z, []));
     return [...treffer];
   }
-  const papageiDaten = () => StorageModule.getProfilDaten('papagei') || {};
-  // Gegenstände, die der Papagei heute noch nicht gemeldet hat
-  function papageiNeu() {
+  // F-54: Neue Baupläne kommen per Flaschenpost; der Papagei hebt sie auf, bis der Gegenstand gebaut ist.
+  // Profilfeld `bauplaene`: { Gegenstand: Datum, an dem die Flaschenpost ihn gebracht hat }
+  const bauplanDaten = () => StorageModule.getProfilDaten('bauplaene') || {};
+  const neueBauplaene = () => papageiBauplaene().filter(name => !bauplanDaten()[name]);
+  function aufbewahrteBauplaene() {
+    if (serverMode) return [];
+    const besitz = new Set(ladeGegenstaende().map(g => g.name));
+    return Object.keys(bauplanDaten()).filter(name => !besitz.has(name) && GegenstandModule.rezeptVon(name));
+  }
+  // Baupläne als Liste „Zutaten + … = Ergebnis“ (das Ergebnis ist auf der Schatzkarte mit ✕ markiert)
+  function bauplanListeHtml(namen) {
+    const teil = name => `<span class="papagei-teil"><span class="bau-bild">${gegenstandBildHtml(name)}</span>${escapeHtml(name)}</span>`;
+    return namen.map(name => {
+      const r = GegenstandModule.rezeptVon(name);
+      return `<li>${r.zutaten.map(teil).join('<b aria-hidden="true">+</b>')}<b aria-hidden="true">=</b>`
+        + `<span class="schatz-ziel">${GegenstandModule.ergebnisse(r).map(teil).join('<b aria-hidden="true">+</b>')}</span></li>`;
+    }).join('');
+  }
+  let postTab = null;
+  let postInhalt = [];
+  function zeigeFlaschenpost(tab = postTab) {
+    postTab = tab;
+    document.getElementById('post-knopf').hidden = !((tab === 'hafen' || tab === 'treasure') && neueBauplaene().length);
+  }
+  function flaschenpostOeffnen() {
+    postInhalt = neueBauplaene();
+    if (!postInhalt.length) return;
+    document.getElementById('post-oeffnen').hidden = false;
+    document.getElementById('post-brief').hidden = true;
+    const treiben = document.querySelector('#post-dialog .post-treiben');
+    treiben.style.animation = 'none';
+    void treiben.offsetWidth; // Animation bei jedem Öffnen neu starten
+    treiben.style.animation = '';
+    AudioModule.playDailyGoalSuccess();
+    document.getElementById('post-dialog').showModal();
+  }
+  function flaschenpostLesen() {
     const heute = DailyLearningModule.getLocalDate();
-    const gemeldet = papageiDaten();
-    return papageiBauplaene().filter(name => gemeldet[name] !== heute);
+    if (!StorageModule.setProfilDaten({ bauplaene: { ...bauplanDaten(), ...Object.fromEntries(postInhalt.map(n => [n, heute])) } })) {
+      alert('Der Bauplan konnte nicht gespeichert werden.');
+      return;
+    }
+    const mehrere = postInhalt.length > 1;
+    document.getElementById('post-text').textContent = `Ahoi! Wer diese Flasche findet: Du hast schon alles für ${undListe(postInhalt.map(mitArtikel))}! `
+      + (mehrere ? 'Hier sind die Baupläne:' : 'Hier ist der Bauplan:');
+    document.getElementById('post-plaene').innerHTML = bauplanListeHtml(postInhalt);
+    document.getElementById('post-papagei').textContent = mehrere
+      ? '🦜 Der Papagei hebt die Baupläne für dich auf, bis du alles gebaut hast.'
+      : '🦜 Der Papagei hebt den Bauplan für dich auf, bis du ihn gebaut hast.';
+    document.getElementById('post-oeffnen').hidden = true;
+    document.getElementById('post-brief').hidden = false;
+    zeigePapagei();
+  }
+  function flaschenpostZurWerkstatt() {
+    document.getElementById('post-dialog').close();
+    showTab('treasure');
   }
   // F-47: Der Papagei als Begleiter. Drei Akte:
-  //  besucher   – das Kind hat ihn noch nicht: er kommt nur mit Bauplänen vorbei (F-46)
+  //  besucher   – das Kind hat ihn noch nicht: er sitzt nur da, wenn er Baupläne aufbewahrt (F-54)
   //  zugeflogen – ab Rang Schiffsjunge gehört er zu den Gegenständen, sein Wort liegt in Box 1 (❓)
   //  gefaehrte  – Wort ab Box 2: er sitzt immer im Hafen und in der Schatztruhe, gibt Tipps und erklärt das Spiel
   // Profilfeld `begleiter`: { begruesst, freund, tippTag, lageNr, erklNr, zuletzt }
@@ -6733,7 +6836,6 @@ function revealWord() {
   }
   // Hat der Papagei etwas Neues zu sagen? (dann ruft und wackelt er)
   function papageiHatNeues(phase = papageiPhase()) {
-    if (papageiNeu().length) return true;
     const b = begleiterDaten();
     if (phase === 'zugeflogen') return !b.begruesst;
     if (phase === 'gefaehrte') return !b.freund || b.tippTag !== DailyLearningModule.getLocalDate();
@@ -6746,24 +6848,13 @@ function revealWord() {
     const knopf = document.getElementById('papagei-knopf');
     const phase = papageiPhase();
     const neues = papageiHatNeues(phase);
-    knopf.hidden = !((tab === 'hafen' || tab === 'treasure') && (neues || phase === 'gefaehrte'));
+    zeigeFlaschenpost(tab);
+    knopf.hidden = !((tab === 'hafen' || tab === 'treasure') && (neues || phase === 'gefaehrte' || aufbewahrteBauplaene().length));
     if (knopf.hidden) return;
     knopf.classList.toggle('ruhig', !neues);
     document.getElementById('papagei-ruf').textContent = neues ? 'Krraah!' : 'Tipp?';
     document.getElementById('papagei-vogel').innerHTML = phase === 'besucher' ? '🦜' : gegenstandBildHtml(PAPAGEI);
     knopf.setAttribute('aria-label', phase === 'gefaehrte' && !neues ? 'Dein Papagei. Antippen für einen Tipp' : 'Der Papagei hat eine Nachricht. Antippen');
-  }
-  // Baupläne (F-46) als Liste „Zutaten = Ergebnis“; gibt den Satz für die Sprechblase zurück
-  function papageiBauplanText(namen) {
-    const was = undListe(namen.map(mitArtikel));
-    const teil = name => `<span class="papagei-teil"><span class="bau-bild">${gegenstandBildHtml(name)}</span>${escapeHtml(name)}</span>`;
-    document.getElementById('papagei-plaene').innerHTML = namen.map(name => {
-      const r = GegenstandModule.rezeptVon(name);
-      return `<li>${r.zutaten.map(teil).join('<b aria-hidden="true">+</b>')}<b aria-hidden="true">=</b>${GegenstandModule.ergebnisse(r).map(teil).join('<b aria-hidden="true">+</b>')}</li>`;
-    }).join('');
-    const heute = DailyLearningModule.getLocalDate();
-    StorageModule.setProfilDaten({ papagei: { ...papageiDaten(), ...Object.fromEntries(namen.map(n => [n, heute])) } });
-    return `Du hast schon alles für ${was}! ${namen.length > 1 ? 'Hier sind die Baupläne.' : 'Hier ist der Bauplan.'} Ab in die Werkstatt in der Schatztruhe!`;
   }
   // Nächster Tipp: abwechselnd ein Tipp zur Lage und eine Erklärung, jeweils der Reihe nach
   function papageiNaechsterTipp() {
@@ -6778,10 +6869,12 @@ function revealWord() {
   function papageiOeffnen() {
     const phase = papageiPhase();
     const b = begleiterDaten();
-    const plaene = papageiNeu();
+    const plaene = aufbewahrteBauplaene();
     const vogel = gegenstandBildHtml(PAPAGEI);
     let text, bild = `${vogel}💬`;
-    document.getElementById('papagei-plaene').innerHTML = '';
+    // Aufbewahrte Baupläne (F-54) stehen immer unten im Fenster, bis sie gebaut sind
+    document.getElementById('papagei-plaene').innerHTML = bauplanListeHtml(plaene);
+    document.getElementById('papagei-plaene-titel').hidden = !plaene.length;
     if (phase === 'zugeflogen' && !b.begruesst) {
       text = `Krraah! Hallo, ${RangModule.RAENGE[rangIndex()].name}! Ich bin dir zugeflogen und will auf deinem Schiff bleiben. `
         + 'Aber zuerst musst du meinen Namen richtig schreiben: Papagei! Ich warte in Box 1.';
@@ -6792,40 +6885,38 @@ function revealWord() {
         + 'Tipp mich an, wann immer du Hilfe brauchst. Ich erkläre dir alles!';
       bild = `${vogel}❤️`;
       begleiterMerken({ freund: DailyLearningModule.getLocalDate(), tippTag: DailyLearningModule.getLocalDate() });
-    } else if (plaene.length) {
-      text = `Krraah! Ich hab’s gesehen! ${papageiBauplanText(plaene)}`;
-      bild = phase === 'besucher' ? '🦜📜' : `${vogel}📜`;
     } else if (phase === 'gefaehrte') {
       text = `Krraah! ${papageiNaechsterTipp()}`;
     } else if (phase === 'zugeflogen') {
       text = 'Krraah! Schreib erst meinen Namen richtig, dann bleibe ich für immer bei dir. Ich warte in Box 1!';
       bild = vogel;
+    } else if (plaene.length) {
+      text = 'Krraah! Ich bin nur zu Besuch, aber ich hebe deine Baupläne auf. Bau sie in der Werkstatt in der Schatztruhe!';
+      bild = '🦜📜';
     } else return;
     // Als Gefährte kann man alle verfügbaren Tipps durchblättern: erst die Lage-Tipps, dann die Erklärungen.
-    // Die Nachricht, mit der er sich meldet, steht vorn (Bauplan, Begrüßung) oder an ihrer Stelle in der Liste.
+    // Die Nachricht, mit der er sich meldet, steht vorn (Begrüßung) oder an ihrer Stelle in der Liste.
     papageiListe = [];
     papageiPos = 0;
     if (phase === 'gefaehrte') {
       papageiListe = [...new Set([...papageiLageTipps(), ...papageiErklaerungen()])]
-        .map(t => ({ text: `Krraah! ${t}`, bild: `${vogel}💬`, plaene: '' }));
+        .map(t => ({ text: `Krraah! ${t}`, bild: `${vogel}💬` }));
       papageiPos = papageiListe.findIndex(e => e.text === text);
       if (papageiPos < 0) {
-        papageiListe.unshift({ text, bild, plaene: document.getElementById('papagei-plaene').innerHTML });
+        papageiListe.unshift({ text, bild });
         papageiPos = 0;
       }
     }
-    papageiAnzeigen(papageiListe.length ? papageiListe[papageiPos] : { text, bild, plaene: null });
+    papageiAnzeigen(papageiListe.length ? papageiListe[papageiPos] : { text, bild });
     zeigePapagei();
     AudioModule.playDailyGoalSuccess();
     document.getElementById('papagei-dialog').showModal();
   }
   let papageiListe = [];
   let papageiPos = 0;
-  // plaene: null = Bauplan-Liste so lassen (schon gefüllt), sonst deren HTML
   function papageiAnzeigen(eintrag) {
     document.getElementById('papagei-text').textContent = eintrag.text;
     document.getElementById('papagei-gross').innerHTML = eintrag.bild;
-    if (eintrag.plaene !== null) document.getElementById('papagei-plaene').innerHTML = eintrag.plaene;
     const mehrere = papageiListe.length > 1;
     document.getElementById('papagei-blaettern').hidden = !mehrere;
     if (mehrere) document.getElementById('papagei-nr').textContent = `${papageiPos + 1} / ${papageiListe.length}`;
@@ -7814,6 +7905,9 @@ function revealWord() {
     piratOeffnen,
     papageiOeffnen,
     papageiBlaettern,
+    flaschenpostOeffnen,
+    flaschenpostLesen,
+    flaschenpostZurWerkstatt,
     piratKaufen,
     piratAblehnen,
     werkstattLeeren,
