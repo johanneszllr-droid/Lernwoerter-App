@@ -367,7 +367,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .papagei-knopf { position: fixed; left: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: center; padding: 6px 10px; border: 0; background: none; cursor: pointer; animation: rolle-wackelt 2.4s ease-in-out infinite; }
 .papagei-knopf[hidden] { display: none; }
 .papagei-vogel { font-size: 48px; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
-.papagei-vogel img { display: block; width: 80px; height: 80px; object-fit: contain; }
+.papagei-vogel img { display: block; width: 80px; height: 80px; object-fit: contain; transition: width .4s ease-out, height .4s ease-out; } /* wächst, wenn eine Nachricht kommt */
 /* F-47: Gefährte ohne Neuigkeit sitzt ruhig da */
 /* Ohne Neuigkeit: deutlich kleiner in der Ecke, ohne Beschriftung (spart Platz; aria-label nennt den Tipp) */
 .papagei-knopf.ruhig { left: 2px; bottom: calc(84px + env(safe-area-inset-bottom)); padding: 2px 4px; animation: none; }
@@ -387,6 +387,11 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .papagei-teil .bau-bild { width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; font-size: 30px; }
 .papagei-teil .bau-bild img { width: 44px; height: 44px; object-fit: contain; }
 .papagei-dialog .btn { display: block; margin: 0 auto; min-width: 160px; min-height: 52px; font-size: 18px; }
+/* Tipps durchblättern (Pfeiltasten ← → oder Knöpfe) */
+.papagei-blaettern { display: flex; align-items: center; justify-content: center; gap: 14px; margin: 0 0 12px; color: #fff; font-weight: 800; }
+.papagei-blaettern[hidden] { display: none; }
+.papagei-blaettern button { min-width: 48px; min-height: 44px; border: 0; border-radius: 12px; background: rgba(255,255,255,.9); color: #065f46; font-size: 20px; cursor: pointer; }
+.papagei-blaettern button:focus-visible { outline: 3px solid #a5b4fc; }
 @media (prefers-reduced-motion: reduce) { .papagei-knopf, .pirat-rolle, .karte-nebel-weg, .expedition-karte::after { animation: none; } }
 .schatzkarte-leer { margin: 0; font-style: italic; }
 .schaetze-bereich { margin: 14px 0 18px; }
@@ -1193,6 +1198,11 @@ button.expedition-karte.gesperrt { cursor: pointer; }
   <p id="papagei-text" class="pirat-blase" aria-live="polite"></p>
   <p id="papagei-gross" class="papagei-gross" aria-hidden="true">🦜📜</p>
   <ul id="papagei-plaene" class="papagei-plaene"></ul>
+  <div id="papagei-blaettern" class="papagei-blaettern" hidden>
+   <button type="button" onclick="UIController.papageiBlaettern(-1)" aria-label="Vorheriger Tipp">◀</button>
+   <span id="papagei-nr" aria-live="polite"></span>
+   <button type="button" onclick="UIController.papageiBlaettern(1)" aria-label="Nächster Tipp">▶</button>
+  </div>
   <form method="dialog"><button class="btn btn-success">Danke, Papagei!</button></form>
  </dialog>
  <dialog id="pirat-dialog" class="pirat-dialog" aria-label="Angebot des Piraten">
@@ -6791,12 +6801,45 @@ function revealWord() {
       text = 'Krraah! Schreib erst meinen Namen richtig, dann bleibe ich für immer bei dir. Ich warte in Box 1!';
       bild = vogel;
     } else return;
-    document.getElementById('papagei-text').textContent = text;
-    document.getElementById('papagei-gross').innerHTML = bild;
+    // Als Gefährte kann man alle verfügbaren Tipps durchblättern: erst die Lage-Tipps, dann die Erklärungen.
+    // Die Nachricht, mit der er sich meldet, steht vorn (Bauplan, Begrüßung) oder an ihrer Stelle in der Liste.
+    papageiListe = [];
+    papageiPos = 0;
+    if (phase === 'gefaehrte') {
+      papageiListe = [...new Set([...papageiLageTipps(), ...papageiErklaerungen()])]
+        .map(t => ({ text: `Krraah! ${t}`, bild: `${vogel}💬`, plaene: '' }));
+      papageiPos = papageiListe.findIndex(e => e.text === text);
+      if (papageiPos < 0) {
+        papageiListe.unshift({ text, bild, plaene: document.getElementById('papagei-plaene').innerHTML });
+        papageiPos = 0;
+      }
+    }
+    papageiAnzeigen(papageiListe.length ? papageiListe[papageiPos] : { text, bild, plaene: null });
     zeigePapagei();
     AudioModule.playDailyGoalSuccess();
     document.getElementById('papagei-dialog').showModal();
   }
+  let papageiListe = [];
+  let papageiPos = 0;
+  // plaene: null = Bauplan-Liste so lassen (schon gefüllt), sonst deren HTML
+  function papageiAnzeigen(eintrag) {
+    document.getElementById('papagei-text').textContent = eintrag.text;
+    document.getElementById('papagei-gross').innerHTML = eintrag.bild;
+    if (eintrag.plaene !== null) document.getElementById('papagei-plaene').innerHTML = eintrag.plaene;
+    const mehrere = papageiListe.length > 1;
+    document.getElementById('papagei-blaettern').hidden = !mehrere;
+    if (mehrere) document.getElementById('papagei-nr').textContent = `${papageiPos + 1} / ${papageiListe.length}`;
+  }
+  function papageiBlaettern(schritt) {
+    if (papageiListe.length < 2) return;
+    papageiPos = (papageiPos + schritt + papageiListe.length) % papageiListe.length;
+    papageiAnzeigen(papageiListe[papageiPos]);
+  }
+  document.getElementById('papagei-dialog').addEventListener('keydown', e => {
+    if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+    e.preventDefault();
+    papageiBlaettern(e.key === 'ArrowLeft' ? -1 : 1);
+  });
   function renderHafen() {
     const box = w => w.userdaten?.box ?? 0;
     const sortiereAlpha = (a, b) => WortIdModule.ohneArtikel(a.stammdaten.wort).localeCompare(WortIdModule.ohneArtikel(b.stammdaten.wort), 'de');
@@ -7763,6 +7806,7 @@ function revealWord() {
     schatzkarteOeffnen,
     piratOeffnen,
     papageiOeffnen,
+    papageiBlaettern,
     piratKaufen,
     piratAblehnen,
     werkstattLeeren,
