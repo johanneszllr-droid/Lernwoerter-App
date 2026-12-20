@@ -100,6 +100,7 @@ Steht auf der Karte *„Alles gelernt (keine fällig)“*, hat Ihr Kind für heu
 ### Das Tagesziel
 
 - Jede beantwortete Karte zählt – egal ob richtig oder falsch.
+- **Ausnahme: Wörter von Gegenständen** aus dem Piratenspiel (z. B. Ruderboot, Pottasche) zählen nicht fürs Tagesziel. Sie werden ganz normal geübt und wandern durch die Boxen, aber das Tagesziel und damit die Dublonen gibt es nur für die übrigen Wörter. So bleibt der Grundwortschatz im Mittelpunkt. Als „geübt“ für die Streak zählt der Tag trotzdem.
 - Ist das Tagesziel erreicht, erscheint eine **Erfolgsmeldung mit Ballons und Konfetti**. Die App liest dann nichts mehr vor. Ihr Kind klickt sich mit **Weiter** durch bis zu vier Schritte:
   1. **Geschafft!** – mit Streak und dem Ergebnis des Tages.
   2. **Deine Belohnung** – neuer Stand der Erfahrungspunkte (⭐), verdiente Dublonen und ggf. Rang-Aufstieg.
@@ -196,9 +197,9 @@ Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch s
 
 Für den Aufstieg braucht Ihr Kind außer den Erfahrungspunkten auch die **Gegenstände**, die der nächste Rang verlangt (z. B. Piratenhemd und Stiefel für den Schiffsjungen). Sie stehen unter dem Balken. Ein Gegenstand zählt, sobald sein Wort einmal richtig geschrieben wurde (ab Box 2). Reichen die Punkte, fehlen aber Gegenstände, steht dort „Bereit zum Aufstieg!“; der Aufstieg kommt, sobald der letzte Gegenstand da ist.
 
-**Gegenstände finden:** Auf dem Weg zum nächsten Rang verteilen sich die Grundstoffe dieses Rangs gleichmäßig über die Erfahrungspunkte. Beispiel: Liegen 100 Punkte zwischen zwei Rängen und gibt es 5 Grundstoffe, kommt alle 20 Punkte einer dazu, in zufälliger Reihenfolge. Er landet als neuer Auftrag in Box 1. Aus den Grundstoffen baut Ihr Kind in der Werkstatt weitere Gegenstände.
+**Gegenstände finden:** Auf dem Weg zum nächsten Rang verteilen sich die Grundstoffe dieses Rangs gleichmäßig über die Erfahrungspunkte. Beispiel: Liegen 100 Punkte zwischen zwei Rängen und gibt es 5 Grundstoffe, kommt alle 20 Punkte einer dazu, in zufälliger Reihenfolge. Er landet als neuer Auftrag in Box 1. Damit nicht zu viele Spielwörter auf einmal geübt werden, liegen **höchstens 3 Gegenstände mit ❓** gleichzeitig da. Weitere Funde kommen nach, sobald Ihr Kind eins der Wörter richtig geschrieben hat; verloren geht dabei nichts. Aus den Grundstoffen baut Ihr Kind in der Werkstatt weitere Gegenstände.
 
-**Werkstatt:** Gegenstände werden in die Werkstatt gezogen oder dort angetippt. Passen sie zusammen, kann Ihr Kind etwas Neues bauen. Gegenstände mit ❓ liegen in Box 1: Das Kind lernt ihr Wort beim Entdecken, danach gehört der Gegenstand ihm (ab Box 2, ✅ *hast du*). Im Rang-Panel zeigt jeder verlangte Gegenstand seinen Status: ✅ *hast du*, ❓ *Wort lernen*, *noch bauen* oder *noch finden*.
+**Werkstatt:** Gegenstände werden in die Werkstatt gezogen oder dort angetippt. Passen sie zusammen, kann Ihr Kind etwas Neues bauen. Gegenstände mit ❓ liegen in Box 1: Das Kind lernt ihr Wort beim Entdecken, danach gehört der Gegenstand ihm (ab Box 2, ✅ *hast du*). **Taufe:** Direkt nach dem Bauen schreibt Ihr Kind den Namen des neuen Gegenstands (🔊 liest ihn vor). Richtig geschrieben kommt das Wort sofort in Box 2, und der Gegenstand gehört ihm. Bei einem Fehler oder mit *Später* bleibt das Wort mit ❓ in Box 1 und wird beim Entdecken gelernt. Im Rang-Panel zeigt jeder verlangte Gegenstand seinen Status: ✅ *hast du*, ❓ *Wort lernen*, *noch bauen* oder *noch finden*.
 
 **Sammlung:** Die Gegenstände sind in zwei Bereiche geteilt. Unter **🔨 Für die Werkstatt** liegen zuerst die neuen Gegenstände mit ❓, dann alles, was Ihr Kind noch für ein Rezept, einen Rang oder ein neues Gebiet braucht. Was nirgends mehr gebraucht wird, wandert in die zugeklappte **📚 Sammlung**. Beispiel: Die Stiefel liegen dort, sobald Ihr Kind Schiffsjunge ist. Es geht nichts verloren: Wird ein Gegenstand wieder gebraucht, kommt er von selbst zurück.
 

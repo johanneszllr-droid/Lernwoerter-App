@@ -353,6 +353,14 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .gebaut-liste .gebaut-wort { margin-top: 6px; font-size: 32px; font-weight: 800; }
 .gebaut-text { margin: 10px 0 16px; font-size: 16px; }
 .gebaut-dialog .btn { min-width: 160px; min-height: 52px; font-size: 18px; }
+/* Taufe: Das Kind schreibt den Namen des gebauten Gegenstands (richtig → sofort Box 2) */
+.gebaut-knoepfe { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.gebaut-eingabe-zeile { display: flex; align-items: center; gap: 6px; margin-top: 6px; }
+.gebaut-eingabe { box-sizing: border-box; width: 210px; max-width: 60vw; padding: 8px 10px; border: 2px solid #5b3a12; border-radius: 10px; font-size: 24px; font-weight: 700; text-align: center; }
+.gebaut-vorlesen { min-width: 44px; min-height: 44px; border: 0; border-radius: 10px; background: #f3e3c3; font-size: 22px; cursor: pointer; }
+.gebaut-liste .gebaut-wort.richtig { color: #15803d; }
+.gebaut-liste .gebaut-wort.falsch { color: #b91c1c; }
+.gebaut-liste .gebaut-falsch-eingabe { font-size: 16px; color: #b91c1c; text-decoration: line-through; }
 @keyframes gebaut-auftauchen { from { transform: scale(.3); opacity: 0; } to { transform: scale(1); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .gebaut-liste li { animation: none; } }
 .setting-select { grid-column: 2; min-height: 44px; max-width: 46vw; padding: 9px 8px; border: 1px solid #cbd5e1; border-radius: 12px; background: #f8fafc; color: #1e293b; font-size: 16px; font-weight: 700; }
@@ -733,7 +741,8 @@ button.expedition-karte.gesperrt { cursor: pointer; }
  .skin-weihnachten .learning-card { overflow: visible; }
  .skin-weihnachten .learning-card::before, .skin-weihnachten #hafen-tab > .bento-panel::before, .skin-weihnachten #treasure-tab > .bento-panel::before { content: ""; position: absolute; left: 4px; right: 4px; top: -10px; height: 26px; background: var(--schneehaube) center / 100% 100% no-repeat; pointer-events: none; }
  .skin-weihnachten .momo-bild::after, .skin-weihnachten .papagei-vogel::after { content: ""; position: absolute; left: var(--mx); top: var(--my); width: 40%; aspect-ratio: 10 / 9; background: var(--muetze) center / contain no-repeat; transform: translate(-50%, -82%) rotate(var(--mw)); pointer-events: none; }
- .skin-weihnachten .papagei-vogel { position: relative; --mx: 57%; --my: 14%; --mw: 8deg; }
+ .skin-weihnachten .papagei-vogel { position: relative; --mx: 63%; --my: 13%; --mw: 12deg; }
+ .skin-weihnachten .papagei-vogel::after { width: 32%; } /* kleiner Kopf: Mütze kleiner, damit sie mittig sitzt und das Auge frei bleibt */
  .momo-vorlesen { --mx: 36%; --my: 21%; --mw: -4deg; }
  .momo-tipp_1 { --mx: 33%; --my: 29%; --mw: -14deg; }
  .momo-ergebnis { --mx: 44%; --my: 19%; --mw: -12deg; }
@@ -1155,9 +1164,15 @@ button.expedition-karte.gesperrt { cursor: pointer; }
  <button id="pirat-rolle" class="pirat-rolle" type="button" onclick="UIController.piratOeffnen()" aria-label="Eine geheimnisvolle Schriftrolle. Antippen" hidden><img src="./images/schatzkarte-rolle.webp" alt=""><span>Psst …</span></button>
  <dialog id="gebaut-dialog" class="gebaut-dialog" aria-labelledby="gebaut-titel">
   <h2 id="gebaut-titel">🔨 Gebaut!</h2>
-  <ul id="gebaut-liste" class="gebaut-liste"></ul>
-  <p class="gebaut-text">Das Wort liegt jetzt in Box 1. Lerne es beim Entdecken, dann kannst du damit weiterbauen.</p>
-  <form method="dialog"><button class="btn btn-success">Super!</button></form>
+  <form id="gebaut-taufe" onsubmit="event.preventDefault(); UIController.gegenstandTaufen()">
+   <ul id="gebaut-liste" class="gebaut-liste"></ul>
+   <p class="gebaut-text"></p>
+   <div class="gebaut-knoepfe">
+    <button id="gebaut-taufen" type="submit" class="btn btn-success">⚓ Taufen!</button>
+    <button id="gebaut-spaeter" type="button" class="btn btn-secondary" onclick="document.getElementById('gebaut-dialog').close()">Später</button>
+    <button id="gebaut-fertig" type="button" class="btn btn-success" onclick="document.getElementById('gebaut-dialog').close()">Super!</button>
+   </div>
+  </form>
  </dialog>
  <dialog id="insel-fehlt-dialog" class="bau-dialog insel-fehlt-dialog" aria-labelledby="insel-fehlt-titel">
   <h2 id="insel-fehlt-titel"></h2>
@@ -3020,6 +3035,9 @@ const GEGENSTAND_DATEN = {
   // Schiff je Insel (F-37): nötig, um das Gebiet der Insel zu befahren
   schiffJeInsel: {"Tiere": "Ruderboot", "Winter": "Ruderboot", "Fußball": "Ruderboot", "Wald": "Küstensegler", "Natur": "Küstensegler", "Essen&Trinken": "Küstensegler", "Sport": "Küstensegler", "Sommer": "Küstensegler", "Frühling": "Küstensegler", "Fremdwörter": "Fregatte", "Autos": "Fregatte", "Technik": "Expeditionsschiff", "Weltall": "Expeditionsschiff", "Halloween": "Expeditionsschiff", "Wüste": "Expeditionsschiff", "Länder": "U-Boot", "Eishockey": "U-Boot"},
   ausruestungJeInsel: {"Tiere": ["Schaufel", "Kerze"], "Winter": ["Schaufel", "Kerze"], "Fußball": ["Schaufel", "Kerze"], "Wald": ["Laterne", "Spitzhacke"], "Natur": ["Laterne", "Spitzhacke"], "Essen&Trinken": ["Laterne", "Spitzhacke"], "Sport": ["Medizin", "Zitrone"], "Sommer": ["Medizin", "Zitrone"], "Frühling": ["Medizin", "Zitrone"], "Herbst": ["Sturmsegel", "Rettungsring", "Sturmlaterne"], "Urlaub": ["Sturmsegel", "Rettungsring", "Sturmlaterne"], "Fremdwörter": ["Fackel", "Sprengladung"], "Autos": ["Fackel", "Sprengladung"], "Technik": ["Harpune"], "Weltall": ["Harpune"], "Halloween": ["Waffen"], "Wüste": ["Waffen"]},
+  // Gebiet je Insel und je Gebiet die Erklärung des Papageis, warum man Schiff und Ausrüstung braucht
+  gebietJeInsel: {"Tiere": "Küstengebiet", "Winter": "Küstengebiet", "Fußball": "Küstengebiet", "Wald": "Offenes Wasser", "Natur": "Offenes Wasser", "Essen&Trinken": "Offenes Wasser", "Sport": "Skorbut-Gebiet", "Sommer": "Skorbut-Gebiet", "Frühling": "Skorbut-Gebiet", "Herbst": "Wirbelsturm", "Urlaub": "Wirbelsturm", "Fremdwörter": "Tiefsee", "Autos": "Tiefsee", "Technik": "Krakengebiet", "Weltall": "Krakengebiet", "Halloween": "Piratengebiet", "Wüste": "Piratengebiet", "Länder": "Niemandsland", "Eishockey": "Niemandsland"},
+  gebietWarum: {"Küstengebiet": "Arrr, das Küstengebiet! Da ist das Wasser flach und zahm wie ein Goldfisch. Dafür reicht ein Ruderboot! Die alten Piraten haben ihre Schätze hier tief im Sand vergraben. Mit bloßen Händen würdest du ewig buddeln, darum brauchst du eine Schaufel! Und die Kerze leuchtet dir in finsteren Höhlen.", "Offenes Wasser": "Ahoi, offenes Wasser! Hier ist weit und breit kein Land in Sicht. Bis dahin rudern? Da fallen dir ja die Arme ab! Hiss lieber das Segel vom Küstensegler, dann schiebt dich der Wind. Die Laterne pustet kein Wind aus. Und die Inseln hier sind aus hartem Fels, da hilft keine Schaufel! Die Schätze stecken im Stein, und nur die Spitzhacke klopft sie heraus.", "Skorbut-Gebiet": "Hör gut zu, Schiffskamerad! Bis ins Skorbut-Gebiet segelt man viele Wochen. Wer so lange kein frisches Obst futtert, wird krank. Das nennen Piraten Skorbut! Darum: Zitronen an Bord! Und Medizin, falls doch einer schlappmacht.", "Wirbelsturm": "Beim Klabautermann! Im Wirbelsturm heult der Wind. Ein normales Segel reißt da in Fetzen, also her mit dem Sturmsegel! Geht einer über Bord, wirfst du ihm den Rettungsring zu. Und die Sturmlaterne leuchtet dir sogar bei Blitz und Donner.", "Tiefsee": "Festhalten! In der Tiefsee sind die Wellen so hoch wie ein Haus. Kleine Boote kippen da um wie Nussschalen, nur die große Fregatte hält das aus. Die Fackel leuchtet dir in die finsteren Höhlen. Aber pass auf: Riesige Felsbrocken versperren die Eingänge! Die sind zu schwer zum Wegschieben und zu hart für die Spitzhacke. Darum brauchst du eine Sprengladung. KAWUMM, und der Weg ist frei!", "Krakengebiet": "Psst, nicht so laut! Im Krakengebiet wohnt ein riesiger Krake. Mit seinen Armen schnappt er sich ganze Schiffe! Nur das Expeditionsschiff mit seiner Panzerung ist stark genug. Und mit der Harpune hältst du das Biest auf Abstand. Brrr!", "Piratengebiet": "Arrr, das Piratengebiet! Hier lauern fremde Piraten auf Beute, diese Halunken! Gegen dein Expeditionsschiff mit Panzerung und Kanonen haben sie keine Chance. Und mit deinen Waffen verteidigst du deinen Schatz.", "Niemandsland": "Ins Niemandsland hat sich noch kein Pirat getraut! Oben lauern Stürme, Kraken und Halunken. Aber mit dem U-Boot tauchst du einfach unter allem hindurch. Blubb, blubb!"},
   // Begleiter (F-47): Name → Rang, bei dessen Erreichen er zufliegt (Wort in Box 1, ab Box 2 Gefährte)
   begleiter: {"Papagei": "Schiffsjunge"},
   // Bilddatei in images/items/ (ohne .webp); fehlt ein Eintrag, zeigt die App einen Platzhalter
@@ -3570,13 +3588,16 @@ const DailyLearningModule = (() => {
 
   // isCorrect: Antwort richtig oder falsch (für die Übersicht auf dem Geschafft-Bildschirm)
   // Ergebnis: completedNow = Tagesziel gerade erreicht; zwischenbilanz = 10 Karten seit der letzten Erfolgsmeldung
-  function recordCard(isCorrect, hadError = !isCorrect) {
+  // zaehlt = false (Gegenstands-Wörter, F-52): nicht fürs Tagesziel, aber im Protokoll (Streak, Eltern-Übersicht)
+  function recordCard(isCorrect, hadError = !isCorrect, zaehlt = true) {
     ensureToday();
-    progress.count++;
-    if (isCorrect) progress.correct++; else progress.wrong++;
-    const completedNow = progress.count >= goal && !progress.celebrated;
+    if (zaehlt) {
+      progress.count++;
+      if (isCorrect) progress.correct++; else progress.wrong++;
+    }
+    const completedNow = zaehlt && progress.count >= goal && !progress.celebrated;
     if (completedNow) progress.celebrated = true;
-    const zwischenbilanz = !completedNow && progress.count - progress.letzteMeldungBei >= ZWISCHENBILANZ_NACH;
+    const zwischenbilanz = zaehlt && !completedNow && progress.count - progress.letzteMeldungBei >= ZWISCHENBILANZ_NACH;
     if (completedNow || zwischenbilanz) progress.letzteMeldungBei = progress.count;
     // Tagesprotokoll: pro Tag (lokale Zeit) beantwortete Karten und Karten mit mindestens einem falschen Versuch
     const protokollVorher = StorageModule.getProfilDaten('protokoll') || {};
@@ -5404,6 +5425,24 @@ function revealWord() {
     return marks;
   }
 
+  // Artikel und Wort werden getrennt geprüft (beim Üben und bei der Taufe eines gebauten Gegenstands):
+  // - Der Artikel darf weggelassen werden. Wird er geschrieben, muss er stimmen.
+  // - Am Anfang großgeschrieben ("Das Geld") zählt er als richtig, wie am Satzanfang.
+  function antwortRichtig(targetWord, userInput) {
+    const articlePattern = /^(der|die|das|ein|eine)\s+/i;
+    const targetArticleMatch = targetWord.match(articlePattern);
+    const inputArticleMatch = userInput.match(articlePattern);
+    const targetArticle = targetArticleMatch ? targetArticleMatch[1] : '';
+    const inputArticle = inputArticleMatch ? inputArticleMatch[1] : '';
+    const wordWithoutArticle = targetArticleMatch ? targetWord.slice(targetArticleMatch[0].length) : targetWord;
+    const inputWithoutArticle = inputArticleMatch ? userInput.slice(inputArticleMatch[0].length) : userInput;
+    const capitalizedTargetArticle = targetArticle ? targetArticle[0].toUpperCase() + targetArticle.slice(1) : '';
+    const articleWrong = inputArticle !== '' &&
+      inputArticle !== targetArticle && inputArticle !== capitalizedTargetArticle;
+    const wordWrong = inputWithoutArticle !== wordWithoutArticle;
+    return { richtig: !articleWrong && !wordWrong, articleWrong, wordWrong, targetArticle, inputArticle, wordWithoutArticle, inputWithoutArticle };
+  }
+
   async function checkDigitalAnswer() {
     if (state.currentWordIndex === -1) return;
 
@@ -5421,21 +5460,7 @@ function revealWord() {
 
     const targetWord = state.words[state.currentWordIndex].stammdaten.wort;
     updateExampleSentence(state.words[state.currentWordIndex], true);
-    // Artikel und Wort werden getrennt geprüft:
-    // - Der Artikel darf weggelassen werden. Wird er geschrieben, muss er stimmen.
-    // - Am Anfang großgeschrieben ("Das Geld") zählt er als richtig, wie am Satzanfang.
-    const articlePattern = /^(der|die|das|ein|eine)\s+/i;
-    const targetArticleMatch = targetWord.match(articlePattern);
-    const inputArticleMatch = userInput.match(articlePattern);
-    const targetArticle = targetArticleMatch ? targetArticleMatch[1] : '';
-    const inputArticle = inputArticleMatch ? inputArticleMatch[1] : '';
-    const wordWithoutArticle = targetArticleMatch ? targetWord.slice(targetArticleMatch[0].length) : targetWord;
-    const inputWithoutArticle = inputArticleMatch ? userInput.slice(inputArticleMatch[0].length) : userInput;
-    const capitalizedTargetArticle = targetArticle ? targetArticle[0].toUpperCase() + targetArticle.slice(1) : '';
-    const articleWrong = inputArticle !== '' &&
-      inputArticle !== targetArticle && inputArticle !== capitalizedTargetArticle;
-    const wordWrong = inputWithoutArticle !== wordWithoutArticle;
-    const isCorrect = !articleWrong && !wordWrong;
+    const { richtig: isCorrect, articleWrong, wordWrong, targetArticle, inputArticle, wordWithoutArticle, inputWithoutArticle } = antwortRichtig(targetWord, userInput);
     state.pendingIsCorrect = isCorrect;
 
     const cardEl = document.getElementById('learning-card');
@@ -5606,7 +5631,9 @@ function revealWord() {
     try {
       const hadError = !isCorrect || state.kartenFehler;
       state.kartenFehler = false;
-      const dailyProgress = DailyLearningModule.recordCard(isCorrect, hadError);
+      // Gegenstands-Wörter zählen nicht fürs Tagesziel (F-52): Dublonen gibt es fürs Üben der übrigen Wörter
+      const fuersTagesziel = serverMode || !GegenstandModule.istGegenstand(state.words[state.currentWordIndex]?.stammdaten?.wort);
+      const dailyProgress = DailyLearningModule.recordCard(isCorrect, hadError, fuersTagesziel);
       const streakBonus = dublonenStreak();
       const dublonenNeu = [dailyProgress.completedNow ? dublonenTagesziel() : null, streakBonus];
       // Taler-Stand vor der Bewertung merken (nur vor der ersten Karte des Tages)
@@ -6626,6 +6653,13 @@ function revealWord() {
     gegenstandWoerterEinsortieren(neu);
     return true;
   }
+  // mit Artikel im Akkusativ: „für den Kompass“, „für das Glas“ (Artikel aus dem Wort oder aus dem Feld artikel)
+  const mitArtikel = name => {
+    const s = (GegenstandModule.wortVon(name, state.words) || GegenstandModule.neuesWort(name))?.stammdaten;
+    const wort = s?.wort || name;
+    const artikel = !/^(der|die|das) /.test(wort) && ['der', 'die', 'das'].includes(s?.artikel) ? `${s.artikel} ` : '';
+    return (artikel + wort).replace(/^der /, 'den ');
+  };
   const undListe = namen => namen.length > 1 ? `${namen.slice(0, -1).join(', ')} und ${namen.at(-1)}` : namen[0];
   // Erklärungen zum Spiel, der Reihe nach (Funktion, weil die Dublonen-Werte erst weiter unten stehen)
   const papageiErklaerungen = () => [
@@ -6638,8 +6672,13 @@ function revealWord() {
     'Ein Gegenstand mit ❓ gehört dir erst, wenn du sein Wort einmal richtig geschrieben hast. So wie ich!',
     'Mit Dublonen kaufst du beim Piraten Seekarten. So entdeckst du neue Inseln.',
     'Auf entdeckten Inseln kannst du im Hafen Expeditionen starten und Münzen erobern.',
-    'Lieber jeden Tag ein bisschen üben als einmal ganz viel. So bleiben die Wörter im Kopf!'
+    'Lieber jeden Tag ein bisschen üben als einmal ganz viel. So bleiben die Wörter im Kopf!',
+    'Merk dir eins, Schiffskamerad: Jedes Meeresgebiet hat seine eigenen Gefahren. Darum braucht jedes sein eigenes Schiff und seine eigene Ausrüstung. Frag mich, ich weiß alles darüber!',
+    ...papageiGebiete().map(g => GEGENSTAND_DATEN.gebietWarum[g])
   ];
+  // Gebiete der entdeckten Inseln (je einmal, in Reihenfolge der Karte), für die es eine Erklärung gibt
+  const papageiGebiete = () => [...new Set(entdeckteInseln().map(e => GEGENSTAND_DATEN.gebietJeInsel?.[e.insel]))]
+    .filter(g => GEGENSTAND_DATEN.gebietWarum?.[g]);
   // Tipps zur Lage: was das Kind gerade als Nächstes tun kann
   function papageiLageTipps() {
     const tipps = [];
@@ -6665,6 +6704,18 @@ function revealWord() {
       return !daten.laufend[i] && muenze && !ExpeditionModule.fehlende(state.words, i, rangIndex(), muenze).length;
     });
     if (insel) tipps.push(`Auf der ${insel}-Insel wartet eine Münze auf dich! Starte im Hafen eine Expedition.`);
+    // Fehlen auf einer entdeckten Insel Schiff oder Ausrüstung, erklärt er, wozu man sie im Gebiet braucht (je Gebiet einmal)
+    const erklaert = new Set();
+    entdeckteInseln().map(x => x.insel).forEach(i => {
+      const gebiet = GEGENSTAND_DATEN.gebietJeInsel?.[i];
+      const warum = GEGENSTAND_DATEN.gebietWarum?.[gebiet];
+      if (!warum || erklaert.has(gebiet) || daten.laufend[i] || !ExpeditionModule.naechsteMuenze(daten, i)) return;
+      const schiff = GEGENSTAND_DATEN.schiffJeInsel?.[i];
+      const fehlt = [...(schiff && !istVorhanden(schiff) ? [schiff] : []), ...ExpeditionModule.ausruestungFehlt(state.words, i)];
+      if (!fehlt.length) return;
+      erklaert.add(gebiet);
+      tipps.push(`Ohne ${undListe(fehlt.map(mitArtikel))} segeln wir nicht zur ${i}-Insel! Warum, fragst du? ${warum}`);
+    });
     return tipps;
   }
   // Hat der Papagei etwas Neues zu sagen? (dann ruft und wackelt er)
@@ -6691,8 +6742,6 @@ function revealWord() {
   }
   // Baupläne (F-46) als Liste „Zutaten = Ergebnis“; gibt den Satz für die Sprechblase zurück
   function papageiBauplanText(namen) {
-    // mit Artikel im Akkusativ: „für den Kompass“, „für das Glas“
-    const mitArtikel = name => (GegenstandModule.wortVon(name, state.words)?.stammdaten?.wort || GegenstandModule.neuesWort(name)?.stammdaten?.wort || name).replace(/^der /, 'den ');
     const was = undListe(namen.map(mitArtikel));
     const teil = name => `<span class="papagei-teil"><span class="bau-bild">${gegenstandBildHtml(name)}</span>${escapeHtml(name)}</span>`;
     document.getElementById('papagei-plaene').innerHTML = namen.map(name => {
@@ -7172,7 +7221,10 @@ function revealWord() {
   // (grundstoffeJeRang) und liegen S Sterne zwischen dem Rang davor und diesem, kommt alle S/K Sterne ein
   // Gegenstand dazu: nie doppelt, in der Reihenfolge, in der sie zum Bauen gebraucht werden (Board-Reihenfolge
   // GEGENSTAND_DATEN.namen, z. B. erst Stoff und Schnur fürs Piratenhemd). Alte Sterne zählen mit.
+  // Obergrenze (F-53): Liegen schon MAX_OFFENE_GEGENSTAENDE Gegenstände mit ❓ (Wort in Box 0/1) da, wartet der
+  // nächste Fund, bis eins davon gelernt ist; er kommt dann nach, weil die Sterne ja schon da sind.
   // Gibt true zurück, wenn etwas neu ist.
+  const MAX_OFFENE_GEGENSTAENDE = 3;
   const rangInBoard = name => { const i = GEGENSTAND_DATEN.namen.indexOf(name); return i < 0 ? Infinity : i; };
   function gegenstandeVerteilen() {
     if (serverMode) return false;
@@ -7181,6 +7233,7 @@ function revealWord() {
     const besitz = new Set(liste.map(g => g.name));
     const heute = DailyLearningModule.getLocalDate();
     const neu = [];
+    let offen = liste.filter(g => !istVorhanden(g.name)).length;
     RangModule.RAENGE.forEach((rang, i) => {
       const pool = i === 0 ? [] : GEGENSTAND_DATEN.grundstoffeJeRang[rang.name] || [];
       if (!pool.length) return;
@@ -7188,12 +7241,13 @@ function revealWord() {
       const span = rang.ab - start;
       const faellig = Math.min(pool.length, Math.max(0, Math.floor((punkte - start) * pool.length / span)));
       let vorhanden = pool.filter(n => besitz.has(n)).length;
-      while (vorhanden < faellig) {
+      while (vorhanden < faellig && offen < MAX_OFFENE_GEGENSTAENDE) {
         // nach Bedarf statt zufällig: der erste fehlende Grundstoff in Board-Reihenfolge (die folgt den Bauplänen)
         const name = pool.filter(n => !besitz.has(n)).sort((a, b) => rangInBoard(a) - rangInBoard(b))[0];
         besitz.add(name);
         neu.push({ name, quelle: 'gefunden', datum: heute });
         vorhanden++;
+        offen++;
       }
     });
     if (!neu.length || !speichereGegenstaende([...liste, ...neu])) return false;
@@ -7280,7 +7334,7 @@ function revealWord() {
     renderGegenstaende();
   }
   // Baut den Gegenstand (bei manchen Rezepten mehrere, z. B. Wachs und Honig); die Zutaten bleiben erhalten (F-33),
-  // die Wörter kommen in Box 1 (F-32). Danach Ton und einmal groß: Bild und Wort jedes neuen Gegenstands.
+  // die Wörter kommen in Box 1 (F-32). Danach Ton und einmal groß das Bild, dazu die Taufe (zeigeGebaut, F-51).
   async function werkstattBauen() {
     const liste = ladeGegenstaende();
     const rezept = werkstattInhalt.length >= 2 ? GegenstandModule.rezeptFuer(werkstattInhalt) : null;
@@ -7294,7 +7348,7 @@ function revealWord() {
       return;
     }
     werkstattInhalt = [];
-    werkstattMeldung = `🔨 Gebaut: ${neu.map(g => g.name).join(' und ')}! Lerne ${neu.length > 1 ? 'die Wörter' : 'das Wort'} beim Entdecken, dann kannst du damit weiterbauen.`;
+    werkstattMeldung = `🔨 Gebaut: ${neu.map(g => g.name).join(' und ')}!`;
     renderGegenstaende();
     zeigePapagei();
     zeigeGebaut(neu.map(g => g.name));
@@ -7316,17 +7370,62 @@ function revealWord() {
     document.getElementById('bau-grund').textContent = `Grundstoffe, die du finden oder tauschen musst: ${namen.join(', ')}.`;
     document.getElementById('bau-dialog').showModal();
   }
+  // Taufe: Gebaute Gegenstände, deren Wort noch in Box 1 liegt, bekommen gleich hier ihren Namen.
+  // Richtig geschrieben → Box 2, der Gegenstand gehört sofort dem Kind. Falsch oder „Später“ → bleibt in Box 1.
+  let taufNamen = [];
+  const taufWort = name => GegenstandModule.wortVon(name, state.words);
   function zeigeGebaut(namen) {
-    document.getElementById('gebaut-titel').textContent = namen.length > 1 ? '🔨 Gebaut! Gleich zwei neue Gegenstände' : '🔨 Gebaut!';
+    taufNamen = namen.filter(n => (taufWort(n)?.userdaten?.box ?? 0) <= 1);
+    const zwei = namen.length > 1;
+    document.getElementById('gebaut-titel').textContent = zwei ? '🔨 Gebaut! Gleich zwei neue Gegenstände' : '🔨 Gebaut!';
     document.getElementById('gebaut-liste').innerHTML = namen.map(name => {
-      const wort = GegenstandModule.wortVon(name, state.words)?.stammdaten?.wort || name;
-      return `<li><span class="gebaut-bild">${gegenstandBildHtml(name)}</span><span class="gebaut-wort">${escapeHtml(wort)}</span></li>`;
+      const wort = taufWort(name)?.stammdaten?.wort || name;
+      const unten = taufNamen.includes(name)
+        ? `<span class="gebaut-eingabe-zeile"><input class="gebaut-eingabe" data-taufe="${escapeHtml(name)}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Schreib den Namen des neuen Gegenstands">`
+          + `<button type="button" class="gebaut-vorlesen" data-vorlesen="${escapeHtml(wort)}" aria-label="Namen vorlesen" title="Vorlesen">🔊</button></span>`
+        : `<span class="gebaut-wort">${escapeHtml(wort)}</span>`;
+      return `<li><span class="gebaut-bild">${gegenstandBildHtml(name)}</span>${unten}</li>`;
     }).join('');
-    document.querySelector('#gebaut-dialog .gebaut-text').textContent = namen.length > 1
-      ? 'Die Wörter liegen jetzt in Box 1. Lerne sie beim Entdecken, dann kannst du damit weiterbauen.'
-      : 'Das Wort liegt jetzt in Box 1. Lerne es beim Entdecken, dann kannst du damit weiterbauen.';
+    document.querySelectorAll('#gebaut-liste [data-vorlesen]').forEach(k => k.addEventListener('click', () => speakWord(k.dataset.vorlesen)));
+    const taufe = taufNamen.length > 0;
+    document.querySelector('#gebaut-dialog .gebaut-text').textContent = !taufe ? 'Du kannst gleich damit weiterbauen.'
+      : taufNamen.length > 1 ? 'Gib ihnen ihre Namen! Schreibst du sie richtig, gehören sie sofort dir.'
+      : 'Gib ihm seinen Namen! Schreibst du ihn richtig, gehört er sofort dir.';
+    document.getElementById('gebaut-taufen').hidden = !taufe;
+    document.getElementById('gebaut-spaeter').hidden = !taufe;
+    document.getElementById('gebaut-fertig').hidden = taufe;
     AudioModule.playDailyGoalSuccess();
     document.getElementById('gebaut-dialog').showModal();
+    document.querySelector('#gebaut-liste .gebaut-eingabe')?.focus();
+  }
+  async function gegenstandTaufen() {
+    const felder = [...document.querySelectorAll('#gebaut-liste .gebaut-eingabe')];
+    const leer = felder.find(f => !f.value.trim());
+    if (!felder.length || leer) { leer?.focus(); return; }
+    let alleRichtig = true;
+    felder.forEach(feld => {
+      const word = taufWort(feld.dataset.taufe);
+      if (!word) return;
+      const eingabe = feld.value.trim();
+      const richtig = antwortRichtig(word.stammdaten.wort, eingabe).richtig;
+      if (!richtig) alleRichtig = false;
+      // wie eine Karte beim Üben: richtig → Box 2, falsch → bleibt in Box 1 (Fehler zählt)
+      LeitnerModule.evaluateAnswer(word, richtig, state.words, false, false, !richtig, rueckfallRegel());
+      feld.closest('.gebaut-eingabe-zeile').outerHTML = `<span class="gebaut-wort ${richtig ? 'richtig' : 'falsch'}">${richtig ? '✓' : '✗'} ${escapeHtml(word.stammdaten.wort)}</span>`
+        + (richtig ? '' : `<span class="gebaut-falsch-eingabe">${escapeHtml(eingabe)}</span>`);
+    });
+    alleRichtig ? AudioModule.playSuccess() : AudioModule.playError();
+    document.querySelector('#gebaut-dialog .gebaut-text').textContent = alleRichtig
+      ? (felder.length > 1 ? '⚓ Getauft! Jetzt gehören sie dir. Du kannst gleich damit weiterbauen.' : '⚓ Getauft! Jetzt gehört er dir. Du kannst gleich damit weiterbauen.')
+      : 'Fast! So schreibt man es richtig. Was noch nicht stimmt, liegt in Box 1: Lerne es beim Entdecken, dann gehört es dir.';
+    document.getElementById('gebaut-taufen').hidden = true;
+    document.getElementById('gebaut-spaeter').hidden = true;
+    document.getElementById('gebaut-fertig').hidden = false;
+    document.getElementById('gebaut-fertig').focus();
+    taufNamen = [];
+    if (!await saveAndRefresh()) alert('Die Taufe konnte nicht gespeichert werden.');
+    renderGegenstaende();
+    zeigePapagei();
   }
 
   // Ziehen mit Maus (sofort) und Finger (nach kurzem Festhalten, damit die Liste scrollbar bleibt).
@@ -7665,6 +7764,7 @@ function revealWord() {
     piratAblehnen,
     werkstattLeeren,
     werkstattBauen,
+    gegenstandTaufen,
     setRueckfall,
     celebrationWeiter,
     beendenZumHafen,
