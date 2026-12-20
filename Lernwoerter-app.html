@@ -3584,13 +3584,16 @@ const DailyLearningModule = (() => {
 
   // isCorrect: Antwort richtig oder falsch (für die Übersicht auf dem Geschafft-Bildschirm)
   // Ergebnis: completedNow = Tagesziel gerade erreicht; zwischenbilanz = 10 Karten seit der letzten Erfolgsmeldung
-  function recordCard(isCorrect, hadError = !isCorrect) {
+  // zaehlt = false (Gegenstands-Wörter, F-52): nicht fürs Tagesziel, aber im Protokoll (Streak, Eltern-Übersicht)
+  function recordCard(isCorrect, hadError = !isCorrect, zaehlt = true) {
     ensureToday();
-    progress.count++;
-    if (isCorrect) progress.correct++; else progress.wrong++;
-    const completedNow = progress.count >= goal && !progress.celebrated;
+    if (zaehlt) {
+      progress.count++;
+      if (isCorrect) progress.correct++; else progress.wrong++;
+    }
+    const completedNow = zaehlt && progress.count >= goal && !progress.celebrated;
     if (completedNow) progress.celebrated = true;
-    const zwischenbilanz = !completedNow && progress.count - progress.letzteMeldungBei >= ZWISCHENBILANZ_NACH;
+    const zwischenbilanz = zaehlt && !completedNow && progress.count - progress.letzteMeldungBei >= ZWISCHENBILANZ_NACH;
     if (completedNow || zwischenbilanz) progress.letzteMeldungBei = progress.count;
     // Tagesprotokoll: pro Tag (lokale Zeit) beantwortete Karten und Karten mit mindestens einem falschen Versuch
     const protokollVorher = StorageModule.getProfilDaten('protokoll') || {};
@@ -5624,7 +5627,9 @@ function revealWord() {
     try {
       const hadError = !isCorrect || state.kartenFehler;
       state.kartenFehler = false;
-      const dailyProgress = DailyLearningModule.recordCard(isCorrect, hadError);
+      // Gegenstands-Wörter zählen nicht fürs Tagesziel (F-52): Dublonen gibt es fürs Üben der übrigen Wörter
+      const fuersTagesziel = serverMode || !GegenstandModule.istGegenstand(state.words[state.currentWordIndex]?.stammdaten?.wort);
+      const dailyProgress = DailyLearningModule.recordCard(isCorrect, hadError, fuersTagesziel);
       const streakBonus = dublonenStreak();
       const dublonenNeu = [dailyProgress.completedNow ? dublonenTagesziel() : null, streakBonus];
       // Taler-Stand vor der Bewertung merken (nur vor der ersten Karte des Tages)
