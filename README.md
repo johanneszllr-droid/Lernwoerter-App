@@ -125,11 +125,11 @@ Steht auf der Karte *„Alles gelernt (keine fällig)“*, hat Ihr Kind für heu
 
 ### 📖 Wörterbuch
 
-Hier sehen Sie alle Wörter, alphabetisch oder nach Box sortiert, mit Suchfeld.
+Hier sehen Sie alle Wörter, alphabetisch oder nach Box sortiert. Das Feld **Wort suchen oder hinzufügen** sucht schon beim Tippen und klappt alle Boxen mit Treffern auf.
 
 | Aktion | Bedeutung |
 | --- | --- |
-| **＋ Hinzufügen** | Neues Wort anlegen. Es landet zuerst im **Wörterspeicher** (siehe unten) und rückt von dort in die Lernboxen nach. Für viele Wörter schlägt die App automatisch ein Emoji vor. |
+| **＋ „…“ hinzufügen** | Erscheint unter dem Suchfeld, wenn das eingegebene Wort noch fehlt, und legt es an. Es landet zuerst im **Wörterspeicher** (siehe unten) und rückt von dort in die Lernboxen nach. Für viele Wörter schlägt die App automatisch ein Emoji vor. |
 | **Edit** | Wort und Emoji ändern. Über **＋ Mehr** lassen sich Artikel, Wortart, Plural, **Beispielsatz** und **Rechtschreib-Strategie** eintragen (eine pro Zeile, z. B. „Verlängern: die Hunde“). Mit **Speichern** übernehmen. |
 | **🎯** | Wort für das Intensivtraining markieren bzw. die Markierung entfernen. |
 | **📥** | Ein Wort aus Box 1 zurück in den Wörterspeicher schieben (z. B. wenn gerade zu viele neue Wörter geübt werden). |
@@ -480,6 +480,23 @@ Dann `http://localhost:8000/Lernwoerter-app.html` öffnen.
 `manifest.webmanifest` und `Momo_Maus.png` ermöglichen das Hinzufügen zum Startbildschirm (nur über HTTPS). Ein Offline-Modus (Service Worker) ist nicht eingebaut.
 
 ---
+
+## Datenschutz
+
+Wörter, Profile und Lernstände bleiben im Speicher des Browsers. Es gibt kein Konto. Nur wer die App auf einem eigenen Server betreibt (Server-Modus), speichert sie dort.
+
+Diese Stellen außerhalb des Geräts werden angesprochen:
+
+| Dienst | Wann | Was übertragen wird |
+|---|---|---|
+| **GitHub Pages** (USA) | beim Öffnen der App | IP-Adresse; GitHub speichert sie aus Sicherheitsgründen |
+| **GoatCounter** (Irland, Server in Deutschland und Finnland) | beim Öffnen der veröffentlichten App, nicht in der Testversion und nicht auf eigenen Servern | Abruf eines unsichtbaren Zählbilds: technisch IP-Adresse sowie Angaben zu Browser und Sprache. Daraus entsteht eine Statistik, z. B. Aufrufe, Browser und Land. Keine Cookies, kein fremdes Skript; die IP-Adresse wird nach Angaben des Anbieters nicht gespeichert ([Datenschutz bei GoatCounter](https://www.goatcounter.com/help/privacy)) |
+| **Wiktionary** (Wikimedia, USA) | für Rechtschreib-Hinweise | das Lernwort und technisch die IP-Adresse |
+| **Sprachausgabe des Browsers** | beim Vorlesen | je nach Browser und Stimme der vorgelesene Text an den Anbieter des Browsers |
+
+Namen und Lernstände werden an keinen dieser Dienste übertragen.
+
+Kontakt: Johannes Zöllner, [lernwoerter-app@web.de](mailto:lernwoerter-app@web.de)
 
 ## Rechtlicher Hinweis
 
