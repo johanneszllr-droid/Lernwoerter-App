@@ -7183,8 +7183,15 @@ function revealWord() {
     const muenzWert = serverMode ? 0 : ExpeditionModule.wertDerMuenzen(ladeExpeditionen());
     const bonus = serverMode ? 0 : bonusTaler();
     // Schätze: verdiente Münzen aus Expeditionen, werden nie weggenommen (F-12)
+    // Je Insel nur die höchste Münze: Silber ersetzt Bronze usw. (Wert und Sterne zählen weiter alle Münzen)
     const verdient = serverMode ? [] : ladeExpeditionen().verdient;
-    document.getElementById('muenz-liste').innerHTML = verdient.map(v => {
+    const hoechste = new Map();
+    verdient.forEach(v => {
+      const m = ExpeditionModule.muenzeInfo(v.muenze);
+      const bisher = hoechste.get(v.insel);
+      if (m && (!bisher || m.wert > ExpeditionModule.muenzeInfo(bisher.muenze).wert)) hoechste.set(v.insel, v);
+    });
+    document.getElementById('muenz-liste').innerHTML = [...hoechste.values()].map(v => {
       const m = ExpeditionModule.muenzeInfo(v.muenze);
       return m ? `<li title="${m.wert} ⭐ wert"><span class="muenz-bild" aria-hidden="true">${MuenzModule.svg(v.insel, m.key, 110)}</span>`
         + `<span class="muenz-name">${m.name}</span><span class="muenz-insel">${escapeHtml(v.insel)}-Insel</span></li>` : '';
