@@ -7220,7 +7220,10 @@ function revealWord() {
   // (grundstoffeJeRang) und liegen S Sterne zwischen dem Rang davor und diesem, kommt alle S/K Sterne ein
   // Gegenstand dazu: nie doppelt, in der Reihenfolge, in der sie zum Bauen gebraucht werden (Board-Reihenfolge
   // GEGENSTAND_DATEN.namen, z. B. erst Stoff und Schnur fürs Piratenhemd). Alte Sterne zählen mit.
+  // Obergrenze (F-53): Liegen schon MAX_OFFENE_GEGENSTAENDE Gegenstände mit ❓ (Wort in Box 0/1) da, wartet der
+  // nächste Fund, bis eins davon gelernt ist; er kommt dann nach, weil die Sterne ja schon da sind.
   // Gibt true zurück, wenn etwas neu ist.
+  const MAX_OFFENE_GEGENSTAENDE = 3;
   const rangInBoard = name => { const i = GEGENSTAND_DATEN.namen.indexOf(name); return i < 0 ? Infinity : i; };
   function gegenstandeVerteilen() {
     if (serverMode) return false;
@@ -7229,6 +7232,7 @@ function revealWord() {
     const besitz = new Set(liste.map(g => g.name));
     const heute = DailyLearningModule.getLocalDate();
     const neu = [];
+    let offen = liste.filter(g => !istVorhanden(g.name)).length;
     RangModule.RAENGE.forEach((rang, i) => {
       const pool = i === 0 ? [] : GEGENSTAND_DATEN.grundstoffeJeRang[rang.name] || [];
       if (!pool.length) return;
@@ -7236,12 +7240,13 @@ function revealWord() {
       const span = rang.ab - start;
       const faellig = Math.min(pool.length, Math.max(0, Math.floor((punkte - start) * pool.length / span)));
       let vorhanden = pool.filter(n => besitz.has(n)).length;
-      while (vorhanden < faellig) {
+      while (vorhanden < faellig && offen < MAX_OFFENE_GEGENSTAENDE) {
         // nach Bedarf statt zufällig: der erste fehlende Grundstoff in Board-Reihenfolge (die folgt den Bauplänen)
         const name = pool.filter(n => !besitz.has(n)).sort((a, b) => rangInBoard(a) - rangInBoard(b))[0];
         besitz.add(name);
         neu.push({ name, quelle: 'gefunden', datum: heute });
         vorhanden++;
+        offen++;
       }
     });
     if (!neu.length || !speichereGegenstaende([...liste, ...neu])) return false;
