@@ -21111,5 +21111,659 @@
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
+  },
+  {
+    "id": 1795762240171,
+    "stammdaten": {
+      "wort": "anziehen",
+      "beispielsatz": "Im Winter muss Momo eine dicke Jacke anziehen, bevor er rausgeht.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🧥",
+      "strategie": [
+        "Zerlegen: an + ziehen"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240172,
+    "stammdaten": {
+      "wort": "zurückkommen",
+      "beispielsatz": "Nach dem Spielen will Momo pünktlich zum Abendessen zurückkommen.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🏡",
+      "strategie": [
+        "Zerlegen: zurück + kommen"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240170,
+    "stammdaten": {
+      "wort": "lass",
+      "beispielsatz": "Bitte lass die Tür offen, damit die Katze hereinkommen kann.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🚪",
+      "strategie": [
+        "Verlängern: lassen"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240173,
+    "stammdaten": {
+      "wort": "Rennbahn",
+      "beispielsatz": "Momo baut für seine kleinen Autos eine lange Rennbahn im Kinderzimmer.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Rennbahnen",
+      "emoji": "🏎️",
+      "strategie": [
+        "Zerlegen: rennen + Bahn",
+        "Merkwort: Bahn schreibt man mit h"
+      ],
+      "tags": [
+        "Autos"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240174,
+    "stammdaten": {
+      "wort": "katapultiert",
+      "beispielsatz": "Die Wippe katapultiert den kleinen Ball hoch in die Luft.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🚀",
+      "strategie": [
+        "Schwingen: ka-ta-pul-tiert"
+      ],
+      "tags": [
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240175,
+    "stammdaten": {
+      "wort": "unsanft",
+      "beispielsatz": "Der Ball landet unsanft mitten in der großen Pfütze.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "💦",
+      "strategie": [
+        "Zerlegen: un + sanft"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240176,
+    "stammdaten": {
+      "wort": "leer",
+      "beispielsatz": "Nach dem Frühstück ist die Müslischüssel von Momo ganz leer.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "🥣",
+      "strategie": [
+        "Merkwort: leer schreibt man mit ee"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240177,
+    "stammdaten": {
+      "wort": "wusste",
+      "beispielsatz": "Momo wusste die richtige Antwort sofort und meldete sich.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "💡",
+      "strategie": [
+        "Ableiten: wissen"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240178,
+    "stammdaten": {
+      "wort": "Knall",
+      "beispielsatz": "Mit einem lauten Knall platzt der rote Luftballon.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Knalle",
+      "emoji": "💥",
+      "strategie": [
+        "Verlängern: die Knalle"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240179,
+    "stammdaten": {
+      "wort": "ruckelte",
+      "beispielsatz": "Der alte Bus ruckelte langsam über den steinigen Weg.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🚌",
+      "strategie": [
+        "Schwingen: ru-ckel-te",
+        "Merkwort: nach kurzem u kommt ck"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240180,
+    "stammdaten": {
+      "wort": "Augenblick",
+      "beispielsatz": "Warte einen Augenblick, ich hole schnell meine Mütze!",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Augenblicke",
+      "emoji": "👁️",
+      "strategie": [
+        "Zerlegen: Augen + Blick"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240181,
+    "stammdaten": {
+      "wort": "Äpfel",
+      "beispielsatz": "Im Herbst pflückt Momo mit Oma rote Äpfel vom Baum.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🍎",
+      "strategie": [
+        "Ableiten: der Apfel"
+      ],
+      "tags": [
+        "Essen&Trinken",
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240182,
+    "stammdaten": {
+      "wort": "Schanze",
+      "beispielsatz": "Im Winter springt der Skispringer mutig von der hohen Schanze.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Schanzen",
+      "emoji": "⛷️",
+      "strategie": [
+        "Schwingen: Schan-ze"
+      ],
+      "tags": [
+        "Sport",
+        "Winter"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240183,
+    "stammdaten": {
+      "wort": "die Hilfe",
+      "beispielsatz": "Ohne die Hilfe von Papa schafft Momo das schwere Puzzle nicht.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Hilfen",
+      "emoji": "🤝",
+      "strategie": [
+        "Schwingen: Hil-fe"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240184,
+    "stammdaten": {
+      "wort": "bellte",
+      "beispielsatz": "Der kleine Hund bellte laut, als der Briefträger kam.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🐕",
+      "strategie": [
+        "Verlängern: bellen"
+      ],
+      "tags": [
+        "Tiere"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240185,
+    "stammdaten": {
+      "wort": "rief",
+      "beispielsatz": "Mama rief Momo laut zum Abendessen in die Küche.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "📣",
+      "strategie": [
+        "Merkwort: rief schreibt man mit ie"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240186,
+    "stammdaten": {
+      "wort": "gerade",
+      "beispielsatz": "Momo malt mit dem Lineal eine gerade Linie ins Heft.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "📏",
+      "strategie": [
+        "Schwingen: ge-ra-de"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240187,
+    "stammdaten": {
+      "wort": "Nachrichten",
+      "beispielsatz": "Am Abend schaut Opa im Fernsehen die Nachrichten an.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "📰",
+      "strategie": [
+        "Schwingen: Nach-rich-ten"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240188,
+    "stammdaten": {
+      "wort": "rosa",
+      "beispielsatz": "Im Frühling blühen am Kirschbaum viele rosa Blüten.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "🌸",
+      "strategie": [
+        "Schwingen: ro-sa"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240189,
+    "stammdaten": {
+      "wort": "Trage",
+      "beispielsatz": "Die Sanitäter legen den Fußballer vorsichtig auf eine Trage.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Tragen",
+      "emoji": "🚑",
+      "strategie": [
+        "Schwingen: Tra-ge"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240190,
+    "stammdaten": {
+      "wort": "aßen",
+      "beispielsatz": "Am Geburtstag aßen alle Kinder zusammen leckeren Schokoladenkuchen.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🎂",
+      "strategie": [
+        "Merkwort: aßen schreibt man mit ß"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240191,
+    "stammdaten": {
+      "wort": "umarmten",
+      "beispielsatz": "Zum Abschied umarmten Momo und Oma sich ganz fest.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🤗",
+      "strategie": [
+        "Ableiten: der Arm",
+        "Schwingen: um-arm-ten"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240192,
+    "stammdaten": {
+      "wort": "Missgeschick",
+      "beispielsatz": "Beim Tischdecken passiert Momo ein kleines Missgeschick mit dem Glas.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Missgeschicke",
+      "emoji": "🙈",
+      "strategie": [
+        "Zerlegen: Miss + Geschick"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240193,
+    "stammdaten": {
+      "wort": "Morgen",
+      "beispielsatz": "Am Morgen frühstückt Momo mit seiner Familie in der Küche.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Morgen",
+      "emoji": "🌅",
+      "strategie": [
+        "Schwingen: Mor-gen"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240194,
+    "stammdaten": {
+      "wort": "Superheld",
+      "beispielsatz": "Zu Fasching verkleidet sich Momo als Superheld mit rotem Umhang.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Superhelden",
+      "emoji": "🦸",
+      "strategie": [
+        "Zerlegen: super + Held",
+        "Verlängern: die Superhelden"
+      ],
+      "tags": [
+        "Fasching"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240195,
+    "stammdaten": {
+      "wort": "überlegte",
+      "beispielsatz": "Momo überlegte lange, welches Eis er sich aussuchen sollte.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🤔",
+      "strategie": [
+        "Schwingen: ü-ber-leg-te"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240196,
+    "stammdaten": {
+      "wort": "Regenschirm",
+      "beispielsatz": "Bei Regen nimmt Momo immer seinen gelben Regenschirm mit.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Regenschirme",
+      "emoji": "☂️",
+      "strategie": [
+        "Zerlegen: Regen + Schirm"
+      ],
+      "tags": [
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240197,
+    "stammdaten": {
+      "wort": "nahm",
+      "beispielsatz": "Momo nahm sich das größte Stück Kuchen vom Teller.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🍰",
+      "strategie": [
+        "Merkwort: nahm schreibt man mit h"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240198,
+    "stammdaten": {
+      "wort": "kletterte",
+      "beispielsatz": "Das Eichhörnchen kletterte flink auf den hohen Baum.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🐿️",
+      "strategie": [
+        "Schwingen: klet-ter-te"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240199,
+    "stammdaten": {
+      "wort": "egal",
+      "beispielsatz": "Ob rot oder blau, das ist Momo heute ganz egal.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "🤷",
+      "strategie": [
+        "Schwingen: e-gal"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240200,
+    "stammdaten": {
+      "wort": "verhakte",
+      "beispielsatz": "Beim Klettern verhakte sich die Jacke von Momo an einem Ast.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🌳",
+      "strategie": [
+        "Merkwort: ver schreibt man mit v",
+        "Schwingen: ver-hak-te"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240201,
+    "stammdaten": {
+      "wort": "gab",
+      "beispielsatz": "Oma gab Momo zum Geburtstag ein großes Geschenk.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🎁",
+      "strategie": [
+        "Verlängern: geben"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240202,
+    "stammdaten": {
+      "wort": "lag",
+      "beispielsatz": "Die Katze lag faul in der warmen Sonne.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🐈",
+      "strategie": [
+        "Verlängern: liegen"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240203,
+    "stammdaten": {
+      "wort": "Trampolin",
+      "beispielsatz": "Im Garten springt Momo fröhlich auf dem großen Trampolin.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Trampoline",
+      "emoji": "🤸",
+      "strategie": [
+        "Schwingen: Tram-po-lin"
+      ],
+      "tags": [
+        "Sport",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240204,
+    "stammdaten": {
+      "wort": "erleichtert",
+      "beispielsatz": "Nach der Mathearbeit atmet Momo erleichtert auf.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "😌",
+      "strategie": [
+        "Ableiten: leicht"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
   }
 ]
