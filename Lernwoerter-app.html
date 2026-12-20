@@ -369,8 +369,11 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .papagei-vogel { font-size: 48px; line-height: 1; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
 .papagei-vogel img { display: block; width: 80px; height: 80px; object-fit: contain; }
 /* F-47: Gefährte ohne Neuigkeit sitzt ruhig da */
-.papagei-knopf.ruhig { animation: none; }
-.papagei-knopf.ruhig span:last-child { background: #475569; }
+/* Ohne Neuigkeit: deutlich kleiner in der Ecke, ohne Beschriftung (spart Platz; aria-label nennt den Tipp) */
+.papagei-knopf.ruhig { left: 2px; bottom: calc(84px + env(safe-area-inset-bottom)); padding: 2px 4px; animation: none; }
+.papagei-knopf.ruhig .papagei-vogel { font-size: 28px; }
+.papagei-knopf.ruhig .papagei-vogel img { width: 44px; height: 44px; }
+.papagei-knopf.ruhig span:last-child { display: none; }
 .papagei-knopf span:last-child { margin-top: 2px; padding: 2px 10px; border-radius: 999px; background: #047857; color: #fff; font-size: 14px; font-weight: 800; }
 .papagei-knopf:focus-visible { outline: 3px solid #a5b4fc; border-radius: 12px; }
 .papagei-dialog { box-sizing: border-box; width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 18px; border: 3px solid #047857; border-radius: 18px; background: linear-gradient(#065f46, #1e293b); color: #fff6df; }
