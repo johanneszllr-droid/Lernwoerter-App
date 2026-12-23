@@ -1098,7 +1098,7 @@ button.expedition-karte.gesperrt { cursor: pointer; }
     </div>
     <div class="gegenstaende-bereich" id="gegenstaende-bereich" hidden>
      <h3>🧭 Gegenstände</h3>
-     <p class="taler-hinweis">Zieh Gegenstände in die Werkstatt oder tipp sie an. Passen sie zusammen, kannst du etwas Neues bauen. Gegenstände mit ❓ liegen in Box 1: Lerne ihr Wort beim Entdecken, dann gehören sie dir.</p>
+     <p class="taler-hinweis">Zieh Gegenstände in die Werkstatt oder tipp sie an. Passen sie zusammen, kannst du etwas Neues bauen. Gegenstände mit ❓ gehören dir noch nicht: Tipp sie an und schreib ihren Namen richtig (Taufe), oder lerne ihr Wort beim Entdecken.</p>
      <div class="werkstatt" id="werkstatt" role="group" aria-label="Werkstatt">
       <div class="werkstatt-kopf">🔨 Werkstatt</div>
       <div id="werkstatt-teile" class="werkstatt-teile"></div>
@@ -1245,8 +1245,8 @@ button.expedition-karte.gesperrt { cursor: pointer; }
    <ul id="gebaut-liste" class="gebaut-liste"></ul>
    <p class="gebaut-text"></p>
    <div class="gebaut-knoepfe">
-    <button id="gebaut-taufen" type="submit" class="btn btn-success">⚓ Taufen!</button>
-    <button id="gebaut-spaeter" type="button" class="btn btn-secondary" onclick="document.getElementById('gebaut-dialog').close()">Später</button>
+    <button id="gebaut-taufen" type="submit" class="btn btn-success">✓ Namen prüfen</button>
+    <button id="gebaut-spaeter" type="button" class="btn btn-secondary" onclick="UIController.taufeSpaeter()">Später taufen</button>
     <button id="gebaut-fertig" type="button" class="btn btn-success" onclick="document.getElementById('gebaut-dialog').close()">Super!</button>
    </div>
   </form>
@@ -7731,9 +7731,12 @@ function revealWord() {
     werkstattMeldung = '';
     renderGegenstaende();
   }
-  // Antippen eines neuen Gegenstands (❓): erklärt, wie er „geborgen“ wird
+  // Antippen eines neuen Gegenstands (❓): Taufe nachholen (Namen schreiben). Höchstens ein Versuch am Tag je Wort
+  // wie beim Üben (ein heute schon abgefragtes Wort ist heute nicht mehr dran); sonst nur ein Hinweis.
   function zeigeNeuHinweis(name) {
-    werkstattMeldung = `❓ ${name} liegt in Box 1. Lerne das Wort beim Entdecken, dann kannst du damit bauen.`;
+    const word = taufWort(name);
+    if (word && (word.userdaten?.box ?? 0) <= 1 && LeitnerModule.isDue(word)) { zeigeGebaut([name], true); return; }
+    werkstattMeldung = `❓ ${name}: Heute hast du den Namen schon versucht. Morgen kannst du ihn wieder taufen, oder du lernst das Wort beim Entdecken.`;
     renderGegenstaende();
   }
   // Baut den Gegenstand (bei manchen Rezepten mehrere, z. B. Wachs und Honig); die Zutaten bleiben erhalten (F-33),
@@ -7777,10 +7780,12 @@ function revealWord() {
   // Richtig geschrieben → Box 2, der Gegenstand gehört sofort dem Kind. Falsch oder „Später“ → bleibt in Box 1.
   let taufNamen = [];
   const taufWort = name => GegenstandModule.wortVon(name, state.words);
-  function zeigeGebaut(namen) {
+  // nachholen: Taufe beim Antippen eines ❓-Gegenstands in der Schatztruhe (nicht direkt nach dem Bauen)
+  function zeigeGebaut(namen, nachholen = false) {
     taufNamen = namen.filter(n => (taufWort(n)?.userdaten?.box ?? 0) <= 1);
     const zwei = namen.length > 1;
-    document.getElementById('gebaut-titel').textContent = zwei ? '🔨 Gebaut! Gleich zwei neue Gegenstände' : '🔨 Gebaut!';
+    document.getElementById('gebaut-titel').textContent = nachholen ? '⚓ Taufe nachholen'
+      : zwei ? '🔨 Gebaut! Gleich zwei neue Gegenstände' : '🔨 Gebaut!';
     document.getElementById('gebaut-liste').innerHTML = namen.map(name => {
       const wort = taufWort(name)?.stammdaten?.wort || name;
       const unten = taufNamen.includes(name)
@@ -7792,19 +7797,27 @@ function revealWord() {
     document.querySelectorAll('#gebaut-liste [data-vorlesen]').forEach(k => k.addEventListener('click', () => speakWord(k.dataset.vorlesen)));
     const taufe = taufNamen.length > 0;
     document.querySelector('#gebaut-dialog .gebaut-text').textContent = !taufe ? 'Du kannst gleich damit weiterbauen.'
-      : taufNamen.length > 1 ? 'Gib ihnen ihre Namen! Schreibst du sie richtig, gehören sie sofort dir.'
-      : 'Gib ihm seinen Namen! Schreibst du ihn richtig, gehört er sofort dir.';
+      : taufNamen.length > 1 ? 'Gib ihnen ihre Namen! Schreib sie hier hinein und tipp auf „Namen prüfen“. Stimmen sie, gehören sie sofort dir.'
+      : 'Gib ihm seinen Namen! Schreib ihn hier hinein und tipp auf „Namen prüfen“. Stimmt er, gehört er sofort dir.';
     document.getElementById('gebaut-taufen').hidden = !taufe;
     document.getElementById('gebaut-spaeter').hidden = !taufe;
     document.getElementById('gebaut-fertig').hidden = taufe;
-    AudioModule.playDailyGoalSuccess();
+    if (!nachholen) AudioModule.playDailyGoalSuccess();
     document.getElementById('gebaut-dialog').showModal();
     document.querySelector('#gebaut-liste .gebaut-eingabe')?.focus();
   }
+  // „Später taufen“: Hat das Kind schon etwas eingetippt, wird es trotzdem geprüft (sonst ginge die Eingabe verloren)
+  function taufeSpaeter() {
+    const getippt = [...document.querySelectorAll('#gebaut-liste .gebaut-eingabe')].some(f => f.value.trim());
+    if (getippt) { taufeSpaeter.laeuft = true; gegenstandTaufen().finally(() => { taufeSpaeter.laeuft = false; }); return; }
+    document.getElementById('gebaut-dialog').close();
+  }
   async function gegenstandTaufen() {
-    const felder = [...document.querySelectorAll('#gebaut-liste .gebaut-eingabe')];
-    const leer = felder.find(f => !f.value.trim());
-    if (!felder.length || leer) { leer?.focus(); return; }
+    const alleFelder = [...document.querySelectorAll('#gebaut-liste .gebaut-eingabe')];
+    const leer = alleFelder.find(f => !f.value.trim());
+    // Leere Felder: mit „Namen prüfen“ erst ausfüllen; über „Später taufen“ bleiben sie einfach ❓
+    if (!alleFelder.length || (leer && !taufeSpaeter.laeuft)) { leer?.focus(); return; }
+    const felder = alleFelder.filter(f => f.value.trim());
     let alleRichtig = true;
     felder.forEach(feld => {
       const word = taufWort(feld.dataset.taufe);
@@ -7817,10 +7830,14 @@ function revealWord() {
       feld.closest('.gebaut-eingabe-zeile').outerHTML = `<span class="gebaut-wort ${richtig ? 'richtig' : 'falsch'}">${richtig ? '✓' : '✗'} ${escapeHtml(word.stammdaten.wort)}</span>`
         + (richtig ? '' : `<span class="gebaut-falsch-eingabe">${escapeHtml(eingabe)}</span>`);
     });
+    // Über „Später taufen“ leer gelassene Felder: bleiben ❓
+    document.querySelectorAll('#gebaut-liste .gebaut-eingabe').forEach(f => {
+      f.closest('.gebaut-eingabe-zeile').outerHTML = `<span class="gebaut-wort">❓ später</span>`;
+    });
     alleRichtig ? AudioModule.playSuccess() : AudioModule.playError();
     document.querySelector('#gebaut-dialog .gebaut-text').textContent = alleRichtig
       ? (felder.length > 1 ? '⚓ Getauft! Jetzt gehören sie dir. Du kannst gleich damit weiterbauen.' : '⚓ Getauft! Jetzt gehört er dir. Du kannst gleich damit weiterbauen.')
-      : 'Fast! So schreibt man es richtig. Was noch nicht stimmt, liegt in Box 1: Lerne es beim Entdecken, dann gehört es dir.';
+      : 'Fast! So schreibt man es richtig. Was noch nicht stimmt, bleibt ❓: Tipp es morgen in der Schatztruhe an oder lerne es beim Entdecken.';
     document.getElementById('gebaut-taufen').hidden = true;
     document.getElementById('gebaut-spaeter').hidden = true;
     document.getElementById('gebaut-fertig').hidden = false;
@@ -8178,6 +8195,7 @@ function revealWord() {
     klippVorlesen,
     werkstattLeeren,
     werkstattBauen,
+    taufeSpaeter,
     gegenstandTaufen,
     setRueckfall,
     celebrationWeiter,
