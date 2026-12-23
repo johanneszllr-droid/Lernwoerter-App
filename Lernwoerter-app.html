@@ -2446,7 +2446,8 @@ const LeitnerModule = (() => {
   }
 
   // Wählt das nächste fällige/gefilterte Wort aus und gibt dessen Index zurück (-1 wenn keins verfügbar)
-  function pickNextIndex(wordList, boxFilter) {
+  // vorrang(word): Wörter, die vor allen anderen fälligen drankommen (❓-Gegenstände, 23.12.2026)
+  function pickNextIndex(wordList, boxFilter, vorrang = null) {
     if (!wordList || wordList.length === 0) return -1;
 
     const eligible = wordList
@@ -2463,7 +2464,10 @@ const LeitnerModule = (() => {
 
     // Reiner Zufall unter den fälligen Wörtern: Wann ein Wort dran ist, regeln schon die
     // Leitner-Abstände; eine zusätzliche Gewichtung nach Box gibt es nicht (Entscheidung 05.12.2026).
-    return eligible[Math.floor(Math.random() * eligible.length)].idx;
+    // Ausnahme (23.12.2026): fällige ❓-Gegenstands-Wörter zuerst, damit Gegenstände mit Sternen und Rang Schritt halten.
+    const zuerst = vorrang ? eligible.filter(({ w }) => vorrang(w)) : [];
+    const auswahl = zuerst.length ? zuerst : eligible;
+    return auswahl[Math.floor(Math.random() * auswahl.length)].idx;
   }
 
   // gesperrt(word): Wort darf (noch) nicht nachrücken, z. B. Gegenstands-Wörter, die das Kind nicht hat
@@ -5154,7 +5158,7 @@ const UIController = (() => {
       return kandidaten.length ? state.words.indexOf(kandidaten[Math.floor(Math.random() * kandidaten.length)]) : -1;
     }
     if (state.selectedBoxFilter !== 'intensiv') {
-      return LeitnerModule.pickNextIndex(state.words, state.selectedBoxFilter);
+      return LeitnerModule.pickNextIndex(state.words, state.selectedBoxFilter, state.selectedBoxFilter === 'all' ? fragezeichenWort() : null);
     }
 
     const intensiveWords = state.words.filter(word => word.userdaten?.intensiv === true);
@@ -7659,6 +7663,13 @@ function revealWord() {
     return word => GegenstandModule.gesperrt(word, besitz);
   }
   const istVorhanden = name => GegenstandModule.vorhanden(name, state.words);
+  // Prüffunktion für Wörter von Gegenständen mit ❓ (gehören dem Kind, Wort noch in Box 1)
+  function fragezeichenWort() {
+    if (serverMode) return null;
+    const offen = new Set(ladeGegenstaende().filter(g => !istVorhanden(g.name)).map(g => g.name));
+    if (!offen.size) return null;
+    return w => (w.userdaten?.box ?? 0) === 1 && offen.has(WortIdModule.ohneArtikel(String(w.stammdaten?.wort || '')));
+  }
 
   // Jeder Gegenstand des Kindes braucht sein Lernwort mindestens in Box 1 (F-32).
   // Fehlt das Wort in der Wörterliste des Geräts, wird es aus den Gegenstands-Daten ergänzt.
@@ -7713,7 +7724,7 @@ function revealWord() {
   // (grundstoffeJeRang) und liegen S Sterne zwischen dem Rang davor und diesem, kommt alle S/K Sterne ein
   // Gegenstand dazu: nie doppelt, in der Reihenfolge, in der sie zum Bauen gebraucht werden (Board-Reihenfolge
   // GEGENSTAND_DATEN.namen, z. B. erst Stoff und Schnur fürs Piratenhemd). Alte Sterne zählen mit.
-  // Obergrenze (F-53): Liegen schon MAX_OFFENE_GEGENSTAENDE Gegenstände mit ❓ (Wort in Box 0/1) da, wartet der
+  // Obergrenze (F-53): Liegen schon MAX_OFFENE_GEGENSTAENDE gefundene Gegenstände mit ❓ (Wort in Box 0/1) da, wartet der
   // nächste Fund, bis eins davon gelernt ist; er kommt dann nach, weil die Sterne ja schon da sind.
   // Gibt true zurück, wenn etwas neu ist.
   const MAX_OFFENE_GEGENSTAENDE = 3;
@@ -7725,7 +7736,8 @@ function revealWord() {
     const besitz = new Set(liste.map(g => g.name));
     const heute = DailyLearningModule.getLocalDate();
     const neu = [];
-    let offen = liste.filter(g => !istVorhanden(g.name)).length;
+    // Nur Funde zählen zur Obergrenze: Gebautes (Taufe vergessen) hält keine neuen Funde auf (23.12.2026)
+    let offen = liste.filter(g => g.quelle !== 'gebaut' && !istVorhanden(g.name)).length;
     RangModule.RAENGE.forEach((rang, i) => {
       const pool = i === 0 ? [] : GEGENSTAND_DATEN.grundstoffeJeRang[rang.name] || [];
       if (!pool.length) return;
