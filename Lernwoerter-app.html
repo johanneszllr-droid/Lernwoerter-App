@@ -565,6 +565,34 @@ button.expedition-karte.gesperrt { cursor: pointer; }
 .expedition-material { color: var(--mtext); }
 .expedition-karte.gesperrt .expedition-material { color: #64748b; }
 .expedition-stand { font-size: 12px; font-weight: 700; color: var(--mtext); }
+/* Hafen (23.12.2026): kleinere Inselkarten, damit das nächste Schiff Platz hat */
+#hafen-inhalt .expeditionen-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+#hafen-inhalt .expedition-karte { gap: 8px; min-height: 48px; padding: 5px 8px; border-radius: 11px; }
+#hafen-inhalt .expedition-muenze, #hafen-inhalt .expedition-muenze svg { width: 34px; height: 34px; }
+#hafen-inhalt .expedition-zeile1 { font-size: 13px; }
+#hafen-inhalt .expedition-stand { font-size: 11px; }
+#hafen-inhalt .expedition-text { gap: 1px; }
+/* Nächstes Schiff im Hafen: Bild und Zutaten mit Stand (✓ da, ❓ taufen, bauen, finden) */
+.schiff-ziel { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 2px solid #b98f4a; border-radius: 16px; background: linear-gradient(#fdf6e3, #f3e3bd); color: #3b2a14; }
+.schiff-ziel-bild { flex: 0 0 auto; width: 92px; height: 92px; display: grid; place-items: center; font-size: 56px; }
+.schiff-ziel-bild img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(0,0,0,.25)); }
+.schiff-ziel-text { flex: 1; min-width: 0; }
+.schiff-ziel-text h4 { margin: 0 0 2px; font-size: 17px; }
+.schiff-ziel-text p { margin: 0 0 6px; font-size: 13px; color: #5b3a12; }
+.schiff-teile { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.schiff-teil { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 4px; border: 1.5px solid #cbb27a; border-radius: 999px; background: #fffaf0; font: inherit; font-size: 13px; font-weight: 700; color: #3b2a14; }
+.schiff-teil .schiff-teil-bild { width: 26px; height: 26px; display: grid; place-items: center; font-size: 18px; }
+.schiff-teil .schiff-teil-bild img { max-width: 100%; max-height: 100%; }
+.schiff-teil small { font-weight: 700; color: #92400e; }
+.schiff-teil.da { border-color: #10b981; background: #ecfdf5; }
+.schiff-teil.da small { color: #047857; }
+button.schiff-teil { cursor: pointer; }
+button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+.schiff-ziel .btn { margin-top: 8px; min-height: 44px; }
+/* Schatzkarte: entdeckte Inseln antippen startet die Expedition */
+.karte-insel-klick { cursor: pointer; }
+.karte-insel-klick:hover .karte-insel-ring, .karte-insel-klick:focus-visible .karte-insel-ring { stroke-width: 3; stroke-opacity: .8; stroke-dasharray: 6 5; }
+.karte-insel-klick:focus { outline: none; }
 .expedition-karte.gesperrt .expedition-zeile1 { color: #1e293b; }
 .expedition-karte.gesperrt .expedition-stand { color: #475569; }
 /* Expeditions-Look beim Entdecken: Fortschrittsbalken oben in der Lernkarte (kein eigenes Banner mehr) */
@@ -4053,6 +4081,9 @@ const SchatzkarteModule = (() => {
       s += `<text x="${x}" y="${y + 10}" text-anchor="middle" class="karte-insel-emoji">${emoji}</text>
         <text x="${x}" y="${y + 52}" text-anchor="middle" class="karte-insel-name">${esc(name.replace('&', ' & '))}</text>
         ${nummer(x, y, nr, '#a3361f')}`;
+      // Antippfläche über der ganzen Insel samt Namen: startet oder öffnet die Expedition
+      s += `<g class="karte-insel-klick" data-insel="${esc(name)}" role="button" tabindex="0" aria-label="${esc(name.replace('&', ' & '))}-Insel: Expedition">
+        <ellipse class="karte-insel-ring" cx="${x}" cy="${y + 8}" rx="62" ry="58" fill="#fff" fill-opacity="0" stroke="#a3361f" stroke-opacity="0" stroke-width="0"/></g>`;
     });
 
     // Hafen
@@ -6615,7 +6646,7 @@ function revealWord() {
     document.getElementById('karte-text').textContent = neu
       ? `Land in Sicht! Du hast die ${neu.replace('&', ' & ')}-Insel entdeckt. Starte im Hafen eine Expedition und finde heraus, ob es den Schatz wirklich gibt!`
       : stand.length
-      ? `Du hast schon ${stand.length === 1 ? 'eine Insel' : `${stand.length} Inseln`} entdeckt. Die anderen liegen noch im Nebel.`
+      ? `Du hast schon ${stand.length === 1 ? 'eine Insel' : `${stand.length} Inseln`} entdeckt. Tipp eine an, um zur Expedition aufzubrechen.`
       : 'Dein Schiff liegt im Hafen. Alle Inseln liegen noch im Nebel.';
     const flaeche = document.getElementById('karte-flaeche');
     flaeche.innerHTML = SchatzkarteModule.svg(stand, neu);
@@ -7207,6 +7238,8 @@ function revealWord() {
       </div>
     </section>`);
     if (!serverMode) teile.push('<button type="button" class="btn karte-oeffnen" onclick="UIController.schatzkarteOeffnen()">🗺️ Schatzkarte öffnen</button>');
+    const schiff = naechstesSchiffHtml();
+    if (schiff) teile.push(schiff);
     const expeditionen = expeditionenHtml();
     const saison = saisonHtml();
     if (saison) teile.push(saison);
@@ -7298,6 +7331,62 @@ function revealWord() {
     </section>`;
   }
 
+  // Nächstes Schiff (23.12.2026): das erste Schiff der Leiter, das dem Kind noch nicht gehört (Wort ab Box 2),
+  // mit seinen Zutaten und ihrem Stand. Antippen: ❓ → Taufe nachholen, „bauen“ → Bauplan.
+  const SCHIFF_LEITER = () => (GEGENSTAND_DATEN.rezepte || []).filter(r => r.schiff).map(r => r.ergebnis);
+  function naechstesSchiffHtml() {
+    if (serverMode) return '';
+    const leiter = SCHIFF_LEITER();
+    const ziel = leiter.find(n => !istVorhanden(n));
+    const jetzt = [...leiter].reverse().find(n => istVorhanden(n));
+    const titel = '<h3 id="hafen-schiff-titel">⛵ Dein nächstes Schiff</h3>';
+    if (!ziel) return `<section class="hafen-bereich" aria-labelledby="hafen-schiff-titel">${titel}<div class="schiff-ziel">
+      <span class="schiff-ziel-bild">${gegenstandBildHtml(jetzt)}</span><div class="schiff-ziel-text"><h4>${escapeHtml(jetzt)}</h4><p>Du hast das beste Schiff der sieben Meere!</p></div></div></section>`;
+    const besitz = new Set(ladeGegenstaende().map(g => g.name));
+    const bild = `<span class="schiff-ziel-bild">${gegenstandBildHtml(ziel)}</span>`;
+    const kopf = `<h4>${escapeHtml(ziel)}</h4>`;
+    // Schon gebaut, aber noch ❓: nur noch taufen
+    if (besitz.has(ziel)) {
+      return `<section class="hafen-bereich" aria-labelledby="hafen-schiff-titel">${titel}<div class="schiff-ziel">${bild}<div class="schiff-ziel-text">${kopf}
+        <p>Gebaut ist es schon! Jetzt braucht es nur noch seinen Namen.</p>
+        <button type="button" class="btn btn-success" onclick="UIController.hafenTeil(${escapeHtml(JSON.stringify(ziel))})">⚓ ${escapeHtml(ziel)} taufen</button></div></div></section>`;
+    }
+    const r = GegenstandModule.rezeptVon(ziel);
+    const teile = (r?.zutaten || []).map(n => {
+      const da = istVorhanden(n);
+      const status = da ? '✓' : gegenstandStatus(n, besitz);
+      const inhalt = `<span class="schiff-teil-bild">${gegenstandBildHtml(n)}</span>${escapeHtml(n)} <small>${escapeHtml(status)}</small>`;
+      const tippbar = !da && (besitz.has(n) || GegenstandModule.baubar(n));
+      return `<li>${tippbar
+        ? `<button type="button" class="schiff-teil" onclick="UIController.hafenTeil(${escapeHtml(JSON.stringify(n))})" aria-label="${escapeHtml(`${n}: ${status}. Antippen`)}">${inhalt}</button>`
+        : `<span class="schiff-teil${da ? ' da' : ''}">${inhalt}</span>`}</li>`;
+    });
+    const fertig = (r?.zutaten || []).every(istVorhanden);
+    const vonJetzt = jetzt ? `Du segelst mit dem ${escapeHtml(jetzt)}. ` : '';
+    return `<section class="hafen-bereich" aria-labelledby="hafen-schiff-titel">${titel}<div class="schiff-ziel">${bild}<div class="schiff-ziel-text">${kopf}
+      <p>${vonJetzt}${fertig ? 'Du hast alles beisammen! Bau es in der Werkstatt.' : 'Dafür brauchst du:'}</p>
+      <ul class="schiff-teile">${teile.join('')}</ul>
+      ${fertig ? `<button type="button" class="btn btn-success" onclick="UIController.showTab('treasure')">🔨 Zur Werkstatt</button>` : ''}</div></div></section>`;
+  }
+  function hafenTeil(name) {
+    const besitz = new Set(ladeGegenstaende().map(g => g.name));
+    if (besitz.has(name) && !istVorhanden(name)) {
+      const word = taufWort(name);
+      if (word && LeitnerModule.isDue(word)) zeigeGebaut([name], true);
+      else alert(`Heute hast du den Namen „${name}“ schon versucht. Morgen kannst du ihn wieder taufen, oder du lernst das Wort beim Entdecken.`);
+      return;
+    }
+    if (GegenstandModule.baubar(name)) zeigeBauplan(name);
+  }
+  // Insel auf der Schatzkarte angetippt: wie die Karte im Hafen (Expedition fortsetzen oder starten, sonst Voraussetzungen)
+  function karteInselAntippen(insel) {
+    const daten = ladeExpeditionen();
+    const muenze = daten.laufend[insel] ? true : ExpeditionModule.naechsteMuenze(daten, insel);
+    if (!muenze) { alert(`Auf der ${insel}-Insel hast du schon alle Münzen erobert! ✓`); return; }
+    document.getElementById('karte-dialog').close();
+    if (!daten.laufend[insel] && ExpeditionModule.fehlende(state.words, insel, rangIndex(), muenze).length) expeditionVoraussetzungen(insel);
+    else expeditionAntippen(insel);
+  }
   // Gesperrte Insel angetippt: alle Voraussetzungen nennen, die noch fehlen
   function expeditionVoraussetzungen(insel) {
     const muenze = ExpeditionModule.naechsteMuenze(ladeExpeditionen(), insel);
@@ -7845,6 +7934,7 @@ function revealWord() {
     taufNamen = [];
     if (!await saveAndRefresh()) alert('Die Taufe konnte nicht gespeichert werden.');
     renderGegenstaende();
+    if (piratTab === 'hafen') renderHafen();
     zeigePapagei();
   }
 
@@ -8196,6 +8286,7 @@ function revealWord() {
     werkstattLeeren,
     werkstattBauen,
     taufeSpaeter,
+    hafenTeil,
     gegenstandTaufen,
     setRueckfall,
     celebrationWeiter,
