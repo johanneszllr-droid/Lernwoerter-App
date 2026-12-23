@@ -342,6 +342,33 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .pirat-beutel { margin: 12px 0; font-size: 15px; font-weight: 700; text-align: center; }
 .pirat-knoepfe { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 12px 0 0; }
 .pirat-knoepfe .btn { min-height: 52px; font-size: 17px; }
+/* Klipp (Vorschlag 22.12.2026, Demo dashboard/klipp-vorschau.html): sitzt hinten im Hafenlokal und erzählt die Sage der Schatzinsel */
+.pirat-buehne { position: relative; }
+.pirat-buehne .pirat-bild { position: relative; z-index: 2; pointer-events: none; }
+.pirat-blase { z-index: 3; }
+.klipp-hinten { position: absolute; z-index: 1; right: 2%; bottom: 14%; width: clamp(66px, 19%, 90px); padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; animation: klipp-schaukeln 4s ease-in-out infinite, klipp-schimmer 4s ease-in-out infinite; }
+.klipp-hinten img { display: block; width: 100%; height: auto; }
+.klipp-hinten[hidden], .klipp-fenster[hidden], #pirat-weiter[hidden], .klipp-erinnerung[hidden], .klipp-inselbild[hidden] { display: none; }
+.klipp-hinten:focus-visible { outline: 3px solid #fcd34d; outline-offset: 2px; border-radius: 8px; }
+@keyframes klipp-schaukeln { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+@keyframes klipp-schimmer { 0%, 70%, 100% { filter: brightness(.72) saturate(.8); } 85% { filter: brightness(.95) drop-shadow(0 0 8px rgba(252,211,77,.7)); } }
+.klipp-fenster { margin: 12px 0 0; padding: 12px; border: 3px solid #b45309; border-radius: 16px; background: #fff7ed; color: #3b2a14; animation: klipp-hoch .35s ease-out; }
+.klipp-fenster p { margin: 0 0 4px; font-weight: 800; text-align: center; }
+.btn-klipp { background: #b45309; color: #fff; }
+@keyframes klipp-hoch { from { transform: translateY(30px); opacity: 0; } }
+.klipp-dialog { box-sizing: border-box; width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 18px; border: 3px solid #b45309; border-radius: 18px; color: #fff6df; background: radial-gradient(circle at 50% 62%, rgba(251,191,36,.28), transparent 55%), linear-gradient(rgba(15,23,42,.55), rgba(15,23,42,.92)), url('./images/hafenlokal.webp') 88% 70% / 900px auto no-repeat, #10151f; }
+.klipp-dialog::backdrop { background: rgba(15,23,42,.75); }
+.klipp-name { margin: 0 0 10px; text-align: center; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fcd34d; }
+.klipp-kapitel { display: block; margin-bottom: 4px; font-family: system-ui, sans-serif; font-size: 12px; font-weight: 800; color: #92400e; text-transform: uppercase; letter-spacing: .04em; }
+.klipp-dialog .pirat-blase { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
+.klipp-figur { display: block; width: 170px; height: auto; margin: 0 auto 4px; filter: drop-shadow(0 8px 10px rgba(0,0,0,.6)); }
+.klipp-figur.klein { width: 110px; }
+.klipp-inselbild { display: block; width: 100%; height: auto; margin: -4px 0 10px; border: 5px solid #92400e; border-radius: 6px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(0,0,0,.55); filter: sepia(.35); }
+.klipp-erinnerung { position: relative; margin: -6px 0 6px; }
+.klipp-wolke { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%); }
+.klipp-wolke img { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(.45) saturate(.7) blur(.7px) brightness(1.1); }
+.klipp-erinnerung.verblasst .klipp-wolke { opacity: .35; filter: blur(3px); transition: opacity 1.5s, filter 1.5s; }
+.klipp-nochmal { position: absolute; right: 2px; bottom: 2px; padding: 4px 8px; border: 0; border-radius: 999px; background: rgba(15,23,42,.7); color: #fde68a; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
 /* Neu gebauter Gegenstand: einmal groß zeigen */
 .gebaut-dialog { box-sizing: border-box; width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); padding: 20px; border: 3px solid #5b3a12; border-radius: 18px; background: #fffaf0; color: #3b2a14; text-align: center; }
 .gebaut-dialog::backdrop { background: rgba(15,23,42,.75); }
@@ -434,7 +461,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .papagei-blaettern[hidden] { display: none; }
 .papagei-blaettern button { min-width: 48px; min-height: 44px; border: 0; border-radius: 12px; background: rgba(255,255,255,.9); color: #065f46; font-size: 20px; cursor: pointer; }
 .papagei-blaettern button:focus-visible { outline: 3px solid #a5b4fc; }
-@media (prefers-reduced-motion: reduce) { .papagei-knopf, .pirat-rolle, .karte-nebel-weg, .expedition-karte::after, .post-knopf img, .post-treiben, .post-schwimmt, .post-spiegel, .post-schaum, .post-brief { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .papagei-knopf, .pirat-rolle, .klipp-hinten, .klipp-fenster, .karte-nebel-weg, .expedition-karte::after, .post-knopf img, .post-treiben, .post-schwimmt, .post-spiegel, .post-schaum, .post-brief { animation: none; } }
 .schatzkarte-leer { margin: 0; font-style: italic; }
 .schaetze-bereich { margin: 14px 0 18px; }
 .schaetze-bereich h3 { margin: 0; font-size: 17px; }
@@ -538,6 +565,34 @@ button.expedition-karte.gesperrt { cursor: pointer; }
 .expedition-material { color: var(--mtext); }
 .expedition-karte.gesperrt .expedition-material { color: #64748b; }
 .expedition-stand { font-size: 12px; font-weight: 700; color: var(--mtext); }
+/* Hafen (23.12.2026): kleinere Inselkarten, damit das nächste Schiff Platz hat */
+#hafen-inhalt .expeditionen-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 6px; }
+#hafen-inhalt .expedition-karte { gap: 8px; min-height: 48px; padding: 5px 8px; border-radius: 11px; }
+#hafen-inhalt .expedition-muenze, #hafen-inhalt .expedition-muenze svg { width: 34px; height: 34px; }
+#hafen-inhalt .expedition-zeile1 { font-size: 13px; }
+#hafen-inhalt .expedition-stand { font-size: 11px; }
+#hafen-inhalt .expedition-text { gap: 1px; }
+/* Nächstes Schiff im Hafen: Bild und Zutaten mit Stand (✓ da, ❓ taufen, bauen, finden) */
+.schiff-ziel { display: flex; gap: 12px; align-items: center; padding: 10px 12px; border: 2px solid #b98f4a; border-radius: 16px; background: linear-gradient(#fdf6e3, #f3e3bd); color: #3b2a14; }
+.schiff-ziel-bild { flex: 0 0 auto; width: 92px; height: 92px; display: grid; place-items: center; font-size: 56px; }
+.schiff-ziel-bild img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 4px 4px rgba(0,0,0,.25)); }
+.schiff-ziel-text { flex: 1; min-width: 0; }
+.schiff-ziel-text h4 { margin: 0 0 2px; font-size: 17px; }
+.schiff-ziel-text p { margin: 0 0 6px; font-size: 13px; color: #5b3a12; }
+.schiff-teile { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.schiff-teil { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px 3px 4px; border: 1.5px solid #cbb27a; border-radius: 999px; background: #fffaf0; font: inherit; font-size: 13px; font-weight: 700; color: #3b2a14; }
+.schiff-teil .schiff-teil-bild { width: 26px; height: 26px; display: grid; place-items: center; font-size: 18px; }
+.schiff-teil .schiff-teil-bild img { max-width: 100%; max-height: 100%; }
+.schiff-teil small { font-weight: 700; color: #92400e; }
+.schiff-teil.da { border-color: #10b981; background: #ecfdf5; }
+.schiff-teil.da small { color: #047857; }
+button.schiff-teil { cursor: pointer; }
+button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+.schiff-ziel .btn { margin-top: 8px; min-height: 44px; }
+/* Schatzkarte: entdeckte Inseln antippen startet die Expedition */
+.karte-insel-klick { cursor: pointer; }
+.karte-insel-klick:hover .karte-insel-ring, .karte-insel-klick:focus-visible .karte-insel-ring { stroke-width: 3; stroke-opacity: .8; stroke-dasharray: 6 5; }
+.karte-insel-klick:focus { outline: none; }
 .expedition-karte.gesperrt .expedition-zeile1 { color: #1e293b; }
 .expedition-karte.gesperrt .expedition-stand { color: #475569; }
 /* Expeditions-Look beim Entdecken: Fortschrittsbalken oben in der Lernkarte (kein eigenes Banner mehr) */
@@ -1071,7 +1126,7 @@ button.expedition-karte.gesperrt { cursor: pointer; }
     </div>
     <div class="gegenstaende-bereich" id="gegenstaende-bereich" hidden>
      <h3>🧭 Gegenstände</h3>
-     <p class="taler-hinweis">Zieh Gegenstände in die Werkstatt oder tipp sie an. Passen sie zusammen, kannst du etwas Neues bauen. Gegenstände mit ❓ liegen in Box 1: Lerne ihr Wort beim Entdecken, dann gehören sie dir.</p>
+     <p class="taler-hinweis">Zieh Gegenstände in die Werkstatt oder tipp sie an. Passen sie zusammen, kannst du etwas Neues bauen. Gegenstände mit ❓ gehören dir noch nicht: Tipp sie an und schreib ihren Namen richtig (Taufe), oder lerne ihr Wort beim Entdecken.</p>
      <div class="werkstatt" id="werkstatt" role="group" aria-label="Werkstatt">
       <div class="werkstatt-kopf">🔨 Werkstatt</div>
       <div id="werkstatt-teile" class="werkstatt-teile"></div>
@@ -1218,8 +1273,8 @@ button.expedition-karte.gesperrt { cursor: pointer; }
    <ul id="gebaut-liste" class="gebaut-liste"></ul>
    <p class="gebaut-text"></p>
    <div class="gebaut-knoepfe">
-    <button id="gebaut-taufen" type="submit" class="btn btn-success">⚓ Taufen!</button>
-    <button id="gebaut-spaeter" type="button" class="btn btn-secondary" onclick="document.getElementById('gebaut-dialog').close()">Später</button>
+    <button id="gebaut-taufen" type="submit" class="btn btn-success">✓ Namen prüfen</button>
+    <button id="gebaut-spaeter" type="button" class="btn btn-secondary" onclick="UIController.taufeSpaeter()">Später taufen</button>
     <button id="gebaut-fertig" type="button" class="btn btn-success" onclick="document.getElementById('gebaut-dialog').close()">Super!</button>
    </div>
   </form>
@@ -1260,7 +1315,18 @@ button.expedition-karte.gesperrt { cursor: pointer; }
  </dialog>
  <dialog id="pirat-dialog" class="pirat-dialog" aria-label="Angebot des Piraten">
   <p id="pirat-text" class="pirat-blase" aria-live="polite"></p>
-  <img class="pirat-bild" src="./images/pirat-haendler.webp" alt="Ein Pirat hält dir eine Karte hin" width="560" height="397">
+  <div class="pirat-buehne">
+   <button id="klipp-hinten" class="klipp-hinten" type="button" onclick="UIController.klippAntippen()" aria-label="Wer sitzt da hinten? Antippen" hidden><img src="./images/klipp.webp" alt=""></button>
+   <img class="pirat-bild" src="./images/pirat-haendler.webp" alt="Ein Pirat im Hafenlokal" width="560" height="397">
+  </div>
+  <div id="klipp-fenster" class="klipp-fenster" hidden>
+   <p>Klipp zwinkert dir zu …</p>
+   <div class="pirat-knoepfe">
+    <button class="btn btn-secondary" type="button" onclick="UIController.piratZurueck()">Zurück</button>
+    <button class="btn btn-klipp" type="button" onclick="UIController.klippOeffnen()">👂 Sprich mit Klipp</button>
+   </div>
+  </div>
+  <div class="pirat-knoepfe"><button id="pirat-weiter" class="btn btn-secondary" type="button" onclick="UIController.piratWeiter()" hidden>Und weiter?</button></div>
   <div id="pirat-angebot">
    <p id="pirat-beutel" class="pirat-beutel"></p>
    <div class="pirat-knoepfe">
@@ -1269,6 +1335,20 @@ button.expedition-karte.gesperrt { cursor: pointer; }
    </div>
   </div>
   <form id="pirat-abschied" method="dialog" class="pirat-knoepfe" hidden><button class="btn btn-success">Tschüss!</button></form>
+ </dialog>
+ <dialog id="klipp-dialog" class="klipp-dialog" aria-label="Der alte Klipp erzählt">
+  <p class="klipp-name">Der verrückte Klipp</p>
+  <p class="pirat-blase" aria-live="polite"><span id="klipp-kapitel" class="klipp-kapitel"></span><span id="klipp-text"></span></p>
+  <img id="klipp-inselbild" class="klipp-inselbild" src="./images/klipp-insel.webp" alt="Altes Bild der Insel: zwei hohe Felsen ragen aus dem Meer" width="730" height="345" hidden>
+  <div id="klipp-erinnerung" class="klipp-erinnerung" hidden>
+   <div class="klipp-wolke"><img id="klipp-wolke-bild" alt="Verschwommenes Bild: eine Insel im Sturm und Nebel"></div>
+   <button type="button" class="klipp-nochmal" onclick="UIController.klippErinnern()">💭 Nochmal erinnern</button>
+  </div>
+  <img id="klipp-figur" class="klipp-figur" src="./images/klipp.webp" alt="Der alte Klipp, ein uralter Mäuserich" width="301" height="460">
+  <div class="pirat-knoepfe">
+   <button class="btn btn-secondary" type="button" onclick="UIController.klippVorlesen()">🔊 Vorlesen</button>
+   <button id="klipp-weiter" class="btn btn-success" type="button" onclick="UIController.klippWeiter()">Danke, Klipp!</button>
+  </div>
  </dialog>
 
 
@@ -2366,7 +2446,8 @@ const LeitnerModule = (() => {
   }
 
   // Wählt das nächste fällige/gefilterte Wort aus und gibt dessen Index zurück (-1 wenn keins verfügbar)
-  function pickNextIndex(wordList, boxFilter) {
+  // vorrang(word): Wörter, die vor allen anderen fälligen drankommen (❓-Gegenstände, 23.12.2026)
+  function pickNextIndex(wordList, boxFilter, vorrang = null) {
     if (!wordList || wordList.length === 0) return -1;
 
     const eligible = wordList
@@ -2383,7 +2464,10 @@ const LeitnerModule = (() => {
 
     // Reiner Zufall unter den fälligen Wörtern: Wann ein Wort dran ist, regeln schon die
     // Leitner-Abstände; eine zusätzliche Gewichtung nach Box gibt es nicht (Entscheidung 05.12.2026).
-    return eligible[Math.floor(Math.random() * eligible.length)].idx;
+    // Ausnahme (23.12.2026): fällige ❓-Gegenstands-Wörter zuerst, damit Gegenstände mit Sternen und Rang Schritt halten.
+    const zuerst = vorrang ? eligible.filter(({ w }) => vorrang(w)) : [];
+    const auswahl = zuerst.length ? zuerst : eligible;
+    return auswahl[Math.floor(Math.random() * auswahl.length)].idx;
   }
 
   // gesperrt(word): Wort darf (noch) nicht nachrücken, z. B. Gegenstands-Wörter, die das Kind nicht hat
@@ -3027,7 +3111,7 @@ const RangModule = (() => {
 const GEGENSTAND_DATEN = {
   stand: "10.12.2026",
   // alle Gegenstände der ersten Fassung in Board-Reihenfolge (F-38)
-  namen: ["Stoff", "Schnur", "Piratenhemd", "Leder", "Nagel", "Hammer", "Stiefel", "Treibholz", "Säge", "Planke", "Teer", "Boot", "Hobel", "Brett", "Paddel", "Ruderboot", "Schaufel", "Wabe", "Wachs", "Honig", "Kerze", "Kompassgehäuse", "Kompassnadel", "Kompass", "Pottasche", "Muschel", "Stein", "Mörser", "Kalk", "Quarzsand", "Lehm", "Lehmofen", "Kohle", "Glas", "Fernrohr", "Steuerrad", "Segel", "Seil", "Küstensegler", "Laterne", "Spitzhacke", "Hartkeks", "Gewürzbeutel", "Salz", "Sanduhr", "Kupfererz", "Kupfer", "Kupferkessel", "Medizin", "Zitrone", "Sextant", "Seekarte", "Zink", "Messing", "Sturmsegel", "Kork", "Rettungsring", "Sturmlaterne", "Logbuch", "Zinn", "Ziegel", "Blasebalg", "Schmelzofen", "Bronze", "Schiffsglocke", "Gold", "Galionsfigur", "Achterdeck", "Mast", "Fregatte", "Fackel", "Fass", "Salpeter", "Schwefel", "Schwarzpulver", "Zündschnur", "Sprengladung", "Kapitänskajüte", "Piratenkodex", "Kanone", "Eisenerz", "Schamottstein", "Doppelter Blasebalg", "Hochofen", "Eisen", "Panzerung", "Kanonenkugel", "Stahl", "Enterhaken", "Expeditionsschiff", "Harpune", "Goldkompass", "Admiralssäbel", "Pistole", "Aquarium", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Fisch", "Goldfisch", "Meerwasseraquarium", "Dreispitz", "Blei", "Linse", "Teleskop", "Taschenuhr", "Schiffschronometer", "Ambra", "Süßholz", "Duftöl", "Flakon", "Parfüm", "Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett", "U-Boot", "Papagei"],
+  namen: ["Stoff", "Schnur", "Piratenhemd", "Leder", "Nagel", "Hammer", "Stiefel", "Treibholz", "Säge", "Planke", "Teer", "Boot", "Hobel", "Brett", "Paddel", "Ruderboot", "Schaufel", "Wabe", "Wachs", "Honig", "Kerze", "Kompassgehäuse", "Kompassnadel", "Kompass", "Pottasche", "Muschel", "Stein", "Mörser", "Kalk", "Quarzsand", "Lehm", "Lehmofen", "Kohle", "Glas", "Fernrohr", "Steuerrad", "Segel", "Seil", "Küstensegler", "Laterne", "Spitzhacke", "Hartkeks", "Gewürzbeutel", "Salz", "Sanduhr", "Kupfererz", "Kupfer", "Kupferkessel", "Medizin", "Zitrone", "Sextant", "Seekarte", "Zink", "Messing", "Sturmsegel", "Kork", "Rettungsring", "Sturmlaterne", "Logbuch", "Zinn", "Ziegel", "Blasebalg", "Schmelzofen", "Bronze", "Schiffsglocke", "Gold", "Galionsfigur", "Achterdeck", "Mast", "Anker", "Fregatte", "Fackel", "Fass", "Salpeter", "Schwefel", "Schwarzpulver", "Zündschnur", "Sprengladung", "Kapitänskajüte", "Piratenkodex", "Kanone", "Eisenerz", "Schamottstein", "Doppelter Blasebalg", "Hochofen", "Eisen", "Panzerung", "Kanonenkugel", "Stahl", "Enterhaken", "Expeditionsschiff", "Harpune", "Goldkompass", "Admiralssäbel", "Pistole", "Aquarium", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Fisch", "Goldfisch", "Meerwasseraquarium", "Dreispitz", "Blei", "Linse", "Teleskop", "Taschenuhr", "Schiffschronometer", "Ambra", "Süßholz", "Duftöl", "Flakon", "Parfüm", "Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett", "Lupe", "Spiegel", "Periskop", "U-Boot", "Papagei"],
   // Rezepte: Zutaten werden nicht verbraucht (F-33); schiff = Schiffs-Rezept
   rezepte: [
     {"ergebnis": "Piratenhemd", "zutaten": ["Stoff", "Schnur"]},
@@ -3063,7 +3147,7 @@ const GEGENSTAND_DATEN = {
     {"ergebnis": "Schiffsglocke", "zutaten": ["Brett", "Bronze"]},
     {"ergebnis": "Galionsfigur", "zutaten": ["Brett", "Gold"]},
     {"ergebnis": "Mast", "zutaten": ["Planke", "Seil"]},
-    {"ergebnis": "Fregatte", "zutaten": ["Küstensegler", "Schiffsglocke", "Galionsfigur", "Achterdeck", "Mast"], "schiff": true},
+    {"ergebnis": "Fregatte", "zutaten": ["Küstensegler", "Schiffsglocke", "Galionsfigur", "Achterdeck", "Mast", "Anker"], "schiff": true},
     {"ergebnis": "Fackel", "zutaten": ["Brett", "Teer", "Stoff"]},
     {"ergebnis": "Fass", "zutaten": ["Brett", "Kupfer"]},
     {"ergebnis": "Schwarzpulver", "zutaten": ["Salpeter", "Schwefel", "Kohle"]},
@@ -3089,12 +3173,14 @@ const GEGENSTAND_DATEN = {
     {"ergebnis": "Duftöl", "zutaten": ["Ambra", "Süßholz", "Zitrone"]},
     {"ergebnis": "Flakon", "zutaten": ["Blei", "Glas", "Messing"]},
     {"ergebnis": "Parfüm", "zutaten": ["Duftöl", "Flakon"]},
-    {"ergebnis": "U-Boot", "zutaten": ["Expeditionsschiff", "Stahl", "Messing", "Glas", "Fernrohr"], "schiff": true}
+    {"ergebnis": "Lupe", "zutaten": ["Brett", "Messing", "Glas"]},
+    {"ergebnis": "Periskop", "zutaten": ["Messing", "Spiegel", "Linse"]},
+    {"ergebnis": "U-Boot", "zutaten": ["Expeditionsschiff", "Stahl", "Messing", "Glas", "Fernrohr", "Periskop"], "schiff": true}
   ],
   // nicht baubare Grundstoffe je Rang: Übergang (F-34) für Kinder, die den Rang schon vor den Gegenständen hatten
-  grundstoffeJeRang: {"Schiffsjunge": ["Stoff", "Schnur", "Leder", "Nagel", "Hammer", "Treibholz", "Säge", "Teer", "Hobel", "Schaufel", "Wabe"], "Matrose": ["Kompassgehäuse", "Kompassnadel", "Pottasche", "Muschel", "Stein", "Quarzsand", "Lehm", "Steuerrad", "Seil", "Spitzhacke"], "Smutje": ["Hartkeks", "Gewürzbeutel", "Salz", "Kupfererz", "Medizin", "Zitrone"], "Navigator": ["Sextant", "Seekarte", "Zink", "Kork"], "Steuermann": ["Logbuch", "Zinn", "Gold", "Achterdeck", "Salpeter", "Schwefel"], "Kapitän": ["Kapitänskajüte", "Piratenkodex", "Kanone", "Eisenerz", "Kanonenkugel"], "Admiral": ["Admiralssäbel", "Pistole", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Fisch", "Dreispitz", "Blei", "Ambra", "Süßholz"], "Entdecker": ["Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett"]},
+  grundstoffeJeRang: {"Schiffsjunge": ["Stoff", "Schnur", "Leder", "Nagel", "Hammer", "Treibholz", "Säge", "Teer", "Hobel", "Schaufel", "Wabe"], "Matrose": ["Kompassgehäuse", "Kompassnadel", "Pottasche", "Muschel", "Stein", "Quarzsand", "Lehm", "Steuerrad", "Seil", "Spitzhacke"], "Smutje": ["Hartkeks", "Gewürzbeutel", "Salz", "Kupfererz", "Medizin", "Zitrone"], "Navigator": ["Sextant", "Seekarte", "Zink", "Kork"], "Steuermann": ["Logbuch", "Zinn", "Gold", "Achterdeck", "Anker", "Salpeter", "Schwefel"], "Kapitän": ["Kapitänskajüte", "Piratenkodex", "Kanone", "Eisenerz", "Kanonenkugel"], "Admiral": ["Admiralssäbel", "Pistole", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Fisch", "Dreispitz", "Blei", "Ambra", "Süßholz"], "Entdecker": ["Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett", "Spiegel"]},
   // verlangte Gegenstände je Rang (F-34): ab Box 2 nötig; die App zeigt sie bei der Rang-Anzeige
-  gegenstaendeJeRang: {"Schiffsjunge": ["Piratenhemd", "Stiefel"], "Matrose": ["Kompass", "Fernrohr"], "Smutje": ["Hartkeks", "Gewürzbeutel", "Salz", "Sanduhr", "Kupferkessel"], "Navigator": ["Sextant", "Seekarte"], "Steuermann": ["Steuerrad", "Logbuch"], "Kapitän": ["Kapitänskajüte", "Piratenkodex"], "Admiral": ["Goldkompass", "Admiralssäbel", "Pistole", "Meerwasseraquarium", "Dreispitz", "Teleskop", "Schiffschronometer", "Parfüm"], "Entdecker": ["Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett"]},
+  gegenstaendeJeRang: {"Schiffsjunge": ["Piratenhemd", "Stiefel"], "Matrose": ["Kompass", "Fernrohr"], "Smutje": ["Hartkeks", "Gewürzbeutel", "Salz", "Sanduhr", "Kupferkessel"], "Navigator": ["Sextant", "Seekarte"], "Steuermann": ["Steuerrad", "Logbuch"], "Kapitän": ["Kapitänskajüte", "Piratenkodex"], "Admiral": ["Goldkompass", "Admiralssäbel", "Pistole", "Meerwasseraquarium", "Dreispitz", "Teleskop", "Schiffschronometer", "Parfüm"], "Entdecker": ["Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett", "Lupe"]},
   // Ausrüstung je Insel (F-37): alle nötig, bevor die Expedition startet (Gebiet der Insel)
   // Rang je Insel (F-37): ab diesem Rang darf das Gebiet der Insel befahren werden
   rangJeInsel: {"Tiere": "Schiffsjunge", "Winter": "Schiffsjunge", "Fußball": "Schiffsjunge", "Wald": "Matrose", "Natur": "Matrose", "Essen&Trinken": "Matrose", "Sport": "Smutje", "Sommer": "Smutje", "Frühling": "Smutje", "Herbst": "Navigator", "Urlaub": "Navigator", "Fremdwörter": "Steuermann", "Autos": "Steuermann", "Technik": "Kapitän", "Weltall": "Kapitän", "Halloween": "Admiral", "Wüste": "Admiral", "Länder": "Entdecker", "Eishockey": "Entdecker"},
@@ -3107,7 +3193,7 @@ const GEGENSTAND_DATEN = {
   // Begleiter (F-47): Name → Rang, bei dessen Erreichen er zufliegt (Wort in Box 1, ab Box 2 Gefährte)
   begleiter: {"Papagei": "Schiffsjunge"},
   // Bilddatei in images/items/ (ohne .webp); fehlt ein Eintrag, zeigt die App einen Platzhalter
-  bilder: {"Stoff": "Stoff", "Schnur": "Schnur", "Piratenhemd": "Kleidung", "Leder": "Leder", "Nagel": "Nägel", "Hammer": "Hammer", "Stiefel": "Stiefel", "Treibholz": "Treibholz", "Säge": "Säge", "Planke": "Planke", "Teer": "Teer", "Boot": "Boot", "Hobel": "Hobel", "Brett": "Brett", "Paddel": "Paddel", "Ruderboot": "Ruderboot", "Schaufel": "Schaufel", "Wabe": "Wabe", "Wachs": "Wachs", "Honig": "Honig", "Kerze": "Kerze", "Kompassgehäuse": "Kompassgehäuse", "Kompassnadel": "Kompassnadel", "Kompass": "Kompass", "Pottasche": "Pottasche", "Muschel": "Muschel", "Stein": "Stein", "Mörser": "Mörser", "Kalk": "Kalk", "Quarzsand": "Quarz", "Lehm": "Lehm", "Lehmofen": "Lehmofen", "Kohle": "Kohle", "Glas": "Glas", "Fernrohr": "Fernrohr", "Steuerrad": "Steuerrad", "Segel": "Segel", "Seil": "Tau", "Küstensegler": "Küstenseegler", "Laterne": "Laterne", "Spitzhacke": "Spitzhake", "Hartkeks": "Hartkeks", "Gewürzbeutel": "Gewürzbeutel", "Salz": "Salz", "Sanduhr": "Sanduhr", "Kupfererz": "Kupfererz", "Kupfer": "Kupferblech", "Kupferkessel": "Kupferkessel", "Medizin": "Medizin", "Zitrone": "Zitrusfrüchte", "Sextant": "Sextant", "Seekarte": "Karte", "Zink": "Zink", "Messing": "Messing", "Sturmsegel": "Sturmseegel", "Kork": "Kork", "Rettungsring": "Rettungsring", "Sturmlaterne": "Sturmlampe", "Logbuch": "Buch", "Zinn": "Zinn", "Ziegel": "Ziegel", "Blasebalg": "Blasebalg", "Schmelzofen": "Schmelzofen_1", "Bronze": "Bronze", "Schiffsglocke": "Schiffsglocke", "Gold": "Gold", "Galionsfigur": "Galleonsfigur", "Mast": "Mast", "Fregatte": "Fregatte", "Fackel": "Fackel", "Fass": "Fass", "Salpeter": "Salpeter", "Schwefel": "Schwefel", "Schwarzpulver": "Schwarzpulver", "Zündschnur": "Zündschnur", "Sprengladung": "Sprengladung", "Kapitänskajüte": "Kapitänskajüte", "Piratenkodex": "Piratenkodex", "Kanone": "Kanone", "Eisenerz": "Eisenerz", "Schamottstein": "Schamotten", "Doppelter Blasebalg": "doppelter_Blasebalg", "Hochofen": "Hochofen", "Eisen": "Eisen", "Panzerung": "Panzerung", "Kanonenkugel": "Kanonenkugel", "Stahl": "Stahl_1", "Enterhaken": "Enterhaken", "Expeditionsschiff": "Expeditionsschiff", "Harpune": "Harpune", "Goldkompass": "Kompass_gold", "Admiralssäbel": "Säbel", "Pistole": "Pistole", "Aquarium": "Aquarium_leer", "Krabbe": "Krabbe", "Kleinkrake": "Krake_mini", "Seestern": "Seestern2", "Koralle": "Koralle", "Fisch": "Fisch", "Goldfisch": "Goldfisch", "Meerwasseraquarium": "Meerwasseraquarium", "Dreispitz": "Hut", "Blei": "Blei", "Linse": "Linse", "Taschenuhr": "Taschenuhr", "Ambra": "Ambra", "Süßholz": "Süßholz", "Duftöl": "Duftöl", "Flakon": "Flakon", "Parfüm": "Parfüm", "Globus": "Globus", "Astrolabium": "Astrolabium", "Stechzirkel": "Stechzirkel", "Schatzkarte": "Schatzkarte", "Kraken-Ei": "Kraken-Ei", "Kristallschädel": "Kristallschädel", "Walskelett": "Walskelett", "U-Boot": "Uboot", "Papagei": "Papagei"},
+  bilder: {"Stoff": "Stoff", "Schnur": "Schnur", "Piratenhemd": "Kleidung", "Leder": "Leder", "Nagel": "Nägel", "Hammer": "Hammer", "Stiefel": "Stiefel", "Treibholz": "Treibholz", "Säge": "Säge", "Planke": "Planke", "Teer": "Teer", "Boot": "Boot", "Hobel": "Hobel", "Brett": "Brett", "Paddel": "Paddel", "Ruderboot": "Ruderboot", "Schaufel": "Schaufel", "Wabe": "Wabe", "Wachs": "Wachs", "Honig": "Honig", "Kerze": "Kerze", "Kompassgehäuse": "Kompassgehäuse", "Kompassnadel": "Kompassnadel", "Kompass": "Kompass", "Pottasche": "Pottasche", "Muschel": "Muschel", "Stein": "Stein", "Mörser": "Mörser", "Kalk": "Kalk", "Quarzsand": "Quarz", "Lehm": "Lehm", "Lehmofen": "Lehmofen", "Kohle": "Kohle", "Glas": "Glas", "Fernrohr": "Fernrohr", "Steuerrad": "Steuerrad", "Segel": "Segel", "Seil": "Tau", "Küstensegler": "Küstenseegler", "Laterne": "Laterne", "Spitzhacke": "Spitzhake", "Hartkeks": "Hartkeks", "Gewürzbeutel": "Gewürzbeutel", "Salz": "Salz", "Sanduhr": "Sanduhr", "Kupfererz": "Kupfererz", "Kupfer": "Kupferblech", "Kupferkessel": "Kupferkessel", "Medizin": "Medizin", "Zitrone": "Zitrusfrüchte", "Sextant": "Sextant", "Seekarte": "Karte", "Zink": "Zink", "Messing": "Messing", "Sturmsegel": "Sturmseegel", "Kork": "Kork", "Rettungsring": "Rettungsring", "Sturmlaterne": "Sturmlampe", "Logbuch": "Buch", "Zinn": "Zinn", "Ziegel": "Ziegel", "Blasebalg": "Blasebalg", "Schmelzofen": "Schmelzofen_1", "Bronze": "Bronze", "Schiffsglocke": "Schiffsglocke", "Gold": "Gold", "Galionsfigur": "Galleonsfigur", "Mast": "Mast", "Anker": "Anker", "Fregatte": "Fregatte", "Fackel": "Fackel", "Fass": "Fass", "Salpeter": "Salpeter", "Schwefel": "Schwefel", "Schwarzpulver": "Schwarzpulver", "Zündschnur": "Zündschnur", "Sprengladung": "Sprengladung", "Kapitänskajüte": "Kapitänskajüte", "Piratenkodex": "Piratenkodex", "Kanone": "Kanone", "Eisenerz": "Eisenerz", "Schamottstein": "Schamotten", "Doppelter Blasebalg": "doppelter_Blasebalg", "Hochofen": "Hochofen", "Eisen": "Eisen", "Panzerung": "Panzerung", "Kanonenkugel": "Kanonenkugel", "Stahl": "Stahl_1", "Enterhaken": "Enterhaken", "Expeditionsschiff": "Expeditionsschiff", "Harpune": "Harpune", "Goldkompass": "Kompass_gold", "Admiralssäbel": "Säbel", "Pistole": "Pistole", "Aquarium": "Aquarium_leer", "Krabbe": "Krabbe", "Kleinkrake": "Krake_mini", "Seestern": "Seestern2", "Koralle": "Koralle", "Fisch": "Fisch", "Goldfisch": "Goldfisch", "Meerwasseraquarium": "Meerwasseraquarium", "Dreispitz": "Hut", "Blei": "Blei", "Linse": "Linse", "Taschenuhr": "Taschenuhr", "Ambra": "Ambra", "Süßholz": "Süßholz", "Duftöl": "Duftöl", "Flakon": "Flakon", "Parfüm": "Parfüm", "Globus": "Globus", "Astrolabium": "Astrolabium", "Stechzirkel": "Stechzirkel", "Schatzkarte": "Schatzkarte", "Kraken-Ei": "Kraken-Ei", "Kristallschädel": "Kristallschädel", "Walskelett": "Walskelett", "Lupe": "Lupe", "U-Boot": "Uboot", "Papagei": "Papagei"},
   // Wortdaten aus lernwoerter-blank.json: so kommt ein fehlendes Gegenstands-Wort in die Wörterliste
   woerter: {
     "Stoff": {"id": 1795460510930, "stammdaten": {"wort": "Stoff", "beispielsatz": "Aus Stoff und Schnur näht der Pirat ein einfaches Piratenhemd.", "artikel": "der", "wortart": "Substantiv", "plural": "Stoffe", "emoji": "🧵", "strategie": ["Verlängern: die Stoffe"], "tags": [], "grundwortschatz": "3/4", "schwierigkeit": 2, "schwierigkeitManuell": null}},
@@ -3179,7 +3265,8 @@ const GEGENSTAND_DATEN = {
     "Galionsfigur": {"id": 1795460510912, "stammdaten": {"wort": "Galionsfigur", "beispielsatz": "Eine Galionsfigur ist eine geschnitzte Holzfigur vorne am Bug eines Schiffes.", "artikel": "die", "wortart": "Substantiv", "plural": "Galionsfiguren", "emoji": "🧜", "strategie": ["Zerlegen: Galion + Figur", "Merkwort: Galion schreibt man mit einem l"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Achterdeck": {"id": 1795460510913, "stammdaten": {"wort": "Achterdeck", "beispielsatz": "Das Achterdeck ist der hintere, erhöhte Teil eines Schiffes, wo der Kapitän steht.", "artikel": "das", "wortart": "Substantiv", "plural": "Achterdecks", "emoji": "🚢", "strategie": ["Zerlegen: achter + Deck", "Verlängern: die Decks"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Mast": {"id": 1795460510914, "stammdaten": {"wort": "Mast", "beispielsatz": "Der Mast ist ein hoher Holzpfahl auf dem Schiff, an dem die Segel hängen.", "artikel": "der", "wortart": "Substantiv", "plural": "Masten", "emoji": "⛵", "strategie": ["Verlängern: die Masten"], "tags": [], "grundwortschatz": null, "schwierigkeit": 1, "schwierigkeitManuell": null}},
-    "Fregatte": {"id": 1795460510915, "stammdaten": {"wort": "Fregatte", "beispielsatz": "Eine Fregatte baut man aus Küstensegler, Schiffsglocke, Galionsfigur, Achterdeck und Mast.", "artikel": "die", "wortart": "Substantiv", "plural": "Fregatten", "emoji": "🚢", "strategie": ["Schwingen: Fre-gat-te"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Anker": {"id": 1795762240205, "stammdaten": {"wort": "Anker", "beispielsatz": "Im Hafen wirft Momo den schweren Anker ins Wasser, damit das Schiff nicht wegtreibt.", "artikel": "der", "wortart": "Substantiv", "plural": "Anker", "emoji": "⚓", "strategie": ["Schwingen: An-ker"], "tags": [], "grundwortschatz": null, "schwierigkeit": 1, "schwierigkeitManuell": null}},
+    "Fregatte": {"id": 1795460510915, "stammdaten": {"wort": "Fregatte", "beispielsatz": "Eine Fregatte baut man aus Küstensegler, Schiffsglocke, Galionsfigur, Achterdeck, Mast und Anker.", "artikel": "die", "wortart": "Substantiv", "plural": "Fregatten", "emoji": "🚢", "strategie": ["Schwingen: Fre-gat-te"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Fackel": {"id": 1795460510947, "stammdaten": {"wort": "Fackel", "beispielsatz": "Mit einer Fackel leuchten die Piraten in die dunkle Höhle.", "artikel": "die", "wortart": "Substantiv", "plural": "Fackeln", "emoji": "🔥", "strategie": ["Schwingen: Fa-ckel"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Fass": {"id": 1795460510948, "stammdaten": {"wort": "Fass", "beispielsatz": "In einem Fass aus Holz nehmen die Piraten Trinkwasser mit auf die Reise.", "artikel": "das", "wortart": "Substantiv", "plural": "Fässer", "emoji": "🛢️", "strategie": ["Verlängern: die Fässer"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Salpeter": {"id": 1795460510978, "stammdaten": {"wort": "Salpeter", "beispielsatz": "Momo liest im Sachbuch, dass Salpeter früher für Feuerwerk gebraucht wurde.", "artikel": "der", "wortart": "Substantiv", "plural": "", "emoji": "🧪", "strategie": ["Schwingen: Sal-pe-ter"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
@@ -3230,6 +3317,9 @@ const GEGENSTAND_DATEN = {
     "Kraken-Ei": {"id": 1795460511645, "stammdaten": {"wort": "Kraken-Ei", "beispielsatz": "Aus dem Kraken-Ei schlüpft bald ein winziger und neugieriger Krake.", "artikel": "das", "wortart": "Substantiv", "plural": "Kraken-Eier", "emoji": "🐙", "strategie": ["Zerlegen: Kraken + Ei", "Merkwort: Kraken-Ei schreibt man mit Bindestrich"], "tags": ["Tiere"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Kristallschädel": {"id": 1795460511646, "stammdaten": {"wort": "Kristallschädel", "beispielsatz": "In der Höhle funkelt ein Kristallschädel bunt im Licht der Lampe.", "artikel": "der", "wortart": "Substantiv", "plural": "Kristallschädel", "emoji": "💎", "strategie": ["Zerlegen: Kristall + Schädel", "Merkwort: Schädel schreibt man mit ä"], "tags": [], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Walskelett": {"id": 1795460511647, "stammdaten": {"wort": "Walskelett", "beispielsatz": "Im Museum hängt ein riesiges Walskelett hoch oben an der Decke.", "artikel": "das", "wortart": "Substantiv", "plural": "Walskelette", "emoji": "🐋", "strategie": ["Zerlegen: Wal + Skelett", "Verlängern: die Skelette"], "tags": ["Tiere"], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Lupe": {"id": 1795762240206, "stammdaten": {"wort": "Lupe", "beispielsatz": "Eine Lupe baut man aus einem Brett, Messing und Glas.", "artikel": "die", "wortart": "Substantiv", "plural": "Lupen", "emoji": "🔍", "strategie": ["Schwingen: Lu-pe"], "tags": [], "grundwortschatz": null, "schwierigkeit": 1, "schwierigkeitManuell": null}},
+    "Spiegel": {"id": 1795460511223, "stammdaten": {"wort": "Spiegel", "beispielsatz": "Momo putzt sich vor dem Spiegel die Zähne und lächelt.", "artikel": "der", "wortart": "Substantiv", "plural": "Spiegel", "emoji": "🪞", "strategie": ["Schwingen: Spie-gel"], "tags": [], "grundwortschatz": "1/2", "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Periskop": {"id": 1795762240207, "stammdaten": {"wort": "Periskop", "beispielsatz": "Ein Periskop baut man aus Messing, einem Spiegel und einer Linse.", "artikel": "das", "wortart": "Substantiv", "plural": "Periskope", "emoji": "🔭", "strategie": ["Schwingen: Pe-ri-skop"], "tags": ["Fremdwörter"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "U-Boot": {"id": 1795460511628, "stammdaten": {"wort": "U-Boot", "beispielsatz": "Momo taucht mit dem U-Boot zu den bunten Fischen hinab.", "artikel": "das", "wortart": "Substantiv", "plural": "U-Boote", "emoji": "🤿", "strategie": ["Zerlegen: U + Boot", "Merkwort: U-Boot schreibt man mit Bindestrich und oo"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Papagei": {"id": 1795460511627, "stammdaten": {"wort": "der Papagei", "beispielsatz": "Momo staunt, denn auf seiner Schulter landet ein bunter Papagei.", "artikel": "der", "wortart": "Substantiv", "plural": "Papageien", "emoji": "🦜", "strategie": ["Schwingen: Pa-pa-gei"], "tags": ["Tiere"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}}
   }
@@ -3995,6 +4085,9 @@ const SchatzkarteModule = (() => {
       s += `<text x="${x}" y="${y + 10}" text-anchor="middle" class="karte-insel-emoji">${emoji}</text>
         <text x="${x}" y="${y + 52}" text-anchor="middle" class="karte-insel-name">${esc(name.replace('&', ' & '))}</text>
         ${nummer(x, y, nr, '#a3361f')}`;
+      // Antippfläche über der ganzen Insel samt Namen: startet oder öffnet die Expedition
+      s += `<g class="karte-insel-klick" data-insel="${esc(name)}" role="button" tabindex="0" aria-label="${esc(name.replace('&', ' & '))}-Insel: Expedition">
+        <ellipse class="karte-insel-ring" cx="${x}" cy="${y + 8}" rx="62" ry="58" fill="#fff" fill-opacity="0" stroke="#a3361f" stroke-opacity="0" stroke-width="0"/></g>`;
     });
 
     // Hafen
@@ -5065,7 +5158,7 @@ const UIController = (() => {
       return kandidaten.length ? state.words.indexOf(kandidaten[Math.floor(Math.random() * kandidaten.length)]) : -1;
     }
     if (state.selectedBoxFilter !== 'intensiv') {
-      return LeitnerModule.pickNextIndex(state.words, state.selectedBoxFilter);
+      return LeitnerModule.pickNextIndex(state.words, state.selectedBoxFilter, state.selectedBoxFilter === 'all' ? fragezeichenWort() : null);
     }
 
     const intensiveWords = state.words.filter(word => word.userdaten?.intensiv === true);
@@ -6557,7 +6650,7 @@ function revealWord() {
     document.getElementById('karte-text').textContent = neu
       ? `Land in Sicht! Du hast die ${neu.replace('&', ' & ')}-Insel entdeckt. Starte im Hafen eine Expedition und finde heraus, ob es den Schatz wirklich gibt!`
       : stand.length
-      ? `Du hast schon ${stand.length === 1 ? 'eine Insel' : `${stand.length} Inseln`} entdeckt. Die anderen liegen noch im Nebel.`
+      ? `Du hast schon ${stand.length === 1 ? 'eine Insel' : `${stand.length} Inseln`} entdeckt. Tipp eine an, um zur Expedition aufzubrechen.`
       : 'Dein Schiff liegt im Hafen. Alle Inseln liegen noch im Nebel.';
     const flaeche = document.getElementById('karte-flaeche');
     flaeche.innerHTML = SchatzkarteModule.svg(stand, neu);
@@ -6611,22 +6704,54 @@ function revealWord() {
     const { pause } = piratDaten();
     return Boolean(piratInsel()) && dublonenStand() >= PIRAT_PREIS && pause !== DailyLearningModule.getLocalDate();
   }
-  // Nur im Hafen und in der Schatztruhe, damit beim Üben nichts ablenkt
-  function zeigePiratRolle(tab) {
-    document.getElementById('pirat-rolle').hidden = !((tab === 'hafen' || tab === 'treasure') && piratDa());
+  // Nur im Hafen und in der Schatztruhe, damit beim Üben nichts ablenkt.
+  // Der Pirat kommt mit einer Seekarte oder, seit Klipp (22.12.2026), auch nach einem neuen Schiff oder Fund.
+  let piratTab = null;
+  function zeigePiratRolle(tab = piratTab) {
+    piratTab = tab;
+    const rolle = document.getElementById('pirat-rolle');
+    const anlass = (tab === 'hafen' || tab === 'treasure') ? piratAnlass() : null;
+    rolle.hidden = !anlass;
+    if (!anlass) return;
+    const angebot = anlass === 'angebot';
+    rolle.querySelector('img').src = angebot ? './images/schatzkarte-rolle.webp' : './images/pirat-haendler.webp';
+    rolle.querySelector('span').textContent = angebot ? 'Psst …' : 'He, du!';
+    rolle.setAttribute('aria-label', angebot ? 'Eine geheimnisvolle Schriftrolle. Antippen' : 'Der Pirat will dir etwas sagen. Antippen');
   }
+  let piratStart = null; // womit der Pirat das Gespräch begonnen hat (für „Zurück“)
   function piratSagt(text, schritt) {
     document.getElementById('pirat-text').textContent = text;
     document.getElementById('pirat-angebot').hidden = schritt !== 'angebot';
     document.getElementById('pirat-abschied').hidden = schritt !== 'abschied';
+    document.getElementById('pirat-weiter').hidden = schritt !== 'weiter';
+    document.getElementById('klipp-fenster').hidden = true;
   }
   function piratOeffnen() {
-    if (!piratDa()) return;
-    const insel = piratInsel();
-    const schatz = PIRAT_SCHATZ[insel] || 'Dort soll ein riesiger Schatz liegen. Angeblich.';
-    piratSagt(`Psst … he, du! Ja, du mit dem dicken Beutel! Ich habe da zufällig eine Seekarte gefunden. Frag nicht, wo. Sie führt zu einer geheimen Insel. ${schatz} Für dich nur ${PIRAT_PREIS} Dublonen, und wir haben uns nie gesehen!`, 'angebot');
-    document.getElementById('pirat-beutel').textContent = `In deinem Beutel: ${dublonenStand().toLocaleString('de-DE')} Dublonen`;
+    const anlass = piratAnlass();
+    if (!anlass) return;
+    const k = klippDaten();
+    if (anlass === 'angebot') {
+      const insel = piratInsel();
+      const schatz = PIRAT_SCHATZ[insel] || 'Dort soll ein riesiger Schatz liegen. Angeblich.';
+      piratStart = { text: `Psst … he, du! Ja, du mit dem dicken Beutel! Ich habe da zufällig eine Seekarte gefunden. Frag nicht, wo. Sie führt zu einer geheimen Insel. ${schatz} Für dich nur ${PIRAT_PREIS} Dublonen, und wir haben uns nie gesehen!`, schritt: 'angebot' };
+      document.getElementById('pirat-beutel').textContent = `In deinem Beutel: ${dublonenStand().toLocaleString('de-DE')} Dublonen`;
+    } else if (anlass === 'schiff') {
+      // Spott über das neue Schiff; jedes Schiff nur einmal
+      const neu = neueSchiffe();
+      const nr = Number.isSafeInteger(k.spottNr) ? k.spottNr : 0;
+      klippMerken({ schiffe: [...new Set([...(k.schiffe || []), ...neu])], spottNr: nr + 1 });
+      piratStart = { text: `${neu.at(-1)}? ${PIRAT_SCHIFF[nr % PIRAT_SCHIFF.length]}`, schritt: 'abschied' };
+    } else {
+      const nr = Number.isSafeInteger(k.fundNr) ? k.fundNr : 0;
+      klippMerken({ funde: fundZahl(), fundNr: nr + 1 });
+      piratStart = { text: PIRAT_NACH_FUND[nr % PIRAT_NACH_FUND.length], schritt: 'abschied' };
+    }
+    piratSagt(piratStart.text, piratStart.schritt);
+    document.getElementById('klipp-hinten').hidden = klippGebiet() < 0;
     document.getElementById('pirat-dialog').showModal();
+    // Fokus auf den Knopf unten, nicht auf Klipp (sonst trägt er gleich einen Rahmen)
+    document.querySelector(anlass === 'angebot' ? '#pirat-angebot .btn-success' : '#pirat-abschied .btn').focus();
+    zeigePiratRolle();
   }
   function piratKaufen() {
     if (!piratDa()) return;
@@ -6651,6 +6776,174 @@ function revealWord() {
     document.getElementById('pirat-rolle').hidden = true;
     piratSagt('Pah! Dann eben nicht. Aber ich komme wieder …', 'abschied');
   }
+  // ---------------------------------------------------------------------------
+  // KLIPP (Vorschlag 22.12.2026, Demo dashboard/klipp-vorschau.html): ein uralter Mäuserich sitzt hinten im
+  // Hafenlokal, ab Rang Schiffsjunge. Wer ihn antippt, hört erst den Piraten über ihn lästern, dann erzählt
+  // Klipp die Sage der Schatzinsel: je Besuch das nächste Kapitel, das das Kind noch nicht kennt, aber nie
+  // über das aktuelle Gebiet hinaus (so holt ein Kind, das schon weit ist, die frühen Kapitel nach).
+  // Profilfeld `klipp`: { besuche, kapitel, schiffe: [...], spottNr, funde, fundNr }
+  // ---------------------------------------------------------------------------
+  const KLIPP_GEBIETE = ['Küstengebiet', 'Offenes Wasser', 'Skorbut-Gebiet', 'Wirbelsturm', 'Tiefsee', 'Krakengebiet', 'Piratengebiet', 'Niemandsland'];
+  // Ein Kapitel je Gebiet (das letzte, die Auflösung auf der Schatzinsel, kommt erst mit O-51)
+  const KLIPP_KAPITEL = [
+    'Hehehe … Komm näher, Kleines. Hat der Pirat wieder gesagt, ich hätte Angst vor Wasser? Pah! Ich hab mehr Meer gesehen als der Fische im Bauch! Unsere Ur-ur-ur-ur-ur … hm, wie viele waren es noch … Ahnen waren ein großes Seefahrervolk und haben viele Inseln besegelt. Ganz echt!',
+    'Damals lebte ein riesiges Mäusevolk unter dem großen Mäusekönig Pakuzuma. Es waren große Seefahrer, und sie hatten Schätze angehäuft, davon machst du dir keine Vorstellung … Truhen voller Gold, so hoch wie ein Schiffsmast! Und Käse … ach, der Käse!',
+    [ // zwei Sprechblasen
+      'Doch sie waren zu gierig. Denn beim Schürfen nach Gold und Edelsteinen hatten sie tief unter der Erde etwas geweckt, das besser nicht geweckt worden wäre. Ein Nebel stieg auf, den die Einwohner Zamku nannten. Er roch nach faulen Eiern und Schwefel und war so dicht und undurchsichtig, dass man darin jede Orientierung verlor.',
+      'Zusammen mit dem Zamku, dem schrecklichen Nebel, kamen auch die Grumak an die Oberfläche und verbreiteten ihr schauriges Geheul über die ganze Insel. Hüte dich vor den Grumak, mein Kleines, und renn um dein Leben, wenn der Zamku aus den Höhlen emporsteigt! Hahaha!'
+    ],
+    [ // zwei Sprechblasen
+      'Die Mäuse, die fliehen konnten, rannten zu ihren Booten und verließen die Insel, so schnell sie konnten. Sie ließen alles zurück: alle Schätze, alle Bücher und all das Wissen über diese wunderbare Insel.',
+      'Seit Jahrhunderten hat niemand mehr die Insel betreten. Um sie herum tobt ein Sturm, der nie aufhört. Wer zu nah kommt, den wirbelt er herum, bis ihm schwindelig ist. So wie mir. Hehe. Und die Felsen, spitz wie die Reißzähne von Haien, machen es unmöglich, dort vor Anker zu gehen.',
+      { erinnerung: true, text: 'Manchmal, wenn ich die Augen schließe, sehe ich sie vor mir. Ganz verschwommen, so wie die Alten sie mir beschrieben haben … Sturm, Nebel, und mittendrin … Huuu!' }
+    ],
+    'Und dann die Felsen! Spitz wie Haifischzähne ragen sie aus dem Wasser. Kein Schiff kann dort ankern. Und man sagt, die Insel hat Ohren. Sie hört alles und lässt niemanden an Land.',
+    'Auf der Insel spuken Geister. Und in den Felsen hausen grausige Geschöpfe mit glühenden Augen. Sie bewachen den Schatz. Ich hab sie heulen hören, Kleines, ganz bestimmt!',
+    'Viele Piraten wollten den Schatz. Mit Kanonen, mit Leitern, mit Seilen. Keiner kam an. Meine Großmutter sagte immer: „Nur wer der Insel ins Antlitz schaut, Auge in Auge sozusagen, kann sie betreten.“ Ich hab nie verstanden, was sie meinte …',
+    'Was sagst du da? Du hast ein Boot, das unter Wasser fährt? Hehe … So eins hatte damals niemand. Keine Maus und kein Pirat. Auge in Auge … Hmmm. Na dann: Halt die Luft an! Hahahaha!',
+    'Du warst drin? In den Augen der Insel? Natürlich! Die Augenhöhlen liegen unter Wasser, und dahinter führt ein Gang in die Schatzhöhle! Großmutter, du hattest recht. Und ich auch! Hehehe! Erzähl es deinen Ur-ur-ur-Enkeln, Kleines.'
+  ];
+  // Was der Pirat über Klipp sagt: beim 1. Mal zwei Sprechblasen, danach ändert er seine Meinung
+  const PIRAT_KLIPP = [[
+    'Du willst wissen, wer das ist? Ach, vergiss ihn. Das ist der alte Klipp, der gehört hier zum Inventar. Er behauptet, er sei lange zur See gefahren, unter der Flagge großer Mäuse-Kapitäne. Pah! Der hat doch solche Angst vor Wasser, dass er sich seit Jahren nicht mehr gewaschen hat. Riech mal! Wie soll so einer zur See fahren?',
+    'Er faselt immer dieselben Geschichten: vom glorreichen Zeitalter der seefahrenden Mäuse, von sagenhaften Schätzen und geisterhaften Wesen. Alles Seemannsgarn! Vergiss ihn einfach.'
+  ], 'Schon wieder der verrückte Klipp? Weißt du, warum der so wirres Zeug redet? Der hat zu viel verschimmelten Käse gegessen! Na, meinetwegen, geh halt hin.', 'Na gut, ich geb’s zu: Zur See gefahren ist der alte Klipp wohl wirklich mal. So eine Kapitänsjacke findet man nicht am Strand. Aber das Meerwasser hat ihm das Hirn versalzen! Geh halt hin, aber glaub ihm kein Wort.'];
+  const PIRAT_KLIPP_WIEDER = [
+    'Alte Mäuseschätze? Von wegen! Haha, auf der Suche nach dem goldenen Loch im Käse, oder was? Gäbe es da draußen was Wertvolles, hätte ich es schon längst entdeckt. Und du wirst da auch nichts finden, Kleines. Bist ja noch grün hinter den Ohren!',
+    'Es gibt Landratten und Wasserratten. Aber Mäuse haben auf einem Schiff nichts verloren! Verzieh dich besser in dein Loch und überlass das Schätzesuchen den Profis. Profis wie mir!'
+  ];
+  const PIRAT_NACH_FUND = [
+    'Oh, du hast was entdeckt? Zeig mal her! … Na, gib schon! … Na … dann halt nicht. Anfängerglück! Nichts als Anfängerglück!',
+    'Hey, Kumpel! Das funkelt ja toll. Aber lass dir gesagt sein: Das ist nichts wert. Hier, ich geb dir 5 Dublonen dafür. Dann bist du den Schrott los, und ich entsorge ihn für dich. Eigentlich müsstest du mir ja Geld dafür geben! … Na, gib schon her. 10 Dublonen, mein letztes Angebot!',
+    'Oh, ein altes Artefakt! An deiner Stelle hätte ich Angst, dass es verflucht ist. So ein Fluch hat schon manchen tapferen Piraten in den Wahnsinn getrieben … Und so ein Grünschnabel wie du sollte sich erst recht davor fürchten. Gib es besser mir! Bitte schön, ich geb dir 3 Dublonen dafür. … Nun mach schon! Du kannst damit eh nichts anfangen.'
+  ];
+  const PIRAT_SCHIFF = [
+    'Mit der Nussschale willst du da raus? Haha!',
+    'Pass auf, dass du damit in der Badewanne nicht zu weit hinaussegelst!',
+    'Das soll ein Schiff sein? Pah! So was haben wir früher Beiboot genannt.',
+    'Kapitän auf dem Meer? Du bist höchstens eine Kirchenmaus im Taufbecken!',
+    'Welche Pfütze willst du damit besegeln?',
+    'Strandmatte bleibt Strandmatte, und Landratte bleibt Landratte. Das hat mein Onkel Zahnlücken-Lukas schon immer gesagt. Und der hat eine Menge vom Sachen-Sagen verstanden!'
+  ];
+  const klippDaten = () => StorageModule.getProfilDaten('klipp') || {};
+  const klippMerken = neu => StorageModule.setProfilDaten({ klipp: { ...klippDaten(), ...neu } });
+  // Gebiet des Kindes (Index in KLIPP_GEBIETE): das letzte, dessen Rang erreicht ist; -1 = noch keins (blinder Passagier)
+  function klippGebiet() {
+    const rangVon = {};
+    Object.entries(GEGENSTAND_DATEN.gebietJeInsel || {}).forEach(([insel, g]) => {
+      if (GEGENSTAND_DATEN.rangJeInsel?.[insel]) rangVon[g] = GEGENSTAND_DATEN.rangJeInsel[insel];
+    });
+    const nr = rangIndex();
+    let gebiet = -1;
+    KLIPP_GEBIETE.forEach((name, i) => {
+      const ri = rangVon[name] ? RangModule.RAENGE.findIndex(r => r.name === rangVon[name]) : i + 1;
+      if (ri >= 0 && nr >= ri) gebiet = i;
+    });
+    return gebiet;
+  }
+  // Schiffe, die das Kind hat (ab Box 2), über die der Pirat noch nicht gespottet hat
+  function neueSchiffe() {
+    const gesehen = new Set(klippDaten().schiffe || []);
+    return (GEGENSTAND_DATEN.rezepte || []).filter(r => r.schiff).map(r => r.ergebnis).filter(n => istVorhanden(n) && !gesehen.has(n));
+  }
+  // Gefundene Gegenstände, die dem Kind schon gehören (Wort ab Box 2)
+  const fundZahl = () => ladeGegenstaende().filter(g => g.quelle === 'gefunden' && istVorhanden(g.name)).length;
+  // Warum kommt der Pirat? 'angebot' (Seekarte), 'schiff', 'fund' oder null
+  function piratAnlass() {
+    if (serverMode) return null;
+    if (piratDa()) return 'angebot';
+    if (klippGebiet() < 0) return null;
+    if (neueSchiffe().length) return 'schiff';
+    const k = klippDaten();
+    if (!Number.isSafeInteger(k.funde)) { klippMerken({ funde: fundZahl() }); return null; } // erste Zählung: alte Funde zählen nicht
+    return fundZahl() > k.funde ? 'fund' : null;
+  }
+  let piratTeile = [], piratTeil = 0;
+  // Klipp antippen: der Pirat lästert über ihn, danach erscheint „Sprich mit Klipp“
+  function klippAntippen() {
+    const k = klippDaten();
+    const b = Number.isSafeInteger(k.besuche) ? k.besuche : 0;
+    klippMerken({ besuche: b + 1 });
+    piratTeile = [].concat(PIRAT_KLIPP[b] || PIRAT_KLIPP_WIEDER[(b - PIRAT_KLIPP.length) % PIRAT_KLIPP_WIEDER.length]);
+    piratTeil = 0;
+    document.getElementById('klipp-hinten').hidden = true;
+    piratWeiter(true);
+  }
+  function piratWeiter(anfang = false) {
+    if (!anfang) piratTeil++;
+    const letzter = piratTeil >= piratTeile.length - 1;
+    piratSagt(piratTeile[piratTeil], letzter ? null : 'weiter');
+    if (letzter) setTimeout(() => {
+      if (document.getElementById('pirat-dialog').open && document.getElementById('klipp-hinten').hidden) document.getElementById('klipp-fenster').hidden = false;
+    }, 1200);
+  }
+  function piratZurueck() {
+    if (!piratStart) return;
+    const angebotNochDa = piratStart.schritt !== 'angebot' || piratDa();
+    piratSagt(angebotNochDa ? piratStart.text : 'Arrr! Bis bald, Landratte!', angebotNochDa ? piratStart.schritt : 'abschied');
+    document.getElementById('klipp-hinten').hidden = klippGebiet() < 0;
+  }
+  // Klipp erzählt: nächstes ungehörtes Kapitel, höchstens bis zum aktuellen Gebiet; sonst das letzte noch einmal
+  let klippTeile = [], klippTeil = 0;
+  function klippOeffnen() {
+    const gebiet = klippGebiet();
+    if (gebiet < 0) return;
+    const gehoert = Number.isSafeInteger(klippDaten().kapitel) ? klippDaten().kapitel : 0;
+    const nr = Math.min(gehoert, gebiet);
+    const nochmal = nr < gehoert;
+    if (!nochmal) klippMerken({ kapitel: gehoert + 1 });
+    klippTeile = [].concat(KLIPP_KAPITEL[nr]).map(t => typeof t === 'string' ? { text: t } : t);
+    klippTeil = 0;
+    document.getElementById('klipp-kapitel').textContent = `Kapitel ${nr + 1} von ${KLIPP_GEBIETE.length}${nochmal ? ' · noch einmal' : ''}`;
+    document.getElementById('klipp-inselbild').hidden = nr !== 4;
+    document.getElementById('klipp-figur').classList.toggle('klein', nr === 4);
+    klippZeigeTeil();
+    document.getElementById('klipp-dialog').showModal();
+  }
+  function klippZeigeTeil() {
+    const t = klippTeile[klippTeil];
+    document.getElementById('klipp-text').textContent = t.text;
+    document.getElementById('klipp-weiter').textContent = klippTeil < klippTeile.length - 1 ? 'Und weiter?' : 'Danke, Klipp!';
+    if (t.erinnerung) klippErinnern();
+    else document.getElementById('klipp-erinnerung').hidden = true;
+  }
+  function klippWeiter() {
+    if (klippTeil < klippTeile.length - 1) { klippTeil++; klippZeigeTeil(); return; }
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    document.getElementById('klipp-dialog').close();
+    piratZurueck();
+  }
+  // Klipps verschwommene Erinnerung: kurze Animation (3 s) in einer Gedankenwolke, danach verblasst sie
+  function klippErinnern() {
+    const wolke = document.getElementById('klipp-erinnerung');
+    document.getElementById('klipp-wolke-bild').src = `./images/klipp-erinnerung.webp?${Date.now()}`; // startet die Animation von vorn
+    wolke.hidden = false;
+    wolke.classList.remove('verblasst');
+    clearTimeout(klippErinnern.uhr);
+    klippErinnern.uhr = setTimeout(() => wolke.classList.add('verblasst'), 3000);
+  }
+  function klippVorlesen() {
+    if (!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(klippTeile[klippTeil].text.replace(/\bUr-/g, 'Ur ').replace(/-/g, ' '));
+    u.lang = 'de-DE'; u.rate = .85; u.pitch = .8;
+    speechSynthesis.speak(u);
+  }
+  document.getElementById('klipp-dialog').addEventListener('close', () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); });
+  document.getElementById('pirat-dialog').addEventListener('close', () => zeigePiratRolle());
+  // Schatzkarte: entdeckte Insel antippen (oder mit Enter/Leertaste) startet bzw. öffnet die Expedition
+  const karteFlaeche = document.getElementById('karte-flaeche');
+  karteFlaeche.addEventListener('click', e => {
+    const insel = e.target.closest('[data-insel]');
+    if (insel) karteInselAntippen(insel.dataset.insel);
+  });
+  karteFlaeche.addEventListener('keydown', e => {
+    const insel = e.target.closest?.('[data-insel]');
+    if (!insel || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault();
+    karteInselAntippen(insel.dataset.insel);
+  });
+
   // F-46: Der Papagei bringt den Bauplan, wenn ein fehlender Bau das Spiel blockiert
   // (Sterne für den nächsten Rang reichen, aber ein Rang-Gegenstand fehlt; oder eine entdeckte Insel
   // hat den Rang, aber Schiff oder Ausrüstung fehlen) und alle Zutaten schon ab Box 2 vorhanden sind.
@@ -6845,6 +7138,7 @@ function revealWord() {
   // Nur im Hafen und in der Schatztruhe, wie der Pirat. Als Gefährte sitzt er dort immer.
   function zeigePapagei(tab = papageiTab) {
     papageiTab = tab;
+    if (tab === piratTab) zeigePiratRolle();
     const knopf = document.getElementById('papagei-knopf');
     const phase = papageiPhase();
     const neues = papageiHatNeues(phase);
@@ -6948,6 +7242,8 @@ function revealWord() {
       </div>
     </section>`);
     if (!serverMode) teile.push('<button type="button" class="btn karte-oeffnen" onclick="UIController.schatzkarteOeffnen()">🗺️ Schatzkarte öffnen</button>');
+    const schiff = naechstesSchiffHtml();
+    if (schiff) teile.push(schiff);
     const expeditionen = expeditionenHtml();
     const saison = saisonHtml();
     if (saison) teile.push(saison);
@@ -7039,6 +7335,62 @@ function revealWord() {
     </section>`;
   }
 
+  // Nächstes Schiff (23.12.2026): das erste Schiff der Leiter, das dem Kind noch nicht gehört (Wort ab Box 2),
+  // mit seinen Zutaten und ihrem Stand. Antippen: ❓ → Taufe nachholen, „bauen“ → Bauplan.
+  const SCHIFF_LEITER = () => (GEGENSTAND_DATEN.rezepte || []).filter(r => r.schiff).map(r => r.ergebnis);
+  function naechstesSchiffHtml() {
+    if (serverMode) return '';
+    const leiter = SCHIFF_LEITER();
+    const ziel = leiter.find(n => !istVorhanden(n));
+    const jetzt = [...leiter].reverse().find(n => istVorhanden(n));
+    const titel = '<h3 id="hafen-schiff-titel">⛵ Dein nächstes Schiff</h3>';
+    if (!ziel) return `<section class="hafen-bereich" aria-labelledby="hafen-schiff-titel">${titel}<div class="schiff-ziel">
+      <span class="schiff-ziel-bild">${gegenstandBildHtml(jetzt)}</span><div class="schiff-ziel-text"><h4>${escapeHtml(jetzt)}</h4><p>Du hast das beste Schiff der sieben Meere!</p></div></div></section>`;
+    const besitz = new Set(ladeGegenstaende().map(g => g.name));
+    const bild = `<span class="schiff-ziel-bild">${gegenstandBildHtml(ziel)}</span>`;
+    const kopf = `<h4>${escapeHtml(ziel)}</h4>`;
+    // Schon gebaut, aber noch ❓: nur noch taufen
+    if (besitz.has(ziel)) {
+      return `<section class="hafen-bereich" aria-labelledby="hafen-schiff-titel">${titel}<div class="schiff-ziel">${bild}<div class="schiff-ziel-text">${kopf}
+        <p>Gebaut ist es schon! Jetzt braucht es nur noch seinen Namen.</p>
+        <button type="button" class="btn btn-success" onclick="UIController.hafenTeil(${escapeHtml(JSON.stringify(ziel))})">⚓ ${escapeHtml(ziel)} taufen</button></div></div></section>`;
+    }
+    const r = GegenstandModule.rezeptVon(ziel);
+    const teile = (r?.zutaten || []).map(n => {
+      const da = istVorhanden(n);
+      const status = da ? '✓' : gegenstandStatus(n, besitz);
+      const inhalt = `<span class="schiff-teil-bild">${gegenstandBildHtml(n)}</span>${escapeHtml(n)} <small>${escapeHtml(status)}</small>`;
+      const tippbar = !da && (besitz.has(n) || GegenstandModule.baubar(n));
+      return `<li>${tippbar
+        ? `<button type="button" class="schiff-teil" onclick="UIController.hafenTeil(${escapeHtml(JSON.stringify(n))})" aria-label="${escapeHtml(`${n}: ${status}. Antippen`)}">${inhalt}</button>`
+        : `<span class="schiff-teil${da ? ' da' : ''}">${inhalt}</span>`}</li>`;
+    });
+    const fertig = (r?.zutaten || []).every(istVorhanden);
+    const vonJetzt = jetzt ? `Du segelst mit dem ${escapeHtml(jetzt)}. ` : '';
+    return `<section class="hafen-bereich" aria-labelledby="hafen-schiff-titel">${titel}<div class="schiff-ziel">${bild}<div class="schiff-ziel-text">${kopf}
+      <p>${vonJetzt}${fertig ? 'Du hast alles beisammen! Bau es in der Werkstatt.' : 'Dafür brauchst du:'}</p>
+      <ul class="schiff-teile">${teile.join('')}</ul>
+      ${fertig ? `<button type="button" class="btn btn-success" onclick="UIController.showTab('treasure')">🔨 Zur Werkstatt</button>` : ''}</div></div></section>`;
+  }
+  function hafenTeil(name) {
+    const besitz = new Set(ladeGegenstaende().map(g => g.name));
+    if (besitz.has(name) && !istVorhanden(name)) {
+      const word = taufWort(name);
+      if (word && LeitnerModule.isDue(word)) zeigeGebaut([name], true);
+      else alert(`Heute hast du den Namen „${name}“ schon versucht. Morgen kannst du ihn wieder taufen, oder du lernst das Wort beim Entdecken.`);
+      return;
+    }
+    if (GegenstandModule.baubar(name)) zeigeBauplan(name);
+  }
+  // Insel auf der Schatzkarte angetippt: wie die Karte im Hafen (Expedition fortsetzen oder starten, sonst Voraussetzungen)
+  function karteInselAntippen(insel) {
+    const daten = ladeExpeditionen();
+    const muenze = daten.laufend[insel] ? true : ExpeditionModule.naechsteMuenze(daten, insel);
+    if (!muenze) { alert(`Auf der ${insel}-Insel hast du schon alle Münzen erobert! ✓`); return; }
+    document.getElementById('karte-dialog').close();
+    if (!daten.laufend[insel] && ExpeditionModule.fehlende(state.words, insel, rangIndex(), muenze).length) expeditionVoraussetzungen(insel);
+    else expeditionAntippen(insel);
+  }
   // Gesperrte Insel angetippt: alle Voraussetzungen nennen, die noch fehlen
   function expeditionVoraussetzungen(insel) {
     const muenze = ExpeditionModule.naechsteMuenze(ladeExpeditionen(), insel);
@@ -7311,6 +7663,13 @@ function revealWord() {
     return word => GegenstandModule.gesperrt(word, besitz);
   }
   const istVorhanden = name => GegenstandModule.vorhanden(name, state.words);
+  // Prüffunktion für Wörter von Gegenständen mit ❓ (gehören dem Kind, Wort noch in Box 1)
+  function fragezeichenWort() {
+    if (serverMode) return null;
+    const offen = new Set(ladeGegenstaende().filter(g => !istVorhanden(g.name)).map(g => g.name));
+    if (!offen.size) return null;
+    return w => (w.userdaten?.box ?? 0) === 1 && offen.has(WortIdModule.ohneArtikel(String(w.stammdaten?.wort || '')));
+  }
 
   // Jeder Gegenstand des Kindes braucht sein Lernwort mindestens in Box 1 (F-32).
   // Fehlt das Wort in der Wörterliste des Geräts, wird es aus den Gegenstands-Daten ergänzt.
@@ -7365,7 +7724,7 @@ function revealWord() {
   // (grundstoffeJeRang) und liegen S Sterne zwischen dem Rang davor und diesem, kommt alle S/K Sterne ein
   // Gegenstand dazu: nie doppelt, in der Reihenfolge, in der sie zum Bauen gebraucht werden (Board-Reihenfolge
   // GEGENSTAND_DATEN.namen, z. B. erst Stoff und Schnur fürs Piratenhemd). Alte Sterne zählen mit.
-  // Obergrenze (F-53): Liegen schon MAX_OFFENE_GEGENSTAENDE Gegenstände mit ❓ (Wort in Box 0/1) da, wartet der
+  // Obergrenze (F-53): Liegen schon MAX_OFFENE_GEGENSTAENDE gefundene Gegenstände mit ❓ (Wort in Box 0/1) da, wartet der
   // nächste Fund, bis eins davon gelernt ist; er kommt dann nach, weil die Sterne ja schon da sind.
   // Gibt true zurück, wenn etwas neu ist.
   const MAX_OFFENE_GEGENSTAENDE = 3;
@@ -7377,7 +7736,8 @@ function revealWord() {
     const besitz = new Set(liste.map(g => g.name));
     const heute = DailyLearningModule.getLocalDate();
     const neu = [];
-    let offen = liste.filter(g => !istVorhanden(g.name)).length;
+    // Nur Funde zählen zur Obergrenze: Gebautes (Taufe vergessen) hält keine neuen Funde auf (23.12.2026)
+    let offen = liste.filter(g => g.quelle !== 'gebaut' && !istVorhanden(g.name)).length;
     RangModule.RAENGE.forEach((rang, i) => {
       const pool = i === 0 ? [] : GEGENSTAND_DATEN.grundstoffeJeRang[rang.name] || [];
       if (!pool.length) return;
@@ -7472,9 +7832,12 @@ function revealWord() {
     werkstattMeldung = '';
     renderGegenstaende();
   }
-  // Antippen eines neuen Gegenstands (❓): erklärt, wie er „geborgen“ wird
+  // Antippen eines neuen Gegenstands (❓): Taufe nachholen (Namen schreiben). Höchstens ein Versuch am Tag je Wort
+  // wie beim Üben (ein heute schon abgefragtes Wort ist heute nicht mehr dran); sonst nur ein Hinweis.
   function zeigeNeuHinweis(name) {
-    werkstattMeldung = `❓ ${name} liegt in Box 1. Lerne das Wort beim Entdecken, dann kannst du damit bauen.`;
+    const word = taufWort(name);
+    if (word && (word.userdaten?.box ?? 0) <= 1 && LeitnerModule.isDue(word)) { zeigeGebaut([name], true); return; }
+    werkstattMeldung = `❓ ${name}: Heute hast du den Namen schon versucht. Morgen kannst du ihn wieder taufen, oder du lernst das Wort beim Entdecken.`;
     renderGegenstaende();
   }
   // Baut den Gegenstand (bei manchen Rezepten mehrere, z. B. Wachs und Honig); die Zutaten bleiben erhalten (F-33),
@@ -7518,10 +7881,12 @@ function revealWord() {
   // Richtig geschrieben → Box 2, der Gegenstand gehört sofort dem Kind. Falsch oder „Später“ → bleibt in Box 1.
   let taufNamen = [];
   const taufWort = name => GegenstandModule.wortVon(name, state.words);
-  function zeigeGebaut(namen) {
+  // nachholen: Taufe beim Antippen eines ❓-Gegenstands in der Schatztruhe (nicht direkt nach dem Bauen)
+  function zeigeGebaut(namen, nachholen = false) {
     taufNamen = namen.filter(n => (taufWort(n)?.userdaten?.box ?? 0) <= 1);
     const zwei = namen.length > 1;
-    document.getElementById('gebaut-titel').textContent = zwei ? '🔨 Gebaut! Gleich zwei neue Gegenstände' : '🔨 Gebaut!';
+    document.getElementById('gebaut-titel').textContent = nachholen ? '⚓ Taufe nachholen'
+      : zwei ? '🔨 Gebaut! Gleich zwei neue Gegenstände' : '🔨 Gebaut!';
     document.getElementById('gebaut-liste').innerHTML = namen.map(name => {
       const wort = taufWort(name)?.stammdaten?.wort || name;
       const unten = taufNamen.includes(name)
@@ -7533,19 +7898,27 @@ function revealWord() {
     document.querySelectorAll('#gebaut-liste [data-vorlesen]').forEach(k => k.addEventListener('click', () => speakWord(k.dataset.vorlesen)));
     const taufe = taufNamen.length > 0;
     document.querySelector('#gebaut-dialog .gebaut-text').textContent = !taufe ? 'Du kannst gleich damit weiterbauen.'
-      : taufNamen.length > 1 ? 'Gib ihnen ihre Namen! Schreibst du sie richtig, gehören sie sofort dir.'
-      : 'Gib ihm seinen Namen! Schreibst du ihn richtig, gehört er sofort dir.';
+      : taufNamen.length > 1 ? 'Gib ihnen ihre Namen! Schreib sie hier hinein und tipp auf „Namen prüfen“. Stimmen sie, gehören sie sofort dir.'
+      : 'Gib ihm seinen Namen! Schreib ihn hier hinein und tipp auf „Namen prüfen“. Stimmt er, gehört er sofort dir.';
     document.getElementById('gebaut-taufen').hidden = !taufe;
     document.getElementById('gebaut-spaeter').hidden = !taufe;
     document.getElementById('gebaut-fertig').hidden = taufe;
-    AudioModule.playDailyGoalSuccess();
+    if (!nachholen) AudioModule.playDailyGoalSuccess();
     document.getElementById('gebaut-dialog').showModal();
     document.querySelector('#gebaut-liste .gebaut-eingabe')?.focus();
   }
+  // „Später taufen“: Hat das Kind schon etwas eingetippt, wird es trotzdem geprüft (sonst ginge die Eingabe verloren)
+  function taufeSpaeter() {
+    const getippt = [...document.querySelectorAll('#gebaut-liste .gebaut-eingabe')].some(f => f.value.trim());
+    if (getippt) { taufeSpaeter.laeuft = true; gegenstandTaufen().finally(() => { taufeSpaeter.laeuft = false; }); return; }
+    document.getElementById('gebaut-dialog').close();
+  }
   async function gegenstandTaufen() {
-    const felder = [...document.querySelectorAll('#gebaut-liste .gebaut-eingabe')];
-    const leer = felder.find(f => !f.value.trim());
-    if (!felder.length || leer) { leer?.focus(); return; }
+    const alleFelder = [...document.querySelectorAll('#gebaut-liste .gebaut-eingabe')];
+    const leer = alleFelder.find(f => !f.value.trim());
+    // Leere Felder: mit „Namen prüfen“ erst ausfüllen; über „Später taufen“ bleiben sie einfach ❓
+    if (!alleFelder.length || (leer && !taufeSpaeter.laeuft)) { leer?.focus(); return; }
+    const felder = alleFelder.filter(f => f.value.trim());
     let alleRichtig = true;
     felder.forEach(feld => {
       const word = taufWort(feld.dataset.taufe);
@@ -7558,10 +7931,14 @@ function revealWord() {
       feld.closest('.gebaut-eingabe-zeile').outerHTML = `<span class="gebaut-wort ${richtig ? 'richtig' : 'falsch'}">${richtig ? '✓' : '✗'} ${escapeHtml(word.stammdaten.wort)}</span>`
         + (richtig ? '' : `<span class="gebaut-falsch-eingabe">${escapeHtml(eingabe)}</span>`);
     });
+    // Über „Später taufen“ leer gelassene Felder: bleiben ❓
+    document.querySelectorAll('#gebaut-liste .gebaut-eingabe').forEach(f => {
+      f.closest('.gebaut-eingabe-zeile').outerHTML = `<span class="gebaut-wort">❓ später</span>`;
+    });
     alleRichtig ? AudioModule.playSuccess() : AudioModule.playError();
     document.querySelector('#gebaut-dialog .gebaut-text').textContent = alleRichtig
       ? (felder.length > 1 ? '⚓ Getauft! Jetzt gehören sie dir. Du kannst gleich damit weiterbauen.' : '⚓ Getauft! Jetzt gehört er dir. Du kannst gleich damit weiterbauen.')
-      : 'Fast! So schreibt man es richtig. Was noch nicht stimmt, liegt in Box 1: Lerne es beim Entdecken, dann gehört es dir.';
+      : 'Fast! So schreibt man es richtig. Was noch nicht stimmt, bleibt ❓: Tipp es morgen in der Schatztruhe an oder lerne es beim Entdecken.';
     document.getElementById('gebaut-taufen').hidden = true;
     document.getElementById('gebaut-spaeter').hidden = true;
     document.getElementById('gebaut-fertig').hidden = false;
@@ -7569,6 +7946,7 @@ function revealWord() {
     taufNamen = [];
     if (!await saveAndRefresh()) alert('Die Taufe konnte nicht gespeichert werden.');
     renderGegenstaende();
+    if (piratTab === 'hafen') renderHafen();
     zeigePapagei();
   }
 
@@ -7910,8 +8288,17 @@ function revealWord() {
     flaschenpostZurWerkstatt,
     piratKaufen,
     piratAblehnen,
+    piratWeiter,
+    piratZurueck,
+    klippAntippen,
+    klippOeffnen,
+    klippWeiter,
+    klippErinnern,
+    klippVorlesen,
     werkstattLeeren,
     werkstattBauen,
+    taufeSpaeter,
+    hafenTeil,
     gegenstandTaufen,
     setRueckfall,
     celebrationWeiter,
