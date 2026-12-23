@@ -342,6 +342,33 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .pirat-beutel { margin: 12px 0; font-size: 15px; font-weight: 700; text-align: center; }
 .pirat-knoepfe { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 12px 0 0; }
 .pirat-knoepfe .btn { min-height: 52px; font-size: 17px; }
+/* Klipp (Vorschlag 22.12.2026, Demo dashboard/klipp-vorschau.html): sitzt hinten im Hafenlokal und erzählt die Sage der Schatzinsel */
+.pirat-buehne { position: relative; }
+.pirat-buehne .pirat-bild { position: relative; z-index: 2; pointer-events: none; }
+.pirat-blase { z-index: 3; }
+.klipp-hinten { position: absolute; z-index: 1; right: 2%; bottom: 14%; width: clamp(66px, 19%, 90px); padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; animation: klipp-schaukeln 4s ease-in-out infinite, klipp-schimmer 4s ease-in-out infinite; }
+.klipp-hinten img { display: block; width: 100%; height: auto; }
+.klipp-hinten[hidden], .klipp-fenster[hidden], #pirat-weiter[hidden], .klipp-erinnerung[hidden], .klipp-inselbild[hidden] { display: none; }
+.klipp-hinten:focus-visible { outline: 3px solid #fcd34d; outline-offset: 2px; border-radius: 8px; }
+@keyframes klipp-schaukeln { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
+@keyframes klipp-schimmer { 0%, 70%, 100% { filter: brightness(.72) saturate(.8); } 85% { filter: brightness(.95) drop-shadow(0 0 8px rgba(252,211,77,.7)); } }
+.klipp-fenster { margin: 12px 0 0; padding: 12px; border: 3px solid #b45309; border-radius: 16px; background: #fff7ed; color: #3b2a14; animation: klipp-hoch .35s ease-out; }
+.klipp-fenster p { margin: 0 0 4px; font-weight: 800; text-align: center; }
+.btn-klipp { background: #b45309; color: #fff; }
+@keyframes klipp-hoch { from { transform: translateY(30px); opacity: 0; } }
+.klipp-dialog { box-sizing: border-box; width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 18px; border: 3px solid #b45309; border-radius: 18px; color: #fff6df; background: radial-gradient(circle at 50% 62%, rgba(251,191,36,.28), transparent 55%), linear-gradient(rgba(15,23,42,.55), rgba(15,23,42,.92)), url('./images/hafenlokal.webp') 88% 70% / 900px auto no-repeat, #10151f; }
+.klipp-dialog::backdrop { background: rgba(15,23,42,.75); }
+.klipp-name { margin: 0 0 10px; text-align: center; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fcd34d; }
+.klipp-kapitel { display: block; margin-bottom: 4px; font-family: system-ui, sans-serif; font-size: 12px; font-weight: 800; color: #92400e; text-transform: uppercase; letter-spacing: .04em; }
+.klipp-dialog .pirat-blase { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
+.klipp-figur { display: block; width: 170px; height: auto; margin: 0 auto 4px; filter: drop-shadow(0 8px 10px rgba(0,0,0,.6)); }
+.klipp-figur.klein { width: 110px; }
+.klipp-inselbild { display: block; width: 100%; height: auto; margin: -4px 0 10px; border: 5px solid #92400e; border-radius: 6px; box-sizing: border-box; box-shadow: 0 6px 14px rgba(0,0,0,.55); filter: sepia(.35); }
+.klipp-erinnerung { position: relative; margin: -6px 0 6px; }
+.klipp-wolke { width: 100%; aspect-ratio: 16 / 9; overflow: hidden; -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%); mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%); }
+.klipp-wolke img { display: block; width: 100%; height: 100%; object-fit: cover; filter: sepia(.45) saturate(.7) blur(.7px) brightness(1.1); }
+.klipp-erinnerung.verblasst .klipp-wolke { opacity: .35; filter: blur(3px); transition: opacity 1.5s, filter 1.5s; }
+.klipp-nochmal { position: absolute; right: 2px; bottom: 2px; padding: 4px 8px; border: 0; border-radius: 999px; background: rgba(15,23,42,.7); color: #fde68a; font: inherit; font-size: 12px; font-weight: 800; cursor: pointer; }
 /* Neu gebauter Gegenstand: einmal groß zeigen */
 .gebaut-dialog { box-sizing: border-box; width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); padding: 20px; border: 3px solid #5b3a12; border-radius: 18px; background: #fffaf0; color: #3b2a14; text-align: center; }
 .gebaut-dialog::backdrop { background: rgba(15,23,42,.75); }
@@ -434,7 +461,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .papagei-blaettern[hidden] { display: none; }
 .papagei-blaettern button { min-width: 48px; min-height: 44px; border: 0; border-radius: 12px; background: rgba(255,255,255,.9); color: #065f46; font-size: 20px; cursor: pointer; }
 .papagei-blaettern button:focus-visible { outline: 3px solid #a5b4fc; }
-@media (prefers-reduced-motion: reduce) { .papagei-knopf, .pirat-rolle, .karte-nebel-weg, .expedition-karte::after, .post-knopf img, .post-treiben, .post-schwimmt, .post-spiegel, .post-schaum, .post-brief { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .papagei-knopf, .pirat-rolle, .klipp-hinten, .klipp-fenster, .karte-nebel-weg, .expedition-karte::after, .post-knopf img, .post-treiben, .post-schwimmt, .post-spiegel, .post-schaum, .post-brief { animation: none; } }
 .schatzkarte-leer { margin: 0; font-style: italic; }
 .schaetze-bereich { margin: 14px 0 18px; }
 .schaetze-bereich h3 { margin: 0; font-size: 17px; }
@@ -1260,7 +1287,18 @@ button.expedition-karte.gesperrt { cursor: pointer; }
  </dialog>
  <dialog id="pirat-dialog" class="pirat-dialog" aria-label="Angebot des Piraten">
   <p id="pirat-text" class="pirat-blase" aria-live="polite"></p>
-  <img class="pirat-bild" src="./images/pirat-haendler.webp" alt="Ein Pirat hält dir eine Karte hin" width="560" height="397">
+  <div class="pirat-buehne">
+   <button id="klipp-hinten" class="klipp-hinten" type="button" onclick="UIController.klippAntippen()" aria-label="Wer sitzt da hinten? Antippen" hidden><img src="./images/klipp.webp" alt=""></button>
+   <img class="pirat-bild" src="./images/pirat-haendler.webp" alt="Ein Pirat im Hafenlokal" width="560" height="397">
+  </div>
+  <div id="klipp-fenster" class="klipp-fenster" hidden>
+   <p>Klipp zwinkert dir zu …</p>
+   <div class="pirat-knoepfe">
+    <button class="btn btn-secondary" type="button" onclick="UIController.piratZurueck()">Zurück</button>
+    <button class="btn btn-klipp" type="button" onclick="UIController.klippOeffnen()">👂 Sprich mit Klipp</button>
+   </div>
+  </div>
+  <div class="pirat-knoepfe"><button id="pirat-weiter" class="btn btn-secondary" type="button" onclick="UIController.piratWeiter()" hidden>Und weiter?</button></div>
   <div id="pirat-angebot">
    <p id="pirat-beutel" class="pirat-beutel"></p>
    <div class="pirat-knoepfe">
@@ -1269,6 +1307,20 @@ button.expedition-karte.gesperrt { cursor: pointer; }
    </div>
   </div>
   <form id="pirat-abschied" method="dialog" class="pirat-knoepfe" hidden><button class="btn btn-success">Tschüss!</button></form>
+ </dialog>
+ <dialog id="klipp-dialog" class="klipp-dialog" aria-label="Der alte Klipp erzählt">
+  <p class="klipp-name">Der verrückte Klipp</p>
+  <p class="pirat-blase" aria-live="polite"><span id="klipp-kapitel" class="klipp-kapitel"></span><span id="klipp-text"></span></p>
+  <img id="klipp-inselbild" class="klipp-inselbild" src="./images/klipp-insel.webp" alt="Altes Bild der Insel: zwei hohe Felsen ragen aus dem Meer" width="730" height="345" hidden>
+  <div id="klipp-erinnerung" class="klipp-erinnerung" hidden>
+   <div class="klipp-wolke"><img id="klipp-wolke-bild" alt="Verschwommenes Bild: eine Insel im Sturm und Nebel"></div>
+   <button type="button" class="klipp-nochmal" onclick="UIController.klippErinnern()">💭 Nochmal erinnern</button>
+  </div>
+  <img id="klipp-figur" class="klipp-figur" src="./images/klipp.webp" alt="Der alte Klipp, ein uralter Mäuserich" width="301" height="460">
+  <div class="pirat-knoepfe">
+   <button class="btn btn-secondary" type="button" onclick="UIController.klippVorlesen()">🔊 Vorlesen</button>
+   <button id="klipp-weiter" class="btn btn-success" type="button" onclick="UIController.klippWeiter()">Danke, Klipp!</button>
+  </div>
  </dialog>
 
 
@@ -6617,22 +6669,54 @@ function revealWord() {
     const { pause } = piratDaten();
     return Boolean(piratInsel()) && dublonenStand() >= PIRAT_PREIS && pause !== DailyLearningModule.getLocalDate();
   }
-  // Nur im Hafen und in der Schatztruhe, damit beim Üben nichts ablenkt
-  function zeigePiratRolle(tab) {
-    document.getElementById('pirat-rolle').hidden = !((tab === 'hafen' || tab === 'treasure') && piratDa());
+  // Nur im Hafen und in der Schatztruhe, damit beim Üben nichts ablenkt.
+  // Der Pirat kommt mit einer Seekarte oder, seit Klipp (22.12.2026), auch nach einem neuen Schiff oder Fund.
+  let piratTab = null;
+  function zeigePiratRolle(tab = piratTab) {
+    piratTab = tab;
+    const rolle = document.getElementById('pirat-rolle');
+    const anlass = (tab === 'hafen' || tab === 'treasure') ? piratAnlass() : null;
+    rolle.hidden = !anlass;
+    if (!anlass) return;
+    const angebot = anlass === 'angebot';
+    rolle.querySelector('img').src = angebot ? './images/schatzkarte-rolle.webp' : './images/pirat-haendler.webp';
+    rolle.querySelector('span').textContent = angebot ? 'Psst …' : 'He, du!';
+    rolle.setAttribute('aria-label', angebot ? 'Eine geheimnisvolle Schriftrolle. Antippen' : 'Der Pirat will dir etwas sagen. Antippen');
   }
+  let piratStart = null; // womit der Pirat das Gespräch begonnen hat (für „Zurück“)
   function piratSagt(text, schritt) {
     document.getElementById('pirat-text').textContent = text;
     document.getElementById('pirat-angebot').hidden = schritt !== 'angebot';
     document.getElementById('pirat-abschied').hidden = schritt !== 'abschied';
+    document.getElementById('pirat-weiter').hidden = schritt !== 'weiter';
+    document.getElementById('klipp-fenster').hidden = true;
   }
   function piratOeffnen() {
-    if (!piratDa()) return;
-    const insel = piratInsel();
-    const schatz = PIRAT_SCHATZ[insel] || 'Dort soll ein riesiger Schatz liegen. Angeblich.';
-    piratSagt(`Psst … he, du! Ja, du mit dem dicken Beutel! Ich habe da zufällig eine Seekarte gefunden. Frag nicht, wo. Sie führt zu einer geheimen Insel. ${schatz} Für dich nur ${PIRAT_PREIS} Dublonen, und wir haben uns nie gesehen!`, 'angebot');
-    document.getElementById('pirat-beutel').textContent = `In deinem Beutel: ${dublonenStand().toLocaleString('de-DE')} Dublonen`;
+    const anlass = piratAnlass();
+    if (!anlass) return;
+    const k = klippDaten();
+    if (anlass === 'angebot') {
+      const insel = piratInsel();
+      const schatz = PIRAT_SCHATZ[insel] || 'Dort soll ein riesiger Schatz liegen. Angeblich.';
+      piratStart = { text: `Psst … he, du! Ja, du mit dem dicken Beutel! Ich habe da zufällig eine Seekarte gefunden. Frag nicht, wo. Sie führt zu einer geheimen Insel. ${schatz} Für dich nur ${PIRAT_PREIS} Dublonen, und wir haben uns nie gesehen!`, schritt: 'angebot' };
+      document.getElementById('pirat-beutel').textContent = `In deinem Beutel: ${dublonenStand().toLocaleString('de-DE')} Dublonen`;
+    } else if (anlass === 'schiff') {
+      // Spott über das neue Schiff; jedes Schiff nur einmal
+      const neu = neueSchiffe();
+      const nr = Number.isSafeInteger(k.spottNr) ? k.spottNr : 0;
+      klippMerken({ schiffe: [...new Set([...(k.schiffe || []), ...neu])], spottNr: nr + 1 });
+      piratStart = { text: `${neu.at(-1)}? ${PIRAT_SCHIFF[nr % PIRAT_SCHIFF.length]}`, schritt: 'abschied' };
+    } else {
+      const nr = Number.isSafeInteger(k.fundNr) ? k.fundNr : 0;
+      klippMerken({ funde: fundZahl(), fundNr: nr + 1 });
+      piratStart = { text: PIRAT_NACH_FUND[nr % PIRAT_NACH_FUND.length], schritt: 'abschied' };
+    }
+    piratSagt(piratStart.text, piratStart.schritt);
+    document.getElementById('klipp-hinten').hidden = klippGebiet() < 0;
     document.getElementById('pirat-dialog').showModal();
+    // Fokus auf den Knopf unten, nicht auf Klipp (sonst trägt er gleich einen Rahmen)
+    document.querySelector(anlass === 'angebot' ? '#pirat-angebot .btn-success' : '#pirat-abschied .btn').focus();
+    zeigePiratRolle();
   }
   function piratKaufen() {
     if (!piratDa()) return;
@@ -6657,6 +6741,174 @@ function revealWord() {
     document.getElementById('pirat-rolle').hidden = true;
     piratSagt('Pah! Dann eben nicht. Aber ich komme wieder …', 'abschied');
   }
+  // ---------------------------------------------------------------------------
+  // KLIPP (Vorschlag 22.12.2026, Demo dashboard/klipp-vorschau.html): ein uralter Mäuserich sitzt hinten im
+  // Hafenlokal, ab Rang Schiffsjunge. Wer ihn antippt, hört erst den Piraten über ihn lästern, dann erzählt
+  // Klipp die Sage der Schatzinsel: je Besuch das nächste Kapitel, das das Kind noch nicht kennt, aber nie
+  // über das aktuelle Gebiet hinaus (so holt ein Kind, das schon weit ist, die frühen Kapitel nach).
+  // Profilfeld `klipp`: { besuche, kapitel, schiffe: [...], spottNr, funde, fundNr }
+  // ---------------------------------------------------------------------------
+  const KLIPP_GEBIETE = ['Küstengebiet', 'Offenes Wasser', 'Skorbut-Gebiet', 'Wirbelsturm', 'Tiefsee', 'Krakengebiet', 'Piratengebiet', 'Niemandsland'];
+  // Ein Kapitel je Gebiet (das letzte, die Auflösung auf der Schatzinsel, kommt erst mit O-51)
+  const KLIPP_KAPITEL = [
+    'Hehehe … Komm näher, Kleines. Hat der Pirat wieder gesagt, ich hätte Angst vor Wasser? Pah! Ich hab mehr Meer gesehen als der Fische im Bauch! Unsere Ur-ur-ur-ur-ur … hm, wie viele waren es noch … Ahnen waren ein großes Seefahrervolk und haben viele Inseln besegelt. Ganz echt!',
+    'Damals lebte ein riesiges Mäusevolk unter dem großen Mäusekönig Pakuzuma. Es waren große Seefahrer, und sie hatten Schätze angehäuft, davon machst du dir keine Vorstellung … Truhen voller Gold, so hoch wie ein Schiffsmast! Und Käse … ach, der Käse!',
+    [ // zwei Sprechblasen
+      'Doch sie waren zu gierig. Denn beim Schürfen nach Gold und Edelsteinen hatten sie tief unter der Erde etwas geweckt, das besser nicht geweckt worden wäre. Ein Nebel stieg auf, den die Einwohner Zamku nannten. Er roch nach faulen Eiern und Schwefel und war so dicht und undurchsichtig, dass man darin jede Orientierung verlor.',
+      'Zusammen mit dem Zamku, dem schrecklichen Nebel, kamen auch die Grumak an die Oberfläche und verbreiteten ihr schauriges Geheul über die ganze Insel. Hüte dich vor den Grumak, mein Kleines, und renn um dein Leben, wenn der Zamku aus den Höhlen emporsteigt! Hahaha!'
+    ],
+    [ // zwei Sprechblasen
+      'Die Mäuse, die fliehen konnten, rannten zu ihren Booten und verließen die Insel, so schnell sie konnten. Sie ließen alles zurück: alle Schätze, alle Bücher und all das Wissen über diese wunderbare Insel.',
+      'Seit Jahrhunderten hat niemand mehr die Insel betreten. Um sie herum tobt ein Sturm, der nie aufhört. Wer zu nah kommt, den wirbelt er herum, bis ihm schwindelig ist. So wie mir. Hehe. Und die Felsen, spitz wie die Reißzähne von Haien, machen es unmöglich, dort vor Anker zu gehen.',
+      { erinnerung: true, text: 'Manchmal, wenn ich die Augen schließe, sehe ich sie vor mir. Ganz verschwommen, so wie die Alten sie mir beschrieben haben … Sturm, Nebel, und mittendrin … Huuu!' }
+    ],
+    'Und dann die Felsen! Spitz wie Haifischzähne ragen sie aus dem Wasser. Kein Schiff kann dort ankern. Und man sagt, die Insel hat Ohren. Sie hört alles und lässt niemanden an Land.',
+    'Auf der Insel spuken Geister. Und in den Felsen hausen grausige Geschöpfe mit glühenden Augen. Sie bewachen den Schatz. Ich hab sie heulen hören, Kleines, ganz bestimmt!',
+    'Viele Piraten wollten den Schatz. Mit Kanonen, mit Leitern, mit Seilen. Keiner kam an. Meine Großmutter sagte immer: „Nur wer der Insel ins Antlitz schaut, Auge in Auge sozusagen, kann sie betreten.“ Ich hab nie verstanden, was sie meinte …',
+    'Was sagst du da? Du hast ein Boot, das unter Wasser fährt? Hehe … So eins hatte damals niemand. Keine Maus und kein Pirat. Auge in Auge … Hmmm. Na dann: Halt die Luft an! Hahahaha!',
+    'Du warst drin? In den Augen der Insel? Natürlich! Die Augenhöhlen liegen unter Wasser, und dahinter führt ein Gang in die Schatzhöhle! Großmutter, du hattest recht. Und ich auch! Hehehe! Erzähl es deinen Ur-ur-ur-Enkeln, Kleines.'
+  ];
+  // Was der Pirat über Klipp sagt: beim 1. Mal zwei Sprechblasen, danach ändert er seine Meinung
+  const PIRAT_KLIPP = [[
+    'Du willst wissen, wer das ist? Ach, vergiss ihn. Das ist der alte Klipp, der gehört hier zum Inventar. Er behauptet, er sei lange zur See gefahren, unter der Flagge großer Mäuse-Kapitäne. Pah! Der hat doch solche Angst vor Wasser, dass er sich seit Jahren nicht mehr gewaschen hat. Riech mal! Wie soll so einer zur See fahren?',
+    'Er faselt immer dieselben Geschichten: vom glorreichen Zeitalter der seefahrenden Mäuse, von sagenhaften Schätzen und geisterhaften Wesen. Alles Seemannsgarn! Vergiss ihn einfach.'
+  ], 'Schon wieder der verrückte Klipp? Weißt du, warum der so wirres Zeug redet? Der hat zu viel verschimmelten Käse gegessen! Na, meinetwegen, geh halt hin.', 'Na gut, ich geb’s zu: Zur See gefahren ist der alte Klipp wohl wirklich mal. So eine Kapitänsjacke findet man nicht am Strand. Aber das Meerwasser hat ihm das Hirn versalzen! Geh halt hin, aber glaub ihm kein Wort.'];
+  const PIRAT_KLIPP_WIEDER = [
+    'Alte Mäuseschätze? Von wegen! Haha, auf der Suche nach dem goldenen Loch im Käse, oder was? Gäbe es da draußen was Wertvolles, hätte ich es schon längst entdeckt. Und du wirst da auch nichts finden, Kleines. Bist ja noch grün hinter den Ohren!',
+    'Es gibt Landratten und Wasserratten. Aber Mäuse haben auf einem Schiff nichts verloren! Verzieh dich besser in dein Loch und überlass das Schätzesuchen den Profis. Profis wie mir!'
+  ];
+  const PIRAT_NACH_FUND = [
+    'Oh, du hast was entdeckt? Zeig mal her! … Na, gib schon! … Na … dann halt nicht. Anfängerglück! Nichts als Anfängerglück!',
+    'Hey, Kumpel! Das funkelt ja toll. Aber lass dir gesagt sein: Das ist nichts wert. Hier, ich geb dir 5 Dublonen dafür. Dann bist du den Schrott los, und ich entsorge ihn für dich. Eigentlich müsstest du mir ja Geld dafür geben! … Na, gib schon her. 10 Dublonen, mein letztes Angebot!',
+    'Oh, ein altes Artefakt! An deiner Stelle hätte ich Angst, dass es verflucht ist. So ein Fluch hat schon manchen tapferen Piraten in den Wahnsinn getrieben … Und so ein Grünschnabel wie du sollte sich erst recht davor fürchten. Gib es besser mir! Bitte schön, ich geb dir 3 Dublonen dafür. … Nun mach schon! Du kannst damit eh nichts anfangen.'
+  ];
+  const PIRAT_SCHIFF = [
+    'Mit der Nussschale willst du da raus? Haha!',
+    'Pass auf, dass du damit in der Badewanne nicht zu weit hinaussegelst!',
+    'Das soll ein Schiff sein? Pah! So was haben wir früher Beiboot genannt.',
+    'Kapitän auf dem Meer? Du bist höchstens eine Kirchenmaus im Taufbecken!',
+    'Welche Pfütze willst du damit besegeln?',
+    'Strandmatte bleibt Strandmatte, und Landratte bleibt Landratte. Das hat mein Onkel Zahnlücken-Lukas schon immer gesagt. Und der hat eine Menge vom Sachen-Sagen verstanden!'
+  ];
+  const klippDaten = () => StorageModule.getProfilDaten('klipp') || {};
+  const klippMerken = neu => StorageModule.setProfilDaten({ klipp: { ...klippDaten(), ...neu } });
+  // Gebiet des Kindes (Index in KLIPP_GEBIETE): das letzte, dessen Rang erreicht ist; -1 = noch keins (blinder Passagier)
+  function klippGebiet() {
+    const rangVon = {};
+    Object.entries(GEGENSTAND_DATEN.gebietJeInsel || {}).forEach(([insel, g]) => {
+      if (GEGENSTAND_DATEN.rangJeInsel?.[insel]) rangVon[g] = GEGENSTAND_DATEN.rangJeInsel[insel];
+    });
+    const nr = rangIndex();
+    let gebiet = -1;
+    KLIPP_GEBIETE.forEach((name, i) => {
+      const ri = rangVon[name] ? RangModule.RAENGE.findIndex(r => r.name === rangVon[name]) : i + 1;
+      if (ri >= 0 && nr >= ri) gebiet = i;
+    });
+    return gebiet;
+  }
+  // Schiffe, die das Kind hat (ab Box 2), über die der Pirat noch nicht gespottet hat
+  function neueSchiffe() {
+    const gesehen = new Set(klippDaten().schiffe || []);
+    return (GEGENSTAND_DATEN.rezepte || []).filter(r => r.schiff).map(r => r.ergebnis).filter(n => istVorhanden(n) && !gesehen.has(n));
+  }
+  // Gefundene Gegenstände, die dem Kind schon gehören (Wort ab Box 2)
+  const fundZahl = () => ladeGegenstaende().filter(g => g.quelle === 'gefunden' && istVorhanden(g.name)).length;
+  // Warum kommt der Pirat? 'angebot' (Seekarte), 'schiff', 'fund' oder null
+  function piratAnlass() {
+    if (serverMode) return null;
+    if (piratDa()) return 'angebot';
+    if (klippGebiet() < 0) return null;
+    if (neueSchiffe().length) return 'schiff';
+    const k = klippDaten();
+    if (!Number.isSafeInteger(k.funde)) { klippMerken({ funde: fundZahl() }); return null; } // erste Zählung: alte Funde zählen nicht
+    return fundZahl() > k.funde ? 'fund' : null;
+  }
+  let piratTeile = [], piratTeil = 0;
+  // Klipp antippen: der Pirat lästert über ihn, danach erscheint „Sprich mit Klipp“
+  function klippAntippen() {
+    const k = klippDaten();
+    const b = Number.isSafeInteger(k.besuche) ? k.besuche : 0;
+    klippMerken({ besuche: b + 1 });
+    piratTeile = [].concat(PIRAT_KLIPP[b] || PIRAT_KLIPP_WIEDER[(b - PIRAT_KLIPP.length) % PIRAT_KLIPP_WIEDER.length]);
+    piratTeil = 0;
+    document.getElementById('klipp-hinten').hidden = true;
+    piratWeiter(true);
+  }
+  function piratWeiter(anfang = false) {
+    if (!anfang) piratTeil++;
+    const letzter = piratTeil >= piratTeile.length - 1;
+    piratSagt(piratTeile[piratTeil], letzter ? null : 'weiter');
+    if (letzter) setTimeout(() => {
+      if (document.getElementById('pirat-dialog').open && document.getElementById('klipp-hinten').hidden) document.getElementById('klipp-fenster').hidden = false;
+    }, 1200);
+  }
+  function piratZurueck() {
+    if (!piratStart) return;
+    const angebotNochDa = piratStart.schritt !== 'angebot' || piratDa();
+    piratSagt(angebotNochDa ? piratStart.text : 'Arrr! Bis bald, Landratte!', angebotNochDa ? piratStart.schritt : 'abschied');
+    document.getElementById('klipp-hinten').hidden = klippGebiet() < 0;
+  }
+  // Klipp erzählt: nächstes ungehörtes Kapitel, höchstens bis zum aktuellen Gebiet; sonst das letzte noch einmal
+  let klippTeile = [], klippTeil = 0;
+  function klippOeffnen() {
+    const gebiet = klippGebiet();
+    if (gebiet < 0) return;
+    const gehoert = Number.isSafeInteger(klippDaten().kapitel) ? klippDaten().kapitel : 0;
+    const nr = Math.min(gehoert, gebiet);
+    const nochmal = nr < gehoert;
+    if (!nochmal) klippMerken({ kapitel: gehoert + 1 });
+    klippTeile = [].concat(KLIPP_KAPITEL[nr]).map(t => typeof t === 'string' ? { text: t } : t);
+    klippTeil = 0;
+    document.getElementById('klipp-kapitel').textContent = `Kapitel ${nr + 1} von ${KLIPP_GEBIETE.length}${nochmal ? ' · noch einmal' : ''}`;
+    document.getElementById('klipp-inselbild').hidden = nr !== 4;
+    document.getElementById('klipp-figur').classList.toggle('klein', nr === 4);
+    klippZeigeTeil();
+    document.getElementById('klipp-dialog').showModal();
+  }
+  function klippZeigeTeil() {
+    const t = klippTeile[klippTeil];
+    document.getElementById('klipp-text').textContent = t.text;
+    document.getElementById('klipp-weiter').textContent = klippTeil < klippTeile.length - 1 ? 'Und weiter?' : 'Danke, Klipp!';
+    if (t.erinnerung) klippErinnern();
+    else document.getElementById('klipp-erinnerung').hidden = true;
+  }
+  function klippWeiter() {
+    if (klippTeil < klippTeile.length - 1) { klippTeil++; klippZeigeTeil(); return; }
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    document.getElementById('klipp-dialog').close();
+    piratZurueck();
+  }
+  // Klipps verschwommene Erinnerung: kurze Animation (3 s) in einer Gedankenwolke, danach verblasst sie
+  function klippErinnern() {
+    const wolke = document.getElementById('klipp-erinnerung');
+    document.getElementById('klipp-wolke-bild').src = `./images/klipp-erinnerung.webp?${Date.now()}`; // startet die Animation von vorn
+    wolke.hidden = false;
+    wolke.classList.remove('verblasst');
+    clearTimeout(klippErinnern.uhr);
+    klippErinnern.uhr = setTimeout(() => wolke.classList.add('verblasst'), 3000);
+  }
+  function klippVorlesen() {
+    if (!('speechSynthesis' in window)) return;
+    speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(klippTeile[klippTeil].text.replace(/\bUr-/g, 'Ur ').replace(/-/g, ' '));
+    u.lang = 'de-DE'; u.rate = .85; u.pitch = .8;
+    speechSynthesis.speak(u);
+  }
+  document.getElementById('klipp-dialog').addEventListener('close', () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); });
+  document.getElementById('pirat-dialog').addEventListener('close', () => zeigePiratRolle());
+  // Schatzkarte: entdeckte Insel antippen (oder mit Enter/Leertaste) startet bzw. öffnet die Expedition
+  const karteFlaeche = document.getElementById('karte-flaeche');
+  karteFlaeche.addEventListener('click', e => {
+    const insel = e.target.closest('[data-insel]');
+    if (insel) karteInselAntippen(insel.dataset.insel);
+  });
+  karteFlaeche.addEventListener('keydown', e => {
+    const insel = e.target.closest?.('[data-insel]');
+    if (!insel || (e.key !== 'Enter' && e.key !== ' ')) return;
+    e.preventDefault();
+    karteInselAntippen(insel.dataset.insel);
+  });
+
   // F-46: Der Papagei bringt den Bauplan, wenn ein fehlender Bau das Spiel blockiert
   // (Sterne für den nächsten Rang reichen, aber ein Rang-Gegenstand fehlt; oder eine entdeckte Insel
   // hat den Rang, aber Schiff oder Ausrüstung fehlen) und alle Zutaten schon ab Box 2 vorhanden sind.
@@ -6851,6 +7103,7 @@ function revealWord() {
   // Nur im Hafen und in der Schatztruhe, wie der Pirat. Als Gefährte sitzt er dort immer.
   function zeigePapagei(tab = papageiTab) {
     papageiTab = tab;
+    if (tab === piratTab) zeigePiratRolle();
     const knopf = document.getElementById('papagei-knopf');
     const phase = papageiPhase();
     const neues = papageiHatNeues(phase);
@@ -7916,6 +8169,13 @@ function revealWord() {
     flaschenpostZurWerkstatt,
     piratKaufen,
     piratAblehnen,
+    piratWeiter,
+    piratZurueck,
+    klippAntippen,
+    klippOeffnen,
+    klippWeiter,
+    klippErinnern,
+    klippVorlesen,
     werkstattLeeren,
     werkstattBauen,
     gegenstandTaufen,
