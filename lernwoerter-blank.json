@@ -15837,7 +15837,7 @@
     "id": 1795460510915,
     "stammdaten": {
       "wort": "Fregatte",
-      "beispielsatz": "Eine Fregatte baut man aus Küstensegler, Schiffsglocke, Galionsfigur, Achterdeck und Mast.",
+      "beispielsatz": "Eine Fregatte baut man aus Küstensegler, Schiffsglocke, Galionsfigur, Achterdeck, Mast und Anker.",
       "artikel": "die",
       "wortart": "Substantiv",
       "plural": "Fregatten",
@@ -21763,6 +21763,62 @@
       "tags": [],
       "grundwortschatz": null,
       "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240205,
+    "stammdaten": {
+      "wort": "Anker",
+      "beispielsatz": "Im Hafen wirft Momo den schweren Anker ins Wasser, damit das Schiff nicht wegtreibt.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Anker",
+      "emoji": "⚓",
+      "strategie": [
+        "Schwingen: An-ker"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240206,
+    "stammdaten": {
+      "wort": "Lupe",
+      "beispielsatz": "Eine Lupe baut man aus einem Brett, Messing und Glas.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Lupen",
+      "emoji": "🔍",
+      "strategie": [
+        "Schwingen: Lu-pe"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240207,
+    "stammdaten": {
+      "wort": "Periskop",
+      "beispielsatz": "Ein Periskop baut man aus Messing, einem Spiegel und einer Linse.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Periskope",
+      "emoji": "🔭",
+      "strategie": [
+        "Schwingen: Pe-ri-skop"
+      ],
+      "tags": [
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
   }
