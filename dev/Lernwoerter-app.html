@@ -329,7 +329,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .karte-nebel-weg { opacity: 0; pointer-events: none; animation: nebel-weg 2.6s ease-in .5s backwards; }
 @keyframes nebel-weg { from { opacity: 1; } to { opacity: 0; } }
 .pirat-rolle { position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: center; padding: 6px 10px; border: 0; background: none; cursor: pointer; animation: rolle-wackelt 2.4s ease-in-out infinite; }
-.pirat-rolle[hidden], .setting-row[hidden], #pirat-angebot[hidden], .pirat-knoepfe[hidden] { display: none; }
+.pirat-rolle[hidden], .setting-row[hidden], #pirat-angebot[hidden], .pirat-fund[hidden], .pirat-knoepfe[hidden] { display: none; }
 .pirat-rolle img { width: auto; height: 80px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
 .pirat-rolle span { margin-top: 2px; padding: 2px 10px; border-radius: 999px; background: #5b3a12; color: #fff6df; font-size: 14px; font-weight: 800; }
 .pirat-rolle:focus-visible { outline: 3px solid #a5b4fc; border-radius: 12px; }
@@ -339,6 +339,10 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .pirat-blase { position: relative; margin: 0 0 18px; padding: 14px 16px; border-radius: 18px; background: #fffdf5; color: #3b2a14; font-size: 18px; font-weight: 700; line-height: 1.45; }
 .pirat-blase::after { content: ''; position: absolute; left: 52%; bottom: -15px; border: 8px solid transparent; border-top-color: #fffdf5; }
 .pirat-bild { display: block; width: min(100%, 400px); height: auto; margin: 0 auto; }
+.pirat-fund { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px 0 0; padding: 8px 14px; border-radius: 14px; background: #fffdf5; color: #3b2a14; font-size: 20px; font-weight: 800; }
+.pirat-fund-bild { width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; font-size: 48px; }
+.pirat-fund-bild img { width: 100%; height: 100%; object-fit: contain; }
+.pirat-fund small { display: block; font-size: 14px; font-weight: 600; }
 .pirat-beutel { margin: 12px 0; font-size: 15px; font-weight: 700; text-align: center; }
 .pirat-knoepfe { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 12px 0 0; }
 .pirat-knoepfe .btn { min-height: 52px; font-size: 17px; }
@@ -1319,6 +1323,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
    <button id="klipp-hinten" class="klipp-hinten" type="button" onclick="UIController.klippAntippen()" aria-label="Wer sitzt da hinten? Antippen" hidden><img src="./images/klipp.webp" alt=""></button>
    <img class="pirat-bild" src="./images/pirat-haendler.webp" alt="Ein Pirat im Hafenlokal" width="560" height="397">
   </div>
+  <div id="pirat-fund" class="pirat-fund" hidden></div>
   <div id="klipp-fenster" class="klipp-fenster" hidden>
    <p>Klipp zwinkert dir zu …</p>
    <div class="pirat-knoepfe">
@@ -6926,6 +6931,11 @@ function revealWord() {
   let piratStart = null; // womit der Pirat das Gespräch begonnen hat (für „Zurück“)
   function piratSagt(text, schritt) {
     document.getElementById('pirat-text').textContent = text;
+    // Nur beim Spruch zum Fund zeigen, nicht wenn der Pirat über Klipp lästert
+    const fund = piratStart?.text === text ? piratStart.fund : null;
+    const fundFeld = document.getElementById('pirat-fund');
+    fundFeld.hidden = !fund;
+    fundFeld.innerHTML = fund ? `<span class="pirat-fund-bild">${gegenstandBildHtml(fund)}</span><span><small>Dein Fund:</small>${escapeHtml(fund)}</span>` : '';
     document.getElementById('pirat-angebot').hidden = schritt !== 'angebot';
     document.getElementById('pirat-abschied').hidden = schritt !== 'abschied';
     document.getElementById('pirat-weiter').hidden = schritt !== 'weiter';
@@ -6949,7 +6959,7 @@ function revealWord() {
     } else {
       const nr = Number.isSafeInteger(k.fundNr) ? k.fundNr : 0;
       klippMerken({ funde: fundZahl(), fundNr: nr + 1 });
-      piratStart = { text: PIRAT_NACH_FUND[nr % PIRAT_NACH_FUND.length], schritt: 'abschied' };
+      piratStart = { text: PIRAT_NACH_FUND[nr % PIRAT_NACH_FUND.length], schritt: 'abschied', fund: neuesterFund() };
     }
     piratSagt(piratStart.text, piratStart.schritt);
     document.getElementById('klipp-hinten').hidden = klippGebiet() < 0;
@@ -7053,6 +7063,12 @@ function revealWord() {
   }
   // Gefundene Gegenstände, die dem Kind schon gehören (Wort ab Box 2)
   const fundZahl = () => ladeGegenstaende().filter(g => g.quelle === 'gefunden' && istVorhanden(g.name)).length;
+  // Um welchen Fund geht es dem Piraten? Der zuletzt dazugekommene: niedrigste Box (gerade erst Box 2), dann zuletzt geübt
+  function neuesterFund() {
+    const daten = name => GegenstandModule.wortVon(name, state.words)?.userdaten || {};
+    return ladeGegenstaende().filter(g => g.quelle === 'gefunden' && istVorhanden(g.name)).map(g => ({ name: g.name, ...daten(g.name) }))
+      .sort((a, b) => a.box - b.box || String(b.letztePruefung || '').localeCompare(String(a.letztePruefung || '')))[0]?.name || null;
+  }
   // Warum kommt der Pirat? 'angebot' (Seekarte), 'schiff', 'fund' oder null
   function piratAnlass() {
     if (serverMode) return null;
