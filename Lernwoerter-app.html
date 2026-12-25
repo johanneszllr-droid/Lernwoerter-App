@@ -1346,7 +1346,6 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
   </div>
   <img id="klipp-figur" class="klipp-figur" src="./images/klipp.webp" alt="Der alte Klipp, ein uralter Mäuserich" width="301" height="460">
   <div class="pirat-knoepfe">
-   <button class="btn btn-secondary" type="button" onclick="UIController.klippVorlesen()">🔊 Vorlesen</button>
    <button id="klipp-weiter" class="btn btn-success" type="button" onclick="UIController.klippWeiter()">Danke, Klipp!</button>
   </div>
  </dialog>
@@ -7115,7 +7114,6 @@ function revealWord() {
   }
   function klippWeiter() {
     if (klippTeil < klippTeile.length - 1) { klippTeil++; klippZeigeTeil(); return; }
-    if ('speechSynthesis' in window) speechSynthesis.cancel();
     document.getElementById('klipp-dialog').close();
     piratZurueck();
   }
@@ -7128,14 +7126,6 @@ function revealWord() {
     clearTimeout(klippErinnern.uhr);
     klippErinnern.uhr = setTimeout(() => wolke.classList.add('verblasst'), 3000);
   }
-  function klippVorlesen() {
-    if (!('speechSynthesis' in window)) return;
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(klippTeile[klippTeil].text.replace(/\bUr-/g, 'Ur ').replace(/-/g, ' '));
-    u.lang = 'de-DE'; u.rate = .85; u.pitch = .8;
-    speechSynthesis.speak(u);
-  }
-  document.getElementById('klipp-dialog').addEventListener('close', () => { if ('speechSynthesis' in window) speechSynthesis.cancel(); });
   document.getElementById('pirat-dialog').addEventListener('close', () => zeigePiratRolle());
   // Schatzkarte: entdeckte Insel antippen (oder mit Enter/Leertaste) startet bzw. öffnet die Expedition
   const karteFlaeche = document.getElementById('karte-flaeche');
@@ -8500,7 +8490,6 @@ function revealWord() {
     klippOeffnen,
     klippWeiter,
     klippErinnern,
-    klippVorlesen,
     werkstattLeeren,
     werkstattBauen,
     taufeSpaeter,
