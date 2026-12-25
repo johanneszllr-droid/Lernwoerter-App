@@ -21821,5 +21821,596 @@
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
+  },
+  {
+    "id": 1795762240208,
+    "stammdaten": {
+      "wort": "Auge",
+      "beispielsatz": "Momo kneift ein Auge zu und schaut durch das lange Fernrohr.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Augen",
+      "emoji": "👁️",
+      "strategie": [
+        "Schwingen: Au-ge"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240209,
+    "stammdaten": {
+      "wort": "tauchen",
+      "beispielsatz": "Im Urlaub tauchen Momo und seine Freunde nach bunten Muscheln.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🤿",
+      "strategie": [
+        "Schwingen: tau-chen"
+      ],
+      "tags": [
+        "Sport",
+        "Sommer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240210,
+    "stammdaten": {
+      "wort": "Versöhnung",
+      "beispielsatz": "Nach dem Streit reichen sich die Freunde zur Versöhnung die Hand.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Versöhnungen",
+      "emoji": "🤝",
+      "strategie": [
+        "Merkwort: Versöhnung schreibt man mit V und öh"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240211,
+    "stammdaten": {
+      "wort": "Klassenzimmer",
+      "beispielsatz": "Im Klassenzimmer hängen viele bunte Bilder an der Wand.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Klassenzimmer",
+      "emoji": "🏫",
+      "strategie": [
+        "Zerlegen: Klassen + Zimmer"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240212,
+    "stammdaten": {
+      "wort": "Seehund",
+      "beispielsatz": "Der kleine Seehund liegt auf der Sandbank in der warmen Sonne.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Seehunde",
+      "emoji": "🦭",
+      "strategie": [
+        "Zerlegen: See + Hund",
+        "Verlängern: die Hunde"
+      ],
+      "tags": [
+        "Tiere"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240213,
+    "stammdaten": {
+      "wort": "Walross",
+      "beispielsatz": "Das dicke Walross hat zwei lange Zähne und einen Schnurrbart.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Walrosse",
+      "emoji": "🦭",
+      "strategie": [
+        "Zerlegen: Wal + Ross",
+        "Verlängern: die Walrosse"
+      ],
+      "tags": [
+        "Tiere"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240214,
+    "stammdaten": {
+      "wort": "Baumhöhle",
+      "beispielsatz": "In der alten Baumhöhle schläft am Tag eine kleine Eule.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Baumhöhlen",
+      "emoji": "🦉",
+      "strategie": [
+        "Zerlegen: Baum + Höhle"
+      ],
+      "tags": [
+        "Natur",
+        "Wald"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240215,
+    "stammdaten": {
+      "wort": "Nussknacker",
+      "beispielsatz": "Mit dem Nussknacker öffnet Opa vorsichtig eine harte Schale.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Nussknacker",
+      "emoji": "🌰",
+      "strategie": [
+        "Zerlegen: Nuss + Knacker"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240216,
+    "stammdaten": {
+      "wort": "Haselnuss",
+      "beispielsatz": "Das Eichhörnchen vergräbt eine Haselnuss unter dem großen Baum.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Haselnüsse",
+      "emoji": "🐿️",
+      "strategie": [
+        "Zerlegen: Hasel + Nuss",
+        "Verlängern: die Nüsse"
+      ],
+      "tags": [
+        "Essen&Trinken",
+        "Herbst",
+        "Wald"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240217,
+    "stammdaten": {
+      "wort": "Fußspur",
+      "beispielsatz": "Momo entdeckt im weichen Waldboden eine frische Fußspur.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Fußspuren",
+      "emoji": "👣",
+      "strategie": [
+        "Zerlegen: Fuß + Spur"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240218,
+    "stammdaten": {
+      "wort": "Wasserfall",
+      "beispielsatz": "Am hohen Wasserfall spritzt das kühle Wasser bis zu uns.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Wasserfälle",
+      "emoji": "🏞️",
+      "strategie": [
+        "Zerlegen: Wasser + Fall",
+        "Verlängern: die Fälle"
+      ],
+      "tags": [
+        "Natur"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240219,
+    "stammdaten": {
+      "wort": "Fußballplatz",
+      "beispielsatz": "Nach der Schule treffen sich die Kinder auf dem Fußballplatz.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Fußballplätze",
+      "emoji": "🏟️",
+      "strategie": [
+        "Zerlegen: Fußball + Platz",
+        "Verlängern: die Plätze"
+      ],
+      "tags": [
+        "Fußball",
+        "Sport"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240220,
+    "stammdaten": {
+      "wort": "Fußballschuh",
+      "beispielsatz": "Momo bindet seinen linken Fußballschuh vor dem Spiel ganz fest.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Fußballschuhe",
+      "emoji": "👟",
+      "strategie": [
+        "Zerlegen: Fußball + Schuh",
+        "Verlängern: die Schuhe"
+      ],
+      "tags": [
+        "Fußball",
+        "Sport"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240221,
+    "stammdaten": {
+      "wort": "Zahnbürste",
+      "beispielsatz": "Abends putzt Momo mit seiner neuen Zahnbürste gründlich die Zähne.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Zahnbürsten",
+      "emoji": "🪥",
+      "strategie": [
+        "Zerlegen: Zahn + Bürste"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240222,
+    "stammdaten": {
+      "wort": "Milchzahn",
+      "beispielsatz": "Beim Frühstück wackelt mein letzter Milchzahn hin und her.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Milchzähne",
+      "emoji": "🦷",
+      "strategie": [
+        "Zerlegen: Milch + Zahn",
+        "Verlängern: die Zähne"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240223,
+    "stammdaten": {
+      "wort": "Fußsohle",
+      "beispielsatz": "Eine Feder kitzelt Momo ganz leicht an der Fußsohle.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Fußsohlen",
+      "emoji": "🦶",
+      "strategie": [
+        "Zerlegen: Fuß + Sohle"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240224,
+    "stammdaten": {
+      "wort": "Schneeglöckchen",
+      "beispielsatz": "Das erste Schneeglöckchen schaut im Garten aus der kalten Erde.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Schneeglöckchen",
+      "emoji": "🌱",
+      "strategie": [
+        "Zerlegen: Schnee + Glöckchen"
+      ],
+      "tags": [
+        "Frühling",
+        "Natur"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240225,
+    "stammdaten": {
+      "wort": "Blumenstrauß",
+      "beispielsatz": "Zum Geburtstag schenkt Momo seiner Mutter einen bunten Blumenstrauß.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Blumensträuße",
+      "emoji": "💐",
+      "strategie": [
+        "Zerlegen: Blumen + Strauß",
+        "Verlängern: die Sträuße"
+      ],
+      "tags": [
+        "Frühling"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240226,
+    "stammdaten": {
+      "wort": "Gießkanne",
+      "beispielsatz": "Mit der grünen Gießkanne gibt Oma den Blumen frisches Wasser.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Gießkannen",
+      "emoji": "🪴",
+      "strategie": [
+        "Zerlegen: gießen + Kanne"
+      ],
+      "tags": [
+        "Frühling",
+        "Sommer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240227,
+    "stammdaten": {
+      "wort": "Vergissmeinnicht",
+      "beispielsatz": "Am Bach blüht ein kleines Vergissmeinnicht mit hellblauen Blüten.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Vergissmeinnichte",
+      "emoji": "🌼",
+      "strategie": [
+        "Zerlegen: vergiss + mein + nicht"
+      ],
+      "tags": [
+        "Frühling",
+        "Natur"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240228,
+    "stammdaten": {
+      "wort": "Marienkäfer",
+      "beispielsatz": "Ein roter Marienkäfer krabbelt langsam über Momos Hand.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Marienkäfer",
+      "emoji": "🐞",
+      "strategie": [
+        "Zerlegen: Marien + Käfer"
+      ],
+      "tags": [
+        "Tiere",
+        "Frühling",
+        "Natur"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240229,
+    "stammdaten": {
+      "wort": "Wasserball",
+      "beispielsatz": "Am Strand werfen sich die Kinder den bunten Wasserball zu.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Wasserbälle",
+      "emoji": "🏖️",
+      "strategie": [
+        "Zerlegen: Wasser + Ball",
+        "Verlängern: die Bälle"
+      ],
+      "tags": [
+        "Sport",
+        "Sommer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240230,
+    "stammdaten": {
+      "wort": "Erdbeereis",
+      "beispielsatz": "An heißen Tagen isst Momo am liebsten ein Erdbeereis.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🍦",
+      "strategie": [
+        "Zerlegen: Erdbeere + Eis"
+      ],
+      "tags": [
+        "Essen&Trinken",
+        "Sommer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240231,
+    "stammdaten": {
+      "wort": "Blätterhaufen",
+      "beispielsatz": "Mit einem lauten Lachen springt Momo in den großen Blätterhaufen.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Blätterhaufen",
+      "emoji": "🍂",
+      "strategie": [
+        "Zerlegen: Blätter + Haufen",
+        "Ableiten: das Blatt"
+      ],
+      "tags": [
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240232,
+    "stammdaten": {
+      "wort": "Kastanienmännchen",
+      "beispielsatz": "Im Herbst basteln wir in der Schule ein lustiges Kastanienmännchen.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Kastanienmännchen",
+      "emoji": "🌰",
+      "strategie": [
+        "Zerlegen: Kastanien + Männchen",
+        "Ableiten: der Mann"
+      ],
+      "tags": [
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240233,
+    "stammdaten": {
+      "wort": "Walnuss",
+      "beispielsatz": "Opa knackt für Momo eine große Walnuss aus dem Garten.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Walnüsse",
+      "emoji": "🌰",
+      "strategie": [
+        "Zerlegen: Wal + Nuss",
+        "Verlängern: die Nüsse"
+      ],
+      "tags": [
+        "Essen&Trinken",
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240234,
+    "stammdaten": {
+      "wort": "Wasserloch",
+      "beispielsatz": "Am Wasserloch trinken die Elefanten jeden Abend mit ihren langen Rüsseln.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Wasserlöcher",
+      "emoji": "🐘",
+      "strategie": [
+        "Zerlegen: Wasser + Loch"
+      ],
+      "tags": [
+        "Natur",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240235,
+    "stammdaten": {
+      "wort": "Milchstraße",
+      "beispielsatz": "In klaren Nächten sieht Momo am Himmel die helle Milchstraße.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🌌",
+      "strategie": [
+        "Zerlegen: Milch + Straße"
+      ],
+      "tags": [
+        "Weltall"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240236,
+    "stammdaten": {
+      "wort": "Außerirdischer",
+      "beispielsatz": "Ein grüner Außerirdischer winkt fröhlich aus seinem runden Raumschiff.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Außerirdische",
+      "emoji": "👽",
+      "strategie": [
+        "Zerlegen: außer + irdisch"
+      ],
+      "tags": [
+        "Weltall"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
   }
 ]
