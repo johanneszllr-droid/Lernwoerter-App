@@ -3564,6 +3564,209 @@ const AudioModule = (() => {
     playTone(174.61, 'triangle', now + 0.14, 0.30, 0.07);
   }
 
+  // ---------------------------------------------------------------------------
+  // Schatzkarten-Musik: eigene Komposition im Stil großer Piraten-Filmmusik
+  // (6/8-Takt, d-Moll, galoppierende Streicher, Hörner in Oktaven, Posaunen, Chor, Pauken).
+  // Zwei Takte Einleitung, danach eine Schleife aus Teil A (gespannt) und Teil B (laut, höher), je 8 Takte.
+  // Läuft, bis stopMusik() aufgerufen wird (beim Schließen der Schatzkarte).
+  // ---------------------------------------------------------------------------
+  let musik = null;      // laufende Musik { audioCtx, bus, timer }
+  let rauschen = null;   // Rauschpuffer für Becken und Pauken (einmal erzeugt)
+  const NOTE = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+  const hz = name => {   // "D5", "Bb1", "Cs3" (s = Kreuz)
+    const m = /^([A-G])(b|s)?(\d)$/.exec(name);
+    const midi = 12 * (Number(m[3]) + 1) + NOTE[m[1]] + (m[2] === 's' ? 1 : m[2] === 'b' ? -1 : 0);
+    return 440 * 2 ** ((midi - 69) / 12);
+  };
+  const DM = ['D3', 'F3', 'A3'], BB = ['Bb2', 'D3', 'F3'], CD = ['C3', 'E3', 'G3'], AD = ['A2', 'Cs3', 'E3'],
+    GM = ['G2', 'Bb2', 'D3'], FD = ['F2', 'A2', 'C3'];
+  // Melodie in Achteln: [Ton, Länge]; teil B = laut mit Posaunen, Chor und Streicher-Tremolo
+  const SCHATZ_EINLEITUNG = [
+    { bass: 'D2', akkord: DM, pauke: 'D2', laut: 0.5, melodie: [] },
+    { bass: 'D2', akkord: DM, pauke: 'D2', laut: 0.8, wirbel: true, melodie: [] }
+  ];
+  const SCHATZ_SCHLEIFE = [
+    // Teil A
+    { bass: 'D2',  akkord: DM, pauke: 'D2', becken: true, melodie: [['A4', 2], ['D5', 1], ['F5', 3]] },
+    { bass: 'Bb1', akkord: BB, melodie: [['F5', 1], ['E5', 1], ['D5', 1], ['Bb4', 3]] },
+    { bass: 'C2',  akkord: CD, pauke: 'D2', melodie: [['C5', 2], ['E5', 1], ['G5', 3]] },
+    { bass: 'A1',  akkord: AD, pauke: 'A1', melodie: [['F5', 1], ['E5', 1], ['Cs5', 1], ['A4', 3]] },
+    { bass: 'Bb1', akkord: BB, pauke: 'D2', melodie: [['Bb4', 2], ['D5', 1], ['F5', 2], ['G5', 1]] },
+    { bass: 'C2',  akkord: CD, melodie: [['A5', 2], ['G5', 1], ['E5', 2], ['C5', 1]] },
+    { bass: 'G1',  akkord: GM, pauke: 'D2', melodie: [['G5', 2], ['F5', 1], ['D5', 2], ['Bb4', 1]] },
+    { bass: 'A1',  akkord: AD, pauke: 'A1', wirbel: true, melodie: [['A4', 6]] },
+    // Teil B
+    { teil: 'B', bass: 'D2',  akkord: DM, pauke: 'D2', becken: true, melodie: [['D6', 2], ['C6', 1], ['A5', 3]] },
+    { teil: 'B', bass: 'Bb1', akkord: BB, pauke: 'D2', melodie: [['Bb5', 2], ['A5', 1], ['F5', 3]] },
+    { teil: 'B', bass: 'C2',  akkord: CD, pauke: 'D2', melodie: [['G5', 2], ['A5', 1], ['Bb5', 2], ['C6', 1]] },
+    { teil: 'B', bass: 'F1',  akkord: FD, pauke: 'A1', melodie: [['A5', 3], ['G5', 1], ['F5', 1], ['E5', 1]] },
+    { teil: 'B', bass: 'Bb1', akkord: BB, pauke: 'D2', becken: true, melodie: [['D6', 3], ['C6', 1], ['Bb5', 1], ['A5', 1]] },
+    { teil: 'B', bass: 'G1',  akkord: GM, pauke: 'D2', melodie: [['G5', 3], ['Bb5', 1], ['A5', 1], ['G5', 1]] },
+    { teil: 'B', bass: 'A1',  akkord: AD, pauke: 'A1', melodie: [['A5', 2], ['Cs6', 1], ['E6', 3]] },
+    { teil: 'B', bass: 'A1',  akkord: AD, pauke: 'A1', wirbel: true, melodie: [['G5', 1], ['F5', 1], ['E5', 1], ['D5', 1], ['Cs5', 1], ['E5', 1]] }
+  ];
+  const ACHTEL = 0.17;   // Sekunden je Achtel (≈ 118 Schläge pro Minute, gezählt in punktierten Vierteln)
+
+  function rauschPuffer(audioCtx) {
+    if (rauschen && rauschen.sampleRate === audioCtx.sampleRate) return rauschen;
+    rauschen = audioCtx.createBuffer(1, audioCtx.sampleRate * 2, audioCtx.sampleRate);
+    const d = rauschen.getChannelData(0);
+    for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    return rauschen;
+  }
+
+  function playSchatzkarte() {
+    if (!enabled) return;
+    const audioCtx = getContext();
+    if (!audioCtx) return;
+    stopMusik();
+
+    // Ausgang: Bus → Kompressor → Lautsprecher, dazu Hall
+    const bus = audioCtx.createGain();
+    bus.gain.value = 0.5;
+    const komp = audioCtx.createDynamicsCompressor();
+    komp.threshold.value = -20; komp.ratio.value = 5;
+    const hall = audioCtx.createConvolver();
+    const impuls = audioCtx.createBuffer(2, audioCtx.sampleRate * 2.2, audioCtx.sampleRate);
+    for (let k = 0; k < 2; k++) {
+      const d = impuls.getChannelData(k);
+      for (let i = 0; i < d.length; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / d.length) ** 3;
+    }
+    hall.buffer = impuls;
+    const hallAnteil = audioCtx.createGain();
+    hallAnteil.gain.value = 0.32;
+    bus.connect(komp); bus.connect(hall); hall.connect(hallAnteil); hallAnteil.connect(komp);
+    komp.connect(audioCtx.destination);
+    const lauf = { audioCtx, bus, timer: null };
+    musik = lauf;
+
+    // Instrument aus zwei leicht verstimmten Sägezahn-Oszillatoren mit Tiefpass (Blech, Streicher, Chor)
+    const klang = (freq, t, dauer, vol, { anschlag = 0.03, filter = 1800, filterVon = null, verstimmt = 6, vibrato = false, tremolo = 0 } = {}) => {
+      const g = audioCtx.createGain();
+      const lp = audioCtx.createBiquadFilter();
+      lp.type = 'lowpass';
+      lp.frequency.setValueAtTime(filterVon ?? filter, t);
+      if (filterVon) lp.frequency.exponentialRampToValueAtTime(filter, t + 0.12);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(vol, t + anschlag);
+      g.gain.setValueAtTime(vol, t + Math.max(anschlag, dauer - 0.08));
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dauer + 0.12);
+      let ziel = g;
+      if (tremolo) {   // schnelles Zittern der Lautstärke (Streicher-Tremolo)
+        const trem = audioCtx.createGain(), lfo = audioCtx.createOscillator(), tiefe = audioCtx.createGain();
+        trem.gain.value = 0.6; lfo.frequency.value = tremolo; tiefe.gain.value = 0.4;
+        lfo.connect(tiefe); tiefe.connect(trem.gain); lfo.start(t); lfo.stop(t + dauer + 0.15);
+        g.connect(trem); ziel = trem;
+      }
+      lp.connect(g); ziel.connect(bus);
+      [-verstimmt, verstimmt].forEach((cent, k) => {
+        const o = audioCtx.createOscillator();
+        o.type = 'sawtooth';
+        o.frequency.value = freq;
+        o.detune.value = cent;
+        if (vibrato && dauer > 0.3) {
+          const lfo = audioCtx.createOscillator(), tiefe = audioCtx.createGain();
+          lfo.frequency.value = 5.5; tiefe.gain.setValueAtTime(0, t);
+          tiefe.gain.linearRampToValueAtTime(10, t + dauer);
+          lfo.connect(tiefe); tiefe.connect(o.detune);
+          lfo.start(t); lfo.stop(t + dauer + 0.15);
+        }
+        o.connect(lp); o.start(t); o.stop(t + dauer + 0.15);
+        if (k === 0) o.onended = () => { lp.disconnect(); g.disconnect(); ziel.disconnect(); };
+      });
+    };
+    const pauke = (freq, t, vol) => {
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(freq * 1.6, t);
+      o.frequency.exponentialRampToValueAtTime(freq, t + 0.06);
+      g.gain.setValueAtTime(vol, t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 1.1);
+      o.connect(g); g.connect(bus); o.start(t); o.stop(t + 1.2);
+      o.onended = () => g.disconnect();
+      const n = audioCtx.createBufferSource(), nf = audioCtx.createBiquadFilter(), ng = audioCtx.createGain();
+      n.buffer = rauschPuffer(audioCtx); nf.type = 'lowpass'; nf.frequency.value = 450;
+      ng.gain.setValueAtTime(vol * 0.6, t); ng.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
+      n.connect(nf); nf.connect(ng); ng.connect(bus); n.start(t); n.stop(t + 0.2);
+      n.onended = () => { nf.disconnect(); ng.disconnect(); };
+    };
+    const becken = (t, vol) => {
+      const n = audioCtx.createBufferSource(), hp = audioCtx.createBiquadFilter(), g = audioCtx.createGain();
+      n.buffer = rauschPuffer(audioCtx); hp.type = 'highpass'; hp.frequency.value = 5000;
+      g.gain.setValueAtTime(vol, t); g.gain.exponentialRampToValueAtTime(0.0001, t + 1.8);
+      n.connect(hp); hp.connect(g); g.connect(bus); n.start(t); n.stop(t + 1.9);
+      n.onended = () => { hp.disconnect(); g.disconnect(); };
+    };
+
+    const spieleTakt = (takt, t0) => {
+      const b = takt.teil === 'B';
+      const laut = takt.laut ?? 1;
+      const lang = 6 * ACHTEL;
+      // Harmonie als Fläche; in Teil B dazu Chor und zitternde hohe Streicher
+      takt.akkord.forEach(n => {
+        klang(hz(n), t0, lang, (b ? 0.03 : 0.022) * laut, { anschlag: 0.08, filter: 900 });
+        if (b) {
+          klang(hz(n) * 2, t0, lang, 0.022, { anschlag: 0.15, filter: 1300, verstimmt: 9, vibrato: true });
+          klang(hz(n) * 4, t0, lang, 0.012, { anschlag: 0.05, filter: 3500, tremolo: 15 });
+        }
+      });
+      // Galopp der tiefen Streicher: sechs Achtel, Betonung auf 1 und 4
+      for (let a = 0; a < 6; a++) {
+        const betont = a === 0 || a === 3;
+        klang(hz(takt.bass) * 2, t0 + a * ACHTEL, ACHTEL * 0.7, (betont ? 0.075 : 0.045) * laut, { anschlag: 0.01, filter: betont ? 1800 : 1100 });
+      }
+      klang(hz(takt.bass), t0, 3 * ACHTEL, 0.065 * laut, { filter: 500 });
+      klang(hz(takt.bass), t0 + 3 * ACHTEL, 3 * ACHTEL, 0.065 * laut, { filter: 500 });
+      // Posaunen in Teil B: wuchtiger Rhythmus lang – kurz kurz kurz
+      if (b) [[0, 2], [3, 1], [4, 1], [5, 1]].forEach(([a, len]) =>
+        takt.akkord.forEach(n => klang(hz(n), t0 + a * ACHTEL, len * ACHTEL * 0.85, 0.03, { anschlag: 0.02, filterVon: 400, filter: 1600 })));
+      // Pauken auf 1 und 4, Wirbel zum Ende des Takts, Becken am Anfang eines Teils
+      if (takt.pauke) {
+        pauke(hz(takt.pauke), t0, (b ? 0.38 : 0.3) * laut);
+        pauke(hz(takt.pauke), t0 + 3 * ACHTEL, (b ? 0.26 : 0.2) * laut);
+      }
+      if (takt.wirbel) for (let k = 0; k < 10; k++) pauke(hz('A1'), t0 + (3 + k * 0.3) * ACHTEL, 0.06 + k * 0.025);
+      if (takt.becken) becken(t0, b ? 0.08 : 0.05);
+      // Hörner: Melodie in zwei Oktaven
+      let pos = 0;
+      takt.melodie.forEach(([n, len]) => {
+        const opt = { anschlag: 0.04, filterVon: 500, filter: b ? 3200 : 2400, vibrato: true };
+        klang(hz(n), t0 + pos * ACHTEL, len * ACHTEL * 0.92, b ? 0.095 : 0.075, opt);
+        klang(hz(n) / 2, t0 + pos * ACHTEL, len * ACHTEL * 0.92, b ? 0.07 : 0.055, opt);
+        pos += len;
+      });
+    };
+
+    // Immer nur die nächsten ein bis zwei Takte planen: im Voraus angelegte Klänge
+    // müsste der Browser sonst die ganze Zeit mitrechnen, und der Ton bricht ab.
+    let nummer = 0;
+    let naechsterTakt = audioCtx.currentTime + 0.05;
+    const plane = () => {
+      if (musik !== lauf) return;
+      while (naechsterTakt < audioCtx.currentTime + 1) {
+        const n = SCHATZ_EINLEITUNG.length;
+        spieleTakt(nummer < n ? SCHATZ_EINLEITUNG[nummer] : SCHATZ_SCHLEIFE[(nummer - n) % SCHATZ_SCHLEIFE.length], naechsterTakt);
+        naechsterTakt += 6 * ACHTEL;
+        nummer++;
+      }
+      lauf.timer = setTimeout(plane, 200);
+    };
+    plane();
+  }
+
+  // Laufende Musik sanft ausblenden (z. B. wenn die Schatzkarte geschlossen wird)
+  function stopMusik() {
+    if (!musik) return;
+    const { audioCtx, bus, timer } = musik;
+    musik = null;
+    clearTimeout(timer);
+    const t = audioCtx.currentTime;
+    bus.gain.cancelScheduledValues(t);
+    bus.gain.setValueAtTime(bus.gain.value, t);
+    bus.gain.linearRampToValueAtTime(0.0001, t + 0.5);
+    setTimeout(() => bus.disconnect(), 700);
+  }
+
   function toggle() {
     const nextEnabled = !enabled;
     if (!StorageModule.setEinstellung('ton', nextEnabled)) {
@@ -3574,7 +3777,7 @@ const AudioModule = (() => {
     return { enabled, saved: true };
   }
 
-  return { load, playSuccess, playDailyGoalSuccess, playError, toggle, isEnabled: () => enabled };
+  return { load, playSuccess, playDailyGoalSuccess, playError, playSchatzkarte, stopMusik, toggle, isEnabled: () => enabled };
 })();
 
 // ============================================================================
@@ -6654,7 +6857,10 @@ function revealWord() {
       : 'Dein Schiff liegt im Hafen. Alle Inseln liegen noch im Nebel.';
     const flaeche = document.getElementById('karte-flaeche');
     flaeche.innerHTML = SchatzkarteModule.svg(stand, neu);
-    document.getElementById('karte-dialog').showModal();
+    const dialog = document.getElementById('karte-dialog');
+    dialog.showModal();
+    AudioModule.playSchatzkarte();
+    dialog.addEventListener('close', () => AudioModule.stopMusik(), { once: true });
     // Auf dem Handy ist die Karte breiter als der Bildschirm: mit dem Hafen (oder der neuen Insel) in der Mitte beginnen
     const mitte = Number(flaeche.querySelector('.karte-nebel-weg')?.dataset.x || 480) / 960;
     flaeche.scrollLeft = flaeche.scrollWidth * mitte - flaeche.clientWidth / 2;
