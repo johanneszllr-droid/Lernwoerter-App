@@ -1575,7 +1575,7 @@ const StorageModule = (() => {
       hoechststand: null,     // höchster je erreichter Gesamtwert, sinkt nie
       rang: null,             // erreichter Rang (Index in RangModule.RAENGE), F-34: Sterne und Gegenstände; fehlt er, gilt der Rang des Höchststands
       bonus: [],             // frühere Streak-Boni in Erfahrungspunkten (bis 06.12.2026), bleiben erhalten: [{ art: 'streak', datum, tage, taler }]
-      dublonen: [],           // Geldbeutel, jede Buchung einzeln: [{ art: 'tagesziel' | 'streak' | 'rang' | 'seekarte', datum, betrag, tage?, rang?, insel? }]
+      dublonen: [],           // Geldbeutel, jede Buchung einzeln: [{ art: 'tagesziel' | 'intensiv' | 'streak' | 'rang' | 'seekarte', datum, betrag, tage?, rang?, insel? }]
       pirat: { pause: null }, // Pirat: Tag der letzten Ablehnung
       gegenstaende: [],       // Gegenstände (F-32): [{ name, quelle, datum, box, letztePruefung, fehlerZaehler }], siehe GegenstandModule
       uebergang: null         // Datum, an dem der Übergang (F-34) die Grundstoffe bis zum Rang verteilt hat; danach nie wieder
@@ -4012,7 +4012,7 @@ const DailyLearningModule = (() => {
 
   // isCorrect: Antwort richtig oder falsch (für die Übersicht auf dem Geschafft-Bildschirm)
   // Ergebnis: completedNow = Tagesziel gerade erreicht; zwischenbilanz = 10 Karten seit der letzten Erfolgsmeldung
-  // zaehlt = false (Gegenstands-Wörter, F-52): nicht fürs Tagesziel, aber im Protokoll (Streak, Eltern-Übersicht)
+  // zaehlt = false (Gegenstands-Wörter F-52, Intensiv-Training F-42): nicht fürs Tagesziel, aber im Protokoll (Streak, Eltern-Übersicht)
   function recordCard(isCorrect, hadError = !isCorrect, zaehlt = true) {
     ensureToday();
     if (zaehlt) {
@@ -4551,7 +4551,8 @@ const UIController = (() => {
     pendingImport: null,
     intensiveRoundReviewedIds: new Set(),
     lastIntensiveWordId: null,
-    intensivDublonenBasis: null, // Dublonen im Beutel beim Start des Intensiv-Trainings (Erfolgsmeldung zählt ab da neu)
+    intensivKarten: 0,    // beantwortete Karten seit Beginn des Intensiv-Trainings (alle 10 kommt eine Meldung)
+    intensivDublonen: 0,  // dabei verdiente Dublonen (F-42)
     checkInProgress: false, // true, solange eine digitale Eingabe geprüft wird
     retryAfterWrong: false, // true, wenn Kind nach falscher Antwort das Wort wiederholt
     zweiterVersuch: null, // nach falscher Antwort: startet beim Tippen auf „Weiter“ den 2. Versuch
@@ -4701,7 +4702,8 @@ const UIController = (() => {
     });
     state.currentWordIndex = -1;
     state.intensiveRoundReviewedIds = new Set();
-    state.intensivDublonenBasis = null;
+    state.intensivKarten = 0;
+    state.intensivDublonen = 0;
     state.lastIntensiveWordId = null;
     state.neuEntdeckt = [];
     // Expeditionsmodus gehört zum Profil: bei jedem Profilwechsel und Import beenden
@@ -4980,6 +4982,15 @@ const UIController = (() => {
         ? `Schon ${count} Karten geschafft. Noch ${goal - count} bis zu deinem Tagesziel.`
         : `Schon ${count} Karten heute!`;
     }
+    // Intensiv-Training (F-42): kein Tagesziel und keine Sterne, dafür 1 Dublone pro richtig geschriebenem Wort
+    const imIntensiv = state.selectedBoxFilter === 'intensiv' && !serverMode;
+    if (imIntensiv && art === 'zwischenbilanz') {
+      const n = state.intensivDublonen;
+      titel = 'Intensiv-Training: 1 Dublone pro Wort';
+      text = n > 0
+        ? `Du hast ${n.toLocaleString('de-DE')} ${n === 1 ? 'Dublone' : 'Dublonen'} verdient! 👛`
+        : 'Schreib ein Wort gleich richtig, dann bekommst du eine! 👛';
+    }
     const streakMeldung = streakText(streakEreignis);
     if (art === 'streak' && streakMeldung) ({ titel, text } = streakMeldung);
     document.getElementById('celebration-muenze').hidden = true;
@@ -5010,15 +5021,7 @@ const UIController = (() => {
     const zahl = n => n.toLocaleString('de-DE');
     const talerZeile = document.getElementById('celebration-taler');
     let talerPlus = 0;
-    if (state.selectedBoxFilter === 'intensiv' && !serverMode) {
-      // Intensiv-Training bringt keine Sterne: hier zählen die Dublonen seit Beginn des Trainings. Die Sterne
-      // aus dem normalen Üben davor bleiben offen und erscheinen in der nächsten normalen Erfolgsmeldung.
-      const beutel = dublonenStand();
-      const plus = beutel - (state.intensivDublonenBasis ?? beutel);
-      talerZeile.textContent = plus > 0
-        ? `Intensiv-Training: keine Sterne, aber schon ${zahl(plus)} ${plus === 1 ? 'Dublone' : 'Dublonen'} gewonnen! 👛`
-        : `Im Intensiv-Training gibt es keine Sterne. Dublonen bekommst du für dein Tagesziel. 👛 Im Beutel: ${zahl(beutel)}`;
-    } else {
+    if (!imIntensiv) {
       // Taler: Veränderung seit der letzten Erfolgsmeldung (heute) und neuer Stand
       const talerJetzt = TalerModule.berechne(state.words).gesamt;
       talerPlus = DailyLearningModule.talerAbrechnen(talerJetzt);
@@ -5029,7 +5032,8 @@ const UIController = (() => {
           : `Du hast ${zahl(talerJetzt)} ⭐.`;
     }
     talerZeile.classList.toggle('weniger', talerPlus < 0);
-    talerZeile.hidden = false;
+    // Sterne aus dem normalen Üben davor bleiben offen und erscheinen in der nächsten normalen Erfolgsmeldung
+    talerZeile.hidden = imIntensiv;
     // Zusatzzeile: Streak-Ereignis (wenn es mit dem Tagesziel zusammenfällt), sonst der laufende Streak
     const streakZeile = document.getElementById('celebration-streak');
     const laufend = DailyLearningModule.getStreak().aktuell;
@@ -5040,7 +5044,7 @@ const UIController = (() => {
     // Klein darunter: wie viele Wörter heute richtig und falsch waren
     const result = document.getElementById('celebration-result');
     result.textContent = `✅ ${correct} richtig · ✏️ ${wrong} falsch`;
-    result.hidden = correct + wrong === 0 || art === 'streak';
+    result.hidden = correct + wrong === 0 || art === 'streak' || imIntensiv;
     // Nach der ersten Karte des Tages passt "Beenden" nicht
     document.getElementById('celebration-finish-btn').hidden = art === 'streak';
     document.getElementById('celebration-rang').hidden = true;
@@ -5377,9 +5381,11 @@ const UIController = (() => {
   }
 
   function toggleBoxFilter(box, evt) {
-    // Intensiv-Training bringt keine Sterne (Wörter bleiben in ihrer Box). Die Erfolgsmeldung zählt dort
-    // neu und zeigt die Dublonen, die seit dem Start des Intensiv-Trainings dazugekommen sind.
-    if (box === 'intensiv' && state.selectedBoxFilter !== 'intensiv') state.intensivDublonenBasis = serverMode ? null : dublonenStand();
+    // Die Meldung im Intensiv-Training zählt die Dublonen ab dem Start des Trainings
+    if (box === 'intensiv' && state.selectedBoxFilter !== 'intensiv') {
+      state.intensivKarten = 0;
+      state.intensivDublonen = 0;
+    }
     state.selectedBoxFilter = box;
     state.expeditionInsel = null;
     document.querySelectorAll('.btn-filter').forEach(btn => btn.classList.remove('active'));
@@ -6067,7 +6073,9 @@ function revealWord() {
       const hadError = !isCorrect || state.kartenFehler;
       state.kartenFehler = false;
       // Gegenstands-Wörter zählen nicht fürs Tagesziel (F-52): Dublonen gibt es fürs Üben der übrigen Wörter
-      const fuersTagesziel = serverMode || !GegenstandModule.istGegenstand(state.words[state.currentWordIndex]?.stammdaten?.wort);
+      // Intensiv-Karten auch nicht (F-42), sie zählen aber für den Streak
+      const inIntensiveFilter = state.selectedBoxFilter === 'intensiv';
+      const fuersTagesziel = !inIntensiveFilter && (serverMode || !GegenstandModule.istGegenstand(state.words[state.currentWordIndex]?.stammdaten?.wort));
       const dailyProgress = DailyLearningModule.recordCard(isCorrect, hadError, fuersTagesziel);
       const streakBonus = dublonenStreak();
       const dublonenNeu = [dailyProgress.completedNow ? dublonenTagesziel() : null, streakBonus];
@@ -6078,7 +6086,6 @@ function revealWord() {
       if (state.learningMode === 'paper') {
         isCorrect ? AudioModule.playSuccess() : AudioModule.playError();
       }
-      const inIntensiveFilter = state.selectedBoxFilter === 'intensiv';
       const skipPromotion = (inIntensiveFilter || state.helpUsed);
       const answeredWord = state.words[state.currentWordIndex];
       // Schon beantwortet = nicht mehr „neu entdeckt“ (die nächste Erfolgsmeldung zeigt es nicht mehr)
@@ -6086,6 +6093,9 @@ function revealWord() {
       if (inIntensiveFilter) {
         state.intensiveRoundReviewedIds.add(answeredWord.id);
         state.lastIntensiveWordId = answeredWord.id;
+        state.intensivKarten++;
+        // Wie überall zählt nur: beim ersten Versuch und ohne Tipp richtig
+        if (!hadError && !state.helpUsed && dublonenIntensiv()) state.intensivDublonen++;
       }
       const inExpedition = state.selectedBoxFilter === 'expedition';
       const ausSpeicher = (answeredWord.userdaten?.box ?? 0) === 0;
@@ -6173,7 +6183,7 @@ function revealWord() {
       // Streak-Ereignis (neuer Rekord / Willkommen zurück) bei der ersten Karte des Tages
       const meldung = dailyProgress.completedNow ? 'tagesziel'
         : dailyProgress.streak ? 'streak'
-        : dailyProgress.zwischenbilanz ? 'zwischenbilanz' : null;
+        : dailyProgress.zwischenbilanz || (inIntensiveFilter && state.intensivKarten % 10 === 0) ? 'zwischenbilanz' : null;
       updateStreakUI();
       // Im Papier-Modus: nach einer falschen Antwort vor dem nächsten Wort zum Nochmal-Schreiben auffordern
       if (state.learningMode === 'paper' && !isCorrect && !meldung && !streakBonus) {
@@ -7356,7 +7366,7 @@ function revealWord() {
     'Jedes Wort, das du richtig schreibst, rückt eine Box weiter. Nach Box 5 kommt es als Schatz in die Schatztruhe.',
     'Ein Fehler ist nicht schlimm! Das Wort kommt dann einfach öfter dran, bis du es sicher kannst.',
     'Sterne ⭐ bekommst du für Wörter in deinen Boxen. Je weiter hinten ein Wort liegt, desto mehr Sterne ist es wert.',
-    `Dublonen gibt es fürs Dranbleiben: ${DUBLONEN_TAGESZIEL} für dein Tagesziel, ${DUBLONEN_STREAK} für ${STREAK_BONUS_TAGE} Tage am Stück und ${DUBLONEN_RANG} für jeden neuen Rang.`,
+    `Dublonen gibt es fürs Dranbleiben: ${DUBLONEN_TAGESZIEL} für dein Tagesziel, ${DUBLONEN_INTENSIV} für jedes richtige Wort im Intensiv-Training, ${DUBLONEN_STREAK} für ${STREAK_BONUS_TAGE} Tage am Stück und ${DUBLONEN_RANG} für jeden neuen Rang.`,
     'Dein Rang geht nie verloren, auch wenn mal ein paar Sterne fehlen.',
     'In der Werkstatt in der Schatztruhe baust du neue Gegenstände. Die Zutaten bleiben dir dabei erhalten!',
     'Ein Gegenstand mit ❓ gehört dir erst, wenn du sein Wort einmal richtig geschrieben hast. So wie ich!',
@@ -7771,9 +7781,10 @@ function revealWord() {
   // Frühere Streak-Boni in Erfahrungspunkten: kommen nicht mehr dazu, zählen aber weiter zu Gesamtwert und Rang
   const bonusTaler = () => (StorageModule.getProfilDaten('bonus') || []).reduce((s, b) => s + (Number(b.taler) || 0), 0);
 
-  // Dublonen verdienen (T-036): fürs Dranbleiben, nicht für die Menge. Tagesziel und Streak höchstens einmal am Tag,
+  // Dublonen verdienen (T-036): fürs Dranbleiben, im Intensiv-Training je Wort (F-42). Tagesziel und Streak höchstens einmal am Tag,
   // Rangaufstieg (T-037) einmalig je Rang.
   const DUBLONEN_TAGESZIEL = 10;
+  const DUBLONEN_INTENSIV = 1;
   const DUBLONEN_STREAK = 20;
   const DUBLONEN_RANG = 25;
   const STREAK_BONUS_TAGE = 7;
@@ -7790,6 +7801,19 @@ function revealWord() {
     return buchung;
   }
   const dublonenTagesziel = () => dublonenGutschreiben('tagesziel', DUBLONEN_TAGESZIEL);
+  // Intensiv-Training (F-42): 1 Dublone je richtig geschriebenem Wort, eine Buchung pro Tag wird hochgezählt
+  function dublonenIntensiv() {
+    if (serverMode) return false;
+    const heute = DailyLearningModule.getLocalDate();
+    const istHeute = b => b.art === 'intensiv' && b.datum === heute;
+    const liste = dublonenListe();
+    const neu = liste.some(istHeute)
+      ? liste.map(b => istHeute(b) ? { ...b, betrag: b.betrag + DUBLONEN_INTENSIV } : b)
+      : [...liste, { art: 'intensiv', datum: heute, betrag: DUBLONEN_INTENSIV }];
+    if (StorageModule.setProfilDaten({ dublonen: neu })) return true;
+    alert('Die Dublonen konnten nicht gespeichert werden.');
+    return false;
+  }
   function dublonenStreak() {
     if (serverMode) return null;
     const { aktuell } = DailyLearningModule.getStreak();
@@ -7893,7 +7917,7 @@ function revealWord() {
   function renderGeldbeutel() {
     document.getElementById('geldbeutel-panel').hidden = serverMode;
     const dublonen = dublonenStand();
-    document.getElementById('dublonen-hinweis').textContent = `${DUBLONEN_TAGESZIEL} Dublonen gibt es, wenn du dein Tagesziel schaffst, ${DUBLONEN_STREAK} für je ${STREAK_BONUS_TAGE} Tage am Stück und ${DUBLONEN_RANG} für jeden neuen Rang.`;
+    document.getElementById('dublonen-hinweis').textContent = `${DUBLONEN_TAGESZIEL} Dublonen gibt es, wenn du dein Tagesziel schaffst, ${DUBLONEN_INTENSIV} für jedes richtige Wort im Intensiv-Training, ${DUBLONEN_STREAK} für je ${STREAK_BONUS_TAGE} Tage am Stück und ${DUBLONEN_RANG} für jeden neuen Rang.`;
     document.getElementById('dublonen-total').textContent = dublonen.toLocaleString('de-DE');
     document.getElementById('dublonen-wort').textContent = dublonen === 1 ? 'Dublone' : 'Dublonen';
   }

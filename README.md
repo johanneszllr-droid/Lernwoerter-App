@@ -99,8 +99,9 @@ Steht auf der Karte *„Alles gelernt (keine fällig)“*, hat Ihr Kind für heu
 
 ### Das Tagesziel
 
-- Jede beantwortete Karte zählt – egal ob richtig oder falsch.
+- Jede beantwortete Karte zählt – egal ob richtig oder falsch (Ausnahmen siehe unten).
 - **Ausnahme: Wörter von Gegenständen** aus dem Piratenspiel (z. B. Ruderboot, Pottasche) zählen nicht fürs Tagesziel. Sie werden ganz normal geübt und wandern durch die Boxen, aber das Tagesziel und damit die Dublonen gibt es nur für die übrigen Wörter. So bleibt der Grundwortschatz im Mittelpunkt. Als „geübt“ für die Streak zählt der Tag trotzdem.
+- **Ausnahme: Intensiv-Training.** Auch diese Karten zählen nicht fürs Tagesziel, aber für die Streak. Dafür gibt es dort 1 Dublone für jedes Wort, das beim ersten Versuch und ohne Tipp richtig ist.
 - Ist das Tagesziel erreicht, erscheint eine **Erfolgsmeldung mit Ballons und Konfetti**. Die App liest dann nichts mehr vor. Ihr Kind klickt sich mit **Weiter** durch bis zu vier Schritte:
   1. **Geschafft!** – mit Streak und dem Ergebnis des Tages.
   2. **Deine Belohnung** – neuer Stand der Erfahrungspunkte (⭐), verdiente Dublonen und ggf. Rang-Aufstieg.
@@ -226,11 +227,12 @@ Für den Aufstieg braucht Ihr Kind außer den Erfahrungspunkten auch die **Gegen
 
 Beispiel: 10 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 0 + 10 + 300 = 310 Erfahrungspunkte. Wörter im Wörterspeicher und in Box 1 bringen noch nichts: Punkte gibt es erst, wenn ein Wort einmal richtig geschrieben wurde und in Box 2 aufsteigt. Der Stand wird jedes Mal aus den aktuellen Boxen berechnet: Steigt ein Wort auf, ist es mehr wert; fällt es nach einem Fehler zurück, sinkt der Stand wieder. Die Schwierigkeit eines Worts spielt für die Erfahrungspunkte keine Rolle. Jedes Profil hat seinen eigenen Stand der Erfahrungspunkte.
 
-**Geldbeutel:** Unter dem Rang liegt der Beutel mit den **Dublonen**. Das ist Geld zum Ausgeben und zählt nicht für den Rang. Dublonen gibt es fürs Dranbleiben, nicht für die Menge:
+**Geldbeutel:** Unter dem Rang liegt der Beutel mit den **Dublonen**. Das ist Geld zum Ausgeben und zählt nicht für den Rang. Dublonen gibt es fürs Dranbleiben und fürs Intensiv-Training:
 
 | Wofür | Dublonen |
 |---|---|
 | Tagesziel erreicht (höchstens einmal am Tag) | 10 |
+| Intensiv-Training: je Wort, das beim ersten Versuch und ohne Tipp richtig ist | 1 |
 | je 7 Tage am Stück geübt (Streak) | 20 |
 | Aufstieg in einen neuen Rang (einmalig je Rang) | 25 |
 
@@ -324,7 +326,7 @@ Gezählt werden **Kalendertage**, nicht Stunden: Wurde ein Wort am Montagabend r
 - **Falsch geschrieben** → das Wort fällt **zurück in Box 1**, egal aus welcher Box. So wird es wieder häufig geübt. In **⚙️ Settings** können Sie unter *Nach einem Fehler* stattdessen **Eine Box zurück** wählen: Dann fällt ein Wort z. B. aus Box 4 nur in Box 3 und aus der Schatztruhe in Box 5. Das ist weniger frustrierend, das Wort kommt aber seltener dran als in Box 1.
 - **Erst im 2. Versuch richtig** (Modus Digital) → zählt wie falsch geschrieben. Über die Box entscheidet immer der erste Versuch. Auch für eine Expedition zählt das Wort dann noch nicht.
 - **Mit Tipp richtig** → das Wort bleibt in seiner Box.
-- **Im Intensiv-Filter** → die Box ändert sich nicht, egal ob richtig oder falsch. Deshalb gibt es dort keine Sterne. Die Erfolgsmeldung zählt im Intensiv-Training neu und zeigt die Dublonen, die seit Beginn des Trainings dazugekommen sind (z. B. fürs Tagesziel, denn Intensiv-Karten zählen dafür mit). Sterne aus dem normalen Üben davor erscheinen in der nächsten normalen Erfolgsmeldung.
+- **Im Intensiv-Filter** → die Box ändert sich nicht, egal ob richtig oder falsch. Deshalb gibt es dort keine Sterne. Dafür gibt es 1 Dublone pro richtig geschriebenem Wort. Alle 10 Karten zeigt eine Meldung, wie viele Dublonen seit Beginn des Trainings dazugekommen sind. Sterne aus dem normalen Üben davor erscheinen in der nächsten normalen Erfolgsmeldung.
 
 Der Grundgedanke: Wörter, die Ihr Kind sicher kann, kommen in immer größeren Abständen dran – gerade so, dass sie nicht vergessen werden. Unsichere Wörter werden dagegen oft geübt. Ein Wort, das nach Wochen noch sitzt, ist im Langzeitgedächtnis angekommen.
 
