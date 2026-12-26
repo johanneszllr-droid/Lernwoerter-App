@@ -87,7 +87,7 @@ Bei jeder neuen Karte liest die App **zuerst das Wort und danach den vollständi
 
 ### Welche Wörter kommen dran?
 
-Normalerweise fragt die App alle Wörter aus Box 1 bis 5 ab, die gerade „fällig“ sind. Während einer Expedition kommen nur deren Wörter dran, mit **↩ Alle Wörter** geht es zurück zum normalen Lernen. Was Ihr Kind zusätzlich üben soll, legen Sie auf dem [Übungsdeck](#-übungsdeck-fokus-lernen) fest.
+Normalerweise fragt die App alle Wörter aus Box 1 bis 5 ab, die gerade „fällig“ sind. Während einer Expedition kommen nur deren Wörter dran, mit **Alle** geht es zurück zum normalen Lernen. Was Ihr Kind zusätzlich üben soll, legen Sie auf dem [Übungsdeck](#-übungsdeck-fokus-lernen) fest.
 
 Steht auf der Karte *„Alles gelernt (keine fällig)“*, hat Ihr Kind für heute alle fälligen Wörter geschafft.
 
@@ -109,7 +109,7 @@ Im Elternmenü legen Sie unter **🎯 Übungsdeck** fest, was Ihr Kind gerade ex
 | v / f / w | Vogel, Fisch, Wasser |
 | b / d (verwechselte Buchstaben) | Gabel, Nadel |
 
-Unter **Entdecken** erscheint dann der Kasten **Übungsdeck** mit einem Knopf für jedes Feld und einem für **Meine Wörter**. Eine Runde läuft so ab:
+Unter **Entdecken** gibt es dann neben **Alle** den Knopf **🎯 Übungsdeck**. Tippt Ihr Kind darauf, wählt es ein Problemfeld oder **Meine Wörter**. Liegt nichts auf dem Übungsdeck, fehlt der Knopf. Eine Runde läuft so ab:
 
 1. **Aufwärmen** (nur bei Problemfeldern): Bei drei Wörtern wählt Ihr Kind aus, was in die Lücke gehört. Dafür gibt es noch keine Dublonen.
 2. **Schreiben:** Bis zu zehn ganze Wörter, wie gewohnt auf Papier oder digital. Jedes Wort, das beim ersten Versuch und ohne Tipp richtig ist, bringt 1 Dublone, aber höchstens einmal am Tag.

@@ -1,5 +1,5 @@
 {
-  "commitName": "T-061: Übungsdeck im Elternmenü – Problemfelder und einzelne Wörter an einem Ort, ersetzt den Intensiv-Filter, 1 Dublone pro Wort und Tag (F-60)",
-  "commitHash": "a7c02c630c71",
-  "builtAt": "2026-12-26T17:35:50Z"
+  "commitName": "T-061: Nachbesserung – Übungsbereich erscheint erst im Modus „Übungsdeck“, normales Lernen ohne Kasten (F-60)",
+  "commitHash": "9c9cab86d512",
+  "builtAt": "2026-12-26T17:38:58Z"
 }
