@@ -171,6 +171,39 @@
 .schatzkarte-mini .schatzkarte-mehr { margin: 8px 0 0; font-size: 14px; font-style: italic; text-align: center; }
 .auftraege-holen { display: block; margin: 14px auto 0; min-height: 56px; padding: 12px 22px; border-radius: 16px; font-size: 18px; }
 .auftraege-holen[hidden] { display: none; }
+/* Gezielt üben (F-59) */
+.training-start { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border: 2px solid #6366f1; border-radius: 20px; background: #eef2ff; color: #1e293b; font-size: 15px; }
+.filter-bar[hidden], .training-start[hidden], .training-panel[hidden], .learning-card[hidden] { display: none; }
+.training-kopf { display: flex; flex-direction: column; gap: 2px; }
+.training-kopf small { color: #475569; font-size: 12px; }
+.training-knoepfe { display: flex; flex: 1 1 200px; gap: 8px; }
+.training-knopf { flex: 1 1 0; min-height: 48px; padding: 6px 8px; border: 1px solid #a5b4fc; border-radius: 14px; background: white; color: #4338ca; font: inherit; font-size: 17px; font-weight: 800; cursor: pointer; }
+.training-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 420px; padding: 22px 18px; text-align: center; }
+.training-panel p, .training-panel h2 { margin: 0; }
+.training-panel .training-schritt { color: #475569; font-size: 14px; }
+.training-bild { display: flex; align-items: center; justify-content: center; min-height: 80px; font-size: 72px; line-height: 1; }
+.training-bild img { max-width: 110px; max-height: 110px; object-fit: contain; }
+.training-panel .training-wort { max-width: 100%; color: #1e293b; font-size: clamp(30px, 10vw, 46px); font-weight: 800; line-height: 1.25; overflow-wrap: anywhere; }
+.training-luecke { display: inline-block; width: 1.15em; height: 1.05em; margin: 0 .08em; border: 3px dashed #6366f1; border-radius: 12px; background: #eef2ff; vertical-align: -.18em; }
+.training-stelle { color: #4338ca; text-decoration: underline; text-underline-offset: .14em; }
+.training-rueckmeldung { min-height: 1.5em; color: #475569; font-size: 16px; }
+.training-rueckmeldung.richtig { color: #166534; font-weight: 700; }
+.training-rueckmeldung.falsch { color: #9a3412; font-weight: 700; }
+.training-optionen { display: flex; width: 100%; gap: 10px; }
+.training-option { flex: 1 1 0; min-width: 0; min-height: 76px; border: 2px solid #6366f1; border-radius: 18px; background: white; color: #4338ca; font: inherit; font-size: 32px; font-weight: 800; cursor: pointer; }
+.training-option.klein { font-size: 20px; }
+.training-weiter { width: 100%; min-height: 56px; font-size: 17px; }
+.training-lohn { display: flex; align-items: center; gap: 14px; padding: 12px 20px; border: 2px solid #f59e0b; border-radius: 20px; background: #fffbeb; color: #78350f; text-align: left; }
+.training-lohn img { width: 60px; height: 60px; object-fit: contain; }
+.training-lohn div { display: flex; flex-direction: column; gap: 2px; }
+.training-lohn strong { font-size: 21px; }
+.training-fehler ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; }
+.training-fehler li { padding: 8px 14px; border-radius: 12px; background: #eef2ff; font-size: 19px; font-weight: 700; }
+.training-ende-knoepfe { display: flex; width: 100%; gap: 10px; }
+.training-ende-knoepfe .btn { flex: 1 1 0; min-height: 52px; }
+.training-knopf:focus-visible, .training-option:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+#training-felder .setting-row { padding-bottom: 14px; }
+.settings-schalter:disabled { opacity: .45; cursor: not-allowed; }
 .celebration-sparkles { margin-top: 12px; font-size: 28px; letter-spacing: 8px; }
  @keyframes confetti-fall { 0% { transform: translateY(0) rotate(0); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
  @keyframes balloon-float { from { transform: translateY(4px) rotate(-5deg); } to { transform: translateY(-9px) rotate(5deg); } }
@@ -717,7 +750,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
  .avatar-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 8px; }
  .avatar-choice { width: 100%; aspect-ratio: 1; min-height: 68px; border: 3px solid #e2e8f0; border-radius: 18px; background: white; font-size: clamp(36px, 10vw, 46px); line-height: 1; cursor: pointer; touch-action: manipulation; }
  .avatar-choice[aria-checked="true"] { border-color: #6366f1; background: #eef2ff; }
- #komplett-card[hidden] { display: none; }
+ #komplett-card[hidden], #training-settings[hidden] { display: none; }
  .file-button { display: inline-flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
  .file-button input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
  #import-modal .modal-actions { flex-wrap: wrap; }
@@ -922,6 +955,9 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
      <button class="btn-filter" onclick="toggleBoxFilter('intensiv', event)">🎯 Intensiv</button>
     </div>
    </div>
+
+   <section class="training-start" id="training-start" aria-label="Gezielt üben" hidden></section>
+   <section class="card training-panel" id="training-panel" aria-label="Gezielt üben: Aufwärmen und Ergebnis" hidden></section>
 
    <section class="card learning-card animate-card" id="learning-card">
     <svg class="saison-figur saison-figur-links" viewBox="-26 -74 96 78" aria-hidden="true" focusable="false"><use href="#sx-baum" transform="translate(0 -4) scale(1.05)"/><use href="#sx-mann" transform="translate(44 0) scale(0.9)"/></svg><svg class="saison-figur saison-figur-rechts" viewBox="-30 -74 96 78" aria-hidden="true" focusable="false"><use href="#sx-kapitaen" transform="translate(0 0) scale(1)"/><use href="#sx-gaben" transform="translate(42 0) scale(1)"/></svg>
@@ -1210,6 +1246,10 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
       </select>
      </div>
     </div>
+   </article>
+   <article class="data-card settings-card" id="training-settings">
+    <div><div class="data-card-icon">🎯</div><h3>Gezielt üben</h3><p>Schalten Sie ein, was Ihrem Kind gerade schwerfällt. Unter „Entdecken“ erscheint dann ein Knopf dafür. Die Boxen ändern sich dabei nicht.</p><p id="training-status" role="status"></p></div>
+    <div class="settings-controls" id="training-felder"></div>
    </article>
    <div class="data-grid">
     <article class="data-card">
@@ -1554,7 +1594,7 @@ const StorageModule = (() => {
   // Profile
   // lw_profile:          { aktiv, profile: [{ id, name, avatar }] }
   // lw_profil_<id>:      { lernstand: { <Wort-id>: userdaten }, speicherReihenfolge: [Wort-ids],
-  //                        einstellungen: { tagesziel, ton, rueckfall }, tagesfortschritt, protokoll: { Datum: { beantwortet, falsch } } }
+  //                        einstellungen: { tagesziel, ton, rueckfall, training: [Problemfelder] }, tagesfortschritt, protokoll: { Datum: { beantwortet, falsch } } }
   // ---------------------------------------------------------------------------
   const DEFAULT_USERDATEN = { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false };
   let registry = null;
@@ -1575,7 +1615,7 @@ const StorageModule = (() => {
       hoechststand: null,     // höchster je erreichter Gesamtwert, sinkt nie
       rang: null,             // erreichter Rang (Index in RangModule.RAENGE), F-34: Sterne und Gegenstände; fehlt er, gilt der Rang des Höchststands
       bonus: [],             // frühere Streak-Boni in Erfahrungspunkten (bis 06.12.2026), bleiben erhalten: [{ art: 'streak', datum, tage, taler }]
-      dublonen: [],           // Geldbeutel, jede Buchung einzeln: [{ art: 'tagesziel' | 'intensiv' | 'streak' | 'rang' | 'seekarte', datum, betrag, tage?, rang?, insel? }]
+      dublonen: [],           // Geldbeutel, jede Buchung einzeln: [{ art: 'tagesziel' | 'intensiv' | 'training' | 'streak' | 'rang' | 'seekarte', datum, betrag, tage?, rang?, insel? }]
       pirat: { pause: null }, // Pirat: Tag der letzten Ablehnung
       gegenstaende: [],       // Gegenstände (F-32): [{ name, quelle, datum, box, letztePruefung, fehlerZaehler }], siehe GegenstandModule
       uebergang: null         // Datum, an dem der Übergang (F-34) die Grundstoffe bis zum Rang verteilt hat; danach nie wieder
@@ -3486,6 +3526,150 @@ const GegenstandModule = (() => {
 })();
 
 // ============================================================================
+// MODUL 4c1: PROBLEMFELDER (F-59)
+// Gezieltes Training für eine Schwierigkeit, z. B. „s / ss / ß“. Jedes Feld findet zu einem Wort die Stelle,
+// um die es geht: { start, laenge, loesung, optionen, hinweis } – oder null, wenn das Wort nicht passt.
+// Es wird nie eine falsche Schreibweise gezeigt, nur das Wort mit Lücke.
+// ============================================================================
+const ProblemfeldModule = (() => {
+  const MAX_AKTIV = 2;
+  const MIN_WOERTER = 6;
+  const RUNDE = 10;
+  const AUFWAERMEN = 3;
+
+  const stelle = (m, optionen, hinweis, loesung = m[0]) => ({ start: m.index, laenge: m[0].length, loesung, optionen, hinweis });
+  // ie am Ende von Familie, Linie, Kastanie … klingt nicht wie langes i; „vielleicht“ und „vierzig“ klingen kurz
+  const IE_AUSNAHME = /(mil|lin|tan|fer|ser|pin|fol|akt|präm|stud|best|mater)ie(?!r)|vielleicht|vierz|viertel/;
+  const langesIe = w => IE_AUSNAHME.test(w) ? null : /(?<![eaäu])ie/.exec(w);
+  // Langer Vokal in offener Silbe vor l, m, n, r (Schule, Name, hören): hier steht kein h
+  const offenerVokal = (w, vokale) => new RegExp(`(?<![aeiouäöü])[${vokale}](?=[lmnr](?:e|en|er|el)$)`).exec(w);
+  const dehnungsH = w => /(?<=[aeiouäöü])(?<!ei|au|eu|äu)h(?=[lmnr]|$)/.exec(w);
+
+  const FELDER = [
+    { key: 'ie', name: 'i / ie', kurz: 'i · ie', beispiele: 'Kind, Biene',
+      finde(w) {
+        const lang = langesIe(w);
+        if (lang) return stelle(lang, ['i', 'ie'], 'Das i klingt lang: <b>ie</b>');
+        if (/ie/.test(w)) return null;
+        const kurz = /(?<![aeou])i(?=ck|tz|ng|nk|sch|ch|ss|st|([bdfgklmnprt])\1|[lmnrf][bdfgkpstvz])/.exec(w);
+        if (!kurz || /^(lich|isch)/.test(w.slice(kurz.index - 1)) || (kurz.index > 2 && /^i(ch|sch)$/.test(w.slice(kurz.index)))) return null;
+        return stelle(kurz, ['i', 'ie'], 'Das i klingt kurz: <b>i</b>');
+      } },
+    { key: 'eiie', name: 'ei / ie', kurz: 'ei · ie', beispiele: 'Bein, Biene',
+      finde(w) {
+        const ei = /ei/.exec(w), ie = langesIe(w);
+        if (Boolean(ei) === Boolean(ie) || (ei && IE_AUSNAHME.test(w))) return null;
+        return ei ? stelle(ei, ['ei', 'ie'], '<b>ei</b> wie in Ei') : stelle(ie, ['ei', 'ie'], '<b>ie</b> wie in Biene');
+      } },
+    { key: 's', name: 's / ss / ß', kurz: 's · ss · ß', beispiele: 'Gras, Fluss, Fuß',
+      finde(w, sd) {
+        const o = ['s', 'ss', 'ß'];
+        const scharf = /ß|(?<=[aeiouäöü])ss/.exec(w);
+        if (scharf) return scharf[0] === 'ß'
+          ? stelle(scharf, o, `${/(ei|au|eu|äu)$/.test(w.slice(0, scharf.index)) ? `Nach ${w.slice(scharf.index - 2, scharf.index)} klingt das s scharf` : 'Langer Vokal und scharfes s'}: <b>ß</b>`)
+          : stelle(scharf, o, 'Kurzer Vokal davor: <b>ss</b>');
+        const weich = /(?<=[aeiouäöü])s(?=[aeiouäöü])/.exec(w);
+        if (weich) return stelle(weich, o, 'Das s klingt weich: <b>s</b>');
+        // Am Wortende nur, wenn die Mehrzahl das weiche s hörbar macht (Gras → Gräser)
+        const ende = /(?<=[aeiouäöü])s$/.exec(w);
+        const plural = String(sd.plural || '').replace(/^die\s+/i, '');
+        return ende && /[aeiouäöü]se(r|n)?$/.test(plural) ? stelle(ende, o, `Verlängern: ${escapeText(plural)}. Das s klingt weich: <b>s</b>`) : null;
+      } },
+    { key: 'h', name: 'Dehnungs-h', kurz: 'mit h · ohne h', beispiele: 'Zahl, Bohne, Schule',
+      finde(w) {
+        const h = dehnungsH(w);
+        if (h) return stelle(h, ['h', ''], 'Merkwort: mit <b>h</b>');
+        if (w.includes('h') && /[aeiouäöü]h/.test(w)) return null;
+        const ohne = offenerVokal(w, 'aouäöü');
+        return ohne ? { start: ohne.index + 1, laenge: 0, loesung: '', optionen: ['h', ''], hinweis: 'Merkwort: <b>ohne h</b>' } : null;
+      } },
+    { key: 'doppel', name: 'Doppelvokal', kurz: 'aa · ee · oo', beispiele: 'Saal, Schnee, Boot',
+      finde(w) {
+        if (/^(be|ge|über)e/.test(w) && !/^(beere|beet)/.test(w)) return null;
+        const doppelt = /aa|ee|oo/.exec(w);
+        const optionen = v => [v, v + v, v + 'h'];
+        if (doppelt) return stelle(doppelt, optionen(doppelt[0][0]), `Merkwort: mit <b>${doppelt[0]}</b>`);
+        const mitH = /(?<![aeiouäöü])[aeo]h(?=[lmnr])/.exec(w);
+        if (mitH) return stelle(mitH, optionen(mitH[0][0]), `Merkwort: mit <b>${mitH[0]}</b>`);
+        const einfach = offenerVokal(w, 'ao');
+        return einfach ? stelle(einfach, optionen(einfach[0]), `Hier reicht ein <b>${einfach[0]}</b>`) : null;
+      } },
+    { key: 'v', name: 'v / f / w', kurz: 'v · f · w', beispiele: 'Vogel, Fisch, Wasser',
+      finde(w) {
+        const o = ['v', 'f', 'w'];
+        const v = /v/.exec(w);
+        if (v) return stelle(v, o, /^v[eo]r/.test(w) ? `Baustein <b>${w.slice(0, 3)}-</b>: immer mit v` : 'Merkwort: mit <b>v</b>');
+        const anfang = /^[fw]/.exec(w);
+        return anfang ? stelle(anfang, o, anfang[0] === 'f' ? 'Du hörst f: <b>f</b>' : 'Du hörst w: <b>w</b>') : null;
+      } },
+    // Verwechselt werden nur die kleinen Buchstaben, darum nie am Anfang eines Nomens und nie am Wortende (Hund)
+    { key: 'bd', name: 'b / d', kurz: 'b · d', beispiele: 'Gabel, Nadel',
+      finde(w, sd, original) {
+        const treffer = [...w.matchAll(/(?<![bd])[bd](?=[aeiouäöülr])/g)];
+        if (treffer.length !== 1 || (w.match(/[bd]/g) || []).length !== 1) return null;
+        const m = treffer[0];
+        return original[m.index] === m[0] ? stelle(m, ['b', 'd'], m[0] === 'b' ? '<b>b</b>: erst der Strich, dann der Bauch' : '<b>d</b>: erst der Bauch, dann der Strich') : null;
+      } }
+  ];
+
+  function escapeText(text) {
+    return String(text).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  }
+  const feld = key => FELDER.find(f => f.key === key) || null;
+  const ohneArtikel = wort => String(wort || '').trim().replace(/^(der|die|das)\s+/i, '');
+
+  // Stelle im Wort (Positionen ohne Artikel); optionen in der Schreibweise des Worts (V am Nomenanfang groß)
+  function aufgabe(key, sd) {
+    const wort = ohneArtikel(sd?.wort);
+    if (!feld(key) || !/^[A-Za-zÄÖÜäöüß]+$/.test(wort)) return null;
+    const a = feld(key).finde(wort.toLowerCase(), sd, wort);
+    if (!a) return null;
+    const original = wort.slice(a.start, a.start + a.laenge);
+    const gross = original !== original.toLowerCase();
+    const schreibe = o => gross && o ? o[0].toUpperCase() + o.slice(1) : o;
+    return { ...a, wort, loesung: schreibe(a.loesung), optionen: a.optionen.map(schreibe) };
+  }
+
+  // Wörter eines Felds ohne Gegenstände (die gehören zur Spielwelt)
+  const passende = (key, words) => words.filter(w => !GegenstandModule.istGegenstand(w.stammdaten?.wort) && aufgabe(key, w.stammdaten));
+
+  // Stellt n Wörter zusammen: abwechselnd aus jeder Schreibweise (z. B. s, ss, ß), damit das Kind wirklich entscheiden muss.
+  // Vorrang haben Wörter mit Fehler aus der letzten Runde, dann bekannte und leichte; heute schon belohnte kommen zuletzt.
+  function waehle(key, words, n, { fehler = new Set(), belohnt = new Set(), ohne = new Set() } = {}) {
+    const rang = w => {
+      const id = String(w.id);
+      return (fehler.has(id) ? -100 : 0) + (belohnt.has(id) ? 50 : 0) + ((w.userdaten?.box ?? 0) === 0 ? 3 : 0)
+        + 2 * SchwierigkeitModule.wert(w.stammdaten) + Math.random() * 4;
+    };
+    const gruppen = new Map();
+    passende(key, words).filter(w => !ohne.has(String(w.id))).map(w => [rang(w), w]).sort((a, b) => a[0] - b[0]).forEach(([, w]) => {
+      const g = aufgabe(key, w.stammdaten).loesung.toLowerCase().replace(/^(aa|ee|oo)$/, 'doppelt').replace(/^[aeo]h$/, 'mit h').replace(/^[ao]$/, 'einfach');
+      if (!gruppen.has(g)) gruppen.set(g, []);
+      gruppen.get(g).push(w);
+    });
+    const auswahl = [];
+    while (auswahl.length < n && [...gruppen.values()].some(g => g.length)) {
+      for (const g of gruppen.values()) if (g.length && auswahl.length < n) auswahl.push(g.shift());
+    }
+    // Mischen, damit die Reihenfolge nichts verrät
+    for (let i = auswahl.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [auswahl[i], auswahl[j]] = [auswahl[j], auswahl[i]];
+    }
+    return auswahl;
+  }
+
+  const TESTFAELLE = [['ie', 'Biene', 'ie'], ['ie', 'Kind', 'i'], ['ie', 'die Familie', null], ['ie', 'Tiger', null], ['eiie', 'schneien', 'ei'],
+    ['eiie', 'Schwierigkeit', null], ['s', 'Fluss', 'ss'], ['s', 'Straße', 'ß'], ['s', 'Nase', 's'], ['s', 'bis', null], ['h', 'Zahl', 'h'],
+    ['h', 'Weihnachten', null], ['h', 'Schule', ''], ['doppel', 'Saal', 'aa'], ['doppel', 'beeilen', null], ['v', 'der Vogel', 'V'],
+    ['v', 'Wasser', 'W'], ['bd', 'Gabel', 'b'], ['bd', 'Dach', null], ['bd', 'Hund', null]];
+  const falsch = TESTFAELLE.filter(([k, wort, erwartet]) => (aufgabe(k, { wort })?.loesung ?? null) !== erwartet);
+  if (falsch.length) console.warn('Problemfelder: Testfälle falsch:', falsch.map(t => t.slice(0, 2).join(' ')).join(', '));
+
+  return { FELDER, MAX_AKTIV, MIN_WOERTER, RUNDE, AUFWAERMEN, feld, aufgabe, passende, waehle };
+})();
+
+// ============================================================================
 // MODUL 4b: WORT-IDS
 // Neue Wörter bekommen "w-" + die ersten 12 Zeichen von SHA-256 über das Wort ohne Artikel
 // (getrimmt, exakte Groß-/Kleinschreibung). Die id wird nur einmal beim Anlegen berechnet.
@@ -4012,7 +4196,7 @@ const DailyLearningModule = (() => {
 
   // isCorrect: Antwort richtig oder falsch (für die Übersicht auf dem Geschafft-Bildschirm)
   // Ergebnis: completedNow = Tagesziel gerade erreicht; zwischenbilanz = 10 Karten seit der letzten Erfolgsmeldung
-  // zaehlt = false (Gegenstands-Wörter F-52, Intensiv-Training F-42): nicht fürs Tagesziel, aber im Protokoll (Streak, Eltern-Übersicht)
+  // zaehlt = false (Gegenstands-Wörter F-52, Intensiv-Training F-42, Gezielt üben F-59): nicht fürs Tagesziel, aber im Protokoll (Streak, Eltern-Übersicht)
   function recordCard(isCorrect, hadError = !isCorrect, zaehlt = true) {
     ensureToday();
     if (zaehlt) {
@@ -4553,6 +4737,7 @@ const UIController = (() => {
     lastIntensiveWordId: null,
     intensivKarten: 0,    // beantwortete Karten seit Beginn des Intensiv-Trainings (alle 10 kommt eine Meldung)
     intensivDublonen: 0,  // dabei verdiente Dublonen (F-42)
+    training: null,       // laufende Runde „Gezielt üben“ (F-59), wenn selectedBoxFilter === 'training'
     checkInProgress: false, // true, solange eine digitale Eingabe geprüft wird
     retryAfterWrong: false, // true, wenn Kind nach falscher Antwort das Wort wiederholt
     zweiterVersuch: null, // nach falscher Antwort: startet beim Tippen auf „Weiter“ den 2. Versuch
@@ -4707,7 +4892,8 @@ const UIController = (() => {
     state.lastIntensiveWordId = null;
     state.neuEntdeckt = [];
     // Expeditionsmodus gehört zum Profil: bei jedem Profilwechsel und Import beenden
-    if (['expedition', 'saison'].includes(state.selectedBoxFilter)) {
+    state.training = null;
+    if (['expedition', 'saison', 'training'].includes(state.selectedBoxFilter)) {
       state.selectedBoxFilter = 'all';
       document.querySelectorAll('.btn-filter').forEach((btn, i) => btn.classList.toggle('active', i === 0));
     }
@@ -5201,7 +5387,7 @@ const UIController = (() => {
     if (tab === 'storage') renderStorageWordList();
     if (tab === 'treasure') renderTreasureList();
     if (tab === 'hafen') renderHafen();
-    if (tab === 'data') { updateDailyGoalUI(); renderRueckfall(); }
+    if (tab === 'data') { updateDailyGoalUI(); renderRueckfall(); renderTrainingSettings(); }
     zeigePiratRolle(tab);
     zeigePapagei(tab);
     if (tab === 'learn') {
@@ -5387,6 +5573,7 @@ const UIController = (() => {
       state.intensivDublonen = 0;
     }
     state.selectedBoxFilter = box;
+    state.training = null;
     state.expeditionInsel = null;
     document.querySelectorAll('.btn-filter').forEach(btn => btn.classList.remove('active'));
     if (evt && evt.target) evt.target.classList.add('active');
@@ -5424,6 +5611,7 @@ const UIController = (() => {
   }
 
   function pickNextWordIndex() {
+    if (imTraining()) return trainingWortIndex();
     if (state.selectedBoxFilter === 'expedition') {
       // Nur fällige, noch nicht geschaffte Expeditionswörter; Wörterspeicher-Wörter gelten als fällig (F-06)
       const exp = ladeExpeditionen().laufend[state.expeditionInsel];
@@ -5634,6 +5822,194 @@ const UIController = (() => {
   }
 
   // gleichesWort: aktuelles Wort behalten (z. B. beim Wechsel Papier/Digital)
+  // ---------------------------------------------------------------------------
+  // Gezielt üben (F-59): Eltern schalten Problemfelder frei, das Kind startet die Runde.
+  // Ablauf: 3 Lücken zum Aufwärmen → bis zu 10 ganze Wörter → Abschluss. Boxen ändern sich nie (wie Intensiv).
+  // ---------------------------------------------------------------------------
+  const imTraining = () => state.selectedBoxFilter === 'training' && Boolean(state.training);
+  // Gespeicherte Auswahl (je Profil); unbekannte Werte aus fremden Sicherungen fallen weg
+  function trainingsfelder() {
+    const liste = serverMode ? [] : StorageModule.getProfilDaten('einstellungen')?.training;
+    return Array.isArray(liste) ? ProblemfeldModule.FELDER.filter(f => liste.includes(f.key)).slice(0, ProblemfeldModule.MAX_AKTIV) : [];
+  }
+  const feldHatWoerter = key => ProblemfeldModule.passende(key, state.words).length >= ProblemfeldModule.MIN_WOERTER;
+
+  function renderTrainingSettings(meldung = '') {
+    document.getElementById('training-settings').hidden = serverMode;
+    if (serverMode) return;
+    const aktiv = trainingsfelder().map(f => f.key);
+    document.getElementById('training-felder').innerHTML = ProblemfeldModule.FELDER.map(f => {
+      const an = aktiv.includes(f.key);
+      const zuWenig = !feldHatWoerter(f.key);
+      return `<div class="setting-row">
+        <div class="setting-copy"><span class="setting-label" id="training-label-${f.key}">${f.name}</span>
+        <span class="setting-description">${zuWenig ? 'Zu wenige passende Wörter in der Wortliste.' : f.beispiele}</span></div>
+        <button class="audio-toggle settings-sound-toggle settings-schalter" id="training-schalter-${f.key}" type="button" role="switch" aria-checked="${an}" aria-labelledby="training-label-${f.key}" ${zuWenig && !an ? 'disabled' : ''} onclick="UIController.toggleTrainingsfeld('${f.key}')"><span class="sound-switch-indicator" aria-hidden="true"></span></button>
+      </div>`;
+    }).join('');
+    document.getElementById('training-status').textContent = meldung || `${aktiv.length} von höchstens ${ProblemfeldModule.MAX_AKTIV} aktiv`;
+  }
+
+  function toggleTrainingsfeld(key) {
+    if (!ProblemfeldModule.feld(key)) return;
+    const aktiv = trainingsfelder().map(f => f.key);
+    const an = aktiv.includes(key);
+    let meldung = '';
+    if (!an && aktiv.length >= ProblemfeldModule.MAX_AKTIV) {
+      meldung = `Schon ${ProblemfeldModule.MAX_AKTIV} Felder aktiv. Bitte zuerst eines ausschalten.`;
+    } else {
+      if (!StorageModule.setEinstellung('training', an ? aktiv.filter(k => k !== key) : [...aktiv, key])) alert('Die Einstellung konnte nicht gespeichert werden.');
+      if (an && state.training?.feld === key) trainingBeenden();
+    }
+    renderTrainingSettings(meldung);
+    renderTrainingStart();
+    document.getElementById(`training-schalter-${key}`).focus();
+  }
+
+  // Kasten über der Lernkarte: Startknöpfe oder, während einer Runde, das Feld mit „Beenden“
+  function renderTrainingStart() {
+    const kasten = document.getElementById('training-start');
+    const laeuft = imTraining();
+    document.getElementById('filter-bar').hidden = laeuft; // Platz auf dem Handy; zurück geht es über „Beenden“
+    const felder = laeuft ? [] : trainingsfelder().filter(f => feldHatWoerter(f.key));
+    kasten.hidden = !laeuft && (!felder.length || !['all', 'intensiv'].includes(state.selectedBoxFilter));
+    if (kasten.hidden) { kasten.innerHTML = ''; return; }
+    kasten.innerHTML = laeuft
+      ? `<strong>🎯 ${ProblemfeldModule.feld(state.training.feld).name}</strong><button class="btn-filter" type="button" onclick="UIController.trainingBeenden()">Beenden</button>`
+      : `<div class="training-kopf"><strong>🎯 Gezielt üben</strong><small>1 Dublone pro richtigem Wort</small></div>
+         <div class="training-knoepfe">${felder.map(f => `<button type="button" class="training-knopf" aria-label="${f.name} üben" onclick="UIController.trainingStarten('${f.key}')">${f.kurz}</button>`).join('')}</div>`;
+  }
+
+  // Wörter, die heute im Training schon eine Dublone gebracht haben
+  function trainingBelohnt() {
+    const heute = DailyLearningModule.getLocalDate();
+    const buchung = dublonenListe().find(b => b.art === 'training' && b.datum === heute);
+    return new Set(Array.isArray(buchung?.woerter) ? buchung.woerter.map(String) : []);
+  }
+
+  function trainingStarten(key) {
+    if (!trainingsfelder().some(f => f.key === key)) return;
+    const fehler = state.training?.feld === key ? new Set(state.training.fehler) : new Set();
+    const woerter = ProblemfeldModule.waehle(key, state.words, ProblemfeldModule.RUNDE, { fehler, belohnt: trainingBelohnt() }).map(w => String(w.id));
+    if (!woerter.length) return;
+    // Zum Aufwärmen möglichst andere Wörter als in der Runde, sonst stünde die Lösung schon da
+    const warm = ProblemfeldModule.waehle(key, state.words, ProblemfeldModule.AUFWAERMEN, { ohne: new Set(woerter) }).map(w => String(w.id));
+    state.training = { feld: key, warm, warmPos: 0, gewaehlt: null, woerter, pos: 0, richtig: 0, dublonen: 0, fehler: [] };
+    state.selectedBoxFilter = 'training';
+    state.expeditionInsel = null;
+    document.querySelectorAll('.filter-bar .btn-filter').forEach(btn => btn.classList.remove('active'));
+    nextWord();
+  }
+
+  function trainingBeenden() {
+    state.training = null;
+    state.selectedBoxFilter = 'all';
+    document.querySelectorAll('.filter-bar .btn-filter').forEach((btn, i) => btn.classList.toggle('active', i === 0));
+    const sichtbar = document.getElementById('learn-tab').style.display !== 'none';
+    nextWord(sichtbar);
+  }
+
+  const wortMitId = id => state.words.find(w => String(w.id) === id);
+  // Nächstes Wort der Runde; inzwischen gelöschte oder geänderte Wörter werden übersprungen
+  function trainingWortIndex() {
+    const t = state.training;
+    while (t.pos < t.woerter.length) {
+      const wort = wortMitId(t.woerter[t.pos]);
+      if (wort && ProblemfeldModule.aufgabe(t.feld, wort.stammdaten)) return state.words.indexOf(wort);
+      t.woerter.splice(t.pos, 1);
+    }
+    return -1;
+  }
+
+  // Zeigt Aufwärmen oder Abschluss statt der Lernkarte. true = die Lernkarte bleibt diesmal zu
+  function trainingAnsicht(vorlesen) {
+    const panel = document.getElementById('training-panel');
+    const karte = document.getElementById('learning-card');
+    const t = imTraining() ? state.training : null;
+    if (t) while (t.warmPos < t.warm.length && !ProblemfeldModule.aufgabe(t.feld, wortMitId(t.warm[t.warmPos])?.stammdaten)) t.warm.splice(t.warmPos, 1);
+    const zeige = Boolean(t) && (t.warmPos < t.warm.length || trainingWortIndex() === -1);
+    renderTrainingStart();
+    panel.hidden = !zeige;
+    karte.hidden = zeige;
+    if (!zeige) { panel.innerHTML = ''; return false; }
+    state.currentWordIndex = -1;
+    if (t.warmPos < t.warm.length) {
+      renderAufwaermen();
+      if (vorlesen) speakTimeout = setTimeout(aufwaermenVorlesen, 300);
+    } else renderTrainingEnde();
+    return true;
+  }
+
+  const markiereStelle = (a, klasse) => `${escapeHtml(a.wort.slice(0, a.start))}<span class="${klasse}">${escapeHtml(a.wort.slice(a.start, a.start + a.laenge))}</span>${escapeHtml(a.wort.slice(a.start + a.laenge))}`;
+
+  function renderAufwaermen() {
+    const t = state.training;
+    const wort = wortMitId(t.warm[t.warmPos]);
+    const a = ProblemfeldModule.aufgabe(t.feld, wort.stammdaten);
+    const fertig = t.gewaehlt !== null;
+    const richtig = fertig && a.optionen[t.gewaehlt] === a.loesung;
+    const text = o => o || 'kein h';
+    document.getElementById('training-panel').innerHTML = `
+      <p class="training-schritt">Aufwärmen ${t.warmPos + 1} von ${t.warm.length} · noch ohne Dublonen</p>
+      <div class="training-bild">${wortBildHtml(wort)}</div>
+      <p class="training-wort" ${fertig ? '' : 'aria-label="Wort mit Lücke"'}>${fertig ? markiereStelle(a, 'training-stelle')
+        : `${escapeHtml(a.wort.slice(0, a.start))}<span class="training-luecke" aria-hidden="true"></span>${escapeHtml(a.wort.slice(a.start + a.laenge))}`}</p>
+      <button class="btn btn-secondary" type="button" onclick="UIController.aufwaermenVorlesen()">🔊 Wort anhören</button>
+      <p class="training-rueckmeldung ${fertig ? (richtig ? 'richtig' : 'falsch') : ''}" role="status">${fertig ? `${richtig ? 'Richtig!' : 'Schau mal:'} ${a.hinweis}` : 'Was gehört in die Lücke?'}</p>
+      ${fertig ? '<button class="btn btn-success training-weiter" type="button" onclick="UIController.aufwaermenWeiter()">Weiter</button>'
+        : `<div class="training-optionen">${a.optionen.map((o, i) => `<button type="button" class="training-option${o ? '' : ' klein'}" onclick="UIController.aufwaermenWaehlen(${i})">${text(o)}</button>`).join('')}</div>`}`;
+  }
+  function aufwaermenVorlesen() {
+    const t = state.training;
+    const wort = imTraining() && wortMitId(t.warm[t.warmPos]);
+    if (wort) speakWord(wort.stammdaten.wort);
+  }
+  function aufwaermenWaehlen(index) {
+    const t = state.training;
+    if (!imTraining() || t.gewaehlt !== null || t.warmPos >= t.warm.length) return;
+    t.gewaehlt = index;
+    const a = ProblemfeldModule.aufgabe(t.feld, wortMitId(t.warm[t.warmPos]).stammdaten);
+    a.optionen[index] === a.loesung ? AudioModule.playSuccess() : AudioModule.playError();
+    renderAufwaermen();
+    document.querySelector('#training-panel .training-weiter').focus();
+  }
+  function aufwaermenWeiter() {
+    if (!imTraining()) return;
+    state.training.gewaehlt = null;
+    state.training.warmPos++;
+    nextWord();
+  }
+
+  function renderTrainingEnde() {
+    const t = state.training;
+    const gesamt = t.woerter.length;
+    const fehler = t.fehler.map(wortMitId).filter(Boolean).map(w => ProblemfeldModule.aufgabe(t.feld, w.stammdaten)).filter(Boolean);
+    document.getElementById('training-panel').innerHTML = `
+      <div class="training-bild"><img src="./images/momo-richtig.webp" alt=""></div>
+      <h2>Runde geschafft!</h2>
+      <p>${t.richtig} von ${gesamt} ${gesamt === 1 ? 'Wort' : 'Wörtern'} richtig</p>
+      <div class="training-lohn"><img src="./images/beutel-maeusekoenig.webp" alt=""><div><strong>+${t.dublonen} ${t.dublonen === 1 ? 'Dublone' : 'Dublonen'}</strong>
+        <span>Im Beutel: ${dublonenStand().toLocaleString('de-DE')}</span></div></div>
+      ${t.dublonen < t.richtig ? '<p class="training-schritt">Jedes Wort bringt einmal am Tag eine Dublone.</p>' : ''}
+      ${fehler.length ? `<div class="training-fehler"><strong>${fehler.length === 1 ? 'Dieses Wort üben' : 'Diese Wörter üben'} wir noch mal:</strong><ul>${fehler.map(a => `<li>${markiereStelle(a, 'training-stelle')}</li>`).join('')}</ul></div>` : ''}
+      <div class="training-ende-knoepfe"><button class="btn btn-secondary" type="button" onclick="UIController.trainingStarten('${t.feld}')">Noch eine Runde</button>
+      <button class="btn btn-success" type="button" onclick="UIController.trainingBeenden()">Fertig</button></div>`;
+  }
+
+  // Hinweis zur geübten Stelle für die Lösung auf der Lernkarte
+  function trainingHinweis(wort) {
+    return imTraining() ? ProblemfeldModule.aufgabe(state.training.feld, wort.stammdaten)?.hinweis || '' : '';
+  }
+
+  // Bewertet eine Karte der Runde (Aufruf aus answer)
+  function trainingAuswerten(wort, sauber) {
+    const t = state.training;
+    t.pos++;
+    if (!sauber) { t.fehler.push(String(wort.id)); return; }
+    t.richtig++;
+    if (dublonenTraining(wort.id)) t.dublonen++;
+  }
+
   function nextWord(autoSpeak = true, gleichesWort = false) {
     state.cardToken++;
     state.zweiterVersuch = null;
@@ -5645,6 +6021,8 @@ const UIController = (() => {
     speakTimeout = null;
     updateExampleSentence(null);
     document.getElementById('auftraege-holen-btn').hidden = true;
+
+    if (trainingAnsicht(autoSpeak)) return;
 
     const cardEl = document.getElementById('learning-card');
     const beforeBar = document.getElementById('actionBarBefore');
@@ -5787,7 +6165,8 @@ function revealWord() {
 
     // Im Papier-Modus Merkstellen im Zielwort markieren
     if (state.learningMode === 'paper') {
-      const { marks, texte } = FreschModule.getInherentMarks(targetWord, current.stammdaten);
+      const { marks, texte: merktexte } = FreschModule.getInherentMarks(targetWord, current.stammdaten);
+      const texte = [trainingHinweis(current), ...merktexte].filter(Boolean);
       renderMarkedWord(targetEl, targetWord, marks);
       
       const feedback = document.getElementById('digital-feedback');
@@ -5920,7 +6299,10 @@ function revealWord() {
       statusIcon.textContent = '✅';
       targetEl.className = 'word-display digital-result richtig';
       renderMarkedWord(targetEl, targetWord, FreschModule.getDoubleConsonantMarks(targetWord));
-      feedback.innerHTML = '<div class="digital-correct-message">Richtig!</div>';
+      const geuebt = state.words[state.currentWordIndex];
+      const lohn = imTraining() && !state.kartenFehler && !state.helpUsed && !trainingBelohnt().has(String(geuebt.id));
+      const hinweis = trainingHinweis(geuebt);
+      feedback.innerHTML = `<div class="digital-correct-message">Richtig!${lohn ? ' +1 Dublone' : ''}</div>${hinweis ? `<div>${hinweis}</div>` : ''}`;
       document.getElementById('digital-next-area').style.display = 'block';
       document.getElementById('digital-retry-area').style.display = 'none';
     } else {
@@ -6074,7 +6456,9 @@ function revealWord() {
       state.kartenFehler = false;
       // Gegenstands-Wörter zählen nicht fürs Tagesziel (F-52): Dublonen gibt es fürs Üben der übrigen Wörter
       // Intensiv-Karten auch nicht (F-42), sie zählen aber für den Streak
-      const inIntensiveFilter = state.selectedBoxFilter === 'intensiv';
+      // „Gezielt üben“ (F-59) verhält sich wie Intensiv: Box bleibt, kein Tagesziel, keine Expedition
+      const inTraining = imTraining();
+      const inIntensiveFilter = state.selectedBoxFilter === 'intensiv' || inTraining;
       const fuersTagesziel = !inIntensiveFilter && (serverMode || !GegenstandModule.istGegenstand(state.words[state.currentWordIndex]?.stammdaten?.wort));
       const dailyProgress = DailyLearningModule.recordCard(isCorrect, hadError, fuersTagesziel);
       const streakBonus = dublonenStreak();
@@ -6090,7 +6474,8 @@ function revealWord() {
       const answeredWord = state.words[state.currentWordIndex];
       // Schon beantwortet = nicht mehr „neu entdeckt“ (die nächste Erfolgsmeldung zeigt es nicht mehr)
       state.neuEntdeckt = state.neuEntdeckt.filter(w => String(w.id) !== String(answeredWord.id));
-      if (inIntensiveFilter) {
+      if (inTraining) trainingAuswerten(answeredWord, !hadError && !state.helpUsed);
+      else if (inIntensiveFilter) {
         state.intensiveRoundReviewedIds.add(answeredWord.id);
         state.lastIntensiveWordId = answeredWord.id;
         state.intensivKarten++;
@@ -6102,7 +6487,14 @@ function revealWord() {
       // Saison-Wörter, die eigentlich noch nicht dran sind, bleiben in ihrer Box (richtig wie falsch)
       const inSaison = state.selectedBoxFilter === 'saison';
       const boxBleibt = inIntensiveFilter || (inSaison && !LeitnerModule.isDue(answeredWord));
+      const { letztePruefung = null, letzteAntwort } = answeredWord.userdaten || {};
       LeitnerModule.evaluateAnswer(answeredWord, isCorrect, state.words, skipPromotion || boxBleibt, boxBleibt, hadError, rueckfallRegel());
+      // Gezielt üben: Prüfdatum behalten, sonst käme ein fälliges Wort im normalen Lernen erst Tage später dran
+      if (inTraining) {
+        answeredWord.userdaten.letztePruefung = letztePruefung;
+        if (letzteAntwort === undefined) delete answeredWord.userdaten.letzteAntwort;
+        else answeredWord.userdaten.letzteAntwort = letzteAntwort;
+      }
       // Expedition: Wörterspeicher-Wort richtig → direkt Box 2 (F-06)
       if ((inExpedition || inSaison) && ausSpeicher && !hadError && !state.helpUsed) answeredWord.userdaten.box = 2;
       if (inExpedition) state.lastExpeditionWordId = answeredWord.id;
@@ -6183,7 +6575,7 @@ function revealWord() {
       // Streak-Ereignis (neuer Rekord / Willkommen zurück) bei der ersten Karte des Tages
       const meldung = dailyProgress.completedNow ? 'tagesziel'
         : dailyProgress.streak ? 'streak'
-        : dailyProgress.zwischenbilanz || (inIntensiveFilter && state.intensivKarten % 10 === 0) ? 'zwischenbilanz' : null;
+        : dailyProgress.zwischenbilanz || (inIntensiveFilter && !inTraining && state.intensivKarten % 10 === 0) ? 'zwischenbilanz' : null;
       updateStreakUI();
       // Im Papier-Modus: nach einer falschen Antwort vor dem nächsten Wort zum Nochmal-Schreiben auffordern
       if (state.learningMode === 'paper' && !isCorrect && !meldung && !streakBonus) {
@@ -6192,6 +6584,7 @@ function revealWord() {
       } else {
         nextWord(!meldung && !streakBonus);
       }
+      if (inTraining && !meldung && !streakBonus && state.currentWordIndex === -1 && !state.awaitingRetryWrite) AudioModule.playDailyGoalSuccess();
       if (meldung) {
         AudioModule.playDailyGoalSuccess();
         showDailyGoalCelebration(meldung, dailyProgress.streak);
@@ -7366,7 +7759,7 @@ function revealWord() {
     'Jedes Wort, das du richtig schreibst, rückt eine Box weiter. Nach Box 5 kommt es als Schatz in die Schatztruhe.',
     'Ein Fehler ist nicht schlimm! Das Wort kommt dann einfach öfter dran, bis du es sicher kannst.',
     'Sterne ⭐ bekommst du für Wörter in deinen Boxen. Je weiter hinten ein Wort liegt, desto mehr Sterne ist es wert.',
-    `Dublonen gibt es fürs Dranbleiben: ${DUBLONEN_TAGESZIEL} für dein Tagesziel, ${DUBLONEN_INTENSIV} für jedes richtige Wort im Intensiv-Training, ${DUBLONEN_STREAK} für ${STREAK_BONUS_TAGE} Tage am Stück und ${DUBLONEN_RANG} für jeden neuen Rang.`,
+    `Dublonen gibt es fürs Dranbleiben: ${DUBLONEN_TAGESZIEL} für dein Tagesziel, ${DUBLONEN_INTENSIV} für jedes richtige Wort im Intensiv-Training und bei „Gezielt üben“, ${DUBLONEN_STREAK} für ${STREAK_BONUS_TAGE} Tage am Stück und ${DUBLONEN_RANG} für jeden neuen Rang.`,
     'Dein Rang geht nie verloren, auch wenn mal ein paar Sterne fehlen.',
     'In der Werkstatt in der Schatztruhe baust du neue Gegenstände. Die Zutaten bleiben dir dabei erhalten!',
     'Ein Gegenstand mit ❓ gehört dir erst, wenn du sein Wort einmal richtig geschrieben hast. So wie ich!',
@@ -7738,6 +8131,21 @@ function revealWord() {
     const wasserzeichen = document.getElementById('expedition-wasserzeichen');
     fortschritt.className = 'expedition-fortschritt'; // Münzfarbe der vorigen Runde entfernen
     const saison = state.selectedBoxFilter === 'saison' ? aktiveSaison() : null;
+    if (imTraining()) {
+      const t = state.training;
+      const prozent = t.pos / t.woerter.length * 100;
+      karte.classList.remove('expedition-modus');
+      wasserzeichen.hidden = true;
+      fortschritt.classList.add('muenze-gold');
+      fortschritt.style.setProperty('--fortschritt', prozent + '%');
+      document.getElementById('expedition-fortschritt-titel').textContent = `Wort ${t.pos + 1} von ${t.woerter.length}`;
+      document.getElementById('expedition-fortschritt-zahlen').textContent = `👛 +${t.dublonen}`;
+      document.getElementById('expedition-balken').setAttribute('aria-valuenow', String(Math.round(prozent)));
+      document.getElementById('expedition-balken').setAttribute('aria-label', `${t.pos} von ${t.woerter.length} Wörtern geübt`);
+      document.getElementById('expedition-fortschritt-weiter').hidden = true;
+      fortschritt.hidden = false;
+      return;
+    }
     if (saison) {
       const fertig = SaisonModule.geschafft(ladeSaison(), saison).length;
       const prozent = fertig / SaisonModule.ZIEL * 100;
@@ -7811,6 +8219,23 @@ function revealWord() {
       ? liste.map(b => istHeute(b) ? { ...b, betrag: b.betrag + DUBLONEN_INTENSIV } : b)
       : [...liste, { art: 'intensiv', datum: heute, betrag: DUBLONEN_INTENSIV }];
     if (StorageModule.setProfilDaten({ dublonen: neu })) return true;
+    alert('Die Dublonen konnten nicht gespeichert werden.');
+    return false;
+  }
+  // Gezielt üben (F-59): jedes Wort bringt höchstens eine Dublone am Tag, damit sich endloses Wiederholen nicht lohnt.
+  // Eine Buchung pro Tag; die Wort-Liste wird nur für heute gebraucht und bei älteren Buchungen entfernt.
+  function dublonenTraining(wortId) {
+    if (serverMode || trainingBelohnt().has(String(wortId))) return false;
+    const heute = DailyLearningModule.getLocalDate();
+    const istHeute = b => b.art === 'training' && b.datum === heute;
+    const liste = dublonenListe().map(b => {
+      if (b.art !== 'training' || istHeute(b)) return b;
+      const { woerter, ...rest } = b;
+      return rest;
+    });
+    const alt = liste.find(istHeute) || { art: 'training', datum: heute, betrag: 0, woerter: [] };
+    const neu = { ...alt, betrag: (Number(alt.betrag) || 0) + DUBLONEN_INTENSIV, woerter: [...trainingBelohnt(), String(wortId)] };
+    if (StorageModule.setProfilDaten({ dublonen: [...liste.filter(b => !istHeute(b)), neu] })) return true;
     alert('Die Dublonen konnten nicht gespeichert werden.');
     return false;
   }
@@ -7917,7 +8342,7 @@ function revealWord() {
   function renderGeldbeutel() {
     document.getElementById('geldbeutel-panel').hidden = serverMode;
     const dublonen = dublonenStand();
-    document.getElementById('dublonen-hinweis').textContent = `${DUBLONEN_TAGESZIEL} Dublonen gibt es, wenn du dein Tagesziel schaffst, ${DUBLONEN_INTENSIV} für jedes richtige Wort im Intensiv-Training, ${DUBLONEN_STREAK} für je ${STREAK_BONUS_TAGE} Tage am Stück und ${DUBLONEN_RANG} für jeden neuen Rang.`;
+    document.getElementById('dublonen-hinweis').textContent = `${DUBLONEN_TAGESZIEL} Dublonen gibt es, wenn du dein Tagesziel schaffst, ${DUBLONEN_INTENSIV} für jedes richtige Wort im Intensiv-Training und bei „Gezielt üben“, ${DUBLONEN_STREAK} für je ${STREAK_BONUS_TAGE} Tage am Stück und ${DUBLONEN_RANG} für jeden neuen Rang.`;
     document.getElementById('dublonen-total').textContent = dublonen.toLocaleString('de-DE');
     document.getElementById('dublonen-wort').textContent = dublonen === 1 ? 'Dublone' : 'Dublonen';
   }
@@ -8605,6 +9030,12 @@ function revealWord() {
     hafenTeil,
     gegenstandTaufen,
     setRueckfall,
+    toggleTrainingsfeld,
+    trainingStarten,
+    trainingBeenden,
+    aufwaermenVorlesen,
+    aufwaermenWaehlen,
+    aufwaermenWeiter,
     celebrationWeiter,
     beendenZumHafen,
     closeCelebration,
