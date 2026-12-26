@@ -97,6 +97,28 @@ Bei jeder neuen Karte liest die App **zuerst das Wort und danach den vollständi
 
 Steht auf der Karte *„Alles gelernt (keine fällig)“*, hat Ihr Kind für heute alle fälligen Wörter geschafft.
 
+### Gezielt üben
+
+Fällt Ihrem Kind etwas Bestimmtes schwer, z. B. *i* oder *ie*, können Sie genau das üben lassen. Schalten Sie in **⚙️ Settings** unter *Gezielt üben* bis zu zwei Felder ein (je Profil):
+
+| Feld | Beispiele |
+|---|---|
+| i / ie | Kind, Biene |
+| ei / ie | Bein, Biene |
+| s / ss / ß | Gras, Fluss, Fuß |
+| Dehnungs-h | Zahl, Bohne, Schule |
+| Doppelvokal | Saal, Schnee, Boot |
+| v / f / w | Vogel, Fisch, Wasser |
+| b / d (verwechselte Buchstaben) | Gabel, Nadel |
+
+Unter **Entdecken** erscheint dann ein Knopf für jedes Feld. Eine Runde läuft so ab:
+
+1. **Aufwärmen:** Bei drei Wörtern wählt Ihr Kind aus, was in die Lücke gehört. Dafür gibt es noch keine Dublonen.
+2. **Schreiben:** Bis zu zehn ganze Wörter, wie gewohnt auf Papier oder digital. Jedes Wort, das beim ersten Versuch und ohne Tipp richtig ist, bringt 1 Dublone, aber höchstens einmal am Tag.
+3. **Abschluss:** Ihr Kind sieht seine Dublonen und die Wörter, die es noch einmal üben sollte. In der nächsten Runde kommen sie wieder dran.
+
+Das normale Lernen bleibt davon unberührt: Die Wörter behalten ihre Box und ihren Termin. Die Karten zählen nicht fürs Tagesziel, aber für die Streak. Hat ein Feld zu wenige passende Wörter, lässt es sich nicht einschalten. Laden Sie dann die aktuelle Wörterliste per Web-Import.
+
 ### Das Tagesziel
 
 - Jede beantwortete Karte zählt – egal ob richtig oder falsch (Ausnahmen siehe unten).
@@ -233,6 +255,7 @@ Beispiel: 10 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 0 + 10 + 30
 |---|---|
 | Tagesziel erreicht (höchstens einmal am Tag) | 10 |
 | Intensiv-Training: je Wort, das beim ersten Versuch und ohne Tipp richtig ist | 1 |
+| Gezielt üben: je Wort, das beim ersten Versuch und ohne Tipp richtig ist (jedes Wort einmal am Tag) | 1 |
 | je 7 Tage am Stück geübt (Streak) | 20 |
 | Aufstieg in einen neuen Rang (einmalig je Rang) | 25 |
 
