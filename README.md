@@ -53,7 +53,6 @@ Alles für Eltern liegt im Menü **☰** (*Hafenmeister*): Wörterbuch, Reihenfo
 Auf jeder Karte sehen Sie:
 
 - **oben links** die Lernbox, in der das Wort gerade liegt (z. B. *Box 2* oder *Schatztruhe*),
-- **oben rechts** den Knopf **☆ Intensiv**, mit dem ein Wort zum Extra-Üben markiert wird (⭐ = markiert),
 - **in der Mitte** ein Bild (Emoji) zum Wort und – falls vorhanden – einen **Beispielsatz**, in dem das Lernwort durch `_____` ersetzt ist,
 - **unten** die Knöpfe **Vorlesen**, **Tipp** und **Lösung anzeigen** bzw. **Prüfen**.
 
@@ -86,20 +85,19 @@ Bei jeder neuen Karte liest die App **zuerst das Wort und danach den vollständi
 
 **Tipp** zeigt das Wort für eine Sekunde. Wurde der Tipp benutzt, rückt das Wort bei einer richtigen Antwort **nicht** in die nächste Box – es muss noch einmal ohne Hilfe gelingen.
 
-### Wortfilter
+### Welche Wörter kommen dran?
 
-Über die Knöpfe oberhalb der Karte wählen Sie, welche Wörter abgefragt werden:
-
-| Filter | Was wird abgefragt? |
-| --- | --- |
-| **Alle** | Alle Wörter aus Box 1 bis 5, die gerade „fällig“ sind (normales Lernen). |
-| **🎯 Intensiv** | Nur die als Intensiv markierten Wörter – unabhängig davon, ob sie fällig sind. Die Box ändert sich dabei nicht. Gedacht zur Vorbereitung auf einen Test, z. B. die Lernwörter der Woche vor dem Diktat. |
+Normalerweise fragt die App alle Wörter aus Box 1 bis 5 ab, die gerade „fällig“ sind. Während einer Expedition kommen nur deren Wörter dran, mit **↩ Alle Wörter** geht es zurück zum normalen Lernen. Was Ihr Kind zusätzlich üben soll, legen Sie auf dem [Übungsdeck](#-übungsdeck-fokus-lernen) fest.
 
 Steht auf der Karte *„Alles gelernt (keine fällig)“*, hat Ihr Kind für heute alle fälligen Wörter geschafft.
 
-### Gezielt üben
+### 🎯 Übungsdeck (Fokus-Lernen)
 
-Fällt Ihrem Kind etwas Bestimmtes schwer, z. B. *i* oder *ie*, können Sie genau das üben lassen. Schalten Sie in **⚙️ Settings** unter *Gezielt üben* bis zu zwei Felder ein (je Profil):
+Im Elternmenü legen Sie unter **🎯 Übungsdeck** fest, was Ihr Kind gerade extra übt (je Profil).
+
+**Einzelne Wörter:** Tippen Sie im Wörterbuch beim Wort auf 🎯, z. B. bei den Lernwörtern der Woche vor dem Diktat. Das Übungsdeck listet diese Wörter mit Box, letzter Antwort und Fehlerzahl auf, sortiert nach *Meiste Fehler zuerst* oder *Alphabetisch*. Mit **✕** nehmen Sie ein Wort wieder herunter. Die Fehlerzahl zählt alle falschen Antworten seit Beginn bzw. seit dem letzten Zurücksetzen der Lernstände.
+
+**Problemfelder:** Fällt Ihrem Kind etwas Bestimmtes schwer, z. B. *i* oder *ie*, schalten Sie bis zu zwei Felder ein:
 
 | Feld | Beispiele |
 |---|---|
@@ -111,9 +109,9 @@ Fällt Ihrem Kind etwas Bestimmtes schwer, z. B. *i* oder *ie*, können Sie gena
 | v / f / w | Vogel, Fisch, Wasser |
 | b / d (verwechselte Buchstaben) | Gabel, Nadel |
 
-Unter **Entdecken** erscheint dann ein Knopf für jedes Feld. Eine Runde läuft so ab:
+Unter **Entdecken** erscheint dann der Kasten **Übungsdeck** mit einem Knopf für jedes Feld und einem für **Meine Wörter**. Eine Runde läuft so ab:
 
-1. **Aufwärmen:** Bei drei Wörtern wählt Ihr Kind aus, was in die Lücke gehört. Dafür gibt es noch keine Dublonen.
+1. **Aufwärmen** (nur bei Problemfeldern): Bei drei Wörtern wählt Ihr Kind aus, was in die Lücke gehört. Dafür gibt es noch keine Dublonen.
 2. **Schreiben:** Bis zu zehn ganze Wörter, wie gewohnt auf Papier oder digital. Jedes Wort, das beim ersten Versuch und ohne Tipp richtig ist, bringt 1 Dublone, aber höchstens einmal am Tag.
 3. **Abschluss:** Ihr Kind sieht seine Dublonen und die Wörter, die es noch einmal üben sollte. In der nächsten Runde kommen sie wieder dran.
 
@@ -123,7 +121,7 @@ Das normale Lernen bleibt davon unberührt: Die Wörter behalten ihre Box und ih
 
 - Jede beantwortete Karte zählt – egal ob richtig oder falsch (Ausnahmen siehe unten).
 - **Ausnahme: Wörter von Gegenständen** aus dem Piratenspiel (z. B. Ruderboot, Pottasche) zählen nicht fürs Tagesziel. Sie werden ganz normal geübt und wandern durch die Boxen, aber das Tagesziel und damit die Dublonen gibt es nur für die übrigen Wörter. So bleibt der Grundwortschatz im Mittelpunkt. Als „geübt“ für die Streak zählt der Tag trotzdem.
-- **Ausnahme: Intensiv-Training.** Auch diese Karten zählen nicht fürs Tagesziel, aber für die Streak. Dafür gibt es dort 1 Dublone für jedes Wort, das beim ersten Versuch und ohne Tipp richtig ist.
+- **Ausnahme: Übungsdeck.** Auch diese Karten zählen nicht fürs Tagesziel, aber für die Streak. Dafür gibt es dort Dublonen.
 - Ist das Tagesziel erreicht, erscheint eine **Erfolgsmeldung mit Ballons und Konfetti**. Die App liest dann nichts mehr vor. Ihr Kind klickt sich mit **Weiter** durch bis zu vier Schritte:
   1. **Geschafft!** – mit Streak und dem Ergebnis des Tages.
   2. **Deine Belohnung** – neuer Stand der Erfahrungspunkte (⭐), verdiente Dublonen und ggf. Rang-Aufstieg.
@@ -155,16 +153,12 @@ Hier sehen Sie alle Wörter, alphabetisch oder nach Box sortiert. Das Feld **Wor
 | --- | --- |
 | **＋ „…“ hinzufügen** | Erscheint unter dem Suchfeld, wenn das eingegebene Wort noch fehlt, und legt es an. Es landet zuerst im **Wörterspeicher** (siehe unten) und rückt von dort in die Lernboxen nach. Für viele Wörter schlägt die App automatisch ein Emoji vor. |
 | **Edit** | Wort und Emoji ändern. Über **＋ Mehr** lassen sich Artikel, Wortart, Plural, **Beispielsatz** und **Rechtschreib-Strategie** eintragen (eine pro Zeile, z. B. „Verlängern: die Hunde“). Mit **Speichern** übernehmen. |
-| **🎯** | Wort für das Intensivtraining markieren bzw. die Markierung entfernen. |
+| **🎯** | Wort aufs Übungsdeck holen bzw. wieder herunternehmen. |
 | **📥** | Ein Wort aus Box 1 zurück in den Wörterspeicher schieben (z. B. wenn gerade zu viele neue Wörter geübt werden). |
 | **↑1** | Ein Wort aus dem Wörterspeicher an die erste Stelle setzen – es kommt dann als nächstes dran. |
 | **Löschen** | Wort nach Rückfrage entfernen. |
 
 **Tipp für gute Beispielsätze:** Das Lernwort sollte genau in der eingetragenen Form oder im Plural im Satz vorkommen. Nur dann kann die App es im Satz ausblenden. Sonst erscheint *„Dieser Satz wird ausgeblendet …“*.
-
-### 📊 Logbuch: aktive Intensivwörter
-
-Im Elternbereich zeigt das **Logbuch** unter *„Aktive Intensivwörter“* alle Wörter, die für das aktive Profil gerade als Intensiv markiert sind – jeweils mit Box, letzter Antwort und Fehlerzahl. Sortieren lässt sich die Liste nach **Meiste Fehler zuerst** (so sehen Sie die größten Lücken oben) oder **Alphabetisch** (ohne Artikel, „der Apfel“ steht also unter A). Die Fehlerzahl zählt alle falschen Antworten seit Beginn bzw. seit dem letzten Zurücksetzen der Lernstände, nicht nur die aus dem Intensivtraining.
 
 ### ⚓ Hafen
 
@@ -249,13 +243,12 @@ Für den Aufstieg braucht Ihr Kind außer den Erfahrungspunkten auch die **Gegen
 
 Beispiel: 10 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 0 + 10 + 300 = 310 Erfahrungspunkte. Wörter im Wörterspeicher und in Box 1 bringen noch nichts: Punkte gibt es erst, wenn ein Wort einmal richtig geschrieben wurde und in Box 2 aufsteigt. Der Stand wird jedes Mal aus den aktuellen Boxen berechnet: Steigt ein Wort auf, ist es mehr wert; fällt es nach einem Fehler zurück, sinkt der Stand wieder. Die Schwierigkeit eines Worts spielt für die Erfahrungspunkte keine Rolle. Jedes Profil hat seinen eigenen Stand der Erfahrungspunkte.
 
-**Geldbeutel:** Unter dem Rang liegt der Beutel mit den **Dublonen**. Das ist Geld zum Ausgeben und zählt nicht für den Rang. Dublonen gibt es fürs Dranbleiben und fürs Intensiv-Training:
+**Geldbeutel:** Unter dem Rang liegt der Beutel mit den **Dublonen**. Das ist Geld zum Ausgeben und zählt nicht für den Rang. Dublonen gibt es fürs Dranbleiben und auf dem Übungsdeck:
 
 | Wofür | Dublonen |
 |---|---|
 | Tagesziel erreicht (höchstens einmal am Tag) | 10 |
-| Intensiv-Training: je Wort, das beim ersten Versuch und ohne Tipp richtig ist | 1 |
-| Gezielt üben: je Wort, das beim ersten Versuch und ohne Tipp richtig ist (jedes Wort einmal am Tag) | 1 |
+| Übungsdeck: je Wort, das beim ersten Versuch und ohne Tipp richtig ist (jedes Wort einmal am Tag) | 1 |
 | je 7 Tage am Stück geübt (Streak) | 20 |
 | Aufstieg in einen neuen Rang (einmalig je Rang) | 25 |
 
@@ -269,7 +262,7 @@ Bei jeder **Erfolgsmeldung** (Tagesziel, Zwischenbilanz, Streak) sieht Ihr Kind,
 
 Lernen mehrere Kinder am selben Gerät, bekommt jedes ein eigenes **Profil** mit Namen und Bild (z. B. 🦊 Lena, 🐻 Max). Ein Passwort gibt es nicht.
 
-- **Eigener Lernstand pro Profil:** Boxen, Wörterspeicher-Reihenfolge, Fehlerzähler, Intensiv-Markierungen, Tagesziel, Ton und das Tagesprotokoll gehören zum Profil. Profile sehen sich gegenseitig nicht und werden nie miteinander verglichen.
+- **Eigener Lernstand pro Profil:** Boxen, Wörterspeicher-Reihenfolge, Fehlerzähler, Übungsdeck, Tagesziel, Ton und das Tagesprotokoll gehören zum Profil. Profile sehen sich gegenseitig nicht und werden nie miteinander verglichen.
 - **Eine Wortliste für alle:** Ein neues Wort erscheint in allen Profilen im Wörterspeicher. Ändern Sie ein Wort (z. B. den Beispielsatz), gilt das für alle.
 - **Profil wählen:** Gibt es mehr als ein Profil, fragt die App beim Start *„Wer lernt heute?“*. Das aktive Profil steht oben in der Kopfzeile; ein Tipp darauf öffnet die Profilverwaltung.
 - **Verwalten:** Menü **☰** → **👤 Profile**: wechseln, **➕ Neues Profil**, **✏️** umbenennen (Name und Bild), **🗑️** löschen (mit Rückfrage; das letzte Profil bleibt immer erhalten).
@@ -293,7 +286,7 @@ Unter **☰** → **⚙️ Settings**:
 | **📚 Wortliste** | **herunterladen**, **aus Datei importieren** oder per **Web-Import** die aktuelle Start-Wörterliste holen. Enthält nur die Wörter (mit Bild, Beispielsatz, Lernregel), keinen Lernstand. |
 | **📈 Lernstand** | Lernstand des **aktiven Profils** herunterladen oder importieren (ersetzt dessen bisherigen Lernstand, andere Profile bleiben unverändert). |
 | **🛟 Komplettsicherung** | Wortliste und **alle** Profile in einer Datei herunterladen bzw. wiederherstellen (siehe unten). |
-| **Lernstände zurücksetzen** | Alle Wörter des aktiven Profils fangen wieder von vorn an (die ersten 10 in Box 1, der Rest im Wörterspeicher). Die Wörter selbst und die Intensiv-Markierungen bleiben erhalten. |
+| **Lernstände zurücksetzen** | Alle Wörter des aktiven Profils fangen wieder von vorn an (die ersten 10 in Box 1, der Rest im Wörterspeicher). Die Wörter selbst und das Übungsdeck bleiben erhalten. |
 | **Lokales Wörterbuch leeren** | Leert die Wortliste in diesem Browser für alle Profile. Die Lernstände bleiben gespeichert und sind wieder da, wenn die Wörter erneut importiert werden. |
 
 Beim **Import einer Wortliste** (Datei oder Web-Import) vergleicht die App die Datei mit der vorhandenen Liste:
@@ -339,7 +332,7 @@ Die App arbeitet wie ein Karteikasten mit mehreren Fächern („Boxen“). Jedes
 | **Box 3** | Zweimal richtig | nach 7 Tagen |
 | **Box 4** | Dreimal richtig | nach 14 Tagen |
 | **Box 5** | Viermal richtig | nach 30 Tagen |
-| **Schatztruhe (Box 6)** | Gemeistert | nicht mehr (außer als Intensiv markiert oder zum Auffüllen einer Expedition) |
+| **Schatztruhe (Box 6)** | Gemeistert | nicht mehr (außer auf dem Übungsdeck oder zum Auffüllen einer Expedition) |
 
 Gezählt werden **Kalendertage**, nicht Stunden: Wurde ein Wort am Montagabend richtig geschrieben (Box 2), ist es ab Mittwoch früh wieder dran.
 
@@ -349,15 +342,15 @@ Gezählt werden **Kalendertage**, nicht Stunden: Wurde ein Wort am Montagabend r
 - **Falsch geschrieben** → das Wort fällt **zurück in Box 1**, egal aus welcher Box. So wird es wieder häufig geübt. In **⚙️ Settings** können Sie unter *Nach einem Fehler* stattdessen **Eine Box zurück** wählen: Dann fällt ein Wort z. B. aus Box 4 nur in Box 3 und aus der Schatztruhe in Box 5. Das ist weniger frustrierend, das Wort kommt aber seltener dran als in Box 1.
 - **Erst im 2. Versuch richtig** (Modus Digital) → zählt wie falsch geschrieben. Über die Box entscheidet immer der erste Versuch. Auch für eine Expedition zählt das Wort dann noch nicht.
 - **Mit Tipp richtig** → das Wort bleibt in seiner Box.
-- **Im Intensiv-Filter** → die Box ändert sich nicht, egal ob richtig oder falsch. Deshalb gibt es dort keine Sterne. Dafür gibt es 1 Dublone pro richtig geschriebenem Wort. Alle 10 Karten zeigt eine Meldung, wie viele Dublonen seit Beginn des Trainings dazugekommen sind. Sterne aus dem normalen Üben davor erscheinen in der nächsten normalen Erfolgsmeldung.
+- **Auf dem Übungsdeck** → Box und Termin ändern sich nicht, egal ob richtig oder falsch. Deshalb gibt es dort keine Sterne, sondern 1 Dublone pro richtig geschriebenem Wort (jedes Wort einmal am Tag).
 
 Der Grundgedanke: Wörter, die Ihr Kind sicher kann, kommen in immer größeren Abständen dran – gerade so, dass sie nicht vergessen werden. Unsichere Wörter werden dagegen oft geübt. Ein Wort, das nach Wochen noch sitzt, ist im Langzeitgedächtnis angekommen.
 
 ### Welches Wort kommt als nächstes?
 
-Im Filter *Alle* wählt die App rein zufällig aus allen Wörtern aus Box 1 bis 5, die heute dran sind. Jedes fällige Wort hat dieselbe Chance; wann ein Wort wieder dran ist, regeln allein die Abstände der Boxen.
+Beim normalen Lernen wählt die App rein zufällig aus allen Wörtern aus Box 1 bis 5, die heute dran sind. Jedes fällige Wort hat dieselbe Chance; wann ein Wort wieder dran ist, regeln allein die Abstände der Boxen.
 
-Im Intensiv-Filter kommt in einer Runde jedes markierte Wort möglichst einmal dran, ohne dass dasselbe Wort zweimal direkt hintereinander erscheint.
+Unter **Meine Wörter** kommen bis zu zehn Wörter pro Runde dran. Zuerst die aus der letzten Runde mit Fehlern, zuletzt die, die heute schon eine Dublone gebracht haben.
 
 ### Die Rechtschreib-Hinweise
 
@@ -394,7 +387,7 @@ Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort
 | **📘** | Diese Anleitung öffnen (im Menü ☰) |
 | **✍️ / ⌨️** | Modus Stift & Papier / Digital |
 | **🔥** | Streak (Tage am Stück) |
-| **🎯** | Intensiv-Markierung bzw. Intensiv-Filter |
+| **🎯** | Übungsdeck (Fokus-Lernen) |
 | **🔊** | Beispielsatz kann angetippt und vorgelesen werden |
 | **↑ / ↓ / ↑1** | Wort im Wörterspeicher nach oben / unten / an die erste Stelle |
 | **📥** | Wort in den Wörterspeicher verschieben |
