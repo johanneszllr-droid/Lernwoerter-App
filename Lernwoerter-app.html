@@ -2618,6 +2618,43 @@ const SchwierigkeitModule = (() => {
 })();
 
 // ============================================================================
+// MODUL 4c2: INSELNAMEN (26.12.2026)
+// Das Kind sieht den Namen der Insel; gespeichert und verglichen wird immer das Etikett (z. B. „Tiere“),
+// damit Lernstand, Münzen und gekaufte Seekarten gültig bleiben. Etiketten ohne Eintrag heißen „<Etikett>-Insel“.
+// ============================================================================
+const InselName = (() => {
+  // Etikett: [Name, wohin („Expedition …“), wen („Du hast … entdeckt“), wo („… wartet eine Münze“)]
+  const NAMEN = {
+    'Tiere': ['Fuchsfelsen', 'zum', 'den', 'auf dem'],
+    'Winter': ['Eisklippen', 'zu den', 'die', 'auf den'],
+    'Fußball': ['Grätschenacker', 'zum', 'den', 'auf dem'],
+    'Wald': ['Eichelwald', 'zum', 'den', 'im'],
+    'Natur': ['Käferwiese', 'zur', 'die', 'auf der'],
+    'Essen&Trinken': ['Hungerfelsen', 'zum', 'den', 'auf dem'],
+    'Sport': ['Tal der Erschöpfung', 'zum', 'das', 'im'],
+    'Sommer': ['Bucht der langen Tage', 'zur', 'die', 'in der'],
+    'Frühling': ['Blütenbucht', 'zur', 'die', 'in der'],
+    'Herbst': ['Sturmwald', 'zum', 'den', 'im'],
+    'Urlaub': ['Palmenstrand', 'zum', 'den', 'am'],
+    'Fremdwörter': ['Grotte der fremden Zeichen', 'zur', 'die', 'in der'],
+    'Technik': ['Leuchtturm der Geistesblitze', 'zum', 'den', 'am'],
+    'Weltall': ['Schattenmond', 'zum', 'den', 'auf dem'],
+    'Wüste': ['Dünenkap', 'zum', 'das', 'am'],
+    'Länder': ['Kap der vier Winde', 'zum', 'das', 'am']
+  };
+  const eintrag = insel => Object.hasOwn(NAMEN, insel) ? NAMEN[insel] : null;
+  const kurz = insel => eintrag(insel)?.[0] || insel.replace('&', ' & ');      // Karte, Liste im Hafen
+  const titel = insel => eintrag(insel)?.[0] || `${kurz(insel)}-Insel`;
+  const mit = (nr, sonst) => insel => `${eintrag(insel)?.[nr] || sonst} ${titel(insel)}`;
+  // Lange Namen auf der Schatzkarte in zwei Zeilen: „Tal der“ / „Erschöpfung“
+  const zeilen = insel => {
+    const name = kurz(insel), i = name.indexOf(' der ');
+    return i > 0 ? [name.slice(0, i + 4), name.slice(i + 5)] : [name];
+  };
+  return { kurz, titel, zeilen, zu: mit(1, 'zur'), wen: mit(2, 'die'), wo: mit(3, 'auf der') };
+})();
+
+// ============================================================================
 // MODUL 4d: EXPEDITIONEN (Münz-Challenges je Insel = Etikett)
 // Regeln: F-06, F-16 (Münzleiter), F-17 (Truhen-Wörter), F-18 (geschafft), O-24, Entscheidung 04.12.2026:
 // Münzen der Reihe nach, falsches Wort kommt später nochmal, richtig beantwortete nie zweimal.
@@ -4290,10 +4327,10 @@ const SchatzkarteModule = (() => {
         : `<path d="${aussen}" fill="url(#seekarte-land)" stroke="#5a3d1c" stroke-width="1.8"/>
            <path d="${innen}" fill="none" stroke="#5a3d1c" stroke-width=".9" stroke-dasharray="2 4" opacity=".55"/>`;
       s += `<text x="${x}" y="${y + 10}" text-anchor="middle" class="karte-insel-emoji">${emoji}</text>
-        <text x="${x}" y="${y + 52}" text-anchor="middle" class="karte-insel-name">${esc(name.replace('&', ' & '))}</text>
+        <text x="${x}" y="${y + 52}" text-anchor="middle" class="karte-insel-name">${InselName.zeilen(name).map((zeile, k) => `<tspan x="${x}" dy="${k * 16}">${esc(zeile)}</tspan>`).join('')}</text>
         ${nummer(x, y, nr, '#a3361f')}`;
       // Antippfläche über der ganzen Insel samt Namen: startet oder öffnet die Expedition
-      s += `<g class="karte-insel-klick" data-insel="${esc(name)}" role="button" tabindex="0" aria-label="${esc(name.replace('&', ' & '))}-Insel: Expedition">
+      s += `<g class="karte-insel-klick" data-insel="${esc(name)}" role="button" tabindex="0" aria-label="${esc(InselName.titel(name))}: Expedition">
         <ellipse class="karte-insel-ring" cx="${x}" cy="${y + 8}" rx="62" ry="58" fill="#fff" fill-opacity="0" stroke="#a3361f" stroke-opacity="0" stroke-width="0"/></g>`;
     });
 
@@ -5029,7 +5066,7 @@ const UIController = (() => {
     muenzBild.innerHTML = MuenzModule.svg(insel, muenze.key, 140);
     muenzBild.hidden = false;
     document.getElementById('celebration-title').textContent = `${muenze.name}-Münze erobert!`;
-    document.getElementById('celebration-text').textContent = `Deine Expedition zur ${insel}-Insel ist geschafft. Die Münze liegt jetzt in deiner Schatztruhe und ist ${muenze.wert} ⭐ wert.`;
+    document.getElementById('celebration-text').textContent = `Deine Expedition ${InselName.zu(insel)} ist geschafft. Die Münze liegt jetzt in deiner Schatztruhe und ist ${muenze.wert} ⭐ wert.`;
     document.getElementById('celebration-result').hidden = true;
     document.getElementById('celebration-finish-btn').hidden = true;
     document.getElementById('celebration-continue-btn').textContent = 'Weiter';
@@ -6855,7 +6892,7 @@ function revealWord() {
   function schatzkarteOeffnen(neu = null) {
     const stand = entdeckteInseln();
     document.getElementById('karte-text').textContent = neu
-      ? `Land in Sicht! Du hast die ${neu.replace('&', ' & ')}-Insel entdeckt. Starte im Hafen eine Expedition und finde heraus, ob es den Schatz wirklich gibt!`
+      ? `Land in Sicht! Du hast ${InselName.wen(neu)} entdeckt. Starte im Hafen eine Expedition und finde heraus, ob es den Schatz wirklich gibt!`
       : stand.length
       ? `Du hast schon ${stand.length === 1 ? 'eine Insel' : `${stand.length} Inseln`} entdeckt. Tipp eine an, um zur Expedition aufzubrechen.`
       : 'Dein Schiff liegt im Hafen. Alle Inseln liegen noch im Nebel.';
@@ -7324,7 +7361,7 @@ function revealWord() {
       const muenze = ExpeditionModule.naechsteMuenze(daten, i);
       return !daten.laufend[i] && muenze && !ExpeditionModule.fehlende(state.words, i, rangIndex(), muenze).length;
     });
-    if (insel) tipps.push(`Auf der ${insel}-Insel wartet eine Münze auf dich! Starte im Hafen eine Expedition.`);
+    if (insel) tipps.push(`Eine Münze wartet ${InselName.wo(insel)} auf dich! Starte im Hafen eine Expedition.`);
     // Fehlen auf einer entdeckten Insel Schiff oder Ausrüstung, erklärt er, wozu man sie im Gebiet braucht (je Gebiet einmal)
     const erklaert = new Set();
     entdeckteInseln().map(x => x.insel).forEach(i => {
@@ -7335,7 +7372,7 @@ function revealWord() {
       const fehlt = [...(schiff && !istVorhanden(schiff) ? [schiff] : []), ...ExpeditionModule.ausruestungFehlt(state.words, i)];
       if (!fehlt.length) return;
       erklaert.add(gebiet);
-      tipps.push(`Ohne ${undListe(fehlt.map(mitArtikel))} segeln wir nicht zur ${i}-Insel! Warum, fragst du? ${warum}`);
+      tipps.push(`Ohne ${undListe(fehlt.map(mitArtikel))} segeln wir nicht ${InselName.zu(i)}! Warum, fragst du? ${warum}`);
     });
     return tipps;
   }
@@ -7514,7 +7551,7 @@ function revealWord() {
     const karten = inseln.map(insel => {
       const exp = daten.laufend[insel];
       const muenze = exp ? ExpeditionModule.muenzeInfo(exp.muenze) : ExpeditionModule.naechsteMuenze(daten, insel);
-      const name = escapeHtml(insel);
+      const name = escapeHtml(InselName.kurz(insel));
       if (!muenze) {
         return { sort: 3, html: karte({ insel, key: 'atomic', prozent: 100, klasse: 'gesperrt', klickbar: false,
           zeile1: name, zeile2: 'Alle Münzen erobert ✓' }) };
@@ -7526,7 +7563,7 @@ function revealWord() {
         return { sort: 0, html: karte({ insel, key: muenze.key, prozent: f.prozent, klickbar: true,
           zeile1: zeile1(f.gesamt),
           zeile2: `${f.fertig} von ${f.gesamt} geschafft · ${f.prozent} %${weiter ? ` · weiter ${weiterText(weiter)}` : ''}`,
-          label: `Expedition zur ${insel}-Insel, Ziel ${muenze.name}, ${f.fertig} von ${f.gesamt} Wörtern. Weiter üben` }) };
+          label: `Expedition ${InselName.zu(insel)}, Ziel ${muenze.name}, ${f.fertig} von ${f.gesamt} Wörtern. Weiter üben` }) };
       }
       // F-37: Gesperrte Insel zeigt, was noch fehlt; Antippen nennt alle Voraussetzungen
       const fehlt = ExpeditionModule.fehlende(state.words, insel, rangIndex(), muenze);
@@ -7534,11 +7571,11 @@ function revealWord() {
         return { sort: 2, html: karte({ insel, key: muenze.key, prozent: 0, klasse: 'gesperrt', klickbar: true,
           aktion: `UIController.expeditionVoraussetzungen(${escapeHtml(JSON.stringify(insel))})`,
           zeile1: zeile1(muenze.woerter), zeile2: `Dir fehlt: <span class="fehlt-reihe">${fehlt.map(f => `<span class="fehlt-mini">${fehltBildHtml(f)}${escapeHtml(f.text)}</span>`).join('')}</span>`,
-          label: `Expedition zur ${insel}-Insel gesperrt. Dir fehlt: ${fehlt.map(f => f.text).join(', ')}. Antippen für Details` }) };
+          label: `Expedition ${InselName.zu(insel)} gesperrt. Dir fehlt: ${fehlt.map(f => f.text).join(', ')}. Antippen für Details` }) };
       }
       return { sort: 1, html: karte({ insel, key: muenze.key, prozent: 0, klickbar: true,
         zeile1: zeile1(muenze.woerter), zeile2: 'Tippen zum Starten',
-        label: `Expedition zur ${insel}-Insel starten, Ziel ${muenze.name}, ${muenze.woerter} Wörter` }) };
+        label: `Expedition ${InselName.zu(insel)} starten, Ziel ${muenze.name}, ${muenze.woerter} Wörter` }) };
     }).sort((a, b) => a.sort - b.sort).map(k => k.html).join('');
     return `<section class="hafen-bereich" aria-labelledby="hafen-expeditionen-titel">
       <h3 id="hafen-expeditionen-titel">🏝️ Expeditionen</h3>
@@ -7598,7 +7635,7 @@ function revealWord() {
   function karteInselAntippen(insel) {
     const daten = ladeExpeditionen();
     const muenze = daten.laufend[insel] ? true : ExpeditionModule.naechsteMuenze(daten, insel);
-    if (!muenze) { alert(`Auf der ${insel}-Insel hast du schon alle Münzen erobert! ✓`); return; }
+    if (!muenze) { alert(`Du hast ${InselName.wo(insel)} schon alle Münzen erobert! ✓`); return; }
     document.getElementById('karte-dialog').close();
     if (!daten.laufend[insel] && ExpeditionModule.fehlende(state.words, insel, rangIndex(), muenze).length) expeditionVoraussetzungen(insel);
     else expeditionAntippen(insel);
@@ -7609,12 +7646,12 @@ function revealWord() {
     if (!muenze) return;
     const fehlt = ExpeditionModule.fehlende(state.words, insel, rangIndex(), muenze);
     if (!fehlt.length) {
-      alert(`Die Expedition zur ${insel}-Insel kann starten. Tippe die Karte noch einmal an.`);
+      alert(`Die Expedition ${InselName.zu(insel)} kann starten. Tippe die Karte noch einmal an.`);
       return;
     }
     const status = f => f.art === 'rang' ? 'sammle ⭐ und steig auf'
       : f.art === 'woerter' ? 'die Insel braucht mehr Wörter' : gegenstandStatus(f.name);
-    document.getElementById('insel-fehlt-titel').textContent = `🏝️ Für die ${insel}-Insel fehlt noch:`;
+    document.getElementById('insel-fehlt-titel').textContent = `🏝️ Für ${InselName.wen(insel)} fehlt noch:`;
     document.getElementById('insel-fehlt-liste').innerHTML = fehlt.map(f =>
       `<li class="fehlt">${fehltBildHtml(f)}<span>${escapeHtml(f.text)}<small>${escapeHtml(status(f))}</small></span></li>`).join('');
     document.getElementById('insel-fehlt-dialog').showModal();
@@ -7635,7 +7672,7 @@ function revealWord() {
     if (!daten.laufend[insel]) {
       const muenze = ExpeditionModule.naechsteMuenze(daten, insel);
       if (!muenze) return;
-      if (!confirm(`Expedition zur ${insel}-Insel starten?\n\nZiel: ${muenze.name}-Münze\n${muenze.woerter} Wörter`)) return;
+      if (!confirm(`Expedition ${InselName.zu(insel)} starten?\n\nZiel: ${muenze.name}-Münze\n${muenze.woerter} Wörter`)) return;
       if (!ExpeditionModule.starte(state.words, daten, insel, rangIndex())) return;
       if (!speichereExpeditionen(daten)) {
         alert('Die Expedition konnte nicht gespeichert werden.');
@@ -7689,7 +7726,7 @@ function revealWord() {
     karte.classList.add('expedition-modus', 'muenze-' + muenze.key);
     fortschritt.classList.add('muenze-' + muenze.key);
     fortschritt.style.setProperty('--fortschritt', f.prozent + '%');
-    document.getElementById('expedition-fortschritt-titel').textContent = `${state.expeditionInsel}-Insel · Ziel: ${muenze.name}`;
+    document.getElementById('expedition-fortschritt-titel').textContent = `${InselName.titel(state.expeditionInsel)} · Ziel: ${muenze.name}`;
     document.getElementById('expedition-fortschritt-zahlen').textContent = `${f.fertig} erledigt · ${f.gesamt - f.fertig} offen`;
     document.getElementById('expedition-balken').setAttribute('aria-valuenow', String(f.prozent));
     document.getElementById('expedition-balken').setAttribute('aria-label', `${f.fertig} von ${f.gesamt} Wörtern erledigt`);
@@ -7849,7 +7886,7 @@ function revealWord() {
     document.getElementById('muenz-liste').innerHTML = [...hoechste.values()].map(v => {
       const m = ExpeditionModule.muenzeInfo(v.muenze);
       return m ? `<li title="${m.wert} ⭐ wert"><span class="muenz-bild" aria-hidden="true">${MuenzModule.svg(v.insel, m.key, 110)}</span>`
-        + `<span class="muenz-name">${m.name}</span><span class="muenz-insel">${escapeHtml(v.insel)}-Insel</span></li>` : '';
+        + `<span class="muenz-name">${m.name}</span><span class="muenz-insel">${escapeHtml(InselName.titel(v.insel))}</span></li>` : '';
     }).join('');
     document.getElementById('muenz-leer').hidden = verdient.length > 0;
     document.getElementById('schaetze-bereich').hidden = serverMode || !entdeckteInseln().length;
