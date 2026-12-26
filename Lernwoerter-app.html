@@ -174,11 +174,9 @@
 .auftraege-holen[hidden] { display: none; }
 /* Übungsdeck (F-59, F-60) */
 .training-start { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 14px; border: 2px solid #6366f1; border-radius: 20px; background: #eef2ff; color: #1e293b; font-size: 15px; }
-.filter-bar[hidden], .training-start[hidden], .training-panel[hidden], .learning-card[hidden] { display: none; }
-.training-kopf { display: flex; flex-direction: column; gap: 2px; }
-.training-kopf small { color: #475569; font-size: 12px; }
-.training-knoepfe { display: flex; flex-wrap: wrap; flex: 1 1 200px; gap: 8px; }
-.training-knopf { flex: 1 1 auto; min-height: 48px; padding: 6px 10px; border: 1px solid #a5b4fc; border-radius: 14px; background: white; color: #4338ca; font: inherit; font-size: 16px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+.filter-bar[hidden], .btn-filter[hidden], .training-start[hidden], .training-panel[hidden], .learning-card[hidden] { display: none; }
+.training-knoepfe { display: flex; flex-direction: column; width: 100%; max-width: 320px; gap: 10px; }
+.training-knopf { min-height: 60px; padding: 8px 12px; border: 1px solid #a5b4fc; border-radius: 14px; background: white; color: #4338ca; font: inherit; font-size: 20px; font-weight: 800; cursor: pointer; }
 .training-panel { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; min-height: 420px; padding: 22px 18px; text-align: center; }
 .training-panel p, .training-panel h2 { margin: 0; }
 .training-panel .training-schritt { color: #475569; font-size: 14px; }
@@ -960,8 +958,9 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
      <button class="btn-mode active" id="mode-paper-btn" onclick="setMode('paper')">✍️ Stift &amp; Papier</button>
      <button class="btn-mode" id="mode-digital-btn" onclick="setMode('digital')">⌨️ Digital</button>
     </div>
-    <div class="filter-bar" id="filter-bar" aria-label="Zurück zu allen Wörtern" hidden>
-     <button class="btn-filter active" onclick="toggleBoxFilter('all', event)">↩ Alle Wörter</button>
+    <div class="filter-bar" id="filter-bar" aria-label="Was wird geübt?" hidden>
+     <button class="btn-filter active" onclick="toggleBoxFilter('all', event)">Alle</button>
+     <button class="btn-filter" id="deck-filter" onclick="toggleBoxFilter('deck', event)" hidden>🎯 Übungsdeck</button>
     </div>
    </div>
 
@@ -4902,7 +4901,7 @@ const UIController = (() => {
     state.neuEntdeckt = [];
     // Expeditionsmodus gehört zum Profil: bei jedem Profilwechsel und Import beenden
     state.training = null;
-    if (['expedition', 'saison', 'training'].includes(state.selectedBoxFilter)) {
+    if (['expedition', 'saison', 'deck', 'training'].includes(state.selectedBoxFilter)) {
       state.selectedBoxFilter = 'all';
       document.querySelectorAll('.btn-filter').forEach((btn, i) => btn.classList.toggle('active', i === 0));
     }
@@ -5851,27 +5850,48 @@ const UIController = (() => {
       meldung = `Schon ${ProblemfeldModule.MAX_AKTIV} Felder aktiv. Bitte zuerst eines ausschalten.`;
     } else {
       if (!StorageModule.setEinstellung('training', an ? aktiv.filter(k => k !== key) : [...aktiv, key])) alert('Die Einstellung konnte nicht gespeichert werden.');
-      if (an && state.training?.feld === key) trainingBeenden();
+      if (an && (state.training?.feld === key || state.selectedBoxFilter === 'deck')) nextWordNachDeck(key);
     }
     renderTrainingSettings(meldung);
     renderTrainingStart();
     document.getElementById(`training-schalter-${key}`).focus();
   }
 
-  // Kasten über der Lernkarte: Startknöpfe oder, während einer Runde, das Feld mit „Beenden“
+  // Eltern haben ein Feld ausgeschaltet: laufende Runde damit beenden bzw. die Auswahl neu zeichnen
+  function nextWordNachDeck(key) {
+    if (state.training?.feld === key) trainingBeenden();
+    else nextWord(false);
+  }
+
+  // Was gerade auf dem Übungsdeck liegt: Problemfelder und „Meine Wörter“
+  function deckKnoepfe() {
+    const knoepfe = trainingsfelder().filter(f => feldHatWoerter(f.key)).map(f => ({ key: f.key, text: f.kurz, name: f.name }));
+    if (meineWoerter().length) knoepfe.push({ key: MEINE, text: 'Meine Wörter', name: 'Meine Wörter' });
+    return knoepfe;
+  }
+
+  // Filterzeile über der Lernkarte. „Übungsdeck“ gibt es nur, wenn etwas darauf liegt;
+  // während einer Runde steht dort stattdessen, was geübt wird, mit „Beenden“
   function renderTrainingStart() {
     const kasten = document.getElementById('training-start');
     const laeuft = imTraining();
-    // „Alle Wörter“ braucht es nur, um eine Expedition oder Saison-Runde zu verlassen
-    document.getElementById('filter-bar').hidden = !['expedition', 'saison'].includes(state.selectedBoxFilter);
-    const knoepfe = laeuft ? [] : trainingsfelder().filter(f => feldHatWoerter(f.key)).map(f => ({ key: f.key, text: f.kurz, name: f.name }));
-    if (!laeuft && meineWoerter().length) knoepfe.push({ key: MEINE, text: 'Meine Wörter', name: 'Meine Wörter' });
-    kasten.hidden = !laeuft && (!knoepfe.length || state.selectedBoxFilter !== 'all');
-    if (kasten.hidden) { kasten.innerHTML = ''; return; }
+    const deckVoll = deckKnoepfe().length > 0;
+    document.getElementById('deck-filter').hidden = !deckVoll;
+    document.getElementById('filter-bar').hidden = laeuft || (!deckVoll && !['expedition', 'saison'].includes(state.selectedBoxFilter));
+    kasten.hidden = !laeuft;
     kasten.innerHTML = laeuft
       ? `<strong>🎯 ${uebungName(state.training.feld)}</strong><button class="btn-filter" type="button" onclick="UIController.trainingBeenden()">Beenden</button>`
-      : `<div class="training-kopf"><strong>🎯 Übungsdeck</strong>${serverMode ? '' : '<small>1 Dublone pro richtigem Wort</small>'}</div>
-         <div class="training-knoepfe">${knoepfe.map(k => `<button type="button" class="training-knopf" aria-label="${k.name} üben" onclick="UIController.trainingStarten('${k.key}')">${k.text}</button>`).join('')}</div>`;
+      : '';
+  }
+
+  // Auswahl im Modus „Übungsdeck“ (statt der Lernkarte)
+  function renderDeckAuswahl() {
+    document.getElementById('training-panel').innerHTML = `
+      <div class="training-bild"><img src="./images/momo-tipp_1.webp" alt=""></div>
+      <h2>🎯 Übungsdeck</h2>
+      <p>Was möchtest du üben?</p>
+      <div class="training-knoepfe">${deckKnoepfe().map(k => `<button type="button" class="training-knopf" aria-label="${k.name} üben" onclick="UIController.trainingStarten('${k.key}')">${k.text}</button>`).join('')}</div>
+      ${serverMode ? '' : '<p class="training-schritt">1 Dublone pro richtigem Wort 👛</p>'}`;
   }
 
   // Wörter, die heute im Training schon eine Dublone gebracht haben
@@ -5922,14 +5942,18 @@ const UIController = (() => {
     const karte = document.getElementById('learning-card');
     const t = imTraining() ? state.training : null;
     if (t) while (t.warmPos < t.warm.length && !ProblemfeldModule.aufgabe(t.feld, wortMitId(t.warm[t.warmPos])?.stammdaten)) t.warm.splice(t.warmPos, 1);
+    const auswahl = state.selectedBoxFilter === 'deck';
+    // Übungsdeck inzwischen leer (z. B. im Elternmenü ausgeschaltet): zurück zum normalen Lernen
+    if (auswahl && !deckKnoepfe().length) { trainingBeenden(); return true; }
     // Alle Wörter der Runde inzwischen entfernt: zurück zum normalen Lernen
     if (t && t.warmPos >= t.warm.length && trainingWortIndex() === -1 && !t.woerter.length) { trainingBeenden(); return true; }
-    const zeige = Boolean(t) && (t.warmPos < t.warm.length || trainingWortIndex() === -1);
+    const zeige = auswahl || Boolean(t) && (t.warmPos < t.warm.length || trainingWortIndex() === -1);
     renderTrainingStart();
     panel.hidden = !zeige;
     karte.hidden = zeige;
     if (!zeige) { panel.innerHTML = ''; return false; }
     state.currentWordIndex = -1;
+    if (auswahl) { renderDeckAuswahl(); return true; }
     if (t.warmPos < t.warm.length) {
       renderAufwaermen();
       if (vorlesen) speakTimeout = setTimeout(aufwaermenVorlesen, 300);
@@ -7223,6 +7247,7 @@ function revealWord() {
     const word = state.words.find(w => w.id === id);
     if (!word?.userdaten?.intensiv) return;
     await toggleIntensiv(id);
+    if (state.selectedBoxFilter === 'deck') nextWord(false);
     renderIntensivUebersicht();
   }
 
