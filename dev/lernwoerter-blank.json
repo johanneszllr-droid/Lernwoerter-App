@@ -22412,5 +22412,407 @@
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
+  },
+  {
+    "id": 1795762240237,
+    "stammdaten": {
+      "wort": "Kabel",
+      "beispielsatz": "Momo steckt das lange Kabel vorsichtig in die Steckdose.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Kabel",
+      "emoji": "🔌",
+      "strategie": [
+        "Schwingen: Ka-bel"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240238,
+    "stammdaten": {
+      "wort": "Schalter",
+      "beispielsatz": "Papa drückt auf den Schalter, und im Flur geht das Licht an.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Schalter",
+      "emoji": "💡",
+      "strategie": [
+        "Schwingen: Schal-ter"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240239,
+    "stammdaten": {
+      "wort": "Batterie",
+      "beispielsatz": "Die Taschenlampe leuchtet nicht mehr, weil ihre Batterie leer ist.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Batterien",
+      "emoji": "🔋",
+      "strategie": [
+        "Merkwort: Batterie schreibt man mit tt und ie"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Technik"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240240,
+    "stammdaten": {
+      "wort": "Windrad",
+      "beispielsatz": "Auf dem Hügel dreht sich ein großes Windrad und macht Strom.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Windräder",
+      "emoji": "🌬️",
+      "strategie": [
+        "Zerlegen: Wind + Rad",
+        "Verlängern: die Windräder"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240241,
+    "stammdaten": {
+      "wort": "Abfall",
+      "beispielsatz": "Nach dem Basteln werfen die Kinder den Abfall in den Eimer.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Abfälle",
+      "emoji": "🗑️",
+      "strategie": [
+        "Zerlegen: ab + Fall",
+        "Verlängern: die Abfälle"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240242,
+    "stammdaten": {
+      "wort": "Tonne",
+      "beispielsatz": "Das alte Papier kommt in die blaue Tonne vor dem Haus.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Tonnen",
+      "emoji": "♻️",
+      "strategie": [
+        "Schwingen: Ton-ne"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240243,
+    "stammdaten": {
+      "wort": "trennen",
+      "beispielsatz": "In der Schule trennen wir Papier und Plastik in zwei Eimer.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "♻️",
+      "strategie": [
+        "Schwingen: tren-nen"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240244,
+    "stammdaten": {
+      "wort": "Gewitter",
+      "beispielsatz": "Bei einem Gewitter bleibt Momo lieber drinnen und zählt die Blitze.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Gewitter",
+      "emoji": "⛈️",
+      "strategie": [
+        "Schwingen: Ge-wit-ter"
+      ],
+      "tags": [
+        "Sommer",
+        "Natur"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240245,
+    "stammdaten": {
+      "wort": "Nebel",
+      "beispielsatz": "Am Morgen liegt dichter Nebel über dem stillen See.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Nebel",
+      "emoji": "🌫️",
+      "strategie": [
+        "Schwingen: Ne-bel"
+      ],
+      "tags": [
+        "Herbst",
+        "Natur"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240246,
+    "stammdaten": {
+      "wort": "verdunsten",
+      "beispielsatz": "Wenn die Sonne scheint, verdunsten die Pfützen auf dem Schulhof schnell.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "💧",
+      "strategie": [
+        "Schwingen: ver-duns-ten",
+        "Merkwort: ver schreibt man mit v"
+      ],
+      "tags": [
+        "Natur"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240247,
+    "stammdaten": {
+      "wort": "Helm",
+      "beispielsatz": "Zum Radfahren setzt Momo immer seinen roten Helm auf.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Helme",
+      "emoji": "⛑️",
+      "strategie": [
+        "Verlängern: die Helme"
+      ],
+      "tags": [
+        "Autos"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240248,
+    "stammdaten": {
+      "wort": "Bremse",
+      "beispielsatz": "Vor der Kurve zieht Mia an ihrem Fahrrad kräftig die Bremse.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Bremsen",
+      "emoji": "🚲",
+      "strategie": [
+        "Schwingen: Brem-se"
+      ],
+      "tags": [
+        "Autos"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240249,
+    "stammdaten": {
+      "wort": "Klingel",
+      "beispielsatz": "Mit der Klingel am Lenker warnt Momo die Leute auf dem Weg.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Klingeln",
+      "emoji": "🔔",
+      "strategie": [
+        "Schwingen: Klin-gel"
+      ],
+      "tags": [
+        "Autos"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240250,
+    "stammdaten": {
+      "wort": "Zebrastreifen",
+      "beispielsatz": "Am Zebrastreifen halten die Autos an und lassen uns über die Straße.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Zebrastreifen",
+      "emoji": "🚸",
+      "strategie": [
+        "Zerlegen: Zebra + Streifen"
+      ],
+      "tags": [
+        "Autos"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240251,
+    "stammdaten": {
+      "wort": "Schild",
+      "beispielsatz": "An der Straße steht ein rotes Schild, und alle Autos halten an.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Schilder",
+      "emoji": "🛑",
+      "strategie": [
+        "Verlängern: die Schilder"
+      ],
+      "tags": [
+        "Autos"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240252,
+    "stammdaten": {
+      "wort": "Vorfahrt",
+      "beispielsatz": "Das Auto von rechts hat Vorfahrt, deshalb müssen wir kurz warten.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🚗",
+      "strategie": [
+        "Zerlegen: vor + Fahrt",
+        "Merkwort: vor schreibt man mit v"
+      ],
+      "tags": [
+        "Autos"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240253,
+    "stammdaten": {
+      "wort": "damals",
+      "beispielsatz": "Oma erzählt von ihrer Kindheit, denn damals gab es keine Handys.",
+      "artikel": "",
+      "wortart": "Adverb",
+      "plural": "",
+      "emoji": "🕰️",
+      "strategie": [
+        "Schwingen: da-mals"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240254,
+    "stammdaten": {
+      "wort": "Urgroßeltern",
+      "beispielsatz": "Auf dem alten Foto sieht Momo seine Urgroßeltern vor ihrem Haus.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Urgroßeltern",
+      "emoji": "👵",
+      "strategie": [
+        "Zerlegen: Ur + groß + Eltern",
+        "Merkwort: groß schreibt man mit ß"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240255,
+    "stammdaten": {
+      "wort": "Museum",
+      "beispielsatz": "Im Museum bestaunt unsere Klasse das riesige Skelett eines Dinosauriers.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Museen",
+      "emoji": "🏛️",
+      "strategie": [
+        "Schwingen: Mu-se-um"
+      ],
+      "tags": [
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240256,
+    "stammdaten": {
+      "wort": "Fund",
+      "beispielsatz": "Beim Graben entdeckt Momo einen Krug und zeigt stolz seinen Fund.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Funde",
+      "emoji": "🏺",
+      "strategie": [
+        "Verlängern: die Funde"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
   }
 ]
