@@ -167,7 +167,7 @@ Ist keine verborgene Insel mit genug Wörtern mehr übrig, kommt der Pirat nicht
 
 Expeditionen gibt es nur auf **entdeckten Inseln**. Neue Inseln entdeckt Ihr Kind mit einer Seekarte vom Piraten (siehe oben).
 
-Jede Insel (Thema, z. B. Winter) hat eine **Münzleiter**, die der Reihe nach erobert wird:
+Jede Insel gehört zu einem Thema (z. B. die Eisklippen zum Winter, die Lagerfeuerbucht zu Familie, Schule und Gemeinschaft). Sie hat eine **Münzleiter**, die der Reihe nach erobert wird:
 
 | Münze | Wörter | Wert |
 | --- | --- | --- |
