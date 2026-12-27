@@ -754,6 +754,9 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
  #profile-modal [hidden] { display: none; }
  .profile-form label { font-size: 13px; font-weight: 800; color: #334155; }
  .profile-form input { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 16px; }
+ .profile-form .setting-select { grid-column: auto; justify-self: stretch; width: 100%; max-width: none; font-size: 16px; }
+ .profile-form-hinweis { margin: 0; color: #5a6a7e; font-size: 13px; }
+ .profile-klasse { color: #5a6a7e; font-size: 14px; font-weight: 700; }
  .avatar-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 8px; }
  .avatar-choice { width: 100%; aspect-ratio: 1; min-height: 68px; border: 3px solid #e2e8f0; border-radius: 18px; background: white; font-size: clamp(36px, 10vw, 46px); line-height: 1; cursor: pointer; touch-action: manipulation; }
  .avatar-choice[aria-checked="true"] { border-color: #6366f1; background: #eef2ff; }
@@ -1431,6 +1434,13 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
    <form id="profile-form" class="profile-form" hidden onsubmit="UIController.saveProfileForm(event)">
     <label for="profile-name-input">Name</label>
     <input id="profile-name-input" type="text" maxlength="20" autocomplete="off" required>
+    <label for="klassenstufe-select">Klassenstufe</label>
+    <select class="setting-select" id="klassenstufe-select" aria-describedby="klassenstufe-hinweis" onchange="UIController.zeigeKlassenHinweis()">
+     <option value="alle">Alle Wörter</option>
+     <option value="1/2">Klasse 1 und 2</option>
+     <option value="3/4">Klasse 3 und 4</option>
+    </select>
+    <p class="profile-form-hinweis" id="klassenstufe-hinweis" aria-live="polite"></p>
     <span class="setting-label">Bild</span>
     <div class="avatar-picker" id="avatar-picker" role="radiogroup" aria-label="Bild auswählen"></div>
     <div class="modal-actions">
@@ -1613,7 +1623,7 @@ const StorageModule = (() => {
   // Profile
   // lw_profile:          { aktiv, profile: [{ id, name, avatar }] }
   // lw_profil_<id>:      { lernstand: { <Wort-id>: userdaten }, speicherReihenfolge: [Wort-ids],
-  //                        einstellungen: { tagesziel, ton, rueckfall, training: [Problemfelder] }, tagesfortschritt, protokoll: { Datum: { beantwortet, falsch } } }
+  //                        einstellungen: { tagesziel, ton, rueckfall, klassenstufe, training: [Problemfelder] }, tagesfortschritt, protokoll: { Datum: { beantwortet, falsch } } }
   // ---------------------------------------------------------------------------
   const DEFAULT_USERDATEN = { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false };
   let registry = null;
@@ -1730,6 +1740,21 @@ const StorageModule = (() => {
   function setProfilDaten(felder) {
     profil = { ...profil, ...felder };
     return speichereProfil();
+  }
+
+  // Klassenstufe (F-64) eines Profils, auch wenn es gerade nicht aktiv ist: '1/2', '3/4' oder 'alle'
+  const KLASSENSTUFEN = ['1/2', '3/4'];
+  function getKlassenstufe(id = registry.aktiv) {
+    const wert = (id === registry.aktiv ? profil : readJson(KEYS.profil(id)))?.einstellungen?.klassenstufe;
+    return KLASSENSTUFEN.includes(wert) ? wert : 'alle';
+  }
+  function setKlassenstufe(id, stufe) {
+    const wert = KLASSENSTUFEN.includes(stufe) ? stufe : 'alle';
+    if (wert === getKlassenstufe(id)) return true;
+    if (id === registry.aktiv) return setEinstellung('klassenstufe', wert);
+    const gespeichert = readJson(KEYS.profil(id));
+    if (!gespeichert) return false;
+    return writeJson(KEYS.profil(id), { ...gespeichert, einstellungen: { ...leeresProfil().einstellungen, ...(gespeichert.einstellungen || {}), klassenstufe: wert } });
   }
 
   function setEinstellung(name, wert) {
@@ -1979,7 +2004,7 @@ const StorageModule = (() => {
   return {
     load, save, downloadJson, readFileText, erkenneFormat, parseJsonText, fetchBlankWordList,
     exportKomplett, importKomplett, zusammenstecken,
-    kv, isDev: IS_DEV, getProfilDaten, setProfilDaten, setEinstellung, getAktivesProfil,
+    kv, isDev: IS_DEV, getProfilDaten, setProfilDaten, setEinstellung, getKlassenstufe, setKlassenstufe, getAktivesProfil,
     getProfile, profilAnlegen, profilAendern, profilLoeschen, profilWechseln, woerterFuerAktivesProfil,
     ruhenderLernstand
   };
@@ -2829,7 +2854,9 @@ const ExpeditionModule = (() => {
   // Gold/Diamant/Atomic: erst Wörter ab der bevorzugten Stufe (schwerere immer erlaubt), dann von oben nach unten auffüllen;
   // innerhalb einer Gruppe heute fällige zuerst, dann noch nicht in früheren Münzen gewesene (O-24), sonst zufällig;
   // Truhen-Wörter (B6) nur zum Auffüllen (F-17).
-  function auswahl(words, daten, insel, muenze) {
+  // passt(word): Klassenstufe (F-64). Bei Bronze, Silber und Gold kommen passende Wörter zuerst, andere nur bei Mangel;
+  // Kristall und Rubin verlangen schwere Wörter und bleiben unverändert.
+  function auswahl(words, daten, insel, muenze, passt) {
     const schonDran = new Set(daten.verdient.filter(v => v.insel === insel).flatMap(v => v.woerter || []).map(String));
     const ws = inselWoerter(words, insel);
     // Vorrang innerhalb einer Gruppe: heute fällige Wörter zuerst (sonst ist die Expedition sofort blockiert),
@@ -2847,14 +2874,15 @@ const ExpeditionModule = (() => {
       for (let d = muenze.stufe - 1; d >= 1; d--) auffuellen.push(...sortiert(liste.filter(w => dWert(w) === d)));
       return [...bevorzugt, ...auffuellen];
     };
-    const reihenfolge = [...ordne(ws.filter(w => box(w) !== 6)), ...ordne(ws.filter(w => box(w) === 6))];
+    const nachKlasse = liste => muenze.pflicht4 ? ordne(liste) : [...ordne(liste.filter(passt)), ...ordne(liste.filter(w => !passt(w)))];
+    const reihenfolge = [...nachKlasse(ws.filter(w => box(w) !== 6)), ...ordne(ws.filter(w => box(w) === 6))];
     return reihenfolge.slice(0, muenze.woerter).map(w => w.id);
   }
 
-  function starte(words, daten, insel, rangNr) {
+  function starte(words, daten, insel, rangNr, passt = () => true) {
     const muenze = naechsteMuenze(daten, insel);
     if (!muenze || fehlende(words, insel, rangNr, muenze).length) return null;
-    const woerter = auswahl(words, daten, insel, muenze);
+    const woerter = auswahl(words, daten, insel, muenze, passt);
     // Truhen-Wörter zählen sofort als geschafft (F-17)
     const geschafft = woerter.filter(id => box(words.find(w => String(w.id) === String(id)) || {}) === 6);
     daten.laufend[insel] = { muenze: muenze.key, start: DailyLearningModule.getLocalDate(), woerter, geschafft };
@@ -3651,11 +3679,12 @@ const ProblemfeldModule = (() => {
 
   // Stellt n Wörter zusammen: abwechselnd aus jeder Schreibweise (z. B. s, ss, ß), damit das Kind wirklich entscheiden muss.
   // Vorrang haben Wörter mit Fehler aus der letzten Runde, dann bekannte und leichte; heute schon belohnte kommen zuletzt.
-  function waehle(key, words, n, { fehler = new Set(), belohnt = new Set(), ohne = new Set() } = {}) {
+  // Wörter außerhalb der Klassenstufe (F-64) kommen erst, wenn die passenden nicht reichen.
+  function waehle(key, words, n, { fehler = new Set(), belohnt = new Set(), ohne = new Set(), passt = () => true } = {}) {
     const rang = w => {
       const id = String(w.id);
       return (fehler.has(id) ? -100 : 0) + (belohnt.has(id) ? 50 : 0) + ((w.userdaten?.box ?? 0) === 0 ? 3 : 0)
-        + 2 * SchwierigkeitModule.wert(w.stammdaten) + Math.random() * 4;
+        + (passt(w) ? 0 : 20) + 2 * SchwierigkeitModule.wert(w.stammdaten) + Math.random() * 4;
     };
     const gruppen = new Map();
     passende(key, words).filter(w => !ohne.has(String(w.id))).map(w => [rang(w), w]).sort((a, b) => a[0] - b[0]).forEach(([, w]) => {
@@ -4988,11 +5017,12 @@ const UIController = (() => {
       const id = escapeHtml(JSON.stringify(p.id));
       const name = escapeHtml(p.name);
       const istAktiv = p.id === aktiv;
+      const stufe = StorageModule.getKlassenstufe(p.id);
       return `<li class="profile-row${istAktiv ? ' active' : ''}">
         <button class="profile-pick" type="button" onclick="UIController.chooseProfile(${id})" aria-label="${escapeHtml(`Profil ${p.name} auswählen`)}"${istAktiv ? ' aria-current="true"' : ''}>
-         <span class="profile-avatar" aria-hidden="true">${escapeHtml(p.avatar)}</span><span class="profile-name">${name}</span>${istAktiv && verwalten ? '<span class="profile-badge">aktiv</span>' : ''}
+         <span class="profile-avatar" aria-hidden="true">${escapeHtml(p.avatar)}</span><span class="profile-name">${name}</span>${verwalten && stufe !== 'alle' ? `<span class="profile-klasse">Klasse ${stufe.replace('/', ' und ')}</span>` : ''}${istAktiv && verwalten ? '<span class="profile-badge">aktiv</span>' : ''}
         </button>
-        ${verwalten ? `<div class="profile-tools"><button class="btn btn-secondary" type="button" title="Umbenennen" aria-label="${escapeHtml(`Profil ${p.name} umbenennen`)}" onclick="UIController.startProfileForm(${id})">✏️</button>
+        ${verwalten ? `<div class="profile-tools"><button class="btn btn-secondary" type="button" title="Bearbeiten" aria-label="${escapeHtml(`Profil ${p.name} bearbeiten`)}" onclick="UIController.startProfileForm(${id})">✏️</button>
         <button class="btn btn-danger" type="button" title="Löschen" aria-label="${escapeHtml(`Profil ${p.name} löschen`)}" onclick="UIController.deleteProfile(${id})"${profile.length <= 1 ? ' disabled' : ''}>🗑️</button></div>` : ''}
       </li>`;
     }).join('');
@@ -5008,14 +5038,16 @@ const UIController = (() => {
     closeProfileDialog();
   }
 
-  // Formular zum Anlegen (ohne id) oder Umbenennen (mit id)
+  // Formular zum Anlegen (ohne id) oder Bearbeiten (mit id)
   function startProfileForm(id = null) {
     editingProfileId = id;
     const profilEintrag = id ? StorageModule.getProfile().profile.find(p => p.id === id) : null;
     selectedAvatar = profilEintrag?.avatar || AVATARE.find(a => !StorageModule.getProfile().profile.some(p => p.avatar === a)) || AVATARE[0];
-    document.getElementById('profile-modal-title').textContent = id ? 'Profil umbenennen' : 'Neues Profil';
+    document.getElementById('profile-modal-title').textContent = id ? 'Profil bearbeiten' : 'Neues Profil';
     document.getElementById('profile-name-input').value = profilEintrag?.name || '';
     renderAvatarPicker();
+    document.getElementById('klassenstufe-select').value = id ? StorageModule.getKlassenstufe(id) : 'alle';
+    zeigeKlassenHinweis();
     document.getElementById('profile-list').hidden = true;
     document.getElementById('profile-modal-text').hidden = true;
     document.getElementById('profile-modal-actions').hidden = true;
@@ -5054,12 +5086,14 @@ const UIController = (() => {
       alert(`Es gibt schon ein Profil „${name}“. Bitte wähle einen anderen Namen.`);
       return;
     }
-    const ok = editingProfileId
-      ? StorageModule.profilAendern(editingProfileId, name, selectedAvatar)
+    const id = editingProfileId
+      ? StorageModule.profilAendern(editingProfileId, name, selectedAvatar) && editingProfileId
       : StorageModule.profilAnlegen(name, selectedAvatar);
+    const ok = id && StorageModule.setKlassenstufe(id, document.getElementById('klassenstufe-select').value);
     if (!ok) alert('Das Profil konnte nicht gespeichert werden.');
     updateProfileUI();
     cancelProfileForm();
+    renderStorageWordList();
   }
 
   async function deleteProfile(id) {
@@ -5532,6 +5566,34 @@ const UIController = (() => {
     renderRueckfall();
   }
 
+  // Klassenstufe (F-64), je Profil im Profil-Formular. Sie bestimmt nur, welche NEUEN Wörter nachrücken; Wörter, die
+  // das Kind schon übt, bleiben. Maßgeblich ist allein der Grundwortschatz, nicht die Schwierigkeit: Schwere, aber
+  // wichtige Wörter gehören auch zu Klasse 1/2. „3/4“ enthält 1/2 mit. Immer dabei: selbst eingetragene Wörter
+  // (sie haben kein Feld grundwortschatz) und Gegenstände (die regelt gegenstandGesperrt).
+  const klassenstufe = () => StorageModule.getKlassenstufe();
+  function klassePasst(stufe = klassenstufe()) {
+    return word => {
+      const sd = word?.stammdaten || {};
+      return stufe === 'alle' || (word?.userdaten?.box ?? 0) > 0 || !('grundwortschatz' in sd)
+        || sd.grundwortschatz === '1/2' || sd.grundwortschatz === stufe || GegenstandModule.istGegenstand(sd.wort);
+    };
+  }
+  // Prüft für das Nachrücken nach Box 1: Gegenstand noch nicht im Besitz oder Wort nicht in der Klassenstufe
+  function rueckNichtNach() {
+    const gesperrt = gegenstandGesperrt();
+    const passt = klassePasst();
+    return word => gesperrt(word) || !passt(word);
+  }
+  // Hinweis im Profil-Formular: wie viele Wörter der Liste zur gewählten Stufe gehören (ohne Gegenstände)
+  function zeigeKlassenHinweis() {
+    const stufe = document.getElementById('klassenstufe-select').value;
+    const passt = klassePasst(stufe);
+    const anzahl = state.words.filter(w => !GegenstandModule.istGegenstand(w.stammdaten?.wort) && passt({ stammdaten: w.stammdaten })).length;
+    document.getElementById('klassenstufe-hinweis').textContent = `${anzahl} ${anzahl === 1 ? 'Wort' : 'Wörter'}`
+      + ({ '1/2': ' aus dem Grundwortschatz für Klasse 1 und 2.', '3/4': ' aus dem Grundwortschatz für Klasse 1 bis 4.' }[stufe] || ', die ganze Wortliste.')
+      + ' Gilt für neue Wörter; was schon geübt wird, bleibt.';
+  }
+
   function setDailyGoal(value) {
     const result = DailyLearningModule.setGoal(Number(value));
     if (!result.valid) {
@@ -5742,7 +5804,7 @@ const UIController = (() => {
   // Zeitpunkte: (1) Tagesziel erreicht, (2) erstes Öffnen von „Entdecken“ an einem Tag,
   // (3) Knopf „Neue Aufträge holen“, wenn nichts mehr fällig ist. Wartende Aufträge in Eltern-Reihenfolge.
   function box1Auffuellen() {
-    const neu = LeitnerModule.refillBoxOneFromStorage(state.words, gegenstandGesperrt());
+    const neu = LeitnerModule.refillBoxOneFromStorage(state.words, rueckNichtNach());
     // Für die nächste Erfolgsmeldung merken: „Neu entdeckt: …“ (F-23: B0 → B1 = entdeckt)
     state.neuEntdeckt.push(...neu);
     return neu;
@@ -5758,7 +5820,7 @@ const UIController = (() => {
   function auftraegeHolenMoeglich() {
     return state.selectedBoxFilter === 'all'
       && LeitnerModule.pickNextIndex(state.words, 'all') === -1
-      && state.words.some(w => (w.userdaten?.box ?? 0) === 0 && !gegenstandGesperrt()(w));
+      && state.words.some((gesperrt => w => (w.userdaten?.box ?? 0) === 0 && !gesperrt(w))(rueckNichtNach()));
   }
   async function auftraegeHolen() {
     const neu = box1Auffuellen();
@@ -5905,10 +5967,10 @@ const UIController = (() => {
     if (key !== MEINE && !trainingsfelder().some(f => f.key === key)) return;
     const fehler = state.training?.feld === key ? new Set(state.training.fehler) : new Set();
     const belohnt = trainingBelohnt();
-    const woerter = (key === MEINE ? meineRunde(fehler, belohnt) : ProblemfeldModule.waehle(key, state.words, ProblemfeldModule.RUNDE, { fehler, belohnt })).map(w => String(w.id));
+    const woerter = (key === MEINE ? meineRunde(fehler, belohnt) : ProblemfeldModule.waehle(key, state.words, ProblemfeldModule.RUNDE, { fehler, belohnt, passt: klassePasst() })).map(w => String(w.id));
     if (!woerter.length) return;
     // Zum Aufwärmen möglichst andere Wörter als in der Runde, sonst stünde die Lösung schon da
-    const warm = key === MEINE ? [] : ProblemfeldModule.waehle(key, state.words, ProblemfeldModule.AUFWAERMEN, { ohne: new Set(woerter) }).map(w => String(w.id));
+    const warm = key === MEINE ? [] : ProblemfeldModule.waehle(key, state.words, ProblemfeldModule.AUFWAERMEN, { ohne: new Set(woerter), passt: klassePasst() }).map(w => String(w.id));
     state.training = { feld: key, warm, warmPos: 0, gewaehlt: null, woerter, pos: 0, richtig: 0, dublonen: 0, fehler: [] };
     state.selectedBoxFilter = 'training';
     state.expeditionInsel = null;
@@ -6773,7 +6835,7 @@ function revealWord() {
   // Export / Import: 1. Wortliste  2. Lernstand des aktiven Profils  3. Komplettsicherung
   // ---------------------------------------------------------------------------
   const DEFAULT_USERDATEN = { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false };
-  const VERGLEICHSFELDER = { wort: 'Schreibweise', artikel: 'Artikel', wortart: 'Wortart', plural: 'Mehrzahl', emoji: 'Bild', beispielsatz: 'Beispielsatz', strategie: 'Lernregel', tags: 'Themen', schwierigkeit: 'Schwierigkeit', schwierigkeitManuell: 'Schwierigkeit (manuell)' };
+  const VERGLEICHSFELDER = { wort: 'Schreibweise', artikel: 'Artikel', wortart: 'Wortart', plural: 'Mehrzahl', emoji: 'Bild', beispielsatz: 'Beispielsatz', strategie: 'Lernregel', tags: 'Themen', schwierigkeit: 'Schwierigkeit', schwierigkeitManuell: 'Schwierigkeit (manuell)', grundwortschatz: 'Klassenstufe' };
 
   const heuteText = () => DailyLearningModule.getLocalDate();
   const dateiName = text => String(text || '').replace(/[^0-9A-Za-zÄÖÜäöüß_-]+/g, '_').slice(0, 30) || 'Profil';
@@ -7010,7 +7072,9 @@ function revealWord() {
         gesehen.add(vorhanden);
         if (plan.neu.includes(vorhanden)) return;
         const felder = Object.keys(VERGLEICHSFELDER)
-          .filter(feld => vergleichsWert(vorhanden.stammdaten?.[feld]) !== vergleichsWert(eintrag.stammdaten[feld]));
+          .filter(feld => vergleichsWert(vorhanden.stammdaten?.[feld]) !== vergleichsWert(eintrag.stammdaten[feld])
+            // Ohne das Feld gilt ein Wort als selbst eingetragen (F-64): bei Listenwörtern „ohne Klasse“ (null) nachtragen
+            || (feld === 'grundwortschatz' && feld in eintrag.stammdaten && !(feld in (vorhanden.stammdaten || {}))));
         (felder.length ? plan.abweichend : plan.gleich).push({ wort: vorhanden, eintrag, felder });
         return;
       }
@@ -7187,11 +7251,14 @@ function revealWord() {
     if (!confirm(`${scope} Boxen, Prüfungsdaten und Fehlerzähler werden auf den Anfang gesetzt. Bist du sicher?`)) return;
     if (!confirm('Möchtest du wirklich alle Lernstände zurücksetzen?')) return;
 
-    const resetWords = state.words.map((word, index) => ({
+    // Die ersten wartenden Wörter der Klassenstufe (F-64) kommen nach Box 1
+    const passt = klassePasst();
+    const erste = new Set(state.words.filter(w => passt({ stammdaten: w.stammdaten })).slice(0, LeitnerModule.MAX_BOX_ONE_WORDS));
+    const resetWords = state.words.map(word => ({
       ...word,
       userdaten: {
         ...word.userdaten,
-        box: index < LeitnerModule.MAX_BOX_ONE_WORDS ? 1 : 0,
+        box: erste.has(word) ? 1 : 0,
         letztePruefung: null,
         fehlerZaehler: 0
       }
@@ -7302,9 +7369,11 @@ function revealWord() {
     }
 
     const gesperrt = gegenstandGesperrt();
+    const passt = klassePasst();
     ul.innerHTML = visibleWords.map(({ word, index }) => {
       const wordText = escapeHtml(word.stammdaten.wort)
-        + (gesperrt(word) ? ' <span class="speicher-gegenstand" title="Gegenstand: rückt erst nach Box 1, wenn das Kind ihn findet, tauscht oder baut">🔒 Gegenstand</span>' : '');
+        + (gesperrt(word) ? ' <span class="speicher-gegenstand" title="Gegenstand: rückt erst nach Box 1, wenn das Kind ihn findet, tauscht oder baut">🔒 Gegenstand</span>' : '')
+        + (passt(word) ? '' : ` <span class="speicher-gegenstand" title="Rückt nicht nach, weil im Profil eine Klassenstufe gewählt ist">⏸️ ${word.stammdaten.grundwortschatz === '3/4' ? 'Klasse 3/4' : 'ohne Klasse'}</span>`);
       return `
       <li class="word-list-entry">
        <span class="word-list-emoji" aria-hidden="true">${wortBildHtml(word)}</span>
@@ -8127,7 +8196,7 @@ function revealWord() {
       const muenze = ExpeditionModule.naechsteMuenze(daten, insel);
       if (!muenze) return;
       if (!confirm(`Expedition ${InselName.zu(insel)} starten?\n\nZiel: ${muenze.name}-Münze\n${muenze.woerter} Wörter`)) return;
-      if (!ExpeditionModule.starte(state.words, daten, insel, rangIndex())) return;
+      if (!ExpeditionModule.starte(state.words, daten, insel, rangIndex(), klassePasst())) return;
       if (!speichereExpeditionen(daten)) {
         alert('Die Expedition konnte nicht gespeichert werden.');
         return;
@@ -9036,6 +9105,7 @@ function revealWord() {
     hafenTeil,
     gegenstandTaufen,
     setRueckfall,
+    zeigeKlassenHinweis,
     toggleTrainingsfeld,
     trainingStarten,
     trainingBeenden,
