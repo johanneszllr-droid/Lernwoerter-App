@@ -2679,7 +2679,7 @@ const SchwierigkeitModule = (() => {
 // damit Lernstand, Münzen und gekaufte Seekarten gültig bleiben. Etiketten ohne Eintrag heißen „<Etikett>-Insel“.
 // ============================================================================
 const InselName = (() => {
-  // Natur, Frühling und Urlaub sind keine eigenen Inseln mehr; ihre Namen bleiben für schon eroberte Münzen.
+  // Fußball (seit F-62 bei Sport), Natur, Frühling und Urlaub sind keine eigenen Inseln mehr; ihre Namen bleiben für schon eroberte Münzen.
   // Etikett: [Name, wohin („Expedition …“), wen („Du hast … entdeckt“), wo („… wartet eine Münze“)]
   const NAMEN = {
     'Tiere': ['Fuchsfelsen', 'zum', 'den', 'auf dem'],
@@ -2688,7 +2688,7 @@ const InselName = (() => {
     'Wald': ['Eichelwald', 'zum', 'den', 'im'],
     'Natur': ['Käferwiese', 'zur', 'die', 'auf der'],
     'Essen&Trinken': ['Hungerfelsen', 'zum', 'den', 'auf dem'],
-    'Sport': ['Tal der Erschöpfung', 'zum', 'das', 'im'],
+    'Sport': ['Grätschenacker', 'zum', 'den', 'auf dem'],
     'Sommer': ['Bucht der langen Tage', 'zur', 'die', 'in der'],
     'Frühling': ['Blütenbucht', 'zur', 'die', 'in der'],
     'Herbst': ['Sturmwald', 'zum', 'den', 'im'],
@@ -2707,7 +2707,7 @@ const InselName = (() => {
   const kurz = insel => eintrag(insel)?.[0] || insel.replace('&', ' & ');      // Karte, Liste im Hafen
   const titel = insel => eintrag(insel)?.[0] || `${kurz(insel)}-Insel`;
   const mit = (nr, sonst) => insel => `${eintrag(insel)?.[nr] || sonst} ${titel(insel)}`;
-  // Lange Namen auf der Schatzkarte in zwei Zeilen: „Tal der“ / „Erschöpfung“
+  // Lange Namen auf der Schatzkarte in zwei Zeilen: „Strudel der“ / „Zeit“
   const zeilen = insel => {
     const name = kurz(insel), i = name.indexOf(' der ');
     return i > 0 ? [name.slice(0, i + 4), name.slice(i + 5)] : [name];
@@ -2768,7 +2768,7 @@ const ExpeditionModule = (() => {
   const SAISON_ETIKETTEN = ['Fasching', 'Halloween', 'Weihnachten', 'Silvester'];
   // Inseln nach Schulthemen (26.12.2026): Diese Etiketten haben keine eigene Insel, ihre Wörter liegen auf einer anderen.
   // „Schrift“ sind Wörter rund um Sprache, die keine Fremdwörter sind (sonst würden sie als schwer gelten).
-  const INSEL_VON = { 'Natur': 'Wald', 'Frühling': 'Sommer', 'Urlaub': 'Sommer', 'Autos': 'Länder', 'Eishockey': 'Sport', 'Raumfahrt': 'Weltall', 'Schrift': 'Fremdwörter' };
+  const INSEL_VON = { 'Fußball': 'Sport', 'Natur': 'Wald', 'Frühling': 'Sommer', 'Urlaub': 'Sommer', 'Autos': 'Länder', 'Eishockey': 'Sport', 'Raumfahrt': 'Weltall', 'Schrift': 'Fremdwörter' };
   const inselVon = etikett => INSEL_VON[etikett] || etikett;
   // Schon gekaufte Seekarten und begonnene Expeditionen alter Inseln: Halloween und Eishockey wurden ersetzt.
   // Gespeichert bleibt immer der alte Name, damit nichts verloren geht.
@@ -3257,12 +3257,12 @@ const GEGENSTAND_DATEN = {
   gegenstaendeJeRang: {"Schiffsjunge": ["Piratenhemd", "Stiefel"], "Matrose": ["Kompass", "Fernrohr"], "Smutje": ["Hartkeks", "Gewürzbeutel", "Salz", "Sanduhr", "Kupferkessel"], "Navigator": ["Sextant", "Seekarte"], "Steuermann": ["Steuerrad", "Logbuch"], "Kapitän": ["Kapitänskajüte", "Piratenkodex"], "Admiral": ["Goldkompass", "Admiralssäbel", "Pistole", "Meerwasseraquarium", "Dreispitz", "Teleskop", "Schiffschronometer", "Parfüm"], "Entdecker": ["Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett", "Lupe"]},
   // Ausrüstung je Insel (F-37): alle nötig, bevor die Expedition startet (Gebiet der Insel)
   // Rang je Insel (F-37): ab diesem Rang darf das Gebiet der Insel befahren werden
-  rangJeInsel: {"Gemeinschaft": "Schiffsjunge", "Tiere": "Schiffsjunge", "Wald": "Matrose", "Essen&Trinken": "Matrose", "Sport": "Smutje", "Fußball": "Smutje", "Körper": "Smutje", "Herbst": "Navigator", "Winter": "Navigator", "Sommer": "Steuermann", "Fremdwörter": "Steuermann", "Wüste": "Kapitän", "Länder": "Kapitän", "Zeit": "Admiral", "Technik": "Admiral", "Weltall": "Entdecker", "Meer": "Entdecker"},
+  rangJeInsel: {"Gemeinschaft": "Schiffsjunge", "Tiere": "Schiffsjunge", "Wald": "Matrose", "Essen&Trinken": "Matrose", "Sport": "Smutje", "Körper": "Smutje", "Herbst": "Navigator", "Winter": "Navigator", "Sommer": "Steuermann", "Fremdwörter": "Steuermann", "Wüste": "Kapitän", "Länder": "Kapitän", "Zeit": "Admiral", "Technik": "Admiral", "Weltall": "Entdecker", "Meer": "Entdecker"},
   // Schiff je Insel (F-37): nötig, um das Gebiet der Insel zu befahren
-  schiffJeInsel: {"Gemeinschaft": "Ruderboot", "Tiere": "Ruderboot", "Wald": "Küstensegler", "Essen&Trinken": "Küstensegler", "Sport": "Küstensegler", "Fußball": "Küstensegler", "Körper": "Küstensegler", "Sommer": "Fregatte", "Fremdwörter": "Fregatte", "Wüste": "Expeditionsschiff", "Länder": "Expeditionsschiff", "Zeit": "Expeditionsschiff", "Technik": "Expeditionsschiff", "Weltall": "U-Boot", "Meer": "U-Boot"},
-  ausruestungJeInsel: {"Gemeinschaft": ["Schaufel", "Kerze"], "Tiere": ["Schaufel", "Kerze"], "Wald": ["Laterne", "Spitzhacke"], "Essen&Trinken": ["Laterne", "Spitzhacke"], "Sport": ["Medizin", "Zitrone"], "Fußball": ["Medizin", "Zitrone"], "Körper": ["Medizin", "Zitrone"], "Herbst": ["Sturmsegel", "Rettungsring", "Sturmlaterne"], "Winter": ["Sturmsegel", "Rettungsring", "Sturmlaterne"], "Sommer": ["Fackel", "Sprengladung"], "Fremdwörter": ["Fackel", "Sprengladung"], "Wüste": ["Harpune"], "Länder": ["Harpune"], "Zeit": ["Waffen"], "Technik": ["Waffen"]},
+  schiffJeInsel: {"Gemeinschaft": "Ruderboot", "Tiere": "Ruderboot", "Wald": "Küstensegler", "Essen&Trinken": "Küstensegler", "Sport": "Küstensegler", "Körper": "Küstensegler", "Sommer": "Fregatte", "Fremdwörter": "Fregatte", "Wüste": "Expeditionsschiff", "Länder": "Expeditionsschiff", "Zeit": "Expeditionsschiff", "Technik": "Expeditionsschiff", "Weltall": "U-Boot", "Meer": "U-Boot"},
+  ausruestungJeInsel: {"Gemeinschaft": ["Schaufel", "Kerze"], "Tiere": ["Schaufel", "Kerze"], "Wald": ["Laterne", "Spitzhacke"], "Essen&Trinken": ["Laterne", "Spitzhacke"], "Sport": ["Medizin", "Zitrone"], "Körper": ["Medizin", "Zitrone"], "Herbst": ["Sturmsegel", "Rettungsring", "Sturmlaterne"], "Winter": ["Sturmsegel", "Rettungsring", "Sturmlaterne"], "Sommer": ["Fackel", "Sprengladung"], "Fremdwörter": ["Fackel", "Sprengladung"], "Wüste": ["Harpune"], "Länder": ["Harpune"], "Zeit": ["Waffen"], "Technik": ["Waffen"]},
   // Gebiet je Insel und je Gebiet die Erklärung des Papageis, warum man Schiff und Ausrüstung braucht
-  gebietJeInsel: {"Gemeinschaft": "Küstengebiet", "Tiere": "Küstengebiet", "Wald": "Offenes Wasser", "Essen&Trinken": "Offenes Wasser", "Sport": "Skorbut-Gebiet", "Fußball": "Skorbut-Gebiet", "Körper": "Skorbut-Gebiet", "Herbst": "Wirbelsturm", "Winter": "Wirbelsturm", "Sommer": "Tiefsee", "Fremdwörter": "Tiefsee", "Wüste": "Krakengebiet", "Länder": "Krakengebiet", "Zeit": "Piratengebiet", "Technik": "Piratengebiet", "Weltall": "Niemandsland", "Meer": "Niemandsland"},
+  gebietJeInsel: {"Gemeinschaft": "Küstengebiet", "Tiere": "Küstengebiet", "Wald": "Offenes Wasser", "Essen&Trinken": "Offenes Wasser", "Sport": "Skorbut-Gebiet", "Körper": "Skorbut-Gebiet", "Herbst": "Wirbelsturm", "Winter": "Wirbelsturm", "Sommer": "Tiefsee", "Fremdwörter": "Tiefsee", "Wüste": "Krakengebiet", "Länder": "Krakengebiet", "Zeit": "Piratengebiet", "Technik": "Piratengebiet", "Weltall": "Niemandsland", "Meer": "Niemandsland"},
   gebietWarum: {"Küstengebiet": "Arrr, das Küstengebiet! Da ist das Wasser flach und zahm wie ein Goldfisch. Dafür reicht ein Ruderboot! Die alten Piraten haben ihre Schätze hier tief im Sand vergraben. Mit bloßen Händen würdest du ewig buddeln, darum brauchst du eine Schaufel! Und die Kerze leuchtet dir in finsteren Höhlen.", "Offenes Wasser": "Ahoi, offenes Wasser! Hier ist weit und breit kein Land in Sicht. Bis dahin rudern? Da fallen dir ja die Arme ab! Hiss lieber das Segel vom Küstensegler, dann schiebt dich der Wind. Die Laterne pustet kein Wind aus. Und die Inseln hier sind aus hartem Fels, da hilft keine Schaufel! Die Schätze stecken im Stein, und nur die Spitzhacke klopft sie heraus.", "Skorbut-Gebiet": "Hör gut zu, Schiffskamerad! Bis ins Skorbut-Gebiet segelt man viele Wochen. Wer so lange kein frisches Obst futtert, wird krank. Das nennen Piraten Skorbut! Darum: Zitronen an Bord! Und Medizin, falls doch einer schlappmacht.", "Wirbelsturm": "Beim Klabautermann! Im Wirbelsturm heult der Wind. Ein normales Segel reißt da in Fetzen, also her mit dem Sturmsegel! Geht einer über Bord, wirfst du ihm den Rettungsring zu. Und die Sturmlaterne leuchtet dir sogar bei Blitz und Donner.", "Tiefsee": "Festhalten! In der Tiefsee sind die Wellen so hoch wie ein Haus. Kleine Boote kippen da um wie Nussschalen, nur die große Fregatte hält das aus. Die Fackel leuchtet dir in die finsteren Höhlen. Aber pass auf: Riesige Felsbrocken versperren die Eingänge! Die sind zu schwer zum Wegschieben und zu hart für die Spitzhacke. Darum brauchst du eine Sprengladung. KAWUMM, und der Weg ist frei!", "Krakengebiet": "Psst, nicht so laut! Im Krakengebiet wohnt ein riesiger Krake. Mit seinen Armen schnappt er sich ganze Schiffe! Nur das Expeditionsschiff mit seiner Panzerung ist stark genug. Und mit der Harpune hältst du das Biest auf Abstand. Brrr!", "Piratengebiet": "Arrr, das Piratengebiet! Hier lauern fremde Piraten auf Beute, diese Halunken! Gegen dein Expeditionsschiff mit Panzerung und Kanonen haben sie keine Chance. Und mit deinen Waffen verteidigst du deinen Schatz.", "Niemandsland": "Ins Niemandsland hat sich noch kein Pirat getraut! Oben lauern Stürme, Kraken und Halunken. Aber mit dem U-Boot tauchst du einfach unter allem hindurch. Blubb, blubb!"},
   // Begleiter (F-47): Name → Rang, bei dessen Erreichen er zufliegt (Wort in Box 1, ab Box 2 Gefährte)
   begleiter: {"Papagei": "Schiffsjunge"},
@@ -4219,12 +4219,10 @@ const SchatzkarteModule = (() => {
   const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   // Inseln wie im MuenzModule (THEMEN): Name + Symbol, feste Plätze auf der Karte
   const NAMEN = [
-    ['Gemeinschaft','🔥'], ['Tiere','🦊'], ['Wald','🌲'], ['Essen&Trinken','🧀'], ['Sport','🏃'], ['Fußball','⚽'],
+    ['Gemeinschaft','🔥'], ['Tiere','🦊'], ['Wald','🌲'], ['Essen&Trinken','🧀'], ['Sport','⚽'],
     ['Körper','🦴'], ['Herbst','🍂'], ['Winter','❄️'], ['Sommer','🌻'], ['Fremdwörter','💬'], ['Wüste','🐪'],
     ['Länder','🧭'], ['Zeit','⏳'], ['Technik','💡'], ['Weltall','🌘'], ['Meer','👻']
   ];
-  // Nebenstation: liegt neben dem Weg und hat keine Nummer
-  const NEBENSTATION = { 'Fußball': 'Sport' };
   // Gebiete (F-35) wie in dashboard/spielwelt-daten.js; ihre Plätze auf der Karte stehen in gebietsGrenzen()
   const GEBIETE = [
     { name: 'Küstengebiet', symbol: '🏖️' },
@@ -4245,18 +4243,18 @@ const SchatzkarteModule = (() => {
     { name: 'Rubin', dunkel: '#5c0418',   farbe: '#b01030', hell: '#ff9dab' }
   ];
   const HAFEN = [80, 688];
-  // Feste Plätze der 16 Stationen und der Nebenstation: Schlangenlinie, je Gebiet 2 Stationen
+  // Feste Plätze der 16 Stationen: Schlangenlinie, je Gebiet 2 Stationen
   const INSEL_PLAETZE = [
     [215, 672], [390, 650],   [610, 668], [815, 650],              // Küstengebiet, Offenes Wasser
-    [850, 478], [725, 506], [600, 484],   [390, 480], [204, 498],  // Skorbut-Gebiet (Mitte: Nebenstation Fußball), Wirbelsturm
+    [850, 478], [600, 484],   [390, 480], [204, 498],              // Skorbut-Gebiet, Wirbelsturm
     [208, 322], [384, 300],   [590, 306], [840, 302],              // Tiefsee, Krakengebiet
     [790, 134], [602, 132],   [366, 130], [170, 146]               // Piratengebiet, Niemandsland
   ];
   const REIHE_ABSTAND = 175;
   const schiffBild = anzahl => {
-    const name = anzahl >= 16 && GEGENSTAND_DATEN.bilder['U-Boot'] ? 'U-Boot' // erst, wenn es ein Bild gibt
-      : anzahl >= 12 ? 'Expeditionsschiff'
-      : anzahl >= 10 ? 'Fregatte'
+    const name = anzahl >= 15 && GEGENSTAND_DATEN.bilder['U-Boot'] ? 'U-Boot' // erst, wenn es ein Bild gibt
+      : anzahl >= 11 ? 'Expeditionsschiff'
+      : anzahl >= 9 ? 'Fregatte'
       : anzahl >= 3 ? 'Küstensegler'
       : 'Ruderboot';
     return `./images/items/${encodeURIComponent(GEGENSTAND_DATEN.bilder[name])}.webp`;
@@ -4433,10 +4431,10 @@ const SchatzkarteModule = (() => {
     const namen = new Set(stand.map(e => e.insel));
     const nebel = inseln.filter(([name]) => !namen.has(name));
     const bewegt = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const anleger = [hafen, ...inseln.filter(([name]) => !NEBENSTATION[name]).map(([, , x, y]) => [x, y + 30])];
-    // Nummer auf dem Weg; die Nebenstation zählt nicht mit
-    const weg = inseln.filter(([name]) => !NEBENSTATION[name]).map(([name]) => name);
-    const inselNummer = (name, x, y, farbe) => NEBENSTATION[name] ? '' : nummer(x, y, weg.indexOf(name) + 1, farbe);
+    const anleger = [hafen, ...inseln.map(([, , x, y]) => [x, y + 30])];
+    // Nummer auf dem Weg
+    const weg = inseln.map(([name]) => name);
+    const inselNummer = (name, x, y, farbe) => nummer(x, y, weg.indexOf(name) + 1, farbe);
     const papier = seekartenPapier(hoehe);
     let s = `
     <defs>
@@ -4470,12 +4468,6 @@ const SchatzkarteModule = (() => {
     s += `<path d="${ganzeRoute}" fill="none" stroke="#6b4a22" stroke-width="8" stroke-dasharray="1 13" stroke-linecap="round" opacity=".7"/>
       <path d="${ganzeRoute}" fill="none" stroke="#f8ecd0" stroke-width="4.5" stroke-dasharray="1 13" stroke-linecap="round"/>`;
 
-    // Kurzer Abzweig zur Nebenstation
-    for (const [name, bei] of Object.entries(NEBENSTATION)) {
-      const a = inseln.find(([n]) => n === name), b = inseln.find(([n]) => n === bei);
-      s += `<path d="M${b[2]},${b[3] + 30} Q${(a[2] + b[2]) / 2},${b[3] + 52} ${a[2]},${a[3] + 30}" fill="none" stroke="#6b4a22" stroke-width="3" stroke-dasharray="1 8" stroke-linecap="round"/>`;
-    }
-
     // Nebelschwaden um die unentdeckten Inseln
     const rn = zufall(99);
     let wolken = '';
@@ -4492,7 +4484,7 @@ const SchatzkarteModule = (() => {
 
     // Entdeckte Strecke in der Reihenfolge des persönlichen Lernstands.
     if (entdeckt.length) {
-      const d = route([hafen, ...entdeckt.filter(([name]) => !NEBENSTATION[name]).map(i => [i[2], i[3] + 30])]);
+      const d = route([hafen, ...entdeckt.map(i => [i[2], i[3] + 30])]);
       s += `<path d="${d}" fill="none" stroke="#a3361f" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round"/>`;
     }
 
@@ -7325,10 +7317,9 @@ function revealWord() {
   const PIRAT_SCHATZ = {
     'Tiere': 'Dort bewacht ein uralter Fuchs einen goldenen Knochen. Sagt man.',
     'Winter': 'Dort liegt eine Krone aus Eis, die niemals schmilzt. Angeblich.',
-    'Fußball': 'Dort soll ein Pokal vergraben sein, größer als mein Holzbein!',
     'Wald': 'Dort steht ein hohler Baum, randvoll mit Gold. Hat mir ein Specht erzählt.',
     'Essen&Trinken': 'Dort steht eine Truhe, die nach Pfannkuchen duftet. Mehr sage ich nicht!',
-    'Sport': 'Dort liegen hundert goldene Medaillen im Sand. Oder waren es zwei?',
+    'Sport': 'Dort soll ein Pokal vergraben sein, größer als mein Holzbein!',
     'Sommer': 'Dort glitzert ein Schatz, so hell, dass man ihn nur mit Augenklappe ansehen kann!',
     'Herbst': 'Dort fallen Goldstücke von den Bäumen. Schwört mein Papagei.',
     'Fremdwörter': 'Dort liegt ein Buch mit geheimen Zauberwörtern. Ich konnte es nur nicht lesen.',
