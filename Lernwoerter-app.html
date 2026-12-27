@@ -581,8 +581,8 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .muenze-bronze  { --m1: #b8733a; --m2: #e7ad78; --m3: #8a5426; --mtext: #4a2a0f; }
 .muenze-silber  { --m1: #9aa6b2; --m2: #eef2f6; --m3: #6b7785; --mtext: #2b333c; }
 .muenze-gold    { --m1: #e6b422; --m2: #fff1a8; --m3: #b8860b; --mtext: #4a3300; }
-.muenze-diamant { --m1: #38bdf8; --m2: #e0f7ff; --m3: #0284c7; --mtext: #073b57; }
-.muenze-atomic  { --m1: #22c55e; --m2: #d9ffb3; --m3: #15803d; --mtext: #0b3d1c; }
+.muenze-diamant { --m1: #8fd0f2; --m2: #f4fbff; --m3: #4a9fd4; --mtext: #073b57; } /* Kristall */
+.muenze-atomic  { --m1: #be1238; --m2: #ffd9e0; --m3: #7f0a24; --mtext: #4a0212; } /* Rubin */
 .expeditionen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
 /* T-006: kompakte Insel-Karte in Materialfarbe. Ein Grauschleier über der ganzen Karte (samt Münze) deckt den
    noch nicht eroberten Teil ab und weicht mit dem Fortschritt von links nach rechts (0 % ganz grau, 100 % glänzend).
@@ -2725,12 +2725,13 @@ const InselName = (() => {
 // Expeditionen gibt es nur auf entdeckten Inseln (T-039, siehe entdeckteInseln im UIController).
 
 const ExpeditionModule = (() => {
+  // key steht in gespeicherten Lernständen und bleibt darum: diamant = Kristall, atomic = Rubin (F-61)
   const LEITER = [
     { key: 'bronze',  name: 'Bronze',  woerter: 3,  stufe: 1, pflicht4: 0,  wert: 25 },
     { key: 'silber',  name: 'Silber',  woerter: 5,  stufe: 1, pflicht4: 0,  wert: 50 },
     { key: 'gold',    name: 'Gold',    woerter: 5,  stufe: 3, pflicht4: 0,  wert: 100 },
-    { key: 'diamant', name: 'Diamant', woerter: 15, stufe: 4, pflicht4: 5,  wert: 250 },
-    { key: 'atomic',  name: 'Atomic',  woerter: 30, stufe: 4, pflicht4: 10, wert: 500 }
+    { key: 'diamant', name: 'Kristall', woerter: 15, stufe: 4, pflicht4: 5,  wert: 250 },
+    { key: 'atomic',  name: 'Rubin',   woerter: 30, stufe: 4, pflicht4: 10, wert: 500 }
   ];
   const leer = () => ({ laufend: {}, verdient: [] });
   const dWert = w => SchwierigkeitModule.wert(w.stammdaten);
@@ -2826,7 +2827,7 @@ const ExpeditionModule = (() => {
   }
   // Wörter für die Münze auswählen (beim Start festgelegt):
   // Bronze/Silber (Stufe 1): erst Stufe-1-Wörter, nur bei Mangel aufwärts (2, 3, 4).
-  // Gold/Diamant/Atomic: erst Wörter ab der bevorzugten Stufe (schwerere immer erlaubt), dann von oben nach unten auffüllen;
+  // Gold/Kristall/Rubin: erst Wörter ab der bevorzugten Stufe (schwerere immer erlaubt), dann von oben nach unten auffüllen;
   // innerhalb einer Gruppe heute fällige zuerst, dann noch nicht in früheren Münzen gewesene (O-24), sonst zufällig;
   // Truhen-Wörter (B6) nur zum Auffüllen (F-17).
   function auswahl(words, daten, insel, muenze) {
@@ -2900,14 +2901,16 @@ const ExpeditionModule = (() => {
 
 // ============================================================================
 // MODUL 4e: MÜNZ-GRAFIKEN
-// Kopie von muenzen/muenz-generator.js aus der Werkstatt (Stand 04.12.2026),
-// beim Einbau „rubin“ in „diamant“ umbenannt. Änderungen am Generator hier nachziehen.
+// Unveränderte Kopie von dashboard/muenz-generator.js aus der Werkstatt (Stand 27.12.2026).
+// Änderungen am Generator hier nachziehen.
 // ============================================================================
 /*
  * MuenzModule – erzeugt Belohnungsmünzen für die Lernwörter-App.
  *
  * Jede Münze hat denselben Aufbau:
- *   - Material (bronze, silber, gold, diamant, atomic) bestimmt Farben und Effekte
+ *   - Material (bronze, silber, gold, diamant, atomic) bestimmt Farben und Effekte.
+ *     Die Schlüssel diamant und atomic heißen seit 27.12.2026 für das Kind „Kristall“ und „Rubin“.
+ *     Sie bleiben gleich, weil sie in den gespeicherten Lernständen stehen.
  *   - Thema (= Tag eines Lernworts, z. B. "Fußball", "Tiere") bestimmt
  *     die Umschrift oben und das Bild in der Mitte
  *   - Unten steht immer „★ 1 <MATERIAL>TALER ★“
@@ -2931,10 +2934,14 @@ const MuenzModule = (() => {
       c: ["#e3e6ea","#b4bac2","#8a9099","#f4f5f7","#9aa0a8","#5f656d","#fbfcfd","#b9bfc7","#4a4f56","#7d838b","#9ea4ac","#8d939b","#6f757d"] },
     gold: { name: "Gold", taler: "GOLDTALER", stern: "★",
       c: ["#f5d76e","#d4a62a","#9c7412","#fff1b8","#c9971f","#7a5a0a","#fff6cf","#e2bb45","#5a4206","#a87d12","#c99a2a","#b58a1a","#7f5c0c"] },
-    diamant: { name: "Diamant", taler: "DIAMANTTALER", stern: "★", schliff: "brillant", geschliffen: true, facetten: true,
-      c: ["#2b9fd6","#258ac5","#0d5f9b","#8bdcff","#31a7de","#126694","#77c8f0","#4aa9d3","#064669","#1b7bab","#70c4ec","#267da8","#145a7c"] },
-    atomic: { name: "Atomic", taler: "ATOMTALER", stern: "☢", schliff: "brillant", geschliffen: true, facetten: true, leuchten: true, versatzY: 90,
-      c: ["#b6ff3a","#5ccc10","#235a05","#4a4f3a","#262a1a","#0d0f08","#f4ffc8","#c4f55a","#0f2a02","#2b5f08","#2b5f08","#3d7a0c","#173d03"] },
+    // Edelsteine: edelstein = Farbtöne der geschliffenen Facetten (dunkel → hell), glas = Deckkraft von Mitte, Fläche und Rand,
+    // bildtoene = Farbverlauf des Bilds (dunkel → hell), schein = Farbe des Leuchtens rund um die Münze
+    diamant: { name: "Kristall", taler: "KRISTALLTALER", stern: "★", glas: [0.6, 0.7, 0.85], schein: "#3db4ff",
+      edelstein: ["#4a9bd1","#74b9e4","#9dd0f0","#c3e5f8","#e2f4fd","#ffffff"], bildtoene: ["#07294d", "#2f86c8", "#d3eefc"],
+      c: ["#f4fbff","#b5def5","#5aaee0","#d9f0fc","#7cc0e8","#3b8fc4","#f4fbff","#a9d8f2","#0f4c75","#1d6fa8","#6db9e3","#5aa9d8","#062f55"] },
+    atomic: { name: "Rubin", taler: "RUBINTALER", stern: "★", glas: [0.86, 0.88, 0.94], schein: "#e0002d",
+      edelstein: ["#3a0010","#5e0018","#850020","#ab0329","#d20a35","#f5264f"], bildtoene: ["#4a0014", "#ff7d94", "#fff4f5"],
+      c: ["#e3103c","#a80228","#4a0012","#c4123a","#6e001b","#30000c","#ffdce1","#ff6a83","#24000a","#5e0018","#ff6a83","#ff6a83","#fff1f3"] },
   };
 
   // Thema (wie im Tag geschrieben) -> Umschrift und Bild.
@@ -2942,7 +2949,7 @@ const MuenzModule = (() => {
   const THEMEN = {
     "Fußball":       { text: "FUSSBALL",        bild: "ball" },
     "Eishockey":     { text: "EISHOCKEY",       bild: "🏒" },
-    "Sport":         { text: "SPORT",           bild: "🏃" },
+    "Sport":         { text: "SPORT",           bild: "ball" },
     "Tiere":         { text: "TIERE",           bild: "🦊" },
     "Wald":          { text: "WALD",            bild: "🌲" },
     "Natur":         { text: "NATUR",           bild: "🌼" },
@@ -2996,57 +3003,31 @@ const MuenzModule = (() => {
     return p.join(" ");
   }
 
-  function schliffPolygon(schliff, radius) {
-    const cx = 200, cy = 200;
-    const hoehenfaktor = schliff === "brillant" ? 1.15 : 1;
-    if (schliff === "smaragd") {
-      const breite = radius, hoehe = radius * 0.72;
-      const s = radius * 0.22;
-      return [
-        [cx - breite + s, cy - hoehe], [cx + breite - s, cy - hoehe],
-        [cx + breite, cy - hoehe + s], [cx + breite, cy + hoehe - s],
-        [cx + breite - s, cy + hoehe], [cx - breite + s, cy + hoehe],
-        [cx - breite, cy + hoehe - s], [cx - breite, cy - hoehe + s]
-      ].map(p => p.map(v => v.toFixed(1)).join(",")).join(" ");
+  // Brillantschliff von oben: Tafel in der Mitte, darum zwei Kränze aus Facetten. Licht fällt von links oben ein
+  // und tritt rechts unten wieder aus, darum sind beide Seiten heller; Nachbarn unterscheiden sich immer im Ton.
+  function edelsteinFacetten(toene) {
+    const n = 16, schritt = 360 / n;
+    const punkt = (r, grad) => (200 + r * Math.cos(grad * Math.PI / 180)).toFixed(1) + "," + (200 + r * Math.sin(grad * Math.PI / 180)).toFixed(1);
+    const facette = (grad, versatz, ecken, deckkraft) => {
+      const licht = Math.abs(Math.cos((grad - 45) * Math.PI / 180)); // 1 = auf der Lichtachse
+      const ton = Math.max(0, Math.min(toene.length - 1, Math.round(licht * 2.6 + versatz)));
+      return `<polygon points="${ecken.join(" ")}" fill="${toene[ton]}" opacity="${deckkraft}" stroke="${toene[5]}" stroke-width="0.8" stroke-opacity="0.45" stroke-linejoin="round"/>`;
+    };
+    let s = "";
+    for (let i = 0; i < n; i++) {
+      const a = i * schritt, b = a + schritt, m = a + schritt / 2;
+      s += facette(m, i % 2 ? 1.6 : 0.2, [punkt(192, a), punkt(192, m), punkt(162, m)], 0.95);
+      s += facette(m, i % 2 ? 0 : 2.4, [punkt(192, m), punkt(192, b), punkt(162, m)], 0.95);
+      s += facette(a, i % 2 ? 2.2 : 0.8, [punkt(192, a), punkt(162, a - schritt / 2), punkt(112, a), punkt(162, m)], 0.55);
+      s += facette(m, i % 2 ? 0.2 : 1.8, [punkt(162, m), punkt(112, a), punkt(112, b)], 0.55);
     }
-
-    return [
-      [-0.55, -0.78], [0.55, -0.78], [1, -0.32], [0, 0.78], [-1, -0.32]
-    ].map(([x, y]) =>
-      (cx + radius * x).toFixed(1) + "," + (cy + radius * y * hoehenfaktor).toFixed(1)
-    ).join(" ");
+    return s;
   }
 
-  function steinFacetten(schliff, c, r) {
-    const cx = 200, cy = 200;
-    const hoehenfaktor = schliff === "brillant" ? 1.15 : 1;
-    const facetten = schliff === "smaragd"
-      ? [
-          [6, [[-0.48, -0.36], [0.48, -0.36], [0.48, 0.36], [-0.48, 0.36]]],
-          [0, [[-0.76, -0.66], [-0.48, -0.36], [-0.48, 0.36], [-0.76, 0.66], [-1, 0.42], [-1, -0.42]]],
-          [3, [[0.76, -0.66], [0.48, -0.36], [0.48, 0.36], [0.76, 0.66], [1, 0.42], [1, -0.42]]],
-          [1, [[-0.76, -0.66], [-0.48, -0.36], [0, -0.36], [0, -0.66]]],
-          [0, [[0, -0.66], [0.48, -0.36], [0.76, -0.66]]],
-          [2, [[-0.48, 0.36], [0, 0.36], [0, 0.66], [-0.76, 0.66]]],
-          [1, [[0, 0.36], [0.48, 0.36], [0.76, 0.66], [0, 0.66]]]
-        ]
-      : [
-          [0, [[-0.55, -0.78], [0, -0.78], [-0.48, -0.32]]],
-          [1, [[-0.55, -0.78], [-1, -0.32], [-0.48, -0.32]]],
-          [6, [[0, -0.78], [-0.48, -0.32], [0.48, -0.32]]],
-          [0, [[0, -0.78], [0.55, -0.78], [0.48, -0.32]]],
-          [1, [[0.55, -0.78], [1, -0.32], [0.48, -0.32]]],
-          [1, [[-1, -0.32], [-0.48, -0.32], [0, 0.78]]],
-          [0, [[-0.48, -0.32], [0.48, -0.32], [0, 0.78]]],
-          [1, [[0.48, -0.32], [1, -0.32], [0, 0.78]]]
-        ];
-
-    return facetten.map(([farbe, punkte]) => {
-      const points = punkte.map(([x, y]) =>
-        (cx + r * x).toFixed(1) + "," + (cy + r * y * hoehenfaktor).toFixed(1)
-      ).join(" ");
-      return `<polygon points="${points}" fill="${c[farbe]}"/>`;
-    }).join("");
+  // Funkelpunkt: Stern mit vier Strahlen
+  function funkeln(x, y, r) {
+    const k = r * 0.12;
+    return `<path d="M${x},${y - r} L${x + k},${y - k} L${x + r},${y} L${x + k},${y + k} L${x},${y + r} L${x - k},${y + k} L${x - r},${y} L${x - k},${y - k} Z" fill="#ffffff"/>`;
   }
 
   function bildFussball(id, c) {
@@ -3089,51 +3070,19 @@ const MuenzModule = (() => {
     const id = "mz-" + material + "-" + Math.random().toString(36).slice(2, 8);
     const oben = t.text, unten = "1 " + m.taler;
     const so = schrift(oben, 22, 8, 300), su = schrift(unten + "    ", 16, 3, 250);
-    const rRand = m.geschliffen ? 198 : 192, rFlaeche = 180;
-    const viewBoxHoehe = 400 + (m.versatzY || 0);
-    const viewBox = "0 0 400 " + viewBoxHoehe;
-    const svgHoehe = groesse * viewBoxHoehe / 400;
-
-    let facetten = "";
-    if (m.facetten) {
-      if (m.geschliffen) {
-        facetten += steinFacetten(m.schliff, c, rRand);
-      } else {
-        for (let i = 0; i < 12; i++) {
-          const a = i * Math.PI / 6;
-          facetten += `<line x1="200" y1="200" x2="${(200 + 180 * Math.cos(a)).toFixed(1)}" y2="${(200 + 180 * Math.sin(a)).toFixed(1)}" stroke="#ffffff" stroke-width="1" opacity="0.18"/>`;
-        }
-      }
-    }
-
-    const leuchten = m.leuchten && !m.geschliffen ? `
-  <filter id="${id}-blur" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="8"/></filter>
-  ${m.geschliffen
-    ? `<polygon points="${schliffPolygon(m.schliff, 190)}" fill="none" stroke="#9dff00" stroke-width="10" filter="url(#${id}-blur)" opacity="0.9">`
-    : `<circle cx="200" cy="200" r="190" fill="none" stroke="#9dff00" stroke-width="10" filter="url(#${id}-blur)" opacity="0.9">`}
-    <animate attributeName="stroke-width" values="6;26;6" dur="1.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
-    <animate attributeName="opacity" values="0.5;1;0.5" dur="1.6s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
-  ${m.geschliffen ? "</polygon>" : "</circle>"}` : "";
+    const rRand = 192, rFlaeche = 180;
+    const glas = m.glas;
 
     const bild = t.bild === "ball" ? bildFussball(id, c) : bildEmoji(id, t.bild);
-    const konturRand = m.geschliffen
-      ? ""
-      : `<circle cx="200" cy="200" r="${rRand}" fill="url(#${id}-rand)"/>`;
-    const konturFlaeche = m.geschliffen
-      ? `<polygon points="${schliffPolygon(m.schliff, rRand)}" fill="url(#${id}-flaeche)"/>`
-      : `<circle cx="200" cy="200" r="${rFlaeche}" fill="url(#${id}-flaeche)" stroke="${c[9]}" stroke-width="2"/>`;
-    const ringKonturen = m.geschliffen
-      ? ""
-      : `<circle cx="200" cy="200" r="170" fill="none" stroke="${c[10]}" stroke-width="5" stroke-dasharray="1 9" stroke-linecap="round"/>
-  <circle cx="200" cy="200" r="160" fill="none" stroke="${c[11]}" stroke-width="1.5"/>
-  <circle cx="200" cy="200" r="158" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.8"/>`;
-
-    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${viewBox}" width="${groesse}" height="${svgHoehe}" role="img" aria-label="${esc(m.name)}-Münze ${esc(oben)}">
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" width="${groesse}" height="${groesse}"${m.schein ? ' style="overflow:visible"' : ""} role="img" aria-label="${esc(m.name)}-Münze ${esc(oben)}">
   <defs>
-    <radialGradient id="${id}-flaeche" cx="35%" cy="30%" r="80%">
+    ${m.edelstein ? `<radialGradient id="${id}-flaeche" cx="58%" cy="62%" r="62%">
+      <stop offset="0%" stop-color="${c[0]}" stop-opacity="${glas[0]}"/><stop offset="45%" stop-color="${m.edelstein[3]}" stop-opacity="${glas[0]}"/>
+      <stop offset="75%" stop-color="${c[1]}" stop-opacity="${glas[1]}"/><stop offset="100%" stop-color="${c[2]}" stop-opacity="${glas[2]}"/>
+    </radialGradient>` : `<radialGradient id="${id}-flaeche" cx="35%" cy="30%" r="80%">
       <stop offset="0%" stop-color="#ffffff"/><stop offset="35%" stop-color="${c[0]}"/>
       <stop offset="70%" stop-color="${c[1]}"/><stop offset="100%" stop-color="${c[2]}"/>
-    </radialGradient>
+    </radialGradient>`}
     <linearGradient id="${id}-rand" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0%" stop-color="${c[3]}"/><stop offset="50%" stop-color="${c[4]}"/><stop offset="100%" stop-color="${c[5]}"/>
     </linearGradient>
@@ -3149,27 +3098,31 @@ const MuenzModule = (() => {
       <feComponentTransfer in="grau" result="hell">
         <feFuncR type="linear" slope="0.8" intercept="0.25"/><feFuncG type="linear" slope="0.8" intercept="0.25"/><feFuncB type="linear" slope="0.8" intercept="0.25"/>
       </feComponentTransfer>
-      <feFlood flood-color="${c[0]}" result="farbe"/>
-      <feBlend in="hell" in2="farbe" mode="multiply" result="getoent"/>
+      ${m.bildtoene ? `<feComponentTransfer in="grau" result="getoent">${["R", "G", "B"].map((k, i) =>
+        `<feFunc${k} type="table" tableValues="${m.bildtoene.map(f => (parseInt(f.slice(1 + 2 * i, 3 + 2 * i), 16) / 255).toFixed(2)).join(" ")}"/>`).join("")}</feComponentTransfer>`
+      : `<feFlood flood-color="${c[0]}" result="farbe"/>
+      <feBlend in="hell" in2="farbe" mode="multiply" result="getoent"/>`}
       <feComposite in="getoent" in2="SourceAlpha" operator="in"/>
     </filter>
+    ${m.schein ? `<filter id="${id}-schein" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="13"/></filter>` : ""}
     <path id="${id}-bogen-oben" d="M 70,200 A 130,130 0 0 1 330,200"/>
     <path id="${id}-bogen-unten" d="M 75,215 A 125,125 0 0 0 325,215"/>
   </defs>
-  <g transform="translate(0 ${m.versatzY || 0})">${leuchten}
-  ${konturRand}
-  ${konturFlaeche}
-  <g>${facetten}</g>
-  ${ringKonturen}
+  ${m.schein ? `<circle cx="200" cy="200" r="194" fill="none" stroke="${m.schein}" stroke-width="30" opacity="0.7" filter="url(#${id}-schein)"/>` : ""}
+  ${m.edelstein
+    ? `<circle cx="200" cy="200" r="186" fill="none" stroke="url(#${id}-rand)" stroke-width="12" opacity="${glas[2]}"/>`
+    : `<circle cx="200" cy="200" r="${rRand}" fill="url(#${id}-rand)"/>`}
+  <circle cx="200" cy="200" r="${rFlaeche}" fill="url(#${id}-flaeche)" stroke="${c[9]}" stroke-width="2"/>
+  ${m.edelstein ? edelsteinFacetten(m.edelstein) : `<circle cx="200" cy="200" r="170" fill="none" stroke="${c[10]}" stroke-width="5" stroke-dasharray="1 9" stroke-linecap="round"/>`}
+  ${m.edelstein ? "" : `<circle cx="200" cy="200" r="160" fill="none" stroke="${c[11]}" stroke-width="1.5"/>
+  <circle cx="200" cy="200" r="158" fill="none" stroke="#ffffff" stroke-width="1" opacity="0.8"/>`}
   <g font-family="Georgia, 'Times New Roman', serif" font-weight="bold" fill="${c[12]}" filter="url(#${id}-praegung)">
     <text font-size="${so.groesse}" letter-spacing="${so.abstand}"><textPath href="#${id}-bogen-oben" startOffset="50%" text-anchor="middle">${esc(oben)}</textPath></text>
     <text font-size="${su.groesse}" letter-spacing="${su.abstand}"><textPath href="#${id}-bogen-unten" startOffset="50%" text-anchor="middle">${m.stern} ${esc(unten)} ${m.stern}</textPath></text>
   </g>
   ${bild}
-  ${m.leuchten ? `<ellipse cx="140" cy="110" rx="70" ry="35" fill="#ffffff" opacity="0.18" transform="rotate(-35 140 110)">
-    <animate attributeName="opacity" values="0.12;0.32;0.12" dur="2.4s" repeatCount="indefinite"/>
-  </ellipse>` : `<ellipse cx="140" cy="110" rx="70" ry="35" fill="#ffffff" opacity="0.18" transform="rotate(-35 140 110)"/>`}
-  </g>
+  ${m.edelstein ? funkeln(98, 54, 24) + funkeln(318, 300, 20) + funkeln(300, 66, 13)
+    : `<ellipse cx="140" cy="110" rx="70" ry="35" fill="#ffffff" opacity="0.18" transform="rotate(-35 140 110)"/>`}
 </svg>`;
   }
 
@@ -4288,8 +4241,8 @@ const SchatzkarteModule = (() => {
     { name: 'Bronze', dunkel: '#7c4a1e',  farbe: '#cd7f32', hell: '#f1c193' },
     { name: 'Silber', dunkel: '#64748b',  farbe: '#94a3b8', hell: '#eef2f7' },
     { name: 'Gold', dunkel: '#a16207',    farbe: '#eab308', hell: '#fff1a8' },
-    { name: 'Diamant', dunkel: '#0369a1', farbe: '#38bdf8', hell: '#e0f7ff' },
-    { name: 'Atomic', dunkel: '#15803d',  farbe: '#22c55e', hell: '#d9ffb3' }
+    { name: 'Kristall', dunkel: '#4a9fd4', farbe: '#a5d8f5', hell: '#ffffff' },
+    { name: 'Rubin', dunkel: '#5c0418',   farbe: '#b01030', hell: '#ff9dab' }
   ];
   const HAFEN = [80, 688];
   // Feste Plätze der 16 Stationen und der Nebenstation: Schlangenlinie, je Gebiet 2 Stationen
@@ -4549,7 +4502,7 @@ const SchatzkarteModule = (() => {
       const stufe = stand[i].stufe;            // höchste eroberte Münze (0 = keine)
       const m = stufe ? MATERIAL[stufe - 1] : null;
       const aussen = umriss(x, y, 42, seed), innen = umriss(x, y - 2, 42, seed, .72);
-      // Schimmer rund um die Insel in der Münzfarbe (Atomic pulsiert)
+      // Schimmer rund um die Insel in der Münzfarbe (Rubin pulsiert)
       if (m) s += `<path d="${umriss(x, y, 42, seed, 1.15)}" fill="${m.farbe}" opacity=".45" filter="url(#karte-weich)">${stufe === 5 && bewegt ? '<animate attributeName="opacity" values=".25;.7;.25" dur="1.8s" repeatCount="indefinite"/>' : ''}</path>`;
       s += kueste(x, y, 42, seed);
       s += m

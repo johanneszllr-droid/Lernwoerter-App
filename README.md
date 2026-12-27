@@ -191,8 +191,8 @@ Jede Insel gehört zu einem Thema (z. B. die Eisklippen zum Winter, die Lagerfeu
 | Bronze | 3 | 25 Erfahrungspunkte |
 | Silber | 5 | 50 Erfahrungspunkte |
 | Gold | 5 (eher schwere) | 100 Erfahrungspunkte |
-| Diamant | 15 (davon mind. 5 sehr schwere) | 250 Erfahrungspunkte |
-| Atomic | 30 (davon mind. 10 sehr schwere) | 500 Erfahrungspunkte |
+| Kristall | 15 (davon mind. 5 sehr schwere) | 250 Erfahrungspunkte |
+| Rubin | 30 (davon mind. 10 sehr schwere) | 500 Erfahrungspunkte |
 
 - Jede Insel ist ein gleich großes **Rechteck in der Farbe der nächsten Münze**. Es ist grau; mit jedem richtig geschriebenen Wort wird mehr glänzende Münzfarbe frei, dazu steht z. B. „2 von 5 Wörtern · 40 %“. Ist heute kein Wort der Expedition mehr dran, steht dort, wann es weitergeht (z. B. „weiter morgen“). Hat eine Insel zu wenige passende Wörter, ist das Rechteck gestrichelt und zeigt, was fehlt.
 - **Antippen** startet die Expedition nach einer kurzen Rückfrage und wechselt zu **Entdecken im Expeditions-Look** (Münzfarbe, Münzsymbol, Knopf *Beenden*). Mehrere Inseln dürfen gleichzeitig laufen.
