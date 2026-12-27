@@ -23972,5 +23972,25 @@
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
+  },
+  {
+    "id": 1795762240257,
+    "stammdaten": {
+      "wort": "Segeltuch",
+      "beispielsatz": "Das Segeltuch ist so fest, dass kein Wind hindurchkommt.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Segeltücher",
+      "emoji": "⛵",
+      "strategie": [
+        "Zerlegen: Segel + Tuch"
+      ],
+      "tags": [
+        "Meer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
   }
 ]
