@@ -68,6 +68,23 @@
  .nav-tab { width: 100%; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 0; border-radius: 13px; background: transparent; color: #475569; font-size: 14px; font-weight: 650; text-align: left; white-space: nowrap; cursor: pointer; transition: background .18s ease, color .18s ease; }
  .nav-tab small { display: block; margin-top: 1px; color: #64748b; font-size: 11px; font-weight: 600; white-space: normal; }
  .nav-tab:hover { background: #f8fafc; }
+/* Elternmenü → Hilfe: Anleitung, „Sprache verbessern“, „App installieren“ */
+.geraet-dialog { width: min(92vw, 480px); max-height: 88vh; overflow-y: auto; padding: 22px; border: 0; border-radius: 20px; color: #334155; font-size: 15px; line-height: 1.5; }
+.geraet-dialog::backdrop { background: rgba(15,23,42,.45); }
+.geraet-dialog h2 { margin: 0 0 6px; color: #1e293b; font-size: 20px; }
+.geraet-dialog h3 { margin: 18px 0 6px; color: #1e293b; font-size: 15px; }
+.geraet-dialog p { margin: 0 0 10px; }
+.geraet-dialog ol { margin: 0 0 10px; padding-left: 22px; }
+.geraet-dialog .btn { width: 100%; min-height: 48px; margin-top: 12px; }
+.geraet-dialog .geraet-link { box-sizing: border-box; display: flex; align-items: center; justify-content: center; margin: 0 0 10px; background: #eef2ff; color: #4338ca; text-align: center; text-decoration: none; }
+.stimmen-liste { margin: 0; padding: 0; list-style: none; }
+.stimmen-liste li { display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #f1f5f9; }
+.stimmen-liste label { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; min-height: 52px; font-weight: 650; cursor: pointer; overflow-wrap: anywhere; }
+.stimmen-liste input { flex: none; width: 20px; height: 20px; }
+.stimmen-liste small { display: block; color: #64748b; font-size: 12px; font-weight: 600; }
+.stimme-hoeren { flex: none; min-width: 44px; min-height: 44px; border: 0; border-radius: 12px; background: #eef2ff; font-size: 18px; cursor: pointer; }
+.stimme-tempo { width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; font: inherit; }
+.geraet-hinweis { padding: 10px 12px; border-radius: 12px; background: #fffbeb; color: #78350f; font-size: 14px; }
  .nav-tab.active { background: #eef2ff; color: #4f46e5; font-weight: 800; }
  .audio-toggle { justify-self: end; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 8px 12px; border: 0; border-radius: 12px; background: #f1f5f9; color: #475569; font-size: 12px; font-weight: 700; cursor: pointer; }
  .app-view { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
@@ -949,7 +966,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
    <button class="nav-tab" id="nav-storage" data-tab="storage" onclick="showTab('storage')">📋 <span>Reihenfolge der Aufträge</span></button>
    <button class="nav-tab" id="nav-data" data-tab="data" onclick="showTab('data')">⚙️ <span>Settings</span></button>
    <button class="nav-tab" id="nav-profiles" type="button" hidden onclick="UIController.openProfileDialog('verwalten')">👤 <span>Profile</span></button>
-   <button class="nav-tab" id="nav-guide" type="button" onclick="UIController.openGuide()">📘 <span>Anleitung</span></button>
+   <button class="nav-tab" id="nav-hilfe" type="button" onclick="UIController.openHilfe()">❓ <span>Hilfe<small>Anleitung, Vorlesestimme, App installieren</small></span></button>
   </nav>
   <button class="menu-backdrop" id="menu-backdrop" type="button" aria-label="Navigation schließen" onclick="UIController.closeNavigationMenu()" hidden></button>
   <main id="learn-tab" class="app-view">
@@ -1317,7 +1334,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
     <p><strong>GitHub Pages:</strong> Die App wird von GitHub (USA) ausgeliefert. Beim Öffnen erhält und speichert GitHub die IP-Adresse aus Sicherheitsgründen.</p>
     <p><strong>Besucherzähler GoatCounter:</strong> Die veröffentlichte App ruft beim Öffnen ein unsichtbares Zählbild ab, ohne Cookies und ohne fremdes Programm. Der Anbieter (Irland, Server in Deutschland und Finnland) erhält dabei technisch die IP-Adresse sowie Angaben zu Browser und Sprache. Daraus entsteht eine Statistik, z. B. Anzahl der Aufrufe, Browser und Land. Die IP-Adresse wird nach Angaben des Anbieters nicht gespeichert. Namen, Wörter und Lernstände werden nicht übertragen.</p>
     <p><strong>Wiktionary:</strong> Für Rechtschreib-Hinweise schlägt die App das Lernwort bei Wiktionary nach. Der Betreiber Wikimedia (USA) erhält dabei das Wort und technisch die IP-Adresse, aber keinen Namen und keinen Lernstand.</p>
-    <p><strong>Vorlesen:</strong> Die Stimme stellt der Browser bereit. Je nach Browser und Stimme kann der vorgelesene Text dafür an den Anbieter des Browsers gehen.</p>
+    <p><strong>Vorlesen:</strong> Die Stimme stellt der Browser bereit. Je nach Browser und Stimme kann der vorgelesene Text dafür an den Anbieter des Browsers gehen. Unter „Hilfe“ → „Sprache verbessern“ steht bei jeder Stimme, ob sie Internet braucht.</p>
     <p><strong>Kontakt:</strong> Johannes Zöllner, <a href="mailto:lernwoerter-app@web.de">lernwoerter-app@web.de</a></p>
     <h3>Nutzungsbedingungen &amp; Lizenz:</h3>
     <p>Die Lernwörter-App ist ein kostenloses, nicht-kommerzielles Lernprojekt. Die Nutzung ist ausschließlich für private und bildungsbezogene Zwecke gestattet. Jegliche kommerzielle Nutzung, der gewerbliche Weiterverkauf oder die ungenehmigte Weiterverbreitung des Codes oder veränderter Versionen sind untersagt.</p>
@@ -1330,6 +1347,33 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
  <div class="saison-hafen" aria-hidden="true"><svg viewBox="0 0 370 215"><path d="M-3000 108H3000V170H-3000z" fill="#b9cfe2"/><path d="M0 108Q70 45 150 95T370 108V150H0z" fill="#b9cfe2"/><path d="M-3000 140H3000V170H-3000z" fill="#e6f0f8"/><path d="M0 140Q90 95 190 130T370 140V160H0z" fill="#e6f0f8"/><path d="M-3000 170H3000V3000H-3000z" fill="#23466f"/><use href="#sx-turm" transform="translate(325 148) scale(1.05)"/><use href="#sx-baum" transform="translate(18 152) scale(0.75)"/><use href="#sx-baum" transform="translate(54 150) scale(1)"/><use href="#sx-baum" transform="translate(286 142) scale(0.6)"/><use href="#sx-mann" transform="translate(88 164) scale(0.7)"/><use href="#sx-schiff" transform="translate(165 166) scale(1)"/><use href="#sx-engel" transform="translate(248 58) scale(0.95) rotate(-8)"/><use href="#sx-kapitaen" transform="translate(262 168) scale(0.85)"/><use href="#sx-gaben" transform="translate(300 164) scale(0.6)"/></svg></div>
 
  <button id="pirat-rolle" class="pirat-rolle" type="button" onclick="UIController.piratOeffnen()" aria-label="Eine geheimnisvolle Schriftrolle. Antippen" hidden><img src="./images/schatzkarte-rolle.webp" alt=""><span>Psst …</span></button>
+ <dialog id="hilfe-dialog" class="geraet-dialog" aria-labelledby="hilfe-titel">
+  <h2 id="hilfe-titel">❓ Hilfe</h2>
+  <button class="nav-tab" id="nav-guide" type="button" onclick="UIController.openGuide()">📘 <span>Anleitung<small>So funktioniert die App (öffnet eine neue Seite)</small></span></button>
+  <button class="nav-tab" id="nav-stimme" type="button" onclick="UIController.openStimmeDialog()">🗣️ <span>Sprache verbessern<small>Stimme und Tempo beim Vorlesen</small></span></button>
+  <button class="nav-tab" id="nav-install" type="button" onclick="UIController.openInstallDialog()">📲 <span>App installieren<small>Eigenes Symbol auf dem Startbildschirm</small></span></button>
+  <button class="btn btn-secondary" type="button" onclick="document.getElementById('hilfe-dialog').close()">Schließen</button>
+ </dialog>
+ <dialog id="stimme-dialog" class="geraet-dialog" aria-labelledby="stimme-titel">
+  <h2 id="stimme-titel">🗣️ Sprache verbessern</h2>
+  <p>Wählen Sie die Stimme, die am besten klingt. Die Auswahl gilt nur für dieses Gerät und für alle Profile.</p>
+  <ul id="stimmen-liste" class="stimmen-liste"></ul>
+  <p id="stimmen-meldung" role="status" hidden></p>
+  <h3><label for="stimme-tempo">Tempo</label></h3>
+  <select id="stimme-tempo" class="stimme-tempo" onchange="UIController.tempoWaehlen(this.value)">
+   <option value="0.7">Langsam</option>
+   <option value="0.85">Normal</option>
+   <option value="1">Schnell</option>
+  </select>
+  <h3>Bessere Stimme holen</h3>
+  <div id="stimme-anleitung"></div>
+  <button class="btn btn-secondary" type="button" onclick="document.getElementById('stimme-dialog').close()">Fertig</button>
+ </dialog>
+ <dialog id="install-dialog" class="geraet-dialog" aria-labelledby="install-titel">
+  <h2 id="install-titel">📲 App installieren</h2>
+  <div id="install-inhalt"></div>
+  <button class="btn btn-secondary" type="button" onclick="document.getElementById('install-dialog').close()">Schließen</button>
+ </dialog>
  <dialog id="gebaut-dialog" class="gebaut-dialog" aria-labelledby="gebaut-titel">
   <h2 id="gebaut-titel">🔨 Gebaut!</h2>
   <form id="gebaut-taufe" onsubmit="event.preventDefault(); UIController.gegenstandTaufen()">
@@ -4212,6 +4256,76 @@ const DailyLearningModule = (() => {
 })();
 
 // ============================================================================
+// MODUL 4g: GERÄT (F-63): Vorlesestimme und Installation
+// Stimmen gibt es je Gerät andere. Darum gilt die Auswahl für das Gerät und nicht je Profil; der Schlüssel beginnt
+// absichtlich nicht mit „lw_“, damit er auch im Server-Modus im Browser bleibt.
+// ============================================================================
+const GeraetModule = (() => {
+  const SCHLUESSEL = 'geraet_stimme';
+  const TEMPO = [0.7, 0.85, 1];
+  const NORMAL = 0.85;
+
+  // { stimme: voiceURI oder '' (= automatisch), tempo }
+  function einstellung() {
+    let daten = null;
+    try { daten = JSON.parse(StorageModule.kv.get(SCHLUESSEL)); } catch (e) {}
+    return { stimme: typeof daten?.stimme === 'string' ? daten.stimme : '', tempo: TEMPO.includes(daten?.tempo) ? daten.tempo : NORMAL };
+  }
+  const merken = neu => StorageModule.kv.set(SCHLUESSEL, JSON.stringify({ ...einstellung(), ...neu }));
+
+  // Je höher, desto natürlicher klingt die Stimme vermutlich. Erkennbar ist das nur am Namen.
+  function guete(v) {
+    let punkte = /^de[-_]DE/i.test(v.lang) ? 2 : 0;
+    if (/natural|neural|premium|siri/i.test(v.name)) punkte += 8;
+    else if (/enhanced|erweitert|verbessert|google/i.test(v.name)) punkte += 5;
+    if (/^(eddy|flo|grandma|grandpa|oma|opa|reed|rocko|sandy|shelley)\b/i.test(v.name) || /espeak|compact/i.test(v.name + v.voiceURI)) punkte -= 4;
+    return punkte;
+  }
+  function stimmen() {
+    if (!('speechSynthesis' in window)) return [];
+    return window.speechSynthesis.getVoices().filter(v => /^de([-_]|$)/i.test(v.lang))
+      .map(v => ({ v, g: guete(v) })).sort((a, b) => b.g - a.g || a.v.name.localeCompare(b.v.name, 'de'))
+      .map(({ v, g }) => ({ stimme: v, natuerlich: g >= 5 }));
+  }
+
+  // Stimme und Tempo setzen. Gibt es die gewählte Stimme nicht (mehr), nimmt der Browser wie bisher seine eigene.
+  function anwenden(utterance, { stimme, tempo } = einstellung()) {
+    const v = stimme ? stimmen().find(s => s.stimme.voiceURI === stimme)?.stimme : null;
+    utterance.lang = v ? v.lang.replace('_', '-') : 'de-DE';
+    if (v) utterance.voice = v;
+    utterance.rate = tempo;
+  }
+
+  const system = () => {
+    const ua = navigator.userAgent;
+    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+    if (/Android/.test(ua)) return 'android';
+    if (/Windows/.test(ua)) return 'windows';
+    return /Macintosh/.test(ua) ? 'mac' : 'andere';
+  };
+
+  // Installation: Chrome und Edge melden mit diesem Ereignis, dass die App installiert werden kann
+  let angebot = null;
+  const beiAenderung = [];
+  const melde = () => beiAenderung.forEach(f => f());
+  window.addEventListener('beforeinstallprompt', event => { event.preventDefault(); angebot = event; melde(); });
+  window.addEventListener('appinstalled', () => { angebot = null; melde(); });
+  const alsApp = () => window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  // Zeigt die Rückfrage des Browsers; true = installiert. Jedes Angebot gilt nur einmal.
+  async function installieren() {
+    const event = angebot;
+    if (!event) return false;
+    angebot = null;
+    event.prompt();
+    const ok = (await event.userChoice).outcome === 'accepted';
+    melde();
+    return ok;
+  }
+
+  return { einstellung, merken, stimmen, anwenden, system, alsApp, installieren, installierbar: () => Boolean(angebot), beiAenderung: f => beiAenderung.push(f) };
+})();
+
+// ============================================================================
 // MODUL: SCHATZKARTE (Inselkarte im Hafen, nur Anzeige)
 // Entdeckte Inseln sind farbig und durch die Route verbunden, der Rest liegt ohne Namen im Nebel.
 // ============================================================================
@@ -5352,13 +5466,128 @@ const UIController = (() => {
     }
   }
 
+  function openHilfe() {
+    closeNavigationMenu();
+    document.getElementById('hilfe-dialog').showModal();
+  }
+
   // Öffnet die Anleitung (README auf GitHub) in einem neuen Tab.
   // Die Testversion unter /dev/ zeigt die README aus dem dev-Branch, die veröffentlichte Version die aus main.
   function openGuide() {
-    closeNavigationMenu();
+    document.getElementById('hilfe-dialog').close();
     const branch = window.location.pathname.includes('/dev/') ? 'dev' : 'main';
     window.open(`https://github.com/johanneszllr-droid/Lernwoerter-App/blob/${branch}/README.md`, '_blank', 'noopener');
   }
+
+  // ---------- Hilfe: Vorlesestimme und Installation (F-63) ----------
+  // Je Gerät: Einleitung, Knöpfe [Text, Adresse], Schritte, Hinweis. Knöpfe nur dort, wo eine bessere Stimme danach
+  // auch in Web-Apps ankommt. Safari (und damit jeder Browser auf iPhone und iPad) gibt geladene Stimmen nicht frei
+  // (Quelle: github.com/readium/speech, docs/WebSpeech.md; Stand 27.12.2026).
+  const APP_ADRESSE = () => window.location.origin + window.location.pathname;
+  const EDGE_HINWEIS = 'Edge hat einen eigenen Speicher: Speichern Sie den Lernstand vorher unter ⚙️ Settings und stellen Sie ihn in Edge wieder her.';
+  const STIMMEN_ANLEITUNG = {
+    ios: () => ({
+      text: 'Auf iPhone und iPad können Web-Apps nur die Stimmen nutzen, die oben stehen. Apple bietet in den Einstellungen zwar bessere Stimmen zum Laden an, zeigt sie Web-Apps aber meist nicht. Ein Download verbessert das Vorlesen hier deshalb wahrscheinlich nicht.',
+      hinweis: '<b>Tipp:</b> Probieren Sie oben alle Stimmen und das Tempo „Langsam“ aus. Am natürlichsten klingt die App an einem Computer im Browser Microsoft Edge.' }),
+    android: () => ({
+      text: 'Google bietet kostenlos bessere deutsche Stimmen an. Sie werden in den Android-Einstellungen geladen und gelten dann auch für die App.',
+      knoepfe: [['⬇️ Google-Sprachausgabe im Play Store öffnen', 'https://play.google.com/store/apps/details?id=com.google.android.tts&hl=de'], ['📘 Anleitung von Google', 'https://support.google.com/accessibility/android/answer/6006983?hl=de']],
+      schritte: ['Im Play Store die Google-Sprachausgabe <b>installieren</b> oder <b>aktualisieren</b>', 'Die Android-<b>Einstellungen</b> öffnen und nach <b>Sprachausgabe</b> suchen', 'Bei Google auf das Zahnrad tippen, dann <b>Sprachdaten installieren</b> → <b>Deutsch</b>', 'Eine Stimme anhören und auswählen, danach die Lernwörter-App neu öffnen'],
+      hinweis: 'Auf vielen Android-Geräten gilt immer die Stimme aus den Einstellungen, egal was oben gewählt ist.' }),
+    windows: () => /Edg\//.test(navigator.userAgent)
+      ? { text: 'Sie nutzen schon Microsoft Edge, dort gibt es die besten Stimmen. Wählen Sie oben eine mit dem Zusatz „Natural“, z. B. Katja oder Conrad.' }
+      : { text: 'Die besten deutschen Stimmen sind in Microsoft Edge schon eingebaut (Zusatz „Natural“). Sie müssen nichts herunterladen.',
+        knoepfe: [['🌐 App in Microsoft Edge öffnen', 'microsoft-edge:' + APP_ADRESSE()]], hinweis: EDGE_HINWEIS },
+    mac: () => ({
+      text: 'Apple bietet kostenlos bessere deutsche Stimmen an, z. B. „Anna (Premium)“ oder „Petra (Premium)“. <b>Safari gibt sie nicht frei</b>, öffnen Sie die App deshalb in Chrome.',
+      knoepfe: [['⚙️ Mac-Einstellungen für Stimmen öffnen', 'x-apple.systempreferences:com.apple.preference.universalaccess?SpokenContent'], ['📘 Anleitung von Apple', 'https://support.apple.com/de-de/guide/mac-help/spch638/mac']],
+      schritte: ['<b>Systemeinstellungen</b> → <b>Bedienungshilfen</b> → <b>Gesprochene Inhalte</b>', 'Bei <b>Systemstimme</b> die Stimmen verwalten', 'Unter <b>Deutsch</b> eine Stimme mit „Erweitert“ oder „Premium“ laden', 'Chrome neu starten und die Stimme oben auswählen'],
+      hinweis: 'Chrome hat einen eigenen Speicher: Speichern Sie den Lernstand vorher unter ⚙️ Settings.' }),
+    andere: () => ({ text: 'Öffnen Sie die App in Chrome oder Microsoft Edge und schauen Sie hier nach einer besseren Stimme.' })
+  };
+  const schritte = liste => `<ol>${liste.map(t => `<li>${t}</li>`).join('')}</ol>`;
+
+  function renderStimmen() {
+    const { stimme, tempo } = GeraetModule.einstellung();
+    const liste = GeraetModule.stimmen();
+    const gewaehlt = liste.some(s => s.stimme.voiceURI === stimme) ? stimme : '';
+    const zeile = (uri, name, info) => `<li><label><input type="radio" name="stimme" value="${escapeHtml(uri)}" ${uri === gewaehlt ? 'checked' : ''} onchange="UIController.stimmeWaehlen(this.value)">
+        <span>${escapeHtml(name)}${info ? `<small>${info}</small>` : ''}</span></label>
+        <button class="stimme-hoeren" type="button" value="${escapeHtml(uri)}" aria-label="${escapeHtml(name)} anhören" onclick="UIController.stimmeAnhoeren(this.value)">🔊</button></li>`;
+    document.getElementById('stimmen-liste').innerHTML = zeile('', 'Automatisch', 'Der Browser wählt die Stimme') + liste.map(({ stimme: v, natuerlich }) =>
+      zeile(v.voiceURI, v.name, [natuerlich ? '⭐ klingt meist natürlicher' : '', v.localService ? '' : 'braucht Internet, der Text geht an den Anbieter'].filter(Boolean).join(' · '))).join('');
+    const meldung = document.getElementById('stimmen-meldung');
+    meldung.hidden = liste.length > 0;
+    meldung.textContent = 'speechSynthesis' in window ? 'Auf diesem Gerät wurde noch keine deutsche Stimme gefunden.' : 'Dieser Browser kann leider nicht vorlesen.';
+    document.getElementById('stimme-tempo').value = String(tempo);
+  }
+
+  function openStimmeDialog() {
+    document.getElementById('hilfe-dialog').close();
+    renderStimmen();
+    const { text, knoepfe = [], schritte: punkte, hinweis } = STIMMEN_ANLEITUNG[GeraetModule.system()]();
+    document.getElementById('stimme-anleitung').innerHTML = `<p>${text}</p>`
+      + knoepfe.map(([name, adresse]) => `<a class="btn btn-secondary geraet-link" href="${escapeHtml(adresse)}"${adresse.startsWith('https:') ? ' target="_blank" rel="noopener"' : ''}>${name}</a>`).join('')
+      + (punkte ? schritte(punkte) : '') + (hinweis ? `<p class="geraet-hinweis">${hinweis}</p>` : '');
+    document.getElementById('stimme-dialog').showModal();
+  }
+
+  function stimmeAnhoeren(uri) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const probe = new SpeechSynthesisUtterance('Der Igel. Im Herbst sucht der kleine Igel ein warmes Nest.');
+    GeraetModule.anwenden(probe, { ...GeraetModule.einstellung(), stimme: uri });
+    window.speechSynthesis.speak(probe);
+  }
+
+  function stimmeWaehlen(uri) {
+    if (!GeraetModule.merken({ stimme: uri })) alert('Die Stimme konnte nicht gespeichert werden.');
+    stimmeAnhoeren(uri);
+  }
+
+  function tempoWaehlen(wert) {
+    if (!GeraetModule.merken({ tempo: Number(wert) })) alert('Das Tempo konnte nicht gespeichert werden.');
+    stimmeAnhoeren(GeraetModule.einstellung().stimme);
+  }
+
+  function renderInstall() {
+    document.getElementById('nav-install').hidden = GeraetModule.alsApp();
+    const system = GeraetModule.system();
+    const vorteil = '<p>Die Lernwörter-App bekommt ein eigenes Symbol und startet ohne Browserleiste. Zum Üben braucht sie weiterhin Internet.</p>';
+    let inhalt;
+    if (GeraetModule.installierbar()) {
+      inhalt = '<button class="btn btn-primary" type="button" onclick="UIController.appInstallieren()">Jetzt installieren</button>';
+    } else if (system === 'ios') {
+      inhalt = `${schritte(['Unten oder oben im Browser auf <b>Teilen</b> tippen (Quadrat mit Pfeil nach oben)', '<b>Zum Home-Bildschirm</b> wählen', 'Auf <b>Hinzufügen</b> tippen'])}
+        <p class="geraet-hinweis"><b>Wichtig:</b> Die installierte App hat auf iPhone und iPad einen eigenen Speicher und fängt leer an. Speichern Sie vorher unter ⚙️ Settings eine Sicherung und stellen Sie sie in der neuen App wieder her.</p>`;
+    } else if (system === 'android') {
+      inhalt = schritte(['Das <b>Browser-Menü</b> öffnen (drei Punkte)', '<b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b> wählen']) + '<p>Ist die App schon installiert, finden Sie sie bei Ihren anderen Apps.</p>';
+    } else if (system === 'mac') {
+      inhalt = schritte(['In <b>Chrome</b> oder <b>Edge</b>: auf das Installieren-Symbol rechts in der Adresszeile klicken', 'In <b>Safari</b>: <b>Ablage</b> → <b>Zum Dock hinzufügen</b>'])
+        + '<p class="geraet-hinweis">Mit Safari installiert, hat die App einen eigenen Speicher. Speichern Sie vorher unter ⚙️ Settings eine Sicherung.</p>';
+    } else {
+      inhalt = schritte(['Die App in <b>Chrome</b> oder <b>Edge</b> öffnen', 'Auf das Installieren-Symbol rechts in der Adresszeile klicken']) + '<p>Fehlt das Symbol, ist die App vielleicht schon installiert.</p>';
+    }
+    document.getElementById('install-inhalt').innerHTML = vorteil + inhalt;
+  }
+
+  function openInstallDialog() {
+    document.getElementById('hilfe-dialog').close();
+    renderInstall();
+    document.getElementById('install-dialog').showModal();
+  }
+
+  async function appInstallieren() {
+    if (await GeraetModule.installieren()) document.getElementById('install-dialog').close();
+  }
+
+  // Stimmen kommen oft erst kurz nach dem Start, das Installations-Angebot ebenso
+  function geraetBeobachten() {
+    renderInstall();
+    GeraetModule.beiAenderung(renderInstall);
+    window.speechSynthesis?.addEventListener?.('voiceschanged', () => { if (document.getElementById('stimme-dialog').open) renderStimmen(); });
+  }
+  geraetBeobachten();
 
   function updateSoundControls(enabled) {
     document.querySelectorAll('[data-sound-button]').forEach(button => {
@@ -5532,8 +5761,7 @@ const UIController = (() => {
         .filter(Boolean)
         .forEach(text => {
           const utterance = new SpeechSynthesisUtterance(text);
-          utterance.lang = 'de-DE';
-          utterance.rate = 0.85;
+          GeraetModule.anwenden(utterance);
           window.speechSynthesis.speak(utterance);
         });
     }
@@ -8989,7 +9217,14 @@ function revealWord() {
     celebrationWeiter,
     beendenZumHafen,
     closeCelebration,
+    openHilfe,
     openGuide,
+    openStimmeDialog,
+    stimmeAnhoeren,
+    stimmeWaehlen,
+    tempoWaehlen,
+    openInstallDialog,
+    appInstallieren,
     toggleSound,
     toggleSaisonSkin,
     saisonUeben,
