@@ -208,6 +208,23 @@ Der Wörterspeicher ist die **Warteschlange** für neue Wörter. Damit Ihr Kind 
 
 Unter **☰** → **📋 Reihenfolge der Aufträge** legen Sie mit **↑**, **↓** und **↑1** fest, welche Wörter zuerst nachrücken – praktisch, wenn z. B. die Wörter der aktuellen Schulwoche zuerst drankommen sollen. Jedes Profil hat seine eigene Reihenfolge.
 
+### Klassenstufe
+
+Für jüngere Kinder ist die ganze Wortliste zu viel. Unter **☰** → **👤 Profile** wählen Sie beim Anlegen oder über **✏️** für jedes Kind eine *Klassenstufe*:
+
+| Auswahl | Diese neuen Wörter rücken nach |
+| --- | --- |
+| **Alle Wörter** | die ganze Wortliste (Standard) |
+| **Klasse 1 und 2** | Wörter aus dem Grundwortschatz für Klasse 1 und 2 |
+| **Klasse 3 und 4** | Grundwortschatz für Klasse 3 und 4, dazu die Wörter aus Klasse 1 und 2 |
+
+- **Maßgeblich ist der Grundwortschatz** (Baden-Württemberg), nicht wie schwer ein Wort ist. Wichtige Wörter wie „Montag“ oder „Baby“ gehören also schon zu Klasse 1 und 2, auch wenn sie schwieriger zu schreiben sind.
+- **Nichts geht verloren:** Wörter, die Ihr Kind schon übt, bleiben in ihrer Box. Sie können die Stufe jederzeit wechseln.
+- **Immer dabei** sind Wörter, die Sie selbst eingetragen haben, und die Gegenstände aus dem Piratenspiel.
+- **Expeditionen und „Gezielt üben“** nehmen zuerst passende Wörter und füllen nur auf, wenn es zu wenige sind. Für die Münzen **Kristall und Rubin** sind schwere Wörter nötig; dort gilt die Klassenstufe nicht.
+- Unter **📋 Reihenfolge der Aufträge** sind Wörter, die gerade nicht nachrücken, mit ⏸️ markiert.
+- Ist Ihre Wortliste schon älter, holen Sie einmal den **Web-Import**, damit alle Wörter ihre Klasse bekommen.
+
 ### Schatztruhe
 
 Hier stehen alle Wörter, die Ihr Kind sicher beherrscht (Box 6), alphabetisch sortiert.
@@ -267,7 +284,7 @@ Lernen mehrere Kinder am selben Gerät, bekommt jedes ein eigenes **Profil** mit
 - **Eigener Lernstand pro Profil:** Boxen, Wörterspeicher-Reihenfolge, Fehlerzähler, Übungsdeck, Tagesziel, Ton und das Tagesprotokoll gehören zum Profil. Profile sehen sich gegenseitig nicht und werden nie miteinander verglichen.
 - **Eine Wortliste für alle:** Ein neues Wort erscheint in allen Profilen im Wörterspeicher. Ändern Sie ein Wort (z. B. den Beispielsatz), gilt das für alle.
 - **Profil wählen:** Gibt es mehr als ein Profil, fragt die App beim Start *„Wer lernt heute?“*. Das aktive Profil steht oben in der Kopfzeile; ein Tipp darauf öffnet die Profilverwaltung.
-- **Verwalten:** Menü **☰** → **👤 Profile**: wechseln, **➕ Neues Profil**, **✏️** umbenennen (Name und Bild), **🗑️** löschen (mit Rückfrage; das letzte Profil bleibt immer erhalten).
+- **Verwalten:** Menü **☰** → **👤 Profile**: wechseln, **➕ Neues Profil**, **✏️** bearbeiten (Name, Bild und [Klassenstufe](#klassenstufe)), **🗑️** löschen (mit Rückfrage; das letzte Profil bleibt immer erhalten).
 - Beim ersten Start nach dem Update wird der bisherige Lernstand automatisch zu **„Profil 1“** – nichts geht verloren.
 
 Profile gibt es im Lokal-Modus und im Server-Modus, sofern der Server Profile unterstützt (Speicherung über `/api/kv`). Ältere Server-Fassungen kennen keine Profile; dort teilen sich alle Geräte einen gemeinsamen Lernstand.
