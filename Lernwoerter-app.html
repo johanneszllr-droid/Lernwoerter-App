@@ -4860,6 +4860,7 @@ const UIController = (() => {
     retryAfterWrong: false, // true, wenn Kind nach falscher Antwort das Wort wiederholt
     zweiterVersuch: null, // nach falscher Antwort: startet beim Tippen auf „Weiter“ den 2. Versuch
     kartenFehler: false, // true, wenn die aktuelle Karte schon einen falschen Versuch hatte
+    trainingPause: false, // true nach einer Runde auf dem Übungsdeck, bis das Kind weiterlernen will
     awaitingRetryWrite: false, // true, wenn Kind im Papier-Modus das Wort nochmal schreiben soll
     cardToken: 0            // zählt bei jeder neuen Karte hoch, um verspätete Ergebnisse zu erkennen
   };
@@ -5007,6 +5008,7 @@ const UIController = (() => {
     state.neuEntdeckt = [];
     // Expeditionsmodus gehört zum Profil: bei jedem Profilwechsel und Import beenden
     state.training = null;
+    state.trainingPause = false;
     if (['expedition', 'saison', 'deck', 'training'].includes(state.selectedBoxFilter)) {
       state.selectedBoxFilter = 'all';
       document.querySelectorAll('.btn-filter').forEach((btn, i) => btn.classList.toggle('active', i === 0));
@@ -5834,6 +5836,7 @@ const UIController = (() => {
 
   function toggleBoxFilter(box, evt) {
     state.selectedBoxFilter = box;
+    state.trainingPause = false;
     state.training = null;
     state.expeditionInsel = null;
     document.querySelectorAll('.btn-filter').forEach(btn => btn.classList.remove('active'));
@@ -6142,7 +6145,7 @@ const UIController = (() => {
     document.getElementById('filter-bar').hidden = laeuft || (!deckVoll && !['expedition', 'saison'].includes(state.selectedBoxFilter));
     kasten.hidden = !laeuft;
     kasten.innerHTML = laeuft
-      ? `<strong>🎯 ${uebungName(state.training.feld)}</strong><button class="btn-filter" type="button" onclick="UIController.trainingBeenden()">Beenden</button>`
+      ? `<strong>🎯 ${uebungName(state.training.feld)}</strong><button class="btn-filter" type="button" onclick="UIController.trainingFertig()">Beenden</button>`
       : '';
   }
 
@@ -6186,6 +6189,24 @@ const UIController = (() => {
     nextWord(sichtbar);
   }
 
+  // „Fertig“ oder „Beenden“: erst eine Pause. Das nächste Wort kommt und klingt erst, wenn das Kind weiterlernen will
+  function trainingFertig() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    state.trainingPause = true;
+    trainingBeenden();
+  }
+  function trainingWeiterlernen() {
+    state.trainingPause = false;
+    nextWord();
+  }
+  function renderTrainingPause() {
+    document.getElementById('training-panel').innerHTML = `
+      <div class="training-bild"><img src="./images/momo-richtig.webp" alt=""></div>
+      <h2>Übung beendet</h2>
+      <p>Möchtest du noch andere Wörter üben?</p>
+      <div class="training-ende-knoepfe"><button class="btn btn-success" type="button" onclick="UIController.trainingWeiterlernen()">Weiter lernen</button></div>`;
+  }
+
   const wortMitId = id => state.words.find(w => String(w.id) === id);
   // Nächstes Wort der Runde; inzwischen gelöschte oder geänderte Wörter werden übersprungen
   function trainingWortIndex() {
@@ -6205,17 +6226,19 @@ const UIController = (() => {
     const t = imTraining() ? state.training : null;
     if (t) while (t.warmPos < t.warm.length && !ProblemfeldModule.aufgabe(t.feld, wortMitId(t.warm[t.warmPos])?.stammdaten)) t.warm.splice(t.warmPos, 1);
     const auswahl = state.selectedBoxFilter === 'deck';
+    if (t || state.selectedBoxFilter !== 'all') state.trainingPause = false;
     // Übungsdeck inzwischen leer (z. B. im Elternmenü ausgeschaltet): zurück zum normalen Lernen
     if (auswahl && !deckKnoepfe().length) { trainingBeenden(); return true; }
     // Alle Wörter der Runde inzwischen entfernt: zurück zum normalen Lernen
     if (t && t.warmPos >= t.warm.length && trainingWortIndex() === -1 && !t.woerter.length) { trainingBeenden(); return true; }
-    const zeige = auswahl || Boolean(t) && (t.warmPos < t.warm.length || trainingWortIndex() === -1);
+    const zeige = auswahl || state.trainingPause || Boolean(t) && (t.warmPos < t.warm.length || trainingWortIndex() === -1);
     renderTrainingStart();
     panel.hidden = !zeige;
     karte.hidden = zeige;
     if (!zeige) { panel.innerHTML = ''; return false; }
     state.currentWordIndex = -1;
     if (auswahl) { renderDeckAuswahl(); return true; }
+    if (state.trainingPause) { renderTrainingPause(); return true; }
     if (t.warmPos < t.warm.length) {
       renderAufwaermen();
       if (vorlesen) speakTimeout = setTimeout(aufwaermenVorlesen, 300);
@@ -6279,7 +6302,7 @@ const UIController = (() => {
       ${!serverMode && t.dublonen < t.richtig ? '<p class="training-schritt">Jedes Wort bringt einmal am Tag eine Dublone.</p>' : ''}
       ${fehler.length ? `<div class="training-fehler"><strong>${fehler.length === 1 ? 'Dieses Wort üben' : 'Diese Wörter üben'} wir noch mal:</strong><ul>${fehler.map(html => `<li>${html}</li>`).join('')}</ul></div>` : ''}
       <div class="training-ende-knoepfe"><button class="btn btn-secondary" type="button" onclick="UIController.trainingStarten('${t.feld}')">Noch eine Runde</button>
-      <button class="btn btn-success" type="button" onclick="UIController.trainingBeenden()">Fertig</button></div>`;
+      <button class="btn btn-success" type="button" onclick="UIController.trainingFertig()">Fertig</button></div>`;
   }
 
   // Hinweis zur geübten Stelle für die Lösung auf der Lernkarte
@@ -9462,6 +9485,8 @@ function revealWord() {
     toggleTrainingsfeld,
     trainingStarten,
     trainingBeenden,
+    trainingFertig,
+    trainingWeiterlernen,
     aufwaermenVorlesen,
     aufwaermenWaehlen,
     aufwaermenWeiter,
