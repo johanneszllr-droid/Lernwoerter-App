@@ -6,6 +6,7 @@
   python3 inseln-korrigieren.py NAME --zurueck    stellt die letzte Sicherung wieder her
 
   --muenze Winter=Tiere     überträgt die Münzen einer Insel auf eine andere (mehrfach möglich)
+  --ordnen                  Route auf der Karte der Reihe nach (sie folgt dem Entdeckungsdatum)
 
 Andere Adresse des Servers: --url http://localhost:PORT
 Vorher die App auf allen Geräten schließen: Eine offene App hält das Profil im Speicher und
@@ -72,7 +73,21 @@ def schreibe(url, key, wert):
 stand = lambda profil: sum(b.get('betrag') or 0 for b in profil.get('dublonen') or [])
 
 
-def korrigiere(alt, uebertragen):
+def ordne(buchungen, laufend, verdient):
+    """Kostenlose Seekarten mit früherem Datum, damit die Entdeckung der Reihenfolge der Karte folgt."""
+    daten = [(b['insel'], b.get('datum')) for b in buchungen if b.get('art') == 'seekarte' and b.get('insel')]
+    daten += [(v.get('insel', ''), v.get('datum')) for v in verdient] + [(i, e.get('start')) for i, e in laufend.items()]
+    danach = None
+    for insel in reversed([i for i in INSELN if i != 'Fußball']):  # Nebenstation: liegt nicht auf der Route
+        erstes = min((d for i, d in daten if heutige(i) == insel and d), default=None)
+        if danach and (not erstes or erstes >= danach):
+            erstes = (datetime.date.fromisoformat(danach) - datetime.timedelta(days=1)).isoformat()
+            buchungen.append({'art': 'seekarte', 'datum': erstes, 'betrag': 0, 'insel': insel})
+            print(f'Route geordnet:   {name(insel)} gilt als entdeckt am {erstes}')
+        danach = erstes or danach
+
+
+def korrigiere(alt, uebertragen, ordnen):
     neu = copy.deepcopy(alt)
     buchungen = neu.get('dublonen') or []
     exp = neu.get('expeditionen') or {}
@@ -102,6 +117,8 @@ def korrigiere(alt, uebertragen):
     dazu = [i for i in INSELN if i not in vorhanden]
     heute = datetime.date.today().isoformat()
     buchungen += [{'art': 'seekarte', 'datum': heute, 'betrag': 0, 'insel': i} for i in dazu]
+    if ordnen:
+        ordne(buchungen, laufend, verdient)
     neu['dublonen'] = buchungen
 
     print('Bleiben:        ', ', '.join(name(i) for i in INSELN if i in vorhanden) or '-')
@@ -120,6 +137,7 @@ p.add_argument('name')
 p.add_argument('--url')
 p.add_argument('--anwenden', action='store_true')
 p.add_argument('--zurueck', action='store_true')
+p.add_argument('--ordnen', action='store_true')
 p.add_argument('--muenze', action='append', default=[], metavar='VON=NACH')
 a = p.parse_args()
 uebertragen = [tuple(m.split('=', 1)) for m in a.muenze if '=' in m]
@@ -144,7 +162,7 @@ if a.zurueck:
     sys.exit(f'Wiederhergestellt: {sicherungen[-1]}')
 
 alt = json.loads(roh)
-neu = korrigiere(alt, uebertragen)
+neu = korrigiere(alt, uebertragen, a.ordnen)
 if not a.anwenden:
     print('\nNur Vorschau, es wurde nichts geändert.')
 elif neu == alt:
