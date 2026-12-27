@@ -392,6 +392,17 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .karte-flaeche svg { display: block; width: 100%; height: auto; margin: 0 auto; -webkit-user-select: none; user-select: none; }
 .karte-flaeche.gezoomt { cursor: grab; }
 .karte-zoom { display: flex; gap: 8px; }
+#karte-musik[hidden] { display: none; }
+#karte-musik.aus { position: relative; opacity: .6; }
+#karte-musik.aus::after { content: ''; position: absolute; left: 8px; right: 8px; top: 50%; height: 3px; border-radius: 2px; background: #a3361f; transform: rotate(-45deg); }
+@media (max-width: 560px) { /* Knöpfe neben die Überschrift, der Text darunter in voller Breite */
+  .karte-kopf { flex-wrap: wrap; align-items: center; gap: 6px 8px; }
+  .karte-kopf > div { display: contents; }
+  .karte-kopf p { order: 1; flex: 1 0 100%; }
+  .karte-kopf h2 { font-size: 18px; }
+  .karte-zoom { gap: 4px; margin-left: auto; }
+  .karte-zoom .karte-schliessen { width: 38px; min-width: 38px; }
+}
 .karte-insel-name { font: 700 16px Georgia, serif; fill: #3b2a14; paint-order: stroke; stroke: #f8ecd0; stroke-width: 4px; }
 .karte-insel-emoji { font-size: 30px; }
 .karte-gebiet-name { font: italic 700 19px Georgia, serif; letter-spacing: .5px; fill: #4a3017; filter: sepia(.55); paint-order: stroke; stroke: #f8ecd0; stroke-width: 4px; }
@@ -1488,7 +1499,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
  <dialog id="karte-dialog" class="karte-dialog" aria-labelledby="karte-titel">
   <div class="karte-kopf">
    <div><h2 id="karte-titel">🗺️ Schatzkarte</h2><p id="karte-text"></p></div>
-   <form method="dialog" class="karte-zoom"><button type="button" class="btn karte-schliessen" id="karte-kleiner" aria-label="Karte verkleinern">−</button><button type="button" class="btn karte-schliessen" id="karte-groesser" aria-label="Karte vergrößern">＋</button><button class="btn karte-schliessen" aria-label="Schatzkarte schließen">✕</button></form>
+   <form method="dialog" class="karte-zoom"><button type="button" class="btn karte-schliessen" id="karte-musik" onclick="UIController.kartenMusikUmschalten()"></button><button type="button" class="btn karte-schliessen" id="karte-kleiner" aria-label="Karte verkleinern">−</button><button type="button" class="btn karte-schliessen" id="karte-groesser" aria-label="Karte vergrößern">＋</button><button class="btn karte-schliessen" aria-label="Schatzkarte schließen">✕</button></form>
   </div>
   <div id="karte-flaeche" class="karte-flaeche" tabindex="0" role="group" aria-label="Karte, mit zwei Fingern vergrößerbar"></div>
  </dialog>
@@ -7764,6 +7775,24 @@ function revealWord() {
     dialog.addEventListener('close', () => finger.clear());
     window.addEventListener('resize', () => { if (dialog.open) karteZoomen(karteZoom); });
   }
+  // Musik der Schatzkarte, je Profil gemerkt. Ist der Ton in den Settings aus, bleibt der Knopf weg.
+  const kartenMusikAn = () => StorageModule.getProfilDaten('einstellungen')?.kartenMusik !== false;
+  function zeigeKartenMusik() {
+    const knopf = document.getElementById('karte-musik'), an = kartenMusikAn();
+    knopf.hidden = !AudioModule.isEnabled();
+    knopf.textContent = '🎵';
+    knopf.classList.toggle('aus', !an);
+    knopf.setAttribute('aria-label', an ? 'Musik ausschalten' : 'Musik einschalten');
+    knopf.title = an ? 'Musik ausschalten' : 'Musik einschalten';
+  }
+  function kartenMusikUmschalten() {
+    if (!StorageModule.setEinstellung('kartenMusik', !kartenMusikAn())) {
+      alert('Die Einstellung konnte nicht gespeichert werden.');
+      return;
+    }
+    if (kartenMusikAn()) AudioModule.playSchatzkarte(); else AudioModule.stopMusik();
+    zeigeKartenMusik();
+  }
   function schatzkarteOeffnen(neu = null) {
     const stand = entdeckteInseln();
     document.getElementById('karte-text').textContent = neu
@@ -7775,7 +7804,8 @@ function revealWord() {
     flaeche.innerHTML = SchatzkarteModule.svg(stand, besitztSchiff(), neu);
     const dialog = document.getElementById('karte-dialog');
     dialog.showModal();
-    AudioModule.playSchatzkarte();
+    zeigeKartenMusik();
+    if (kartenMusikAn()) AudioModule.playSchatzkarte();
     dialog.addEventListener('close', () => AudioModule.stopMusik(), { once: true });
     karteZoomen(1); // immer mit der ganzen Karte beginnen
   }
@@ -9636,6 +9666,7 @@ function revealWord() {
     continueLearning,
     auftraegeHolen,
     schatzkarteOeffnen,
+    kartenMusikUmschalten,
     piratOeffnen,
     papageiOeffnen,
     papageiBlaettern,
