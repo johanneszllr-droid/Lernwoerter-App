@@ -256,7 +256,7 @@ Für den Aufstieg braucht Ihr Kind außer den Erfahrungspunkten auch die **Gegen
 | 🛳️ Kapitän | 6.000 |
 | 👑 Admiral | 12.000 |
 
-**Schätze:** Die eroberten Münzen erscheinen als gezeichnete Münzen mit dem Bild der Insel.
+**Schätze:** Die eroberten Münzen erscheinen als gezeichnete Münzen mit dem Bild der Insel. Ein Tipp auf „Schätze“ klappt sie zu und wieder auf; die App merkt sich das für jedes Profil.
 
 **Erfahrungspunkte (⭐):** In der App stehen sie als Stern, z. B. „10 / 100 ⭐“. Der Balken beim Rang zeigt den höchsten je erreichten Stand. Wie sich die Punkte aktuell zusammensetzen, zeigt darunter ein Klick auf *So wird gerechnet*. Jedes Wort ist je nach Box so viele Erfahrungspunkte wert:
 

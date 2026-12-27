@@ -558,6 +558,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .schatzkarte-leer { margin: 0; font-style: italic; }
 .schaetze-bereich { margin: 14px 0 18px; }
 .schaetze-bereich h3 { margin: 0; font-size: 17px; }
+.schaetze-bereich .sammlung[open] { padding-bottom: 14px; }
 .muenz-liste { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 14px 10px; }
 .muenz-liste li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
 .muenz-bild svg { display: block; width: 110px; height: auto; filter: drop-shadow(0 3px 4px rgba(0,0,0,.18)); }
@@ -1245,9 +1246,11 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
      </div>
     </div>
     <div class="schaetze-bereich" id="schaetze-bereich">
-     <h3>🏅 Schätze</h3>
-     <ul id="muenz-liste" class="muenz-liste"></ul>
+     <details id="schaetze-klappe" class="sammlung" ontoggle="UIController.schaetzeKlappen(this.open)">
+      <summary><h3>🏅 Schätze <small id="schaetze-anzahl"></small></h3></summary>
+      <ul id="muenz-liste" class="muenz-liste"></ul>
      <p id="muenz-leer" class="taler-hinweis">Noch keine Münze. Starte im Hafen eine Expedition zu einer Insel.</p>
+     </details>
     </div>
     <div class="gegenstaende-bereich" id="gegenstaende-bereich" hidden>
      <h3>🧭 Gegenstände</h3>
@@ -9023,6 +9026,13 @@ function revealWord() {
     document.getElementById('dublonen-wort').textContent = dublonen === 1 ? 'Dublone' : 'Dublonen';
   }
 
+  // Münzen in der Schatztruhe auf- und zuklappen, je Profil gemerkt; fehlt der Wert, sind sie offen
+  const schaetzeOffen = () => StorageModule.getProfilDaten('einstellungen')?.schaetzeOffen !== false;
+  function schaetzeKlappen(offen) {
+    // Das Ereignis kommt auch, wenn renderTaler() den gemerkten Stand setzt: dann nichts speichern
+    if (offen !== schaetzeOffen()) StorageModule.setEinstellung('schaetzeOffen', offen);
+  }
+
   // Schatztruhe: Rang, Geldbeutel, Schätze und Aufschlüsselung der Erfahrungspunkte je Box
   function renderTaler() {
     renderRang();
@@ -9045,6 +9055,8 @@ function revealWord() {
       return m ? `<li title="${m.wert} ⭐ wert"><span class="muenz-bild" aria-hidden="true">${MuenzModule.svg(v.insel, m.key, 110)}</span>`
         + `<span class="muenz-name">${m.name}</span><span class="muenz-insel">${escapeHtml(InselName.titel(v.insel))}</span></li>` : '';
     }).join('');
+    document.getElementById('schaetze-anzahl').textContent = hoechste.size ? `${hoechste.size} ${hoechste.size === 1 ? 'Münze' : 'Münzen'}` : '';
+    document.getElementById('schaetze-klappe').open = schaetzeOffen();
     document.getElementById('muenz-leer').hidden = verdient.length > 0;
     document.getElementById('schaetze-bereich').hidden = serverMode || !entdeckteInseln().length;
     document.getElementById('taler-tabelle').innerHTML = jeBox.map(({ box, anzahl, jeWort, taler }) =>
@@ -9687,6 +9699,7 @@ function revealWord() {
     auftraegeHolen,
     schatzkarteOeffnen,
     kartenMusikUmschalten,
+    schaetzeKlappen,
     piratOeffnen,
     papageiOeffnen,
     papageiBlaettern,
