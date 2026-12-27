@@ -84,6 +84,14 @@
 .stimmen-liste small { display: block; color: #64748b; font-size: 12px; font-weight: 600; }
 .stimme-hoeren { flex: none; min-width: 44px; min-height: 44px; border: 0; border-radius: 12px; background: #eef2ff; font-size: 18px; cursor: pointer; }
 .stimme-tempo { width: 100%; min-height: 44px; padding: 0 10px; border: 1px solid #cbd5e1; border-radius: 12px; background: #fff; font: inherit; }
+.install-kopf { display: flex; align-items: center; gap: 14px; margin: 10px 0 14px; }
+.install-kopf img { flex: none; border-radius: 14px; box-shadow: 0 2px 8px rgba(15,23,42,.2); }
+.install-kopf p { margin: 0; }
+.tasten-bild { width: 26px; height: 26px; padding: 3px; vertical-align: -7px; border-radius: 7px; background: #eef2ff; color: #4338ca; }
+#install-dialog li { margin-bottom: 10px; }
+#install-dialog .geraet-hinweis { margin-bottom: 14px; }
+#install-dialog .geraet-hinweis p { margin: 0; }
+#install-dialog .geraet-hinweis .btn { margin: 10px 0; }
 .geraet-hinweis { padding: 10px 12px; border-radius: 12px; background: #fffbeb; color: #78350f; font-size: 14px; }
  .nav-tab.active { background: #eef2ff; color: #4f46e5; font-weight: 800; }
  .audio-toggle { justify-self: end; display: inline-flex; align-items: center; gap: 7px; min-height: 40px; padding: 8px 12px; border: 0; border-radius: 12px; background: #f1f5f9; color: #475569; font-size: 12px; font-weight: 700; cursor: pointer; }
@@ -5550,35 +5558,44 @@ const UIController = (() => {
     stimmeAnhoeren(GeraetModule.einstellung().stimme);
   }
 
+  // Kleine Bilder der Tasten, auf die man beim Installieren tippen muss
+  const tastenBild = pfad => `<svg class="tasten-bild" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${pfad}</svg>`;
+  const TASTE = {
+    teilen: tastenBild('<path d="M12 15V3M8 7l4-4 4 4M8 10H6v11h12V10h-2"/>'),
+    plus: tastenBild('<rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8v8M8 12h8"/>'),
+    punkte: tastenBild('<path d="M12 5v.01M12 12v.01M12 19v.01" stroke-width="4"/>'),
+    laden: tastenBild('<path d="M21 14v5H3V5h9M17 3v8M13.5 8l3.5 3.5L20.5 8"/>')
+  };
+
   function renderInstall() {
     document.getElementById('nav-install').hidden = GeraetModule.alsApp();
     const system = GeraetModule.system();
-    const vorteil = '<p>Die Lernwörter-App bekommt ein eigenes Symbol und startet ohne Browserleiste. Zum Üben braucht sie weiterhin Internet.</p>';
+    const kopf = '<div class="install-kopf"><img src="./Momo_Maus.png" alt="" width="64" height="64"><p>Dieses Symbol liegt danach auf Ihrem Gerät. Ein Tipp darauf startet die App.</p></div>';
+    // Safari gibt der installierten App einen eigenen, leeren Speicher
+    const sichern = '<div class="geraet-hinweis"><p><b>Vorher sichern:</b> Die installierte App hat hier einen eigenen Speicher und fängt leer an.</p>'
+      + '<button class="btn btn-secondary" type="button" onclick="UIController.exportKomplett()">💾 Sicherung speichern</button>'
+      + '<p>In der neuen App: ☰ → ⚙️ Settings → „Sicherung wiederherstellen“.</p></div>';
     let inhalt;
-    if (GeraetModule.installierbar()) {
-      inhalt = '<button class="btn btn-primary" type="button" onclick="UIController.appInstallieren()">Jetzt installieren</button>';
-    } else if (system === 'ios') {
-      inhalt = `${schritte(['Unten oder oben im Browser auf <b>Teilen</b> tippen (Quadrat mit Pfeil nach oben)', '<b>Zum Home-Bildschirm</b> wählen', 'Auf <b>Hinzufügen</b> tippen'])}
-        <p class="geraet-hinweis"><b>Wichtig:</b> Die installierte App hat auf iPhone und iPad einen eigenen Speicher und fängt leer an. Speichern Sie vorher unter ⚙️ Settings eine Sicherung und stellen Sie sie in der neuen App wieder her.</p>`;
+    if (system === 'ios') {
+      inhalt = sichern + schritte([`Auf <b>Teilen</b> ${TASTE.teilen} tippen, unten oder oben im Browser. Nicht zu sehen? Zuerst auf <b>⋯</b> tippen.`, `Nach unten wischen und <b>Zum Home-Bildschirm</b> ${TASTE.plus} wählen`, 'Oben rechts auf <b>Hinzufügen</b> tippen']);
     } else if (system === 'android') {
-      inhalt = schritte(['Das <b>Browser-Menü</b> öffnen (drei Punkte)', '<b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b> wählen']) + '<p>Ist die App schon installiert, finden Sie sie bei Ihren anderen Apps.</p>';
+      inhalt = schritte([`Oben rechts auf das <b>Menü</b> ${TASTE.punkte} tippen`, '<b>App installieren</b> oder <b>Zum Startbildschirm hinzufügen</b> wählen', 'Mit <b>Installieren</b> bestätigen']) + '<p>Ist die App schon installiert, finden Sie sie bei Ihren anderen Apps.</p>';
     } else if (system === 'mac') {
-      inhalt = schritte(['In <b>Chrome</b> oder <b>Edge</b>: auf das Installieren-Symbol rechts in der Adresszeile klicken', 'In <b>Safari</b>: <b>Ablage</b> → <b>Zum Dock hinzufügen</b>'])
-        + '<p class="geraet-hinweis">Mit Safari installiert, hat die App einen eigenen Speicher. Speichern Sie vorher unter ⚙️ Settings eine Sicherung.</p>';
+      inhalt = `<p><b>Chrome oder Edge:</b> rechts in der Adresszeile auf ${TASTE.laden} klicken.</p><p><b>Safari:</b> <b>Ablage</b> → <b>Zum Dock hinzufügen</b>. Für Safari gilt:</p>${sichern}`;
     } else {
-      inhalt = schritte(['Die App in <b>Chrome</b> oder <b>Edge</b> öffnen', 'Auf das Installieren-Symbol rechts in der Adresszeile klicken']) + '<p>Fehlt das Symbol, ist die App vielleicht schon installiert.</p>';
+      inhalt = schritte(['Die App in <b>Chrome</b> oder <b>Edge</b> öffnen', `Rechts in der Adresszeile auf ${TASTE.laden} klicken`]) + '<p>Fehlt das Symbol, ist die App vielleicht schon installiert.</p>';
     }
-    document.getElementById('install-inhalt').innerHTML = vorteil + inhalt;
+    document.getElementById('install-inhalt').innerHTML = kopf + inhalt;
   }
 
-  function openInstallDialog() {
+  // Bietet der Browser die Installation an, kommt gleich seine Rückfrage; sonst die Anleitung für das Gerät
+  async function openInstallDialog() {
     document.getElementById('hilfe-dialog').close();
+    if (GeraetModule.installierbar()) {
+      try { await GeraetModule.installieren(); return; } catch (e) { /* dann die Anleitung */ }
+    }
     renderInstall();
     document.getElementById('install-dialog').showModal();
-  }
-
-  async function appInstallieren() {
-    if (await GeraetModule.installieren()) document.getElementById('install-dialog').close();
   }
 
   // Stimmen kommen oft erst kurz nach dem Start, das Installations-Angebot ebenso
@@ -9224,7 +9241,6 @@ function revealWord() {
     stimmeWaehlen,
     tempoWaehlen,
     openInstallDialog,
-    appInstallieren,
     toggleSound,
     toggleSaisonSkin,
     saisonUeben,
