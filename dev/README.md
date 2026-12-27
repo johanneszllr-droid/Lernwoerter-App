@@ -26,9 +26,11 @@ Die App ist ein kostenloses, nicht kommerzielles Lernprojekt für private und sc
 3. **Mehrere Kinder?** Menü **☰** → **👤 Profile** → **➕ Neues Profil**. Jedes Kind hat dann seinen eigenen Lernstand (siehe [Profile](#profile-mehrere-kinder)).
 4. **Lernmodus wählen:** Im Bereich **🧭 Entdecken** oben zwischen **✍️ Stift & Papier** und **⌨️ Digital** wählen (siehe unten).
 5. **Tagesziel festlegen** (optional): In **⚙️ Settings** unter *Tägliche Lerneinheit*, z. B. 5 oder 10 Karten pro Tag.
-6. **Auf dem Handy oder Tablet** kann die App wie eine normale App auf den Startbildschirm gelegt werden:
+6. **Als App installieren** (optional): Menü **☰** → **❓ Hilfe** → **📲 App installieren**. Wo der Browser es erlaubt, genügt ein Tipp auf **Jetzt installieren**, sonst zeigt die App die Schritte für Ihr Gerät:
    - iPhone/iPad: in Safari **Teilen** → **Zum Home-Bildschirm**
    - Android: im Browser-Menü **App installieren** bzw. **Zum Startbildschirm hinzufügen**
+   - **Wichtig auf iPhone/iPad:** Die installierte App hat einen eigenen Speicher und fängt leer an. Vorher eine Sicherung speichern und in der neuen App wiederherstellen.
+7. **Bessere Vorlesestimme** (optional): Menü **☰** → **❓ Hilfe** → **🗣️ Sprache verbessern**. Dort hören Sie alle deutschen Stimmen des Geräts zur Probe, wählen eine aus und stellen das Tempo ein. Die Auswahl gilt für dieses Gerät und alle Profile. Unter *Bessere Stimme holen* führen Knöpfe direkt weiter: auf Android zur Google-Sprachausgabe, unter Windows zu Microsoft Edge, am Mac zu den Einstellungen. Auf iPhone und iPad zeigt Apple geladene Stimmen den Web-Apps meist leider nicht.
 
 > **Gut zu wissen:** Der Lernstand wird nur in dem Browser gespeichert, in dem die App benutzt wird. Lernt Ihr Kind auf mehreren Geräten, hat jedes Gerät einen eigenen Lernstand. Machen Sie regelmäßig eine Sicherung (siehe [Lernstand sichern](#lernstand-sichern--wichtig)).
 
@@ -44,7 +46,7 @@ Oben (auf dem Handy unten) stehen drei große Knöpfe. Mehr braucht Ihr Kind nic
 | **⚓ Hafen** | Alle Aufträge (Wörter) auf einen Blick: aktive Aufträge, laufende Entdeckungen und wartende Aufträge, siehe [Hafen](#-hafen). |
 | **Schatztruhe** (Bild) | Gemeisterte Wörter und der Stand der Erfahrungspunkte, siehe [Schatztruhe](#schatztruhe). |
 
-Alles für Eltern liegt im Menü **☰** (*Hafenmeister*): Wörterbuch, Reihenfolge der Aufträge, Settings, Profile und diese Anleitung.
+Alles für Eltern liegt im Menü **☰** (*Hafenmeister*): Wörterbuch, Reihenfolge der Aufträge, Settings, Profile und **❓ Hilfe** (diese Anleitung, Vorlesestimme, App installieren).
 
 ## So läuft eine Lerneinheit ab
 
@@ -191,8 +193,8 @@ Jede Insel gehört zu einem Thema (z. B. die Eisklippen zum Winter, die Lagerfeu
 | Bronze | 3 | 25 Erfahrungspunkte |
 | Silber | 5 | 50 Erfahrungspunkte |
 | Gold | 5 (eher schwere) | 100 Erfahrungspunkte |
-| Diamant | 15 (davon mind. 5 sehr schwere) | 250 Erfahrungspunkte |
-| Atomic | 30 (davon mind. 10 sehr schwere) | 500 Erfahrungspunkte |
+| Kristall | 15 (davon mind. 5 sehr schwere) | 250 Erfahrungspunkte |
+| Rubin | 30 (davon mind. 10 sehr schwere) | 500 Erfahrungspunkte |
 
 - Jede Insel ist ein gleich großes **Rechteck in der Farbe der nächsten Münze**. Es ist grau; mit jedem richtig geschriebenen Wort wird mehr glänzende Münzfarbe frei, dazu steht z. B. „2 von 5 Wörtern · 40 %“. Ist heute kein Wort der Expedition mehr dran, steht dort, wann es weitergeht (z. B. „weiter morgen“). Hat eine Insel zu wenige passende Wörter, ist das Rechteck gestrichelt und zeigt, was fehlt.
 - **Antippen** startet die Expedition nach einer kurzen Rückfrage und wechselt zu **Entdecken im Expeditions-Look** (Münzfarbe, Münzsymbol, Knopf *Beenden*). Mehrere Inseln dürfen gleichzeitig laufen.
@@ -384,7 +386,7 @@ Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort
 | **Truhe** (Bild) | Schatztruhe (sicher gekonnte Wörter, Stand der Erfahrungspunkte) |
 | **👤** | Profile verwalten (im Menü ☰) |
 | **⚙️** | Settings |
-| **📘** | Diese Anleitung öffnen (im Menü ☰) |
+| **❓** | Hilfe im Menü ☰: diese Anleitung (📘), Vorlesestimme (🗣️), App installieren (📲) |
 | **✍️ / ⌨️** | Modus Stift & Papier / Digital |
 | **🔥** | Streak (Tage am Stück) |
 | **🎯** | Übungsdeck (Fokus-Lernen) |
