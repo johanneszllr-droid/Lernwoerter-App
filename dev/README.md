@@ -173,10 +173,12 @@ Im Hafen sieht Ihr Kind seine Expeditionen und alle seine Wörter als **Aufträg
 
 **🗺️ Schatzkarte öffnen:** Zeigt eine Karte mit dem Hafen und allen Inseln. Entdeckt ist eine Insel, sobald Ihr Kind die Seekarte dazu gekauft, dort eine Expedition begonnen oder eine Münze erobert hat; sie leuchtet dann in der Farbe der besten Münze. Alle anderen liegen ohne Namen im Nebel. Die ganze Karte ist in acht Gebiete aufgeteilt, vom Küstengebiet bis zum Niemandsland; jede Insel liegt in ihrem Gebiet, und jedes Gebiet hat seine eigene Zeichnung, zum Beispiel einen Wal oder einen Kraken. Die Gebietsnamen sind auch dort zu sehen, wo noch Nebel liegt. Die Karte ist nur zum Anschauen.
 
-**🏴‍☠️ Der Pirat:** Die nächste Insel wählt die App selbst: Es ist die erste noch verborgene Insel auf der Schatzkarte, die genug Wörter hat. Eine Seekarte kostet immer 30 Dublonen. Sobald genug Dublonen im Beutel sind, taucht im Hafen und in der Schatztruhe unten eine Schriftrolle auf. Beim Antippen macht der Pirat sein Angebot und erzählt von einem angeblichen Schatz.
+**🏴‍☠️ Der Pirat:** Die nächste Insel wählt die App selbst: Es ist die erste noch verborgene Insel auf der Schatzkarte, die genug Wörter hat. Eine Seekarte kostet immer 30 Dublonen. Sobald genug Dublonen im Beutel sind, taucht im Hafen und in der Schatztruhe unten eine Schriftrolle auf. Beim Antippen beginnt ein **Gespräch**: Der Pirat sagt einen kurzen Satz, Ihr Kind wählt eine von mindestens zwei Antworten. Es kann nachfragen, feilschen oder ablehnen.
 
-- **Abgemacht!** – die Dublonen werden abgezogen, und auf der Schatzkarte verzieht sich der Nebel. Erst jetzt sieht Ihr Kind, welche Insel es ist. Danach ist die nächste Insel dran, ohne dass Sie etwas wählen müssen.
-- **Lieber nicht** – es kostet nichts, der Pirat kommt am nächsten Tag wieder.
+- **30 Dublonen bezahlen** – die Dublonen werden abgezogen, und auf der Schatzkarte verzieht sich der Nebel. Erst jetzt sieht Ihr Kind, welche Insel es ist. Danach ist die nächste Insel dran, ohne dass Sie etwas wählen müssen.
+- **Ablehnen** – es kostet nichts, der Pirat kommt am nächsten Tag wieder.
+
+Der Pirat meldet sich auch, wenn Ihr Kind ein neues Schiff hat oder etwas gefunden hat. **Blindes Weitertippen hilft nicht:** Die Antworten sehen alle gleich aus, stehen jedes Mal in anderer Reihenfolge, und manche führen im Kreis. Wer liest, ist nach drei bis vier Antworten fertig. Ein Fund kann dabei nie verloren gehen, auch wenn Ihr Kind auf einen faulen Handel eingeht.
 
 Ist keine verborgene Insel mit genug Wörtern mehr übrig, kommt der Pirat nicht. Inseln mit weniger als 3 Wörtern werden übersprungen, weil dort noch keine Expedition möglich ist.
 
@@ -207,6 +209,23 @@ Jede Insel gehört zu einem Thema (z. B. die Eisklippen zum Winter, die Lagerfeu
 Der Wörterspeicher ist die **Warteschlange** für neue Wörter. Damit Ihr Kind nicht mit zu vielen neuen Wörtern gleichzeitig überfordert wird, holt die App höchstens **10 Wörter in Box 1**. Fällt ein Wort nach einem Fehler zurück, darf Box 1 auch einmal mehr als 10 Wörter haben; nachgeholt wird dann erst wieder, wenn weniger als 10 darin liegen.
 
 Unter **☰** → **📋 Reihenfolge der Aufträge** legen Sie mit **↑**, **↓** und **↑1** fest, welche Wörter zuerst nachrücken – praktisch, wenn z. B. die Wörter der aktuellen Schulwoche zuerst drankommen sollen. Jedes Profil hat seine eigene Reihenfolge.
+
+### Klassenstufe
+
+Für jüngere Kinder ist die ganze Wortliste zu viel. Unter **☰** → **👤 Profile** wählen Sie beim Anlegen oder über **✏️** für jedes Kind eine *Klassenstufe*:
+
+| Auswahl | Diese neuen Wörter rücken nach |
+| --- | --- |
+| **Alle Wörter** | die ganze Wortliste (Standard) |
+| **Klasse 1 und 2** | Wörter aus dem Grundwortschatz für Klasse 1 und 2 |
+| **Klasse 3 und 4** | Grundwortschatz für Klasse 3 und 4, dazu die Wörter aus Klasse 1 und 2 |
+
+- **Maßgeblich ist der Grundwortschatz** (Baden-Württemberg), nicht wie schwer ein Wort ist. Wichtige Wörter wie „Montag“ oder „Baby“ gehören also schon zu Klasse 1 und 2, auch wenn sie schwieriger zu schreiben sind.
+- **Nichts geht verloren:** Wörter, die Ihr Kind schon übt, bleiben in ihrer Box. Sie können die Stufe jederzeit wechseln.
+- **Immer dabei** sind Wörter, die Sie selbst eingetragen haben, und die Gegenstände aus dem Piratenspiel.
+- **Expeditionen und „Gezielt üben“** nehmen zuerst passende Wörter und füllen nur auf, wenn es zu wenige sind. Für die Münzen **Kristall und Rubin** sind schwere Wörter nötig; dort gilt die Klassenstufe nicht.
+- Unter **📋 Reihenfolge der Aufträge** sind Wörter, die gerade nicht nachrücken, mit ⏸️ markiert.
+- Ist Ihre Wortliste schon älter, holen Sie einmal den **Web-Import**, damit alle Wörter ihre Klasse bekommen.
 
 ### Schatztruhe
 
@@ -267,7 +286,7 @@ Lernen mehrere Kinder am selben Gerät, bekommt jedes ein eigenes **Profil** mit
 - **Eigener Lernstand pro Profil:** Boxen, Wörterspeicher-Reihenfolge, Fehlerzähler, Übungsdeck, Tagesziel, Ton und das Tagesprotokoll gehören zum Profil. Profile sehen sich gegenseitig nicht und werden nie miteinander verglichen.
 - **Eine Wortliste für alle:** Ein neues Wort erscheint in allen Profilen im Wörterspeicher. Ändern Sie ein Wort (z. B. den Beispielsatz), gilt das für alle.
 - **Profil wählen:** Gibt es mehr als ein Profil, fragt die App beim Start *„Wer lernt heute?“*. Das aktive Profil steht oben in der Kopfzeile; ein Tipp darauf öffnet die Profilverwaltung.
-- **Verwalten:** Menü **☰** → **👤 Profile**: wechseln, **➕ Neues Profil**, **✏️** umbenennen (Name und Bild), **🗑️** löschen (mit Rückfrage; das letzte Profil bleibt immer erhalten).
+- **Verwalten:** Menü **☰** → **👤 Profile**: wechseln, **➕ Neues Profil**, **✏️** bearbeiten (Name, Bild und [Klassenstufe](#klassenstufe)), **🗑️** löschen (mit Rückfrage; das letzte Profil bleibt immer erhalten).
 - Beim ersten Start nach dem Update wird der bisherige Lernstand automatisch zu **„Profil 1“** – nichts geht verloren.
 
 Profile gibt es im Lokal-Modus und im Server-Modus, sofern der Server Profile unterstützt (Speicherung über `/api/kv`). Ältere Server-Fassungen kennen keine Profile; dort teilen sich alle Geräte einen gemeinsamen Lernstand.

@@ -394,7 +394,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .karte-nebel-weg { opacity: 0; pointer-events: none; animation: nebel-weg 2.6s ease-in .5s backwards; }
 @keyframes nebel-weg { from { opacity: 1; } to { opacity: 0; } }
 .pirat-rolle { position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: center; padding: 6px 10px; border: 0; background: none; cursor: pointer; animation: rolle-wackelt 2.4s ease-in-out infinite; }
-.pirat-rolle[hidden], .setting-row[hidden], #pirat-angebot[hidden], .pirat-fund[hidden], .pirat-knoepfe[hidden] { display: none; }
+.pirat-rolle[hidden], .setting-row[hidden], .pirat-fund[hidden], .pirat-beutel[hidden] { display: none; }
 .pirat-rolle img { width: auto; height: 80px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
 .pirat-rolle span { margin-top: 2px; padding: 2px 10px; border-radius: 999px; background: #5b3a12; color: #fff6df; font-size: 14px; font-weight: 800; }
 .pirat-rolle:focus-visible { outline: 3px solid #a5b4fc; border-radius: 12px; }
@@ -409,6 +409,13 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .pirat-fund-bild img { width: 100%; height: 100%; object-fit: contain; }
 .pirat-fund small { display: block; font-size: 14px; font-weight: 600; }
 .pirat-beutel { margin: 12px 0; font-size: 15px; font-weight: 700; text-align: center; }
+.pirat-blase:focus { outline: none; }
+/* Antworten sehen absichtlich alle gleich aus: Kein grüner Knopf verrät, wo es weitergeht (F-65) */
+.pirat-antworten { display: grid; gap: 8px; margin: 12px 0 0; }
+.pirat-antwort { min-height: 50px; padding: 10px 16px; border: 2px solid #b98a4a; border-radius: 14px; background: #fff6df; color: #3b2a14; font: inherit; font-size: 17px; font-weight: 700; line-height: 1.25; text-align: left; cursor: pointer; touch-action: manipulation; transition: opacity .2s; }
+@media (hover: hover) { .pirat-antwort:hover { background: #ffe9b8; } }
+.pirat-antwort:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+.pirat-antworten.wartet .pirat-antwort { opacity: .45; }
 .pirat-knoepfe { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin: 12px 0 0; }
 .pirat-knoepfe .btn { min-height: 52px; font-size: 17px; }
 /* Klipp (Vorschlag 22.12.2026, Demo dashboard/klipp-vorschau.html): sitzt hinten im Hafenlokal und erzählt die Sage der Schatzinsel */
@@ -417,14 +424,10 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .pirat-blase { z-index: 3; }
 .klipp-hinten { position: absolute; z-index: 1; right: 2%; bottom: 14%; width: clamp(66px, 19%, 90px); padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; animation: klipp-schaukeln 4s ease-in-out infinite, klipp-schimmer 4s ease-in-out infinite; }
 .klipp-hinten img { display: block; width: 100%; height: auto; }
-.klipp-hinten[hidden], .klipp-fenster[hidden], #pirat-weiter[hidden], .klipp-erinnerung[hidden], .klipp-inselbild[hidden] { display: none; }
+.klipp-hinten[hidden], .klipp-erinnerung[hidden], .klipp-inselbild[hidden] { display: none; }
 .klipp-hinten:focus-visible { outline: 3px solid #fcd34d; outline-offset: 2px; border-radius: 8px; }
 @keyframes klipp-schaukeln { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
 @keyframes klipp-schimmer { 0%, 70%, 100% { filter: brightness(.72) saturate(.8); } 85% { filter: brightness(.95) drop-shadow(0 0 8px rgba(252,211,77,.7)); } }
-.klipp-fenster { margin: 12px 0 0; padding: 12px; border: 3px solid #b45309; border-radius: 16px; background: #fff7ed; color: #3b2a14; animation: klipp-hoch .35s ease-out; }
-.klipp-fenster p { margin: 0 0 4px; font-weight: 800; text-align: center; }
-.btn-klipp { background: #b45309; color: #fff; }
-@keyframes klipp-hoch { from { transform: translateY(30px); opacity: 0; } }
 .klipp-dialog { box-sizing: border-box; width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 18px; border: 3px solid #b45309; border-radius: 18px; color: #fff6df; background: radial-gradient(circle at 50% 62%, rgba(251,191,36,.28), transparent 55%), linear-gradient(rgba(15,23,42,.55), rgba(15,23,42,.92)), url('./images/hafenlokal.webp') 88% 70% / 900px auto no-repeat, #10151f; }
 .klipp-dialog::backdrop { background: rgba(15,23,42,.75); }
 .klipp-name { margin: 0 0 10px; text-align: center; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fcd34d; }
@@ -530,7 +533,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .papagei-blaettern[hidden] { display: none; }
 .papagei-blaettern button { min-width: 48px; min-height: 44px; border: 0; border-radius: 12px; background: rgba(255,255,255,.9); color: #065f46; font-size: 20px; cursor: pointer; }
 .papagei-blaettern button:focus-visible { outline: 3px solid #a5b4fc; }
-@media (prefers-reduced-motion: reduce) { .papagei-knopf, .pirat-rolle, .klipp-hinten, .klipp-fenster, .karte-nebel-weg, .expedition-karte::after, .post-knopf img, .post-treiben, .post-schwimmt, .post-spiegel, .post-schaum, .post-brief { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .papagei-knopf, .pirat-rolle, .klipp-hinten, .karte-nebel-weg, .expedition-karte::after, .post-knopf img, .post-treiben, .post-schwimmt, .post-spiegel, .post-schaum, .post-brief { animation: none; } }
 .schatzkarte-leer { margin: 0; font-style: italic; }
 .schaetze-bereich { margin: 14px 0 18px; }
 .schaetze-bereich h3 { margin: 0; font-size: 17px; }
@@ -779,6 +782,9 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
  #profile-modal [hidden] { display: none; }
  .profile-form label { font-size: 13px; font-weight: 800; color: #334155; }
  .profile-form input { padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 12px; font-size: 16px; }
+ .profile-form .setting-select { grid-column: auto; justify-self: stretch; width: 100%; max-width: none; font-size: 16px; }
+ .profile-form-hinweis { margin: 0; color: #5a6a7e; font-size: 13px; }
+ .profile-klasse { color: #5a6a7e; font-size: 14px; font-weight: 700; }
  .avatar-picker { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 8px; }
  .avatar-choice { width: 100%; aspect-ratio: 1; min-height: 68px; border: 3px solid #e2e8f0; border-radius: 18px; background: white; font-size: clamp(36px, 10vw, 46px); line-height: 1; cursor: pointer; touch-action: manipulation; }
  .avatar-choice[aria-checked="true"] { border-color: #6366f1; background: #eef2ff; }
@@ -1428,29 +1434,15 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
    <button class="btn btn-success" type="button" onclick="UIController.flaschenpostZurWerkstatt()">Ab in die Werkstatt!</button>
   </div>
  </dialog>
- <dialog id="pirat-dialog" class="pirat-dialog" aria-label="Angebot des Piraten">
-  <p id="pirat-text" class="pirat-blase" aria-live="polite"></p>
+ <dialog id="pirat-dialog" class="pirat-dialog" aria-label="Gespräch mit dem Piraten">
+  <p id="pirat-text" class="pirat-blase" tabindex="-1" aria-live="polite"></p>
   <div class="pirat-buehne">
    <button id="klipp-hinten" class="klipp-hinten" type="button" onclick="UIController.klippAntippen()" aria-label="Wer sitzt da hinten? Antippen" hidden><img src="./images/klipp.webp" alt=""></button>
    <img class="pirat-bild" src="./images/pirat-haendler.webp" alt="Ein Pirat im Hafenlokal" width="560" height="397">
   </div>
   <div id="pirat-fund" class="pirat-fund" hidden></div>
-  <div id="klipp-fenster" class="klipp-fenster" hidden>
-   <p>Klipp zwinkert dir zu …</p>
-   <div class="pirat-knoepfe">
-    <button class="btn btn-secondary" type="button" onclick="UIController.piratZurueck()">Zurück</button>
-    <button class="btn btn-klipp" type="button" onclick="UIController.klippOeffnen()">👂 Sprich mit Klipp</button>
-   </div>
-  </div>
-  <div class="pirat-knoepfe"><button id="pirat-weiter" class="btn btn-secondary" type="button" onclick="UIController.piratWeiter()" hidden>Und weiter?</button></div>
-  <div id="pirat-angebot">
-   <p id="pirat-beutel" class="pirat-beutel"></p>
-   <div class="pirat-knoepfe">
-    <button class="btn btn-secondary" type="button" onclick="UIController.piratAblehnen()">Lieber nicht</button>
-    <button class="btn btn-success" type="button" onclick="UIController.piratKaufen()">Abgemacht!</button>
-   </div>
-  </div>
-  <form id="pirat-abschied" method="dialog" class="pirat-knoepfe" hidden><button class="btn btn-success">Tschüss!</button></form>
+  <p id="pirat-beutel" class="pirat-beutel" hidden></p>
+  <div id="pirat-antworten" class="pirat-antworten" role="group" aria-label="Deine Antwort"></div>
  </dialog>
  <dialog id="klipp-dialog" class="klipp-dialog" aria-label="Der alte Klipp erzählt">
   <p class="klipp-name">Der verrückte Klipp</p>
@@ -1483,6 +1475,13 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
    <form id="profile-form" class="profile-form" hidden onsubmit="UIController.saveProfileForm(event)">
     <label for="profile-name-input">Name</label>
     <input id="profile-name-input" type="text" maxlength="20" autocomplete="off" required>
+    <label for="klassenstufe-select">Klassenstufe</label>
+    <select class="setting-select" id="klassenstufe-select" aria-describedby="klassenstufe-hinweis" onchange="UIController.zeigeKlassenHinweis()">
+     <option value="alle">Alle Wörter</option>
+     <option value="1/2">Klasse 1 und 2</option>
+     <option value="3/4">Klasse 3 und 4</option>
+    </select>
+    <p class="profile-form-hinweis" id="klassenstufe-hinweis" aria-live="polite"></p>
     <span class="setting-label">Bild</span>
     <div class="avatar-picker" id="avatar-picker" role="radiogroup" aria-label="Bild auswählen"></div>
     <div class="modal-actions">
@@ -1665,7 +1664,7 @@ const StorageModule = (() => {
   // Profile
   // lw_profile:          { aktiv, profile: [{ id, name, avatar }] }
   // lw_profil_<id>:      { lernstand: { <Wort-id>: userdaten }, speicherReihenfolge: [Wort-ids],
-  //                        einstellungen: { tagesziel, ton, rueckfall, training: [Problemfelder] }, tagesfortschritt, protokoll: { Datum: { beantwortet, falsch } } }
+  //                        einstellungen: { tagesziel, ton, rueckfall, klassenstufe, training: [Problemfelder] }, tagesfortschritt, protokoll: { Datum: { beantwortet, falsch } } }
   // ---------------------------------------------------------------------------
   const DEFAULT_USERDATEN = { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false };
   let registry = null;
@@ -1782,6 +1781,21 @@ const StorageModule = (() => {
   function setProfilDaten(felder) {
     profil = { ...profil, ...felder };
     return speichereProfil();
+  }
+
+  // Klassenstufe (F-64) eines Profils, auch wenn es gerade nicht aktiv ist: '1/2', '3/4' oder 'alle'
+  const KLASSENSTUFEN = ['1/2', '3/4'];
+  function getKlassenstufe(id = registry.aktiv) {
+    const wert = (id === registry.aktiv ? profil : readJson(KEYS.profil(id)))?.einstellungen?.klassenstufe;
+    return KLASSENSTUFEN.includes(wert) ? wert : 'alle';
+  }
+  function setKlassenstufe(id, stufe) {
+    const wert = KLASSENSTUFEN.includes(stufe) ? stufe : 'alle';
+    if (wert === getKlassenstufe(id)) return true;
+    if (id === registry.aktiv) return setEinstellung('klassenstufe', wert);
+    const gespeichert = readJson(KEYS.profil(id));
+    if (!gespeichert) return false;
+    return writeJson(KEYS.profil(id), { ...gespeichert, einstellungen: { ...leeresProfil().einstellungen, ...(gespeichert.einstellungen || {}), klassenstufe: wert } });
   }
 
   function setEinstellung(name, wert) {
@@ -2031,7 +2045,7 @@ const StorageModule = (() => {
   return {
     load, save, downloadJson, readFileText, erkenneFormat, parseJsonText, fetchBlankWordList,
     exportKomplett, importKomplett, zusammenstecken,
-    kv, isDev: IS_DEV, getProfilDaten, setProfilDaten, setEinstellung, getAktivesProfil,
+    kv, isDev: IS_DEV, getProfilDaten, setProfilDaten, setEinstellung, getKlassenstufe, setKlassenstufe, getAktivesProfil,
     getProfile, profilAnlegen, profilAendern, profilLoeschen, profilWechseln, woerterFuerAktivesProfil,
     ruhenderLernstand
   };
@@ -2882,7 +2896,9 @@ const ExpeditionModule = (() => {
   // Gold/Kristall/Rubin: erst Wörter ab der bevorzugten Stufe (schwerere immer erlaubt), dann von oben nach unten auffüllen;
   // innerhalb einer Gruppe heute fällige zuerst, dann noch nicht in früheren Münzen gewesene (O-24), sonst zufällig;
   // Truhen-Wörter (B6) nur zum Auffüllen (F-17).
-  function auswahl(words, daten, insel, muenze) {
+  // passt(word): Klassenstufe (F-64). Bei Bronze, Silber und Gold kommen passende Wörter zuerst, andere nur bei Mangel;
+  // Kristall und Rubin verlangen schwere Wörter und bleiben unverändert.
+  function auswahl(words, daten, insel, muenze, passt) {
     const schonDran = new Set(daten.verdient.filter(v => v.insel === insel).flatMap(v => v.woerter || []).map(String));
     const ws = inselWoerter(words, insel);
     // Vorrang innerhalb einer Gruppe: heute fällige Wörter zuerst (sonst ist die Expedition sofort blockiert),
@@ -2900,14 +2916,15 @@ const ExpeditionModule = (() => {
       for (let d = muenze.stufe - 1; d >= 1; d--) auffuellen.push(...sortiert(liste.filter(w => dWert(w) === d)));
       return [...bevorzugt, ...auffuellen];
     };
-    const reihenfolge = [...ordne(ws.filter(w => box(w) !== 6)), ...ordne(ws.filter(w => box(w) === 6))];
+    const nachKlasse = liste => muenze.pflicht4 ? ordne(liste) : [...ordne(liste.filter(passt)), ...ordne(liste.filter(w => !passt(w)))];
+    const reihenfolge = [...nachKlasse(ws.filter(w => box(w) !== 6)), ...ordne(ws.filter(w => box(w) === 6))];
     return reihenfolge.slice(0, muenze.woerter).map(w => w.id);
   }
 
-  function starte(words, daten, insel, rangNr) {
+  function starte(words, daten, insel, rangNr, passt = () => true) {
     const muenze = naechsteMuenze(daten, insel);
     if (!muenze || fehlende(words, insel, rangNr, muenze).length) return null;
-    const woerter = auswahl(words, daten, insel, muenze);
+    const woerter = auswahl(words, daten, insel, muenze, passt);
     // Truhen-Wörter zählen sofort als geschafft (F-17)
     const geschafft = woerter.filter(id => box(words.find(w => String(w.id) === String(id)) || {}) === 6);
     daten.laufend[insel] = { muenze: muenze.key, start: DailyLearningModule.getLocalDate(), woerter, geschafft };
@@ -3656,11 +3673,12 @@ const ProblemfeldModule = (() => {
 
   // Stellt n Wörter zusammen: abwechselnd aus jeder Schreibweise (z. B. s, ss, ß), damit das Kind wirklich entscheiden muss.
   // Vorrang haben Wörter mit Fehler aus der letzten Runde, dann bekannte und leichte; heute schon belohnte kommen zuletzt.
-  function waehle(key, words, n, { fehler = new Set(), belohnt = new Set(), ohne = new Set() } = {}) {
+  // Wörter außerhalb der Klassenstufe (F-64) kommen erst, wenn die passenden nicht reichen.
+  function waehle(key, words, n, { fehler = new Set(), belohnt = new Set(), ohne = new Set(), passt = () => true } = {}) {
     const rang = w => {
       const id = String(w.id);
       return (fehler.has(id) ? -100 : 0) + (belohnt.has(id) ? 50 : 0) + ((w.userdaten?.box ?? 0) === 0 ? 3 : 0)
-        + 2 * SchwierigkeitModule.wert(w.stammdaten) + Math.random() * 4;
+        + (passt(w) ? 0 : 20) + 2 * SchwierigkeitModule.wert(w.stammdaten) + Math.random() * 4;
     };
     const gruppen = new Map();
     passende(key, words).filter(w => !ohne.has(String(w.id))).map(w => [rang(w), w]).sort((a, b) => a[0] - b[0]).forEach(([, w]) => {
@@ -5055,11 +5073,12 @@ const UIController = (() => {
       const id = escapeHtml(JSON.stringify(p.id));
       const name = escapeHtml(p.name);
       const istAktiv = p.id === aktiv;
+      const stufe = StorageModule.getKlassenstufe(p.id);
       return `<li class="profile-row${istAktiv ? ' active' : ''}">
         <button class="profile-pick" type="button" onclick="UIController.chooseProfile(${id})" aria-label="${escapeHtml(`Profil ${p.name} auswählen`)}"${istAktiv ? ' aria-current="true"' : ''}>
-         <span class="profile-avatar" aria-hidden="true">${escapeHtml(p.avatar)}</span><span class="profile-name">${name}</span>${istAktiv && verwalten ? '<span class="profile-badge">aktiv</span>' : ''}
+         <span class="profile-avatar" aria-hidden="true">${escapeHtml(p.avatar)}</span><span class="profile-name">${name}</span>${verwalten && stufe !== 'alle' ? `<span class="profile-klasse">Klasse ${stufe.replace('/', ' und ')}</span>` : ''}${istAktiv && verwalten ? '<span class="profile-badge">aktiv</span>' : ''}
         </button>
-        ${verwalten ? `<div class="profile-tools"><button class="btn btn-secondary" type="button" title="Umbenennen" aria-label="${escapeHtml(`Profil ${p.name} umbenennen`)}" onclick="UIController.startProfileForm(${id})">✏️</button>
+        ${verwalten ? `<div class="profile-tools"><button class="btn btn-secondary" type="button" title="Bearbeiten" aria-label="${escapeHtml(`Profil ${p.name} bearbeiten`)}" onclick="UIController.startProfileForm(${id})">✏️</button>
         <button class="btn btn-danger" type="button" title="Löschen" aria-label="${escapeHtml(`Profil ${p.name} löschen`)}" onclick="UIController.deleteProfile(${id})"${profile.length <= 1 ? ' disabled' : ''}>🗑️</button></div>` : ''}
       </li>`;
     }).join('');
@@ -5075,14 +5094,16 @@ const UIController = (() => {
     closeProfileDialog();
   }
 
-  // Formular zum Anlegen (ohne id) oder Umbenennen (mit id)
+  // Formular zum Anlegen (ohne id) oder Bearbeiten (mit id)
   function startProfileForm(id = null) {
     editingProfileId = id;
     const profilEintrag = id ? StorageModule.getProfile().profile.find(p => p.id === id) : null;
     selectedAvatar = profilEintrag?.avatar || AVATARE.find(a => !StorageModule.getProfile().profile.some(p => p.avatar === a)) || AVATARE[0];
-    document.getElementById('profile-modal-title').textContent = id ? 'Profil umbenennen' : 'Neues Profil';
+    document.getElementById('profile-modal-title').textContent = id ? 'Profil bearbeiten' : 'Neues Profil';
     document.getElementById('profile-name-input').value = profilEintrag?.name || '';
     renderAvatarPicker();
+    document.getElementById('klassenstufe-select').value = id ? StorageModule.getKlassenstufe(id) : 'alle';
+    zeigeKlassenHinweis();
     document.getElementById('profile-list').hidden = true;
     document.getElementById('profile-modal-text').hidden = true;
     document.getElementById('profile-modal-actions').hidden = true;
@@ -5121,12 +5142,14 @@ const UIController = (() => {
       alert(`Es gibt schon ein Profil „${name}“. Bitte wähle einen anderen Namen.`);
       return;
     }
-    const ok = editingProfileId
-      ? StorageModule.profilAendern(editingProfileId, name, selectedAvatar)
+    const id = editingProfileId
+      ? StorageModule.profilAendern(editingProfileId, name, selectedAvatar) && editingProfileId
       : StorageModule.profilAnlegen(name, selectedAvatar);
+    const ok = id && StorageModule.setKlassenstufe(id, document.getElementById('klassenstufe-select').value);
     if (!ok) alert('Das Profil konnte nicht gespeichert werden.');
     updateProfileUI();
     cancelProfileForm();
+    renderStorageWordList();
   }
 
   async function deleteProfile(id) {
@@ -5723,6 +5746,34 @@ const UIController = (() => {
     renderRueckfall();
   }
 
+  // Klassenstufe (F-64), je Profil im Profil-Formular. Sie bestimmt nur, welche NEUEN Wörter nachrücken; Wörter, die
+  // das Kind schon übt, bleiben. Maßgeblich ist allein der Grundwortschatz, nicht die Schwierigkeit: Schwere, aber
+  // wichtige Wörter gehören auch zu Klasse 1/2. „3/4“ enthält 1/2 mit. Immer dabei: selbst eingetragene Wörter
+  // (sie haben kein Feld grundwortschatz) und Gegenstände (die regelt gegenstandGesperrt).
+  const klassenstufe = () => StorageModule.getKlassenstufe();
+  function klassePasst(stufe = klassenstufe()) {
+    return word => {
+      const sd = word?.stammdaten || {};
+      return stufe === 'alle' || (word?.userdaten?.box ?? 0) > 0 || !('grundwortschatz' in sd)
+        || sd.grundwortschatz === '1/2' || sd.grundwortschatz === stufe || GegenstandModule.istGegenstand(sd.wort);
+    };
+  }
+  // Prüft für das Nachrücken nach Box 1: Gegenstand noch nicht im Besitz oder Wort nicht in der Klassenstufe
+  function rueckNichtNach() {
+    const gesperrt = gegenstandGesperrt();
+    const passt = klassePasst();
+    return word => gesperrt(word) || !passt(word);
+  }
+  // Hinweis im Profil-Formular: wie viele Wörter der Liste zur gewählten Stufe gehören (ohne Gegenstände)
+  function zeigeKlassenHinweis() {
+    const stufe = document.getElementById('klassenstufe-select').value;
+    const passt = klassePasst(stufe);
+    const anzahl = state.words.filter(w => !GegenstandModule.istGegenstand(w.stammdaten?.wort) && passt({ stammdaten: w.stammdaten })).length;
+    document.getElementById('klassenstufe-hinweis').textContent = `${anzahl} ${anzahl === 1 ? 'Wort' : 'Wörter'}`
+      + ({ '1/2': ' aus dem Grundwortschatz für Klasse 1 und 2.', '3/4': ' aus dem Grundwortschatz für Klasse 1 bis 4.' }[stufe] || ', die ganze Wortliste.')
+      + ' Gilt für neue Wörter; was schon geübt wird, bleibt.';
+  }
+
   function setDailyGoal(value) {
     const result = DailyLearningModule.setGoal(Number(value));
     if (!result.valid) {
@@ -5932,7 +5983,7 @@ const UIController = (() => {
   // Zeitpunkte: (1) Tagesziel erreicht, (2) erstes Öffnen von „Entdecken“ an einem Tag,
   // (3) Knopf „Neue Aufträge holen“, wenn nichts mehr fällig ist. Wartende Aufträge in Eltern-Reihenfolge.
   function box1Auffuellen() {
-    const neu = LeitnerModule.refillBoxOneFromStorage(state.words, gegenstandGesperrt());
+    const neu = LeitnerModule.refillBoxOneFromStorage(state.words, rueckNichtNach());
     // Für die nächste Erfolgsmeldung merken: „Neu entdeckt: …“ (F-23: B0 → B1 = entdeckt)
     state.neuEntdeckt.push(...neu);
     return neu;
@@ -5948,7 +5999,7 @@ const UIController = (() => {
   function auftraegeHolenMoeglich() {
     return state.selectedBoxFilter === 'all'
       && LeitnerModule.pickNextIndex(state.words, 'all') === -1
-      && state.words.some(w => (w.userdaten?.box ?? 0) === 0 && !gegenstandGesperrt()(w));
+      && state.words.some((gesperrt => w => (w.userdaten?.box ?? 0) === 0 && !gesperrt(w))(rueckNichtNach()));
   }
   async function auftraegeHolen() {
     const neu = box1Auffuellen();
@@ -6095,10 +6146,10 @@ const UIController = (() => {
     if (key !== MEINE && !trainingsfelder().some(f => f.key === key)) return;
     const fehler = state.training?.feld === key ? new Set(state.training.fehler) : new Set();
     const belohnt = trainingBelohnt();
-    const woerter = (key === MEINE ? meineRunde(fehler, belohnt) : ProblemfeldModule.waehle(key, state.words, ProblemfeldModule.RUNDE, { fehler, belohnt })).map(w => String(w.id));
+    const woerter = (key === MEINE ? meineRunde(fehler, belohnt) : ProblemfeldModule.waehle(key, state.words, ProblemfeldModule.RUNDE, { fehler, belohnt, passt: klassePasst() })).map(w => String(w.id));
     if (!woerter.length) return;
     // Zum Aufwärmen möglichst andere Wörter als in der Runde, sonst stünde die Lösung schon da
-    const warm = key === MEINE ? [] : ProblemfeldModule.waehle(key, state.words, ProblemfeldModule.AUFWAERMEN, { ohne: new Set(woerter) }).map(w => String(w.id));
+    const warm = key === MEINE ? [] : ProblemfeldModule.waehle(key, state.words, ProblemfeldModule.AUFWAERMEN, { ohne: new Set(woerter), passt: klassePasst() }).map(w => String(w.id));
     state.training = { feld: key, warm, warmPos: 0, gewaehlt: null, woerter, pos: 0, richtig: 0, dublonen: 0, fehler: [] };
     state.selectedBoxFilter = 'training';
     state.expeditionInsel = null;
@@ -6963,7 +7014,7 @@ function revealWord() {
   // Export / Import: 1. Wortliste  2. Lernstand des aktiven Profils  3. Komplettsicherung
   // ---------------------------------------------------------------------------
   const DEFAULT_USERDATEN = { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false };
-  const VERGLEICHSFELDER = { wort: 'Schreibweise', artikel: 'Artikel', wortart: 'Wortart', plural: 'Mehrzahl', emoji: 'Bild', beispielsatz: 'Beispielsatz', strategie: 'Lernregel', tags: 'Themen', schwierigkeit: 'Schwierigkeit', schwierigkeitManuell: 'Schwierigkeit (manuell)' };
+  const VERGLEICHSFELDER = { wort: 'Schreibweise', artikel: 'Artikel', wortart: 'Wortart', plural: 'Mehrzahl', emoji: 'Bild', beispielsatz: 'Beispielsatz', strategie: 'Lernregel', tags: 'Themen', schwierigkeit: 'Schwierigkeit', schwierigkeitManuell: 'Schwierigkeit (manuell)', grundwortschatz: 'Klassenstufe' };
 
   const heuteText = () => DailyLearningModule.getLocalDate();
   const dateiName = text => String(text || '').replace(/[^0-9A-Za-zÄÖÜäöüß_-]+/g, '_').slice(0, 30) || 'Profil';
@@ -7200,7 +7251,9 @@ function revealWord() {
         gesehen.add(vorhanden);
         if (plan.neu.includes(vorhanden)) return;
         const felder = Object.keys(VERGLEICHSFELDER)
-          .filter(feld => vergleichsWert(vorhanden.stammdaten?.[feld]) !== vergleichsWert(eintrag.stammdaten[feld]));
+          .filter(feld => vergleichsWert(vorhanden.stammdaten?.[feld]) !== vergleichsWert(eintrag.stammdaten[feld])
+            // Ohne das Feld gilt ein Wort als selbst eingetragen (F-64): bei Listenwörtern „ohne Klasse“ (null) nachtragen
+            || (feld === 'grundwortschatz' && feld in eintrag.stammdaten && !(feld in (vorhanden.stammdaten || {}))));
         (felder.length ? plan.abweichend : plan.gleich).push({ wort: vorhanden, eintrag, felder });
         return;
       }
@@ -7377,11 +7430,14 @@ function revealWord() {
     if (!confirm(`${scope} Boxen, Prüfungsdaten und Fehlerzähler werden auf den Anfang gesetzt. Bist du sicher?`)) return;
     if (!confirm('Möchtest du wirklich alle Lernstände zurücksetzen?')) return;
 
-    const resetWords = state.words.map((word, index) => ({
+    // Die ersten wartenden Wörter der Klassenstufe (F-64) kommen nach Box 1
+    const passt = klassePasst();
+    const erste = new Set(state.words.filter(w => passt({ stammdaten: w.stammdaten })).slice(0, LeitnerModule.MAX_BOX_ONE_WORDS));
+    const resetWords = state.words.map(word => ({
       ...word,
       userdaten: {
         ...word.userdaten,
-        box: index < LeitnerModule.MAX_BOX_ONE_WORDS ? 1 : 0,
+        box: erste.has(word) ? 1 : 0,
         letztePruefung: null,
         fehlerZaehler: 0
       }
@@ -7492,9 +7548,11 @@ function revealWord() {
     }
 
     const gesperrt = gegenstandGesperrt();
+    const passt = klassePasst();
     ul.innerHTML = visibleWords.map(({ word, index }) => {
       const wordText = escapeHtml(word.stammdaten.wort)
-        + (gesperrt(word) ? ' <span class="speicher-gegenstand" title="Gegenstand: rückt erst nach Box 1, wenn das Kind ihn findet, tauscht oder baut">🔒 Gegenstand</span>' : '');
+        + (gesperrt(word) ? ' <span class="speicher-gegenstand" title="Gegenstand: rückt erst nach Box 1, wenn das Kind ihn findet, tauscht oder baut">🔒 Gegenstand</span>' : '')
+        + (passt(word) ? '' : ` <span class="speicher-gegenstand" title="Rückt nicht nach, weil im Profil eine Klassenstufe gewählt ist">⏸️ ${word.stammdaten.grundwortschatz === '3/4' ? 'Klasse 3/4' : 'ohne Klasse'}</span>`);
       return `
       <li class="word-list-entry">
        <span class="word-list-emoji" aria-hidden="true">${wortBildHtml(word)}</span>
@@ -7571,12 +7629,180 @@ function revealWord() {
     'Technik': 'Dort tickt eine geheimnisvolle Maschine, die Münzen ausspuckt. Vielleicht.',
     'Weltall': 'Dort ist ein echtes Stück vom Mond vergraben. Es leuchtet sogar!',
     'Wüste': 'Dort liegt ein vergessener Palast voller Edelsteine. Nimm genug Wasser mit!',
-    'Gemeinschaft': 'Dort brennt ein Feuer, das nie ausgeht. Und darunter liegt der Schatz. Heiß, heiß, heiß!',
+    'Gemeinschaft': 'Dort brennt ein Feuer, das nie ausgeht. Und darunter liegt der Schatz. Heiß!',
     'Körper': 'Dort sitzt ein altes Gerippe auf seiner Truhe und klappert, wenn man es kitzelt. Hihi!',
     'Zeit': 'Dort liegt eine goldene Uhr, die rückwärts geht. Ich war gestern noch jünger!',
     'Meer': 'Dort funkelt etwas tief unten im Wasser. Es hat mir zugezwinkert. Ich schwöre!',
     'Länder': 'Dort liegen Schätze aus aller Welt. Wie die dahin kamen? Keine Ahnung!'
   };
+  // Gespräche mit dem Piraten (F-65): kurze Sätze, immer mindestens zwei Antworten, manche führen im Kreis.
+  // Aufbau: Name des Schritts: [Satz des Piraten, [Antwort des Kindes, nächster Schritt], …]. Beginn ist immer „a“.
+  // Ziele mit „!“: !ende (Fenster zu), !kaufen, !ablehnen (Pirat kommt morgen wieder), !klipp (zu Klipp), !zurueck
+  // (weiter, wo das Kind vorher war). Ein Fund geht nie verloren: Auf jeden faulen Handel folgt ein Rückzieher.
+  const piratAngebot = schatz => ({
+    a: ['Psst … he, du! Ja, du mit dem dicken Beutel!', ['Wer, ich?', 'ich'], ['Was willst du?', 'karte']],
+    ich: ['Siehst du hier sonst jemanden? Ich habe eine Seekarte!', ['Zeig mal!', 'karte'], ['Woher hast du die?', 'woher']],
+    woher: ['Frag nicht! Äh … gefunden. Willst du sie sehen?', ['Geklaut, oder?', 'geklaut'], ['Ja, zeig mal!', 'karte']],
+    geklaut: ['Ich? Klauen? Ich bin ein ehrlicher Pirat!', ['Woher hast du sie dann?', 'woher'], ['Na gut, zeig her.', 'karte']],
+    karte: [`Eine geheime Insel! ${schatz}`, ['Stimmt das auch?', 'stimmt'], ['Was kostet die Karte?', 'preis']],
+    stimmt: ['So wahr ich zwei Holzbeine habe!', ['Du hast aber nur eins!', 'eins'], ['Und was kostet die Karte?', 'preis']],
+    eins: ['Dann ist es eben halb wahr.', ['Was gibt es dort noch mal?', 'karte'], ['Was kostet die Karte?', 'preis']],
+    preis: [`Nur ${PIRAT_PREIS} Dublonen. Weil du so nett guckst.`, [`${PIRAT_PREIS} Dublonen bezahlen`, '!kaufen'], ['Das ist zu teuer!', 'teuer'], ['Nein danke.', 'nein']],
+    teuer: [`Zu teuer? Na gut, dann eben ${PIRAT_PREIS + 10}!`, ['Das ist ja noch mehr!', 'mehr'], [`Dann lieber ${PIRAT_PREIS}.`, 'preis']],
+    mehr: [`Ach? Rechnen war nie meine Stärke. Also ${PIRAT_PREIS}.`, [`${PIRAT_PREIS} Dublonen bezahlen`, '!kaufen'], ['Nein, heute nicht.', 'nein']],
+    nein: ['Sicher? Sonst schnappt sie sich ein anderer!', ['Ja, ich will sie nicht.', '!ablehnen'], ['Warte, ich überlege noch!', 'preis']],
+    weg: ['Pah! Dann eben nicht. Aber ich komme wieder …', ['Bis morgen!', '!ende'], ['Bloß nicht!', '!ende']]
+  });
+  // Spott über ein neues Schiff (der Reihe nach)
+  const PIRAT_SCHIFF = [
+    schiff => ({
+      a: [`${schiff}? Mit der Nussschale willst du raus? Haha!`, ['Die schwimmt sehr gut!', 'nein'], ['Hast du denn ein Schiff?', 'meins']],
+      nein: ['Nein, die geht unter!', ['Doch!', 'doch'], ['Nein!', 'falle']],
+      doch: ['Nein!', ['Doch!', 'nein'], ['Nein!', 'falle']],
+      falle: ['Doch! … Moment. Du hast mich reingelegt!', ['Hihi! Tschüss!', '!ende'], ['Also schwimmt sie?', 'ja']],
+      ja: ['Ja, ja. Und jetzt raus aufs Meer mit dir!', ['Ahoi!', '!ende'], ['Kommst du mit?', 'krank']],
+      meins: ['Klar! Es liegt nur gerade … auf dem Grund.', ['Ist es gesunken?', 'krank'], ['Dann ist meins besser!', 'ja']],
+      krank: ['Psst! Ich werde leicht seekrank. Verrate es keinem!', ['Versprochen!', '!ende'], ['Das erzähle ich Klipp!', 'klipp']],
+      klipp: ['Bloß nicht! Der lacht mich hundert Jahre lang aus.', ['Na gut, ich sage nichts.', '!ende'], ['Zu spät! Hihi!', '!ende']]
+    }),
+    schiff => ({
+      a: [`${schiff}? Fahr damit in der Badewanne nicht zu weit raus!`, ['Ich fahre aufs Meer!', 'vorne'], ['Wann hast du zuletzt gebadet?', 'bad']],
+      vorne: ['Aufs Meer? Weißt du denn, wo am Schiff vorne ist?', ['Am Bug.', 'bug'], ['Am Heck.', 'heck']],
+      heck: ['Falsch! Das Heck ist hinten. Also, wo ist vorne?', ['Am Bug.', 'bug'], ['Am Mast.', 'mast']],
+      mast: ['Der Mast steht in der Mitte! Noch mal: Wo ist vorne?', ['Am Bug.', 'bug'], ['Am Heck.', 'heck']],
+      bug: ['Hm. Stimmt. Das war bestimmt geraten!', ['Nein, gewusst!', 'gut'], ['Frag mich noch was!', 'kombuese']],
+      kombuese: ['Na schön. Was ist auf dem Schiff die Kombüse?', ['Die Küche.', 'gut'], ['Das Klo.', 'klo']],
+      klo: ['Igitt! Da wird doch gekocht! Rate noch mal.', ['Die Küche.', 'gut'], ['Das Bett.', 'bett']],
+      bett: ['Du schläfst im Suppentopf? Noch mal!', ['Die Küche.', 'gut'], ['Das Klo.', 'klo']],
+      gut: ['Richtig, du Schlaumeier. Gute Fahrt!', ['Danke!', '!ende'], ['Selber Schlaumeier!', '!ende']],
+      bad: ['Gebadet? Äh … war das vor oder nach Weihnachten?', ['Das riecht man!', 'luft'], ['Welches Weihnachten?', 'leicht']],
+      luft: ['Das ist Seeluft! Echte, alte Seeluft.', ['Puh, ich muss weg!', '!ende'], ['Eher alter Fisch.', 'fisch']],
+      fisch: ['Der Fisch ist mein Abendessen. Willst du was?', ['Nein danke!', '!ende'], ['Zeig mal …', 'weg']],
+      weg: ['Oh. Er ist weggelaufen.', ['Igitt!', '!ende'], ['Fische laufen doch nicht!', '!ende']],
+      leicht: ['Das weiß ich nicht mehr. Frag etwas Leichteres!', ['Wo ist am Schiff vorne?', 'hier'], ['Schon gut. Ahoi!', '!ende']],
+      hier: ['Vorne ist da, wo ich stehe!', ['Falsch, am Bug!', 'bug'], ['Na klar, Käpten.', '!ende']]
+    }),
+    schiff => ({
+      a: [`${schiff}? So was nannten wir früher Beiboot!`, ['Wie hieß denn dein Schiff?', 'gurke'], ['Klein, aber schnell!', 'blinzeln']],
+      gurke: ['Die … äh … Schreckliche Gurke.', ['Gurke? Haha!', 'gruen'], ['Klingt gefährlich.', 'angst']],
+      gruen: ['Lach nicht! Sie war grün und sehr schnell.', ['Meins ist schneller!', 'blinzeln'], ['Wo ist sie jetzt?', 'wal']],
+      angst: ['Nicht wahr? Alle hatten Angst … vor Gurken.', ['Ich nicht!', 'gruen'], ['Wo ist sie jetzt?', 'wal']],
+      wal: ['Ein Wal hat sie gefressen. Mit Salz.', ['Das glaube ich nicht.', 'frag'], ['Der arme Wal!', '!ende']],
+      frag: ['Dann frag doch den Wal!', ['Das mache ich. Ahoi!', '!ende'], ['Wie hieß das Schiff noch mal?', 'gurke']],
+      blinzeln: ['Das wollen wir sehen! Wer zuerst blinzelt, verliert.', ['Nicht blinzeln', 'sieg'], ['Blinzeln', 'verloren']],
+      sieg: ['… … Mist! Ich hatte was im Auge. Noch mal!', ['Ja, noch mal!', 'blinzeln'], ['Nein, ich habe gewonnen!', 'gut']],
+      verloren: ['Haha, verloren! Noch mal?', ['Ja, noch mal!', 'blinzeln'], ['Nein, ich segle los.', '!ende']],
+      gut: ['Na gut. Gewonnen. Aber nur beim Blinzeln!', ['Danke, du Gurke!', '!ende'], ['Bis bald!', '!ende']]
+    }),
+    schiff => ({
+      a: [`${schiff}? Und du willst Kapitän sein?`, ['Ja!', 'frage'], ['Ich lerne noch.', 'ehrlich']],
+      frage: ['Dann sag mal: Wo ist Backbord?', ['Links.', 'links'], ['Rechts.', 'rechts']],
+      links: ['Richtig … Wer hat dir das verraten?', ['Das weiß ich selbst!', 'klug'], ['Du, gerade eben!', 'wirr']],
+      rechts: ['Falsch! Rechts ist Steuerbord. Wo ist Backbord?', ['Links.', 'links'], ['Oben.', 'oben']],
+      oben: ['Oben sitzt die Möwe! Noch mal: Wo ist Backbord?', ['Links.', 'links'], ['Rechts.', 'rechts']],
+      klug: ['Pah! Eine schlaue Landratte. Das gefällt mir nicht.', ['Mir schon! Ahoi!', '!ende'], ['Frag mich noch mal!', 'frage']],
+      wirr: ['Ich? Nein! … Oder doch? Jetzt bin ich verwirrt.', ['Ich auch. Tschüss!', '!ende'], ['Also, wo ist Backbord?', 'aeh']],
+      aeh: ['Äh … links. Nein, rechts. Nein …', ['Links!', '!ende'], ['Ich gehe lieber.', '!ende']],
+      ehrlich: ['Ha! Das gibt sonst keiner zu.', ['Bringst du mir was bei?', 'merk'], ['Warst du mal Kapitän?', 'tage']],
+      merk: ['Merk dir: Backbord ist links. Und jetzt du!', ['Backbord ist links.', 'links'], ['Backbord ist rechts.', 'rechts']],
+      tage: ['Klar! Drei Tage lang. Dann war das Schiff weg.', ['Weg? Wie das?', 'anker'], ['Nur drei Tage?', 'lang']],
+      lang: ['Es waren sehr lange Tage!', ['Und wo ist das Schiff?', 'anker'], ['Na dann, ahoi!', '!ende']],
+      anker: ['Ich habe den Anker vergessen. Es fuhr allein los.', ['Haha! Ahoi!', '!ende'], ['Das passiert mir nicht!', '!ende']]
+    }),
+    schiff => ({
+      a: [`${schiff}? Welche Pfütze willst du damit besegeln?`, ['Das ganze Meer!', 'nass'], ['Welche ist die größte?', 'meer']],
+      nass: ['Das Meer ist aber tief. Und nass!', ['Ich kann schwimmen.', 'fluegel'], ['Nass? Wirklich?', 'test']],
+      fluegel: ['Ich auch! Also … fast. Mit Schwimmflügeln.', ['Welche Farbe haben die?', 'rosa'], ['Haha! Ahoi!', '!ende']],
+      rosa: ['Rosa. Mit Enten. Kein Wort zu niemandem!', ['Kein Wort!', '!ende'], ['Rosa steht dir bestimmt!', '!ende']],
+      test: ['Sehr nass! Ich bin selbst mal reingefallen.', ['Und wie ist das Meer sonst?', 'nass'], ['Ich passe auf. Ahoi!', '!ende']],
+      meer: ['Na, das Meer, du Landratte!', ['Dann besegle ich das!', 'nass'], ['Selber Landratte!', 'ratte']],
+      ratte: ['Ich bin eine Wasserratte!', ['Du bist gar keine Ratte.', 'klang'], ['Dann spring mal rein!', 'fluegel']],
+      klang: ['Stimmt. Aber es klingt gut, oder?', ['Ja. Ahoi!', '!ende'], ['Nein, du Landratte!', 'ratte']]
+    }),
+    schiff => ({
+      a: [`${schiff}? „Landratte bleibt Landratte“, sagte mein Onkel.`, ['Wer ist dein Onkel?', 'lukas'], ['Ich bin keine Landratte!', 'anker']],
+      lukas: ['Zahnlücken-Lukas! Er war sehr gut im Sachen-Sagen.', ['Was hat er noch gesagt?', 'rat'], ['Warum Zahnlücken?', 'knack']],
+      rat: ['Er sagte: „Beiß nie in eine Kanonenkugel!“', ['Guter Rat.', 'baer'], ['Hat er das gemacht?', 'knack']],
+      knack: ['Er hat in eine Kanonenkugel gebissen. Knack!', ['Aua!', 'baer'], ['Warum macht er das?', 'knoedel']],
+      knoedel: ['Er dachte, es wäre ein Knödel.', ['Haha! Ahoi!', '!ende'], ['Was hat er dann gesagt?', 'rat']],
+      baer: ['Ja, so war er. Und du wirst auch mal ein Seebär.', ['Danke!', '!ende'], ['Aber mit allen Zähnen!', '!ende']],
+      anker: ['Dann beweise es! Was macht ein Anker?', ['Er hält das Schiff fest.', 'fest'], ['Er macht das Schiff schnell.', 'schnell']],
+      schnell: ['Schnell? Haha! Noch mal: Was macht ein Anker?', ['Er hält das Schiff fest.', 'fest'], ['Er kocht Suppe.', 'suppe']],
+      suppe: ['Klar, und der Mast spült ab! Was macht der Anker?', ['Er hält das Schiff fest.', 'fest'], ['Er macht das Schiff schnell.', 'schnell']],
+      fest: ['Hm. Richtig. Aber die nächste Frage ist schwer!', ['Her damit!', 'beste'], ['Keine Zeit. Ahoi!', '!ende']],
+      beste: ['Wer ist der beste Pirat der Welt?', ['Du!', 'du'], ['Ich!', 'frech']],
+      du: ['Richtig! Du bist wohl doch keine Landratte.', ['Siehst du!', '!ende'], ['Das war geschwindelt.', 'frech']],
+      frech: ['Frech! Das könnte von mir sein.', ['Danke. Ahoi!', '!ende'], ['Wie war die Frage noch mal?', 'beste']]
+    })
+  ];
+  // Der Pirat will einen neuen Fund sehen oder abschwatzen
+  const PIRAT_NACH_FUND = [{
+    a: ['Oh, du hast was entdeckt? Zeig mal her!', ['Nur gucken, nicht anfassen!', 'kurz'], ['Nein, das ist meins.', 'geizig']],
+    kurz: ['Ich fasse es nur ganz kurz an …', ['Finger weg!', 'geizig'], ['Na gut, kurz.', 'glueck']],
+    glueck: ['Hm. Anfängerglück! Soll ich darauf aufpassen?', ['Nein, gib es her!', 'zurueck'], ['Wie lange denn?', 'hundert']],
+    hundert: ['Nur so … hundert Jahre.', ['Gib es sofort her!', 'zurueck'], ['Und danach?', 'danach']],
+    danach: ['Danach gehört es mir. Logisch, oder?', ['Nein! Gib es her!', 'zurueck'], ['Wie war das?', 'glueck']],
+    zurueck: ['Ist ja gut! Hier hast du es wieder.', ['Danke. Ahoi!', '!ende'], ['Ist noch alles dran?', 'dran']],
+    dran: ['Natürlich! Was denkst du denn von mir?', ['Nur das Schlimmste!', '!ende'], ['Nichts. Tschüss!', '!ende']],
+    geizig: ['Geizig! Ich habe schon viel größere Schätze gefunden.', ['Welche denn?', 'loeffel'], ['Das glaube ich nicht.', 'ehre']],
+    ehre: ['Doch! Großes Piraten-Ehrenwort!', ['Welche Schätze denn?', 'loeffel'], ['Das zählt nicht. Ahoi!', '!ende']],
+    loeffel: ['Einen goldenen Löffel! Damit habe ich Suppe gegessen …', ['Und wo ist er jetzt?', 'schluck'], ['Erzähl es mir morgen.', '!ende']],
+    schluck: ['Äh … verschluckt. Kein Wort mehr davon!', ['Haha! Ahoi!', '!ende'], ['Guten Appetit!', '!ende']]
+  }, {
+    a: ['Das funkelt ja! Ist aber nichts wert. 5 Dublonen?', ['Warum willst du es dann?', 'schrott'], ['Das ist zu wenig.', 'zehn']],
+    schrott: ['Ich … äh … sammle Schrott!', ['Das ist kein Schrott!', 'zehn'], ['So wie deinen Hut?', 'hut']],
+    hut: ['He! Der Hut ist von meiner Oma!', ['Entschuldigung.', 'zehn'], ['Ist deine Oma auch Piratin?', 'oma']],
+    oma: ['Die schlimmste von allen! Sie hätte das hier längst.', ['Und was bietest du?', 'zehn'], ['Ich behalte es.', 'schade']],
+    zehn: ['Na gut: 10 Dublonen! Mein letztes Angebot.', ['Einverstanden!', 'leer'], ['Nein, ich behalte es.', 'schade']],
+    leer: ['Oh. Mein Beutel ist leer. Leihst du mir 10?', ['Nein! Dann behalte ich es.', 'schade'], ['Moment. Wie bitte?', 'tausch']],
+    tausch: ['Du gibst mir 10, ich gebe dir 10. Ganz einfach!', ['Da stimmt was nicht!', 'schade'], ['Und mein Fund?', 'fund']],
+    fund: ['Den behalte ich. Klingt gut, oder?', ['Nein!', 'schade'], ['Noch mal von vorne …', 'zehn']],
+    schade: ['Schade! Du lässt dich einfach nicht reinlegen.', ['Genau. Ahoi!', '!ende'], ['Versuch es morgen wieder!', '!ende']]
+  }, {
+    a: ['Oh, das sieht alt aus! Bestimmt ist es verflucht.', ['Verflucht? Wie denn?', 'gruen'], ['Ich habe keine Angst.', 'mutig']],
+    gruen: ['Wer es behält, bekommt … grüne Haare!', ['Meine sind noch normal.', 'dauert'], ['Und du willst es haben?', 'hut']],
+    dauert: ['Das dauert eben. Gib es lieber mir!', ['Dann wirst du ja grün!', 'hut'], ['Nein!', 'mutig']],
+    hut: ['Äh … ich trage doch einen Hut!', ['Netter Versuch!', 'nichts'], ['Was macht der Fluch noch?', 'huepf']],
+    huepf: ['Man muss den ganzen Montag rückwärts hüpfen!', ['Klingt lustig!', 'mutig'], ['Und was noch?', 'gruen']],
+    mutig: ['Mutig! Ich gebe dir 3 Dublonen dafür.', ['Nein, ich behalte es.', 'nichts'], ['Für etwas Verfluchtes?', 'hut']],
+    nichts: ['Du fällst aber auch auf nichts herein!', ['Nö. Ahoi!', '!ende'], ['Versuch es morgen wieder!', '!ende']]
+  }];
+  // Was der Pirat über Klipp sagt: die ersten drei Male der Reihe nach, danach abwechselnd die letzten beiden
+  const ZU_KLIPP = [['👂 Zu Klipp gehen', '!klipp'], ['Zurück zum Piraten', '!zurueck']];
+  const PIRAT_KLIPP = [{
+    a: ['Der da? Das ist der alte Klipp. Vergiss ihn!', ['Warum denn?', 'garn'], ['Fährt er zur See?', 'riech']],
+    garn: ['Er redet nur von Mäusen und Schätzen. Seemannsgarn!', ['Klingt spannend!', 'geh'], ['Was ist Seemannsgarn?', 'erfunden']],
+    erfunden: ['Erfundene Geschichten. Ich erfinde ja nie etwas!', ['Nie?', 'montags'], ['Ich frage Klipp selbst.', '!klipp']],
+    montags: ['Fast nie. Nur montags.', ['Und Klipp?', 'garn'], ['Ich gehe mal zu ihm.', 'geh']],
+    riech: ['Der? Der hat Angst vor Wasser. Riech mal!', ['Puh! Stimmt.', 'geh'], ['Das bist doch du!', 'frech']],
+    frech: ['Frechheit! Ich habe erst neulich gebadet.', ['Wann war neulich?', 'geh'], ['Ich rede lieber mit Klipp.', '!klipp']],
+    geh: ['Ach, geh halt hin. Aber glaub ihm kein Wort!', ...ZU_KLIPP]
+  }, {
+    a: ['Schon wieder Klipp? Der redet doch wirres Zeug!', ['Warum denn?', 'kaese'], ['Ich mag ihn.', 'geh']],
+    kaese: ['Er hat zu viel verschimmelten Käse gegessen!', ['Igitt!', 'geh'], ['Käse ist doch lecker.', 'guckt']],
+    guckt: ['Auch wenn er grün ist und zurückguckt?', ['Dann nicht!', 'geh'], ['Dann erst recht!', 'geh']],
+    geh: ['Na, meinetwegen. Geh halt hin.', ...ZU_KLIPP]
+  }, {
+    a: ['Na gut: Klipp ist wohl wirklich mal zur See gefahren.', ['Woher weißt du das?', 'jacke'], ['Das wusste ich!', 'geh']],
+    jacke: ['Seine Kapitänsjacke! Die findet man nicht am Strand.', ['War er Kapitän?', 'salz'], ['Dann glaube ich ihm.', 'geh']],
+    salz: ['Vielleicht. Aber das Salzwasser hat sein Hirn versalzen!', ['Deins auch?', 'was'], ['Ich frage ihn selbst.', '!klipp']],
+    was: ['Mein was?', ['Dein Hirn!', 'salz'], ['Schon gut.', 'geh']],
+    geh: ['Geh halt hin. Aber glaub ihm kein Wort!', ...ZU_KLIPP]
+  }, {
+    a: ['Suchst du Mäuseschätze? Goldene Löcher im Käse?', ['Die Schätze gibt es!', 'profi'], ['Hast du je gesucht?', 'knopf']],
+    profi: ['Dann hätte ich sie längst. Ich bin ein Profi!', ['Was hast du denn gefunden?', 'knopf'], ['Klipp weiß mehr als du.', 'geh']],
+    knopf: ['Drei Knöpfe und einen Stiefel. Einen linken!', ['Toll … Ich gehe zu Klipp.', '!klipp'], ['Und der rechte?', 'bein']],
+    bein: ['Brauche ich nicht. Ich habe ein Holzbein!', ['Wie praktisch!', 'geh'], ['Und sonst keine Schätze?', 'profi']],
+    geh: ['Dann geh doch zu deinem Klipp!', ...ZU_KLIPP]
+  }, {
+    a: ['Mäuse haben auf einem Schiff nichts verloren!', ['Warum nicht?', 'kaese'], ['Klipp war Kapitän!', 'lach']],
+    kaese: ['Sie essen den Käse auf. Meinen Käse!', ['Du kannst doch teilen.', 'teilen'], ['Hast du noch welchen?', 'alle']],
+    teilen: ['Teilen? Das Wort kenne ich nicht.', ['Klipp kennt es bestimmt.', 'geh'], ['Und was sagst du zu Mäusen?', 'kaese']],
+    alle: ['Nein! Weil ihn die Mäuse … Ach, vergiss es!', ['Haha!', 'geh'], ['Du kannst doch teilen.', 'teilen']],
+    lach: ['Kapitän Klipp? Dass ich nicht lache!', ['Lach ruhig.', 'geh'], ['Und was warst du?', 'ober']],
+    ober: ['Küchenjunge … äh, Oberkapitän!', ['Küchenjunge? Haha!', 'geh'], ['Jawohl, Oberkapitän!', 'geh']],
+    geh: ['Na los, geh schon zu deinem Klipp!', ...ZU_KLIPP]
+  }];
   // Ältere Profile haben hier noch einen eigenen Preis gespeichert; er gilt nicht mehr
   const piratDaten = () => ({ pause: StorageModule.getProfilDaten('pirat')?.pause || null });
   // Inseln, die der Pirat noch verkaufen kann, in der Reihenfolge der Schatzkarte
@@ -7608,18 +7834,38 @@ function revealWord() {
     rolle.querySelector('span').textContent = angebot ? 'Psst …' : 'He, du!';
     rolle.setAttribute('aria-label', angebot ? 'Eine geheimnisvolle Schriftrolle. Antippen' : 'Der Pirat will dir etwas sagen. Antippen');
   }
-  let piratStart = null; // womit der Pirat das Gespräch begonnen hat (für „Zurück“)
-  function piratSagt(text, schritt) {
+  // Laufendes Gespräch: { szene, schritt, fund }; piratVorher = Stelle, an der das Kind zu Klipp abgebogen ist
+  let piratGespraech = null, piratVorher = null;
+  function piratZeige(schritt) {
+    piratGespraech.schritt = schritt;
+    const { szene, fund } = piratGespraech;
+    const [text, ...antworten] = szene[schritt];
     document.getElementById('pirat-text').textContent = text;
-    // Nur beim Spruch zum Fund zeigen, nicht wenn der Pirat über Klipp lästert
-    const fund = piratStart?.text === text ? piratStart.fund : null;
     const fundFeld = document.getElementById('pirat-fund');
     fundFeld.hidden = !fund;
     fundFeld.innerHTML = fund ? `<span class="pirat-fund-bild">${gegenstandBildHtml(fund)}</span><span><small>Dein Fund:</small>${escapeHtml(fund)}</span>` : '';
-    document.getElementById('pirat-angebot').hidden = schritt !== 'angebot';
-    document.getElementById('pirat-abschied').hidden = schritt !== 'abschied';
-    document.getElementById('pirat-weiter').hidden = schritt !== 'weiter';
-    document.getElementById('klipp-fenster').hidden = true;
+    // Der Beutel erscheint, sobald es ums Bezahlen geht
+    const beutel = document.getElementById('pirat-beutel');
+    beutel.hidden = !antworten.some(([, ziel]) => ziel === '!kaufen');
+    beutel.textContent = `In deinem Beutel: ${dublonenStand().toLocaleString('de-DE')} Dublonen`;
+    // Klipp sitzt hinten, solange der Pirat nicht gerade über ihn redet
+    document.getElementById('klipp-hinten').hidden = Boolean(piratVorher) || klippGebiet() < 0;
+    // Reihenfolge jedes Mal gemischt und kurz gesperrt, damit blindes Weitertippen nicht hilft
+    const feld = document.getElementById('pirat-antworten');
+    const gemischt = antworten.map(a => ({ a, z: Math.random() })).sort((x, y) => x.z - y.z).map(x => x.a);
+    feld.innerHTML = gemischt.map(([antwort, ziel]) => `<button type="button" class="pirat-antwort" data-ziel="${escapeHtml(ziel)}">${escapeHtml(antwort)}</button>`).join('');
+    feld.classList.add('wartet');
+    clearTimeout(piratZeige.uhr);
+    piratZeige.uhr = setTimeout(() => feld.classList.remove('wartet'), 900);
+    if (document.getElementById('pirat-dialog').open) document.getElementById('pirat-text').focus();
+  }
+  function piratAntwort(ziel) {
+    if (ziel === '!kaufen') piratKaufen();
+    else if (ziel === '!ablehnen') piratAblehnen();
+    else if (ziel === '!klipp') klippOeffnen();
+    else if (ziel === '!zurueck') piratZurueck();
+    else if (ziel === '!ende') document.getElementById('pirat-dialog').close();
+    else piratZeige(ziel);
   }
   function piratOeffnen() {
     const anlass = piratAnlass();
@@ -7628,24 +7874,22 @@ function revealWord() {
     if (anlass === 'angebot') {
       const insel = piratInsel();
       const schatz = PIRAT_SCHATZ[insel] || 'Dort soll ein riesiger Schatz liegen. Angeblich.';
-      piratStart = { text: `Psst … he, du! Ja, du mit dem dicken Beutel! Ich habe da zufällig eine Seekarte gefunden. Frag nicht, wo. Sie führt zu einer geheimen Insel. ${schatz} Für dich nur ${PIRAT_PREIS} Dublonen, und wir haben uns nie gesehen!`, schritt: 'angebot' };
-      document.getElementById('pirat-beutel').textContent = `In deinem Beutel: ${dublonenStand().toLocaleString('de-DE')} Dublonen`;
+      piratGespraech = { szene: piratAngebot(schatz) };
     } else if (anlass === 'schiff') {
       // Spott über das neue Schiff; jedes Schiff nur einmal
       const neu = neueSchiffe();
       const nr = Number.isSafeInteger(k.spottNr) ? k.spottNr : 0;
       klippMerken({ schiffe: [...new Set([...(k.schiffe || []), ...neu])], spottNr: nr + 1 });
-      piratStart = { text: `${neu.at(-1)}? ${PIRAT_SCHIFF[nr % PIRAT_SCHIFF.length]}`, schritt: 'abschied' };
+      piratGespraech = { szene: PIRAT_SCHIFF[nr % PIRAT_SCHIFF.length](neu.at(-1)) };
     } else {
       const nr = Number.isSafeInteger(k.fundNr) ? k.fundNr : 0;
       klippMerken({ funde: fundZahl(), fundNr: nr + 1 });
-      piratStart = { text: PIRAT_NACH_FUND[nr % PIRAT_NACH_FUND.length], schritt: 'abschied', fund: neuesterFund() };
+      piratGespraech = { szene: PIRAT_NACH_FUND[nr % PIRAT_NACH_FUND.length], fund: neuesterFund() };
     }
-    piratSagt(piratStart.text, piratStart.schritt);
-    document.getElementById('klipp-hinten').hidden = klippGebiet() < 0;
+    piratVorher = null;
+    piratZeige('a');
     document.getElementById('pirat-dialog').showModal();
-    // Fokus auf den Knopf unten, nicht auf Klipp (sonst trägt er gleich einen Rahmen)
-    document.querySelector(anlass === 'angebot' ? '#pirat-angebot .btn-success' : '#pirat-abschied .btn').focus();
+    document.getElementById('pirat-text').focus();
     zeigePiratRolle();
   }
   function piratKaufen() {
@@ -7669,7 +7913,7 @@ function revealWord() {
   function piratAblehnen() {
     StorageModule.setProfilDaten({ pirat: { ...piratDaten(), pause: DailyLearningModule.getLocalDate() } });
     document.getElementById('pirat-rolle').hidden = true;
-    piratSagt('Pah! Dann eben nicht. Aber ich komme wieder …', 'abschied');
+    piratZeige('weg');
   }
   // ---------------------------------------------------------------------------
   // KLIPP (Vorschlag 22.12.2026, Demo dashboard/klipp-vorschau.html): ein uralter Mäuserich sitzt hinten im
@@ -7697,28 +7941,6 @@ function revealWord() {
     'Viele Piraten wollten den Schatz. Mit Kanonen, mit Leitern, mit Seilen. Keiner kam an. Meine Großmutter sagte immer: „Nur wer der Insel ins Antlitz schaut, Auge in Auge sozusagen, kann sie betreten.“ Ich hab nie verstanden, was sie meinte …',
     'Was sagst du da? Du hast ein Boot, das unter Wasser fährt? Hehe … So eins hatte damals niemand. Keine Maus und kein Pirat. Auge in Auge … Hmmm. Na dann: Halt die Luft an! Hahahaha!',
     'Du warst drin? In den Augen der Insel? Natürlich! Die Augenhöhlen liegen unter Wasser, und dahinter führt ein Gang in die Schatzhöhle! Großmutter, du hattest recht. Und ich auch! Hehehe! Erzähl es deinen Ur-ur-ur-Enkeln, Kleines.'
-  ];
-  // Was der Pirat über Klipp sagt: beim 1. Mal zwei Sprechblasen, danach ändert er seine Meinung
-  const PIRAT_KLIPP = [[
-    'Du willst wissen, wer das ist? Ach, vergiss ihn. Das ist der alte Klipp, der gehört hier zum Inventar. Er behauptet, er sei lange zur See gefahren, unter der Flagge großer Mäuse-Kapitäne. Pah! Der hat doch solche Angst vor Wasser, dass er sich seit Jahren nicht mehr gewaschen hat. Riech mal! Wie soll so einer zur See fahren?',
-    'Er faselt immer dieselben Geschichten: vom glorreichen Zeitalter der seefahrenden Mäuse, von sagenhaften Schätzen und geisterhaften Wesen. Alles Seemannsgarn! Vergiss ihn einfach.'
-  ], 'Schon wieder der verrückte Klipp? Weißt du, warum der so wirres Zeug redet? Der hat zu viel verschimmelten Käse gegessen! Na, meinetwegen, geh halt hin.', 'Na gut, ich geb’s zu: Zur See gefahren ist der alte Klipp wohl wirklich mal. So eine Kapitänsjacke findet man nicht am Strand. Aber das Meerwasser hat ihm das Hirn versalzen! Geh halt hin, aber glaub ihm kein Wort.'];
-  const PIRAT_KLIPP_WIEDER = [
-    'Alte Mäuseschätze? Von wegen! Haha, auf der Suche nach dem goldenen Loch im Käse, oder was? Gäbe es da draußen was Wertvolles, hätte ich es schon längst entdeckt. Und du wirst da auch nichts finden, Kleines. Bist ja noch grün hinter den Ohren!',
-    'Es gibt Landratten und Wasserratten. Aber Mäuse haben auf einem Schiff nichts verloren! Verzieh dich besser in dein Loch und überlass das Schätzesuchen den Profis. Profis wie mir!'
-  ];
-  const PIRAT_NACH_FUND = [
-    'Oh, du hast was entdeckt? Zeig mal her! … Na, gib schon! … Na … dann halt nicht. Anfängerglück! Nichts als Anfängerglück!',
-    'Hey, Kumpel! Das funkelt ja toll. Aber lass dir gesagt sein: Das ist nichts wert. Hier, ich geb dir 5 Dublonen dafür. Dann bist du den Schrott los, und ich entsorge ihn für dich. Eigentlich müsstest du mir ja Geld dafür geben! … Na, gib schon her. 10 Dublonen, mein letztes Angebot!',
-    'Oh, ein altes Artefakt! An deiner Stelle hätte ich Angst, dass es verflucht ist. So ein Fluch hat schon manchen tapferen Piraten in den Wahnsinn getrieben … Und so ein Grünschnabel wie du sollte sich erst recht davor fürchten. Gib es besser mir! Bitte schön, ich geb dir 3 Dublonen dafür. … Nun mach schon! Du kannst damit eh nichts anfangen.'
-  ];
-  const PIRAT_SCHIFF = [
-    'Mit der Nussschale willst du da raus? Haha!',
-    'Pass auf, dass du damit in der Badewanne nicht zu weit hinaussegelst!',
-    'Das soll ein Schiff sein? Pah! So was haben wir früher Beiboot genannt.',
-    'Kapitän auf dem Meer? Du bist höchstens eine Kirchenmaus im Taufbecken!',
-    'Welche Pfütze willst du damit besegeln?',
-    'Strandmatte bleibt Strandmatte, und Landratte bleibt Landratte. Das hat mein Onkel Zahnlücken-Lukas schon immer gesagt. Und der hat eine Menge vom Sachen-Sagen verstanden!'
   ];
   const klippDaten = () => StorageModule.getProfilDaten('klipp') || {};
   const klippMerken = neu => StorageModule.setProfilDaten({ klipp: { ...klippDaten(), ...neu } });
@@ -7759,30 +7981,21 @@ function revealWord() {
     if (!Number.isSafeInteger(k.funde)) { klippMerken({ funde: fundZahl() }); return null; } // erste Zählung: alte Funde zählen nicht
     return fundZahl() > k.funde ? 'fund' : null;
   }
-  let piratTeile = [], piratTeil = 0;
-  // Klipp antippen: der Pirat lästert über ihn, danach erscheint „Sprich mit Klipp“
+  // Klipp antippen: der Pirat lästert über ihn, dann kann das Kind zu Klipp gehen
   function klippAntippen() {
     const k = klippDaten();
     const b = Number.isSafeInteger(k.besuche) ? k.besuche : 0;
     klippMerken({ besuche: b + 1 });
-    piratTeile = [].concat(PIRAT_KLIPP[b] || PIRAT_KLIPP_WIEDER[(b - PIRAT_KLIPP.length) % PIRAT_KLIPP_WIEDER.length]);
-    piratTeil = 0;
-    document.getElementById('klipp-hinten').hidden = true;
-    piratWeiter(true);
+    piratVorher = piratGespraech;
+    piratGespraech = { szene: PIRAT_KLIPP[b < PIRAT_KLIPP.length ? b : PIRAT_KLIPP.length - 2 + (b - PIRAT_KLIPP.length) % 2] };
+    piratZeige('a');
   }
-  function piratWeiter(anfang = false) {
-    if (!anfang) piratTeil++;
-    const letzter = piratTeil >= piratTeile.length - 1;
-    piratSagt(piratTeile[piratTeil], letzter ? null : 'weiter');
-    if (letzter) setTimeout(() => {
-      if (document.getElementById('pirat-dialog').open && document.getElementById('klipp-hinten').hidden) document.getElementById('klipp-fenster').hidden = false;
-    }, 1200);
-  }
+  // Nach Klipp geht das Gespräch dort weiter, wo das Kind abgebogen ist
   function piratZurueck() {
-    if (!piratStart) return;
-    const angebotNochDa = piratStart.schritt !== 'angebot' || piratDa();
-    piratSagt(angebotNochDa ? piratStart.text : 'Arrr! Bis bald, Landratte!', angebotNochDa ? piratStart.schritt : 'abschied');
-    document.getElementById('klipp-hinten').hidden = klippGebiet() < 0;
+    if (!piratVorher) return;
+    piratGespraech = piratVorher;
+    piratVorher = null;
+    piratZeige(piratGespraech.schritt);
   }
   // Klipp erzählt: nächstes ungehörtes Kapitel, höchstens bis zum aktuellen Gebiet; sonst das letzte noch einmal
   let klippTeile = [], klippTeil = 0;
@@ -7823,6 +8036,10 @@ function revealWord() {
     klippErinnern.uhr = setTimeout(() => wolke.classList.add('verblasst'), 3000);
   }
   document.getElementById('pirat-dialog').addEventListener('close', () => zeigePiratRolle());
+  document.getElementById('pirat-antworten').addEventListener('click', e => {
+    const knopf = e.target.closest('[data-ziel]');
+    if (knopf && !e.currentTarget.classList.contains('wartet')) piratAntwort(knopf.dataset.ziel);
+  });
   // Schatzkarte: entdeckte Insel antippen (oder mit Enter/Leertaste) startet bzw. öffnet die Expedition
   const karteFlaeche = document.getElementById('karte-flaeche');
   karteFlaeche.addEventListener('click', e => {
@@ -8316,7 +8533,7 @@ function revealWord() {
       const muenze = ExpeditionModule.naechsteMuenze(daten, insel);
       if (!muenze) return;
       if (!confirm(`Expedition ${InselName.zu(insel)} starten?\n\nZiel: ${muenze.name}-Münze\n${muenze.woerter} Wörter`)) return;
-      if (!ExpeditionModule.starte(state.words, daten, insel, rangIndex())) return;
+      if (!ExpeditionModule.starte(state.words, daten, insel, rangIndex(), klassePasst())) return;
       if (!speichereExpeditionen(daten)) {
         alert('Die Expedition konnte nicht gespeichert werden.');
         return;
@@ -9211,12 +9428,7 @@ function revealWord() {
     flaschenpostOeffnen,
     flaschenpostLesen,
     flaschenpostZurWerkstatt,
-    piratKaufen,
-    piratAblehnen,
-    piratWeiter,
-    piratZurueck,
     klippAntippen,
-    klippOeffnen,
     klippWeiter,
     klippErinnern,
     werkstattLeeren,
@@ -9225,6 +9437,7 @@ function revealWord() {
     hafenTeil,
     gegenstandTaufen,
     setRueckfall,
+    zeigeKlassenHinweis,
     toggleTrainingsfeld,
     trainingStarten,
     trainingBeenden,
