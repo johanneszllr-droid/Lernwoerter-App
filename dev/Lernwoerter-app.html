@@ -3640,6 +3640,25 @@ const ProblemfeldModule = (() => {
         const anfang = /^[fw]/.exec(w);
         return anfang ? stelle(anfang, o, anfang[0] === 'f' ? 'Du hörst f: <b>f</b>' : 'Du hörst w: <b>w</b>') : null;
       } },
+    // Am Wortende klingen d und t gleich (Hund, Zelt): verlängern. Am Wortanfang hilft der Pustetest (Dach, Tasche).
+    // Nicht dabei: gebeugte Verben (geht), Endungen, bei denen nie ein d kommt (-st, -cht, -zt), und seid/seit, tot/Tod.
+    { key: 'dt', name: 'd / t', kurz: 'd · t', beispiele: 'Hund, Zelt, Dach, Tasche',
+      finde(w, sd) {
+        const o = ['d', 't'], wortart = sd.wortart || '';
+        if (/^(seid|seit|tot|tod)$/.test(w)) return null;
+        const ende = /(?<=[aeiouäöülmnr])[dt]$/.exec(w);
+        if (ende && (wortart !== 'Verb' || w === 'sind')) {
+          const b = ende[0];
+          const baustein = /[hk]eit$/.exec(w);
+          const verlaengert = [...(sd.strategie || []).map(s => /^Verlängern:\s*(.+)$/.exec(s)?.[1]), sd.plural && `die ${ohneArtikel(sd.plural)}`, wortart === 'Adjektiv' && `${w}e`]
+            .find(v => v && new RegExp(`${b}[eiu]`).test(v));
+          const hinweis = baustein ? `Baustein <b>-${baustein[0]}</b>: immer mit t` : verlaengert ? `Verlängern: ${escapeText(verlaengert)}. Du hörst <b>${b}</b>` : `Merkwort: mit <b>${b}</b>`;
+          return { ...stelle(ende, o, hinweis), gruppe: `${b} Ende` };
+        }
+        const anfang = /^[dt](?=[aeiouäöür])/.exec(w);
+        if (!anfang || (wortart && !['Substantiv', 'Verb', 'Adjektiv'].includes(wortart))) return null;
+        return { ...stelle(anfang, o, anfang[0] === 't' ? 'Hand vor den Mund: Beim <b>t</b> pustet es' : 'Hand vor den Mund: Beim <b>d</b> pustet es kaum'), gruppe: `${anfang[0]} Anfang` };
+      } },
     // Verwechselt werden nur die kleinen Buchstaben, darum nie am Anfang eines Nomens und nie am Wortende (Hund)
     { key: 'bd', name: 'b / d', kurz: 'b · d', beispiele: 'Gabel, Nadel',
       finde(w, sd, original) {
@@ -3682,7 +3701,8 @@ const ProblemfeldModule = (() => {
     };
     const gruppen = new Map();
     passende(key, words).filter(w => !ohne.has(String(w.id))).map(w => [rang(w), w]).sort((a, b) => a[0] - b[0]).forEach(([, w]) => {
-      const g = aufgabe(key, w.stammdaten).loesung.toLowerCase().replace(/^(aa|ee|oo)$/, 'doppelt').replace(/^[aeo]h$/, 'mit h').replace(/^[ao]$/, 'einfach');
+      const a = aufgabe(key, w.stammdaten);
+      const g = a.gruppe || a.loesung.toLowerCase().replace(/^(aa|ee|oo)$/, 'doppelt').replace(/^[aeo]h$/, 'mit h').replace(/^[ao]$/, 'einfach');
       if (!gruppen.has(g)) gruppen.set(g, []);
       gruppen.get(g).push(w);
     });
@@ -3701,7 +3721,8 @@ const ProblemfeldModule = (() => {
   const TESTFAELLE = [['ie', 'Biene', 'ie'], ['ie', 'Kind', 'i'], ['ie', 'die Familie', null], ['ie', 'Tiger', null], ['eiie', 'schneien', 'ei'],
     ['eiie', 'Schwierigkeit', null], ['s', 'Fluss', 'ss'], ['s', 'Straße', 'ß'], ['s', 'Nase', 's'], ['s', 'bis', null], ['h', 'Zahl', 'h'],
     ['h', 'Weihnachten', null], ['h', 'Schule', ''], ['doppel', 'Saal', 'aa'], ['doppel', 'beeilen', null], ['v', 'der Vogel', 'V'],
-    ['v', 'Wasser', 'W'], ['bd', 'Gabel', 'b'], ['bd', 'Dach', null], ['bd', 'Hund', null]];
+    ['v', 'Wasser', 'W'], ['bd', 'Gabel', 'b'], ['bd', 'Dach', null], ['bd', 'Hund', null],
+    ['dt', 'Hund', 'd'], ['dt', 'das Zelt', 't'], ['dt', 'Tasche', 'T'], ['dt', 'Theater', null], ['dt', 'Bett', null], ['dt', 'seit', null], ['dt', 'Nacht', null]];
   const falsch = TESTFAELLE.filter(([k, wort, erwartet]) => (aufgabe(k, { wort })?.loesung ?? null) !== erwartet);
   if (falsch.length) console.warn('Problemfelder: Testfälle falsch:', falsch.map(t => t.slice(0, 2).join(' ')).join(', '));
 
@@ -4839,6 +4860,7 @@ const UIController = (() => {
     retryAfterWrong: false, // true, wenn Kind nach falscher Antwort das Wort wiederholt
     zweiterVersuch: null, // nach falscher Antwort: startet beim Tippen auf „Weiter“ den 2. Versuch
     kartenFehler: false, // true, wenn die aktuelle Karte schon einen falschen Versuch hatte
+    trainingPause: false, // true nach einer Runde auf dem Übungsdeck, bis das Kind weiterlernen will
     awaitingRetryWrite: false, // true, wenn Kind im Papier-Modus das Wort nochmal schreiben soll
     cardToken: 0            // zählt bei jeder neuen Karte hoch, um verspätete Ergebnisse zu erkennen
   };
@@ -4986,6 +5008,7 @@ const UIController = (() => {
     state.neuEntdeckt = [];
     // Expeditionsmodus gehört zum Profil: bei jedem Profilwechsel und Import beenden
     state.training = null;
+    state.trainingPause = false;
     if (['expedition', 'saison', 'deck', 'training'].includes(state.selectedBoxFilter)) {
       state.selectedBoxFilter = 'all';
       document.querySelectorAll('.btn-filter').forEach((btn, i) => btn.classList.toggle('active', i === 0));
@@ -5813,6 +5836,7 @@ const UIController = (() => {
 
   function toggleBoxFilter(box, evt) {
     state.selectedBoxFilter = box;
+    state.trainingPause = false;
     state.training = null;
     state.expeditionInsel = null;
     document.querySelectorAll('.btn-filter').forEach(btn => btn.classList.remove('active'));
@@ -6121,7 +6145,7 @@ const UIController = (() => {
     document.getElementById('filter-bar').hidden = laeuft || (!deckVoll && !['expedition', 'saison'].includes(state.selectedBoxFilter));
     kasten.hidden = !laeuft;
     kasten.innerHTML = laeuft
-      ? `<strong>🎯 ${uebungName(state.training.feld)}</strong><button class="btn-filter" type="button" onclick="UIController.trainingBeenden()">Beenden</button>`
+      ? `<strong>🎯 ${uebungName(state.training.feld)}</strong><button class="btn-filter" type="button" onclick="UIController.trainingFertig()">Beenden</button>`
       : '';
   }
 
@@ -6165,6 +6189,24 @@ const UIController = (() => {
     nextWord(sichtbar);
   }
 
+  // „Fertig“ oder „Beenden“: erst eine Pause. Das nächste Wort kommt und klingt erst, wenn das Kind weiterlernen will
+  function trainingFertig() {
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    state.trainingPause = true;
+    trainingBeenden();
+  }
+  function trainingWeiterlernen() {
+    state.trainingPause = false;
+    nextWord();
+  }
+  function renderTrainingPause() {
+    document.getElementById('training-panel').innerHTML = `
+      <div class="training-bild"><img src="./images/momo-richtig.webp" alt=""></div>
+      <h2>Übung beendet</h2>
+      <p>Möchtest du noch andere Wörter üben?</p>
+      <div class="training-ende-knoepfe"><button class="btn btn-success" type="button" onclick="UIController.trainingWeiterlernen()">Weiter lernen</button></div>`;
+  }
+
   const wortMitId = id => state.words.find(w => String(w.id) === id);
   // Nächstes Wort der Runde; inzwischen gelöschte oder geänderte Wörter werden übersprungen
   function trainingWortIndex() {
@@ -6184,17 +6226,19 @@ const UIController = (() => {
     const t = imTraining() ? state.training : null;
     if (t) while (t.warmPos < t.warm.length && !ProblemfeldModule.aufgabe(t.feld, wortMitId(t.warm[t.warmPos])?.stammdaten)) t.warm.splice(t.warmPos, 1);
     const auswahl = state.selectedBoxFilter === 'deck';
+    if (t || state.selectedBoxFilter !== 'all') state.trainingPause = false;
     // Übungsdeck inzwischen leer (z. B. im Elternmenü ausgeschaltet): zurück zum normalen Lernen
     if (auswahl && !deckKnoepfe().length) { trainingBeenden(); return true; }
     // Alle Wörter der Runde inzwischen entfernt: zurück zum normalen Lernen
     if (t && t.warmPos >= t.warm.length && trainingWortIndex() === -1 && !t.woerter.length) { trainingBeenden(); return true; }
-    const zeige = auswahl || Boolean(t) && (t.warmPos < t.warm.length || trainingWortIndex() === -1);
+    const zeige = auswahl || state.trainingPause || Boolean(t) && (t.warmPos < t.warm.length || trainingWortIndex() === -1);
     renderTrainingStart();
     panel.hidden = !zeige;
     karte.hidden = zeige;
     if (!zeige) { panel.innerHTML = ''; return false; }
     state.currentWordIndex = -1;
     if (auswahl) { renderDeckAuswahl(); return true; }
+    if (state.trainingPause) { renderTrainingPause(); return true; }
     if (t.warmPos < t.warm.length) {
       renderAufwaermen();
       if (vorlesen) speakTimeout = setTimeout(aufwaermenVorlesen, 300);
@@ -6258,7 +6302,7 @@ const UIController = (() => {
       ${!serverMode && t.dublonen < t.richtig ? '<p class="training-schritt">Jedes Wort bringt einmal am Tag eine Dublone.</p>' : ''}
       ${fehler.length ? `<div class="training-fehler"><strong>${fehler.length === 1 ? 'Dieses Wort üben' : 'Diese Wörter üben'} wir noch mal:</strong><ul>${fehler.map(html => `<li>${html}</li>`).join('')}</ul></div>` : ''}
       <div class="training-ende-knoepfe"><button class="btn btn-secondary" type="button" onclick="UIController.trainingStarten('${t.feld}')">Noch eine Runde</button>
-      <button class="btn btn-success" type="button" onclick="UIController.trainingBeenden()">Fertig</button></div>`;
+      <button class="btn btn-success" type="button" onclick="UIController.trainingFertig()">Fertig</button></div>`;
   }
 
   // Hinweis zur geübten Stelle für die Lösung auf der Lernkarte
@@ -9441,6 +9485,8 @@ function revealWord() {
     toggleTrainingsfeld,
     trainingStarten,
     trainingBeenden,
+    trainingFertig,
+    trainingWeiterlernen,
     aufwaermenVorlesen,
     aufwaermenWaehlen,
     aufwaermenWeiter,

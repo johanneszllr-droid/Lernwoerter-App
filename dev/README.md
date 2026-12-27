@@ -109,13 +109,14 @@ Im Elternmenü legen Sie unter **🎯 Übungsdeck** fest, was Ihr Kind gerade ex
 | Dehnungs-h | Zahl, Bohne, Schule |
 | Doppelvokal | Saal, Schnee, Boot |
 | v / f / w | Vogel, Fisch, Wasser |
+| d / t (am Wortende und am Wortanfang) | Hund, Zelt, Dach, Tasche |
 | b / d (verwechselte Buchstaben) | Gabel, Nadel |
 
 Unter **Entdecken** gibt es dann neben **Alle** den Knopf **🎯 Übungsdeck**. Tippt Ihr Kind darauf, wählt es ein Problemfeld oder **Meine Wörter**. Liegt nichts auf dem Übungsdeck, fehlt der Knopf. Eine Runde läuft so ab:
 
 1. **Aufwärmen** (nur bei Problemfeldern): Bei drei Wörtern wählt Ihr Kind aus, was in die Lücke gehört. Dafür gibt es noch keine Dublonen.
 2. **Schreiben:** Bis zu zehn ganze Wörter, wie gewohnt auf Papier oder digital. Jedes Wort, das beim ersten Versuch und ohne Tipp richtig ist, bringt 1 Dublone, aber höchstens einmal am Tag.
-3. **Abschluss:** Ihr Kind sieht seine Dublonen und die Wörter, die es noch einmal üben sollte. In der nächsten Runde kommen sie wieder dran.
+3. **Abschluss:** Ihr Kind sieht seine Dublonen und die Wörter, die es noch einmal üben sollte. In der nächsten Runde kommen sie wieder dran. Nach **Fertig** ist erst einmal Pause: Das nächste Wort wird erst vorgelesen, wenn Ihr Kind auf **Weiter lernen** tippt.
 
 Das normale Lernen bleibt davon unberührt: Die Wörter behalten ihre Box und ihren Termin. Die Karten zählen nicht fürs Tagesziel, aber für die Streak. Hat ein Feld zu wenige passende Wörter, lässt es sich nicht einschalten. Laden Sie dann die aktuelle Wörterliste per Web-Import.
 
