@@ -4595,7 +4595,9 @@ const SchatzkarteModule = (() => {
     const hafen = [HAFEN[0], HAFEN[1] + extraReihen * REIHE_ABSTAND];
     const inseln = plaetze(inselListe, extraReihen);
     const entdeckt = stand.map(e => inseln.find(([name]) => name === e.insel));
-    const besucht = entdeckt.filter((_, i) => stand[i].begonnen);
+    // Letzte Station auf dem Brettspiel-Weg, auf der eine Expedition begonnen hat (-1 = Schiff liegt noch im Hafen)
+    const besucht = new Set(stand.filter(e => e.begonnen).map(e => e.insel));
+    const letzte = NAMEN.findLastIndex(([name]) => besucht.has(name));
     const namen = new Set(stand.map(e => e.insel));
     const nebel = inseln.filter(([name]) => !namen.has(name));
     const bewegt = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -4650,10 +4652,9 @@ const SchatzkarteModule = (() => {
         ${inselNummer(name, x, y, '#9a8154')}`;
     }
 
-    // Gefahrene Strecke in der Reihenfolge des persönlichen Lernstands; nur entdeckte Inseln gehören nicht dazu.
-    if (besucht.length) {
-      const d = route([hafen, ...besucht.map(i => [i[2], i[3] + 30])]);
-      s += `<path d="${d}" fill="none" stroke="#a3361f" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round"/>`;
+    // Gefahrene Strecke: immer der gepunktete Weg nach Nummern, egal in welcher Reihenfolge die Inseln entdeckt wurden
+    if (letzte >= 0) {
+      s += `<path class="karte-strecke" d="${route(anleger.slice(0, letzte + 2))}" fill="none" stroke="#a3361f" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round"/>`;
     }
 
     // Entdeckte Inseln: Sandrand, grüne Mitte, Symbol, Name
@@ -4691,9 +4692,9 @@ const SchatzkarteModule = (() => {
     if (frisch) s += `<g class="karte-nebel-weg"><ellipse cx="${frisch[2]}" cy="${frisch[3] + 8}" rx="82" ry="62" fill="#f6ebd0"/>
       <text x="${frisch[2]}" y="${frisch[3] + 20}" text-anchor="middle" font-size="40" font-weight="800" fill="#5a3d1c">?</text></g>`;
 
-    // Schiff an der letzten Insel, auf der eine Expedition begonnen hat (sonst im Hafen)
+    // Schiff am Ende der gefahrenen Strecke (sonst im Hafen)
     if (schiff) {
-      const ziel = besucht.at(-1);
+      const ziel = inseln[letzte];
       const [sx, sy] = ziel ? [ziel[2] + 58, ziel[3] - 22] : [hafen[0] + 48, hafen[1] - 8];
       const groesse = schiff === 'Ruderboot' ? 72 : 96;
       s += `<g class="karte-schiff" data-schiff="${esc(schiff)}" transform="translate(${sx} ${sy})" pointer-events="none">
