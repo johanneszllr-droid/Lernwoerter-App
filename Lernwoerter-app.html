@@ -250,6 +250,8 @@
  .stat-box { padding: 14px; border: 1px solid #e2e8f0; border-radius: 14px; background: #f8fafc; text-align: center; }
  .stat-label { display: block; color: #64748b; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
  .stat-value { display: block; color: #1e293b; font-size: 24px; font-weight: 800; }
+ .stat-breit { grid-column: 1 / -1; }
+ .stat-zusatz { margin: 4px 0 0; }
  .stat-correct { color: #059669 !important; }
  .stat-wrong { color: #dc2626 !important; }
  .stats-difficult-words { margin-top: 20px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
@@ -1159,6 +1161,11 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
       <div class="stat-box">
        <div class="stat-label">Erfolgsquote</div>
        <div class="stat-value" id="stat-rate">0%</div>
+      </div>
+      <div class="stat-box stat-breit">
+       <div class="stat-label">📅 Durchschnitt pro Lerntag</div>
+       <div class="stat-value" id="stat-schnitt">–</div>
+       <div class="stat-label stat-zusatz" id="stat-lerntage"></div>
       </div>
      </div>
      <div class="stats-tage" id="stats-tage"></div>
@@ -7222,12 +7229,13 @@ function revealWord() {
     document.getElementById('stats-profil-name').textContent = `(${profilName})`;
 
     const protokoll = StorageModule.getProfilDaten('protokoll') || {};
-    let totalBeantwortet = 0, totalRichtig = 0, totalFalsch = 0;
+    let totalBeantwortet = 0, totalRichtig = 0, totalFalsch = 0, lerntage = 0;
     Object.values(protokoll).forEach(dayData => {
       if (dayData && typeof dayData === 'object') {
         const beantwortet = Number(dayData.beantwortet) || 0;
         const falsch = Number(dayData.falsch) || 0;
         totalBeantwortet += beantwortet;
+        if (beantwortet > 0) lerntage++;
         totalFalsch += falsch;
         totalRichtig += beantwortet - falsch;
       }
@@ -7238,6 +7246,10 @@ function revealWord() {
     document.getElementById('stat-wrong').textContent = totalFalsch;
     const rate = totalBeantwortet > 0 ? Math.round((totalRichtig / totalBeantwortet) * 100) : 0;
     document.getElementById('stat-rate').textContent = rate + '%';
+    // Durchschnitt nur über Tage, an denen geübt wurde; wird jedes Mal aus dem Tagesprotokoll berechnet, nicht gespeichert
+    const schnitt = lerntage ? (totalBeantwortet / lerntage).toLocaleString('de-DE', { maximumFractionDigits: 1 }) : '';
+    document.getElementById('stat-schnitt').textContent = lerntage ? `${schnitt} ${schnitt === '1' ? 'Wort' : 'Wörter'}` : '–';
+    document.getElementById('stat-lerntage').textContent = lerntage ? `an ${lerntage} ${lerntage === 1 ? 'Lerntag' : 'Lerntagen'}` : 'Noch kein Lerntag';
     renderTagesansicht(protokoll, state.words);
 
     const wordStats = state.words

@@ -46,7 +46,7 @@ Oben (auf dem Handy unten) stehen drei große Knöpfe. Mehr braucht Ihr Kind nic
 | **⚓ Hafen** | Alle Aufträge (Wörter) auf einen Blick: aktive Aufträge, laufende Entdeckungen und wartende Aufträge, siehe [Hafen](#-hafen). |
 | **Schatztruhe** (Bild) | Gemeisterte Wörter und der Stand der Erfahrungspunkte, siehe [Schatztruhe](#schatztruhe). |
 
-Alles für Eltern liegt im Menü **☰** (*Hafenmeister*): Wörterbuch, Reihenfolge der Aufträge, Settings, Profile und **❓ Hilfe** (diese Anleitung, Vorlesestimme, App installieren).
+Alles für Eltern liegt im Menü **☰** (*Hafenmeister*): Wörterbuch, **📊 Logbuch** (Richtig und Falsch, Durchschnitt der beantworteten Wörter pro Lerntag, die schwierigsten Wörter), Reihenfolge der Aufträge, Settings, Profile und **❓ Hilfe** (diese Anleitung, Vorlesestimme, App installieren).
 
 ## So läuft eine Lerneinheit ab
 
