@@ -97,7 +97,7 @@ Steht auf der Karte *„Alles gelernt (keine fällig)“*, hat Ihr Kind für heu
 
 Im Elternmenü legen Sie unter **🎯 Übungsdeck** fest, was Ihr Kind gerade extra übt (je Profil).
 
-**Einzelne Wörter:** Tippen Sie im Wörterbuch beim Wort auf 🎯, z. B. bei den Lernwörtern der Woche vor dem Diktat. Das Übungsdeck listet diese Wörter mit Box, letzter Antwort und Fehlerzahl auf, sortiert nach *Meiste Fehler zuerst* oder *Alphabetisch*. Mit **✕** nehmen Sie ein Wort wieder herunter. Die Fehlerzahl zählt alle falschen Antworten seit Beginn bzw. seit dem letzten Zurücksetzen der Lernstände.
+**Fokus-Wörter:** Tippen Sie im Wörterbuch beim Wort auf 🎯, z. B. bei den Lernwörtern der Woche vor dem Diktat. Das Übungsdeck listet diese Wörter mit Box, letzter Antwort und Fehlerzahl auf, sortiert nach *Meiste Fehler zuerst* oder *Alphabetisch*. Mit **✕** nehmen Sie ein Wort wieder herunter. Die Fehlerzahl zählt alle falschen Antworten seit Beginn bzw. seit dem letzten Zurücksetzen der Lernstände.
 
 **Problemfelder:** Fällt Ihrem Kind etwas Bestimmtes schwer, z. B. *i* oder *ie*, schalten Sie bis zu zwei Felder ein:
 
