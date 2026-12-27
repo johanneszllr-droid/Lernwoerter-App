@@ -648,18 +648,19 @@ button.expedition-karte.gesperrt { cursor: pointer; }
 #hafen-inhalt .expedition-zeile1 { font-size: 13px; }
 #hafen-inhalt .expedition-stand { font-size: 11px; }
 #hafen-inhalt .expedition-text { gap: 1px; }
-/* Schiff im Hafen (V-53): das eigene groß, darunter klein das nächste als Ziel mit Fortschritt und fehlenden Zutaten */
+/* Schiff im Hafen (V-53): das eigene groß, darunter klein das nächste als Ziel mit Fortschritt und Zutaten wie beim Rang */
 .schiff-steg { padding: 12px; border: 2px solid #b98f4a; border-radius: 16px; background: linear-gradient(#fdf6e3, #f3e3bd); color: #3b2a14; }
 .schiff-jetzt { display: flex; flex-direction: column; align-items: center; text-align: center; }
 .schiff-jetzt-bild { width: 180px; height: 180px; display: grid; place-items: center; font-size: 110px; }
 .schiff-jetzt-bild img { max-width: 100%; max-height: 100%; object-fit: contain; filter: drop-shadow(0 6px 6px rgba(0,0,0,.28)); }
 .schiff-jetzt h4 { margin: 4px 0 0; font-size: 21px; }
 .schiff-jetzt p { margin: 2px 0 0; font-size: 14px; color: #5b3a12; }
-.schiff-traum { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; padding-top: 10px; border-top: 1.5px dashed #cbb27a; }
-.schiff-traum-bild { flex: 0 0 auto; width: 48px; height: 48px; display: grid; place-items: center; font-size: 30px; opacity: .55; filter: grayscale(.8); }
-.schiff-traum-bild img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.schiff-traum-text { flex: 1; min-width: 0; font-size: 13px; color: #5b3a12; }
-.schiff-traum-kopf { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
+.schiff-naechstes { display: flex; gap: 10px; align-items: flex-start; margin-top: 12px; padding-top: 10px; border-top: 1.5px dashed #cbb27a; }
+.schiff-naechstes-bild { flex: 0 0 auto; width: 48px; height: 48px; display: grid; place-items: center; font-size: 30px; opacity: .55; filter: grayscale(.8); }
+.schiff-naechstes-bild img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.schiff-naechstes-text { flex: 1; min-width: 0; font-size: 13px; color: #5b3a12; }
+.schiff-naechstes-kopf { display: flex; justify-content: space-between; gap: 8px; font-weight: 700; }
+.schiff-naechstes-kopf span:last-child:not(:first-child) { flex: 0 0 auto; white-space: nowrap; }
 .schiff-balken { height: 8px; margin: 4px 0 8px; border-radius: 999px; background: rgba(91,58,18,.16); overflow: hidden; }
 .schiff-balken i { display: block; height: 100%; width: var(--fortschritt, 0%); border-radius: inherit; background: linear-gradient(90deg, #d9a441, #b98f4a); }
 .schiff-teile { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
@@ -667,9 +668,13 @@ button.expedition-karte.gesperrt { cursor: pointer; }
 .schiff-teil .schiff-teil-bild { width: 26px; height: 26px; display: grid; place-items: center; font-size: 18px; }
 .schiff-teil .schiff-teil-bild img { max-width: 100%; max-height: 100%; }
 .schiff-teil small { font-weight: 700; color: #92400e; }
+.schiff-teil.da { border-color: #86efac; background: #f0fdf4; }
+.schiff-teil.da small { color: #047857; }
+.schiff-teil:not(.da) img { filter: grayscale(1); opacity: .5; }
+.schiff-naechstes-text p { margin: 0 0 6px; font-weight: 700; }
 button.schiff-teil { cursor: pointer; }
 button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
-.schiff-traum .btn { margin-top: 8px; min-height: 44px; }
+.schiff-naechstes .btn { margin-top: 8px; min-height: 44px; }
 /* Schatzkarte: entdeckte Inseln antippen startet die Expedition */
 .karte-insel-klick { cursor: pointer; }
 .karte-insel-klick:hover .karte-insel-ring, .karte-insel-klick:focus-visible .karte-insel-ring { stroke-width: 3; stroke-opacity: .8; stroke-dasharray: 6 5; }
@@ -8603,7 +8608,7 @@ function revealWord() {
   }
 
   // Schiff im Hafen (V-53): groß das beste Schiff, das dem Kind gehört (Wort ab Box 2). Darunter klein das nächste der
-  // Leiter als Ziel: Fortschritt wie beim Rang und nur die Zutaten, die noch fehlen.
+  // Leiter als Ziel: Fortschritt und Zutaten wie beim nächsten Rang (✅ hast du, sonst blass).
   // Antippen: ❓ → Taufe nachholen, „bauen“ → Bauplan.
   const SCHIFF_LEITER = () => (GEGENSTAND_DATEN.rezepte || []).filter(r => r.schiff).map(r => r.ergebnis);
   function schiffHtml() {
@@ -8615,9 +8620,9 @@ function revealWord() {
       ? `<span class="schiff-jetzt-bild">${gegenstandBildHtml(jetzt)}</span><h4>${escapeHtml(jetzt)}</h4>${ziel ? '' : '<p>Du hast das beste Schiff der sieben Meere!</p>'}`
       : '<h4>Der Steg ist noch leer</h4><p>Bald liegt hier dein erstes Schiff.</p>';
     return `<section class="hafen-bereich" aria-labelledby="hafen-schiff-titel"><h3 id="hafen-schiff-titel">⛵ Dein Schiff</h3>
-      <div class="schiff-steg"><div class="schiff-jetzt">${steg}</div>${ziel ? schiffTraumHtml(ziel, jetzt) : ''}</div></section>`;
+      <div class="schiff-steg"><div class="schiff-jetzt">${steg}</div>${ziel ? naechstesSchiffHtml(ziel, jetzt) : ''}</div></section>`;
   }
-  function schiffTraumHtml(ziel, jetzt) {
+  function naechstesSchiffHtml(ziel, jetzt) {
     const besitz = new Set(ladeGegenstaende().map(g => g.name));
     const zutaten = GegenstandModule.rezeptVon(ziel)?.zutaten || [];
     const fehlt = zutaten.filter(n => !istVorhanden(n));
@@ -8630,17 +8635,17 @@ function revealWord() {
     } else if (!fehlt.length) {
       inhalt = `Du hast alles beisammen!<br><button type="button" class="btn btn-success" onclick="UIController.showTab('treasure')">🔨 Zur Werkstatt</button>`;
     } else {
-      inhalt = `<ul class="schiff-teile" aria-label="Das fehlt noch">${fehlt.map(n => {
-        const status = gegenstandStatus(n, besitz);
+      inhalt = `<p>Dafür brauchst du:</p><ul class="schiff-teile">${zutaten.map(n => {
+        const hat = istVorhanden(n), status = hat ? '✅ hast du' : gegenstandStatus(n, besitz);
         const teil = `<span class="schiff-teil-bild">${gegenstandBildHtml(n)}</span>${escapeHtml(n)} <small>${escapeHtml(status)}</small>`;
-        return `<li>${besitz.has(n) || GegenstandModule.baubar(n)
+        return `<li>${!hat && (besitz.has(n) || GegenstandModule.baubar(n))
           ? `<button type="button" class="schiff-teil" onclick="UIController.hafenTeil(${escapeHtml(JSON.stringify(n))})" aria-label="${escapeHtml(`${n}: ${status}. Antippen`)}">${teil}</button>`
-          : `<span class="schiff-teil">${teil}</span>`}</li>`;
+          : `<span class="schiff-teil${hat ? ' da' : ''}">${teil}</span>`}</li>`;
       }).join('')}</ul>`;
     }
     const prozent = gebaut ? 100 : zutaten.length ? Math.round(100 * da / zutaten.length) : 0;
-    return `<div class="schiff-traum"><span class="schiff-traum-bild">${gegenstandBildHtml(ziel)}</span><div class="schiff-traum-text">
-      <div class="schiff-traum-kopf"><span>${jetzt ? 'Dein Traum' : 'Dein Ziel'}: ${escapeHtml(ziel)}</span>${gebaut ? '' : `<span>${da} von ${zutaten.length}</span>`}</div>
+    return `<div class="schiff-naechstes"><span class="schiff-naechstes-bild">${gegenstandBildHtml(ziel)}</span><div class="schiff-naechstes-text">
+      <div class="schiff-naechstes-kopf"><span>Nächstes Schiff: ${escapeHtml(ziel)}</span>${gebaut ? '' : `<span>${da} von ${zutaten.length}</span>`}</div>
       <div class="schiff-balken" role="progressbar" aria-label="Fortschritt bis zum nächsten Schiff" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${prozent}" style="--fortschritt:${prozent}%"><i></i></div>
       ${inhalt}</div></div>`;
   }
