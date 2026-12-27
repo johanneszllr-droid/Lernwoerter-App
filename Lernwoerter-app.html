@@ -947,7 +947,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
    <div id="sheet-profile"></div>
    <p class="sheet-gruppe">Für Eltern</p>
    <button class="nav-tab" id="nav-manage" data-tab="manage" onclick="showTab('manage')">📖 <span>Wörterbuch</span></button>
-   <button class="nav-tab" id="nav-deck" data-tab="deck" onclick="showTab('deck')">🎯 <span>Übungsdeck<small>Fokus-Lernen: Problemfelder und einzelne Wörter</small></span></button>
+   <button class="nav-tab" id="nav-deck" data-tab="deck" onclick="showTab('deck')">🎯 <span>Übungsdeck<small>Fokus-Lernen: Problemfelder und Fokus-Wörter</small></span></button>
    <button class="nav-tab" id="nav-logbuch" data-tab="logbuch" onclick="showTab('logbuch')">📊 <span>Logbuch</span></button>
    <button class="nav-tab" id="nav-storage" data-tab="storage" onclick="showTab('storage')">📋 <span>Reihenfolge der Aufträge</span></button>
    <button class="nav-tab" id="nav-data" data-tab="data" onclick="showTab('data')">⚙️ <span>Settings</span></button>
@@ -1124,7 +1124,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
     </div>
     <div class="deck-teil" id="intensiv-uebersicht">
      <div class="intensiv-kopf">
-      <h3>Einzelne Wörter <span id="intensiv-anzahl"></span></h3>
+      <h3>Fokus-Wörter <span id="intensiv-anzahl"></span></h3>
       <label>Sortierung
        <select id="intensiv-sortierung" onchange="UIController.renderIntensivUebersicht()">
         <option value="fehler" selected>Meiste Fehler zuerst</option>
@@ -1133,7 +1133,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
       </label>
      </div>
      <ul id="intensiv-liste" class="difficult-words-list"></ul>
-     <p id="intensiv-leer" class="stats-tag-leer" hidden>Noch kein einzelnes Wort auf dem Übungsdeck. Tippen Sie im Wörterbuch beim Wort auf 🎯.</p>
+     <p id="intensiv-leer" class="stats-tag-leer" hidden>Noch keine Fokus-Wörter auf dem Übungsdeck. Tippen Sie im Wörterbuch beim Wort auf 🎯.</p>
      <button class="btn btn-secondary" type="button" onclick="showTab('manage')">📖 Wörter im Wörterbuch auswählen</button>
     </div>
    </div>
@@ -5866,7 +5866,7 @@ const UIController = (() => {
 
   // gleichesWort: aktuelles Wort behalten (z. B. beim Wechsel Papier/Digital)
   // ---------------------------------------------------------------------------
-  // Übungsdeck (F-59, F-60): Eltern legen Problemfelder und einzelne Wörter fest, das Kind startet die Runde.
+  // Übungsdeck (F-59, F-60): Eltern legen Problemfelder und Fokus-Wörter fest, das Kind startet die Runde.
   // Ablauf: 3 Lücken zum Aufwärmen (nur Problemfelder) → bis zu 10 ganze Wörter → Abschluss. Boxen ändern sich nie.
   // ---------------------------------------------------------------------------
   const MEINE = 'meine'; // Runde mit den einzeln markierten Wörtern (userdaten.intensiv)
