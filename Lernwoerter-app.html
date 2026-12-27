@@ -411,7 +411,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .karte-gebiet-klick { cursor: pointer; }
 .karte-gebiet-klick:focus { outline: none; }
 .karte-gebiet-klick:focus-visible { stroke: #a3361f; stroke-width: 3; stroke-dasharray: 6 5; }
-.gebiet-dialog #gebiet-text { margin: 8px 0 0; font-size: 17px; line-height: 1.5; text-align: left; }
+.gebiet-dialog #gebiet-text { margin: 8px 0 16px; font-size: 17px; line-height: 1.5; text-align: left; }
 .karte-nebel-weg { opacity: 0; pointer-events: none; animation: nebel-weg 2.6s ease-in .5s backwards; }
 @keyframes nebel-weg { from { opacity: 1; } to { opacity: 0; } }
 .pirat-rolle { position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: center; padding: 6px 10px; border: 0; background: none; cursor: pointer; animation: rolle-wackelt 2.4s ease-in-out infinite; }
@@ -1434,7 +1434,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
  <dialog id="gebiet-dialog" class="bau-dialog insel-fehlt-dialog gebiet-dialog" aria-labelledby="gebiet-titel">
   <h2 id="gebiet-titel"></h2>
   <p id="gebiet-text"></p>
-  <div class="rang-gegenstaende"><p>Das brauchst du hier:</p><ul id="gebiet-liste"></ul></div>
+  <div class="rang-gegenstaende" id="gebiet-bedarf"><p>Das brauchst du hier:</p><ul id="gebiet-liste"></ul></div>
   <form method="dialog"><button class="btn btn-success">Alles klar!</button></form>
  </dialog>
  <dialog id="insel-fehlt-dialog" class="bau-dialog insel-fehlt-dialog" aria-labelledby="insel-fehlt-titel">
@@ -4613,6 +4613,17 @@ const SchatzkarteModule = (() => {
     return { grenzen, namen, felder };
   }
 
+  // Gebiete, die das Kind schon erklärt bekommt: bis zum ersten, in dem es noch keine Münze erobert hat,
+  // mindestens aber bis zum letzten mit einer entdeckten Insel. Alles dahinter bleibt ein Geheimnis.
+  // naechstes = Gebiet, in dem als Nächstes eine Münze zu erobern ist (null = überall erobert)
+  function offeneGebiete(stand) {
+    const nr = e => GEBIETE.findIndex(g => g.name === GEGENSTAND_DATEN.gebietJeInsel[e.insel]);
+    const erobert = new Set(stand.filter(e => e.stufe > 0).map(nr));
+    const erstes = GEBIETE.findIndex((_, i) => !erobert.has(i));
+    const bis = erstes < 0 ? GEBIETE.length - 1 : Math.max(erstes, ...stand.map(nr));
+    return { offen: new Set(GEBIETE.slice(0, bis + 1).map(g => g.name)), naechstes: GEBIETE[erstes]?.name || null };
+  }
+
   // stand: entdeckte Inseln in der Reihenfolge der Entdeckung, [{ insel, stufe }] (stufe 0 = noch keine Münze, 1–5 = höchste Münze)
   // stand[].begonnen: Expedition gestartet oder Münze erobert; nur dorthin führen Schiff und rote Strecke
   // schiff: Name des besten Schiffs, das dem Kind gehört (null = noch keins, dann zeigt die Karte auch keins)
@@ -4687,10 +4698,11 @@ const SchatzkarteModule = (() => {
       s += `<path class="karte-strecke" d="${route(anleger.slice(0, letzte + 2))}" fill="none" stroke="#a3361f" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round"/>`;
     }
 
+    const { offen } = offeneGebiete(stand);
     // Antippfläche je Gebiet, unter den entdeckten Inseln: erklärt, was dort los ist und was man braucht
     for (const g of GEBIETE) {
       const f = felder[g.name];
-      s += `<rect class="karte-gebiet-klick" data-gebiet="${esc(g.name)}" role="button" tabindex="0" aria-label="${esc(g.name)}: Was ist hier los?" x="${f.x}" y="${f.y}" width="${f.b}" height="${f.h}" fill="#fff" fill-opacity="0"/>`;
+      s += `<rect class="karte-gebiet-klick" data-gebiet="${esc(g.name)}" role="button" tabindex="0" aria-label="${esc(g.name)}: ${offen.has(g.name) ? 'Was ist hier los?' : 'noch geheim'}" x="${f.x}" y="${f.y}" width="${f.b}" height="${f.h}" fill="#fff" fill-opacity="0"/>`;
     }
 
     // Entdeckte Inseln: Sandrand, grüne Mitte, Symbol, Name
@@ -4742,14 +4754,14 @@ const SchatzkarteModule = (() => {
     // Gebietsnamen oben links in jedem Gebiet, über Nebel und Schiff
     for (const g of GEBIETE) {
       const { x, y } = gebietsNamen[g.name];
-      s += `<text x="${x}" y="${y}" class="karte-gebiet-name">${g.symbol} ${g.name} <tspan class="karte-gebiet-info">ⓘ</tspan></text>`;
+      s += `<text x="${x}" y="${y}" class="karte-gebiet-name">${g.symbol} ${g.name}${offen.has(g.name) ? ' <tspan class="karte-gebiet-info">ⓘ</tspan>' : ''}</text>`;
     }
 
     s += `<g transform="translate(150 ${hoehe - 34})">${MATERIAL.map((mat, k) => `<circle cx="${k * 92}" cy="0" r="7" fill="${mat.farbe}" stroke="#5b3a16" stroke-width="1.3"/><text x="${k * 92 + 12}" y="5" font-size="13" font-weight="700" fill="#5b3a16">${mat.name}</text>`).join('')}</g>`;
     return `<svg viewBox="0 0 960 ${hoehe}" role="img" aria-label="Schatzkarte: ${entdeckt.length} von ${inseln.length} Inseln entdeckt">${s}</svg>`;
   }
 
-  return { svg, gebietSymbol: name => GEBIETE.find(g => g.name === name)?.symbol || '🗺️', namen: NAMEN.map(([name]) => name) };
+  return { svg, offeneGebiete, gebietSymbol: name => GEBIETE.find(g => g.name === name)?.symbol || '🗺️', namen: NAMEN.map(([name]) => name) };
 })();
 
 // Handy: kompakte Schreibansicht, solange die Bildschirmtastatur offen ist (Klasse „schreibt“,
@@ -7798,8 +7810,8 @@ function revealWord() {
     document.getElementById('karte-text').textContent = neu
       ? `Land in Sicht! Du hast ${InselName.wen(neu)} entdeckt. Starte im Hafen eine Expedition und finde heraus, ob es den Schatz wirklich gibt!`
       : stand.length
-      ? `Du hast schon ${stand.length === 1 ? 'eine Insel' : `${stand.length} Inseln`} entdeckt. Tipp eine an, um zur Expedition aufzubrechen, oder tipp auf ein Gebiet und erfahre, was dort los ist.`
-      : 'Dein Schiff liegt im Hafen. Alle Inseln liegen noch im Nebel. Tipp auf ein Gebiet und erfahre, was dort los ist.';
+      ? `Du hast schon ${stand.length === 1 ? 'eine Insel' : `${stand.length} Inseln`} entdeckt. Tipp eine an, um zur Expedition aufzubrechen, oder tipp auf ein Gebiet mit ⓘ und erfahre, was dort los ist.`
+      : 'Dein Schiff liegt im Hafen. Alle Inseln liegen noch im Nebel. Tipp auf das Gebiet mit ⓘ und erfahre, was dort los ist.';
     const flaeche = document.getElementById('karte-flaeche');
     flaeche.innerHTML = SchatzkarteModule.svg(stand, besitztSchiff(), neu);
     const dialog = document.getElementById('karte-dialog');
@@ -8725,6 +8737,15 @@ function revealWord() {
   function gebietErklaeren(gebiet) {
     const insel = Object.keys(GEGENSTAND_DATEN.gebietJeInsel).find(i => GEGENSTAND_DATEN.gebietJeInsel[i] === gebiet);
     if (!insel) return;
+    const dialog = document.getElementById('gebiet-dialog');
+    const { offen, naechstes } = SchatzkarteModule.offeneGebiete(entdeckteInseln());
+    document.getElementById('gebiet-bedarf').hidden = !offen.has(gebiet);
+    if (!offen.has(gebiet)) {
+      document.getElementById('gebiet-titel').textContent = `🌫️ ${gebiet}`;
+      document.getElementById('gebiet-text').textContent = `Was hier wohl los ist? Das liegt noch im Nebel. Erobere zuerst eine Münze in diesem Gebiet: ${naechstes}.`;
+      dialog.showModal();
+      return;
+    }
     const liste = [];
     // Ränge, die es im Spiel noch nicht gibt (Entdecker), sperren nichts und fehlen darum auch hier
     const rang = GEGENSTAND_DATEN.rangJeInsel[insel];
@@ -8740,7 +8761,6 @@ function revealWord() {
     document.getElementById('gebiet-text').textContent = GEGENSTAND_DATEN.gebietWarum[gebiet] || '';
     document.getElementById('gebiet-liste').innerHTML = liste.map(f =>
       `<li class="${f.da ? 'da' : 'fehlt'}">${fehltBildHtml(f)}<span>${escapeHtml(f.text)}<small>${escapeHtml(f.stand)}</small></span></li>`).join('');
-    const dialog = document.getElementById('gebiet-dialog');
     dialog.showModal();
     dialog.scrollTop = 0;
   }
