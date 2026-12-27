@@ -609,8 +609,8 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .muenze-bronze  { --m1: #b8733a; --m2: #e7ad78; --m3: #8a5426; --mtext: #4a2a0f; }
 .muenze-silber  { --m1: #9aa6b2; --m2: #eef2f6; --m3: #6b7785; --mtext: #2b333c; }
 .muenze-gold    { --m1: #e6b422; --m2: #fff1a8; --m3: #b8860b; --mtext: #4a3300; }
-.muenze-diamant { --m1: #8fd0f2; --m2: #f4fbff; --m3: #4a9fd4; --mtext: #073b57; } /* Kristall */
-.muenze-atomic  { --m1: #be1238; --m2: #ffd9e0; --m3: #7f0a24; --mtext: #4a0212; } /* Rubin */
+.muenze-kristall { --m1: #8fd0f2; --m2: #f4fbff; --m3: #4a9fd4; --mtext: #073b57; }
+.muenze-rubin   { --m1: #be1238; --m2: #ffd9e0; --m3: #7f0a24; --mtext: #4a0212; }
 .expeditionen-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 8px; }
 /* T-006: kompakte Insel-Karte in Materialfarbe. Ein Grauschleier über der ganzen Karte (samt Münze) deckt den
    noch nicht eroberten Teil ab und weicht mit dem Fortschritt von links nach rechts (0 % ganz grau, 100 % glänzend).
@@ -2791,14 +2791,16 @@ const InselName = (() => {
 // Expeditionen gibt es nur auf entdeckten Inseln (T-039, siehe entdeckteInseln im UIController).
 
 const ExpeditionModule = (() => {
-  // key steht in gespeicherten Lernständen und bleibt darum: diamant = Kristall, atomic = Rubin (F-61)
   const LEITER = [
     { key: 'bronze',  name: 'Bronze',  woerter: 3,  stufe: 1, pflicht4: 0,  wert: 25 },
     { key: 'silber',  name: 'Silber',  woerter: 5,  stufe: 1, pflicht4: 0,  wert: 50 },
     { key: 'gold',    name: 'Gold',    woerter: 5,  stufe: 3, pflicht4: 0,  wert: 100 },
-    { key: 'diamant', name: 'Kristall', woerter: 15, stufe: 4, pflicht4: 5,  wert: 250 },
-    { key: 'atomic',  name: 'Rubin',   woerter: 30, stufe: 4, pflicht4: 10, wert: 500 }
+    { key: 'kristall', name: 'Kristall', woerter: 15, stufe: 4, pflicht4: 5,  wert: 250 },
+    { key: 'rubin',   name: 'Rubin',   woerter: 30, stufe: 4, pflicht4: 10, wert: 500 }
   ];
+  // Schlüssel aus Lernständen und Sicherungen vor dem 27.12.2026 (F-61)
+  const ALTE_MUENZEN = { diamant: 'kristall', atomic: 'rubin' };
+  const muenzeNeu = eintrag => ALTE_MUENZEN[eintrag?.muenze] ? { ...eintrag, muenze: ALTE_MUENZEN[eintrag.muenze] } : eintrag;
   const leer = () => ({ laufend: {}, verdient: [] });
   const dWert = w => SchwierigkeitModule.wert(w.stammdaten);
   const box = w => w.userdaten?.box ?? 0;
@@ -2820,6 +2822,8 @@ const ExpeditionModule = (() => {
       && !ergebnis.verdient.some(x => x.insel === e.etikett && x.muenze === e.muenze)) {
       ergebnis.laufend[e.etikett] = { muenze: e.muenze, start: String(e.gestartet || '').slice(0, 10), woerter: e.woerter, geschafft: Array.isArray(e.geschafft) ? e.geschafft : [] };
     }
+    ergebnis.verdient = ergebnis.verdient.map(muenzeNeu);
+    Object.keys(ergebnis.laufend).forEach(insel => { ergebnis.laufend[insel] = muenzeNeu(ergebnis.laufend[insel]); });
     // Laufende Expedition einer alten Insel auf der neuen weiterführen. Läuft dort schon eine oder ist die Münze
     // dort schon erobert, bleibt sie unter dem alten Namen und wird beim normalen Üben fertig.
     Object.keys(ergebnis.laufend).forEach(alt => {
@@ -2977,9 +2981,7 @@ const ExpeditionModule = (() => {
  * MuenzModule – erzeugt Belohnungsmünzen für die Lernwörter-App.
  *
  * Jede Münze hat denselben Aufbau:
- *   - Material (bronze, silber, gold, diamant, atomic) bestimmt Farben und Effekte.
- *     Die Schlüssel diamant und atomic heißen seit 27.12.2026 für das Kind „Kristall“ und „Rubin“.
- *     Sie bleiben gleich, weil sie in den gespeicherten Lernständen stehen.
+ *   - Material (bronze, silber, gold, kristall, rubin) bestimmt Farben und Effekte.
  *   - Thema (= Tag eines Lernworts, z. B. "Fußball", "Tiere") bestimmt
  *     die Umschrift oben und das Bild in der Mitte
  *   - Unten steht immer „★ 1 <MATERIAL>TALER ★“
@@ -2987,7 +2989,7 @@ const ExpeditionModule = (() => {
  * Benutzung:
  *   MuenzModule.svg("Tiere", "gold")      -> SVG-Text der Münze
  *   MuenzModule.themen()                   -> Liste aller bekannten Themen
- *   MuenzModule.materialien()              -> ["bronze","silber","gold","diamant","atomic"]
+ *   MuenzModule.materialien()              -> ["bronze","silber","gold","kristall","rubin"]
  *
  * Neues Thema hinzufügen: eine Zeile in THEMEN ergänzen.
  * Unbekannte Themen bekommen automatisch einen Stern und ihren Namen als Umschrift.
@@ -3005,10 +3007,10 @@ const MuenzModule = (() => {
       c: ["#f5d76e","#d4a62a","#9c7412","#fff1b8","#c9971f","#7a5a0a","#fff6cf","#e2bb45","#5a4206","#a87d12","#c99a2a","#b58a1a","#7f5c0c"] },
     // Edelsteine: edelstein = Farbtöne der geschliffenen Facetten (dunkel → hell), glas = Deckkraft von Mitte, Fläche und Rand,
     // bildtoene = Farbverlauf des Bilds (dunkel → hell), schein = Farbe des Leuchtens rund um die Münze
-    diamant: { name: "Kristall", taler: "KRISTALLTALER", stern: "★", glas: [0.6, 0.7, 0.85], schein: "#3db4ff",
+    kristall: { name: "Kristall", taler: "KRISTALLTALER", stern: "★", glas: [0.6, 0.7, 0.85], schein: "#3db4ff",
       edelstein: ["#4a9bd1","#74b9e4","#9dd0f0","#c3e5f8","#e2f4fd","#ffffff"], bildtoene: ["#07294d", "#2f86c8", "#d3eefc"],
       c: ["#f4fbff","#b5def5","#5aaee0","#d9f0fc","#7cc0e8","#3b8fc4","#f4fbff","#a9d8f2","#0f4c75","#1d6fa8","#6db9e3","#5aa9d8","#062f55"] },
-    atomic: { name: "Rubin", taler: "RUBINTALER", stern: "★", glas: [0.86, 0.88, 0.94], schein: "#e0002d",
+    rubin: { name: "Rubin", taler: "RUBINTALER", stern: "★", glas: [0.86, 0.88, 0.94], schein: "#e0002d",
       edelstein: ["#3a0010","#5e0018","#850020","#ab0329","#d20a35","#f5264f"], bildtoene: ["#4a0014", "#ff7d94", "#fff4f5"],
       c: ["#e3103c","#a80228","#4a0012","#c4123a","#6e001b","#30000c","#ffdce1","#ff6a83","#24000a","#5e0018","#ff6a83","#ff6a83","#fff1f3"] },
   };
@@ -8470,7 +8472,7 @@ function revealWord() {
       const muenze = exp ? ExpeditionModule.muenzeInfo(exp.muenze) : ExpeditionModule.naechsteMuenze(daten, insel);
       const name = escapeHtml(InselName.kurz(insel));
       if (!muenze) {
-        return { sort: 3, html: karte({ insel, key: 'atomic', prozent: 100, klasse: 'gesperrt', klickbar: false,
+        return { sort: 3, html: karte({ insel, key: 'rubin', prozent: 100, klasse: 'gesperrt', klickbar: false,
           zeile1: name, zeile2: 'Alle Münzen erobert ✓' }) };
       }
       const zeile1 = woerter => `${name} · ${anz(woerter, 'Wort', 'Wörter')} · <span class="expedition-material">${muenze.name}</span>`;

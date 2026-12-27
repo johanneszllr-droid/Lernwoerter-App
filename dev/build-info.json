@@ -1,5 +1,5 @@
 {
-  "commitName": "Pirat: nächste Seekarte erst, wenn alle entdeckten Inseln besiegelt sind (Bronze, Silber, Gold)",
-  "commitHash": "b34845e03790",
-  "builtAt": "2026-12-27T20:14:52Z"
+  "commitName": "Münzen: auch die internen Schlüssel heißen kristall und rubin, alte Lernstände werden beim Laden umgerechnet",
+  "commitHash": "a4739e44949f",
+  "builtAt": "2026-12-27T20:26:09Z"
 }
