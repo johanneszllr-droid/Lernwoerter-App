@@ -173,10 +173,12 @@ Im Hafen sieht Ihr Kind seine Expeditionen und alle seine Wörter als **Aufträg
 
 **🗺️ Schatzkarte öffnen:** Zeigt eine Karte mit dem Hafen und allen Inseln. Entdeckt ist eine Insel, sobald Ihr Kind die Seekarte dazu gekauft, dort eine Expedition begonnen oder eine Münze erobert hat; sie leuchtet dann in der Farbe der besten Münze. Alle anderen liegen ohne Namen im Nebel. Die ganze Karte ist in acht Gebiete aufgeteilt, vom Küstengebiet bis zum Niemandsland; jede Insel liegt in ihrem Gebiet, und jedes Gebiet hat seine eigene Zeichnung, zum Beispiel einen Wal oder einen Kraken. Die Gebietsnamen sind auch dort zu sehen, wo noch Nebel liegt. Die Karte ist nur zum Anschauen.
 
-**🏴‍☠️ Der Pirat:** Die nächste Insel wählt die App selbst: Es ist die erste noch verborgene Insel auf der Schatzkarte, die genug Wörter hat. Eine Seekarte kostet immer 30 Dublonen. Sobald genug Dublonen im Beutel sind, taucht im Hafen und in der Schatztruhe unten eine Schriftrolle auf. Beim Antippen macht der Pirat sein Angebot und erzählt von einem angeblichen Schatz.
+**🏴‍☠️ Der Pirat:** Die nächste Insel wählt die App selbst: Es ist die erste noch verborgene Insel auf der Schatzkarte, die genug Wörter hat. Eine Seekarte kostet immer 30 Dublonen. Sobald genug Dublonen im Beutel sind, taucht im Hafen und in der Schatztruhe unten eine Schriftrolle auf. Beim Antippen beginnt ein **Gespräch**: Der Pirat sagt einen kurzen Satz, Ihr Kind wählt eine von mindestens zwei Antworten. Es kann nachfragen, feilschen oder ablehnen.
 
-- **Abgemacht!** – die Dublonen werden abgezogen, und auf der Schatzkarte verzieht sich der Nebel. Erst jetzt sieht Ihr Kind, welche Insel es ist. Danach ist die nächste Insel dran, ohne dass Sie etwas wählen müssen.
-- **Lieber nicht** – es kostet nichts, der Pirat kommt am nächsten Tag wieder.
+- **30 Dublonen bezahlen** – die Dublonen werden abgezogen, und auf der Schatzkarte verzieht sich der Nebel. Erst jetzt sieht Ihr Kind, welche Insel es ist. Danach ist die nächste Insel dran, ohne dass Sie etwas wählen müssen.
+- **Ablehnen** – es kostet nichts, der Pirat kommt am nächsten Tag wieder.
+
+Der Pirat meldet sich auch, wenn Ihr Kind ein neues Schiff hat oder etwas gefunden hat. **Blindes Weitertippen hilft nicht:** Die Antworten sehen alle gleich aus, stehen jedes Mal in anderer Reihenfolge, und manche führen im Kreis. Wer liest, ist nach drei bis vier Antworten fertig. Ein Fund kann dabei nie verloren gehen, auch wenn Ihr Kind auf einen faulen Handel eingeht.
 
 Ist keine verborgene Insel mit genug Wörtern mehr übrig, kommt der Pirat nicht. Inseln mit weniger als 3 Wörtern werden übersprungen, weil dort noch keine Expedition möglich ist.
 
