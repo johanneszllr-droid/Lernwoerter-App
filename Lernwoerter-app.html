@@ -6074,7 +6074,7 @@ const UIController = (() => {
   // ---------------------------------------------------------------------------
   const MEINE = 'meine'; // Runde mit den einzeln markierten Wörtern (userdaten.intensiv)
   const meineWoerter = () => state.words.filter(w => w.userdaten?.intensiv === true);
-  const uebungName = key => key === MEINE ? 'Meine Wörter' : ProblemfeldModule.feld(key).name;
+  const uebungName = key => key === MEINE ? 'Fokus-Wörter' : ProblemfeldModule.feld(key).name;
   const passtZurUebung = (key, wort) => Boolean(wort) && (key === MEINE ? wort.userdaten?.intensiv === true : Boolean(ProblemfeldModule.aufgabe(key, wort.stammdaten)));
   // Bis zu 10 markierte Wörter: Fehler der letzten Runde zuerst, heute schon belohnte zuletzt
   function meineRunde(fehler, belohnt) {
@@ -6128,10 +6128,10 @@ const UIController = (() => {
     else nextWord(false);
   }
 
-  // Was gerade auf dem Übungsdeck liegt: Problemfelder und „Meine Wörter“
+  // Was gerade auf dem Übungsdeck liegt: Problemfelder und „Fokus-Wörter“
   function deckKnoepfe() {
     const knoepfe = trainingsfelder().filter(f => feldHatWoerter(f.key)).map(f => ({ key: f.key, text: f.kurz, name: f.name }));
-    if (meineWoerter().length) knoepfe.push({ key: MEINE, text: 'Meine Wörter', name: 'Meine Wörter' });
+    if (meineWoerter().length) knoepfe.push({ key: MEINE, text: 'Fokus-Wörter', name: 'Fokus-Wörter' });
     return knoepfe;
   }
 
