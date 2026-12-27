@@ -5,6 +5,8 @@
   python3 inseln-korrigieren.py NAME --anwenden   sichert das Profil und ändert es
   python3 inseln-korrigieren.py NAME --zurueck    stellt die letzte Sicherung wieder her
 
+  --muenze Winter=Tiere     überträgt die Münzen einer Insel auf eine andere (mehrfach möglich)
+
 Andere Adresse des Servers: --url http://localhost:PORT
 Vorher die App auf allen Geräten schließen: Eine offene App hält das Profil im Speicher und
 würde die Änderung beim nächsten Speichern überschreiben.
@@ -12,7 +14,8 @@ würde die Änderung beim nächsten Speichern überschreiben.
 - Fehlende Inseln kommen kostenlos dazu (Seekarte mit Betrag 0).
 - Seekarten anderer Inseln werden entfernt; ihr Preis ist damit wieder im Beutel, weil der
   Dublonenstand die Summe aller Buchungen ist. Laufende Expeditionen dort enden.
-- Schon eroberte Münzen werden nie gelöscht. Inseln mit Münzen bleiben deshalb sichtbar.
+- Eroberte Münzen werden nie gelöscht, nur auf Wunsch übertragen (--muenze). Inseln mit Münzen bleiben sichtbar.
+  Hat die Zielinsel dieselbe Münze schon, bleibt die alte Münze, wo sie ist.
 """
 import argparse, copy, datetime, json, pathlib, socket, sys, urllib.parse, urllib.request
 
@@ -69,12 +72,23 @@ def schreibe(url, key, wert):
 stand = lambda profil: sum(b.get('betrag') or 0 for b in profil.get('dublonen') or [])
 
 
-def korrigiere(alt):
+def korrigiere(alt, uebertragen):
     neu = copy.deepcopy(alt)
     buchungen = neu.get('dublonen') or []
     exp = neu.get('expeditionen') or {}
     laufend, verdient = exp.get('laufend') or {}, exp.get('verdient') or []
     weg = lambda insel: heutige(insel) not in INSELN
+
+    for von, nach in uebertragen:
+        for v in [v for v in verdient if v.get('insel') == von]:
+            if any(heutige(x.get('insel', '')) == nach and x.get('muenze') == v.get('muenze') for x in verdient):
+                print(f"NICHT übertragen: {name(nach)} hat {v.get('muenze')} schon.")
+                continue
+            v['insel'] = nach
+            print(f"Münze übertragen: {v.get('muenze')} von {von} auf {name(nach)}")
+            if (laufend.get(nach) or {}).get('muenze') == v.get('muenze'):
+                del laufend[nach]
+                print(f"Expedition um dieselbe Münze endet: {name(nach)}")
 
     entfernt = [b for b in buchungen if b.get('art') == 'seekarte' and b.get('insel') and weg(b['insel'])]
     buchungen = [b for b in buchungen if b not in entfernt]
@@ -106,7 +120,11 @@ p.add_argument('name')
 p.add_argument('--url')
 p.add_argument('--anwenden', action='store_true')
 p.add_argument('--zurueck', action='store_true')
+p.add_argument('--muenze', action='append', default=[], metavar='VON=NACH')
 a = p.parse_args()
+uebertragen = [tuple(m.split('=', 1)) for m in a.muenze if '=' in m]
+if len(uebertragen) != len(a.muenze) or any(nach not in INSELN for _, nach in uebertragen):
+    sys.exit('Bitte so angeben: --muenze Winter=Tiere. Mögliche Ziele: ' + ', '.join(INSELN))
 
 url = (a.url or finde_server()).rstrip('/')
 daten = hole(url)
@@ -126,7 +144,7 @@ if a.zurueck:
     sys.exit(f'Wiederhergestellt: {sicherungen[-1]}')
 
 alt = json.loads(roh)
-neu = korrigiere(alt)
+neu = korrigiere(alt, uebertragen)
 if not a.anwenden:
     print('\nNur Vorschau, es wurde nichts geändert.')
 elif neu == alt:
