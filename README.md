@@ -109,6 +109,7 @@ Im Elternmenü legen Sie unter **🎯 Übungsdeck** fest, was Ihr Kind gerade ex
 | Dehnungs-h | Zahl, Bohne, Schule |
 | Doppelvokal | Saal, Schnee, Boot |
 | v / f / w | Vogel, Fisch, Wasser |
+| d / t (am Wortende und am Wortanfang) | Hund, Zelt, Dach, Tasche |
 | b / d (verwechselte Buchstaben) | Gabel, Nadel |
 
 Unter **Entdecken** gibt es dann neben **Alle** den Knopf **🎯 Übungsdeck**. Tippt Ihr Kind darauf, wählt es ein Problemfeld oder **Meine Wörter**. Liegt nichts auf dem Übungsdeck, fehlt der Knopf. Eine Runde läuft so ab:

@@ -3640,6 +3640,25 @@ const ProblemfeldModule = (() => {
         const anfang = /^[fw]/.exec(w);
         return anfang ? stelle(anfang, o, anfang[0] === 'f' ? 'Du hörst f: <b>f</b>' : 'Du hörst w: <b>w</b>') : null;
       } },
+    // Am Wortende klingen d und t gleich (Hund, Zelt): verlängern. Am Wortanfang hilft der Pustetest (Dach, Tasche).
+    // Nicht dabei: gebeugte Verben (geht), Endungen, bei denen nie ein d kommt (-st, -cht, -zt), und seid/seit, tot/Tod.
+    { key: 'dt', name: 'd / t', kurz: 'd · t', beispiele: 'Hund, Zelt, Dach, Tasche',
+      finde(w, sd) {
+        const o = ['d', 't'], wortart = sd.wortart || '';
+        if (/^(seid|seit|tot|tod)$/.test(w)) return null;
+        const ende = /(?<=[aeiouäöülmnr])[dt]$/.exec(w);
+        if (ende && (wortart !== 'Verb' || w === 'sind')) {
+          const b = ende[0];
+          const baustein = /[hk]eit$/.exec(w);
+          const verlaengert = [...(sd.strategie || []).map(s => /^Verlängern:\s*(.+)$/.exec(s)?.[1]), sd.plural && `die ${ohneArtikel(sd.plural)}`, wortart === 'Adjektiv' && `${w}e`]
+            .find(v => v && new RegExp(`${b}[eiu]`).test(v));
+          const hinweis = baustein ? `Baustein <b>-${baustein[0]}</b>: immer mit t` : verlaengert ? `Verlängern: ${escapeText(verlaengert)}. Du hörst <b>${b}</b>` : `Merkwort: mit <b>${b}</b>`;
+          return { ...stelle(ende, o, hinweis), gruppe: `${b} Ende` };
+        }
+        const anfang = /^[dt](?=[aeiouäöür])/.exec(w);
+        if (!anfang || (wortart && !['Substantiv', 'Verb', 'Adjektiv'].includes(wortart))) return null;
+        return { ...stelle(anfang, o, anfang[0] === 't' ? 'Hand vor den Mund: Beim <b>t</b> pustet es' : 'Hand vor den Mund: Beim <b>d</b> pustet es kaum'), gruppe: `${anfang[0]} Anfang` };
+      } },
     // Verwechselt werden nur die kleinen Buchstaben, darum nie am Anfang eines Nomens und nie am Wortende (Hund)
     { key: 'bd', name: 'b / d', kurz: 'b · d', beispiele: 'Gabel, Nadel',
       finde(w, sd, original) {
@@ -3682,7 +3701,8 @@ const ProblemfeldModule = (() => {
     };
     const gruppen = new Map();
     passende(key, words).filter(w => !ohne.has(String(w.id))).map(w => [rang(w), w]).sort((a, b) => a[0] - b[0]).forEach(([, w]) => {
-      const g = aufgabe(key, w.stammdaten).loesung.toLowerCase().replace(/^(aa|ee|oo)$/, 'doppelt').replace(/^[aeo]h$/, 'mit h').replace(/^[ao]$/, 'einfach');
+      const a = aufgabe(key, w.stammdaten);
+      const g = a.gruppe || a.loesung.toLowerCase().replace(/^(aa|ee|oo)$/, 'doppelt').replace(/^[aeo]h$/, 'mit h').replace(/^[ao]$/, 'einfach');
       if (!gruppen.has(g)) gruppen.set(g, []);
       gruppen.get(g).push(w);
     });
@@ -3701,7 +3721,8 @@ const ProblemfeldModule = (() => {
   const TESTFAELLE = [['ie', 'Biene', 'ie'], ['ie', 'Kind', 'i'], ['ie', 'die Familie', null], ['ie', 'Tiger', null], ['eiie', 'schneien', 'ei'],
     ['eiie', 'Schwierigkeit', null], ['s', 'Fluss', 'ss'], ['s', 'Straße', 'ß'], ['s', 'Nase', 's'], ['s', 'bis', null], ['h', 'Zahl', 'h'],
     ['h', 'Weihnachten', null], ['h', 'Schule', ''], ['doppel', 'Saal', 'aa'], ['doppel', 'beeilen', null], ['v', 'der Vogel', 'V'],
-    ['v', 'Wasser', 'W'], ['bd', 'Gabel', 'b'], ['bd', 'Dach', null], ['bd', 'Hund', null]];
+    ['v', 'Wasser', 'W'], ['bd', 'Gabel', 'b'], ['bd', 'Dach', null], ['bd', 'Hund', null],
+    ['dt', 'Hund', 'd'], ['dt', 'das Zelt', 't'], ['dt', 'Tasche', 'T'], ['dt', 'Theater', null], ['dt', 'Bett', null], ['dt', 'seit', null], ['dt', 'Nacht', null]];
   const falsch = TESTFAELLE.filter(([k, wort, erwartet]) => (aufgabe(k, { wort })?.loesung ?? null) !== erwartet);
   if (falsch.length) console.warn('Problemfelder: Testfälle falsch:', falsch.map(t => t.slice(0, 2).join(' ')).join(', '));
 
