@@ -386,8 +386,12 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .karte-kopf h2 { margin: 0 0 2px; font-size: 20px; color: #5b3a12; }
 .karte-kopf p { margin: 0; font-size: 14px; }
 .karte-schliessen { width: 44px; min-width: 44px; height: 44px; padding: 0; background: #ead09a; color: #5b3a12; font-size: 18px; }
-.karte-flaeche { overflow-x: auto; border-radius: 12px; }
-.karte-flaeche svg { display: block; width: 100%; min-width: 760px; height: auto; }
+.karte-dialog[open] { display: flex; flex-direction: column; }
+.karte-kopf { flex: none; }
+.karte-flaeche { position: relative; min-height: 0; overflow: auto; scrollbar-width: none; border-radius: 12px; touch-action: none; overscroll-behavior: contain; }
+.karte-flaeche svg { display: block; width: 100%; height: auto; margin: 0 auto; -webkit-user-select: none; user-select: none; }
+.karte-flaeche.gezoomt { cursor: grab; }
+.karte-zoom { display: flex; gap: 8px; }
 .karte-insel-name { font: 700 16px Georgia, serif; fill: #3b2a14; paint-order: stroke; stroke: #f8ecd0; stroke-width: 4px; }
 .karte-insel-emoji { font-size: 30px; }
 .karte-gebiet-name { font: italic 700 19px Georgia, serif; letter-spacing: .5px; fill: #4a3017; filter: sepia(.55); paint-order: stroke; stroke: #f8ecd0; stroke-width: 4px; }
@@ -1462,9 +1466,9 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
  <dialog id="karte-dialog" class="karte-dialog" aria-labelledby="karte-titel">
   <div class="karte-kopf">
    <div><h2 id="karte-titel">🗺️ Schatzkarte</h2><p id="karte-text"></p></div>
-   <form method="dialog"><button class="btn karte-schliessen" aria-label="Schatzkarte schließen">✕</button></form>
+   <form method="dialog" class="karte-zoom"><button type="button" class="btn karte-schliessen" id="karte-kleiner" aria-label="Karte verkleinern">−</button><button type="button" class="btn karte-schliessen" id="karte-groesser" aria-label="Karte vergrößern">＋</button><button class="btn karte-schliessen" aria-label="Schatzkarte schließen">✕</button></form>
   </div>
-  <div id="karte-flaeche" class="karte-flaeche" tabindex="0" role="group" aria-label="Karte, seitlich verschiebbar"></div>
+  <div id="karte-flaeche" class="karte-flaeche" tabindex="0" role="group" aria-label="Karte, mit zwei Fingern vergrößerbar"></div>
  </dialog>
 
  <div id="profile-modal" class="modal-overlay" style="display: none;" role="dialog" aria-modal="true" aria-labelledby="profile-modal-title">
@@ -4414,14 +4418,7 @@ const SchatzkarteModule = (() => {
     [790, 134], [602, 132],   [366, 130], [170, 146]               // Piratengebiet, Niemandsland
   ];
   const REIHE_ABSTAND = 175;
-  const schiffBild = anzahl => {
-    const name = anzahl >= 15 && GEGENSTAND_DATEN.bilder['U-Boot'] ? 'U-Boot' // erst, wenn es ein Bild gibt
-      : anzahl >= 11 ? 'Expeditionsschiff'
-      : anzahl >= 9 ? 'Fregatte'
-      : anzahl >= 3 ? 'Küstensegler'
-      : 'Ruderboot';
-    return `./images/items/${encodeURIComponent(GEGENSTAND_DATEN.bilder[name])}.webp`;
-  };
+  const schiffBild = name => `./images/items/${encodeURIComponent(GEGENSTAND_DATEN.bilder[name])}.webp`;
   // Inseln über die festen hinaus (eigene Etiketten) liegen in Fünferreihen oberhalb der Gebiete
   const plaetze = (liste, extraReihen) => liste.map(([name, emoji], i) => {
     const n = i - INSEL_PLAETZE.length, reihe = Math.floor(n / 5) + 1;
@@ -4582,8 +4579,10 @@ const SchatzkarteModule = (() => {
   }
 
   // stand: entdeckte Inseln in der Reihenfolge der Entdeckung, [{ insel, stufe }] (stufe 0 = noch keine Münze, 1–5 = höchste Münze)
+  // stand[].begonnen: Expedition gestartet oder Münze erobert; nur dorthin führen Schiff und rote Strecke
+  // schiff: Name des besten Schiffs, das dem Kind gehört (null = noch keins, dann zeigt die Karte auch keins)
   // neu: Name der gerade gekauften Insel, über ihr verzieht sich der Nebel
-  function svg(stand, neu = null) {
+  function svg(stand, schiff = null, neu = null) {
     const bekannt = new Set(NAMEN.map(([name]) => name));
     const inselListe = [...NAMEN, ...stand.filter(e => !bekannt.has(e.insel)).map(e => [e.insel, '🏝️'])];
     const extraReihen = Math.max(0, Math.ceil((inselListe.length - INSEL_PLAETZE.length) / 5));
@@ -4591,6 +4590,7 @@ const SchatzkarteModule = (() => {
     const hafen = [HAFEN[0], HAFEN[1] + extraReihen * REIHE_ABSTAND];
     const inseln = plaetze(inselListe, extraReihen);
     const entdeckt = stand.map(e => inseln.find(([name]) => name === e.insel));
+    const besucht = entdeckt.filter((_, i) => stand[i].begonnen);
     const namen = new Set(stand.map(e => e.insel));
     const nebel = inseln.filter(([name]) => !namen.has(name));
     const bewegt = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -4645,9 +4645,9 @@ const SchatzkarteModule = (() => {
         ${inselNummer(name, x, y, '#9a8154')}`;
     }
 
-    // Entdeckte Strecke in der Reihenfolge des persönlichen Lernstands.
-    if (entdeckt.length) {
-      const d = route([hafen, ...entdeckt.map(i => [i[2], i[3] + 30])]);
+    // Gefahrene Strecke in der Reihenfolge des persönlichen Lernstands; nur entdeckte Inseln gehören nicht dazu.
+    if (besucht.length) {
+      const d = route([hafen, ...besucht.map(i => [i[2], i[3] + 30])]);
       s += `<path d="${d}" fill="none" stroke="#a3361f" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round"/>`;
     }
 
@@ -4683,16 +4683,19 @@ const SchatzkarteModule = (() => {
 
     // Nebel über der gerade aufgedeckten Insel, verschwindet per CSS
     const frisch = entdeckt.find(([name]) => name === neu);
-    if (frisch) s += `<g class="karte-nebel-weg" data-x="${frisch[2]}"><ellipse cx="${frisch[2]}" cy="${frisch[3] + 8}" rx="82" ry="62" fill="#f6ebd0"/>
+    if (frisch) s += `<g class="karte-nebel-weg"><ellipse cx="${frisch[2]}" cy="${frisch[3] + 8}" rx="82" ry="62" fill="#f6ebd0"/>
       <text x="${frisch[2]}" y="${frisch[3] + 20}" text-anchor="middle" font-size="40" font-weight="800" fill="#5a3d1c">?</text></g>`;
 
-    // Schiff an der zuletzt entdeckten Insel (sonst im Hafen)
-    const schiffOrt = entdeckt.length ? [entdeckt.at(-1)[2] + 58, entdeckt.at(-1)[3] - 22] : [hafen[0] + 48, hafen[1] - 8];
-    const schiffGroesse = stand.length > 2 ? 96 : 72;
-    s += `<g transform="translate(${schiffOrt[0]} ${schiffOrt[1]})">
-      <ellipse cx="0" cy="16" rx="22" ry="5" fill="#5a3d1c" opacity=".3"/>
-      <image x="${-schiffGroesse / 2}" y="${18 - schiffGroesse}" width="${schiffGroesse}" height="${schiffGroesse}" preserveAspectRatio="xMidYMid meet" href="${schiffBild(stand.length)}"/>
-    </g>`;
+    // Schiff an der letzten Insel, auf der eine Expedition begonnen hat (sonst im Hafen)
+    if (schiff) {
+      const ziel = besucht.at(-1);
+      const [sx, sy] = ziel ? [ziel[2] + 58, ziel[3] - 22] : [hafen[0] + 48, hafen[1] - 8];
+      const groesse = schiff === 'Ruderboot' ? 72 : 96;
+      s += `<g class="karte-schiff" data-schiff="${esc(schiff)}" transform="translate(${sx} ${sy})" pointer-events="none">
+        <ellipse cx="0" cy="16" rx="22" ry="5" fill="#5a3d1c" opacity=".3"/>
+        <image x="${-groesse / 2}" y="${18 - groesse}" width="${groesse}" height="${groesse}" preserveAspectRatio="xMidYMid meet" href="${schiffBild(schiff)}"/>
+      </g>`;
+    }
 
     // Gebietsnamen oben links in jedem Gebiet, über Nebel und Schiff
     for (const g of GEBIETE) {
@@ -7622,12 +7625,14 @@ function revealWord() {
     return `<span class="hafen-emoji" aria-hidden="true">${wortBildHtml(word)}</span><span class="hafen-wort">${escapeHtml(word.stammdaten.wort)}</span>`;
   }
 
-  // Schatzkarte: entdeckt = Seekarte gekauft, Münze erobert oder Expedition begonnen, sortiert nach dem ersten Datum
+  // Schatzkarte: entdeckt = Seekarte gekauft, Münze erobert oder Expedition begonnen, sortiert nach dem ersten Datum.
+  // begonnen = Expedition gestartet oder Münze erobert, nicht nur die Seekarte gekauft
   function entdeckteInseln() {
     const daten = ladeExpeditionen();
     const inseln = new Map();
-    const merke = (insel, datum, stufe) => {
-      const alt = inseln.get(insel) || { insel, datum: datum || '', stufe: 0 };
+    const merke = (insel, datum, stufe, begonnen = true) => {
+      const alt = inseln.get(insel) || { insel, datum: datum || '', stufe: 0, begonnen: false };
+      alt.begonnen ||= begonnen;
       if (datum && (!alt.datum || datum < alt.datum)) alt.datum = datum;
       alt.stufe = Math.max(alt.stufe, stufe);
       inseln.set(insel, alt);
@@ -7636,8 +7641,97 @@ function revealWord() {
     const heute = ExpeditionModule.nachfolger;
     daten.verdient.forEach(v => merke(heute(v.insel), v.datum, heute(v.insel) === v.insel ? ExpeditionModule.LEITER.findIndex(m => m.key === v.muenze) + 1 : 0));
     Object.entries(daten.laufend).forEach(([insel, exp]) => merke(heute(insel), exp?.start, 0));
-    dublonenListe().filter(b => b.art === 'seekarte' && b.insel).forEach(b => merke(heute(b.insel), b.datum, 0));
+    dublonenListe().filter(b => b.art === 'seekarte' && b.insel).forEach(b => merke(heute(b.insel), b.datum, 0, false));
     return [...inseln.values()].sort((a, b) => a.datum.localeCompare(b.datum));
+  }
+  // Bestes Schiff, das dem Kind schon gehört (Wort ab Box 2)
+  const SCHIFFE = ['U-Boot', 'Expeditionsschiff', 'Fregatte', 'Küstensegler', 'Ruderboot'];
+  const besitztSchiff = () => SCHIFFE.find(istVorhanden) || null;
+
+  // Zoom der Schatzkarte: 1 = ganze Karte sichtbar. Zwei Finger, ＋/−, Strg + Mausrad; verschieben mit einem Finger oder der Maus
+  const KARTE_ZOOM_MAX = 4;
+  let karteZoom = 1;
+  // x, y: Punkt auf dem Bildschirm, der beim Zoomen stehen bleibt (sonst die Mitte)
+  // anker: Stelle der Karte (0 bis 1), die unter diesem Punkt liegen soll; sonst die, die gerade dort liegt
+  function karteAnker(x, y) {
+    const r = document.querySelector('#karte-flaeche svg').getBoundingClientRect();
+    return { x: (x - r.left) / r.width, y: (y - r.top) / r.height };
+  }
+  function karteZoomen(zoom, x, y, anker = null) {
+    const flaeche = document.getElementById('karte-flaeche'), bild = flaeche.querySelector('svg');
+    if (!bild) return;
+    if (x === undefined) {
+      const f = flaeche.getBoundingClientRect();
+      x = f.left + f.width / 2; y = f.top + f.height / 2;
+    }
+    anker ||= karteAnker(x, y);
+    karteZoom = Math.min(KARTE_ZOOM_MAX, Math.max(1, zoom));
+    // Grundgröße: so breit wie der Platz, aber nie höher als der Bildschirm hergibt
+    const kopf = document.querySelector('#karte-dialog .karte-kopf').offsetHeight;
+    const { width: vb, height: vh } = bild.viewBox.baseVal;
+    const platz = Math.max(160, window.innerHeight - kopf - 64);
+    const breite = Math.min(flaeche.clientWidth, platz * vb / vh), hoehe = breite * vh / vb;
+    // Feste Höhe, damit das Fenster beim Zoomen nicht wächst; im Hochformat mit etwas Luft zum Vergrößern
+    const hoch = Math.min(platz, Math.max(hoehe, flaeche.clientWidth * 1.3));
+    flaeche.style.height = `${hoch}px`;
+    bild.style.width = `${breite * karteZoom}px`;
+    bild.style.marginTop = `${Math.max(0, (hoch - hoehe * karteZoom) / 2)}px`;
+    flaeche.classList.toggle('gezoomt', karteZoom > 1);
+    document.getElementById('karte-kleiner').disabled = karteZoom <= 1;
+    document.getElementById('karte-groesser').disabled = karteZoom >= KARTE_ZOOM_MAX;
+    const neu = bild.getBoundingClientRect();
+    flaeche.scrollLeft += neu.left + anker.x * neu.width - x;
+    flaeche.scrollTop += neu.top + anker.y * neu.height - y;
+  }
+  function karteBedienen() {
+    const flaeche = document.getElementById('karte-flaeche');
+    const finger = new Map();
+    let vorher = null, start = null, weg = 0, bewegt = false;
+    // Mitte und Abstand der aufliegenden Finger
+    const lage = () => {
+      const [a, b = a] = [...finger.values()];
+      return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2, abstand: Math.hypot(a.x - b.x, a.y - b.y) };
+    };
+    flaeche.addEventListener('pointerdown', e => {
+      if (e.button) return;
+      if (!finger.size) { weg = 0; bewegt = false; }
+      if (finger.size >= 2) return;
+      finger.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      vorher = lage();
+      if (finger.size === 2) {
+        bewegt = true;
+        start = { zoom: karteZoom, abstand: Math.max(1, vorher.abstand), anker: karteAnker(vorher.x, vorher.y) };
+      }
+    });
+    window.addEventListener('pointermove', e => {
+      if (!finger.has(e.pointerId)) return;
+      finger.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const jetzt = lage();
+      if (finger.size === 2) {
+        karteZoomen(start.zoom * jetzt.abstand / start.abstand, jetzt.x, jetzt.y, start.anker);
+      } else {
+        weg += Math.hypot(jetzt.x - vorher.x, jetzt.y - vorher.y);
+        if (weg > 8) bewegt = true;
+        flaeche.scrollLeft -= jetzt.x - vorher.x;
+        flaeche.scrollTop -= jetzt.y - vorher.y;
+      }
+      vorher = jetzt;
+    });
+    const los = e => { if (finger.delete(e.pointerId) && finger.size) vorher = lage(); };
+    window.addEventListener('pointerup', los);
+    window.addEventListener('pointercancel', los);
+    // Nach dem Schieben oder Zoomen keine Insel antippen (e.detail 0 = Tastatur)
+    flaeche.addEventListener('click', e => { if (bewegt && e.detail) { e.stopPropagation(); e.preventDefault(); } }, true);
+    flaeche.addEventListener('wheel', e => {
+      if (!e.ctrlKey) return;
+      e.preventDefault();
+      karteZoomen(karteZoom * Math.exp(-e.deltaY / 200), e.clientX, e.clientY);
+    }, { passive: false });
+    document.getElementById('karte-kleiner').addEventListener('click', () => karteZoomen(karteZoom / 1.5));
+    document.getElementById('karte-groesser').addEventListener('click', () => karteZoomen(karteZoom * 1.5));
+    const dialog = document.getElementById('karte-dialog');
+    dialog.addEventListener('close', () => finger.clear());
+    window.addEventListener('resize', () => { if (dialog.open) karteZoomen(karteZoom); });
   }
   function schatzkarteOeffnen(neu = null) {
     const stand = entdeckteInseln();
@@ -7647,14 +7741,12 @@ function revealWord() {
       ? `Du hast schon ${stand.length === 1 ? 'eine Insel' : `${stand.length} Inseln`} entdeckt. Tipp eine an, um zur Expedition aufzubrechen.`
       : 'Dein Schiff liegt im Hafen. Alle Inseln liegen noch im Nebel.';
     const flaeche = document.getElementById('karte-flaeche');
-    flaeche.innerHTML = SchatzkarteModule.svg(stand, neu);
+    flaeche.innerHTML = SchatzkarteModule.svg(stand, besitztSchiff(), neu);
     const dialog = document.getElementById('karte-dialog');
     dialog.showModal();
     AudioModule.playSchatzkarte();
     dialog.addEventListener('close', () => AudioModule.stopMusik(), { once: true });
-    // Auf dem Handy ist die Karte breiter als der Bildschirm: mit dem Hafen (oder der neuen Insel) in der Mitte beginnen
-    const mitte = Number(flaeche.querySelector('.karte-nebel-weg')?.dataset.x || 480) / 960;
-    flaeche.scrollLeft = flaeche.scrollWidth * mitte - flaeche.clientWidth / 2;
+    karteZoomen(1); // immer mit der ganzen Karte beginnen
   }
 
   // ---------------------------------------------------------------------------
@@ -8098,6 +8190,7 @@ function revealWord() {
     if (knopf && !e.currentTarget.classList.contains('wartet')) piratAntwort(knopf.dataset.ziel);
   });
   // Schatzkarte: entdeckte Insel antippen (oder mit Enter/Leertaste) startet bzw. öffnet die Expedition
+  karteBedienen();
   const karteFlaeche = document.getElementById('karte-flaeche');
   karteFlaeche.addEventListener('click', e => {
     const insel = e.target.closest('[data-insel]');
