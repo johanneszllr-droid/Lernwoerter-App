@@ -505,8 +505,10 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .papagei-plaene { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
 .papagei-plaene li { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; padding: 10px; border-radius: 14px; background: #fffaf0; color: #3b2a14; }
 .papagei-plaene b { font-size: 22px; color: #92400e; }
-.papagei-plaene-titel { margin: 0 0 8px; color: #fff; font-size: 17px; text-align: center; }
-.papagei-plaene-titel[hidden] { display: none; }
+.papagei-plaene:empty { display: none; }
+.papagei-plaene-knopf { display: block; margin: 0 auto 14px; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 12px; background: #fffaf0; color: #78350f; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.papagei-plaene-knopf[hidden] { display: none; }
+.papagei-plaene-knopf:focus-visible { outline: 3px solid #a5b4fc; }
 /* Flaschenpost (F-54): bringt neue Baupläne; Rufknopf unten in der Mitte, Fenster mit dem Hafenbecken */
 .post-knopf { position: fixed; left: calc(50% - 50px); width: 100px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: center; padding: 6px 0; border: 0; background: none; cursor: pointer; }
 .post-knopf[hidden] { display: none; }
@@ -1462,8 +1464,8 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
  <dialog id="papagei-dialog" class="papagei-dialog" aria-label="Nachricht vom Papagei">
   <p id="papagei-text" class="pirat-blase" aria-live="polite"></p>
   <p id="papagei-gross" class="papagei-gross" aria-hidden="true">🦜📜</p>
-  <h3 id="papagei-plaene-titel" class="papagei-plaene-titel" hidden>📜 Deine Baupläne</h3>
-  <ul id="papagei-plaene" class="papagei-plaene"></ul>
+  <ul id="papagei-plaene" class="papagei-plaene" aria-label="Deine Baupläne"></ul>
+  <button id="papagei-plaene-knopf" class="papagei-plaene-knopf" type="button" onclick="UIController.papageiPlaeneZeigen()" hidden></button>
   <div id="papagei-blaettern" class="papagei-blaettern" hidden>
    <button type="button" onclick="UIController.papageiBlaettern(-1)" aria-label="Vorheriger Tipp">◀</button>
    <span id="papagei-nr" aria-live="polite"></span>
@@ -8518,9 +8520,6 @@ function revealWord() {
     const plaene = aufbewahrteBauplaene();
     const vogel = gegenstandBildHtml(PAPAGEI);
     let text, bild = `${vogel}💬`;
-    // Aufbewahrte Baupläne (F-54) stehen immer unten im Fenster, bis sie gebaut sind
-    document.getElementById('papagei-plaene').innerHTML = bauplanListeHtml(plaene);
-    document.getElementById('papagei-plaene-titel').hidden = !plaene.length;
     if (phase === 'zugeflogen' && !b.begruesst) {
       text = `Krraah! Hallo, ${RangModule.RAENGE[rangIndex()].name}! Ich bin dir zugeflogen und will auf deinem Schiff bleiben. `
         + 'Aber zuerst musst du meinen Namen richtig schreiben: Papagei! Ich warte in Box 1.';
@@ -8536,10 +8535,7 @@ function revealWord() {
     } else if (phase === 'zugeflogen') {
       text = 'Krraah! Schreib erst meinen Namen richtig, dann bleibe ich für immer bei dir. Ich warte in Box 1!';
       bild = vogel;
-    } else if (plaene.length) {
-      text = 'Krraah! Ich bin nur zu Besuch, aber ich hebe deine Baupläne auf. Bau sie in der Werkstatt in der Schatztruhe!';
-      bild = '🦜📜';
-    } else return;
+    } else if (!plaene.length) return;
     // Als Gefährte kann man alle verfügbaren Tipps durchblättern: erst die Lage-Tipps, dann die Erklärungen.
     // Die Nachricht, mit der er sich meldet, steht vorn (Begrüßung) oder an ihrer Stelle in der Liste.
     papageiListe = [];
@@ -8552,8 +8548,18 @@ function revealWord() {
         papageiListe.unshift({ text, bild });
         papageiPos = 0;
       }
+    } else if (text) papageiListe = [{ text, bild }];
+    // Aufbewahrte Baupläne (F-54) haben eine eigene Seite ganz vorn, damit sie nicht unter fremden Tipps stehen
+    if (plaene.length) {
+      papageiListe.unshift({
+        text: phase === 'besucher' ? 'Krraah! Ich bin nur zu Besuch, aber ich hebe deine Baupläne auf. Bau sie in der Werkstatt in der Schatztruhe!'
+          : plaene.length > 1 ? 'Krraah! Diese Baupläne hebe ich für dich auf. Bau sie in der Werkstatt in der Schatztruhe!'
+          : 'Krraah! Diesen Bauplan hebe ich für dich auf. Bau ihn in der Werkstatt in der Schatztruhe!',
+        bild: `${phase === 'besucher' ? '🦜' : vogel}📜`, plaene
+      });
+      if (text) papageiPos++;
     }
-    papageiAnzeigen(papageiListe.length ? papageiListe[papageiPos] : { text, bild });
+    papageiAnzeigen(papageiListe[papageiPos]);
     zeigePapagei();
     AudioModule.playDailyGoalSuccess();
     document.getElementById('papagei-dialog').showModal();
@@ -8563,9 +8569,19 @@ function revealWord() {
   function papageiAnzeigen(eintrag) {
     document.getElementById('papagei-text').textContent = eintrag.text;
     document.getElementById('papagei-gross').innerHTML = eintrag.bild;
+    document.getElementById('papagei-plaene').innerHTML = bauplanListeHtml(eintrag.plaene || []);
+    const plaene = eintrag.plaene ? 0 : papageiListe[0]?.plaene?.length || 0;
+    const knopf = document.getElementById('papagei-plaene-knopf');
+    knopf.hidden = !plaene;
+    knopf.textContent = plaene > 1 ? `📜 Deine ${plaene} Baupläne ansehen` : '📜 Deinen Bauplan ansehen';
     const mehrere = papageiListe.length > 1;
     document.getElementById('papagei-blaettern').hidden = !mehrere;
     if (mehrere) document.getElementById('papagei-nr').textContent = `${papageiPos + 1} / ${papageiListe.length}`;
+  }
+  // Von einem Tipp direkt zur Seite mit den Bauplänen (immer die erste)
+  function papageiPlaeneZeigen() {
+    papageiPos = 0;
+    papageiAnzeigen(papageiListe[0]);
   }
   function papageiBlaettern(schritt) {
     if (papageiListe.length < 2) return;
@@ -9715,6 +9731,7 @@ function revealWord() {
     piratOeffnen,
     papageiOeffnen,
     papageiBlaettern,
+    papageiPlaeneZeigen,
     flaschenpostOeffnen,
     flaschenpostLesen,
     flaschenpostZurWerkstatt,
