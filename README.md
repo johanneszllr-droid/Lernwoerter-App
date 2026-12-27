@@ -46,7 +46,7 @@ Oben (auf dem Handy unten) stehen drei große Knöpfe. Mehr braucht Ihr Kind nic
 | **⚓ Hafen** | Alle Aufträge (Wörter) auf einen Blick: aktive Aufträge, laufende Entdeckungen und wartende Aufträge, siehe [Hafen](#-hafen). |
 | **Schatztruhe** (Bild) | Gemeisterte Wörter und der Stand der Erfahrungspunkte, siehe [Schatztruhe](#schatztruhe). |
 
-Alles für Eltern liegt im Menü **☰** (*Hafenmeister*): Wörterbuch, Reihenfolge der Aufträge, Settings, Profile und **❓ Hilfe** (diese Anleitung, Vorlesestimme, App installieren).
+Alles für Eltern liegt im Menü **☰** (*Hafenmeister*): Wörterbuch, **📊 Logbuch** (Richtig und Falsch, Durchschnitt der beantworteten Wörter pro Lerntag, die schwierigsten Wörter), Reihenfolge der Aufträge, Settings, Profile und **❓ Hilfe** (diese Anleitung, Vorlesestimme, App installieren).
 
 ## So läuft eine Lerneinheit ab
 
@@ -99,7 +99,7 @@ Im Elternmenü legen Sie unter **🎯 Übungsdeck** fest, was Ihr Kind gerade ex
 
 **Fokus-Wörter:** Tippen Sie im Wörterbuch beim Wort auf 🎯, z. B. bei den Lernwörtern der Woche vor dem Diktat. Das Übungsdeck listet diese Wörter mit Box, letzter Antwort und Fehlerzahl auf, sortiert nach *Meiste Fehler zuerst* oder *Alphabetisch*. Mit **✕** nehmen Sie ein Wort wieder herunter. Die Fehlerzahl zählt alle falschen Antworten seit Beginn bzw. seit dem letzten Zurücksetzen der Lernstände.
 
-**Problemfelder:** Fällt Ihrem Kind etwas Bestimmtes schwer, z. B. *i* oder *ie*, schalten Sie bis zu zwei Felder ein:
+**Übungsfelder:** Fällt Ihrem Kind etwas Bestimmtes schwer, z. B. *i* oder *ie*, schalten Sie bis zu zwei Felder ein:
 
 | Feld | Beispiele |
 |---|---|
@@ -112,9 +112,9 @@ Im Elternmenü legen Sie unter **🎯 Übungsdeck** fest, was Ihr Kind gerade ex
 | d / t (am Wortende und am Wortanfang) | Hund, Zelt, Dach, Tasche |
 | b / d (verwechselte Buchstaben) | Gabel, Nadel |
 
-Unter **Entdecken** gibt es dann neben **Alle** den Knopf **🎯 Übungsdeck**. Tippt Ihr Kind darauf, wählt es ein Problemfeld oder **Fokus-Wörter**. Liegt nichts auf dem Übungsdeck, fehlt der Knopf. Eine Runde läuft so ab:
+Unter **Entdecken** gibt es dann neben **Alle** den Knopf **🎯 Übungsdeck**. Tippt Ihr Kind darauf, wählt es ein Übungsfeld oder **Fokus-Wörter**. Liegt nichts auf dem Übungsdeck, fehlt der Knopf. Eine Runde läuft so ab:
 
-1. **Aufwärmen** (nur bei Problemfeldern): Bei drei Wörtern wählt Ihr Kind aus, was in die Lücke gehört. Dafür gibt es noch keine Dublonen.
+1. **Aufwärmen** (nur bei Übungsfeldern): Bei drei Wörtern wählt Ihr Kind aus, was in die Lücke gehört. Dafür gibt es noch keine Dublonen.
 2. **Schreiben:** Bis zu zehn ganze Wörter, wie gewohnt auf Papier oder digital. Jedes Wort, das beim ersten Versuch und ohne Tipp richtig ist, bringt 1 Dublone, aber höchstens einmal am Tag.
 3. **Abschluss:** Ihr Kind sieht seine Dublonen und die Wörter, die es noch einmal üben sollte. In der nächsten Runde kommen sie wieder dran. Nach **Fertig** ist erst einmal Pause: Das nächste Wort wird erst vorgelesen, wenn Ihr Kind auf **Weiter lernen** tippt.
 
@@ -173,7 +173,7 @@ Im Hafen sieht Ihr Kind seine Expeditionen und alle seine Wörter als **Aufträg
 | **⛵ Dein Schiff** | – | Groß das Schiff, das Ihrem Kind gehört. Darunter klein und blass das nächste Schiff: ein Balken (z. B. „2 von 4“) und die Zutaten wie beim nächsten Rang (✅ hast du, die anderen blass). Antippen zeigt den Bauplan oder holt die Taufe nach. |
 | **📜 Neue Aufträge** | Box 1 | Wörter, die gerade geübt werden (aus dem Hafen höchstens 10). |
 
-**🗺️ Schatzkarte öffnen:** Zeigt eine Karte mit dem Hafen und allen Inseln. Entdeckt ist eine Insel, sobald Ihr Kind die Seekarte dazu gekauft, dort eine Expedition begonnen oder eine Münze erobert hat; sie leuchtet dann in der Farbe der besten Münze. Alle anderen liegen ohne Namen im Nebel. Die ganze Karte ist in acht Gebiete aufgeteilt, vom Küstengebiet bis zum Niemandsland; jede Insel liegt in ihrem Gebiet, und jedes Gebiet hat seine eigene Zeichnung, zum Beispiel einen Wal oder einen Kraken. Die Gebietsnamen sind auch dort zu sehen, wo noch Nebel liegt. Beim Öffnen ist immer die ganze Karte zu sehen. Mit **zwei Fingern** (oder **＋** und **−**) lässt sie sich vergrößern und verkleinern, mit einem Finger verschieben. **🎵** schaltet die Musik der Karte aus und wieder ein; die App merkt sich das für jedes Profil. Ein Tipp auf eine entdeckte Insel führt zur Expedition. Ein Tipp auf ein **Gebiet** (z. B. „Skorbut-Gebiet“) erklärt, was dort los ist und warum man welche Ausrüstung braucht, und zeigt Rang, Schiff und Gegenstände mit ihrem Stand. Das geht auch, solange dort noch Nebel liegt. Das **Schiff** fährt erst zu einer Insel, wenn Ihr Kind dort eine Expedition beginnt (die erste ist Bronze); nur entdecken reicht nicht. Die rote Strecke folgt immer dem gepunkteten Weg nach Nummern, auch wenn die Inseln in anderer Reihenfolge entdeckt wurden. Zu sehen ist immer das beste Schiff, das Ihrem Kind schon gehört. Ohne eigenes Schiff zeigt die Karte keins.
+**🗺️ Schatzkarte öffnen:** Zeigt eine Karte mit dem Hafen und allen Inseln. Entdeckt ist eine Insel, sobald Ihr Kind die Seekarte dazu gekauft, dort eine Expedition begonnen oder eine Münze erobert hat; sie leuchtet dann in der Farbe der besten Münze. Alle anderen liegen ohne Namen im Nebel. Die ganze Karte ist in acht Gebiete aufgeteilt, vom Küstengebiet bis zum Niemandsland; jede Insel liegt in ihrem Gebiet, und jedes Gebiet hat seine eigene Zeichnung, zum Beispiel einen Wal oder einen Kraken. Die Gebietsnamen sind auch dort zu sehen, wo noch Nebel liegt. Beim Öffnen ist immer die ganze Karte zu sehen. Mit **zwei Fingern** (oder **＋** und **−**) lässt sie sich vergrößern und verkleinern, mit einem Finger verschieben. **🎵** schaltet die Musik der Karte aus und wieder ein; die App merkt sich das für jedes Profil. Ein Tipp auf eine entdeckte Insel führt zur Expedition. Ein Tipp auf ein **Gebiet** (z. B. „Skorbut-Gebiet“) erklärt, was dort los ist und warum man welche Ausrüstung braucht, und zeigt Rang, Schiff und Gegenstände mit ihrem Stand. Das gibt es für alle schon erreichten Gebiete und für das nächste (am ⓘ zu erkennen). Gebiete dahinter bleiben geheim, bis Ihr Kind im Gebiet davor eine Münze erobert hat. Das **Schiff** fährt erst zu einer Insel, wenn Ihr Kind dort eine Expedition beginnt (die erste ist Bronze); nur entdecken reicht nicht. Die rote Strecke folgt immer dem gepunkteten Weg nach Nummern, auch wenn die Inseln in anderer Reihenfolge entdeckt wurden. Zu sehen ist immer das beste Schiff, das Ihrem Kind schon gehört. Ohne eigenes Schiff zeigt die Karte keins.
 
 **🏴‍☠️ Der Pirat:** Die nächste Insel wählt die App selbst: Es ist die erste noch verborgene Insel auf der Schatzkarte, die genug Wörter hat. Eine Seekarte kostet immer 30 Dublonen. Der Pirat verkauft sie erst, wenn **alle schon entdeckten Inseln besiegelt** sind, also dort Bronze, Silber und Gold erobert wurden (Münzen, für die eine Insel zu wenige Wörter hat, werden nicht verlangt). Schon entdeckte Inseln bleiben offen. Sind außerdem genug Dublonen im Beutel, taucht im Hafen und in der Schatztruhe unten eine Schriftrolle auf. Beim Antippen beginnt ein **Gespräch**: Der Pirat sagt einen kurzen Satz, Ihr Kind wählt eine von mindestens zwei Antworten. Es kann nachfragen, feilschen oder ablehnen.
 
@@ -256,7 +256,7 @@ Für den Aufstieg braucht Ihr Kind außer den Erfahrungspunkten auch die **Gegen
 | 🛳️ Kapitän | 6.000 |
 | 👑 Admiral | 12.000 |
 
-**Schätze:** Die eroberten Münzen erscheinen als gezeichnete Münzen mit dem Bild der Insel.
+**Schätze:** Die eroberten Münzen erscheinen als gezeichnete Münzen mit dem Bild der Insel. Ein Tipp auf „Schätze“ klappt sie zu und wieder auf; die App merkt sich das für jedes Profil.
 
 **Erfahrungspunkte (⭐):** In der App stehen sie als Stern, z. B. „10 / 100 ⭐“. Der Balken beim Rang zeigt den höchsten je erreichten Stand. Wie sich die Punkte aktuell zusammensetzen, zeigt darunter ein Klick auf *So wird gerechnet*. Jedes Wort ist je nach Box so viele Erfahrungspunkte wert:
 
