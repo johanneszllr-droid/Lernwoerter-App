@@ -16690,7 +16690,7 @@
     "id": 1795460510915,
     "stammdaten": {
       "wort": "Fregatte",
-      "beispielsatz": "Eine Fregatte baut man aus Küstensegler, Schiffsglocke, Galionsfigur, Achterdeck, Mast und Anker.",
+      "beispielsatz": "Eine Fregatte ist ein großes, schnelles Segelschiff mit mehreren Masten.",
       "artikel": "die",
       "wortart": "Substantiv",
       "plural": "Fregatten",
@@ -21707,7 +21707,7 @@
     "id": 1795460510925,
     "stammdaten": {
       "wort": "Expeditionsschiff",
-      "beispielsatz": "Ein Expeditionsschiff baut man aus einer Fregatte mit Panzerung und Kanonen. Dazu braucht man Kanonenkugeln, Schwarzpulver und Enterhaken.",
+      "beispielsatz": "Mit dem Expeditionsschiff fährt Momo zu Inseln, die noch niemand kennt.",
       "artikel": "das",
       "wortart": "Substantiv",
       "plural": "Expeditionsschiffe",
@@ -23984,6 +23984,127 @@
       "emoji": "⛵",
       "strategie": [
         "Zerlegen: Segel + Tuch"
+      ],
+      "tags": [
+        "Meer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240258,
+    "stammdaten": {
+      "wort": "Kiel",
+      "beispielsatz": "Der Kiel ist der lange Balken ganz unten am Schiff, der es gerade hält.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Kiele",
+      "emoji": "⚓",
+      "strategie": [
+        "Verlängern: die Kiele",
+        "Merkwort: Kiel schreibt man mit ie"
+      ],
+      "tags": [
+        "Meer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240259,
+    "stammdaten": {
+      "wort": "Sturmsegler",
+      "beispielsatz": "Ein Sturmsegler fährt sicher durch hohe Wellen und starken Wind.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Sturmsegler",
+      "emoji": "⛵",
+      "strategie": [
+        "Zerlegen: Sturm + Segler"
+      ],
+      "tags": [
+        "Meer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240260,
+    "stammdaten": {
+      "wort": "Takelage",
+      "beispielsatz": "Zur Takelage gehören die Masten, Seile und Segel eines Schiffes.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Takelagen",
+      "emoji": "⛵",
+      "strategie": [
+        "Schwingen: Ta-ke-la-ge"
+      ],
+      "tags": [
+        "Meer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240261,
+    "stammdaten": {
+      "wort": "Krähennest",
+      "beispielsatz": "Vom Krähennest hoch oben am Mast sieht Momo die Insel zuerst.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Krähennester",
+      "emoji": "👀",
+      "strategie": [
+        "Zerlegen: Krähen + Nest"
+      ],
+      "tags": [
+        "Meer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240262,
+    "stammdaten": {
+      "wort": "Sternwarte",
+      "beispielsatz": "In der Sternwarte beobachtet Momo nachts den Himmel.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Sternwarten",
+      "emoji": "🔭",
+      "strategie": [
+        "Zerlegen: Stern + Warte"
+      ],
+      "tags": [
+        "Meer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240263,
+    "stammdaten": {
+      "wort": "Scheinwerfer",
+      "beispielsatz": "Der Scheinwerfer leuchtet weit über das dunkle Meer.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Scheinwerfer",
+      "emoji": "🔦",
+      "strategie": [
+        "Zerlegen: Schein + Werfer"
       ],
       "tags": [
         "Meer"
