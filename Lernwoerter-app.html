@@ -7657,7 +7657,7 @@ function revealWord() {
 
   // ---------------------------------------------------------------------------
   // PIRAT (T-038): verkauft Seekarten zum festen Preis. Die Insel wählt das Spiel selbst; die Schriftrolle erscheint,
-  // sobald genug Dublonen im Beutel sind. Welche Insel es ist, erfährt das Kind erst nach dem Kauf.
+  // sobald genug Dublonen im Beutel sind und alle entdeckten Inseln besiegelt sind (Gold erobert). Welche Insel es ist, erfährt das Kind erst nach dem Kauf.
   // ---------------------------------------------------------------------------
   const PIRAT_PREIS = 30;
   // Angeblicher Schatz je Insel: macht neugierig, verrät aber den Namen nicht
@@ -7859,10 +7859,21 @@ function revealWord() {
   const genugWoerter = insel => ExpeditionModule.angebot(state.words, insel, ExpeditionModule.LEITER[0]).ok;
   // Die nächste Insel wählt das Spiel selbst: die erste verdeckte Insel auf der Karte, die genug Wörter hat
   const piratInsel = () => verdeckteInseln().find(genugWoerter) || null;
+  // Die nächste Seekarte gibt es erst, wenn jede entdeckte Insel besiegelt ist: Bronze, Silber und Gold erobert.
+  // Münzen, für die eine Insel zu wenige Wörter hat, zählen nicht mit, sonst ginge es nie weiter.
+  const SIEGEL_MUENZEN = ExpeditionModule.LEITER.slice(0, ExpeditionModule.LEITER.findIndex(m => m.key === 'gold') + 1);
+  function unbesiegelteInsel() {
+    const daten = ladeExpeditionen();
+    const spielbar = new Set(ExpeditionModule.inseln(state.words));
+    return entdeckteInseln().map(e => e.insel).find(insel => {
+      const muenze = spielbar.has(insel) && ExpeditionModule.naechsteMuenze(daten, insel);
+      return muenze && SIEGEL_MUENZEN.includes(muenze) && ExpeditionModule.angebot(state.words, insel, muenze).ok;
+    }) || null;
+  }
   function piratDa() {
     if (serverMode) return false;
     const { pause } = piratDaten();
-    return Boolean(piratInsel()) && dublonenStand() >= PIRAT_PREIS && pause !== DailyLearningModule.getLocalDate();
+    return Boolean(piratInsel()) && !unbesiegelteInsel() && dublonenStand() >= PIRAT_PREIS && pause !== DailyLearningModule.getLocalDate();
   }
   // Nur im Hafen und in der Schatztruhe, damit beim Üben nichts ablenkt.
   // Der Pirat kommt mit einer Seekarte oder, seit Klipp (22.12.2026), auch nach einem neuen Schiff oder Fund.
@@ -8232,7 +8243,7 @@ function revealWord() {
     'Dein Rang geht nie verloren, auch wenn mal ein paar Sterne fehlen.',
     'In der Werkstatt in der Schatztruhe baust du neue Gegenstände. Die Zutaten bleiben dir dabei erhalten!',
     'Ein Gegenstand mit ❓ gehört dir erst, wenn du sein Wort einmal richtig geschrieben hast. So wie ich!',
-    'Mit Dublonen kaufst du beim Piraten Seekarten. So entdeckst du neue Inseln.',
+    'Mit Dublonen kaufst du beim Piraten Seekarten. So entdeckst du neue Inseln. Erobere vorher auf jeder entdeckten Insel Bronze, Silber und Gold!',
     'Auf entdeckten Inseln kannst du im Hafen Expeditionen starten und Münzen erobern.',
     'Lieber jeden Tag ein bisschen üben als einmal ganz viel. So bleiben die Wörter im Kopf!',
     'Merk dir eins, Schiffskamerad: Jedes Meeresgebiet hat seine eigenen Gefahren. Darum braucht jedes sein eigenes Schiff und seine eigene Ausrüstung. Frag mich, ich weiß alles darüber!',
@@ -8260,6 +8271,8 @@ function revealWord() {
       else if (dinge.length) tipps.push(`Die Sterne für den Rang ${naechster.name} hast du schon! Es fehlt nur noch: ${undListe(dinge)}.`);
     }
     if (piratDa()) tipps.push('Psst! Du hast genug Dublonen für eine Seekarte. Der Pirat wartet schon mit seiner Schriftrolle!');
+    const unbesiegelt = dublonenStand() >= PIRAT_PREIS && piratInsel() ? unbesiegelteInsel() : null;
+    if (unbesiegelt) tipps.push(`Deine Dublonen reichen schon für eine Seekarte! Der Pirat kommt aber erst, wenn du ${InselName.wo(unbesiegelt)} Bronze, Silber und Gold erobert hast.`);
     const daten = ladeExpeditionen();
     const insel = entdeckteInseln().map(x => x.insel).find(i => {
       const muenze = ExpeditionModule.naechsteMuenze(daten, i);
