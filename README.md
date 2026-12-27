@@ -109,7 +109,7 @@ Im Elternmenü legen Sie unter **🎯 Übungsdeck** fest, was Ihr Kind gerade ex
 | v / f / w | Vogel, Fisch, Wasser |
 | b / d (verwechselte Buchstaben) | Gabel, Nadel |
 
-Unter **Entdecken** gibt es dann neben **Alle** den Knopf **🎯 Übungsdeck**. Tippt Ihr Kind darauf, wählt es ein Problemfeld oder **Meine Wörter**. Liegt nichts auf dem Übungsdeck, fehlt der Knopf. Eine Runde läuft so ab:
+Unter **Entdecken** gibt es dann neben **Alle** den Knopf **🎯 Übungsdeck**. Tippt Ihr Kind darauf, wählt es ein Problemfeld oder **Fokus-Wörter**. Liegt nichts auf dem Übungsdeck, fehlt der Knopf. Eine Runde läuft so ab:
 
 1. **Aufwärmen** (nur bei Problemfeldern): Bei drei Wörtern wählt Ihr Kind aus, was in die Lücke gehört. Dafür gibt es noch keine Dublonen.
 2. **Schreiben:** Bis zu zehn ganze Wörter, wie gewohnt auf Papier oder digital. Jedes Wort, das beim ersten Versuch und ohne Tipp richtig ist, bringt 1 Dublone, aber höchstens einmal am Tag.
@@ -367,7 +367,7 @@ Der Grundgedanke: Wörter, die Ihr Kind sicher kann, kommen in immer größeren 
 
 Beim normalen Lernen wählt die App rein zufällig aus allen Wörtern aus Box 1 bis 5, die heute dran sind. Jedes fällige Wort hat dieselbe Chance; wann ein Wort wieder dran ist, regeln allein die Abstände der Boxen.
 
-Unter **Meine Wörter** kommen bis zu zehn Wörter pro Runde dran. Zuerst die aus der letzten Runde mit Fehlern, zuletzt die, die heute schon eine Dublone gebracht haben.
+Unter **Fokus-Wörter** kommen bis zu zehn Wörter pro Runde dran. Zuerst die aus der letzten Runde mit Fehlern, zuletzt die, die heute schon eine Dublone gebracht haben.
 
 ### Die Rechtschreib-Hinweise
 
