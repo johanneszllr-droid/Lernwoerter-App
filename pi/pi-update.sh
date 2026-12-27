@@ -15,7 +15,8 @@ set -euo pipefail
 REPO="johanneszllr-droid/Lernwoerter-App"
 ZIEL="${LW_ZIEL:-$HOME/Lernwoerter_App/leitner-diktat/public}"
 ABLAGE="${LW_ABLAGE:-$HOME/.lernwoerter-update}"
-DATEIEN=(Lernwoerter-app.html lernwoerter-blank.json Momo_Maus.png manifest.webmanifest build-info.json)
+# lernwoerter-blank.json fehlt hier absichtlich: Neue Wörter werden in der App übernommen.
+DATEIEN=(Lernwoerter-app.html Momo_Maus.png manifest.webmanifest build-info.json)
 BEHALTEN=5
 MARKE="# lernwoerter-update"
 
