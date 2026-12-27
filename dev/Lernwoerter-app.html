@@ -250,6 +250,8 @@
  .stat-box { padding: 14px; border: 1px solid #e2e8f0; border-radius: 14px; background: #f8fafc; text-align: center; }
  .stat-label { display: block; color: #64748b; font-size: 12px; font-weight: 600; margin-bottom: 6px; }
  .stat-value { display: block; color: #1e293b; font-size: 24px; font-weight: 800; }
+ .stat-breit { grid-column: 1 / -1; }
+ .stat-zusatz { margin: 4px 0 0; }
  .stat-correct { color: #059669 !important; }
  .stat-wrong { color: #dc2626 !important; }
  .stats-difficult-words { margin-top: 20px; padding-top: 20px; border-top: 1px solid #e2e8f0; }
@@ -411,7 +413,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .karte-gebiet-klick { cursor: pointer; }
 .karte-gebiet-klick:focus { outline: none; }
 .karte-gebiet-klick:focus-visible { stroke: #a3361f; stroke-width: 3; stroke-dasharray: 6 5; }
-.gebiet-dialog #gebiet-text { margin: 8px 0 0; font-size: 17px; line-height: 1.5; text-align: left; }
+.gebiet-dialog #gebiet-text { margin: 8px 0 16px; font-size: 17px; line-height: 1.5; text-align: left; }
 .karte-nebel-weg { opacity: 0; pointer-events: none; animation: nebel-weg 2.6s ease-in .5s backwards; }
 @keyframes nebel-weg { from { opacity: 1; } to { opacity: 0; } }
 .pirat-rolle { position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: center; padding: 6px 10px; border: 0; background: none; cursor: pointer; animation: rolle-wackelt 2.4s ease-in-out infinite; }
@@ -503,8 +505,10 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .papagei-plaene { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
 .papagei-plaene li { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; padding: 10px; border-radius: 14px; background: #fffaf0; color: #3b2a14; }
 .papagei-plaene b { font-size: 22px; color: #92400e; }
-.papagei-plaene-titel { margin: 0 0 8px; color: #fff; font-size: 17px; text-align: center; }
-.papagei-plaene-titel[hidden] { display: none; }
+.papagei-plaene:empty { display: none; }
+.papagei-plaene-knopf { display: block; margin: 0 auto 14px; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 12px; background: #fffaf0; color: #78350f; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
+.papagei-plaene-knopf[hidden] { display: none; }
+.papagei-plaene-knopf:focus-visible { outline: 3px solid #a5b4fc; }
 /* Flaschenpost (F-54): bringt neue Baupläne; Rufknopf unten in der Mitte, Fenster mit dem Hafenbecken */
 .post-knopf { position: fixed; left: calc(50% - 50px); width: 100px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: center; padding: 6px 0; border: 0; background: none; cursor: pointer; }
 .post-knopf[hidden] { display: none; }
@@ -558,6 +562,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .schatzkarte-leer { margin: 0; font-style: italic; }
 .schaetze-bereich { margin: 14px 0 18px; }
 .schaetze-bereich h3 { margin: 0; font-size: 17px; }
+.schaetze-bereich .sammlung[open] { padding-bottom: 14px; }
 .muenz-liste { list-style: none; padding: 0; margin: 10px 0 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 14px 10px; }
 .muenz-liste li { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; }
 .muenz-bild svg { display: block; width: 110px; height: auto; filter: drop-shadow(0 3px 4px rgba(0,0,0,.18)); }
@@ -1006,7 +1011,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
    <div id="sheet-profile"></div>
    <p class="sheet-gruppe">Für Eltern</p>
    <button class="nav-tab" id="nav-manage" data-tab="manage" onclick="showTab('manage')">📖 <span>Wörterbuch</span></button>
-   <button class="nav-tab" id="nav-deck" data-tab="deck" onclick="showTab('deck')">🎯 <span>Übungsdeck<small>Fokus-Lernen: Problemfelder und Fokus-Wörter</small></span></button>
+   <button class="nav-tab" id="nav-deck" data-tab="deck" onclick="showTab('deck')">🎯 <span>Übungsdeck<small>Fokus-Lernen: Übungsfelder und Fokus-Wörter</small></span></button>
    <button class="nav-tab" id="nav-logbuch" data-tab="logbuch" onclick="showTab('logbuch')">📊 <span>Logbuch</span></button>
    <button class="nav-tab" id="nav-storage" data-tab="storage" onclick="showTab('storage')">📋 <span>Reihenfolge der Aufträge</span></button>
    <button class="nav-tab" id="nav-data" data-tab="data" onclick="showTab('data')">⚙️ <span>Settings</span></button>
@@ -1159,6 +1164,11 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
        <div class="stat-label">Erfolgsquote</div>
        <div class="stat-value" id="stat-rate">0%</div>
       </div>
+      <div class="stat-box stat-breit">
+       <div class="stat-label">📅 Durchschnitt pro Lerntag</div>
+       <div class="stat-value" id="stat-schnitt">–</div>
+       <div class="stat-label stat-zusatz" id="stat-lerntage"></div>
+      </div>
      </div>
      <div class="stats-tage" id="stats-tage"></div>
      <div class="stats-difficult-words">
@@ -1177,7 +1187,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
      <p>Fokus-Lernen: Legen Sie fest, was Ihr Kind gerade extra übt. Es startet die Runden selbst unter „Entdecken“. Die Boxen der Wörter ändern sich dabei nicht.</p>
     </div>
     <div class="deck-teil" id="training-settings">
-     <h3>Problemfelder</h3>
+     <h3>Übungsfelder</h3>
      <p id="training-status" class="setting-description" role="status"></p>
      <div class="settings-controls" id="training-felder"></div>
     </div>
@@ -1245,9 +1255,11 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
      </div>
     </div>
     <div class="schaetze-bereich" id="schaetze-bereich">
-     <h3>🏅 Schätze</h3>
-     <ul id="muenz-liste" class="muenz-liste"></ul>
+     <details id="schaetze-klappe" class="sammlung" ontoggle="UIController.schaetzeKlappen(this.open)">
+      <summary><h3>🏅 Schätze <small id="schaetze-anzahl"></small></h3></summary>
+      <ul id="muenz-liste" class="muenz-liste"></ul>
      <p id="muenz-leer" class="taler-hinweis">Noch keine Münze. Starte im Hafen eine Expedition zu einer Insel.</p>
+     </details>
     </div>
     <div class="gegenstaende-bereich" id="gegenstaende-bereich" hidden>
      <h3>🧭 Gegenstände</h3>
@@ -1434,7 +1446,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
  <dialog id="gebiet-dialog" class="bau-dialog insel-fehlt-dialog gebiet-dialog" aria-labelledby="gebiet-titel">
   <h2 id="gebiet-titel"></h2>
   <p id="gebiet-text"></p>
-  <div class="rang-gegenstaende"><p>Das brauchst du hier:</p><ul id="gebiet-liste"></ul></div>
+  <div class="rang-gegenstaende" id="gebiet-bedarf"><p>Das brauchst du hier:</p><ul id="gebiet-liste"></ul></div>
   <form method="dialog"><button class="btn btn-success">Alles klar!</button></form>
  </dialog>
  <dialog id="insel-fehlt-dialog" class="bau-dialog insel-fehlt-dialog" aria-labelledby="insel-fehlt-titel">
@@ -1452,8 +1464,8 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
  <dialog id="papagei-dialog" class="papagei-dialog" aria-label="Nachricht vom Papagei">
   <p id="papagei-text" class="pirat-blase" aria-live="polite"></p>
   <p id="papagei-gross" class="papagei-gross" aria-hidden="true">🦜📜</p>
-  <h3 id="papagei-plaene-titel" class="papagei-plaene-titel" hidden>📜 Deine Baupläne</h3>
-  <ul id="papagei-plaene" class="papagei-plaene"></ul>
+  <ul id="papagei-plaene" class="papagei-plaene" aria-label="Deine Baupläne"></ul>
+  <button id="papagei-plaene-knopf" class="papagei-plaene-knopf" type="button" onclick="UIController.papageiPlaeneZeigen()" hidden></button>
   <div id="papagei-blaettern" class="papagei-blaettern" hidden>
    <button type="button" onclick="UIController.papageiBlaettern(-1)" aria-label="Vorheriger Tipp">◀</button>
    <span id="papagei-nr" aria-live="polite"></span>
@@ -1701,7 +1713,7 @@ const StorageModule = (() => {
   // Profile
   // lw_profile:          { aktiv, profile: [{ id, name, avatar }] }
   // lw_profil_<id>:      { lernstand: { <Wort-id>: userdaten }, speicherReihenfolge: [Wort-ids],
-  //                        einstellungen: { tagesziel, ton, rueckfall, klassenstufe, training: [Problemfelder] }, tagesfortschritt, protokoll: { Datum: { beantwortet, falsch } } }
+  //                        einstellungen: { tagesziel, ton, rueckfall, klassenstufe, training: [Übungsfelder] }, tagesfortschritt, protokoll: { Datum: { beantwortet, falsch } } }
   // ---------------------------------------------------------------------------
   const DEFAULT_USERDATEN = { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false };
   let registry = null;
@@ -3603,7 +3615,7 @@ const GegenstandModule = (() => {
 })();
 
 // ============================================================================
-// MODUL 4c1: PROBLEMFELDER (F-59)
+// MODUL 4c1: ÜBUNGSFELDER (F-59)
 // Gezieltes Training für eine Schwierigkeit, z. B. „s / ss / ß“. Jedes Feld findet zu einem Wort die Stelle,
 // um die es geht: { start, laenge, loesung, optionen, hinweis } – oder null, wenn das Wort nicht passt.
 // Es wird nie eine falsche Schreibweise gezeigt, nur das Wort mit Lücke.
@@ -3763,7 +3775,7 @@ const ProblemfeldModule = (() => {
     ['v', 'Wasser', 'W'], ['bd', 'Gabel', 'b'], ['bd', 'Dach', null], ['bd', 'Hund', null],
     ['dt', 'Hund', 'd'], ['dt', 'das Zelt', 't'], ['dt', 'Tasche', 'T'], ['dt', 'Theater', null], ['dt', 'Bett', null], ['dt', 'seit', null], ['dt', 'Nacht', null]];
   const falsch = TESTFAELLE.filter(([k, wort, erwartet]) => (aufgabe(k, { wort })?.loesung ?? null) !== erwartet);
-  if (falsch.length) console.warn('Problemfelder: Testfälle falsch:', falsch.map(t => t.slice(0, 2).join(' ')).join(', '));
+  if (falsch.length) console.warn('Übungsfelder: Testfälle falsch:', falsch.map(t => t.slice(0, 2).join(' ')).join(', '));
 
   return { FELDER, MAX_AKTIV, MIN_WOERTER, RUNDE, AUFWAERMEN, feld, aufgabe, passende, waehle };
 })();
@@ -4613,6 +4625,17 @@ const SchatzkarteModule = (() => {
     return { grenzen, namen, felder };
   }
 
+  // Gebiete, die das Kind schon erklärt bekommt: bis zum ersten, in dem es noch keine Münze erobert hat,
+  // mindestens aber bis zum letzten mit einer entdeckten Insel. Alles dahinter bleibt ein Geheimnis.
+  // naechstes = Gebiet, in dem als Nächstes eine Münze zu erobern ist (null = überall erobert)
+  function offeneGebiete(stand) {
+    const nr = e => GEBIETE.findIndex(g => g.name === GEGENSTAND_DATEN.gebietJeInsel[e.insel]);
+    const erobert = new Set(stand.filter(e => e.stufe > 0).map(nr));
+    const erstes = GEBIETE.findIndex((_, i) => !erobert.has(i));
+    const bis = erstes < 0 ? GEBIETE.length - 1 : Math.max(erstes, ...stand.map(nr));
+    return { offen: new Set(GEBIETE.slice(0, bis + 1).map(g => g.name)), naechstes: GEBIETE[erstes]?.name || null };
+  }
+
   // stand: entdeckte Inseln in der Reihenfolge der Entdeckung, [{ insel, stufe }] (stufe 0 = noch keine Münze, 1–5 = höchste Münze)
   // stand[].begonnen: Expedition gestartet oder Münze erobert; nur dorthin führen Schiff und rote Strecke
   // schiff: Name des besten Schiffs, das dem Kind gehört (null = noch keins, dann zeigt die Karte auch keins)
@@ -4687,10 +4710,11 @@ const SchatzkarteModule = (() => {
       s += `<path class="karte-strecke" d="${route(anleger.slice(0, letzte + 2))}" fill="none" stroke="#a3361f" stroke-width="4" stroke-dasharray="12 10" stroke-linecap="round"/>`;
     }
 
+    const { offen } = offeneGebiete(stand);
     // Antippfläche je Gebiet, unter den entdeckten Inseln: erklärt, was dort los ist und was man braucht
     for (const g of GEBIETE) {
       const f = felder[g.name];
-      s += `<rect class="karte-gebiet-klick" data-gebiet="${esc(g.name)}" role="button" tabindex="0" aria-label="${esc(g.name)}: Was ist hier los?" x="${f.x}" y="${f.y}" width="${f.b}" height="${f.h}" fill="#fff" fill-opacity="0"/>`;
+      s += `<rect class="karte-gebiet-klick" data-gebiet="${esc(g.name)}" role="button" tabindex="0" aria-label="${esc(g.name)}: ${offen.has(g.name) ? 'Was ist hier los?' : 'noch geheim'}" x="${f.x}" y="${f.y}" width="${f.b}" height="${f.h}" fill="#fff" fill-opacity="0"/>`;
     }
 
     // Entdeckte Inseln: Sandrand, grüne Mitte, Symbol, Name
@@ -4742,14 +4766,14 @@ const SchatzkarteModule = (() => {
     // Gebietsnamen oben links in jedem Gebiet, über Nebel und Schiff
     for (const g of GEBIETE) {
       const { x, y } = gebietsNamen[g.name];
-      s += `<text x="${x}" y="${y}" class="karte-gebiet-name">${g.symbol} ${g.name} <tspan class="karte-gebiet-info">ⓘ</tspan></text>`;
+      s += `<text x="${x}" y="${y}" class="karte-gebiet-name">${g.symbol} ${g.name}${offen.has(g.name) ? ' <tspan class="karte-gebiet-info">ⓘ</tspan>' : ''}</text>`;
     }
 
     s += `<g transform="translate(150 ${hoehe - 34})">${MATERIAL.map((mat, k) => `<circle cx="${k * 92}" cy="0" r="7" fill="${mat.farbe}" stroke="#5b3a16" stroke-width="1.3"/><text x="${k * 92 + 12}" y="5" font-size="13" font-weight="700" fill="#5b3a16">${mat.name}</text>`).join('')}</g>`;
     return `<svg viewBox="0 0 960 ${hoehe}" role="img" aria-label="Schatzkarte: ${entdeckt.length} von ${inseln.length} Inseln entdeckt">${s}</svg>`;
   }
 
-  return { svg, gebietSymbol: name => GEBIETE.find(g => g.name === name)?.symbol || '🗺️', namen: NAMEN.map(([name]) => name) };
+  return { svg, offeneGebiete, gebietSymbol: name => GEBIETE.find(g => g.name === name)?.symbol || '🗺️', namen: NAMEN.map(([name]) => name) };
 })();
 
 // Handy: kompakte Schreibansicht, solange die Bildschirmtastatur offen ist (Klasse „schreibt“,
@@ -6116,8 +6140,8 @@ const UIController = (() => {
 
   // gleichesWort: aktuelles Wort behalten (z. B. beim Wechsel Papier/Digital)
   // ---------------------------------------------------------------------------
-  // Übungsdeck (F-59, F-60): Eltern legen Problemfelder und Fokus-Wörter fest, das Kind startet die Runde.
-  // Ablauf: 3 Lücken zum Aufwärmen (nur Problemfelder) → bis zu 10 ganze Wörter → Abschluss. Boxen ändern sich nie.
+  // Übungsdeck (F-59, F-60): Eltern legen Übungsfelder und Fokus-Wörter fest, das Kind startet die Runde.
+  // Ablauf: 3 Lücken zum Aufwärmen (nur Übungsfelder) → bis zu 10 ganze Wörter → Abschluss. Boxen ändern sich nie.
   // ---------------------------------------------------------------------------
   const MEINE = 'meine'; // Runde mit den einzeln markierten Wörtern (userdaten.intensiv)
   const meineWoerter = () => state.words.filter(w => w.userdaten?.intensiv === true);
@@ -6175,7 +6199,7 @@ const UIController = (() => {
     else nextWord(false);
   }
 
-  // Was gerade auf dem Übungsdeck liegt: Problemfelder und „Fokus-Wörter“
+  // Was gerade auf dem Übungsdeck liegt: Übungsfelder und „Fokus-Wörter“
   function deckKnoepfe() {
     const knoepfe = trainingsfelder().filter(f => feldHatWoerter(f.key)).map(f => ({ key: f.key, text: f.kurz, name: f.name }));
     if (meineWoerter().length) knoepfe.push({ key: MEINE, text: 'Fokus-Wörter', name: 'Fokus-Wörter' });
@@ -7207,12 +7231,13 @@ function revealWord() {
     document.getElementById('stats-profil-name').textContent = `(${profilName})`;
 
     const protokoll = StorageModule.getProfilDaten('protokoll') || {};
-    let totalBeantwortet = 0, totalRichtig = 0, totalFalsch = 0;
+    let totalBeantwortet = 0, totalRichtig = 0, totalFalsch = 0, lerntage = 0;
     Object.values(protokoll).forEach(dayData => {
       if (dayData && typeof dayData === 'object') {
         const beantwortet = Number(dayData.beantwortet) || 0;
         const falsch = Number(dayData.falsch) || 0;
         totalBeantwortet += beantwortet;
+        if (beantwortet > 0) lerntage++;
         totalFalsch += falsch;
         totalRichtig += beantwortet - falsch;
       }
@@ -7223,6 +7248,10 @@ function revealWord() {
     document.getElementById('stat-wrong').textContent = totalFalsch;
     const rate = totalBeantwortet > 0 ? Math.round((totalRichtig / totalBeantwortet) * 100) : 0;
     document.getElementById('stat-rate').textContent = rate + '%';
+    // Durchschnitt nur über Tage, an denen geübt wurde; wird jedes Mal aus dem Tagesprotokoll berechnet, nicht gespeichert
+    const schnitt = lerntage ? (totalBeantwortet / lerntage).toLocaleString('de-DE', { maximumFractionDigits: 1 }) : '';
+    document.getElementById('stat-schnitt').textContent = lerntage ? `${schnitt} ${schnitt === '1' ? 'Wort' : 'Wörter'}` : '–';
+    document.getElementById('stat-lerntage').textContent = lerntage ? `an ${lerntage} ${lerntage === 1 ? 'Lerntag' : 'Lerntagen'}` : 'Noch kein Lerntag';
     renderTagesansicht(protokoll, state.words);
 
     const wordStats = state.words
@@ -7798,8 +7827,8 @@ function revealWord() {
     document.getElementById('karte-text').textContent = neu
       ? `Land in Sicht! Du hast ${InselName.wen(neu)} entdeckt. Starte im Hafen eine Expedition und finde heraus, ob es den Schatz wirklich gibt!`
       : stand.length
-      ? `Du hast schon ${stand.length === 1 ? 'eine Insel' : `${stand.length} Inseln`} entdeckt. Tipp eine an, um zur Expedition aufzubrechen, oder tipp auf ein Gebiet und erfahre, was dort los ist.`
-      : 'Dein Schiff liegt im Hafen. Alle Inseln liegen noch im Nebel. Tipp auf ein Gebiet und erfahre, was dort los ist.';
+      ? `Du hast schon ${stand.length === 1 ? 'eine Insel' : `${stand.length} Inseln`} entdeckt. Tipp eine an, um zur Expedition aufzubrechen, oder tipp auf ein Gebiet mit ⓘ und erfahre, was dort los ist.`
+      : 'Dein Schiff liegt im Hafen. Alle Inseln liegen noch im Nebel. Tipp auf das Gebiet mit ⓘ und erfahre, was dort los ist.';
     const flaeche = document.getElementById('karte-flaeche');
     flaeche.innerHTML = SchatzkarteModule.svg(stand, besitztSchiff(), neu);
     const dialog = document.getElementById('karte-dialog');
@@ -8491,9 +8520,6 @@ function revealWord() {
     const plaene = aufbewahrteBauplaene();
     const vogel = gegenstandBildHtml(PAPAGEI);
     let text, bild = `${vogel}💬`;
-    // Aufbewahrte Baupläne (F-54) stehen immer unten im Fenster, bis sie gebaut sind
-    document.getElementById('papagei-plaene').innerHTML = bauplanListeHtml(plaene);
-    document.getElementById('papagei-plaene-titel').hidden = !plaene.length;
     if (phase === 'zugeflogen' && !b.begruesst) {
       text = `Krraah! Hallo, ${RangModule.RAENGE[rangIndex()].name}! Ich bin dir zugeflogen und will auf deinem Schiff bleiben. `
         + 'Aber zuerst musst du meinen Namen richtig schreiben: Papagei! Ich warte in Box 1.';
@@ -8509,10 +8535,7 @@ function revealWord() {
     } else if (phase === 'zugeflogen') {
       text = 'Krraah! Schreib erst meinen Namen richtig, dann bleibe ich für immer bei dir. Ich warte in Box 1!';
       bild = vogel;
-    } else if (plaene.length) {
-      text = 'Krraah! Ich bin nur zu Besuch, aber ich hebe deine Baupläne auf. Bau sie in der Werkstatt in der Schatztruhe!';
-      bild = '🦜📜';
-    } else return;
+    } else if (!plaene.length) return;
     // Als Gefährte kann man alle verfügbaren Tipps durchblättern: erst die Lage-Tipps, dann die Erklärungen.
     // Die Nachricht, mit der er sich meldet, steht vorn (Begrüßung) oder an ihrer Stelle in der Liste.
     papageiListe = [];
@@ -8525,8 +8548,18 @@ function revealWord() {
         papageiListe.unshift({ text, bild });
         papageiPos = 0;
       }
+    } else if (text) papageiListe = [{ text, bild }];
+    // Aufbewahrte Baupläne (F-54) haben eine eigene Seite ganz vorn, damit sie nicht unter fremden Tipps stehen
+    if (plaene.length) {
+      papageiListe.unshift({
+        text: phase === 'besucher' ? 'Krraah! Ich bin nur zu Besuch, aber ich hebe deine Baupläne auf. Bau sie in der Werkstatt in der Schatztruhe!'
+          : plaene.length > 1 ? 'Krraah! Diese Baupläne hebe ich für dich auf. Bau sie in der Werkstatt in der Schatztruhe!'
+          : 'Krraah! Diesen Bauplan hebe ich für dich auf. Bau ihn in der Werkstatt in der Schatztruhe!',
+        bild: `${phase === 'besucher' ? '🦜' : vogel}📜`, plaene
+      });
+      if (text) papageiPos++;
     }
-    papageiAnzeigen(papageiListe.length ? papageiListe[papageiPos] : { text, bild });
+    papageiAnzeigen(papageiListe[papageiPos]);
     zeigePapagei();
     AudioModule.playDailyGoalSuccess();
     document.getElementById('papagei-dialog').showModal();
@@ -8536,9 +8569,19 @@ function revealWord() {
   function papageiAnzeigen(eintrag) {
     document.getElementById('papagei-text').textContent = eintrag.text;
     document.getElementById('papagei-gross').innerHTML = eintrag.bild;
+    document.getElementById('papagei-plaene').innerHTML = bauplanListeHtml(eintrag.plaene || []);
+    const plaene = eintrag.plaene ? 0 : papageiListe[0]?.plaene?.length || 0;
+    const knopf = document.getElementById('papagei-plaene-knopf');
+    knopf.hidden = !plaene;
+    knopf.textContent = plaene > 1 ? `📜 Deine ${plaene} Baupläne ansehen` : '📜 Deinen Bauplan ansehen';
     const mehrere = papageiListe.length > 1;
     document.getElementById('papagei-blaettern').hidden = !mehrere;
     if (mehrere) document.getElementById('papagei-nr').textContent = `${papageiPos + 1} / ${papageiListe.length}`;
+  }
+  // Von einem Tipp direkt zur Seite mit den Bauplänen (immer die erste)
+  function papageiPlaeneZeigen() {
+    papageiPos = 0;
+    papageiAnzeigen(papageiListe[0]);
   }
   function papageiBlaettern(schritt) {
     if (papageiListe.length < 2) return;
@@ -8725,6 +8768,15 @@ function revealWord() {
   function gebietErklaeren(gebiet) {
     const insel = Object.keys(GEGENSTAND_DATEN.gebietJeInsel).find(i => GEGENSTAND_DATEN.gebietJeInsel[i] === gebiet);
     if (!insel) return;
+    const dialog = document.getElementById('gebiet-dialog');
+    const { offen, naechstes } = SchatzkarteModule.offeneGebiete(entdeckteInseln());
+    document.getElementById('gebiet-bedarf').hidden = !offen.has(gebiet);
+    if (!offen.has(gebiet)) {
+      document.getElementById('gebiet-titel').textContent = `🌫️ ${gebiet}`;
+      document.getElementById('gebiet-text').textContent = `Was hier wohl los ist? Das liegt noch im Nebel. Erobere zuerst eine Münze in diesem Gebiet: ${naechstes}.`;
+      dialog.showModal();
+      return;
+    }
     const liste = [];
     // Ränge, die es im Spiel noch nicht gibt (Entdecker), sperren nichts und fehlen darum auch hier
     const rang = GEGENSTAND_DATEN.rangJeInsel[insel];
@@ -8740,7 +8792,6 @@ function revealWord() {
     document.getElementById('gebiet-text').textContent = GEGENSTAND_DATEN.gebietWarum[gebiet] || '';
     document.getElementById('gebiet-liste').innerHTML = liste.map(f =>
       `<li class="${f.da ? 'da' : 'fehlt'}">${fehltBildHtml(f)}<span>${escapeHtml(f.text)}<small>${escapeHtml(f.stand)}</small></span></li>`).join('');
-    const dialog = document.getElementById('gebiet-dialog');
     dialog.showModal();
     dialog.scrollTop = 0;
   }
@@ -9003,6 +9054,13 @@ function revealWord() {
     document.getElementById('dublonen-wort').textContent = dublonen === 1 ? 'Dublone' : 'Dublonen';
   }
 
+  // Münzen in der Schatztruhe auf- und zuklappen, je Profil gemerkt; fehlt der Wert, sind sie offen
+  const schaetzeOffen = () => StorageModule.getProfilDaten('einstellungen')?.schaetzeOffen !== false;
+  function schaetzeKlappen(offen) {
+    // Das Ereignis kommt auch, wenn renderTaler() den gemerkten Stand setzt: dann nichts speichern
+    if (offen !== schaetzeOffen()) StorageModule.setEinstellung('schaetzeOffen', offen);
+  }
+
   // Schatztruhe: Rang, Geldbeutel, Schätze und Aufschlüsselung der Erfahrungspunkte je Box
   function renderTaler() {
     renderRang();
@@ -9025,6 +9083,8 @@ function revealWord() {
       return m ? `<li title="${m.wert} ⭐ wert"><span class="muenz-bild" aria-hidden="true">${MuenzModule.svg(v.insel, m.key, 110)}</span>`
         + `<span class="muenz-name">${m.name}</span><span class="muenz-insel">${escapeHtml(InselName.titel(v.insel))}</span></li>` : '';
     }).join('');
+    document.getElementById('schaetze-anzahl').textContent = hoechste.size ? `${hoechste.size} ${hoechste.size === 1 ? 'Münze' : 'Münzen'}` : '';
+    document.getElementById('schaetze-klappe').open = schaetzeOffen();
     document.getElementById('muenz-leer').hidden = verdient.length > 0;
     document.getElementById('schaetze-bereich').hidden = serverMode || !entdeckteInseln().length;
     document.getElementById('taler-tabelle').innerHTML = jeBox.map(({ box, anzahl, jeWort, taler }) =>
@@ -9667,9 +9727,11 @@ function revealWord() {
     auftraegeHolen,
     schatzkarteOeffnen,
     kartenMusikUmschalten,
+    schaetzeKlappen,
     piratOeffnen,
     papageiOeffnen,
     papageiBlaettern,
+    papageiPlaeneZeigen,
     flaschenpostOeffnen,
     flaschenpostLesen,
     flaschenpostZurWerkstatt,
