@@ -26,10 +26,10 @@ Die App ist ein kostenloses, nicht kommerzielles Lernprojekt für private und sc
 3. **Mehrere Kinder?** Menü **☰** → **👤 Profile** → **➕ Neues Profil**. Jedes Kind hat dann seinen eigenen Lernstand (siehe [Profile](#profile-mehrere-kinder)).
 4. **Lernmodus wählen:** Im Bereich **🧭 Entdecken** oben zwischen **✍️ Stift & Papier** und **⌨️ Digital** wählen (siehe unten).
 5. **Tagesziel festlegen** (optional): In **⚙️ Settings** unter *Tägliche Lerneinheit*, z. B. 5 oder 10 Karten pro Tag.
-6. **Als App installieren** (optional): Menü **☰** → **❓ Hilfe** → **📲 App installieren**. Wo der Browser es erlaubt, genügt ein Tipp auf **Jetzt installieren**, sonst zeigt die App die Schritte für Ihr Gerät:
+6. **Als App installieren** (optional): Menü **☰** → **❓ Hilfe** → **📲 App installieren**. Wo der Browser es erlaubt, fragt er sofort nach der Installation, sonst zeigt die App die Schritte mit Bildern der Tasten:
    - iPhone/iPad: in Safari **Teilen** → **Zum Home-Bildschirm**
    - Android: im Browser-Menü **App installieren** bzw. **Zum Startbildschirm hinzufügen**
-   - **Wichtig auf iPhone/iPad:** Die installierte App hat einen eigenen Speicher und fängt leer an. Vorher eine Sicherung speichern und in der neuen App wiederherstellen.
+   - **Wichtig auf iPhone/iPad:** Die installierte App hat einen eigenen Speicher und fängt leer an. Vorher mit **💾 Sicherung speichern** (gleich in der Anleitung) sichern und in der neuen App unter **Settings** wiederherstellen.
 7. **Bessere Vorlesestimme** (optional): Menü **☰** → **❓ Hilfe** → **🗣️ Sprache verbessern**. Dort hören Sie alle deutschen Stimmen des Geräts zur Probe, wählen eine aus und stellen das Tempo ein. Die Auswahl gilt für dieses Gerät und alle Profile. Unter *Bessere Stimme holen* führen Knöpfe direkt weiter: auf Android zur Google-Sprachausgabe, unter Windows zu Microsoft Edge, am Mac zu den Einstellungen. Auf iPhone und iPad zeigt Apple geladene Stimmen den Web-Apps meist leider nicht.
 
 > **Gut zu wissen:** Der Lernstand wird nur in dem Browser gespeichert, in dem die App benutzt wird. Lernt Ihr Kind auf mehreren Geräten, hat jedes Gerät einen eigenen Lernstand. Machen Sie regelmäßig eine Sicherung (siehe [Lernstand sichern](#lernstand-sichern--wichtig)).
