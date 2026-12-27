@@ -26,9 +26,11 @@ Die App ist ein kostenloses, nicht kommerzielles Lernprojekt für private und sc
 3. **Mehrere Kinder?** Menü **☰** → **👤 Profile** → **➕ Neues Profil**. Jedes Kind hat dann seinen eigenen Lernstand (siehe [Profile](#profile-mehrere-kinder)).
 4. **Lernmodus wählen:** Im Bereich **🧭 Entdecken** oben zwischen **✍️ Stift & Papier** und **⌨️ Digital** wählen (siehe unten).
 5. **Tagesziel festlegen** (optional): In **⚙️ Settings** unter *Tägliche Lerneinheit*, z. B. 5 oder 10 Karten pro Tag.
-6. **Auf dem Handy oder Tablet** kann die App wie eine normale App auf den Startbildschirm gelegt werden:
+6. **Als App installieren** (optional): Menü **☰** → **❓ Hilfe** → **📲 App installieren**. Wo der Browser es erlaubt, fragt er sofort nach der Installation, sonst zeigt die App die Schritte mit Bildern der Tasten:
    - iPhone/iPad: in Safari **Teilen** → **Zum Home-Bildschirm**
    - Android: im Browser-Menü **App installieren** bzw. **Zum Startbildschirm hinzufügen**
+   - **Wichtig auf iPhone/iPad:** Die installierte App hat einen eigenen Speicher und fängt leer an. Vorher mit **💾 Sicherung speichern** (gleich in der Anleitung) sichern und in der neuen App unter **Settings** wiederherstellen.
+7. **Bessere Vorlesestimme** (optional): Menü **☰** → **❓ Hilfe** → **🗣️ Sprache verbessern**. Dort hören Sie alle deutschen Stimmen des Geräts zur Probe, wählen eine aus und stellen das Tempo ein. Die Auswahl gilt für dieses Gerät und alle Profile. Unter *Bessere Stimme holen* führen Knöpfe direkt weiter: auf Android zur Google-Sprachausgabe, unter Windows zu Microsoft Edge, am Mac zu den Einstellungen. Auf iPhone und iPad zeigt Apple geladene Stimmen den Web-Apps meist leider nicht.
 
 > **Gut zu wissen:** Der Lernstand wird nur in dem Browser gespeichert, in dem die App benutzt wird. Lernt Ihr Kind auf mehreren Geräten, hat jedes Gerät einen eigenen Lernstand. Machen Sie regelmäßig eine Sicherung (siehe [Lernstand sichern](#lernstand-sichern--wichtig)).
 
@@ -44,7 +46,7 @@ Oben (auf dem Handy unten) stehen drei große Knöpfe. Mehr braucht Ihr Kind nic
 | **⚓ Hafen** | Alle Aufträge (Wörter) auf einen Blick: aktive Aufträge, laufende Entdeckungen und wartende Aufträge, siehe [Hafen](#-hafen). |
 | **Schatztruhe** (Bild) | Gemeisterte Wörter und der Stand der Erfahrungspunkte, siehe [Schatztruhe](#schatztruhe). |
 
-Alles für Eltern liegt im Menü **☰** (*Hafenmeister*): Wörterbuch, Reihenfolge der Aufträge, Settings, Profile und diese Anleitung.
+Alles für Eltern liegt im Menü **☰** (*Hafenmeister*): Wörterbuch, Reihenfolge der Aufträge, Settings, Profile und **❓ Hilfe** (diese Anleitung, Vorlesestimme, App installieren).
 
 ## So läuft eine Lerneinheit ab
 
@@ -95,7 +97,7 @@ Steht auf der Karte *„Alles gelernt (keine fällig)“*, hat Ihr Kind für heu
 
 Im Elternmenü legen Sie unter **🎯 Übungsdeck** fest, was Ihr Kind gerade extra übt (je Profil).
 
-**Einzelne Wörter:** Tippen Sie im Wörterbuch beim Wort auf 🎯, z. B. bei den Lernwörtern der Woche vor dem Diktat. Das Übungsdeck listet diese Wörter mit Box, letzter Antwort und Fehlerzahl auf, sortiert nach *Meiste Fehler zuerst* oder *Alphabetisch*. Mit **✕** nehmen Sie ein Wort wieder herunter. Die Fehlerzahl zählt alle falschen Antworten seit Beginn bzw. seit dem letzten Zurücksetzen der Lernstände.
+**Fokus-Wörter:** Tippen Sie im Wörterbuch beim Wort auf 🎯, z. B. bei den Lernwörtern der Woche vor dem Diktat. Das Übungsdeck listet diese Wörter mit Box, letzter Antwort und Fehlerzahl auf, sortiert nach *Meiste Fehler zuerst* oder *Alphabetisch*. Mit **✕** nehmen Sie ein Wort wieder herunter. Die Fehlerzahl zählt alle falschen Antworten seit Beginn bzw. seit dem letzten Zurücksetzen der Lernstände.
 
 **Problemfelder:** Fällt Ihrem Kind etwas Bestimmtes schwer, z. B. *i* oder *ie*, schalten Sie bis zu zwei Felder ein:
 
@@ -107,13 +109,14 @@ Im Elternmenü legen Sie unter **🎯 Übungsdeck** fest, was Ihr Kind gerade ex
 | Dehnungs-h | Zahl, Bohne, Schule |
 | Doppelvokal | Saal, Schnee, Boot |
 | v / f / w | Vogel, Fisch, Wasser |
+| d / t (am Wortende und am Wortanfang) | Hund, Zelt, Dach, Tasche |
 | b / d (verwechselte Buchstaben) | Gabel, Nadel |
 
-Unter **Entdecken** gibt es dann neben **Alle** den Knopf **🎯 Übungsdeck**. Tippt Ihr Kind darauf, wählt es ein Problemfeld oder **Meine Wörter**. Liegt nichts auf dem Übungsdeck, fehlt der Knopf. Eine Runde läuft so ab:
+Unter **Entdecken** gibt es dann neben **Alle** den Knopf **🎯 Übungsdeck**. Tippt Ihr Kind darauf, wählt es ein Problemfeld oder **Fokus-Wörter**. Liegt nichts auf dem Übungsdeck, fehlt der Knopf. Eine Runde läuft so ab:
 
 1. **Aufwärmen** (nur bei Problemfeldern): Bei drei Wörtern wählt Ihr Kind aus, was in die Lücke gehört. Dafür gibt es noch keine Dublonen.
 2. **Schreiben:** Bis zu zehn ganze Wörter, wie gewohnt auf Papier oder digital. Jedes Wort, das beim ersten Versuch und ohne Tipp richtig ist, bringt 1 Dublone, aber höchstens einmal am Tag.
-3. **Abschluss:** Ihr Kind sieht seine Dublonen und die Wörter, die es noch einmal üben sollte. In der nächsten Runde kommen sie wieder dran.
+3. **Abschluss:** Ihr Kind sieht seine Dublonen und die Wörter, die es noch einmal üben sollte. In der nächsten Runde kommen sie wieder dran. Nach **Fertig** ist erst einmal Pause: Das nächste Wort wird erst vorgelesen, wenn Ihr Kind auf **Weiter lernen** tippt.
 
 Das normale Lernen bleibt davon unberührt: Die Wörter behalten ihre Box und ihren Termin. Die Karten zählen nicht fürs Tagesziel, aber für die Streak. Hat ein Feld zu wenige passende Wörter, lässt es sich nicht einschalten. Laden Sie dann die aktuelle Wörterliste per Web-Import.
 
@@ -171,10 +174,12 @@ Im Hafen sieht Ihr Kind seine Expeditionen und alle seine Wörter als **Aufträg
 
 **🗺️ Schatzkarte öffnen:** Zeigt eine Karte mit dem Hafen und allen Inseln. Entdeckt ist eine Insel, sobald Ihr Kind die Seekarte dazu gekauft, dort eine Expedition begonnen oder eine Münze erobert hat; sie leuchtet dann in der Farbe der besten Münze. Alle anderen liegen ohne Namen im Nebel. Die ganze Karte ist in acht Gebiete aufgeteilt, vom Küstengebiet bis zum Niemandsland; jede Insel liegt in ihrem Gebiet, und jedes Gebiet hat seine eigene Zeichnung, zum Beispiel einen Wal oder einen Kraken. Die Gebietsnamen sind auch dort zu sehen, wo noch Nebel liegt. Die Karte ist nur zum Anschauen.
 
-**🏴‍☠️ Der Pirat:** Die nächste Insel wählt die App selbst: Es ist die erste noch verborgene Insel auf der Schatzkarte, die genug Wörter hat. Eine Seekarte kostet immer 30 Dublonen. Sobald genug Dublonen im Beutel sind, taucht im Hafen und in der Schatztruhe unten eine Schriftrolle auf. Beim Antippen macht der Pirat sein Angebot und erzählt von einem angeblichen Schatz.
+**🏴‍☠️ Der Pirat:** Die nächste Insel wählt die App selbst: Es ist die erste noch verborgene Insel auf der Schatzkarte, die genug Wörter hat. Eine Seekarte kostet immer 30 Dublonen. Sobald genug Dublonen im Beutel sind, taucht im Hafen und in der Schatztruhe unten eine Schriftrolle auf. Beim Antippen beginnt ein **Gespräch**: Der Pirat sagt einen kurzen Satz, Ihr Kind wählt eine von mindestens zwei Antworten. Es kann nachfragen, feilschen oder ablehnen.
 
-- **Abgemacht!** – die Dublonen werden abgezogen, und auf der Schatzkarte verzieht sich der Nebel. Erst jetzt sieht Ihr Kind, welche Insel es ist. Danach ist die nächste Insel dran, ohne dass Sie etwas wählen müssen.
-- **Lieber nicht** – es kostet nichts, der Pirat kommt am nächsten Tag wieder.
+- **30 Dublonen bezahlen** – die Dublonen werden abgezogen, und auf der Schatzkarte verzieht sich der Nebel. Erst jetzt sieht Ihr Kind, welche Insel es ist. Danach ist die nächste Insel dran, ohne dass Sie etwas wählen müssen.
+- **Ablehnen** – es kostet nichts, der Pirat kommt am nächsten Tag wieder.
+
+Der Pirat meldet sich auch, wenn Ihr Kind ein neues Schiff hat oder etwas gefunden hat. **Blindes Weitertippen hilft nicht:** Die Antworten sehen alle gleich aus, stehen jedes Mal in anderer Reihenfolge, und manche führen im Kreis. Wer liest, ist nach drei bis vier Antworten fertig. Ein Fund kann dabei nie verloren gehen, auch wenn Ihr Kind auf einen faulen Handel eingeht.
 
 Ist keine verborgene Insel mit genug Wörtern mehr übrig, kommt der Pirat nicht. Inseln mit weniger als 3 Wörtern werden übersprungen, weil dort noch keine Expedition möglich ist.
 
@@ -191,8 +196,8 @@ Jede Insel gehört zu einem Thema (z. B. die Eisklippen zum Winter, die Lagerfeu
 | Bronze | 3 | 25 Erfahrungspunkte |
 | Silber | 5 | 50 Erfahrungspunkte |
 | Gold | 5 (eher schwere) | 100 Erfahrungspunkte |
-| Diamant | 15 (davon mind. 5 sehr schwere) | 250 Erfahrungspunkte |
-| Atomic | 30 (davon mind. 10 sehr schwere) | 500 Erfahrungspunkte |
+| Kristall | 15 (davon mind. 5 sehr schwere) | 250 Erfahrungspunkte |
+| Rubin | 30 (davon mind. 10 sehr schwere) | 500 Erfahrungspunkte |
 
 - Jede Insel ist ein gleich großes **Rechteck in der Farbe der nächsten Münze**. Es ist grau; mit jedem richtig geschriebenen Wort wird mehr glänzende Münzfarbe frei, dazu steht z. B. „2 von 5 Wörtern · 40 %“. Ist heute kein Wort der Expedition mehr dran, steht dort, wann es weitergeht (z. B. „weiter morgen“). Hat eine Insel zu wenige passende Wörter, ist das Rechteck gestrichelt und zeigt, was fehlt.
 - **Antippen** startet die Expedition nach einer kurzen Rückfrage und wechselt zu **Entdecken im Expeditions-Look** (Münzfarbe, Münzsymbol, Knopf *Beenden*). Mehrere Inseln dürfen gleichzeitig laufen.
@@ -219,7 +224,7 @@ Für jüngere Kinder ist die ganze Wortliste zu viel. Unter **☰** → **👤 P
 - **Maßgeblich ist der Grundwortschatz** (Baden-Württemberg), nicht wie schwer ein Wort ist. Wichtige Wörter wie „Montag“ oder „Baby“ gehören also schon zu Klasse 1 und 2, auch wenn sie schwieriger zu schreiben sind.
 - **Nichts geht verloren:** Wörter, die Ihr Kind schon übt, bleiben in ihrer Box. Sie können die Stufe jederzeit wechseln.
 - **Immer dabei** sind Wörter, die Sie selbst eingetragen haben, und die Gegenstände aus dem Piratenspiel.
-- **Expeditionen und „Gezielt üben“** nehmen zuerst passende Wörter und füllen nur auf, wenn es zu wenige sind. Für die Münzen **Diamant und Atomic** sind schwere Wörter nötig; dort gilt die Klassenstufe nicht.
+- **Expeditionen und „Gezielt üben“** nehmen zuerst passende Wörter und füllen nur auf, wenn es zu wenige sind. Für die Münzen **Kristall und Rubin** sind schwere Wörter nötig; dort gilt die Klassenstufe nicht.
 - Unter **📋 Reihenfolge der Aufträge** sind Wörter, die gerade nicht nachrücken, mit ⏸️ markiert.
 - Ist Ihre Wortliste schon älter, holen Sie einmal den **Web-Import**, damit alle Wörter ihre Klasse bekommen.
 
@@ -367,7 +372,7 @@ Der Grundgedanke: Wörter, die Ihr Kind sicher kann, kommen in immer größeren 
 
 Beim normalen Lernen wählt die App rein zufällig aus allen Wörtern aus Box 1 bis 5, die heute dran sind. Jedes fällige Wort hat dieselbe Chance; wann ein Wort wieder dran ist, regeln allein die Abstände der Boxen.
 
-Unter **Meine Wörter** kommen bis zu zehn Wörter pro Runde dran. Zuerst die aus der letzten Runde mit Fehlern, zuletzt die, die heute schon eine Dublone gebracht haben.
+Unter **Fokus-Wörter** kommen bis zu zehn Wörter pro Runde dran. Zuerst die aus der letzten Runde mit Fehlern, zuletzt die, die heute schon eine Dublone gebracht haben.
 
 ### Die Rechtschreib-Hinweise
 
@@ -401,7 +406,7 @@ Für die Hinweise „Verlängern“ und „Ableiten“ schlägt die App das Wort
 | **Truhe** (Bild) | Schatztruhe (sicher gekonnte Wörter, Stand der Erfahrungspunkte) |
 | **👤** | Profile verwalten (im Menü ☰) |
 | **⚙️** | Settings |
-| **📘** | Diese Anleitung öffnen (im Menü ☰) |
+| **❓** | Hilfe im Menü ☰: diese Anleitung (📘), Vorlesestimme (🗣️), App installieren (📲) |
 | **✍️ / ⌨️** | Modus Stift & Papier / Digital |
 | **🔥** | Streak (Tage am Stück) |
 | **🎯** | Übungsdeck (Fokus-Lernen) |
