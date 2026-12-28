@@ -2625,7 +2625,8 @@ const LeitnerModule = (() => {
 
   // Wählt das nächste fällige/gefilterte Wort aus und gibt dessen Index zurück (-1 wenn keins verfügbar)
   // vorrang(word): Wörter, die vor allen anderen fälligen drankommen (❓-Gegenstände, 23.12.2026)
-  function pickNextIndex(wordList, boxFilter, vorrang = null) {
+  // pausiert(word): Wörter, die nur drankommen, wenn sonst nichts fällig ist (direkt nach einem Gegenstands-Wort)
+  function pickNextIndex(wordList, boxFilter, vorrang = null, pausiert = null) {
     if (!wordList || wordList.length === 0) return -1;
 
     const eligible = wordList
@@ -2640,8 +2641,11 @@ const LeitnerModule = (() => {
     // Reiner Zufall unter den fälligen Wörtern: Wann ein Wort dran ist, regeln schon die
     // Leitner-Abstände; eine zusätzliche Gewichtung nach Box gibt es nicht (Entscheidung 05.12.2026).
     // Ausnahme (23.12.2026): fällige ❓-Gegenstands-Wörter zuerst, damit Gegenstände mit Sternen und Rang Schritt halten.
-    const zuerst = vorrang ? eligible.filter(({ w }) => vorrang(w)) : [];
-    const auswahl = zuerst.length ? zuerst : eligible;
+    // Nach einem Gegenstands-Wort kommt erst ein anderes Wort, solange noch eins fällig ist (28.12.2026).
+    const andere = pausiert ? eligible.filter(({ w }) => !pausiert(w)) : [];
+    const moeglich = andere.length ? andere : eligible;
+    const zuerst = vorrang ? moeglich.filter(({ w }) => vorrang(w)) : [];
+    const auswahl = zuerst.length ? zuerst : moeglich;
     return auswahl[Math.floor(Math.random() * auswahl.length)].idx;
   }
 
@@ -5967,6 +5971,12 @@ const UIController = (() => {
     speakWord(current.stammdaten.wort, satzVorlesenAn() ? current.stammdaten.beispielsatz : '');
   }
 
+  // Das zuletzt beantwortete Wort (aus dem Prüfdatum, gilt also auch nach dem Neuladen)
+  function zuletztBeantwortet() {
+    const zeit = w => w?.userdaten?.letztePruefung ? new Date(w.userdaten.letztePruefung).getTime() || 0 : 0;
+    return state.words.reduce((letztes, w) => zeit(w) > zeit(letztes) ? w : letztes, null);
+  }
+
   function pickNextWordIndex() {
     if (imTraining()) return trainingWortIndex();
     if (state.selectedBoxFilter === 'expedition') {
@@ -5984,7 +5994,9 @@ const UIController = (() => {
       const kandidaten = saison ? saisonKandidaten(saison) : [];
       return kandidaten.length ? state.words.indexOf(kandidaten[Math.floor(Math.random() * kandidaten.length)]) : -1;
     }
-    return LeitnerModule.pickNextIndex(state.words, state.selectedBoxFilter, state.selectedBoxFilter === 'all' ? fragezeichenWort() : null);
+    if (state.selectedBoxFilter !== 'all') return LeitnerModule.pickNextIndex(state.words, state.selectedBoxFilter);
+    const istGegenstandsWort = w => GegenstandModule.istGegenstand(w?.stammdaten?.wort);
+    return LeitnerModule.pickNextIndex(state.words, 'all', fragezeichenWort(), istGegenstandsWort(zuletztBeantwortet()) ? istGegenstandsWort : null);
   }
 
   function escapeRegExp(value) {

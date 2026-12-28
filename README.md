@@ -371,7 +371,7 @@ Der Grundgedanke: Wörter, die Ihr Kind sicher kann, kommen in immer größeren 
 
 ### Welches Wort kommt als nächstes?
 
-Beim normalen Lernen wählt die App rein zufällig aus allen Wörtern aus Box 1 bis 5, die heute dran sind. Jedes fällige Wort hat dieselbe Chance; wann ein Wort wieder dran ist, regeln allein die Abstände der Boxen.
+Beim normalen Lernen wählt die App zufällig aus allen Wörtern aus Box 1 bis 5, die heute dran sind. Wann ein Wort wieder dran ist, regeln allein die Abstände der Boxen. Eine Ausnahme sind die Wörter von Gegenständen: Neue mit ❓ kommen bevorzugt dran, nach jedem Gegenstands-Wort folgt aber erst ein anderes Wort, solange noch eins dran ist.
 
 Unter **Fokus-Wörter** kommen bis zu zehn Wörter pro Runde dran. Zuerst die aus der letzten Runde mit Fehlern, zuletzt die, die heute schon eine Dublone gebracht haben.
 
