@@ -24178,6 +24178,343 @@
     }
   },
   {
+    "id": 1795762240267,
+    "stammdaten": {
+      "wort": "Siegelring",
+      "beispielsatz": "Mit dem Siegelring drückt der Mäusekönig sein Zeichen in das weiche Wachs.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Siegelringe",
+      "emoji": "💍",
+      "strategie": [
+        "Zerlegen: Siegel + Ring"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240268,
+    "stammdaten": {
+      "wort": "Höhlenbild",
+      "beispielsatz": "Auf dem Höhlenbild jagen viele kleine Mäuse einen riesigen Käse.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Höhlenbilder",
+      "emoji": "🖼️",
+      "strategie": [
+        "Zerlegen: Höhle + Bild",
+        "Verlängern: die Höhlenbilder"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240269,
+    "stammdaten": {
+      "wort": "Holzfigur",
+      "beispielsatz": "Opa schnitzt für Momo eine kleine Holzfigur mit runden Ohren.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Holzfiguren",
+      "emoji": "🐭",
+      "strategie": [
+        "Zerlegen: Holz + Figur"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240270,
+    "stammdaten": {
+      "wort": "Goldkäse",
+      "beispielsatz": "Der Goldkäse glänzt herrlich, aber hineinbeißen kann Momo leider nicht.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🧀",
+      "strategie": [
+        "Zerlegen: Gold + Käse"
+      ],
+      "tags": [
+        "Essen&Trinken"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240271,
+    "stammdaten": {
+      "wort": "Muschelhorn",
+      "beispielsatz": "Momo bläst in das Muschelhorn, und am Strand hören es alle.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Muschelhörner",
+      "emoji": "🐚",
+      "strategie": [
+        "Zerlegen: Muschel + Horn"
+      ],
+      "tags": [
+        "Meer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240272,
+    "stammdaten": {
+      "wort": "Tonkrug",
+      "beispielsatz": "Im alten Tonkrug bleibt das Wasser auch im Sommer schön kühl.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Tonkrüge",
+      "emoji": "🏺",
+      "strategie": [
+        "Zerlegen: Ton + Krug",
+        "Verlängern: die Tonkrüge"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240273,
+    "stammdaten": {
+      "wort": "Knochenflöte",
+      "beispielsatz": "Schon vor langer Zeit spielten Menschen Musik auf einer Knochenflöte.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Knochenflöten",
+      "emoji": "🦴",
+      "strategie": [
+        "Zerlegen: Knochen + Flöte"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240274,
+    "stammdaten": {
+      "wort": "Himmelsscheibe",
+      "beispielsatz": "Auf der Himmelsscheibe leuchten ein goldener Mond und viele Sterne.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Himmelsscheiben",
+      "emoji": "🌙",
+      "strategie": [
+        "Zerlegen: Himmel + Scheibe",
+        "Merkwort: Himmelsscheibe hat in der Mitte zwei s"
+      ],
+      "tags": [
+        "Weltall"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240275,
+    "stammdaten": {
+      "wort": "Faustkeil",
+      "beispielsatz": "In der Steinzeit war der Faustkeil ein wichtiges Werkzeug aus Stein.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Faustkeile",
+      "emoji": "🪨",
+      "strategie": [
+        "Zerlegen: Faust + Keil"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240276,
+    "stammdaten": {
+      "wort": "Sonnenscheibe",
+      "beispielsatz": "Die goldene Sonnenscheibe zeigt den Mäusen, wann der Sommer beginnt.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Sonnenscheiben",
+      "emoji": "☀️",
+      "strategie": [
+        "Zerlegen: Sonne + Scheibe"
+      ],
+      "tags": [
+        "Sommer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240277,
+    "stammdaten": {
+      "wort": "Steintafel",
+      "beispielsatz": "Auf der Steintafel stehen geheimnisvolle Zeichen aus einer alten Zeit.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Steintafeln",
+      "emoji": "📜",
+      "strategie": [
+        "Zerlegen: Stein + Tafel"
+      ],
+      "tags": [
+        "Schrift"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240278,
+    "stammdaten": {
+      "wort": "Sphinx",
+      "beispielsatz": "Die Sphinx hat den Körper eines Löwen und liegt im Wüstensand.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Sphinxe",
+      "emoji": "🦁",
+      "strategie": [
+        "Merkwort: Sphinx schreibt man mit ph und x"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Länder",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240279,
+    "stammdaten": {
+      "wort": "Schachfigur",
+      "beispielsatz": "Momo zieht seine Schachfigur ein Feld nach vorne und lächelt.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Schachfiguren",
+      "emoji": "♟️",
+      "strategie": [
+        "Zerlegen: Schach + Figur"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240280,
+    "stammdaten": {
+      "wort": "Wasseruhr",
+      "beispielsatz": "In der Wasseruhr tropft das Wasser langsam und zeigt die Zeit.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Wasseruhren",
+      "emoji": "💧",
+      "strategie": [
+        "Zerlegen: Wasser + Uhr"
+      ],
+      "tags": [
+        "Technik",
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240281,
+    "stammdaten": {
+      "wort": "Zahnrad",
+      "beispielsatz": "Ein kleines Zahnrad dreht sich und treibt die ganze Maschine an.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Zahnräder",
+      "emoji": "⚙️",
+      "strategie": [
+        "Zerlegen: Zahn + Rad",
+        "Verlängern: die Zahnräder"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240282,
+    "stammdaten": {
+      "wort": "Sternkarte",
+      "beispielsatz": "Mit der Sternkarte findet Momo nachts den Großen Wagen am Himmel.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Sternkarten",
+      "emoji": "🌌",
+      "strategie": [
+        "Zerlegen: Stern + Karte"
+      ],
+      "tags": [
+        "Weltall"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240283,
+    "stammdaten": {
+      "wort": "Kristallauge",
+      "beispielsatz": "Das Kristallauge funkelt blau, sobald ein Sonnenstrahl darauf fällt.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Kristallaugen",
+      "emoji": "👁️",
+      "strategie": [
+        "Zerlegen: Kristall + Auge"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
     "id": 1795762240284,
     "stammdaten": {
       "wort": "Großeltern",
