@@ -8092,7 +8092,8 @@
         "Merkwort: Party kommt aus dem Englischen und endet mit y"
       ],
       "tags": [
-        "Fremdwörter"
+        "Fremdwörter",
+        "Gemeinschaft"
       ],
       "grundwortschatz": "3/4",
       "schwierigkeit": 4,
@@ -20110,7 +20111,8 @@
         "Merkwort: Baby endet mit y"
       ],
       "tags": [
-        "Fremdwörter"
+        "Fremdwörter",
+        "Gemeinschaft"
       ],
       "grundwortschatz": "1/2",
       "schwierigkeit": 4,
@@ -23925,6 +23927,7 @@
         "Merkwort: groß schreibt man mit ß"
       ],
       "tags": [
+        "Gemeinschaft",
         "Zeit"
       ],
       "grundwortschatz": null,
@@ -24111,6 +24114,858 @@
       ],
       "grundwortschatz": null,
       "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240264,
+    "stammdaten": {
+      "wort": "Angel",
+      "beispielsatz": "Momo sitzt mit seiner Angel am Steg und wartet auf einen Fisch.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Angeln",
+      "emoji": "🎣",
+      "strategie": [
+        "Schwingen: An-gel"
+      ],
+      "tags": [
+        "Meer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240265,
+    "stammdaten": {
+      "wort": "Angelhaken",
+      "beispielsatz": "Papa knotet den kleinen Angelhaken vorsichtig an die dünne Schnur.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Angelhaken",
+      "emoji": "🪝",
+      "strategie": [
+        "Zerlegen: Angel + Haken"
+      ],
+      "tags": [
+        "Meer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240266,
+    "stammdaten": {
+      "wort": "Goldlaterne",
+      "beispielsatz": "Nachts leuchtet die Goldlaterne so hell, dass Momo an Deck lesen kann.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Goldlaternen",
+      "emoji": "🏮",
+      "strategie": [
+        "Zerlegen: Gold + Laterne"
+      ],
+      "tags": [
+        "Meer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240267,
+    "stammdaten": {
+      "wort": "Siegelring",
+      "beispielsatz": "Mit dem Siegelring drückt der Mäusekönig sein Zeichen in das weiche Wachs.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Siegelringe",
+      "emoji": "💍",
+      "strategie": [
+        "Zerlegen: Siegel + Ring"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240268,
+    "stammdaten": {
+      "wort": "Höhlenbild",
+      "beispielsatz": "Auf dem Höhlenbild jagen viele kleine Mäuse einen riesigen Käse.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Höhlenbilder",
+      "emoji": "🖼️",
+      "strategie": [
+        "Zerlegen: Höhle + Bild",
+        "Verlängern: die Höhlenbilder"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240269,
+    "stammdaten": {
+      "wort": "Holzfigur",
+      "beispielsatz": "Opa schnitzt für Momo eine kleine Holzfigur mit runden Ohren.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Holzfiguren",
+      "emoji": "🐭",
+      "strategie": [
+        "Zerlegen: Holz + Figur"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240270,
+    "stammdaten": {
+      "wort": "Goldkäse",
+      "beispielsatz": "Der Goldkäse glänzt herrlich, aber hineinbeißen kann Momo leider nicht.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🧀",
+      "strategie": [
+        "Zerlegen: Gold + Käse"
+      ],
+      "tags": [
+        "Essen&Trinken"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240271,
+    "stammdaten": {
+      "wort": "Muschelhorn",
+      "beispielsatz": "Momo bläst in das Muschelhorn, und am Strand hören es alle.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Muschelhörner",
+      "emoji": "🐚",
+      "strategie": [
+        "Zerlegen: Muschel + Horn"
+      ],
+      "tags": [
+        "Meer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240272,
+    "stammdaten": {
+      "wort": "Tonkrug",
+      "beispielsatz": "Im alten Tonkrug bleibt das Wasser auch im Sommer schön kühl.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Tonkrüge",
+      "emoji": "🏺",
+      "strategie": [
+        "Zerlegen: Ton + Krug",
+        "Verlängern: die Tonkrüge"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240273,
+    "stammdaten": {
+      "wort": "Knochenflöte",
+      "beispielsatz": "Schon vor langer Zeit spielten Menschen Musik auf einer Knochenflöte.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Knochenflöten",
+      "emoji": "🦴",
+      "strategie": [
+        "Zerlegen: Knochen + Flöte"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240274,
+    "stammdaten": {
+      "wort": "Himmelsscheibe",
+      "beispielsatz": "Auf der Himmelsscheibe leuchten ein goldener Mond und viele Sterne.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Himmelsscheiben",
+      "emoji": "🌙",
+      "strategie": [
+        "Zerlegen: Himmel + Scheibe",
+        "Merkwort: Himmelsscheibe hat in der Mitte zwei s"
+      ],
+      "tags": [
+        "Weltall"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240275,
+    "stammdaten": {
+      "wort": "Faustkeil",
+      "beispielsatz": "In der Steinzeit war der Faustkeil ein wichtiges Werkzeug aus Stein.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Faustkeile",
+      "emoji": "🪨",
+      "strategie": [
+        "Zerlegen: Faust + Keil"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240276,
+    "stammdaten": {
+      "wort": "Sonnenscheibe",
+      "beispielsatz": "Die goldene Sonnenscheibe zeigt den Mäusen, wann der Sommer beginnt.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Sonnenscheiben",
+      "emoji": "☀️",
+      "strategie": [
+        "Zerlegen: Sonne + Scheibe"
+      ],
+      "tags": [
+        "Sommer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240277,
+    "stammdaten": {
+      "wort": "Steintafel",
+      "beispielsatz": "Auf der Steintafel stehen geheimnisvolle Zeichen aus einer alten Zeit.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Steintafeln",
+      "emoji": "📜",
+      "strategie": [
+        "Zerlegen: Stein + Tafel"
+      ],
+      "tags": [
+        "Schrift"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240278,
+    "stammdaten": {
+      "wort": "Sphinx",
+      "beispielsatz": "Die Sphinx hat den Körper eines Löwen und liegt im Wüstensand.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Sphinxe",
+      "emoji": "🦁",
+      "strategie": [
+        "Merkwort: Sphinx schreibt man mit ph und x"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Länder",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240279,
+    "stammdaten": {
+      "wort": "Schachfigur",
+      "beispielsatz": "Momo zieht seine Schachfigur ein Feld nach vorne und lächelt.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Schachfiguren",
+      "emoji": "♟️",
+      "strategie": [
+        "Zerlegen: Schach + Figur"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240280,
+    "stammdaten": {
+      "wort": "Wasseruhr",
+      "beispielsatz": "In der Wasseruhr tropft das Wasser langsam und zeigt die Zeit.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Wasseruhren",
+      "emoji": "💧",
+      "strategie": [
+        "Zerlegen: Wasser + Uhr"
+      ],
+      "tags": [
+        "Technik",
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240281,
+    "stammdaten": {
+      "wort": "Zahnrad",
+      "beispielsatz": "Ein kleines Zahnrad dreht sich und treibt die ganze Maschine an.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Zahnräder",
+      "emoji": "⚙️",
+      "strategie": [
+        "Zerlegen: Zahn + Rad",
+        "Verlängern: die Zahnräder"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240282,
+    "stammdaten": {
+      "wort": "Sternkarte",
+      "beispielsatz": "Mit der Sternkarte findet Momo nachts den Großen Wagen am Himmel.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Sternkarten",
+      "emoji": "🌌",
+      "strategie": [
+        "Zerlegen: Stern + Karte"
+      ],
+      "tags": [
+        "Weltall"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240283,
+    "stammdaten": {
+      "wort": "Kristallauge",
+      "beispielsatz": "Das Kristallauge funkelt blau, sobald ein Sonnenstrahl darauf fällt.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Kristallaugen",
+      "emoji": "👁️",
+      "strategie": [
+        "Zerlegen: Kristall + Auge"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240284,
+    "stammdaten": {
+      "wort": "Großeltern",
+      "beispielsatz": "Am Sonntag besucht Momo seine Großeltern und backt mit ihnen Kuchen.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Großeltern",
+      "emoji": "👵",
+      "strategie": [
+        "Zerlegen: groß + Eltern",
+        "Merkwort: groß schreibt man mit ß"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240285,
+    "stammdaten": {
+      "wort": "Klassensprecher",
+      "beispielsatz": "Die Kinder wählen heute einen neuen Klassensprecher für die ganze Klasse.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Klassensprecher",
+      "emoji": "🙋",
+      "strategie": [
+        "Zerlegen: Klassen + Sprecher"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240286,
+    "stammdaten": {
+      "wort": "Klassenfahrt",
+      "beispielsatz": "Auf der Klassenfahrt schlafen alle Kinder zusammen in einer Jugendherberge.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Klassenfahrten",
+      "emoji": "🚌",
+      "strategie": [
+        "Zerlegen: Klassen + Fahrt",
+        "Ableiten: fahren"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240287,
+    "stammdaten": {
+      "wort": "Wohnzimmer",
+      "beispielsatz": "Am Abend spielt die ganze Familie im Wohnzimmer ein lustiges Spiel.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Wohnzimmer",
+      "emoji": "🛋️",
+      "strategie": [
+        "Zerlegen: wohnen + Zimmer"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240288,
+    "stammdaten": {
+      "wort": "Meerschweinchen",
+      "beispielsatz": "Das kleine Meerschweinchen knabbert fröhlich an einer frischen Karotte.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Meerschweinchen",
+      "emoji": "🐹",
+      "strategie": [
+        "Zerlegen: Meer + Schweinchen",
+        "Merkwort: Meer schreibt man mit ee"
+      ],
+      "tags": [
+        "Tiere"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240289,
+    "stammdaten": {
+      "wort": "Flusspferd",
+      "beispielsatz": "Das große Flusspferd badet den ganzen Tag im kühlen Wasser.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Flusspferde",
+      "emoji": "🦛",
+      "strategie": [
+        "Zerlegen: Fluss + Pferd",
+        "Verlängern: die Flusspferde"
+      ],
+      "tags": [
+        "Tiere"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240290,
+    "stammdaten": {
+      "wort": "Schäferhund",
+      "beispielsatz": "Der Schäferhund passt auf der Wiese gut auf die Herde auf.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Schäferhunde",
+      "emoji": "🐕",
+      "strategie": [
+        "Zerlegen: Schäfer + Hund",
+        "Ableiten: das Schaf"
+      ],
+      "tags": [
+        "Tiere"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240291,
+    "stammdaten": {
+      "wort": "Rotkehlchen",
+      "beispielsatz": "Im Garten sitzt ein Rotkehlchen auf dem Ast und singt.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Rotkehlchen",
+      "emoji": "🐦",
+      "strategie": [
+        "Zerlegen: rot + Kehlchen",
+        "Merkwort: Kehle schreibt man mit h"
+      ],
+      "tags": [
+        "Tiere",
+        "Natur"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240292,
+    "stammdaten": {
+      "wort": "Hühnerstall",
+      "beispielsatz": "Jeden Morgen holt Momo frische Eier aus dem Hühnerstall.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Hühnerställe",
+      "emoji": "🐔",
+      "strategie": [
+        "Zerlegen: Hühner + Stall",
+        "Verlängern: die Hühnerställe"
+      ],
+      "tags": [
+        "Tiere"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240293,
+    "stammdaten": {
+      "wort": "Vogelkäfig",
+      "beispielsatz": "Der bunte Papagei schaukelt vergnügt in seinem großen Vogelkäfig.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Vogelkäfige",
+      "emoji": "🦜",
+      "strategie": [
+        "Zerlegen: Vogel + Käfig",
+        "Verlängern: die Vogelkäfige"
+      ],
+      "tags": [
+        "Tiere"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240294,
+    "stammdaten": {
+      "wort": "Ziegenbock",
+      "beispielsatz": "Der freche Ziegenbock springt über den Zaun und frisst Blumen.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Ziegenböcke",
+      "emoji": "🐐",
+      "strategie": [
+        "Zerlegen: Ziegen + Bock",
+        "Verlängern: die Ziegenböcke"
+      ],
+      "tags": [
+        "Tiere"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240295,
+    "stammdaten": {
+      "wort": "Zahnarzt",
+      "beispielsatz": "Der nette Zahnarzt schaut sich Momos Zähne ganz genau an.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Zahnärzte",
+      "emoji": "🦷",
+      "strategie": [
+        "Zerlegen: Zahn + Arzt"
+      ],
+      "tags": [
+        "Körper"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240296,
+    "stammdaten": {
+      "wort": "Ohrläppchen",
+      "beispielsatz": "Am linken Ohrläppchen trägt meine Schwester einen kleinen Ohrring.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Ohrläppchen",
+      "emoji": "👂",
+      "strategie": [
+        "Zerlegen: Ohr + Läppchen",
+        "Ableiten: der Lappen"
+      ],
+      "tags": [
+        "Körper"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240297,
+    "stammdaten": {
+      "wort": "Fußgelenk",
+      "beispielsatz": "Beim Turnen kreisen wir zuerst langsam mit dem Fußgelenk.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Fußgelenke",
+      "emoji": "🦶",
+      "strategie": [
+        "Zerlegen: Fuß + Gelenk"
+      ],
+      "tags": [
+        "Körper"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240298,
+    "stammdaten": {
+      "wort": "Verletzung",
+      "beispielsatz": "Zum Glück ist die Verletzung am Knie nur ein kleiner Kratzer.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Verletzungen",
+      "emoji": "🩹",
+      "strategie": [
+        "Merkwort: Verletzung beginnt mit der Vorsilbe Ver-",
+        "Ableiten: verletzen"
+      ],
+      "tags": [
+        "Körper"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240299,
+    "stammdaten": {
+      "wort": "Wackelzahn",
+      "beispielsatz": "Momo zeigt allen Freunden stolz seinen ersten Wackelzahn.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Wackelzähne",
+      "emoji": "😁",
+      "strategie": [
+        "Zerlegen: wackeln + Zahn",
+        "Verlängern: die Wackelzähne"
+      ],
+      "tags": [
+        "Körper"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240300,
+    "stammdaten": {
+      "wort": "Fußnagel",
+      "beispielsatz": "Meine große Schwester lackiert sich jeden Fußnagel in einer anderen Farbe.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Fußnägel",
+      "emoji": "💅",
+      "strategie": [
+        "Zerlegen: Fuß + Nagel"
+      ],
+      "tags": [
+        "Körper"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240301,
+    "stammdaten": {
+      "wort": "Zahnfleisch",
+      "beispielsatz": "Mit einer weichen Bürste putzt man Zähne und Zahnfleisch besonders sanft.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🪥",
+      "strategie": [
+        "Zerlegen: Zahn + Fleisch"
+      ],
+      "tags": [
+        "Körper"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240302,
+    "stammdaten": {
+      "wort": "Esslöffel",
+      "beispielsatz": "Für den Teig brauchen wir noch einen Esslöffel Zucker.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Esslöffel",
+      "emoji": "🥄",
+      "strategie": [
+        "Zerlegen: essen + Löffel"
+      ],
+      "tags": [
+        "Essen&Trinken"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240303,
+    "stammdaten": {
+      "wort": "Erdnuss",
+      "beispielsatz": "Das Eichhörnchen findet eine Erdnuss und knackt sie sofort.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Erdnüsse",
+      "emoji": "🥜",
+      "strategie": [
+        "Zerlegen: Erde + Nuss",
+        "Verlängern: die Erdnüsse"
+      ],
+      "tags": [
+        "Essen&Trinken"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240304,
+    "stammdaten": {
+      "wort": "Weißbrot",
+      "beispielsatz": "Zum Frühstück isst Momo ein frisches Weißbrot mit Honig.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Weißbrote",
+      "emoji": "🍞",
+      "strategie": [
+        "Zerlegen: weiß + Brot",
+        "Verlängern: die Weißbrote"
+      ],
+      "tags": [
+        "Essen&Trinken"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240305,
+    "stammdaten": {
+      "wort": "Rührei",
+      "beispielsatz": "Papa brät am Sonntag für alle ein leckeres Rührei mit Schnittlauch.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Rühreier",
+      "emoji": "🍳",
+      "strategie": [
+        "Zerlegen: rühren + Ei"
+      ],
+      "tags": [
+        "Essen&Trinken"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
   }
