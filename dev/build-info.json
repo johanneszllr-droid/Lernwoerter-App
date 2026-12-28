@@ -1,5 +1,5 @@
 {
-  "commitName": "Klipp erzählt zu jedem gefundenen Artefakt, was es ist und aus welcher Zeit es stammt (F-89)",
-  "commitHash": "edd523620822",
-  "builtAt": "2026-12-28T16:12:11Z"
+  "commitName": "Fix: Build-Info findet ihren Commit auch, wenn die Testversion dazwischen veröffentlicht wird",
+  "commitHash": "9c98013fb8bf",
+  "builtAt": "2026-12-28T16:14:51Z"
 }
