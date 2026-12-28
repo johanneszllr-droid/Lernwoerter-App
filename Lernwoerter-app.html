@@ -7894,10 +7894,17 @@ function revealWord() {
   }
 
   // ---------------------------------------------------------------------------
-  // PIRAT (T-038): verkauft Seekarten zum festen Preis. Die Insel wählt das Spiel selbst; die Schriftrolle erscheint,
+  // PIRAT (T-038): verkauft Seekarten, der Preis steigt mit dem Gebiet. Die Insel wählt das Spiel selbst; die Schriftrolle erscheint,
   // sobald genug Dublonen im Beutel sind und alle entdeckten Inseln besiegelt sind (Gold erobert). Welche Insel es ist, erfährt das Kind erst nach dem Kauf.
   // ---------------------------------------------------------------------------
-  const PIRAT_PREIS = 30;
+  // Preis je Insel nach Gebiet: Spätere Ränge dauern länger, und die Dublonen sammeln sich an.
+  // Gleiche Werte wie „preis“ in dashboard/spielwelt-daten.js.
+  const PIRAT_PREISE = {
+    'Küstengebiet': 30, 'Offenes Wasser': 30, 'Skorbut-Gebiet': 60, 'Wirbelsturm': 75,
+    'Tiefsee': 90, 'Krakengebiet': 150, 'Piratengebiet': 240, 'Niemandsland': 360
+  };
+  const PIRAT_PREIS_START = 30; // auch für Inseln, die in keinem Gebiet liegen
+  const seekartenPreis = insel => PIRAT_PREISE[GEGENSTAND_DATEN.gebietJeInsel?.[insel]] || PIRAT_PREIS_START;
   // Angeblicher Schatz je Insel: macht neugierig, verrät aber den Namen nicht
   const PIRAT_SCHATZ = {
     'Tiere': 'Dort bewacht ein uralter Fuchs einen goldenen Knochen. Sagt man.',
@@ -7939,7 +7946,7 @@ function revealWord() {
       return bild;
     });
   }
-  const piratAngebot = schatz => ({
+  const piratAngebot = (schatz, preis) => ({
     a: ['fluestert', 'Psst … he, du! Ja, du mit dem dicken Beutel!', ['Wer, ich?', 'ich'], ['Was willst du?', 'karte']],
     ich: ['karte', 'Siehst du hier sonst jemanden? Ich habe eine Seekarte!', ['Zeig mal!', 'karte'], ['Woher hast du die?', 'woher']],
     woher: ['verlegen', 'Frag nicht! Äh … gefunden. Willst du sie sehen?', ['Geklaut, oder?', 'geklaut'], ['Ja, zeig mal!', 'karte']],
@@ -7947,9 +7954,10 @@ function revealWord() {
     karte: ['karte', `Eine geheime Insel! ${schatz}`, ['Stimmt das auch?', 'stimmt'], ['Was kostet die Karte?', 'preis']],
     stimmt: ['prahlt', 'So wahr ich zwei Holzbeine habe!', ['Du hast aber nur eins!', 'eins'], ['Und was kostet die Karte?', 'preis']],
     eins: ['verlegen', 'Dann ist es eben halb wahr.', ['Was gibt es dort noch mal?', 'karte'], ['Was kostet die Karte?', 'preis']],
-    preis: ['angebot', `Nur ${PIRAT_PREIS} Dublonen. Weil du so nett guckst.`, [`${PIRAT_PREIS} Dublonen bezahlen`, '!kaufen'], ['Das ist zu teuer!', 'teuer'], ['Nein danke.', 'nein']],
-    teuer: ['gierig', `Zu teuer? Na gut, dann eben ${PIRAT_PREIS + 10}!`, ['Das ist ja noch mehr!', 'mehr'], [`Dann lieber ${PIRAT_PREIS}.`, 'preis']],
-    mehr: ['denkt', `Ach? Rechnen war nie meine Stärke. Also ${PIRAT_PREIS}.`, [`${PIRAT_PREIS} Dublonen bezahlen`, '!kaufen'], ['Nein, heute nicht.', 'nein']],
+    preis: ['angebot', `Nur ${preis} Dublonen. Weil du so nett guckst.`, [`${preis} Dublonen bezahlen`, '!kaufen'], ['Das ist zu teuer!', preis > PIRAT_PREIS_START ? 'weit' : 'teuer'], ['Nein danke.', 'nein']],
+    weit: ['fluestert', 'Die Insel liegt weit draußen. Je gefährlicher das Meer, desto teurer die Karte!', ['Das ist mir trotzdem zu teuer!', 'teuer'], ['Na gut, wie viel war es?', 'preis']],
+    teuer: ['gierig', `Zu teuer? Na gut, dann eben ${preis + 10}!`, ['Das ist ja noch mehr!', 'mehr'], [`Dann lieber ${preis}.`, 'preis']],
+    mehr: ['denkt', `Ach? Rechnen war nie meine Stärke. Also ${preis}.`, [`${preis} Dublonen bezahlen`, '!kaufen'], ['Nein, heute nicht.', 'nein']],
     nein: ['fragt', 'Sicher? Sonst schnappt sie sich ein anderer!', ['Ja, ich will sie nicht.', '!ablehnen'], ['Warte, ich überlege noch!', 'preis']],
     weg: ['motzig', 'Pah! Dann eben nicht. Aber ich komme wieder …', ['Bis morgen!', '!ende'], ['Bloß nicht!', '!ende']]
   });
@@ -8129,7 +8137,8 @@ function revealWord() {
   function piratDa() {
     if (serverMode) return false;
     const { pause } = piratDaten();
-    return Boolean(piratInsel()) && !unbesiegelteInsel() && dublonenStand() >= PIRAT_PREIS && pause !== DailyLearningModule.getLocalDate();
+    const insel = piratInsel();
+    return Boolean(insel) && !unbesiegelteInsel() && dublonenStand() >= seekartenPreis(insel) && pause !== DailyLearningModule.getLocalDate();
   }
   // Nur im Hafen und in der Schatztruhe, damit beim Üben nichts ablenkt.
   // Der Pirat kommt mit einer Seekarte oder, seit Klipp (22.12.2026), auch nach einem neuen Schiff oder Fund.
@@ -8189,7 +8198,7 @@ function revealWord() {
     if (anlass === 'angebot') {
       const insel = piratInsel();
       const schatz = PIRAT_SCHATZ[insel] || 'Dort soll ein riesiger Schatz liegen. Angeblich.';
-      piratGespraech = { szene: piratAngebot(schatz) };
+      piratGespraech = { szene: piratAngebot(schatz, seekartenPreis(insel)) };
     } else if (anlass === 'schiff') {
       // Spott über das neue Schiff; jedes Schiff nur einmal
       const neu = neueSchiffe();
@@ -8210,7 +8219,7 @@ function revealWord() {
   function piratKaufen() {
     if (!piratDa()) return;
     const insel = piratInsel();
-    const buchung = { art: 'seekarte', datum: DailyLearningModule.getLocalDate(), betrag: -PIRAT_PREIS, insel };
+    const buchung = { art: 'seekarte', datum: DailyLearningModule.getLocalDate(), betrag: -seekartenPreis(insel), insel };
     const vorher = { dublonen: dublonenListe(), pirat: piratDaten() };
     // Bezahlen und Aufdecken in einem Schritt speichern
     if (!StorageModule.setProfilDaten({ dublonen: [...vorher.dublonen, buchung], pirat: { pause: null } })) {
@@ -8507,7 +8516,7 @@ function revealWord() {
     'Dein Rang geht nie verloren, auch wenn mal ein paar Sterne fehlen.',
     'In der Werkstatt in der Schatztruhe baust du neue Gegenstände. Die Zutaten bleiben dir dabei erhalten!',
     'Ein Gegenstand mit ❓ gehört dir erst, wenn du sein Wort einmal richtig geschrieben hast. So wie ich!',
-    'Mit Dublonen kaufst du beim Piraten Seekarten. So entdeckst du neue Inseln. Erobere vorher auf jeder entdeckten Insel Bronze, Silber und Gold!',
+    'Mit Dublonen kaufst du beim Piraten Seekarten. So entdeckst du neue Inseln. Je weiter draußen eine Insel liegt, desto teurer ist die Karte. Erobere vorher auf jeder entdeckten Insel Bronze, Silber und Gold!',
     'Auf entdeckten Inseln kannst du im Hafen Expeditionen starten und Münzen erobern.',
     'Lieber jeden Tag ein bisschen üben als einmal ganz viel. So bleiben die Wörter im Kopf!',
     'Merk dir eins, Schiffskamerad: Jedes Meeresgebiet hat seine eigenen Gefahren. Darum braucht jedes sein eigenes Schiff und seine eigene Ausrüstung. Frag mich, ich weiß alles darüber!',
@@ -8535,8 +8544,12 @@ function revealWord() {
       else if (dinge.length) tipps.push(`Die Sterne für den Rang ${naechster.name} hast du schon! Es fehlt nur noch: ${undListe(dinge)}.`);
     }
     if (piratDa()) tipps.push('Psst! Du hast genug Dublonen für eine Seekarte. Der Pirat wartet schon mit seiner Schriftrolle!');
-    const unbesiegelt = dublonenStand() >= PIRAT_PREIS && piratInsel() ? unbesiegelteInsel() : null;
+    const naechsteInsel = piratInsel();
+    const fehlenDublonen = naechsteInsel ? seekartenPreis(naechsteInsel) - dublonenStand() : 0;
+    const unbesiegelt = naechsteInsel && fehlenDublonen <= 0 ? unbesiegelteInsel() : null;
     if (unbesiegelt) tipps.push(`Deine Dublonen reichen schon für eine Seekarte! Der Pirat kommt aber erst, wenn du ${InselName.wo(unbesiegelt)} Bronze, Silber und Gold erobert hast.`);
+    if (fehlenDublonen > 0) tipps.push(`Die nächste Seekarte kostet ${seekartenPreis(naechsteInsel)} Dublonen. Dir fehlen noch ${fehlenDublonen}.`
+      + (seekartenPreis(naechsteInsel) > PIRAT_PREIS_START ? ' Je weiter draußen die Insel liegt, desto mehr verlangt der Pirat!' : ''));
     const daten = ladeExpeditionen();
     const insel = entdeckteInseln().map(x => x.insel).find(i => {
       const muenze = ExpeditionModule.naechsteMuenze(daten, i);
