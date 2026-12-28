@@ -1,5 +1,5 @@
 {
-  "commitName": "Fix: Build-Info findet ihren Commit auch, wenn die Testversion dazwischen veröffentlicht wird",
-  "commitHash": "9c98013fb8bf",
-  "builtAt": "2026-12-28T16:14:51Z"
+  "commitName": "Schatzkarte zeigt je Insel, wie viele Wörter bis zur nächsten Münze fehlen",
+  "commitHash": "40aa18d95314",
+  "builtAt": "2026-12-28T21:48:38Z"
 }
