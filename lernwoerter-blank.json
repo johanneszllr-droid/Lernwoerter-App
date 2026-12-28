@@ -24113,5 +24113,25 @@
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
+  },
+  {
+    "id": 1795762240266,
+    "stammdaten": {
+      "wort": "Goldlaterne",
+      "beispielsatz": "Nachts leuchtet die Goldlaterne so hell, dass Momo an Deck lesen kann.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Goldlaternen",
+      "emoji": "🏮",
+      "strategie": [
+        "Zerlegen: Gold + Laterne"
+      ],
+      "tags": [
+        "Meer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
   }
 ]
