@@ -24115,6 +24115,46 @@
     }
   },
   {
+    "id": 1795762240264,
+    "stammdaten": {
+      "wort": "Angel",
+      "beispielsatz": "Momo sitzt mit seiner Angel am Steg und wartet auf einen Fisch.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Angeln",
+      "emoji": "🎣",
+      "strategie": [
+        "Schwingen: An-gel"
+      ],
+      "tags": [
+        "Meer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240265,
+    "stammdaten": {
+      "wort": "Angelhaken",
+      "beispielsatz": "Papa knotet den kleinen Angelhaken vorsichtig an die dünne Schnur.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Angelhaken",
+      "emoji": "🪝",
+      "strategie": [
+        "Zerlegen: Angel + Haken"
+      ],
+      "tags": [
+        "Meer"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
     "id": 1795762240266,
     "stammdaten": {
       "wort": "Goldlaterne",
