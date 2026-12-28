@@ -122,9 +122,9 @@ Das normale Lernen bleibt davon unberührt: Die Wörter behalten ihre Box und ih
 
 ### Das Tagesziel
 
-- Jede beantwortete Karte zählt – egal ob richtig oder falsch (Ausnahmen siehe unten).
-- **Ausnahme: Wörter von Gegenständen** aus dem Piratenspiel (z. B. Ruderboot, Pottasche) zählen nicht fürs Tagesziel. Sie werden ganz normal geübt und wandern durch die Boxen, aber das Tagesziel und damit die Dublonen gibt es nur für die übrigen Wörter. So bleibt der Grundwortschatz im Mittelpunkt. Als „geübt“ für die Streak zählt der Tag trotzdem.
-- **Ausnahme: Übungsdeck.** Auch diese Karten zählen nicht fürs Tagesziel, aber für die Streak. Dafür gibt es dort Dublonen.
+- Jede beantwortete Karte zählt – egal ob richtig oder falsch (Ausnahme siehe unten).
+- Auch **Wörter von Gegenständen** aus dem Piratenspiel (z. B. Ruderboot, Pottasche) zählen mit.
+- **Ausnahme: Übungsdeck.** Diese Karten zählen nicht fürs Tagesziel, aber für die Streak. Dafür gibt es dort Dublonen.
 - Ist das Tagesziel erreicht, erscheint eine **Erfolgsmeldung mit Ballons und Konfetti**. Die App liest dann nichts mehr vor. Ihr Kind klickt sich mit **Weiter** durch bis zu vier Schritte:
   1. **Geschafft!** – mit Streak und dem Ergebnis des Tages. Ein Wort, das erst im zweiten Versuch richtig war, zählt dabei als falsch (wie im Logbuch).
   2. **Deine Belohnung** – neuer Stand der Erfahrungspunkte (⭐), verdiente Dublonen und ggf. Rang-Aufstieg.
