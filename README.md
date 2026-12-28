@@ -255,6 +255,7 @@ Für den Aufstieg braucht Ihr Kind außer den Erfahrungspunkten auch die **Gegen
 | 🧭 Steuermann | 3.000 |
 | 🛳️ Kapitän | 6.000 |
 | 👑 Admiral | 12.000 |
+| 🔭 Entdecker | 20.000 |
 
 **Schätze:** Die eroberten Münzen erscheinen als gezeichnete Münzen mit dem Bild der Insel. Ein Tipp auf „Schätze“ klappt sie zu und wieder auf; die App merkt sich das für jedes Profil.
 

@@ -3274,7 +3274,8 @@ const RangModule = (() => {
     { ab: 1500,  name: 'Navigator',    emoji: '🗺️', bild: 'Navigator' },
     { ab: 3000,  name: 'Steuermann',   emoji: '🧭', bild: 'Steuermann' },
     { ab: 6000,  name: 'Kapitän',      emoji: '🛳️', bild: 'Kapitaen' },
-    { ab: 12000, name: 'Admiral',      emoji: '👑', bild: 'Admiral' }
+    { ab: 12000, name: 'Admiral',      emoji: '👑', bild: 'Admiral' },
+    { ab: 20000, name: 'Entdecker',    emoji: '🔭', bild: 'Entdecker' }
   ];
   function index(hoechststand) {
     let i = 0;
@@ -8834,7 +8835,7 @@ function revealWord() {
       return;
     }
     const liste = [];
-    // Ränge, die es im Spiel noch nicht gibt (Entdecker), sperren nichts und fehlen darum auch hier
+    // Ein Rang, den es im Spiel nicht gibt, sperrt nichts und fehlt darum auch hier
     const rang = GEGENSTAND_DATEN.rangJeInsel[insel];
     if (RangModule.RAENGE.some(r => r.name === rang)) {
       const da = !ExpeditionModule.rangFehlt(insel, rangIndex());
