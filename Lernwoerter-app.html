@@ -426,7 +426,8 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .pirat-dialog::backdrop { background: rgba(15,23,42,.75); }
 .pirat-blase { position: relative; margin: 0 0 18px; padding: 14px 16px; border-radius: 18px; background: #fffdf5; color: #3b2a14; font-size: 18px; font-weight: 700; line-height: 1.45; }
 .pirat-blase::after { content: ''; position: absolute; left: 52%; bottom: -15px; border: 8px solid transparent; border-top-color: #fffdf5; }
-.pirat-bild { display: block; width: min(100%, 400px); height: auto; margin: 0 auto; }
+/* Feste Höhe für alle Gesichter, damit beim Wechsel nichts springt */
+.pirat-bild { display: block; width: min(100%, 400px); height: auto; aspect-ratio: 560 / 397; object-fit: contain; object-position: center bottom; margin: 0 auto; }
 .pirat-fund { display: flex; align-items: center; justify-content: center; gap: 12px; margin: 12px 0 0; padding: 8px 14px; border-radius: 14px; background: #fffdf5; color: #3b2a14; font-size: 20px; font-weight: 800; }
 .pirat-fund-bild { width: 72px; height: 72px; display: flex; align-items: center; justify-content: center; font-size: 48px; }
 .pirat-fund-bild img { width: 100%; height: 100%; object-fit: contain; }
@@ -1487,7 +1488,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
   <p id="pirat-text" class="pirat-blase" tabindex="-1" aria-live="polite"></p>
   <div class="pirat-buehne">
    <button id="klipp-hinten" class="klipp-hinten" type="button" onclick="UIController.klippAntippen()" aria-label="Wer sitzt da hinten? Antippen" hidden><img src="./images/klipp.webp" alt=""></button>
-   <img class="pirat-bild" src="./images/pirat-haendler.webp" alt="Ein Pirat im Hafenlokal" width="560" height="397">
+   <img id="pirat-bild" class="pirat-bild" src="./images/pirat-haendler.webp" alt="Ein Pirat im Hafenlokal" width="560" height="397">
   </div>
   <div id="pirat-fund" class="pirat-fund" hidden></div>
   <p id="pirat-beutel" class="pirat-beutel" hidden></p>
@@ -7896,172 +7897,190 @@ function revealWord() {
     'Länder': 'Dort liegen Schätze aus aller Welt. Wie die dahin kamen? Keine Ahnung!'
   };
   // Gespräche mit dem Piraten (F-65): kurze Sätze, immer mindestens zwei Antworten, manche führen im Kreis.
-  // Aufbau: Name des Schritts: [Satz des Piraten, [Antwort des Kindes, nächster Schritt], …]. Beginn ist immer „a“.
+  // Aufbau: Name des Schritts: [Gesicht, Satz des Piraten, [Antwort des Kindes, nächster Schritt], …]. Beginn ist immer „a“.
+  // Das Gesicht ist ein Name aus PIRAT_GESICHTER und passt zum Satz.
   // Ziele mit „!“: !ende (Fenster zu), !kaufen, !ablehnen (Pirat kommt morgen wieder), !klipp (zu Klipp), !zurueck
   // (weiter, wo das Kind vorher war). Ein Fund geht nie verloren: Auf jeden faulen Handel folgt ein Rückzieher.
+  const PIRAT_GESICHTER = {
+    karte: 'Der Pirat hält eine Seekarte hin', angebot: 'Der Pirat hält zwei Goldmünzen hoch', denkt: 'Der Pirat denkt nach',
+    erschrocken: 'Der Pirat erschrickt, sein Hut fliegt hoch', fluestert: 'Der Pirat flüstert', fragt: 'Der Pirat fragt streng',
+    genervt: 'Der Pirat ist genervt', gierig: 'Der Pirat guckt gierig', lacht: 'Der Pirat lacht laut', lacht_2: 'Der Pirat lacht und zeigt mit dem Finger',
+    laestert: 'Der Pirat zeigt mit dem Daumen nach hinten', motzig: 'Der Pirat verschränkt motzig die Arme', nase_zuhalten: 'Der Pirat hält sich die Nase zu',
+    prahlt: 'Der Pirat prahlt', reibt_haende: 'Der Pirat reibt sich die Hände', verlegen: 'Der Pirat kratzt sich verlegen am Kopf', verrueckt: 'Der Pirat tippt sich an die Stirn'
+  };
+  const piratBildPfad = gesicht => gesicht === 'karte' ? './images/pirat-haendler.webp' : `./images/pirat/${gesicht}.webp`;
+  // Gesichter eines Gesprächs vorab laden, damit das Bild beim Antworten sofort wechselt
+  let piratVorrat = [];
+  function piratGesichterLaden(szene) {
+    piratVorrat = [...new Set(Object.values(szene).map(([gesicht]) => gesicht))].map(gesicht => {
+      const bild = new Image();
+      bild.src = piratBildPfad(gesicht);
+      return bild;
+    });
+  }
   const piratAngebot = schatz => ({
-    a: ['Psst … he, du! Ja, du mit dem dicken Beutel!', ['Wer, ich?', 'ich'], ['Was willst du?', 'karte']],
-    ich: ['Siehst du hier sonst jemanden? Ich habe eine Seekarte!', ['Zeig mal!', 'karte'], ['Woher hast du die?', 'woher']],
-    woher: ['Frag nicht! Äh … gefunden. Willst du sie sehen?', ['Geklaut, oder?', 'geklaut'], ['Ja, zeig mal!', 'karte']],
-    geklaut: ['Ich? Klauen? Ich bin ein ehrlicher Pirat!', ['Woher hast du sie dann?', 'woher'], ['Na gut, zeig her.', 'karte']],
-    karte: [`Eine geheime Insel! ${schatz}`, ['Stimmt das auch?', 'stimmt'], ['Was kostet die Karte?', 'preis']],
-    stimmt: ['So wahr ich zwei Holzbeine habe!', ['Du hast aber nur eins!', 'eins'], ['Und was kostet die Karte?', 'preis']],
-    eins: ['Dann ist es eben halb wahr.', ['Was gibt es dort noch mal?', 'karte'], ['Was kostet die Karte?', 'preis']],
-    preis: [`Nur ${PIRAT_PREIS} Dublonen. Weil du so nett guckst.`, [`${PIRAT_PREIS} Dublonen bezahlen`, '!kaufen'], ['Das ist zu teuer!', 'teuer'], ['Nein danke.', 'nein']],
-    teuer: [`Zu teuer? Na gut, dann eben ${PIRAT_PREIS + 10}!`, ['Das ist ja noch mehr!', 'mehr'], [`Dann lieber ${PIRAT_PREIS}.`, 'preis']],
-    mehr: [`Ach? Rechnen war nie meine Stärke. Also ${PIRAT_PREIS}.`, [`${PIRAT_PREIS} Dublonen bezahlen`, '!kaufen'], ['Nein, heute nicht.', 'nein']],
-    nein: ['Sicher? Sonst schnappt sie sich ein anderer!', ['Ja, ich will sie nicht.', '!ablehnen'], ['Warte, ich überlege noch!', 'preis']],
-    weg: ['Pah! Dann eben nicht. Aber ich komme wieder …', ['Bis morgen!', '!ende'], ['Bloß nicht!', '!ende']]
+    a: ['fluestert', 'Psst … he, du! Ja, du mit dem dicken Beutel!', ['Wer, ich?', 'ich'], ['Was willst du?', 'karte']],
+    ich: ['karte', 'Siehst du hier sonst jemanden? Ich habe eine Seekarte!', ['Zeig mal!', 'karte'], ['Woher hast du die?', 'woher']],
+    woher: ['verlegen', 'Frag nicht! Äh … gefunden. Willst du sie sehen?', ['Geklaut, oder?', 'geklaut'], ['Ja, zeig mal!', 'karte']],
+    geklaut: ['erschrocken', 'Ich? Klauen? Ich bin ein ehrlicher Pirat!', ['Woher hast du sie dann?', 'woher'], ['Na gut, zeig her.', 'karte']],
+    karte: ['karte', `Eine geheime Insel! ${schatz}`, ['Stimmt das auch?', 'stimmt'], ['Was kostet die Karte?', 'preis']],
+    stimmt: ['prahlt', 'So wahr ich zwei Holzbeine habe!', ['Du hast aber nur eins!', 'eins'], ['Und was kostet die Karte?', 'preis']],
+    eins: ['verlegen', 'Dann ist es eben halb wahr.', ['Was gibt es dort noch mal?', 'karte'], ['Was kostet die Karte?', 'preis']],
+    preis: ['angebot', `Nur ${PIRAT_PREIS} Dublonen. Weil du so nett guckst.`, [`${PIRAT_PREIS} Dublonen bezahlen`, '!kaufen'], ['Das ist zu teuer!', 'teuer'], ['Nein danke.', 'nein']],
+    teuer: ['gierig', `Zu teuer? Na gut, dann eben ${PIRAT_PREIS + 10}!`, ['Das ist ja noch mehr!', 'mehr'], [`Dann lieber ${PIRAT_PREIS}.`, 'preis']],
+    mehr: ['denkt', `Ach? Rechnen war nie meine Stärke. Also ${PIRAT_PREIS}.`, [`${PIRAT_PREIS} Dublonen bezahlen`, '!kaufen'], ['Nein, heute nicht.', 'nein']],
+    nein: ['fragt', 'Sicher? Sonst schnappt sie sich ein anderer!', ['Ja, ich will sie nicht.', '!ablehnen'], ['Warte, ich überlege noch!', 'preis']],
+    weg: ['motzig', 'Pah! Dann eben nicht. Aber ich komme wieder …', ['Bis morgen!', '!ende'], ['Bloß nicht!', '!ende']]
   });
   // Spott über ein neues Schiff (der Reihe nach)
   const PIRAT_SCHIFF = [
     schiff => ({
-      a: [`${schiff}? Mit der Nussschale willst du raus? Haha!`, ['Die schwimmt sehr gut!', 'nein'], ['Hast du denn ein Schiff?', 'meins']],
-      nein: ['Nein, die geht unter!', ['Doch!', 'doch'], ['Nein!', 'falle']],
-      doch: ['Nein!', ['Doch!', 'nein'], ['Nein!', 'falle']],
-      falle: ['Doch! … Moment. Du hast mich reingelegt!', ['Hihi! Tschüss!', '!ende'], ['Also schwimmt sie?', 'ja']],
-      ja: ['Ja, ja. Und jetzt raus aufs Meer mit dir!', ['Ahoi!', '!ende'], ['Kommst du mit?', 'krank']],
-      meins: ['Klar! Es liegt nur gerade … auf dem Grund.', ['Ist es gesunken?', 'krank'], ['Dann ist meins besser!', 'ja']],
-      krank: ['Psst! Ich werde leicht seekrank. Verrate es keinem!', ['Versprochen!', '!ende'], ['Das erzähle ich Klipp!', 'klipp']],
-      klipp: ['Bloß nicht! Der lacht mich hundert Jahre lang aus.', ['Na gut, ich sage nichts.', '!ende'], ['Zu spät! Hihi!', '!ende']]
+      a: ['lacht_2', `${schiff}? Mit der Nussschale willst du raus? Haha!`, ['Die schwimmt sehr gut!', 'nein'], ['Hast du denn ein Schiff?', 'meins']],
+      nein: ['motzig', 'Nein, die geht unter!', ['Doch!', 'doch'], ['Nein!', 'falle']],
+      doch: ['genervt', 'Nein!', ['Doch!', 'nein'], ['Nein!', 'falle']],
+      falle: ['erschrocken', 'Doch! … Moment. Du hast mich reingelegt!', ['Hihi! Tschüss!', '!ende'], ['Also schwimmt sie?', 'ja']],
+      ja: ['genervt', 'Ja, ja. Und jetzt raus aufs Meer mit dir!', ['Ahoi!', '!ende'], ['Kommst du mit?', 'krank']],
+      meins: ['verlegen', 'Klar! Es liegt nur gerade … auf dem Grund.', ['Ist es gesunken?', 'krank'], ['Dann ist meins besser!', 'ja']],
+      krank: ['fluestert', 'Psst! Ich werde leicht seekrank. Verrate es keinem!', ['Versprochen!', '!ende'], ['Das erzähle ich Klipp!', 'klipp']],
+      klipp: ['erschrocken', 'Bloß nicht! Der lacht mich hundert Jahre lang aus.', ['Na gut, ich sage nichts.', '!ende'], ['Zu spät! Hihi!', '!ende']]
     }),
     schiff => ({
-      a: [`${schiff}? Fahr damit in der Badewanne nicht zu weit raus!`, ['Ich fahre aufs Meer!', 'vorne'], ['Wann hast du zuletzt gebadet?', 'bad']],
-      vorne: ['Aufs Meer? Weißt du denn, wo am Schiff vorne ist?', ['Am Bug.', 'bug'], ['Am Heck.', 'heck']],
-      heck: ['Falsch! Das Heck ist hinten. Also, wo ist vorne?', ['Am Bug.', 'bug'], ['Am Mast.', 'mast']],
-      mast: ['Der Mast steht in der Mitte! Noch mal: Wo ist vorne?', ['Am Bug.', 'bug'], ['Am Heck.', 'heck']],
-      bug: ['Hm. Stimmt. Das war bestimmt geraten!', ['Nein, gewusst!', 'gut'], ['Frag mich noch was!', 'kombuese']],
-      kombuese: ['Na schön. Was ist auf dem Schiff die Kombüse?', ['Die Küche.', 'gut'], ['Das Klo.', 'klo']],
-      klo: ['Igitt! Da wird doch gekocht! Rate noch mal.', ['Die Küche.', 'gut'], ['Das Bett.', 'bett']],
-      bett: ['Du schläfst im Suppentopf? Noch mal!', ['Die Küche.', 'gut'], ['Das Klo.', 'klo']],
-      gut: ['Richtig, du Schlaumeier. Gute Fahrt!', ['Danke!', '!ende'], ['Selber Schlaumeier!', '!ende']],
-      bad: ['Gebadet? Äh … war das vor oder nach Weihnachten?', ['Das riecht man!', 'luft'], ['Welches Weihnachten?', 'leicht']],
-      luft: ['Das ist Seeluft! Echte, alte Seeluft.', ['Puh, ich muss weg!', '!ende'], ['Eher alter Fisch.', 'fisch']],
-      fisch: ['Der Fisch ist mein Abendessen. Willst du was?', ['Nein danke!', '!ende'], ['Zeig mal …', 'weg']],
-      weg: ['Oh. Er ist weggelaufen.', ['Igitt!', '!ende'], ['Fische laufen doch nicht!', '!ende']],
-      leicht: ['Das weiß ich nicht mehr. Frag etwas Leichteres!', ['Wo ist am Schiff vorne?', 'hier'], ['Schon gut. Ahoi!', '!ende']],
-      hier: ['Vorne ist da, wo ich stehe!', ['Falsch, am Bug!', 'bug'], ['Na klar, Käpten.', '!ende']]
+      a: ['lacht', `${schiff}? Fahr damit in der Badewanne nicht zu weit raus!`, ['Ich fahre aufs Meer!', 'vorne'], ['Wann hast du zuletzt gebadet?', 'bad']],
+      vorne: ['fragt', 'Aufs Meer? Weißt du denn, wo am Schiff vorne ist?', ['Am Bug.', 'bug'], ['Am Heck.', 'heck']],
+      heck: ['genervt', 'Falsch! Das Heck ist hinten. Also, wo ist vorne?', ['Am Bug.', 'bug'], ['Am Mast.', 'mast']],
+      mast: ['verrueckt', 'Der Mast steht in der Mitte! Noch mal: Wo ist vorne?', ['Am Bug.', 'bug'], ['Am Heck.', 'heck']],
+      bug: ['denkt', 'Hm. Stimmt. Das war bestimmt geraten!', ['Nein, gewusst!', 'gut'], ['Frag mich noch was!', 'kombuese']],
+      kombuese: ['fragt', 'Na schön. Was ist auf dem Schiff die Kombüse?', ['Die Küche.', 'gut'], ['Das Klo.', 'klo']],
+      klo: ['nase_zuhalten', 'Igitt! Da wird doch gekocht! Rate noch mal.', ['Die Küche.', 'gut'], ['Das Bett.', 'bett']],
+      bett: ['lacht_2', 'Du schläfst im Suppentopf? Noch mal!', ['Die Küche.', 'gut'], ['Das Klo.', 'klo']],
+      gut: ['genervt', 'Richtig, du Schlaumeier. Gute Fahrt!', ['Danke!', '!ende'], ['Selber Schlaumeier!', '!ende']],
+      bad: ['verlegen', 'Gebadet? Äh … war das vor oder nach Weihnachten?', ['Das riecht man!', 'luft'], ['Welches Weihnachten?', 'leicht']],
+      luft: ['prahlt', 'Das ist Seeluft! Echte, alte Seeluft.', ['Puh, ich muss weg!', '!ende'], ['Eher alter Fisch.', 'fisch']],
+      fisch: ['reibt_haende', 'Der Fisch ist mein Abendessen. Willst du was?', ['Nein danke!', '!ende'], ['Zeig mal …', 'weg']],
+      weg: ['erschrocken', 'Oh. Er ist weggelaufen.', ['Igitt!', '!ende'], ['Fische laufen doch nicht!', '!ende']],
+      leicht: ['denkt', 'Das weiß ich nicht mehr. Frag etwas Leichteres!', ['Wo ist am Schiff vorne?', 'hier'], ['Schon gut. Ahoi!', '!ende']],
+      hier: ['prahlt', 'Vorne ist da, wo ich stehe!', ['Falsch, am Bug!', 'bug'], ['Na klar, Käpten.', '!ende']]
     }),
     schiff => ({
-      a: [`${schiff}? So was nannten wir früher Beiboot!`, ['Wie hieß denn dein Schiff?', 'gurke'], ['Klein, aber schnell!', 'blinzeln']],
-      gurke: ['Die … äh … Schreckliche Gurke.', ['Gurke? Haha!', 'gruen'], ['Klingt gefährlich.', 'angst']],
-      gruen: ['Lach nicht! Sie war grün und sehr schnell.', ['Meins ist schneller!', 'blinzeln'], ['Wo ist sie jetzt?', 'wal']],
-      angst: ['Nicht wahr? Alle hatten Angst … vor Gurken.', ['Ich nicht!', 'gruen'], ['Wo ist sie jetzt?', 'wal']],
-      wal: ['Ein Wal hat sie gefressen. Mit Salz.', ['Das glaube ich nicht.', 'frag'], ['Der arme Wal!', '!ende']],
-      frag: ['Dann frag doch den Wal!', ['Das mache ich. Ahoi!', '!ende'], ['Wie hieß das Schiff noch mal?', 'gurke']],
-      blinzeln: ['Das wollen wir sehen! Wer zuerst blinzelt, verliert.', ['Nicht blinzeln', 'sieg'], ['Blinzeln', 'verloren']],
-      sieg: ['… … Mist! Ich hatte was im Auge. Noch mal!', ['Ja, noch mal!', 'blinzeln'], ['Nein, ich habe gewonnen!', 'gut']],
-      verloren: ['Haha, verloren! Noch mal?', ['Ja, noch mal!', 'blinzeln'], ['Nein, ich segle los.', '!ende']],
-      gut: ['Na gut. Gewonnen. Aber nur beim Blinzeln!', ['Danke, du Gurke!', '!ende'], ['Bis bald!', '!ende']]
+      a: ['lacht', `${schiff}? So was nannten wir früher Beiboot!`, ['Wie hieß denn dein Schiff?', 'gurke'], ['Klein, aber schnell!', 'blinzeln']],
+      gurke: ['verlegen', 'Die … äh … Schreckliche Gurke.', ['Gurke? Haha!', 'gruen'], ['Klingt gefährlich.', 'angst']],
+      gruen: ['motzig', 'Lach nicht! Sie war grün und sehr schnell.', ['Meins ist schneller!', 'blinzeln'], ['Wo ist sie jetzt?', 'wal']],
+      angst: ['prahlt', 'Nicht wahr? Alle hatten Angst … vor Gurken.', ['Ich nicht!', 'gruen'], ['Wo ist sie jetzt?', 'wal']],
+      wal: ['erschrocken', 'Ein Wal hat sie gefressen. Mit Salz.', ['Das glaube ich nicht.', 'frag'], ['Der arme Wal!', '!ende']],
+      frag: ['genervt', 'Dann frag doch den Wal!', ['Das mache ich. Ahoi!', '!ende'], ['Wie hieß das Schiff noch mal?', 'gurke']],
+      blinzeln: ['gierig', 'Das wollen wir sehen! Wer zuerst blinzelt, verliert.', ['Nicht blinzeln', 'sieg'], ['Blinzeln', 'verloren']],
+      sieg: ['erschrocken', '… … Mist! Ich hatte was im Auge. Noch mal!', ['Ja, noch mal!', 'blinzeln'], ['Nein, ich habe gewonnen!', 'gut']],
+      verloren: ['lacht_2', 'Haha, verloren! Noch mal?', ['Ja, noch mal!', 'blinzeln'], ['Nein, ich segle los.', '!ende']],
+      gut: ['motzig', 'Na gut. Gewonnen. Aber nur beim Blinzeln!', ['Danke, du Gurke!', '!ende'], ['Bis bald!', '!ende']]
     }),
     schiff => ({
-      a: [`${schiff}? Und du willst Kapitän sein?`, ['Ja!', 'frage'], ['Ich lerne noch.', 'ehrlich']],
-      frage: ['Dann sag mal: Wo ist Backbord?', ['Links.', 'links'], ['Rechts.', 'rechts']],
-      links: ['Richtig … Wer hat dir das verraten?', ['Das weiß ich selbst!', 'klug'], ['Du, gerade eben!', 'wirr']],
-      rechts: ['Falsch! Rechts ist Steuerbord. Wo ist Backbord?', ['Links.', 'links'], ['Oben.', 'oben']],
-      oben: ['Oben sitzt die Möwe! Noch mal: Wo ist Backbord?', ['Links.', 'links'], ['Rechts.', 'rechts']],
-      klug: ['Pah! Eine schlaue Landratte. Das gefällt mir nicht.', ['Mir schon! Ahoi!', '!ende'], ['Frag mich noch mal!', 'frage']],
-      wirr: ['Ich? Nein! … Oder doch? Jetzt bin ich verwirrt.', ['Ich auch. Tschüss!', '!ende'], ['Also, wo ist Backbord?', 'aeh']],
-      aeh: ['Äh … links. Nein, rechts. Nein …', ['Links!', '!ende'], ['Ich gehe lieber.', '!ende']],
-      ehrlich: ['Ha! Das gibt sonst keiner zu.', ['Bringst du mir was bei?', 'merk'], ['Warst du mal Kapitän?', 'tage']],
-      merk: ['Merk dir: Backbord ist links. Und jetzt du!', ['Backbord ist links.', 'links'], ['Backbord ist rechts.', 'rechts']],
-      tage: ['Klar! Drei Tage lang. Dann war das Schiff weg.', ['Weg? Wie das?', 'anker'], ['Nur drei Tage?', 'lang']],
-      lang: ['Es waren sehr lange Tage!', ['Und wo ist das Schiff?', 'anker'], ['Na dann, ahoi!', '!ende']],
-      anker: ['Ich habe den Anker vergessen. Es fuhr allein los.', ['Haha! Ahoi!', '!ende'], ['Das passiert mir nicht!', '!ende']]
+      a: ['lacht', `${schiff}? Und du willst Kapitän sein?`, ['Ja!', 'frage'], ['Ich lerne noch.', 'ehrlich']],
+      frage: ['fragt', 'Dann sag mal: Wo ist Backbord?', ['Links.', 'links'], ['Rechts.', 'rechts']],
+      links: ['denkt', 'Richtig … Wer hat dir das verraten?', ['Das weiß ich selbst!', 'klug'], ['Du, gerade eben!', 'wirr']],
+      rechts: ['genervt', 'Falsch! Rechts ist Steuerbord. Wo ist Backbord?', ['Links.', 'links'], ['Oben.', 'oben']],
+      oben: ['verrueckt', 'Oben sitzt die Möwe! Noch mal: Wo ist Backbord?', ['Links.', 'links'], ['Rechts.', 'rechts']],
+      klug: ['motzig', 'Pah! Eine schlaue Landratte. Das gefällt mir nicht.', ['Mir schon! Ahoi!', '!ende'], ['Frag mich noch mal!', 'frage']],
+      wirr: ['verlegen', 'Ich? Nein! … Oder doch? Jetzt bin ich verwirrt.', ['Ich auch. Tschüss!', '!ende'], ['Also, wo ist Backbord?', 'aeh']],
+      aeh: ['denkt', 'Äh … links. Nein, rechts. Nein …', ['Links!', '!ende'], ['Ich gehe lieber.', '!ende']],
+      ehrlich: ['lacht', 'Ha! Das gibt sonst keiner zu.', ['Bringst du mir was bei?', 'merk'], ['Warst du mal Kapitän?', 'tage']],
+      merk: ['fluestert', 'Merk dir: Backbord ist links. Und jetzt du!', ['Backbord ist links.', 'links'], ['Backbord ist rechts.', 'rechts']],
+      tage: ['prahlt', 'Klar! Drei Tage lang. Dann war das Schiff weg.', ['Weg? Wie das?', 'anker'], ['Nur drei Tage?', 'lang']],
+      lang: ['motzig', 'Es waren sehr lange Tage!', ['Und wo ist das Schiff?', 'anker'], ['Na dann, ahoi!', '!ende']],
+      anker: ['verlegen', 'Ich habe den Anker vergessen. Es fuhr allein los.', ['Haha! Ahoi!', '!ende'], ['Das passiert mir nicht!', '!ende']]
     }),
     schiff => ({
-      a: [`${schiff}? Welche Pfütze willst du damit besegeln?`, ['Das ganze Meer!', 'nass'], ['Welche ist die größte?', 'meer']],
-      nass: ['Das Meer ist aber tief. Und nass!', ['Ich kann schwimmen.', 'fluegel'], ['Nass? Wirklich?', 'test']],
-      fluegel: ['Ich auch! Also … fast. Mit Schwimmflügeln.', ['Welche Farbe haben die?', 'rosa'], ['Haha! Ahoi!', '!ende']],
-      rosa: ['Rosa. Mit Enten. Kein Wort zu niemandem!', ['Kein Wort!', '!ende'], ['Rosa steht dir bestimmt!', '!ende']],
-      test: ['Sehr nass! Ich bin selbst mal reingefallen.', ['Und wie ist das Meer sonst?', 'nass'], ['Ich passe auf. Ahoi!', '!ende']],
-      meer: ['Na, das Meer, du Landratte!', ['Dann besegle ich das!', 'nass'], ['Selber Landratte!', 'ratte']],
-      ratte: ['Ich bin eine Wasserratte!', ['Du bist gar keine Ratte.', 'klang'], ['Dann spring mal rein!', 'fluegel']],
-      klang: ['Stimmt. Aber es klingt gut, oder?', ['Ja. Ahoi!', '!ende'], ['Nein, du Landratte!', 'ratte']]
+      a: ['lacht_2', `${schiff}? Welche Pfütze willst du damit besegeln?`, ['Das ganze Meer!', 'nass'], ['Welche ist die größte?', 'meer']],
+      nass: ['erschrocken', 'Das Meer ist aber tief. Und nass!', ['Ich kann schwimmen.', 'fluegel'], ['Nass? Wirklich?', 'test']],
+      fluegel: ['prahlt', 'Ich auch! Also … fast. Mit Schwimmflügeln.', ['Welche Farbe haben die?', 'rosa'], ['Haha! Ahoi!', '!ende']],
+      rosa: ['fluestert', 'Rosa. Mit Enten. Kein Wort zu niemandem!', ['Kein Wort!', '!ende'], ['Rosa steht dir bestimmt!', '!ende']],
+      test: ['verlegen', 'Sehr nass! Ich bin selbst mal reingefallen.', ['Und wie ist das Meer sonst?', 'nass'], ['Ich passe auf. Ahoi!', '!ende']],
+      meer: ['genervt', 'Na, das Meer, du Landratte!', ['Dann besegle ich das!', 'nass'], ['Selber Landratte!', 'ratte']],
+      ratte: ['prahlt', 'Ich bin eine Wasserratte!', ['Du bist gar keine Ratte.', 'klang'], ['Dann spring mal rein!', 'fluegel']],
+      klang: ['denkt', 'Stimmt. Aber es klingt gut, oder?', ['Ja. Ahoi!', '!ende'], ['Nein, du Landratte!', 'ratte']]
     }),
     schiff => ({
-      a: [`${schiff}? „Landratte bleibt Landratte“, sagte mein Onkel.`, ['Wer ist dein Onkel?', 'lukas'], ['Ich bin keine Landratte!', 'anker']],
-      lukas: ['Zahnlücken-Lukas! Er war sehr gut im Sachen-Sagen.', ['Was hat er noch gesagt?', 'rat'], ['Warum Zahnlücken?', 'knack']],
-      rat: ['Er sagte: „Beiß nie in eine Kanonenkugel!“', ['Guter Rat.', 'baer'], ['Hat er das gemacht?', 'knack']],
-      knack: ['Er hat in eine Kanonenkugel gebissen. Knack!', ['Aua!', 'baer'], ['Warum macht er das?', 'knoedel']],
-      knoedel: ['Er dachte, es wäre ein Knödel.', ['Haha! Ahoi!', '!ende'], ['Was hat er dann gesagt?', 'rat']],
-      baer: ['Ja, so war er. Und du wirst auch mal ein Seebär.', ['Danke!', '!ende'], ['Aber mit allen Zähnen!', '!ende']],
-      anker: ['Dann beweise es! Was macht ein Anker?', ['Er hält das Schiff fest.', 'fest'], ['Er macht das Schiff schnell.', 'schnell']],
-      schnell: ['Schnell? Haha! Noch mal: Was macht ein Anker?', ['Er hält das Schiff fest.', 'fest'], ['Er kocht Suppe.', 'suppe']],
-      suppe: ['Klar, und der Mast spült ab! Was macht der Anker?', ['Er hält das Schiff fest.', 'fest'], ['Er macht das Schiff schnell.', 'schnell']],
-      fest: ['Hm. Richtig. Aber die nächste Frage ist schwer!', ['Her damit!', 'beste'], ['Keine Zeit. Ahoi!', '!ende']],
-      beste: ['Wer ist der beste Pirat der Welt?', ['Du!', 'du'], ['Ich!', 'frech']],
-      du: ['Richtig! Du bist wohl doch keine Landratte.', ['Siehst du!', '!ende'], ['Das war geschwindelt.', 'frech']],
-      frech: ['Frech! Das könnte von mir sein.', ['Danke. Ahoi!', '!ende'], ['Wie war die Frage noch mal?', 'beste']]
+      a: ['laestert', `${schiff}? „Landratte bleibt Landratte“, sagte mein Onkel.`, ['Wer ist dein Onkel?', 'lukas'], ['Ich bin keine Landratte!', 'anker']],
+      lukas: ['prahlt', 'Zahnlücken-Lukas! Er war sehr gut im Sachen-Sagen.', ['Was hat er noch gesagt?', 'rat'], ['Warum Zahnlücken?', 'knack']],
+      rat: ['fluestert', 'Er sagte: „Beiß nie in eine Kanonenkugel!“', ['Guter Rat.', 'baer'], ['Hat er das gemacht?', 'knack']],
+      knack: ['erschrocken', 'Er hat in eine Kanonenkugel gebissen. Knack!', ['Aua!', 'baer'], ['Warum macht er das?', 'knoedel']],
+      knoedel: ['verlegen', 'Er dachte, es wäre ein Knödel.', ['Haha! Ahoi!', '!ende'], ['Was hat er dann gesagt?', 'rat']],
+      baer: ['lacht', 'Ja, so war er. Und du wirst auch mal ein Seebär.', ['Danke!', '!ende'], ['Aber mit allen Zähnen!', '!ende']],
+      anker: ['fragt', 'Dann beweise es! Was macht ein Anker?', ['Er hält das Schiff fest.', 'fest'], ['Er macht das Schiff schnell.', 'schnell']],
+      schnell: ['lacht', 'Schnell? Haha! Noch mal: Was macht ein Anker?', ['Er hält das Schiff fest.', 'fest'], ['Er kocht Suppe.', 'suppe']],
+      suppe: ['verrueckt', 'Klar, und der Mast spült ab! Was macht der Anker?', ['Er hält das Schiff fest.', 'fest'], ['Er macht das Schiff schnell.', 'schnell']],
+      fest: ['denkt', 'Hm. Richtig. Aber die nächste Frage ist schwer!', ['Her damit!', 'beste'], ['Keine Zeit. Ahoi!', '!ende']],
+      beste: ['prahlt', 'Wer ist der beste Pirat der Welt?', ['Du!', 'du'], ['Ich!', 'frech']],
+      du: ['lacht', 'Richtig! Du bist wohl doch keine Landratte.', ['Siehst du!', '!ende'], ['Das war geschwindelt.', 'frech']],
+      frech: ['lacht_2', 'Frech! Das könnte von mir sein.', ['Danke. Ahoi!', '!ende'], ['Wie war die Frage noch mal?', 'beste']]
     })
   ];
   // Der Pirat will einen neuen Fund sehen oder abschwatzen
   const PIRAT_NACH_FUND = [{
-    a: ['Oh, du hast was entdeckt? Zeig mal her!', ['Nur gucken, nicht anfassen!', 'kurz'], ['Nein, das ist meins.', 'geizig']],
-    kurz: ['Ich fasse es nur ganz kurz an …', ['Finger weg!', 'geizig'], ['Na gut, kurz.', 'glueck']],
-    glueck: ['Hm. Anfängerglück! Soll ich darauf aufpassen?', ['Nein, gib es her!', 'zurueck'], ['Wie lange denn?', 'hundert']],
-    hundert: ['Nur so … hundert Jahre.', ['Gib es sofort her!', 'zurueck'], ['Und danach?', 'danach']],
-    danach: ['Danach gehört es mir. Logisch, oder?', ['Nein! Gib es her!', 'zurueck'], ['Wie war das?', 'glueck']],
-    zurueck: ['Ist ja gut! Hier hast du es wieder.', ['Danke. Ahoi!', '!ende'], ['Ist noch alles dran?', 'dran']],
-    dran: ['Natürlich! Was denkst du denn von mir?', ['Nur das Schlimmste!', '!ende'], ['Nichts. Tschüss!', '!ende']],
-    geizig: ['Geizig! Ich habe schon viel größere Schätze gefunden.', ['Welche denn?', 'loeffel'], ['Das glaube ich nicht.', 'ehre']],
-    ehre: ['Doch! Großes Piraten-Ehrenwort!', ['Welche Schätze denn?', 'loeffel'], ['Das zählt nicht. Ahoi!', '!ende']],
-    loeffel: ['Einen goldenen Löffel! Damit habe ich Suppe gegessen …', ['Und wo ist er jetzt?', 'schluck'], ['Erzähl es mir morgen.', '!ende']],
-    schluck: ['Äh … verschluckt. Kein Wort mehr davon!', ['Haha! Ahoi!', '!ende'], ['Guten Appetit!', '!ende']]
+    a: ['gierig', 'Oh, du hast was entdeckt? Zeig mal her!', ['Nur gucken, nicht anfassen!', 'kurz'], ['Nein, das ist meins.', 'geizig']],
+    kurz: ['reibt_haende', 'Ich fasse es nur ganz kurz an …', ['Finger weg!', 'geizig'], ['Na gut, kurz.', 'glueck']],
+    glueck: ['denkt', 'Hm. Anfängerglück! Soll ich darauf aufpassen?', ['Nein, gib es her!', 'zurueck'], ['Wie lange denn?', 'hundert']],
+    hundert: ['verlegen', 'Nur so … hundert Jahre.', ['Gib es sofort her!', 'zurueck'], ['Und danach?', 'danach']],
+    danach: ['prahlt', 'Danach gehört es mir. Logisch, oder?', ['Nein! Gib es her!', 'zurueck'], ['Wie war das?', 'glueck']],
+    zurueck: ['genervt', 'Ist ja gut! Hier hast du es wieder.', ['Danke. Ahoi!', '!ende'], ['Ist noch alles dran?', 'dran']],
+    dran: ['erschrocken', 'Natürlich! Was denkst du denn von mir?', ['Nur das Schlimmste!', '!ende'], ['Nichts. Tschüss!', '!ende']],
+    geizig: ['motzig', 'Geizig! Ich habe schon viel größere Schätze gefunden.', ['Welche denn?', 'loeffel'], ['Das glaube ich nicht.', 'ehre']],
+    ehre: ['prahlt', 'Doch! Großes Piraten-Ehrenwort!', ['Welche Schätze denn?', 'loeffel'], ['Das zählt nicht. Ahoi!', '!ende']],
+    loeffel: ['gierig', 'Einen goldenen Löffel! Damit habe ich Suppe gegessen …', ['Und wo ist er jetzt?', 'schluck'], ['Erzähl es mir morgen.', '!ende']],
+    schluck: ['verlegen', 'Äh … verschluckt. Kein Wort mehr davon!', ['Haha! Ahoi!', '!ende'], ['Guten Appetit!', '!ende']]
   }, {
-    a: ['Das funkelt ja! Ist aber nichts wert. 5 Dublonen?', ['Warum willst du es dann?', 'schrott'], ['Das ist zu wenig.', 'zehn']],
-    schrott: ['Ich … äh … sammle Schrott!', ['Das ist kein Schrott!', 'zehn'], ['So wie deinen Hut?', 'hut']],
-    hut: ['He! Der Hut ist von meiner Oma!', ['Entschuldigung.', 'zehn'], ['Ist deine Oma auch Piratin?', 'oma']],
-    oma: ['Die schlimmste von allen! Sie hätte das hier längst.', ['Und was bietest du?', 'zehn'], ['Ich behalte es.', 'schade']],
-    zehn: ['Na gut: 10 Dublonen! Mein letztes Angebot.', ['Einverstanden!', 'leer'], ['Nein, ich behalte es.', 'schade']],
-    leer: ['Oh. Mein Beutel ist leer. Leihst du mir 10?', ['Nein! Dann behalte ich es.', 'schade'], ['Moment. Wie bitte?', 'tausch']],
-    tausch: ['Du gibst mir 10, ich gebe dir 10. Ganz einfach!', ['Da stimmt was nicht!', 'schade'], ['Und mein Fund?', 'fund']],
-    fund: ['Den behalte ich. Klingt gut, oder?', ['Nein!', 'schade'], ['Noch mal von vorne …', 'zehn']],
-    schade: ['Schade! Du lässt dich einfach nicht reinlegen.', ['Genau. Ahoi!', '!ende'], ['Versuch es morgen wieder!', '!ende']]
+    a: ['angebot', 'Das funkelt ja! Ist aber nichts wert. 5 Dublonen?', ['Warum willst du es dann?', 'schrott'], ['Das ist zu wenig.', 'zehn']],
+    schrott: ['verlegen', 'Ich … äh … sammle Schrott!', ['Das ist kein Schrott!', 'zehn'], ['So wie deinen Hut?', 'hut']],
+    hut: ['motzig', 'He! Der Hut ist von meiner Oma!', ['Entschuldigung.', 'zehn'], ['Ist deine Oma auch Piratin?', 'oma']],
+    oma: ['erschrocken', 'Die schlimmste von allen! Sie hätte das hier längst.', ['Und was bietest du?', 'zehn'], ['Ich behalte es.', 'schade']],
+    zehn: ['angebot', 'Na gut: 10 Dublonen! Mein letztes Angebot.', ['Einverstanden!', 'leer'], ['Nein, ich behalte es.', 'schade']],
+    leer: ['verlegen', 'Oh. Mein Beutel ist leer. Leihst du mir 10?', ['Nein! Dann behalte ich es.', 'schade'], ['Moment. Wie bitte?', 'tausch']],
+    tausch: ['reibt_haende', 'Du gibst mir 10, ich gebe dir 10. Ganz einfach!', ['Da stimmt was nicht!', 'schade'], ['Und mein Fund?', 'fund']],
+    fund: ['gierig', 'Den behalte ich. Klingt gut, oder?', ['Nein!', 'schade'], ['Noch mal von vorne …', 'zehn']],
+    schade: ['genervt', 'Schade! Du lässt dich einfach nicht reinlegen.', ['Genau. Ahoi!', '!ende'], ['Versuch es morgen wieder!', '!ende']]
   }, {
-    a: ['Oh, das sieht alt aus! Bestimmt ist es verflucht.', ['Verflucht? Wie denn?', 'gruen'], ['Ich habe keine Angst.', 'mutig']],
-    gruen: ['Wer es behält, bekommt … grüne Haare!', ['Meine sind noch normal.', 'dauert'], ['Und du willst es haben?', 'hut']],
-    dauert: ['Das dauert eben. Gib es lieber mir!', ['Dann wirst du ja grün!', 'hut'], ['Nein!', 'mutig']],
-    hut: ['Äh … ich trage doch einen Hut!', ['Netter Versuch!', 'nichts'], ['Was macht der Fluch noch?', 'huepf']],
-    huepf: ['Man muss den ganzen Montag rückwärts hüpfen!', ['Klingt lustig!', 'mutig'], ['Und was noch?', 'gruen']],
-    mutig: ['Mutig! Ich gebe dir 3 Dublonen dafür.', ['Nein, ich behalte es.', 'nichts'], ['Für etwas Verfluchtes?', 'hut']],
-    nichts: ['Du fällst aber auch auf nichts herein!', ['Nö. Ahoi!', '!ende'], ['Versuch es morgen wieder!', '!ende']]
+    a: ['erschrocken', 'Oh, das sieht alt aus! Bestimmt ist es verflucht.', ['Verflucht? Wie denn?', 'gruen'], ['Ich habe keine Angst.', 'mutig']],
+    gruen: ['fluestert', 'Wer es behält, bekommt … grüne Haare!', ['Meine sind noch normal.', 'dauert'], ['Und du willst es haben?', 'hut']],
+    dauert: ['gierig', 'Das dauert eben. Gib es lieber mir!', ['Dann wirst du ja grün!', 'hut'], ['Nein!', 'mutig']],
+    hut: ['verlegen', 'Äh … ich trage doch einen Hut!', ['Netter Versuch!', 'nichts'], ['Was macht der Fluch noch?', 'huepf']],
+    huepf: ['verrueckt', 'Man muss den ganzen Montag rückwärts hüpfen!', ['Klingt lustig!', 'mutig'], ['Und was noch?', 'gruen']],
+    mutig: ['angebot', 'Mutig! Ich gebe dir 3 Dublonen dafür.', ['Nein, ich behalte es.', 'nichts'], ['Für etwas Verfluchtes?', 'hut']],
+    nichts: ['motzig', 'Du fällst aber auch auf nichts herein!', ['Nö. Ahoi!', '!ende'], ['Versuch es morgen wieder!', '!ende']]
   }];
   // Was der Pirat über Klipp sagt: die ersten drei Male der Reihe nach, danach abwechselnd die letzten beiden
   const ZU_KLIPP = [['👂 Zu Klipp gehen', '!klipp'], ['Zurück zum Piraten', '!zurueck']];
   const PIRAT_KLIPP = [{
-    a: ['Der da? Das ist der alte Klipp. Vergiss ihn!', ['Warum denn?', 'garn'], ['Fährt er zur See?', 'riech']],
-    garn: ['Er redet nur von Mäusen und Schätzen. Seemannsgarn!', ['Klingt spannend!', 'geh'], ['Was ist Seemannsgarn?', 'erfunden']],
-    erfunden: ['Erfundene Geschichten. Ich erfinde ja nie etwas!', ['Nie?', 'montags'], ['Ich frage Klipp selbst.', '!klipp']],
-    montags: ['Fast nie. Nur montags.', ['Und Klipp?', 'garn'], ['Ich gehe mal zu ihm.', 'geh']],
-    riech: ['Der? Der hat Angst vor Wasser. Riech mal!', ['Puh! Stimmt.', 'geh'], ['Das bist doch du!', 'frech']],
-    frech: ['Frechheit! Ich habe erst neulich gebadet.', ['Wann war neulich?', 'geh'], ['Ich rede lieber mit Klipp.', '!klipp']],
-    geh: ['Ach, geh halt hin. Aber glaub ihm kein Wort!', ...ZU_KLIPP]
+    a: ['laestert', 'Der da? Das ist der alte Klipp. Vergiss ihn!', ['Warum denn?', 'garn'], ['Fährt er zur See?', 'riech']],
+    garn: ['verrueckt', 'Er redet nur von Mäusen und Schätzen. Seemannsgarn!', ['Klingt spannend!', 'geh'], ['Was ist Seemannsgarn?', 'erfunden']],
+    erfunden: ['prahlt', 'Erfundene Geschichten. Ich erfinde ja nie etwas!', ['Nie?', 'montags'], ['Ich frage Klipp selbst.', '!klipp']],
+    montags: ['verlegen', 'Fast nie. Nur montags.', ['Und Klipp?', 'garn'], ['Ich gehe mal zu ihm.', 'geh']],
+    riech: ['nase_zuhalten', 'Der? Der hat Angst vor Wasser. Riech mal!', ['Puh! Stimmt.', 'geh'], ['Das bist doch du!', 'frech']],
+    frech: ['motzig', 'Frechheit! Ich habe erst neulich gebadet.', ['Wann war neulich?', 'geh'], ['Ich rede lieber mit Klipp.', '!klipp']],
+    geh: ['genervt', 'Ach, geh halt hin. Aber glaub ihm kein Wort!', ...ZU_KLIPP]
   }, {
-    a: ['Schon wieder Klipp? Der redet doch wirres Zeug!', ['Warum denn?', 'kaese'], ['Ich mag ihn.', 'geh']],
-    kaese: ['Er hat zu viel verschimmelten Käse gegessen!', ['Igitt!', 'geh'], ['Käse ist doch lecker.', 'guckt']],
-    guckt: ['Auch wenn er grün ist und zurückguckt?', ['Dann nicht!', 'geh'], ['Dann erst recht!', 'geh']],
-    geh: ['Na, meinetwegen. Geh halt hin.', ...ZU_KLIPP]
+    a: ['verrueckt', 'Schon wieder Klipp? Der redet doch wirres Zeug!', ['Warum denn?', 'kaese'], ['Ich mag ihn.', 'geh']],
+    kaese: ['nase_zuhalten', 'Er hat zu viel verschimmelten Käse gegessen!', ['Igitt!', 'geh'], ['Käse ist doch lecker.', 'guckt']],
+    guckt: ['erschrocken', 'Auch wenn er grün ist und zurückguckt?', ['Dann nicht!', 'geh'], ['Dann erst recht!', 'geh']],
+    geh: ['genervt', 'Na, meinetwegen. Geh halt hin.', ...ZU_KLIPP]
   }, {
-    a: ['Na gut: Klipp ist wohl wirklich mal zur See gefahren.', ['Woher weißt du das?', 'jacke'], ['Das wusste ich!', 'geh']],
-    jacke: ['Seine Kapitänsjacke! Die findet man nicht am Strand.', ['War er Kapitän?', 'salz'], ['Dann glaube ich ihm.', 'geh']],
-    salz: ['Vielleicht. Aber das Salzwasser hat sein Hirn versalzen!', ['Deins auch?', 'was'], ['Ich frage ihn selbst.', '!klipp']],
-    was: ['Mein was?', ['Dein Hirn!', 'salz'], ['Schon gut.', 'geh']],
-    geh: ['Geh halt hin. Aber glaub ihm kein Wort!', ...ZU_KLIPP]
+    a: ['denkt', 'Na gut: Klipp ist wohl wirklich mal zur See gefahren.', ['Woher weißt du das?', 'jacke'], ['Das wusste ich!', 'geh']],
+    jacke: ['fluestert', 'Seine Kapitänsjacke! Die findet man nicht am Strand.', ['War er Kapitän?', 'salz'], ['Dann glaube ich ihm.', 'geh']],
+    salz: ['verrueckt', 'Vielleicht. Aber das Salzwasser hat sein Hirn versalzen!', ['Deins auch?', 'was'], ['Ich frage ihn selbst.', '!klipp']],
+    was: ['fragt', 'Mein was?', ['Dein Hirn!', 'salz'], ['Schon gut.', 'geh']],
+    geh: ['laestert', 'Geh halt hin. Aber glaub ihm kein Wort!', ...ZU_KLIPP]
   }, {
-    a: ['Suchst du Mäuseschätze? Goldene Löcher im Käse?', ['Die Schätze gibt es!', 'profi'], ['Hast du je gesucht?', 'knopf']],
-    profi: ['Dann hätte ich sie längst. Ich bin ein Profi!', ['Was hast du denn gefunden?', 'knopf'], ['Klipp weiß mehr als du.', 'geh']],
-    knopf: ['Drei Knöpfe und einen Stiefel. Einen linken!', ['Toll … Ich gehe zu Klipp.', '!klipp'], ['Und der rechte?', 'bein']],
-    bein: ['Brauche ich nicht. Ich habe ein Holzbein!', ['Wie praktisch!', 'geh'], ['Und sonst keine Schätze?', 'profi']],
-    geh: ['Dann geh doch zu deinem Klipp!', ...ZU_KLIPP]
+    a: ['lacht_2', 'Suchst du Mäuseschätze? Goldene Löcher im Käse?', ['Die Schätze gibt es!', 'profi'], ['Hast du je gesucht?', 'knopf']],
+    profi: ['prahlt', 'Dann hätte ich sie längst. Ich bin ein Profi!', ['Was hast du denn gefunden?', 'knopf'], ['Klipp weiß mehr als du.', 'geh']],
+    knopf: ['verlegen', 'Drei Knöpfe und einen Stiefel. Einen linken!', ['Toll … Ich gehe zu Klipp.', '!klipp'], ['Und der rechte?', 'bein']],
+    bein: ['prahlt', 'Brauche ich nicht. Ich habe ein Holzbein!', ['Wie praktisch!', 'geh'], ['Und sonst keine Schätze?', 'profi']],
+    geh: ['genervt', 'Dann geh doch zu deinem Klipp!', ...ZU_KLIPP]
   }, {
-    a: ['Mäuse haben auf einem Schiff nichts verloren!', ['Warum nicht?', 'kaese'], ['Klipp war Kapitän!', 'lach']],
-    kaese: ['Sie essen den Käse auf. Meinen Käse!', ['Du kannst doch teilen.', 'teilen'], ['Hast du noch welchen?', 'alle']],
-    teilen: ['Teilen? Das Wort kenne ich nicht.', ['Klipp kennt es bestimmt.', 'geh'], ['Und was sagst du zu Mäusen?', 'kaese']],
-    alle: ['Nein! Weil ihn die Mäuse … Ach, vergiss es!', ['Haha!', 'geh'], ['Du kannst doch teilen.', 'teilen']],
-    lach: ['Kapitän Klipp? Dass ich nicht lache!', ['Lach ruhig.', 'geh'], ['Und was warst du?', 'ober']],
-    ober: ['Küchenjunge … äh, Oberkapitän!', ['Küchenjunge? Haha!', 'geh'], ['Jawohl, Oberkapitän!', 'geh']],
-    geh: ['Na los, geh schon zu deinem Klipp!', ...ZU_KLIPP]
+    a: ['motzig', 'Mäuse haben auf einem Schiff nichts verloren!', ['Warum nicht?', 'kaese'], ['Klipp war Kapitän!', 'lach']],
+    kaese: ['genervt', 'Sie essen den Käse auf. Meinen Käse!', ['Du kannst doch teilen.', 'teilen'], ['Hast du noch welchen?', 'alle']],
+    teilen: ['denkt', 'Teilen? Das Wort kenne ich nicht.', ['Klipp kennt es bestimmt.', 'geh'], ['Und was sagst du zu Mäusen?', 'kaese']],
+    alle: ['motzig', 'Nein! Weil ihn die Mäuse … Ach, vergiss es!', ['Haha!', 'geh'], ['Du kannst doch teilen.', 'teilen']],
+    lach: ['lacht', 'Kapitän Klipp? Dass ich nicht lache!', ['Lach ruhig.', 'geh'], ['Und was warst du?', 'ober']],
+    ober: ['verlegen', 'Küchenjunge … äh, Oberkapitän!', ['Küchenjunge? Haha!', 'geh'], ['Jawohl, Oberkapitän!', 'geh']],
+    geh: ['laestert', 'Na los, geh schon zu deinem Klipp!', ...ZU_KLIPP]
   }];
   // Ältere Profile haben hier noch einen eigenen Preis gespeichert; er gilt nicht mehr
   const piratDaten = () => ({ pause: StorageModule.getProfilDaten('pirat')?.pause || null });
@@ -8110,8 +8129,12 @@ function revealWord() {
   function piratZeige(schritt) {
     piratGespraech.schritt = schritt;
     const { szene, fund } = piratGespraech;
-    const [text, ...antworten] = szene[schritt];
+    const [gesicht, text, ...antworten] = szene[schritt];
+    if (schritt === 'a') piratGesichterLaden(szene);
     document.getElementById('pirat-text').textContent = text;
+    const bild = document.getElementById('pirat-bild');
+    bild.src = piratBildPfad(gesicht);
+    bild.alt = PIRAT_GESICHTER[gesicht];
     const fundFeld = document.getElementById('pirat-fund');
     fundFeld.hidden = !fund;
     fundFeld.innerHTML = fund ? `<span class="pirat-fund-bild">${gegenstandBildHtml(fund)}</span><span><small>Dein Fund:</small>${escapeHtml(fund)}</span>` : '';
