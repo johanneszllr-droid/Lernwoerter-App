@@ -122,11 +122,11 @@ Das normale Lernen bleibt davon unberührt: Die Wörter behalten ihre Box und ih
 
 ### Das Tagesziel
 
-- Jede beantwortete Karte zählt – egal ob richtig oder falsch (Ausnahmen siehe unten).
-- **Ausnahme: Wörter von Gegenständen** aus dem Piratenspiel (z. B. Ruderboot, Pottasche) zählen nicht fürs Tagesziel. Sie werden ganz normal geübt und wandern durch die Boxen, aber das Tagesziel und damit die Dublonen gibt es nur für die übrigen Wörter. So bleibt der Grundwortschatz im Mittelpunkt. Als „geübt“ für die Streak zählt der Tag trotzdem.
-- **Ausnahme: Übungsdeck.** Auch diese Karten zählen nicht fürs Tagesziel, aber für die Streak. Dafür gibt es dort Dublonen.
+- Jede beantwortete Karte zählt – egal ob richtig oder falsch (Ausnahme siehe unten).
+- Auch **Wörter von Gegenständen** aus dem Piratenspiel (z. B. Ruderboot, Pottasche) zählen mit.
+- **Ausnahme: Übungsdeck.** Diese Karten zählen nicht fürs Tagesziel, aber für die Streak. Dafür gibt es dort Dublonen.
 - Ist das Tagesziel erreicht, erscheint eine **Erfolgsmeldung mit Ballons und Konfetti**. Die App liest dann nichts mehr vor. Ihr Kind klickt sich mit **Weiter** durch bis zu vier Schritte:
-  1. **Geschafft!** – mit Streak und dem Ergebnis des Tages.
+  1. **Geschafft!** – mit Streak und dem Ergebnis des Tages. Ein Wort, das erst im zweiten Versuch richtig war, zählt dabei als falsch (wie im Logbuch).
   2. **Deine Belohnung** – neuer Stand der Erfahrungspunkte (⭐), verdiente Dublonen und ggf. Rang-Aufstieg.
   3. **Neu entdeckt** – eine kleine Karte mit den Wörtern, die seit der letzten Meldung neu in Box 1 gekommen sind. Ohne neue Wörter entfällt dieser Schritt.
   4. **Wie geht es weiter?**
@@ -371,7 +371,7 @@ Der Grundgedanke: Wörter, die Ihr Kind sicher kann, kommen in immer größeren 
 
 ### Welches Wort kommt als nächstes?
 
-Beim normalen Lernen wählt die App rein zufällig aus allen Wörtern aus Box 1 bis 5, die heute dran sind. Jedes fällige Wort hat dieselbe Chance; wann ein Wort wieder dran ist, regeln allein die Abstände der Boxen.
+Beim normalen Lernen wählt die App zufällig aus allen Wörtern aus Box 1 bis 5, die heute dran sind. Wann ein Wort wieder dran ist, regeln allein die Abstände der Boxen. Eine Ausnahme sind die Wörter von Gegenständen: Neue mit ❓ kommen bevorzugt dran, nach jedem Gegenstands-Wort folgt aber erst ein anderes Wort, solange noch eins dran ist.
 
 Unter **Fokus-Wörter** kommen bis zu zehn Wörter pro Runde dran. Zuerst die aus der letzten Runde mit Fehlern, zuletzt die, die heute schon eine Dublone gebracht haben.
 
