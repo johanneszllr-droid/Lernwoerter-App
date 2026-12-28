@@ -381,7 +381,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .hafen-emoji { flex: 0 0 auto; width: 1.6em; font-size: 1.25rem; line-height: 1; text-align: center; background: none; border: 0; }
 .hafen-emoji img { display: block; width: 100%; aspect-ratio: 1; object-fit: contain; }
 .schatzkarte-mini.kompakt .hafen-emoji { width: 24px; }
-.karte-oeffnen { display: block; box-sizing: border-box; width: min(100%, 380px); margin: 0 auto 22px; padding: 8px 8px 0; border: 2px solid #b98f4a; border-radius: 16px; background: #f6e6bf; color: #5b3a12; font: inherit; cursor: pointer; box-shadow: 0 3px 8px rgba(90,61,28,.25); }
+.karte-oeffnen { display: block; box-sizing: border-box; width: min(100%, 380px); margin: 16px auto 22px; padding: 8px 8px 0; border: 2px solid #b98f4a; border-radius: 16px; background: #f6e6bf; color: #5b3a12; font: inherit; cursor: pointer; box-shadow: 0 3px 8px rgba(90,61,28,.25); }
 .karte-oeffnen:hover { filter: brightness(1.04); }
 .karte-oeffnen:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
 .karte-oeffnen-bild { display: block; overflow: hidden; border-radius: 10px; pointer-events: none; }
@@ -8776,10 +8776,6 @@ function revealWord() {
     const laufend = state.words.filter(w => box(w) >= 2 && box(w) <= 5);
     const teile = [];
 
-    // Schatzkarte als kleines Bild: der Weg zu den Inseln und Expeditionen
-    if (!serverMode) teile.push(`<button type="button" class="karte-oeffnen" onclick="UIController.schatzkarteOeffnen()">
-      <span class="karte-oeffnen-bild" aria-hidden="true">${SchatzkarteModule.svg(kartenStand(), besitztSchiff(), null, true)}</span>
-      <span class="karte-oeffnen-text">🗺️ Schatzkarte öffnen</span></button>`);
     // Neue Aufträge: die gerade entdeckten Wörter (B1, höchstens 15) als Pergament
     teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-aktiv-titel">
       <div class="schatzkarte">
@@ -8789,13 +8785,17 @@ function revealWord() {
           : '<p class="schatzkarte-leer">Noch leer. Beim Entdecken kommen gleich neue Wörter dazu.</p>'}
       </div>
     </section>`);
+    // Schatzkarte als kleines Bild: der Weg zu den Inseln und Expeditionen
+    if (!serverMode) teile.push(`<button type="button" class="karte-oeffnen" onclick="UIController.schatzkarteOeffnen()">
+      <span class="karte-oeffnen-bild" aria-hidden="true">${SchatzkarteModule.svg(kartenStand(), besitztSchiff(), null, true)}</span>
+      <span class="karte-oeffnen-text">🗺️ Schatzkarte öffnen</span></button>`);
     const schiff = schiffHtml();
     if (schiff) teile.push(schiff);
     const saison = saisonHtml();
     if (saison) teile.push(saison);
     document.getElementById('hafen-einleitung').textContent = serverMode
       ? 'Hier siehst du deine neuen Aufträge.'
-      : 'Hier liegt deine Schatzkarte. Darunter siehst du deine neuen Aufträge.';
+      : 'Hier siehst du deine neuen Aufträge. Darunter liegt deine Schatzkarte.';
 
     document.getElementById('hafen-inhalt').innerHTML = teile.join('');
     // Glanz-Takt: jede glänzende Karte (Saison-Skin) startet zu einem eigenen Zeitpunkt (siehe CSS karte-glanz)
