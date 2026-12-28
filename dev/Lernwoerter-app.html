@@ -1433,7 +1433,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
  </dialog>
  <dialog id="gebaut-dialog" class="gebaut-dialog" aria-labelledby="gebaut-titel">
   <h2 id="gebaut-titel">🔨 Gebaut!</h2>
-  <form id="gebaut-taufe" onsubmit="event.preventDefault(); UIController.gegenstandTaufen()">
+  <form id="gebaut-taufe" novalidate onsubmit="event.preventDefault(); UIController.gegenstandTaufen()">
    <ul id="gebaut-liste" class="gebaut-liste"></ul>
    <p class="gebaut-text"></p>
    <div class="gebaut-knoepfe">
@@ -3335,9 +3335,9 @@ const GEGENSTAND_DATEN = {
     {"ergebnis": "Sanduhr", "zutaten": ["Brett", "Quarzsand", "Glas"]},
     {"ergebnis": "Kupfer", "zutaten": ["Lehmofen", "Kohle", "Kupfererz"]},
     {"ergebnis": "Kupferkessel", "zutaten": ["Kupfer", "Hammer"]},
-    {"ergebnis": "Messing", "zutaten": ["Kupfer", "Zink"]},
+    {"ergebnis": "Messing", "zutaten": ["Kupfer", "Zink", "Lehmofen", "Kohle"]},
     {"ergebnis": "Sturmsegel", "zutaten": ["Segeltuch", "Seil", "Messing"]},
-    {"ergebnis": "Kiel", "zutaten": ["Planke", "Stein"]},
+    {"ergebnis": "Kiel", "zutaten": ["Planke", "Nagel", "Kupfer"]},
     {"ergebnis": "Sturmsegler", "zutaten": ["Küstensegler", "Sturmsegel", "Kiel", "Teer"], "schiff": true},
     {"ergebnis": "Rettungsring", "zutaten": ["Kork", "Stoff", "Seil"]},
     {"ergebnis": "Sturmlaterne", "zutaten": ["Laterne", "Messing", "Öl"]},
@@ -9358,8 +9358,10 @@ function revealWord() {
   // Taufe: Gebaute Gegenstände, deren Wort noch in Box 1 liegt, bekommen gleich hier ihren Namen.
   // Richtig geschrieben → Box 2, der Gegenstand gehört sofort dem Kind. Falsch oder „Später“ → bleibt in Box 1.
   let taufNamen = [];
+  let taufeVorlesen = null;
   const taufWort = name => GegenstandModule.wortVon(name, state.words);
   // nachholen: Taufe beim Antippen eines ❓-Gegenstands in der Schatztruhe (nicht direkt nach dem Bauen)
+  // type="email" wie beim Lernen: So zeigt die Tastatur keine Wortvorschläge (novalidate am Formular, sonst blockt der Browser)
   function zeigeGebaut(namen, nachholen = false) {
     taufNamen = namen.filter(n => (taufWort(n)?.userdaten?.box ?? 0) <= 1);
     const zwei = namen.length > 1;
@@ -9368,7 +9370,7 @@ function revealWord() {
     document.getElementById('gebaut-liste').innerHTML = namen.map(name => {
       const wort = taufWort(name)?.stammdaten?.wort || name;
       const unten = taufNamen.includes(name)
-        ? `<span class="gebaut-eingabe-zeile"><input class="gebaut-eingabe" data-taufe="${escapeHtml(name)}" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Schreib den Namen des neuen Gegenstands">`
+        ? `<span class="gebaut-eingabe-zeile"><input class="gebaut-eingabe" data-taufe="${escapeHtml(name)}" data-wort="${escapeHtml(wort)}" type="email" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Schreib den Namen des neuen Gegenstands">`
           + `<button type="button" class="gebaut-vorlesen" data-vorlesen="${escapeHtml(wort)}" aria-label="Namen vorlesen" title="Vorlesen">🔊</button></span>`
         : `<span class="gebaut-wort">${escapeHtml(wort)}</span>`;
       return `<li><span class="gebaut-bild">${gegenstandBildHtml(name)}</span>${unten}</li>`;
@@ -9382,6 +9384,13 @@ function revealWord() {
     document.getElementById('gebaut-spaeter').hidden = !taufe;
     document.getElementById('gebaut-fertig').hidden = taufe;
     if (!nachholen) AudioModule.playDailyGoalSuccess();
+    // Jeden Namen einmal von selbst vorlesen, sobald sein Feld dran ist (nach dem Bauen erst nach dem Erfolgston)
+    let pause = nachholen ? 300 : 900;
+    document.querySelectorAll('#gebaut-liste .gebaut-eingabe').forEach(feld => feld.addEventListener('focus', () => {
+      clearTimeout(taufeVorlesen);
+      taufeVorlesen = setTimeout(() => { if (feld.isConnected && document.getElementById('gebaut-dialog').open) speakWord(feld.dataset.wort); }, pause);
+      pause = 0;
+    }, { once: true }));
     document.getElementById('gebaut-dialog').showModal();
     document.querySelector('#gebaut-liste .gebaut-eingabe')?.focus();
   }
