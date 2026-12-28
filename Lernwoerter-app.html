@@ -4495,6 +4495,10 @@ const SchatzkarteModule = (() => {
   ];
   const REIHE_ABSTAND = 175;
   const schiffBild = name => `./images/items/${encodeURIComponent(GEGENSTAND_DATEN.bilder[name])}.webp`;
+  // Die Schiffsbilder zeigen mit dem Bug nach links, nur das U-Boot nach rechts. Auf der Karte wird das Bild
+  // gespiegelt, wenn es nicht in Fahrtrichtung zeigt (der Weg ist eine Schlangenlinie: mal nach rechts, mal nach links).
+  const BUG_RECHTS = new Set(['U-Boot']);
+  const schiffSpiegeln = (name, nachRechts) => BUG_RECHTS.has(name) !== nachRechts;
   // Inseln über die festen hinaus (eigene Etiketten) liegen in Fünferreihen oberhalb der Gebiete
   const plaetze = (liste, extraReihen) => liste.map(([name, emoji], i) => {
     const n = i - INSEL_PLAETZE.length, reihe = Math.floor(n / 5) + 1;
@@ -4575,6 +4579,17 @@ const SchatzkarteModule = (() => {
   }
   // Küste in Tusche: zwei feine Wasserlinien um die Insel, wie auf alten Seekarten
   const kueste = (x, y, r, seed) => [1.16, 1.32].map((f, i) => `<path d="${umriss(x, y, r, seed, f)}" fill="none" stroke="#5a3d1c" stroke-width="1" opacity="${[.5, .28][i]}"/>`).join('');
+  // Großer Leuchtturm statt Symbol auf der Insel „Leuchtturm der Geistesblitze“ (Etikett Technik). Nullpunkt = Inselmitte.
+  // Gleiche Zeichnung in App und dashboard/schatzkarte.html.
+  const leuchtturm = (x, y, bewegt) => `<g class="karte-leuchtturm" transform="translate(${x} ${y + 5}) scale(.88)" stroke="#5a3d1c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#ffd84a" stroke="none" opacity=".6"><path d="M-5 -53 L-66 -68 V-38 Z M5 -53 L66 -68 V-38 Z"/>${bewegt ? '<animate attributeName="opacity" values=".7;.2;.7" dur="2.6s" repeatCount="indefinite"/>' : ''}</g>
+    <path d="M-25 20 Q-24 9 -13 11 Q0 5 13 11 Q24 9 25 20 Q0 27 -25 20 Z" fill="#a8927a"/>
+    <path d="M-14 15 L-8.5 -42 H8.5 L14 15 Q0 20 -14 15 Z" fill="#fffaf0"/>
+    <path d="M-9.7 -30 H9.7 L11 -16 H-11 Z M-12.3 -2 H12.3 L13.5 10 Q0 14 -13.5 10 Z" fill="#cf3a2b" stroke-width="1"/>
+    <path d="M-4 17 V9 Q0 3 4 9 V17 Z M-2 -11 h4 v6 h-4 Z M-2 -38 h4 v5 h-4 Z" fill="#5a3d1c" stroke="none"/>
+    <rect x="-6.5" y="-60" width="13" height="15" fill="#ffe97a"/><path d="M0 -60 V-45" stroke-width="1"/>
+    <path d="M-12 -45 H12 V-41 H-12 Z" fill="#7a4a24"/>
+    <path d="M-9.5 -60 Q-6 -70 0 -71 Q6 -70 9.5 -60 Z" fill="#cf3a2b"/><path d="M0 -71 V-76"/></g>`;
   // Tuschezeichnung je Gebiet (statt Farbflächen): Platz auf der Karte + Zeichnung um den Nullpunkt
   function gebietsBilder(versatzY) {
     const T = '#5a3d1c', P = '#f3e6c6';
@@ -4763,7 +4778,7 @@ const SchatzkarteModule = (() => {
            <path d="${aussen}" fill="url(#karte-glanz)"/>`
         : `<path d="${aussen}" fill="url(#seekarte-land)" stroke="#5a3d1c" stroke-width="1.8"/>
            <path d="${innen}" fill="none" stroke="#5a3d1c" stroke-width=".9" stroke-dasharray="2 4" opacity=".55"/>`;
-      s += `<text x="${x}" y="${y + 10}" text-anchor="middle" class="karte-insel-emoji">${emoji}</text>
+      s += `${name === 'Technik' ? leuchtturm(x, y, bewegt) : `<text x="${x}" y="${y + 10}" text-anchor="middle" class="karte-insel-emoji">${emoji}</text>`}
         <text x="${x}" y="${y + 52}" text-anchor="middle" class="karte-insel-name">${InselName.zeilen(name).map((zeile, k) => `<tspan x="${x}" dy="${k * 16}">${esc(zeile)}</tspan>`).join('')}</text>
         ${inselNummer(name, x, y, '#a3361f')}`;
       // Antippfläche über der ganzen Insel samt Namen: startet oder öffnet die Expedition
@@ -4788,9 +4803,12 @@ const SchatzkarteModule = (() => {
       const ziel = inseln[letzte];
       const [sx, sy] = ziel ? [ziel[2] + 58, ziel[3] - 22] : [hafen[0] + 48, hafen[1] - 8];
       const groesse = schiff === 'Ruderboot' ? 72 : 96;
+      // Fahrtrichtung: zur nächsten Station; an der letzten bleibt die Richtung, aus der das Schiff kam
+      const von = Math.min(letzte + 1, anleger.length - 2);
+      const spiegeln = schiffSpiegeln(schiff, anleger[von + 1][0] > anleger[von][0]);
       s += `<g class="karte-schiff" data-schiff="${esc(schiff)}" transform="translate(${sx} ${sy})" pointer-events="none">
         <ellipse cx="0" cy="16" rx="22" ry="5" fill="#5a3d1c" opacity=".3"/>
-        <image x="${-groesse / 2}" y="${18 - groesse}" width="${groesse}" height="${groesse}" preserveAspectRatio="xMidYMid meet" href="${schiffBild(schiff)}"/>
+        <image x="${-groesse / 2}" y="${18 - groesse}" width="${groesse}" height="${groesse}" preserveAspectRatio="xMidYMid meet" href="${schiffBild(schiff)}"${spiegeln ? ' transform="scale(-1 1)"' : ''}/>
       </g>`;
     }
 
