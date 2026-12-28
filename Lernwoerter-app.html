@@ -8915,12 +8915,12 @@ function revealWord() {
     }
     if (GegenstandModule.baubar(name)) zeigeBauplan(name);
   }
-  // Insel auf der Schatzkarte angetippt: wie die Karte im Hafen (Expedition fortsetzen oder starten, sonst Voraussetzungen)
+  // Insel auf der Schatzkarte angetippt: wie die Karte im Hafen (Expedition fortsetzen oder starten, sonst Voraussetzungen).
+  // Die Schatzkarte bleibt dabei offen; erst expeditionAntippen schließt sie, wenn es wirklich losgeht.
   function karteInselAntippen(insel) {
     const daten = ladeExpeditionen();
     const muenze = daten.laufend[insel] ? true : ExpeditionModule.naechsteMuenze(daten, insel);
     if (!muenze) { alert(`Du hast ${InselName.wo(insel)} schon alle Münzen erobert! ✓`); return; }
-    document.getElementById('karte-dialog').close();
     if (!daten.laufend[insel] && ExpeditionModule.fehlende(state.words, insel, rangIndex(), muenze).length) expeditionVoraussetzungen(insel);
     else expeditionAntippen(insel);
   }
@@ -8995,6 +8995,7 @@ function revealWord() {
         return;
       }
     }
+    document.getElementById('karte-dialog').close();
     state.expeditionInsel = insel;
     state.selectedBoxFilter = 'expedition';
     document.querySelectorAll('.btn-filter').forEach(btn => btn.classList.remove('active'));
