@@ -122,11 +122,11 @@ Das normale Lernen bleibt davon unberührt: Die Wörter behalten ihre Box und ih
 
 ### Das Tagesziel
 
-- Jede beantwortete Karte zählt – egal ob richtig oder falsch (Ausnahmen siehe unten).
-- **Ausnahme: Wörter von Gegenständen** aus dem Piratenspiel (z. B. Ruderboot, Pottasche) zählen nicht fürs Tagesziel. Sie werden ganz normal geübt und wandern durch die Boxen, aber das Tagesziel und damit die Dublonen gibt es nur für die übrigen Wörter. So bleibt der Grundwortschatz im Mittelpunkt. Als „geübt“ für die Streak zählt der Tag trotzdem.
-- **Ausnahme: Übungsdeck.** Auch diese Karten zählen nicht fürs Tagesziel, aber für die Streak. Dafür gibt es dort Dublonen.
+- Jede beantwortete Karte zählt – egal ob richtig oder falsch (Ausnahme siehe unten).
+- Auch **Wörter von Gegenständen** aus dem Piratenspiel (z. B. Ruderboot, Pottasche) zählen mit.
+- **Ausnahme: Übungsdeck.** Diese Karten zählen nicht fürs Tagesziel, aber für die Streak. Dafür gibt es dort Dublonen.
 - Ist das Tagesziel erreicht, erscheint eine **Erfolgsmeldung mit Ballons und Konfetti**. Die App liest dann nichts mehr vor. Ihr Kind klickt sich mit **Weiter** durch bis zu vier Schritte:
-  1. **Geschafft!** – mit Streak und dem Ergebnis des Tages.
+  1. **Geschafft!** – mit Streak und dem Ergebnis des Tages. Ein Wort, das erst im zweiten Versuch richtig war, zählt dabei als falsch (wie im Logbuch).
   2. **Deine Belohnung** – neuer Stand der Erfahrungspunkte (⭐), verdiente Dublonen und ggf. Rang-Aufstieg.
   3. **Neu entdeckt** – eine kleine Karte mit den Wörtern, die seit der letzten Meldung neu in Box 1 gekommen sind. Ohne neue Wörter entfällt dieser Schritt.
   4. **Wie geht es weiter?**
@@ -239,7 +239,7 @@ Für den Aufstieg braucht Ihr Kind außer den Erfahrungspunkten auch die **Gegen
 
 **Gegenstände finden:** Auf dem Weg zum nächsten Rang verteilen sich die Grundstoffe dieses Rangs gleichmäßig über die Erfahrungspunkte. Beispiel: Liegen 100 Punkte zwischen zwei Rängen und gibt es 5 Grundstoffe, kommt alle 20 Punkte einer dazu, in zufälliger Reihenfolge. Er landet als neuer Auftrag in Box 1. Damit nicht zu viele Spielwörter auf einmal geübt werden, liegen **höchstens 3 Gegenstände mit ❓** gleichzeitig da. Weitere Funde kommen nach, sobald Ihr Kind eins der Wörter richtig geschrieben hat; verloren geht dabei nichts. Aus den Grundstoffen baut Ihr Kind in der Werkstatt weitere Gegenstände.
 
-**Werkstatt:** Gegenstände werden in die Werkstatt gezogen oder dort angetippt. Passen sie zusammen, kann Ihr Kind etwas Neues bauen. Gegenstände mit ❓ liegen in Box 1: Das Kind lernt ihr Wort beim Entdecken, danach gehört der Gegenstand ihm (ab Box 2, ✅ *hast du*). **Taufe:** Direkt nach dem Bauen schreibt Ihr Kind den Namen des neuen Gegenstands (🔊 liest ihn vor). Richtig geschrieben kommt das Wort sofort in Box 2, und der Gegenstand gehört ihm. Bei einem Fehler oder mit *Später* bleibt das Wort mit ❓ in Box 1 und wird beim Entdecken gelernt. Im Rang-Panel zeigt jeder verlangte Gegenstand seinen Status: ✅ *hast du*, ❓ *Wort lernen*, *noch bauen* oder *noch finden*.
+**Werkstatt:** Gegenstände werden in die Werkstatt gezogen oder dort angetippt. Passen sie zusammen, kann Ihr Kind etwas Neues bauen. Gegenstände mit ❓ liegen in Box 1: Das Kind lernt ihr Wort beim Entdecken, danach gehört der Gegenstand ihm (ab Box 2, ✅ *hast du*). **Taufe:** Direkt nach dem Bauen schreibt Ihr Kind den Namen des neuen Gegenstands (die App liest ihn einmal vor, 🔊 wiederholt ihn). Richtig geschrieben kommt das Wort sofort in Box 2, und der Gegenstand gehört ihm. Bei einem Fehler oder mit *Später* bleibt das Wort mit ❓ in Box 1 und wird beim Entdecken gelernt. Im Rang-Panel zeigt jeder verlangte Gegenstand seinen Status: ✅ *hast du*, ❓ *Wort lernen*, *noch bauen* oder *noch finden*.
 
 **Sammlung:** Die Gegenstände sind in zwei Bereiche geteilt. Unter **🔨 Für die Werkstatt** liegen zuerst die neuen Gegenstände mit ❓, dann alles, was Ihr Kind noch für ein Rezept, einen Rang oder ein neues Gebiet braucht. Was nirgends mehr gebraucht wird, wandert in die zugeklappte **📚 Sammlung**. Beispiel: Die Stiefel liegen dort, sobald Ihr Kind Schiffsjunge ist. Es geht nichts verloren: Wird ein Gegenstand wieder gebraucht, kommt er von selbst zurück.
 
@@ -371,7 +371,7 @@ Der Grundgedanke: Wörter, die Ihr Kind sicher kann, kommen in immer größeren 
 
 ### Welches Wort kommt als nächstes?
 
-Beim normalen Lernen wählt die App rein zufällig aus allen Wörtern aus Box 1 bis 5, die heute dran sind. Jedes fällige Wort hat dieselbe Chance; wann ein Wort wieder dran ist, regeln allein die Abstände der Boxen.
+Beim normalen Lernen wählt die App zufällig aus allen Wörtern aus Box 1 bis 5, die heute dran sind. Wann ein Wort wieder dran ist, regeln allein die Abstände der Boxen. Eine Ausnahme sind die Wörter von Gegenständen: Neue mit ❓ kommen bevorzugt dran, nach jedem Gegenstands-Wort folgt aber erst ein anderes Wort, solange noch eins dran ist.
 
 Unter **Fokus-Wörter** kommen bis zu zehn Wörter pro Runde dran. Zuerst die aus der letzten Runde mit Fehlern, zuletzt die, die heute schon eine Dublone gebracht haben.
 
