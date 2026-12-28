@@ -4707,7 +4707,7 @@ const SchatzkarteModule = (() => {
   // stand: entdeckte Inseln in der Reihenfolge der Entdeckung, [{ insel, stufe }] (stufe 0 = noch keine Münze, 1–5 = höchste Münze)
   // stand[].begonnen: Expedition gestartet oder Münze erobert; nur dorthin führen Schiff und rote Strecke
   // schiff: Name des besten Schiffs, das dem Kind gehört (null = noch keins, dann zeigt die Karte auch keins)
-  // stand[].lauf: laufende Expedition { fertig, gesamt, nr (Münze 0–4) } → Schild mit Münze und Stand
+  // stand[].ziel: nächste Münze { nr (0–4), fehlt (Wörter bis dahin), laeuft (Expedition begonnen) } → Schild „noch 3 Wörter“
   // stand[].gesperrt: für die nächste Münze fehlt noch etwas (🔒)
   // neu: Name der gerade gekauften Insel, über ihr verzieht sich der Nebel
   // mini: kleines Standbild für den Knopf im Hafen, ohne Namen, Schilder, Bewegung und Antippflächen
@@ -4803,23 +4803,23 @@ const SchatzkarteModule = (() => {
            <path d="${aussen}" fill="url(#karte-glanz)"/>`
         : `<path d="${aussen}" fill="url(#seekarte-land)" stroke="#5a3d1c" stroke-width="1.8"/>
            <path d="${innen}" fill="none" stroke="#5a3d1c" stroke-width=".9" stroke-dasharray="2 4" opacity=".55"/>`;
-      const { lauf, gesperrt } = stand[i];
+      const { ziel, gesperrt } = stand[i];
       s += `${name === 'Technik' ? leuchtturm(x, y, bewegt) : `<text x="${x}" y="${y + 10}" text-anchor="middle" class="karte-insel-emoji">${emoji}</text>`}
         ${mini ? '' : `<text x="${x}" y="${y + 52}" text-anchor="middle" class="karte-insel-name">${InselName.zeilen(name).map((zeile, k) => `<tspan x="${x}" dy="${k * 16}">${esc(zeile)}</tspan>`).join('')}</text>`}
         ${inselNummer(name, x, y, '#a3361f')}`;
       if (mini) return;
-      // Schild über der Insel: Münze, um die es geht, und Stand der Expedition („2/5“) oder 🔒
-      const schild = lauf ? `${lauf.fertig}/${lauf.gesamt}` : gesperrt ? '🔒' : '';
+      // Schild über der Insel: 🔒 oder die nächste Münze und wie viele Wörter bis dahin fehlen
+      const schild = gesperrt ? '🔒' : ziel ? `noch ${ziel.fehlt} ${ziel.fehlt === 1 ? 'Wort' : 'Wörter'}` : '';
       if (schild) {
-        const breite = lauf ? schild.length * 8.2 + 36 : 32;
+        const breite = gesperrt ? 32 : schild.length * 8.2 + 34;
         // Beim hohen Leuchtturm links daneben, sonst verdeckt es den Gebietsnamen
         const [mx, oben] = name === 'Technik' ? [x - 50 - breite / 2, y - 6] : [x, y - 62];
         s += `<g class="karte-schild"><rect x="${mx - breite / 2}" y="${oben}" width="${breite}" height="24" rx="12" fill="#fffaf0" stroke="#5a3d1c" stroke-width="1.5"/>
-          ${lauf ? `<circle cx="${mx - breite / 2 + 14}" cy="${oben + 12}" r="7" fill="${MATERIAL[lauf.nr].farbe}" stroke="#5b3a16" stroke-width="1.3"/>` : ''}
-          <text x="${lauf ? mx + 9 : mx}" y="${oben + 17}" text-anchor="middle" font-size="15" font-weight="800" fill="#3b2a14">${esc(schild)}</text></g>`;
+          ${gesperrt ? '' : `<circle cx="${mx - breite / 2 + 14}" cy="${oben + 12}" r="7" fill="${MATERIAL[ziel.nr].farbe}" stroke="#5b3a16" stroke-width="1.3"/>`}
+          <text x="${gesperrt ? mx : mx + 9}" y="${oben + 17}" text-anchor="middle" font-size="15" font-weight="800" fill="#3b2a14">${esc(schild)}</text></g>`;
       }
-      const ansage = lauf ? `Expedition, ${lauf.fertig} von ${lauf.gesamt} Wörtern geschafft, Ziel ${MATERIAL[lauf.nr].name}`
-        : gesperrt ? 'Expedition gesperrt. Antippen zeigt, was fehlt' : stufe === 5 ? 'alle Münzen erobert' : 'Expedition starten';
+      const ansage = gesperrt ? 'Expedition gesperrt. Antippen zeigt, was fehlt'
+        : ziel ? `${schild} bis ${MATERIAL[ziel.nr].name}. Expedition ${ziel.laeuft ? 'fortsetzen' : 'starten'}` : 'alle Münzen erobert';
       // Antippfläche über der ganzen Insel samt Namen: startet oder öffnet die Expedition
       s += `<g class="karte-insel-klick" data-insel="${esc(name)}" role="button" tabindex="0" aria-label="${esc(InselName.titel(name))}: ${esc(ansage)}">
         <ellipse class="karte-insel-ring" cx="${x}" cy="${y + 8}" rx="62" ry="58" fill="#fff" fill-opacity="0" stroke="#a3361f" stroke-opacity="0" stroke-width="0"/></g>`;
@@ -8828,16 +8828,17 @@ function revealWord() {
     return `<svg class="muenz-symbol muenze-${key}" viewBox="0 0 40 40" aria-hidden="true" focusable="false"><circle cx="20" cy="20" r="18" fill="var(--m1)" stroke="var(--m3)" stroke-width="3"/><circle cx="20" cy="20" r="12" fill="none" stroke="var(--m2)" stroke-width="2.5"/><path d="M14 15 Q20 10 26 15" stroke="var(--m2)" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`;
   }
 
-  // Entdeckte Inseln für die Schatzkarte, dazu der Stand der laufenden Expedition und ob die nächste Münze gesperrt ist
+  // Entdeckte Inseln für die Schatzkarte, dazu die nächste Münze mit der Zahl der fehlenden Wörter und ob sie gesperrt ist
   function kartenStand() {
     const daten = ladeExpeditionen();
     return entdeckteInseln().map(e => {
       const exp = daten.laufend[e.insel];
-      if (exp) {
-        return { ...e, lauf: { ...ExpeditionModule.fortschritt(state.words, exp), nr: ExpeditionModule.LEITER.findIndex(m => m.key === exp.muenze) } };
-      }
-      const muenze = ExpeditionModule.naechsteMuenze(daten, e.insel);
-      return { ...e, gesperrt: Boolean(muenze) && ExpeditionModule.fehlende(state.words, e.insel, rangIndex(), muenze).length > 0 };
+      const muenze = exp ? ExpeditionModule.muenzeInfo(exp.muenze) : ExpeditionModule.naechsteMuenze(daten, e.insel);
+      if (!muenze) return e;
+      const stand = exp && ExpeditionModule.fortschritt(state.words, exp);
+      return { ...e,
+        ziel: { nr: ExpeditionModule.LEITER.findIndex(m => m.key === muenze.key), laeuft: Boolean(exp), fehlt: exp ? stand.gesamt - stand.fertig : muenze.woerter },
+        gesperrt: !exp && ExpeditionModule.fehlende(state.words, e.insel, rangIndex(), muenze).length > 0 };
     });
   }
 
