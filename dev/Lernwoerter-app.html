@@ -3274,7 +3274,8 @@ const RangModule = (() => {
     { ab: 1500,  name: 'Navigator',    emoji: '🗺️', bild: 'Navigator' },
     { ab: 3000,  name: 'Steuermann',   emoji: '🧭', bild: 'Steuermann' },
     { ab: 6000,  name: 'Kapitän',      emoji: '🛳️', bild: 'Kapitaen' },
-    { ab: 12000, name: 'Admiral',      emoji: '👑', bild: 'Admiral' }
+    { ab: 12000, name: 'Admiral',      emoji: '👑', bild: 'Admiral' },
+    { ab: 20000, name: 'Entdecker',    emoji: '🔭', bild: 'Entdecker' }
   ];
   function index(hoechststand) {
     let i = 0;
@@ -3308,9 +3309,9 @@ const RangModule = (() => {
 // ============================================================================
 // >>> GEGENSTAND-DATEN (erzeugt mit .claude/scripts/app_gegenstaende.py aus dashboard/spielwelt-daten.js, nicht von Hand ändern)
 const GEGENSTAND_DATEN = {
-  stand: "10.12.2026",
+  stand: "28.12.2026",
   // alle Gegenstände der ersten Fassung in Board-Reihenfolge (F-38)
-  namen: ["Stoff", "Schnur", "Piratenhemd", "Leder", "Nagel", "Hammer", "Stiefel", "Treibholz", "Säge", "Planke", "Teer", "Boot", "Hobel", "Brett", "Paddel", "Ruderboot", "Schaufel", "Wabe", "Wachs", "Honig", "Kerze", "Kompassgehäuse", "Kompassnadel", "Kompass", "Pottasche", "Muschel", "Stein", "Mörser", "Kalk", "Quarzsand", "Lehm", "Lehmofen", "Kohle", "Glas", "Fernrohr", "Steuerrad", "Segeltuch", "Segel", "Seil", "Küstensegler", "Laterne", "Spitzhacke", "Hartkeks", "Gewürzbeutel", "Salz", "Sanduhr", "Kupfererz", "Kupfer", "Kupferkessel", "Medizin", "Zitrone", "Sextant", "Seekarte", "Zink", "Messing", "Sturmsegel", "Kiel", "Sturmsegler", "Kork", "Rettungsring", "Öl", "Sturmlaterne", "Logbuch", "Zinn", "Ziegel", "Blasebalg", "Schmelzofen", "Bronze", "Schiffsglocke", "Gold", "Galionsfigur", "Achterdeck", "Anker", "Mast", "Takelage", "Krähennest", "Fregatte", "Goldlaterne", "Fackel", "Fass", "Salpeter", "Schwefel", "Schwarzpulver", "Zündschnur", "Sprengladung", "Kapitänskajüte", "Piratenkodex", "Eisenerz", "Schamottstein", "Doppelter Blasebalg", "Hochofen", "Eisen", "Panzerung", "Kanone", "Stahl", "Enterhaken", "Blei", "Linse", "Teleskop", "Sternwarte", "Expeditionsschiff", "Harpune", "Scheinwerfer", "Goldkompass", "Admiralssäbel", "Pistole", "Aquarium", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Fisch", "Goldfisch", "Meerwasseraquarium", "Dreispitz", "Taschenuhr", "Schiffschronometer", "Ambra", "Süßholz", "Duftöl", "Flakon", "Parfüm", "Kanonenkugel", "Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett", "Lupe", "Bullauge", "Spiegel", "Periskop", "U-Boot", "Papagei"],
+  namen: ["Stoff", "Schnur", "Piratenhemd", "Leder", "Nagel", "Hammer", "Stiefel", "Treibholz", "Säge", "Planke", "Teer", "Boot", "Hobel", "Brett", "Paddel", "Ruderboot", "Schaufel", "Wabe", "Wachs", "Honig", "Kerze", "Kompassgehäuse", "Kompassnadel", "Kompass", "Pottasche", "Muschel", "Stein", "Mörser", "Kalk", "Quarzsand", "Lehm", "Lehmofen", "Kohle", "Glas", "Fernrohr", "Steuerrad", "Segeltuch", "Segel", "Seil", "Küstensegler", "Laterne", "Spitzhacke", "Hartkeks", "Gewürzbeutel", "Salz", "Sanduhr", "Kupfererz", "Kupfer", "Kupferkessel", "Medizin", "Zitrone", "Sextant", "Seekarte", "Zink", "Messing", "Sturmsegel", "Kiel", "Sturmsegler", "Kork", "Rettungsring", "Öl", "Sturmlaterne", "Logbuch", "Zinn", "Ziegel", "Blasebalg", "Schmelzofen", "Bronze", "Schiffsglocke", "Gold", "Galionsfigur", "Achterdeck", "Anker", "Mast", "Takelage", "Krähennest", "Fregatte", "Goldlaterne", "Fackel", "Fass", "Salpeter", "Schwefel", "Schwarzpulver", "Zündschnur", "Sprengladung", "Kapitänskajüte", "Piratenkodex", "Eisenerz", "Schamottstein", "Doppelter Blasebalg", "Hochofen", "Eisen", "Stahl", "Harpune", "Blei", "Linse", "Scheinwerfer", "Goldkompass", "Admiralssäbel", "Pistole", "Aquarium", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Angelhaken", "Angel", "Wurm", "Fisch", "Goldfisch", "Meerwasseraquarium", "Dreispitz", "Taschenuhr", "Schiffschronometer", "Ambra", "Süßholz", "Duftöl", "Flakon", "Parfüm", "Panzerung", "Kanone", "Enterhaken", "Teleskop", "Sternwarte", "Expeditionsschiff", "Kanonenkugel", "Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett", "Lupe", "Bullauge", "Spiegel", "Periskop", "U-Boot", "Papagei"],
   // Rezepte: Zutaten werden nicht verbraucht (F-33); schiff = Schiffs-Rezept
   rezepte: [
     {"ergebnis": "Piratenhemd", "zutaten": ["Stoff", "Schnur"]},
@@ -3362,17 +3363,14 @@ const GEGENSTAND_DATEN = {
     {"ergebnis": "Doppelter Blasebalg", "zutaten": ["Blasebalg", "Messing", "Leder"]},
     {"ergebnis": "Hochofen", "zutaten": ["Schamottstein", "Bronze", "Doppelter Blasebalg"]},
     {"ergebnis": "Eisen", "zutaten": ["Eisenerz", "Kohle", "Hochofen"]},
-    {"ergebnis": "Panzerung", "zutaten": ["Planke", "Eisen"]},
     {"ergebnis": "Stahl", "zutaten": ["Eisen", "Kohle", "Hochofen"]},
-    {"ergebnis": "Enterhaken", "zutaten": ["Stahl", "Seil"]},
+    {"ergebnis": "Harpune", "zutaten": ["Brett", "Seil", "Stahl"]},
     {"ergebnis": "Linse", "zutaten": ["Glas", "Blei", "Hochofen", "Kohle"]},
-    {"ergebnis": "Teleskop", "zutaten": ["Linse", "Messing", "Gold"]},
-    {"ergebnis": "Sternwarte", "zutaten": ["Achterdeck", "Glas", "Messing"]},
-    {"ergebnis": "Expeditionsschiff", "zutaten": ["Fregatte", "Panzerung", "Kanone", "Enterhaken", "Teleskop", "Sternwarte"], "schiff": true},
-    {"ergebnis": "Harpune", "zutaten": ["Brett", "Eisen", "Stahl"]},
     {"ergebnis": "Scheinwerfer", "zutaten": ["Linse", "Goldlaterne", "Messing"]},
     {"ergebnis": "Goldkompass", "zutaten": ["Kompass", "Gold"]},
     {"ergebnis": "Aquarium", "zutaten": ["Wachs", "Messing", "Glas"]},
+    {"ergebnis": "Angel", "zutaten": ["Brett", "Schnur", "Angelhaken"]},
+    {"ergebnis": "Fisch", "zutaten": ["Angel", "Wurm"]},
     {"ergebnis": "Goldfisch", "zutaten": ["Gold", "Fisch"]},
     {"ergebnis": "Meerwasseraquarium", "zutaten": ["Aquarium", "Krabbe", "Kleinkrake", "Muschel", "Seestern", "Koralle", "Goldfisch"]},
     {"ergebnis": "Taschenuhr", "zutaten": ["Sanduhr", "Messing", "Stahl"]},
@@ -3380,28 +3378,33 @@ const GEGENSTAND_DATEN = {
     {"ergebnis": "Duftöl", "zutaten": ["Ambra", "Süßholz", "Zitrone"]},
     {"ergebnis": "Flakon", "zutaten": ["Blei", "Glas", "Messing"]},
     {"ergebnis": "Parfüm", "zutaten": ["Duftöl", "Flakon"]},
+    {"ergebnis": "Panzerung", "zutaten": ["Planke", "Eisen"]},
+    {"ergebnis": "Enterhaken", "zutaten": ["Stahl", "Seil"]},
+    {"ergebnis": "Teleskop", "zutaten": ["Linse", "Messing", "Gold"]},
+    {"ergebnis": "Sternwarte", "zutaten": ["Achterdeck", "Glas", "Messing"]},
+    {"ergebnis": "Expeditionsschiff", "zutaten": ["Fregatte", "Panzerung", "Kanone", "Enterhaken", "Teleskop", "Sternwarte"], "schiff": true},
     {"ergebnis": "Lupe", "zutaten": ["Brett", "Messing", "Glas"]},
     {"ergebnis": "Bullauge", "zutaten": ["Glas", "Messing"]},
     {"ergebnis": "Periskop", "zutaten": ["Messing", "Spiegel", "Linse"]},
     {"ergebnis": "U-Boot", "zutaten": ["Expeditionsschiff", "Stahl", "Bullauge", "Fernrohr", "Periskop"], "schiff": true}
   ],
   // nicht baubare Grundstoffe je Rang: Übergang (F-34) für Kinder, die den Rang schon vor den Gegenständen hatten
-  grundstoffeJeRang: {"Schiffsjunge": ["Stoff", "Schnur", "Leder", "Nagel", "Hammer", "Treibholz", "Säge", "Teer", "Hobel", "Schaufel", "Wabe"], "Matrose": ["Kompassgehäuse", "Kompassnadel", "Pottasche", "Muschel", "Stein", "Quarzsand", "Lehm", "Steuerrad", "Seil", "Spitzhacke"], "Smutje": ["Hartkeks", "Gewürzbeutel", "Salz", "Kupfererz", "Medizin", "Zitrone"], "Navigator": ["Sextant", "Seekarte", "Zink", "Kork", "Öl"], "Steuermann": ["Logbuch", "Zinn", "Gold", "Achterdeck", "Anker", "Salpeter", "Schwefel"], "Kapitän": ["Kapitänskajüte", "Piratenkodex", "Eisenerz", "Kanone", "Blei"], "Admiral": ["Admiralssäbel", "Pistole", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Fisch", "Dreispitz", "Ambra", "Süßholz", "Kanonenkugel"], "Entdecker": ["Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett", "Spiegel"]},
+  grundstoffeJeRang: {"Schiffsjunge": ["Stoff", "Schnur", "Leder", "Nagel", "Hammer", "Treibholz", "Säge", "Teer", "Hobel", "Schaufel", "Wabe"], "Matrose": ["Kompassgehäuse", "Kompassnadel", "Pottasche", "Muschel", "Stein", "Quarzsand", "Lehm", "Steuerrad", "Seil", "Spitzhacke"], "Smutje": ["Hartkeks", "Gewürzbeutel", "Salz", "Kupfererz", "Medizin", "Zitrone"], "Navigator": ["Sextant", "Seekarte", "Zink", "Kork", "Öl"], "Steuermann": ["Logbuch", "Zinn", "Gold", "Achterdeck", "Anker", "Salpeter", "Schwefel"], "Kapitän": ["Kapitänskajüte", "Piratenkodex", "Eisenerz", "Blei"], "Admiral": ["Admiralssäbel", "Pistole", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Angelhaken", "Wurm", "Dreispitz", "Ambra", "Süßholz", "Kanone", "Kanonenkugel"], "Entdecker": ["Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett"], "Schatzinsel": ["Spiegel"]},
   // verlangte Gegenstände je Rang (F-34): ab Box 2 nötig; die App zeigt sie bei der Rang-Anzeige
   gegenstaendeJeRang: {"Schiffsjunge": ["Piratenhemd", "Stiefel"], "Matrose": ["Kompass", "Fernrohr"], "Smutje": ["Hartkeks", "Gewürzbeutel", "Salz", "Sanduhr", "Kupferkessel"], "Navigator": ["Sextant", "Seekarte"], "Steuermann": ["Steuerrad", "Logbuch"], "Kapitän": ["Kapitänskajüte", "Piratenkodex"], "Admiral": ["Goldkompass", "Admiralssäbel", "Pistole", "Meerwasseraquarium", "Dreispitz", "Schiffschronometer", "Parfüm"], "Entdecker": ["Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett", "Lupe"]},
   // Ausrüstung je Insel (F-37): alle nötig, bevor die Expedition startet (Gebiet der Insel)
   // Rang je Insel (F-37): ab diesem Rang darf das Gebiet der Insel befahren werden
   rangJeInsel: {"Gemeinschaft": "Schiffsjunge", "Tiere": "Schiffsjunge", "Wald": "Matrose", "Essen&Trinken": "Matrose", "Sport": "Smutje", "Körper": "Smutje", "Herbst": "Navigator", "Winter": "Navigator", "Sommer": "Steuermann", "Fremdwörter": "Steuermann", "Wüste": "Kapitän", "Länder": "Kapitän", "Zeit": "Admiral", "Technik": "Admiral", "Weltall": "Entdecker", "Meer": "Entdecker"},
   // Schiff je Insel (F-37): nötig, um das Gebiet der Insel zu befahren
-  schiffJeInsel: {"Gemeinschaft": "Ruderboot", "Tiere": "Ruderboot", "Wald": "Küstensegler", "Essen&Trinken": "Küstensegler", "Sport": "Küstensegler", "Körper": "Küstensegler", "Herbst": "Sturmsegler", "Winter": "Sturmsegler", "Sommer": "Fregatte", "Fremdwörter": "Fregatte", "Wüste": "Expeditionsschiff", "Länder": "Expeditionsschiff", "Zeit": "Expeditionsschiff", "Technik": "Expeditionsschiff", "Weltall": "U-Boot", "Meer": "U-Boot"},
+  schiffJeInsel: {"Gemeinschaft": "Ruderboot", "Tiere": "Ruderboot", "Wald": "Küstensegler", "Essen&Trinken": "Küstensegler", "Sport": "Küstensegler", "Körper": "Küstensegler", "Herbst": "Sturmsegler", "Winter": "Sturmsegler", "Sommer": "Fregatte", "Fremdwörter": "Fregatte", "Wüste": "Fregatte", "Länder": "Fregatte", "Zeit": "Expeditionsschiff", "Technik": "Expeditionsschiff", "Weltall": "Expeditionsschiff", "Meer": "Expeditionsschiff"},
   ausruestungJeInsel: {"Gemeinschaft": ["Schaufel", "Kerze"], "Tiere": ["Schaufel", "Kerze"], "Wald": ["Laterne", "Spitzhacke"], "Essen&Trinken": ["Laterne", "Spitzhacke"], "Sport": ["Medizin", "Zitrone"], "Körper": ["Medizin", "Zitrone"], "Herbst": ["Rettungsring", "Sturmlaterne"], "Winter": ["Rettungsring", "Sturmlaterne"], "Sommer": ["Goldlaterne", "Fackel", "Sprengladung"], "Fremdwörter": ["Goldlaterne", "Fackel", "Sprengladung"], "Wüste": ["Harpune", "Scheinwerfer"], "Länder": ["Harpune", "Scheinwerfer"], "Zeit": ["Kanonenkugel"], "Technik": ["Kanonenkugel"]},
   // Gebiet je Insel und je Gebiet die Erklärung des Papageis, warum man Schiff und Ausrüstung braucht
   gebietJeInsel: {"Gemeinschaft": "Küstengebiet", "Tiere": "Küstengebiet", "Wald": "Offenes Wasser", "Essen&Trinken": "Offenes Wasser", "Sport": "Skorbut-Gebiet", "Körper": "Skorbut-Gebiet", "Herbst": "Wirbelsturm", "Winter": "Wirbelsturm", "Sommer": "Tiefsee", "Fremdwörter": "Tiefsee", "Wüste": "Krakengebiet", "Länder": "Krakengebiet", "Zeit": "Piratengebiet", "Technik": "Piratengebiet", "Weltall": "Niemandsland", "Meer": "Niemandsland"},
-  gebietWarum: {"Küstengebiet": "Arrr, das Küstengebiet! Da ist das Wasser flach und zahm wie ein Goldfisch. Dafür reicht ein Ruderboot! Die alten Piraten haben ihre Schätze hier tief im Sand vergraben. Mit bloßen Händen würdest du ewig buddeln, darum brauchst du eine Schaufel! Und die Kerze leuchtet dir in finsteren Höhlen.", "Offenes Wasser": "Ahoi, offenes Wasser! Hier ist weit und breit kein Land in Sicht. Bis dahin rudern? Da fallen dir ja die Arme ab! Hiss lieber das Segel vom Küstensegler, dann schiebt dich der Wind. Die Laterne pustet kein Wind aus. Und die Inseln hier sind aus hartem Fels, da hilft keine Schaufel! Die Schätze stecken im Stein, und nur die Spitzhacke klopft sie heraus.", "Skorbut-Gebiet": "Hör gut zu, Schiffskamerad! Bis ins Skorbut-Gebiet segelt man viele Wochen. Wer so lange kein frisches Obst futtert, wird krank. Das nennen Piraten Skorbut! Darum: Zitronen an Bord! Und Medizin, falls doch einer schlappmacht.", "Wirbelsturm": "Beim Klabautermann! Im Wirbelsturm heult der Wind. Ein normales Segel reißt da in Fetzen, und kleine Boote kippen einfach um. Darum brauchst du den Sturmsegler: mit festem Sturmsegel und einem schweren Kiel, der ihn aufrecht hält! Geht einer über Bord, wirfst du ihm den Rettungsring zu. Und die Sturmlaterne leuchtet dir sogar bei Blitz und Donner.", "Tiefsee": "Festhalten! In der Tiefsee sind die Wellen so hoch wie ein Haus. Kleine Boote kippen da um wie Nussschalen, nur die große Fregatte hält das aus. Hier draußen ist es stockfinster, darum hängst du die Goldlaterne an Deck: Die strahlt heller als jede Sturmlaterne! Und die Fackel nimmst du mit in die finsteren Höhlen. Aber pass auf: Riesige Felsbrocken versperren die Eingänge! Die sind zu schwer zum Wegschieben und zu hart für die Spitzhacke. Darum brauchst du eine Sprengladung. KAWUMM, und der Weg ist frei!", "Krakengebiet": "Psst, nicht so laut! Im Krakengebiet wohnt ein riesiger Krake. Mit seinen Armen schnappt er sich ganze Schiffe! Nur das Expeditionsschiff mit seiner Panzerung ist stark genug. Der Scheinwerfer leuchtet tief ins dunkle Wasser, damit du die Fangarme rechtzeitig siehst. Und mit der Harpune hältst du das Biest auf Abstand. Brrr!", "Piratengebiet": "Arrr, das Piratengebiet! Hier lauern fremde Piraten auf Beute, diese Halunken! Gegen dein Expeditionsschiff mit Panzerung und Kanonen haben sie keine Chance. Aber was nützt eine Kanone ohne Kanonenkugel? Pack genug davon ein, dann ist dein Schatz sicher!", "Niemandsland": "Ins Niemandsland hat sich noch kein Pirat getraut! Oben lauern Stürme, Kraken und Halunken. Aber mit dem U-Boot tauchst du einfach unter allem hindurch. Blubb, blubb!"},
+  gebietWarum: {"Küstengebiet": "Arrr, das Küstengebiet! Da ist das Wasser flach und zahm wie ein Goldfisch. Dafür reicht ein Ruderboot! Die alten Piraten haben ihre Schätze hier tief im Sand vergraben. Mit bloßen Händen würdest du ewig buddeln, darum brauchst du eine Schaufel! Und die Kerze leuchtet dir in finsteren Höhlen.", "Offenes Wasser": "Ahoi, offenes Wasser! Hier ist weit und breit kein Land in Sicht. Bis dahin rudern? Da fallen dir ja die Arme ab! Hiss lieber das Segel vom Küstensegler, dann schiebt dich der Wind. Die Laterne pustet kein Wind aus. Und die Inseln hier sind aus hartem Fels, da hilft keine Schaufel! Die Schätze stecken im Stein, und nur die Spitzhacke klopft sie heraus.", "Skorbut-Gebiet": "Hör gut zu, Schiffskamerad! Bis ins Skorbut-Gebiet segelt man viele Wochen. Wer so lange kein frisches Obst futtert, wird krank. Das nennen Piraten Skorbut! Darum: Zitronen an Bord! Und Medizin, falls doch einer schlappmacht.", "Wirbelsturm": "Beim Klabautermann! Im Wirbelsturm heult der Wind. Ein normales Segel reißt da in Fetzen, und kleine Boote kippen einfach um. Darum brauchst du den Sturmsegler: mit festem Sturmsegel und einem schweren Kiel, der ihn aufrecht hält! Geht einer über Bord, wirfst du ihm den Rettungsring zu. Und die Sturmlaterne leuchtet dir sogar bei Blitz und Donner.", "Tiefsee": "Festhalten! In der Tiefsee sind die Wellen so hoch wie ein Haus. Kleine Boote kippen da um wie Nussschalen, nur die große Fregatte hält das aus. Hier draußen ist es stockfinster, darum hängst du die Goldlaterne an Deck: Die strahlt heller als jede Sturmlaterne! Und die Fackel nimmst du mit in die finsteren Höhlen. Aber pass auf: Riesige Felsbrocken versperren die Eingänge! Die sind zu schwer zum Wegschieben und zu hart für die Spitzhacke. Darum brauchst du eine Sprengladung. KAWUMM, und der Weg ist frei!", "Krakengebiet": "Psst, nicht so laut! Im Krakengebiet wohnt ein riesiger Krake. Mit seinen Armen schnappt er sich ganze Schiffe! Nur eine große Fregatte zerdrückt er nicht so leicht. Der Scheinwerfer leuchtet tief ins dunkle Wasser, damit du die Fangarme rechtzeitig siehst. Und mit der Harpune hältst du das Biest auf Abstand. Brrr!", "Piratengebiet": "Arrr, das Piratengebiet! Hier lauern fremde Piraten auf Beute, diese Halunken! Gegen dein Expeditionsschiff mit Panzerung und Kanonen haben sie keine Chance. Aber was nützt eine Kanone ohne Kanonenkugel? Pack genug davon ein, dann ist dein Schatz sicher!", "Niemandsland": "Ins Niemandsland hat sich noch kein Pirat getraut! Dort ist alles fremd, und auf keiner Karte steht, was dich erwartet. So weit hinaus schafft es nur das Expeditionsschiff: Die Panzerung schützt dich, und in der Sternwarte liest du den Weg an den Sternen ab."},
   // Begleiter (F-47): Name → Rang, bei dessen Erreichen er zufliegt (Wort in Box 1, ab Box 2 Gefährte)
   begleiter: {"Papagei": "Schiffsjunge"},
   // Bilddatei in images/items/ (ohne .webp); fehlt ein Eintrag, zeigt die App einen Platzhalter
-  bilder: {"Stoff": "Stoff", "Schnur": "Schnur", "Piratenhemd": "Kleidung", "Leder": "Leder", "Nagel": "Nägel", "Hammer": "Hammer", "Stiefel": "Stiefel", "Treibholz": "Treibholz", "Säge": "Säge", "Planke": "Planke", "Teer": "Teer", "Boot": "Boot", "Hobel": "Hobel", "Brett": "Brett", "Paddel": "Paddel", "Ruderboot": "Ruderboot", "Schaufel": "Schaufel", "Wabe": "Wabe", "Wachs": "Wachs", "Honig": "Honig", "Kerze": "Kerze", "Kompassgehäuse": "Kompassgehäuse", "Kompassnadel": "Kompassnadel", "Kompass": "Kompass", "Pottasche": "Pottasche", "Muschel": "Muschel", "Stein": "Stein", "Mörser": "Mörser", "Kalk": "Kalk", "Quarzsand": "Quarz", "Lehm": "Lehm", "Lehmofen": "Lehmofen", "Kohle": "Kohle", "Glas": "Glas", "Fernrohr": "Fernrohr", "Steuerrad": "Steuerrad", "Segeltuch": "Segeltuch", "Segel": "Segel", "Seil": "Tau", "Küstensegler": "Küstenseegler", "Laterne": "Laterne", "Spitzhacke": "Spitzhake", "Hartkeks": "Hartkeks", "Gewürzbeutel": "Gewürzbeutel", "Salz": "Salz", "Sanduhr": "Sanduhr", "Kupfererz": "Kupfererz", "Kupfer": "Kupferblech", "Kupferkessel": "Kupferkessel", "Medizin": "Medizin", "Zitrone": "Zitrusfrüchte", "Sextant": "Sextant", "Seekarte": "Karte", "Zink": "Zink", "Messing": "Messing", "Sturmsegel": "Sturmseegel", "Sturmsegler": "Sturmsegler", "Kork": "Kork", "Rettungsring": "Rettungsring", "Öl": "Öl", "Sturmlaterne": "Sturmlampe", "Logbuch": "Buch", "Zinn": "Zinn", "Ziegel": "Ziegel", "Blasebalg": "Blasebalg", "Schmelzofen": "Schmelzofen_1", "Bronze": "Bronze", "Schiffsglocke": "Schiffsglocke", "Gold": "Gold", "Galionsfigur": "Galleonsfigur", "Anker": "Anker", "Mast": "Mast", "Krähennest": "Krähennest", "Fregatte": "Fregatte", "Goldlaterne": "Goldlaterne", "Fackel": "Fackel", "Fass": "Fass", "Salpeter": "Salpeter", "Schwefel": "Schwefel", "Schwarzpulver": "Schwarzpulver", "Zündschnur": "Zündschnur", "Sprengladung": "Sprengladung", "Kapitänskajüte": "Kapitänskajüte", "Piratenkodex": "Piratenkodex", "Eisenerz": "Eisenerz", "Schamottstein": "Schamotten", "Doppelter Blasebalg": "doppelter_Blasebalg", "Hochofen": "Hochofen", "Eisen": "Eisen", "Panzerung": "Panzerung", "Kanone": "Kanone", "Stahl": "Stahl_1", "Enterhaken": "Enterhaken", "Blei": "Blei", "Linse": "Linse", "Teleskop": "Teleskop", "Sternwarte": "Sternwarte", "Expeditionsschiff": "Expeditionsschiff", "Harpune": "Harpune", "Scheinwerfer": "Scheinwerfer", "Goldkompass": "Kompass_gold", "Admiralssäbel": "Säbel", "Pistole": "Pistole", "Aquarium": "Aquarium_leer", "Krabbe": "Krabbe", "Kleinkrake": "Krake_mini", "Seestern": "Seestern2", "Koralle": "Koralle", "Fisch": "Fisch", "Goldfisch": "Goldfisch", "Meerwasseraquarium": "Meerwasseraquarium", "Dreispitz": "Hut", "Taschenuhr": "Taschenuhr", "Ambra": "Ambra", "Süßholz": "Süßholz", "Duftöl": "Duftöl", "Flakon": "Flakon", "Parfüm": "Parfüm", "Kanonenkugel": "Kanonenkugel", "Globus": "Globus", "Astrolabium": "Astrolabium", "Stechzirkel": "Stechzirkel", "Schatzkarte": "Schatzkarte", "Kraken-Ei": "Kraken-Ei", "Kristallschädel": "Kristallschädel", "Walskelett": "Walskelett", "Lupe": "Lupe", "Bullauge": "Bullauge", "U-Boot": "Uboot", "Papagei": "Papagei"},
+  bilder: {"Stoff": "Stoff", "Schnur": "Schnur", "Piratenhemd": "Kleidung", "Leder": "Leder", "Nagel": "Nägel", "Hammer": "Hammer", "Stiefel": "Stiefel", "Treibholz": "Treibholz", "Säge": "Säge", "Planke": "Planke", "Teer": "Teer", "Boot": "Boot", "Hobel": "Hobel", "Brett": "Brett", "Paddel": "Paddel", "Ruderboot": "Ruderboot", "Schaufel": "Schaufel", "Wabe": "Wabe", "Wachs": "Wachs", "Honig": "Honig", "Kerze": "Kerze", "Kompassgehäuse": "Kompassgehäuse", "Kompassnadel": "Kompassnadel", "Kompass": "Kompass", "Pottasche": "Pottasche", "Muschel": "Muschel", "Stein": "Stein", "Mörser": "Mörser", "Kalk": "Kalk", "Quarzsand": "Quarz", "Lehm": "Lehm", "Lehmofen": "Lehmofen", "Kohle": "Kohle", "Glas": "Glas", "Fernrohr": "Fernrohr", "Steuerrad": "Steuerrad", "Segeltuch": "Segeltuch", "Segel": "Segel", "Seil": "Tau", "Küstensegler": "Küstenseegler", "Laterne": "Laterne", "Spitzhacke": "Spitzhake", "Hartkeks": "Hartkeks", "Gewürzbeutel": "Gewürzbeutel", "Salz": "Salz", "Sanduhr": "Sanduhr", "Kupfererz": "Kupfererz", "Kupfer": "Kupferblech", "Kupferkessel": "Kupferkessel", "Medizin": "Medizin", "Zitrone": "Zitrusfrüchte", "Sextant": "Sextant", "Seekarte": "Karte", "Zink": "Zink", "Messing": "Messing", "Sturmsegel": "Sturmseegel", "Kiel": "Kiel", "Sturmsegler": "Sturmsegler", "Kork": "Kork", "Rettungsring": "Rettungsring", "Öl": "Öl", "Sturmlaterne": "Sturmlampe", "Logbuch": "Buch", "Zinn": "Zinn", "Ziegel": "Ziegel", "Blasebalg": "Blasebalg", "Schmelzofen": "Schmelzofen_1", "Bronze": "Bronze", "Schiffsglocke": "Schiffsglocke", "Gold": "Gold", "Galionsfigur": "Galleonsfigur", "Achterdeck": "Achterdeck", "Anker": "Anker", "Mast": "Mast", "Takelage": "Takelage", "Krähennest": "Krähennest", "Fregatte": "Fregatte", "Goldlaterne": "Goldlaterne", "Fackel": "Fackel", "Fass": "Fass", "Salpeter": "Salpeter", "Schwefel": "Schwefel", "Schwarzpulver": "Schwarzpulver", "Zündschnur": "Zündschnur", "Sprengladung": "Sprengladung", "Kapitänskajüte": "Kapitänskajüte", "Piratenkodex": "Piratenkodex", "Eisenerz": "Eisenerz", "Schamottstein": "Schamotten", "Doppelter Blasebalg": "doppelter_Blasebalg", "Hochofen": "Hochofen", "Eisen": "Eisen", "Stahl": "Stahl_1", "Harpune": "Harpune", "Blei": "Blei", "Linse": "Linse", "Scheinwerfer": "Scheinwerfer", "Goldkompass": "Kompass_gold", "Admiralssäbel": "Säbel", "Pistole": "Pistole", "Aquarium": "Aquarium_leer", "Krabbe": "Krabbe", "Kleinkrake": "Krake_mini", "Seestern": "Seestern2", "Koralle": "Koralle", "Angelhaken": "Angelhaken", "Fisch": "Fisch", "Goldfisch": "Goldfisch", "Meerwasseraquarium": "Meerwasseraquarium", "Dreispitz": "Hut", "Taschenuhr": "Taschenuhr", "Schiffschronometer": "Schiffschronometer", "Ambra": "Ambra", "Süßholz": "Süßholz", "Duftöl": "Duftöl", "Flakon": "Flakon", "Parfüm": "Parfüm", "Panzerung": "Panzerung", "Kanone": "Kanone", "Enterhaken": "Enterhaken", "Teleskop": "Teleskop", "Sternwarte": "Sternwarte", "Expeditionsschiff": "Expeditionsschiff", "Kanonenkugel": "Kanonenkugel", "Globus": "Globus", "Astrolabium": "Astrolabium", "Stechzirkel": "Stechzirkel", "Schatzkarte": "Schatzkarte", "Kraken-Ei": "Kraken-Ei", "Kristallschädel": "Kristallschädel", "Walskelett": "Walskelett", "Lupe": "Lupe", "Bullauge": "Bullauge", "Spiegel": "Spiegel", "Periskop": "Periskop", "U-Boot": "Uboot", "Papagei": "Papagei"},
   // Wortdaten aus lernwoerter-blank.json: so kommt ein fehlendes Gegenstands-Wort in die Wörterliste
   woerter: {
     "Stoff": {"id": 1795460510930, "stammdaten": {"wort": "Stoff", "beispielsatz": "Aus Stoff und Schnur näht der Pirat ein einfaches Piratenhemd.", "artikel": "der", "wortart": "Substantiv", "plural": "Stoffe", "emoji": "🧵", "strategie": ["Verlängern: die Stoffe"], "tags": [], "grundwortschatz": "3/4", "schwierigkeit": 2, "schwierigkeitManuell": null}},
@@ -3496,16 +3499,10 @@ const GEGENSTAND_DATEN = {
     "Doppelter Blasebalg": {"id": 1795460511629, "stammdaten": {"wort": "Doppelter Blasebalg", "beispielsatz": "Doppelter Blasebalg steht auf dem Schild neben dem großen Ofen.", "artikel": "der", "wortart": "Substantiv", "plural": "Doppelte Blasebälge", "emoji": "💨", "strategie": ["Verlängern: die Blasebälge", "Merkwort: doppelt schreibt man mit pp"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Hochofen": {"id": 1795460510977, "stammdaten": {"wort": "Hochofen", "beispielsatz": "Momo staunt über den riesigen Hochofen, in dem Eisen schmilzt.", "artikel": "der", "wortart": "Substantiv", "plural": "Hochöfen", "emoji": "🏭", "strategie": ["Zerlegen: hoch + Ofen"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Eisen": {"id": 1795460510919, "stammdaten": {"wort": "Eisen", "beispielsatz": "Eisen ist ein hartes Metall, aus dem man Anker und Nägel macht.", "artikel": "das", "wortart": "Substantiv", "plural": "", "emoji": "🔩", "strategie": ["Schwingen: Ei-sen"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 1, "schwierigkeitManuell": null}},
-    "Panzerung": {"id": 1795460510920, "stammdaten": {"wort": "Panzerung", "beispielsatz": "Eine Panzerung baut man aus Planken und Eisen.", "artikel": "die", "wortart": "Substantiv", "plural": "Panzerungen", "emoji": "🛡️", "strategie": ["Schwingen: Pan-ze-rung"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
-    "Kanone": {"id": 1795460510918, "stammdaten": {"wort": "Kanone", "beispielsatz": "Eine Kanone ist ein schweres Rohr auf Rädern, das große Kugeln weit schießt.", "artikel": "die", "wortart": "Substantiv", "plural": "Kanonen", "emoji": "💥", "strategie": ["Schwingen: Ka-no-ne"], "tags": ["Schrift"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Stahl": {"id": 1795460510980, "stammdaten": {"wort": "Stahl", "beispielsatz": "Momo poliert den Stahl seines Schwertes, bis er in der Sonne glänzt.", "artikel": "der", "wortart": "Substantiv", "plural": "Stähle", "emoji": "⚔️", "strategie": ["Merkwort: Stahl schreibt man mit h"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
-    "Enterhaken": {"id": 1795460510924, "stammdaten": {"wort": "Enterhaken", "beispielsatz": "Ein Enterhaken ist ein Haken am Seil, mit dem man Schiffe heranzieht.", "artikel": "der", "wortart": "Substantiv", "plural": "Enterhaken", "emoji": "🪝", "strategie": ["Zerlegen: entern + Haken"], "tags": ["Meer"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Harpune": {"id": 1795460510926, "stammdaten": {"wort": "Harpune", "beispielsatz": "Eine Harpune ist ein langer Speer mit Seil, mit dem man große Fische fängt.", "artikel": "die", "wortart": "Substantiv", "plural": "Harpunen", "emoji": "🔱", "strategie": ["Schwingen: Har-pu-ne"], "tags": ["Meer"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Blei": {"id": 1795460511631, "stammdaten": {"wort": "Blei", "beispielsatz": "Das kleine Gewicht an der Angel ist aus Blei und schwer.", "artikel": "das", "wortart": "Substantiv", "plural": "", "emoji": "🎣", "strategie": ["Merkwort: Blei schreibt man mit ei"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 1, "schwierigkeitManuell": null}},
     "Linse": {"id": 1795460511632, "stammdaten": {"wort": "Linse", "beispielsatz": "Durch die Linse der Lupe sieht Momo den Käfer ganz groß.", "artikel": "die", "wortart": "Substantiv", "plural": "Linsen", "emoji": "🔍", "strategie": ["Schwingen: Lin-se"], "tags": ["Weltall", "Technik"], "grundwortschatz": null, "schwierigkeit": 1, "schwierigkeitManuell": null}},
-    "Teleskop": {"id": 1795460511633, "stammdaten": {"wort": "Teleskop", "beispielsatz": "Mit dem Teleskop schaut Momo am Abend den hellen Mond an.", "artikel": "das", "wortart": "Substantiv", "plural": "Teleskope", "emoji": "🔭", "strategie": ["Schwingen: Te-le-skop", "Verlängern: die Teleskope"], "tags": ["Weltall", "Fremdwörter", "Technik"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
-    "Sternwarte": {"id": 1795762240262, "stammdaten": {"wort": "Sternwarte", "beispielsatz": "In der Sternwarte beobachtet Momo nachts den Himmel.", "artikel": "die", "wortart": "Substantiv", "plural": "Sternwarten", "emoji": "🔭", "strategie": ["Zerlegen: Stern + Warte"], "tags": ["Meer"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
-    "Expeditionsschiff": {"id": 1795460510925, "stammdaten": {"wort": "Expeditionsschiff", "beispielsatz": "Mit dem Expeditionsschiff fährt Momo zu Inseln, die noch niemand kennt.", "artikel": "das", "wortart": "Substantiv", "plural": "Expeditionsschiffe", "emoji": "🚢", "strategie": ["Zerlegen: Expedition + Schiff", "Merkwort: Expedition schreibt man mit x"], "tags": ["Schrift"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
-    "Harpune": {"id": 1795460510926, "stammdaten": {"wort": "Harpune", "beispielsatz": "Eine Harpune ist ein langer Speer mit Seil, mit dem man große Fische fängt.", "artikel": "die", "wortart": "Substantiv", "plural": "Harpunen", "emoji": "🔱", "strategie": ["Schwingen: Har-pu-ne"], "tags": ["Meer"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Scheinwerfer": {"id": 1795762240263, "stammdaten": {"wort": "Scheinwerfer", "beispielsatz": "Der Scheinwerfer leuchtet weit über das dunkle Meer.", "artikel": "der", "wortart": "Substantiv", "plural": "Scheinwerfer", "emoji": "🔦", "strategie": ["Zerlegen: Schein + Werfer"], "tags": ["Meer"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Goldkompass": {"id": 1795460510928, "stammdaten": {"wort": "Goldkompass", "beispielsatz": "Einen Goldkompass baut man aus einem Kompass und viel Gold.", "artikel": "der", "wortart": "Substantiv", "plural": "Goldkompasse", "emoji": "🧭", "strategie": ["Zerlegen: Gold + Kompass", "Verlängern: die Kompasse"], "tags": ["Länder"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Admiralssäbel": {"id": 1795460510929, "stammdaten": {"wort": "Admiralssäbel", "beispielsatz": "Ein Admiralssäbel ist ein besonders schönes Schwert, das nur der Admiral trägt.", "artikel": "der", "wortart": "Substantiv", "plural": "Admiralssäbel", "emoji": "🗡️", "strategie": ["Zerlegen: Admiral + Säbel"], "tags": [], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
@@ -3515,6 +3512,9 @@ const GEGENSTAND_DATEN = {
     "Kleinkrake": {"id": 1795460510954, "stammdaten": {"wort": "Kleinkrake", "beispielsatz": "Ein Kleinkrake ist ein winziger Krake mit acht weichen Armen.", "artikel": "der", "wortart": "Substantiv", "plural": "Kleinkraken", "emoji": "🐙", "strategie": ["Zerlegen: klein + Krake"], "tags": ["Tiere", "Meer"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Seestern": {"id": 1795460510956, "stammdaten": {"wort": "Seestern", "beispielsatz": "Ein Seestern hat fünf Arme und lebt auf dem Meeresboden.", "artikel": "der", "wortart": "Substantiv", "plural": "Seesterne", "emoji": "⭐", "strategie": ["Zerlegen: See + Stern", "Merkwort: See schreibt man mit ee"], "tags": ["Tiere", "Sommer", "Meer"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Koralle": {"id": 1795460510957, "stammdaten": {"wort": "Koralle", "beispielsatz": "Eine Koralle sieht aus wie eine bunte Pflanze, ist aber ein Tier.", "artikel": "die", "wortart": "Substantiv", "plural": "Korallen", "emoji": "🪸", "strategie": ["Schwingen: Ko-ral-le"], "tags": ["Tiere", "Wald", "Meer"], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Angelhaken": {"id": 1795762240265, "stammdaten": {"wort": "Angelhaken", "beispielsatz": "Papa knotet den kleinen Angelhaken vorsichtig an die dünne Schnur.", "artikel": "der", "wortart": "Substantiv", "plural": "Angelhaken", "emoji": "🪝", "strategie": ["Zerlegen: Angel + Haken"], "tags": ["Meer"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Angel": {"id": 1795762240264, "stammdaten": {"wort": "Angel", "beispielsatz": "Momo sitzt mit seiner Angel am Steg und wartet auf einen Fisch.", "artikel": "die", "wortart": "Substantiv", "plural": "Angeln", "emoji": "🎣", "strategie": ["Schwingen: An-gel"], "tags": ["Meer"], "grundwortschatz": null, "schwierigkeit": 1, "schwierigkeitManuell": null}},
+    "Wurm": {"id": 1795460511276, "stammdaten": {"wort": "Wurm", "beispielsatz": "Nach dem Regen kriecht ein Wurm langsam über den Weg.", "artikel": "der", "wortart": "Substantiv", "plural": "Würmer", "emoji": "🪱", "strategie": ["Verlängern: die Würmer"], "tags": ["Tiere", "Natur"], "grundwortschatz": "1/2", "schwierigkeit": 1, "schwierigkeitManuell": null}},
     "Fisch": {"id": 1795460510958, "stammdaten": {"wort": "Fisch", "beispielsatz": "Der Schiffskoch brät einen frischen Fisch für die hungrigen Piraten.", "artikel": "der", "wortart": "Substantiv", "plural": "Fische", "emoji": "🐟", "strategie": ["Verlängern: die Fische"], "tags": ["Essen&Trinken", "Tiere", "Meer"], "grundwortschatz": "1/2", "schwierigkeit": 1, "schwierigkeitManuell": null}},
     "Goldfisch": {"id": 1795460510959, "stammdaten": {"wort": "Goldfisch", "beispielsatz": "Einen Goldfisch bekommt man aus Gold und einem Fisch.", "artikel": "der", "wortart": "Substantiv", "plural": "Goldfische", "emoji": "🐠", "strategie": ["Zerlegen: Gold + Fisch"], "tags": ["Tiere", "Meer"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Meerwasseraquarium": {"id": 1795460510960, "stammdaten": {"wort": "Meerwasseraquarium", "beispielsatz": "In ein Meerwasseraquarium kommen Krabbe, Kleinkrake, Muschel, Seestern, Koralle und Goldfisch.", "artikel": "das", "wortart": "Substantiv", "plural": "Meerwasseraquarien", "emoji": "🌊", "strategie": ["Zerlegen: Meer + Wasser + Aquarium", "Merkwort: Meer schreibt man mit ee"], "tags": ["Meer", "Schrift"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
@@ -3526,6 +3526,12 @@ const GEGENSTAND_DATEN = {
     "Duftöl": {"id": 1795460511638, "stammdaten": {"wort": "Duftöl", "beispielsatz": "Das Duftöl riecht wunderbar nach Orangen und frischen Blumen.", "artikel": "das", "wortart": "Substantiv", "plural": "Duftöle", "emoji": "🌸", "strategie": ["Zerlegen: Duft + Öl"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Flakon": {"id": 1795460511639, "stammdaten": {"wort": "Flakon", "beispielsatz": "In dem kleinen Flakon aus Glas ist ein feiner Duft für Oma.", "artikel": "der", "wortart": "Substantiv", "plural": "Flakons", "emoji": "🧴", "strategie": ["Merkwort: Flakon schreibt man mit k und endet mit on"], "tags": ["Fremdwörter"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Parfüm": {"id": 1795460511640, "stammdaten": {"wort": "Parfüm", "beispielsatz": "Mamas Parfüm duftet wie ein großer Strauß roter Rosen.", "artikel": "das", "wortart": "Substantiv", "plural": "Parfüme", "emoji": "🌹", "strategie": ["Merkwort: Parfüm schreibt man mit f und ü"], "tags": ["Fremdwörter"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Panzerung": {"id": 1795460510920, "stammdaten": {"wort": "Panzerung", "beispielsatz": "Eine Panzerung baut man aus Planken und Eisen.", "artikel": "die", "wortart": "Substantiv", "plural": "Panzerungen", "emoji": "🛡️", "strategie": ["Schwingen: Pan-ze-rung"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Kanone": {"id": 1795460510918, "stammdaten": {"wort": "Kanone", "beispielsatz": "Eine Kanone ist ein schweres Rohr auf Rädern, das große Kugeln weit schießt.", "artikel": "die", "wortart": "Substantiv", "plural": "Kanonen", "emoji": "💥", "strategie": ["Schwingen: Ka-no-ne"], "tags": ["Schrift"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Enterhaken": {"id": 1795460510924, "stammdaten": {"wort": "Enterhaken", "beispielsatz": "Ein Enterhaken ist ein Haken am Seil, mit dem man Schiffe heranzieht.", "artikel": "der", "wortart": "Substantiv", "plural": "Enterhaken", "emoji": "🪝", "strategie": ["Zerlegen: entern + Haken"], "tags": ["Meer"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Teleskop": {"id": 1795460511633, "stammdaten": {"wort": "Teleskop", "beispielsatz": "Mit dem Teleskop schaut Momo am Abend den hellen Mond an.", "artikel": "das", "wortart": "Substantiv", "plural": "Teleskope", "emoji": "🔭", "strategie": ["Schwingen: Te-le-skop", "Verlängern: die Teleskope"], "tags": ["Weltall", "Fremdwörter", "Technik"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Sternwarte": {"id": 1795762240262, "stammdaten": {"wort": "Sternwarte", "beispielsatz": "In der Sternwarte beobachtet Momo nachts den Himmel.", "artikel": "die", "wortart": "Substantiv", "plural": "Sternwarten", "emoji": "🔭", "strategie": ["Zerlegen: Stern + Warte"], "tags": ["Meer"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
+    "Expeditionsschiff": {"id": 1795460510925, "stammdaten": {"wort": "Expeditionsschiff", "beispielsatz": "Mit dem Expeditionsschiff fährt Momo zu Inseln, die noch niemand kennt.", "artikel": "das", "wortart": "Substantiv", "plural": "Expeditionsschiffe", "emoji": "🚢", "strategie": ["Zerlegen: Expedition + Schiff", "Merkwort: Expedition schreibt man mit x"], "tags": ["Schrift"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Kanonenkugel": {"id": 1795460510921, "stammdaten": {"wort": "Kanonenkugel", "beispielsatz": "Eine Kanonenkugel ist eine schwere Kugel aus Eisen, die in die Kanone passt.", "artikel": "die", "wortart": "Substantiv", "plural": "Kanonenkugeln", "emoji": "⚫", "strategie": ["Zerlegen: Kanone + Kugel"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Globus": {"id": 1795460511641, "stammdaten": {"wort": "Globus", "beispielsatz": "Auf dem Globus sucht Momo das Land, in dem die Kängurus leben.", "artikel": "der", "wortart": "Substantiv", "plural": "Globen", "emoji": "🌍", "strategie": ["Schwingen: Glo-bus"], "tags": ["Fremdwörter", "Länder"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Astrolabium": {"id": 1795460511642, "stammdaten": {"wort": "Astrolabium", "beispielsatz": "Mit dem Astrolabium lesen Seefahrer an den Sternen ihren Weg ab.", "artikel": "das", "wortart": "Substantiv", "plural": "Astrolabien", "emoji": "✨", "strategie": ["Schwingen: As-tro-la-bi-um"], "tags": ["Weltall", "Fremdwörter", "Technik"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
@@ -4494,6 +4500,10 @@ const SchatzkarteModule = (() => {
   ];
   const REIHE_ABSTAND = 175;
   const schiffBild = name => `./images/items/${encodeURIComponent(GEGENSTAND_DATEN.bilder[name])}.webp`;
+  // Die Schiffsbilder zeigen mit dem Bug nach links, nur das U-Boot nach rechts. Auf der Karte wird das Bild
+  // gespiegelt, wenn es nicht in Fahrtrichtung zeigt (der Weg ist eine Schlangenlinie: mal nach rechts, mal nach links).
+  const BUG_RECHTS = new Set(['U-Boot']);
+  const schiffSpiegeln = (name, nachRechts) => BUG_RECHTS.has(name) !== nachRechts;
   // Inseln über die festen hinaus (eigene Etiketten) liegen in Fünferreihen oberhalb der Gebiete
   const plaetze = (liste, extraReihen) => liste.map(([name, emoji], i) => {
     const n = i - INSEL_PLAETZE.length, reihe = Math.floor(n / 5) + 1;
@@ -4574,6 +4584,17 @@ const SchatzkarteModule = (() => {
   }
   // Küste in Tusche: zwei feine Wasserlinien um die Insel, wie auf alten Seekarten
   const kueste = (x, y, r, seed) => [1.16, 1.32].map((f, i) => `<path d="${umriss(x, y, r, seed, f)}" fill="none" stroke="#5a3d1c" stroke-width="1" opacity="${[.5, .28][i]}"/>`).join('');
+  // Großer Leuchtturm statt Symbol auf der Insel „Leuchtturm der Geistesblitze“ (Etikett Technik). Nullpunkt = Inselmitte.
+  // Gleiche Zeichnung in App und dashboard/schatzkarte.html.
+  const leuchtturm = (x, y, bewegt) => `<g class="karte-leuchtturm" transform="translate(${x} ${y + 5}) scale(.88)" stroke="#5a3d1c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    <g fill="#ffd84a" stroke="none" opacity=".6"><path d="M-5 -53 L-66 -68 V-38 Z M5 -53 L66 -68 V-38 Z"/>${bewegt ? '<animate attributeName="opacity" values=".7;.2;.7" dur="2.6s" repeatCount="indefinite"/>' : ''}</g>
+    <path d="M-25 20 Q-24 9 -13 11 Q0 5 13 11 Q24 9 25 20 Q0 27 -25 20 Z" fill="#a8927a"/>
+    <path d="M-14 15 L-8.5 -42 H8.5 L14 15 Q0 20 -14 15 Z" fill="#fffaf0"/>
+    <path d="M-9.7 -30 H9.7 L11 -16 H-11 Z M-12.3 -2 H12.3 L13.5 10 Q0 14 -13.5 10 Z" fill="#cf3a2b" stroke-width="1"/>
+    <path d="M-4 17 V9 Q0 3 4 9 V17 Z M-2 -11 h4 v6 h-4 Z M-2 -38 h4 v5 h-4 Z" fill="#5a3d1c" stroke="none"/>
+    <rect x="-6.5" y="-60" width="13" height="15" fill="#ffe97a"/><path d="M0 -60 V-45" stroke-width="1"/>
+    <path d="M-12 -45 H12 V-41 H-12 Z" fill="#7a4a24"/>
+    <path d="M-9.5 -60 Q-6 -70 0 -71 Q6 -70 9.5 -60 Z" fill="#cf3a2b"/><path d="M0 -71 V-76"/></g>`;
   // Tuschezeichnung je Gebiet (statt Farbflächen): Platz auf der Karte + Zeichnung um den Nullpunkt
   function gebietsBilder(versatzY) {
     const T = '#5a3d1c', P = '#f3e6c6';
@@ -4762,7 +4783,7 @@ const SchatzkarteModule = (() => {
            <path d="${aussen}" fill="url(#karte-glanz)"/>`
         : `<path d="${aussen}" fill="url(#seekarte-land)" stroke="#5a3d1c" stroke-width="1.8"/>
            <path d="${innen}" fill="none" stroke="#5a3d1c" stroke-width=".9" stroke-dasharray="2 4" opacity=".55"/>`;
-      s += `<text x="${x}" y="${y + 10}" text-anchor="middle" class="karte-insel-emoji">${emoji}</text>
+      s += `${name === 'Technik' ? leuchtturm(x, y, bewegt) : `<text x="${x}" y="${y + 10}" text-anchor="middle" class="karte-insel-emoji">${emoji}</text>`}
         <text x="${x}" y="${y + 52}" text-anchor="middle" class="karte-insel-name">${InselName.zeilen(name).map((zeile, k) => `<tspan x="${x}" dy="${k * 16}">${esc(zeile)}</tspan>`).join('')}</text>
         ${inselNummer(name, x, y, '#a3361f')}`;
       // Antippfläche über der ganzen Insel samt Namen: startet oder öffnet die Expedition
@@ -4787,9 +4808,12 @@ const SchatzkarteModule = (() => {
       const ziel = inseln[letzte];
       const [sx, sy] = ziel ? [ziel[2] + 58, ziel[3] - 22] : [hafen[0] + 48, hafen[1] - 8];
       const groesse = schiff === 'Ruderboot' ? 72 : 96;
+      // Fahrtrichtung: zur nächsten Station; an der letzten bleibt die Richtung, aus der das Schiff kam
+      const von = Math.min(letzte + 1, anleger.length - 2);
+      const spiegeln = schiffSpiegeln(schiff, anleger[von + 1][0] > anleger[von][0]);
       s += `<g class="karte-schiff" data-schiff="${esc(schiff)}" transform="translate(${sx} ${sy})" pointer-events="none">
         <ellipse cx="0" cy="16" rx="22" ry="5" fill="#5a3d1c" opacity=".3"/>
-        <image x="${-groesse / 2}" y="${18 - groesse}" width="${groesse}" height="${groesse}" preserveAspectRatio="xMidYMid meet" href="${schiffBild(schiff)}"/>
+        <image x="${-groesse / 2}" y="${18 - groesse}" width="${groesse}" height="${groesse}" preserveAspectRatio="xMidYMid meet" href="${schiffBild(schiff)}"${spiegeln ? ' transform="scale(-1 1)"' : ''}/>
       </g>`;
     }
 
@@ -7875,10 +7899,17 @@ function revealWord() {
   }
 
   // ---------------------------------------------------------------------------
-  // PIRAT (T-038): verkauft Seekarten zum festen Preis. Die Insel wählt das Spiel selbst; die Schriftrolle erscheint,
+  // PIRAT (T-038): verkauft Seekarten, der Preis steigt mit dem Gebiet. Die Insel wählt das Spiel selbst; die Schriftrolle erscheint,
   // sobald genug Dublonen im Beutel sind und alle entdeckten Inseln besiegelt sind (Gold erobert). Welche Insel es ist, erfährt das Kind erst nach dem Kauf.
   // ---------------------------------------------------------------------------
-  const PIRAT_PREIS = 30;
+  // Preis je Insel nach Gebiet: Spätere Ränge dauern länger, und die Dublonen sammeln sich an.
+  // Gleiche Werte wie „preis“ in dashboard/spielwelt-daten.js.
+  const PIRAT_PREISE = {
+    'Küstengebiet': 30, 'Offenes Wasser': 30, 'Skorbut-Gebiet': 60, 'Wirbelsturm': 75,
+    'Tiefsee': 90, 'Krakengebiet': 150, 'Piratengebiet': 240, 'Niemandsland': 360
+  };
+  const PIRAT_PREIS_START = 30; // auch für Inseln, die in keinem Gebiet liegen
+  const seekartenPreis = insel => PIRAT_PREISE[GEGENSTAND_DATEN.gebietJeInsel?.[insel]] || PIRAT_PREIS_START;
   // Angeblicher Schatz je Insel: macht neugierig, verrät aber den Namen nicht
   const PIRAT_SCHATZ = {
     'Tiere': 'Dort bewacht ein uralter Fuchs einen goldenen Knochen. Sagt man.',
@@ -7920,7 +7951,7 @@ function revealWord() {
       return bild;
     });
   }
-  const piratAngebot = schatz => ({
+  const piratAngebot = (schatz, preis) => ({
     a: ['fluestert', 'Psst … he, du! Ja, du mit dem dicken Beutel!', ['Wer, ich?', 'ich'], ['Was willst du?', 'karte']],
     ich: ['karte', 'Siehst du hier sonst jemanden? Ich habe eine Seekarte!', ['Zeig mal!', 'karte'], ['Woher hast du die?', 'woher']],
     woher: ['verlegen', 'Frag nicht! Äh … gefunden. Willst du sie sehen?', ['Geklaut, oder?', 'geklaut'], ['Ja, zeig mal!', 'karte']],
@@ -7928,9 +7959,10 @@ function revealWord() {
     karte: ['karte', `Eine geheime Insel! ${schatz}`, ['Stimmt das auch?', 'stimmt'], ['Was kostet die Karte?', 'preis']],
     stimmt: ['prahlt', 'So wahr ich zwei Holzbeine habe!', ['Du hast aber nur eins!', 'eins'], ['Und was kostet die Karte?', 'preis']],
     eins: ['verlegen', 'Dann ist es eben halb wahr.', ['Was gibt es dort noch mal?', 'karte'], ['Was kostet die Karte?', 'preis']],
-    preis: ['angebot', `Nur ${PIRAT_PREIS} Dublonen. Weil du so nett guckst.`, [`${PIRAT_PREIS} Dublonen bezahlen`, '!kaufen'], ['Das ist zu teuer!', 'teuer'], ['Nein danke.', 'nein']],
-    teuer: ['gierig', `Zu teuer? Na gut, dann eben ${PIRAT_PREIS + 10}!`, ['Das ist ja noch mehr!', 'mehr'], [`Dann lieber ${PIRAT_PREIS}.`, 'preis']],
-    mehr: ['denkt', `Ach? Rechnen war nie meine Stärke. Also ${PIRAT_PREIS}.`, [`${PIRAT_PREIS} Dublonen bezahlen`, '!kaufen'], ['Nein, heute nicht.', 'nein']],
+    preis: ['angebot', `Nur ${preis} Dublonen. Weil du so nett guckst.`, [`${preis} Dublonen bezahlen`, '!kaufen'], ['Das ist zu teuer!', preis > PIRAT_PREIS_START ? 'weit' : 'teuer'], ['Nein danke.', 'nein']],
+    weit: ['fluestert', 'Die Insel liegt weit draußen. Je gefährlicher das Meer, desto teurer die Karte!', ['Das ist mir trotzdem zu teuer!', 'teuer'], ['Na gut, wie viel war es?', 'preis']],
+    teuer: ['gierig', `Zu teuer? Na gut, dann eben ${preis + 10}!`, ['Das ist ja noch mehr!', 'mehr'], [`Dann lieber ${preis}.`, 'preis']],
+    mehr: ['denkt', `Ach? Rechnen war nie meine Stärke. Also ${preis}.`, [`${preis} Dublonen bezahlen`, '!kaufen'], ['Nein, heute nicht.', 'nein']],
     nein: ['fragt', 'Sicher? Sonst schnappt sie sich ein anderer!', ['Ja, ich will sie nicht.', '!ablehnen'], ['Warte, ich überlege noch!', 'preis']],
     weg: ['motzig', 'Pah! Dann eben nicht. Aber ich komme wieder …', ['Bis morgen!', '!ende'], ['Bloß nicht!', '!ende']]
   });
@@ -8110,7 +8142,8 @@ function revealWord() {
   function piratDa() {
     if (serverMode) return false;
     const { pause } = piratDaten();
-    return Boolean(piratInsel()) && !unbesiegelteInsel() && dublonenStand() >= PIRAT_PREIS && pause !== DailyLearningModule.getLocalDate();
+    const insel = piratInsel();
+    return Boolean(insel) && !unbesiegelteInsel() && dublonenStand() >= seekartenPreis(insel) && pause !== DailyLearningModule.getLocalDate();
   }
   // Nur im Hafen und in der Schatztruhe, damit beim Üben nichts ablenkt.
   // Der Pirat kommt mit einer Seekarte oder, seit Klipp (22.12.2026), auch nach einem neuen Schiff oder Fund.
@@ -8170,7 +8203,7 @@ function revealWord() {
     if (anlass === 'angebot') {
       const insel = piratInsel();
       const schatz = PIRAT_SCHATZ[insel] || 'Dort soll ein riesiger Schatz liegen. Angeblich.';
-      piratGespraech = { szene: piratAngebot(schatz) };
+      piratGespraech = { szene: piratAngebot(schatz, seekartenPreis(insel)) };
     } else if (anlass === 'schiff') {
       // Spott über das neue Schiff; jedes Schiff nur einmal
       const neu = neueSchiffe();
@@ -8191,7 +8224,7 @@ function revealWord() {
   function piratKaufen() {
     if (!piratDa()) return;
     const insel = piratInsel();
-    const buchung = { art: 'seekarte', datum: DailyLearningModule.getLocalDate(), betrag: -PIRAT_PREIS, insel };
+    const buchung = { art: 'seekarte', datum: DailyLearningModule.getLocalDate(), betrag: -seekartenPreis(insel), insel };
     const vorher = { dublonen: dublonenListe(), pirat: piratDaten() };
     // Bezahlen und Aufdecken in einem Schritt speichern
     if (!StorageModule.setProfilDaten({ dublonen: [...vorher.dublonen, buchung], pirat: { pause: null } })) {
@@ -8488,7 +8521,7 @@ function revealWord() {
     'Dein Rang geht nie verloren, auch wenn mal ein paar Sterne fehlen.',
     'In der Werkstatt in der Schatztruhe baust du neue Gegenstände. Die Zutaten bleiben dir dabei erhalten!',
     'Ein Gegenstand mit ❓ gehört dir erst, wenn du sein Wort einmal richtig geschrieben hast. So wie ich!',
-    'Mit Dublonen kaufst du beim Piraten Seekarten. So entdeckst du neue Inseln. Erobere vorher auf jeder entdeckten Insel Bronze, Silber und Gold!',
+    'Mit Dublonen kaufst du beim Piraten Seekarten. So entdeckst du neue Inseln. Je weiter draußen eine Insel liegt, desto teurer ist die Karte. Erobere vorher auf jeder entdeckten Insel Bronze, Silber und Gold!',
     'Auf entdeckten Inseln kannst du im Hafen Expeditionen starten und Münzen erobern.',
     'Lieber jeden Tag ein bisschen üben als einmal ganz viel. So bleiben die Wörter im Kopf!',
     'Merk dir eins, Schiffskamerad: Jedes Meeresgebiet hat seine eigenen Gefahren. Darum braucht jedes sein eigenes Schiff und seine eigene Ausrüstung. Frag mich, ich weiß alles darüber!',
@@ -8516,8 +8549,12 @@ function revealWord() {
       else if (dinge.length) tipps.push(`Die Sterne für den Rang ${naechster.name} hast du schon! Es fehlt nur noch: ${undListe(dinge)}.`);
     }
     if (piratDa()) tipps.push('Psst! Du hast genug Dublonen für eine Seekarte. Der Pirat wartet schon mit seiner Schriftrolle!');
-    const unbesiegelt = dublonenStand() >= PIRAT_PREIS && piratInsel() ? unbesiegelteInsel() : null;
+    const naechsteInsel = piratInsel();
+    const fehlenDublonen = naechsteInsel ? seekartenPreis(naechsteInsel) - dublonenStand() : 0;
+    const unbesiegelt = naechsteInsel && fehlenDublonen <= 0 ? unbesiegelteInsel() : null;
     if (unbesiegelt) tipps.push(`Deine Dublonen reichen schon für eine Seekarte! Der Pirat kommt aber erst, wenn du ${InselName.wo(unbesiegelt)} Bronze, Silber und Gold erobert hast.`);
+    if (fehlenDublonen > 0) tipps.push(`Die nächste Seekarte kostet ${seekartenPreis(naechsteInsel)} Dublonen. Dir fehlen noch ${fehlenDublonen}.`
+      + (seekartenPreis(naechsteInsel) > PIRAT_PREIS_START ? ' Je weiter draußen die Insel liegt, desto mehr verlangt der Pirat!' : ''));
     const daten = ladeExpeditionen();
     const insel = entdeckteInseln().map(x => x.insel).find(i => {
       const muenze = ExpeditionModule.naechsteMuenze(daten, i);
@@ -8834,7 +8871,7 @@ function revealWord() {
       return;
     }
     const liste = [];
-    // Ränge, die es im Spiel noch nicht gibt (Entdecker), sperren nichts und fehlen darum auch hier
+    // Ein Rang, den es im Spiel nicht gibt, sperrt nichts und fehlt darum auch hier
     const rang = GEGENSTAND_DATEN.rangJeInsel[insel];
     if (RangModule.RAENGE.some(r => r.name === rang)) {
       const da = !ExpeditionModule.rangFehlt(insel, rangIndex());
