@@ -5,7 +5,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Lernwörter-App</title>
  <!-- Manuelle Versionsnummer, wird unter „Settings“ angezeigt. -->
- <meta name="app-version" content="1.5.0">
+ <meta name="app-version" content="1.6.0">
  <meta name="theme-color" content="#f8fafc">
  <link rel="icon" type="image/png" href="./Momo_Maus.png">
  <link rel="apple-touch-icon" href="./Momo_Maus.png">
@@ -8320,7 +8320,7 @@ function revealWord() {
   // KLIPP (22.12.2026, Umbau 29.12.2026): ein uralter Mäuserich hinten im Hafenlokal, ab Rang Schiffsjunge.
   // Bis er vorgestellt ist, wackelt er dort deutlich. Danach erzählt er jeden Tag nach dem Tagesziel eine kurze
   // Geschichte, immer als Dialog. Wer ihn im Hafenlokal antippt, hört vorher den Piraten lästern.
-  // Vier Arten: 'sage' (der Reihe nach, höchstens bis zum aktuellen Gebiet), 'fund' (Artefakt gehört dem Kind),
+  // Reihen (KLIPP_REIHEN: 'sage', 'baum', 'grumak'): der Reihe nach, höchstens bis zum aktuellen Gebiet. Dazu 'fund' (Artefakt gehört dem Kind),
   // 'insel' (Insel ist entdeckt). Sie wechseln sich ab, jede kommt einmal. Ist alles erzählt: 'plausch', reihum.
   // Aufbau wie beim Piraten, nur ohne Gesicht: Schritt: [Satz, [Antwort, nächster Schritt], …]. Beginn ist „a“.
   // Höchstens drei kurze Sätze je Sprechblase. Schritt „erinnerung“ zeigt die Gedankenwolke, „bild“ das Inselbild.
@@ -8474,6 +8474,84 @@ function revealWord() {
       recht: ['Großmutter hatte recht! Und ich auch! Hehehe! Erzähl es deinen Ur-ur-ur-Enkeln, Kleines.', ['Das mache ich!', '!ende'], ['Danke, Klipp!', '!ende']]
     } }
   ];
+  // Die sprechende Eiche im Eichelwald: je Gebiet ein Wort weiter, Hinweis auf den Ober-Grumak im Finale.
+  // Der ganze Satz: „Habt keine Angst vor dem weißen Umhang“. nach = diese Geschichte muss schon erzählt sein.
+  const KLIPP_BAUM = [
+    { ab: 1, nach: 'sage:5', szene: {
+      a: ['Im Eichelwald können die Bäume sprechen! Aber du brauchst viel Geduld.', ['Was sagen sie denn?', 'morgen'], ['Bäume können sprechen?', 'morgen']],
+      morgen: ['Morgens habe ich „Guten Morgen“ gesagt. Am Abend kam die Antwort: „Mooor…gen!“', ['So langsam?', 'eiche'], ['Da war ja schon Nacht!', 'eiche']],
+      eiche: ['Die älteste Eiche kannte noch die Mäuse von Umakori! Sie will mir ein Geheimnis verraten.', ['Welches?', 'wort'], ['Psst, sag es mir!', 'wort']],
+      wort: ['Bis jetzt hat sie nur ein Wort gesagt: „Habt“. Nun überlegt sie am zweiten!', ['Habt … was?', '!ende'], ['Ich warte mit dir!', '!ende']]
+    } },
+    { ab: 2, nach: 'sage:8', szene: {
+      a: ['Die alte Eiche hat wieder gesprochen! Das zweite Wort ist da!', ['Endlich! Wie heißt es?', 'wort'], ['Wie war noch mal das erste?', 'erst']],
+      erst: ['„Habt“! Das habe ich mir auf die Pfote geschrieben.', ['Und das zweite?', 'wort'], ['Kluge Idee!', 'wort']],
+      wort: ['Es heißt: „keine“! Also: „Habt keine …“', ['Habt keine Socken?', 'raten'], ['Habt keine Läuse?', 'raten']],
+      raten: ['Hehe, wer weiß! Der Nebel frisst nur geschriebene Wörter. Was ein Baum im Kopf hat, bleibt da!', ['Schlauer Baum!', '!ende'], ['Hat ein Baum einen Kopf?', '!ende']]
+    } },
+    { ab: 3, szene: {
+      a: ['Ich habe drei Tage unter der Eiche gesessen. Auf meinem Hut wächst schon Moos!', ['Du hast doch gar keinen Hut!', 'hut'], ['Hat sie etwas gesagt?', 'wort']],
+      hut: ['Stimmt. Dann wächst es auf meinem Kopf. Oje!', ['Steht dir gut!', 'wort'], ['Und was sagt die Eiche?', 'wort']],
+      wort: ['Das dritte Wort heißt: „Angst“! „Habt keine Angst.“', ['Ist das schon alles?', 'weiter'], ['Das ist lieb von ihr!', 'weiter']],
+      weiter: ['Nein! Sie hat danach tief Luft geholt. Da kommt noch etwas!', ['Ich bin gespannt!', '!ende'], ['Wovor denn keine Angst?', '!ende']]
+    } },
+    { ab: 4, szene: {
+      a: ['Rate mal, wer wieder ein Wort geschafft hat!', ['Die Eiche!', 'wort'], ['Der Pirat?', 'pirat']],
+      pirat: ['Der? Der redet viel und sagt nichts. Ich meine die Eiche!', ['Und was sagt sie?', 'wort'], ['Hihi!', 'wort']],
+      wort: ['Das vierte Wort heißt „vor“! „Habt keine Angst vor …“', ['Vor wem?', 'specht'], ['Vor Spinnen?', 'specht']],
+      specht: ['Genau da kam ein Specht. Das hat die Eiche so gekitzelt, dass sie lachen musste!', ['Wie lacht ein Baum?', 'lach'], ['Blöder Specht!', '!ende']],
+      lach: ['Es regnet Eicheln! Ich hatte zum Glück einen Topf auf dem Kopf.', ['Haha! Bis bald!', '!ende'], ['Gut gemacht!', '!ende']]
+    } },
+    { ab: 5, szene: {
+      a: ['Das fünfte Wort ist da! Aber freu dich nicht zu früh.', ['Warum nicht?', 'wort'], ['Sag schon!', 'wort']],
+      wort: ['Es heißt nur: „dem“. „Habt keine Angst vor dem …“', ['Oh nein! So wenig?', 'dank'], ['Vor dem Piraten?', 'pirat']],
+      pirat: ['Vor dem hat doch sowieso keiner Angst! Hahaha!', ['Stimmt!', 'dank'], ['Lass ihn das nicht hören!', 'dank']],
+      dank: ['Drei Buchstaben, und dafür so lange Pause! Aber gut. Bäume haben eben Zeit.', ['Wir auch!', '!ende'], ['Beeil dich, liebe Eiche!', '!ende']]
+    } },
+    { ab: 6, szene: {
+      a: ['Psst! Die Eiche hat geflüstert. Und wenn Eichen flüstern, wird es ernst!', ['Was hat sie geflüstert?', 'wort'], ['Mein Herz klopft!', 'wort']],
+      wort: ['Das Wort heißt „weißen“! „Habt keine Angst vor dem weißen …“', ['Vor dem weißen Hai?', 'hai'], ['Vor dem weißen Käse?', 'kaese']],
+      hai: ['Vor dem hätte ich aber Angst! Hoffentlich ist es nicht der Hai.', ['Ein Wort fehlt noch!', 'letzt'], ['Hilfe!', 'letzt']],
+      kaese: ['Vor Käse? Nie im Leben! Den würde ich sofort umarmen.', ['Ein Wort fehlt noch!', 'letzt'], ['Haha!', 'letzt']],
+      letzt: ['Ich glaube, es fehlt nur noch ein Wort. Drück die Pfoten!', ['Fest gedrückt!', '!ende'], ['Ich kann kaum warten!', '!ende']]
+    } },
+    { ab: 7, szene: {
+      a: ['Sie hat es geschafft! Die Eiche hat ihren Satz fertig gesprochen!', ['Wie heißt er?', 'wort'], ['Hurra!', 'wort']],
+      wort: ['„Habt keine Angst vor dem weißen Umhang.“', ['Ein weißer Umhang?', 'wer'], ['Wer trägt denn so etwas?', 'wer']],
+      wer: ['Das habe ich sie auch gefragt. Sie denkt jetzt über die Antwort nach …', ['Oh nein, das dauert!', 'merk'], ['Dann finde ich es selbst heraus!', 'merk']],
+      merk: ['Merk dir den Satz gut, Kleines. Bäume reden nicht zum Spaß!', ['Ich merke ihn mir!', '!ende'], ['Danke, liebe Eiche!', '!ende']]
+    } }
+  ];
+  // Wie die Grumak aussehen: Klipp findet nach und nach drei Stücke eines alten Bildes
+  const KLIPP_GRUMAK = [
+    { ab: 3, nach: 'sage:9', szene: {
+      a: ['Schau mal! Das Stück Papier steckte in Großmutters Teekanne.', ['Was ist das?', 'bild'], ['Ist da noch Tee dran?', 'tee']],
+      tee: ['Ein bisschen. Es riecht nach Pfefferminze!', ['Und was ist drauf?', 'bild'], ['Hmm, lecker!', 'bild']],
+      bild: ['Ein Stück von einem alten Bild. Bilder kann der Nebel nicht fressen! Unten steht nichts mehr.', ['Was sieht man darauf?', 'augen'], ['Zeig her!', 'augen']],
+      augen: ['Zwei rote Augen! Das müssen die Grumak sein. Huuu!', ['Rote Augen? Gruselig!', 'rest'], ['Vielleicht sind sie nur müde.', 'rest']],
+      rest: ['Der Rest ist abgerissen. Ich suche weiter. Großmutter hatte viele Kannen!', ['Viel Glück!', '!ende'], ['Such lieber nicht nachts!', '!ende']]
+    } },
+    { ab: 4, szene: {
+      a: ['Ich habe noch ein Stück vom Bild gefunden! In der Zuckerdose!', ['Das mit den roten Augen?', 'fell'], ['Zeig!', 'fell']],
+      fell: ['Es passt genau an das erste. Man sieht zottiges Fell! Ganz verfilzt.', ['Die brauchen einen Kamm!', 'kamm'], ['Wie ein alter Teppich?', 'teppich']],
+      kamm: ['Hehe! Geh du hin und kämme sie. Ich warte hier.', ['Lieber nicht!', 'nase'], ['Mit einem langen Kamm!', 'nase']],
+      teppich: ['Genau wie der Teppich hier! Moment … hat der sich gerade bewegt?', ['Nein, Klipp!', 'nase'], ['Hilfe!', 'nase']],
+      nase: ['Ein Stück fehlt noch. Genau da, wo die Nase ist!', ['Bestimmt eine Riesennase!', '!ende'], ['Such weiter!', '!ende']]
+    } },
+    { ab: 6, szene: {
+      a: ['Das letzte Stück vom Bild! Weißt du, wo es war?', ['In der Teekanne?', 'socke'], ['Im Käse?', 'socke']],
+      socke: ['In meiner linken Socke! Ich laufe seit Jahren darauf herum.', ['Haha! Und die Nase?', 'nase'], ['Iiih!', 'nase']],
+      nase: ['Halt dich fest: Die Grumak haben … eine Schweinenase!', ['Eine Schweinenase? Haha!', 'suess'], ['Oink, oink!', 'suess']],
+      suess: ['Rote Augen, zottiges Fell und so eine Nase. Jetzt sehen sie fast nett aus!', ['Vielleicht sind sie nett?', 'nett'], ['Ich habe keine Angst mehr.', 'nett']],
+      nett: ['Hm. Alle sind immer nur weggerannt. Gefragt hat sie noch keiner …', ['Dann frage ich sie!', '!ende'], ['Die armen Grumak!', '!ende']]
+    } }
+  ];
+  // Geschichten in fester Reihenfolge, je Gebiet geht es weiter
+  const KLIPP_REIHEN = {
+    sage: { titel: 'Die Sage der Mäuse', teile: KLIPP_SAGE },
+    baum: { titel: 'Die alte Eiche', teile: KLIPP_BAUM, insel: 'Wald' }, // erst, wenn der Eichelwald entdeckt ist
+    grumak: { titel: 'Das zerrissene Bild', teile: KLIPP_GRUMAK }
+  };
   // Zu jeder entdeckten Insel eine Geschichte (Etikett der Insel)
   const KLIPP_INSEL = {
     'Gemeinschaft': {
@@ -8796,14 +8874,21 @@ function revealWord() {
   // Alle Geschichten, die gerade passen und noch nicht erzählt sind, je Art
   function klippOffen(art) {
     const erzaehlt = new Set(klippDaten().erzaehlt || []);
-    const alle = art === 'sage' ? KLIPP_SAGE.map((_, i) => `sage:${i + 1}`).filter((_, i) => KLIPP_SAGE[i].ab <= klippGebiet())
-      : art === 'fund' ? Object.keys(KLIPP_ARTEFAKT).filter(istVorhanden).map(n => `fund:${n}`)
+    const reihe = KLIPP_REIHEN[art];
+    if (reihe) { // immer nur der nächste Teil
+      const nr = reihe.teile.findIndex((_, i) => !erzaehlt.has(`${art}:${i + 1}`));
+      const teil = reihe.teile[nr];
+      const passt = teil && teil.ab <= klippGebiet() && (!teil.nach || erzaehlt.has(teil.nach))
+        && (!reihe.insel || entdeckteInseln().some(e => e.insel === reihe.insel));
+      return passt ? [`${art}:${nr + 1}`] : [];
+    }
+    const alle = art === 'fund' ? Object.keys(KLIPP_ARTEFAKT).filter(istVorhanden).map(n => `fund:${n}`)
         : entdeckteInseln().map(e => e.insel).filter(insel => Object.hasOwn(KLIPP_INSEL, insel)).map(insel => `insel:${insel}`);
     return alle.filter(id => !erzaehlt.has(id));
   }
-  // Nächste Geschichte: Sage, Fund und Insel wechseln sich ab; erst wenn nichts mehr offen ist, wird geplaudert
+  // Nächste Geschichte: Sage, Fund, Eiche, Insel und Grumak wechseln sich ab; erst wenn nichts mehr offen ist, wird geplaudert
   function klippNaechste() {
-    const arten = ['sage', 'fund', 'insel'];
+    const arten = ['sage', 'fund', 'baum', 'insel', 'grumak'];
     const start = arten.indexOf(String(klippDaten().zuletzt || '').split(':')[0]) + 1;
     for (let i = 0; i < arten.length; i++) {
       const [id] = klippOffen(arten[(start + i) % arten.length]);
@@ -8815,7 +8900,8 @@ function revealWord() {
   function klippGeschichte(id) {
     const trenner = String(id || '').indexOf(':');
     const art = String(id || '').slice(0, trenner), name = String(id || '').slice(trenner + 1);
-    if (art === 'sage' && KLIPP_SAGE[name - 1]) return { titel: `Die Sage der Mäuse · Teil ${name}`, szene: KLIPP_SAGE[name - 1].szene };
+    const reihe = Object.hasOwn(KLIPP_REIHEN, art) ? KLIPP_REIHEN[art] : null;
+    if (reihe?.teile[name - 1]) return { titel: `${reihe.titel} · Teil ${name}`, szene: reihe.teile[name - 1].szene };
     if (art === 'insel' && Object.hasOwn(KLIPP_INSEL, name)) return { titel: InselName.titel(name), szene: KLIPP_INSEL[name] };
     if (art === 'plausch' && KLIPP_PLAUSCH[name - 1]) return { titel: '', szene: KLIPP_PLAUSCH[name - 1] };
     if (art === 'fund' && Object.hasOwn(KLIPP_ARTEFAKT, name)) return { titel: `Dein Fund: ${name}`, szene: KLIPP_ARTEFAKT[name], fund: name };
