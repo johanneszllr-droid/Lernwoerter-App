@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<title>Ladung festhalten!</title>
+<meta name="claude:search" content="Ein Geschicklichkeitsspiel für Kinder. Man belädt ein Schiff mit Kisten, Fässern und einer Schatztruhe und hält es dann im Sturm mit dem Steuerrad gerade, damit möglichst viel Ladung im Hafen ankommt.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:#16263a;color:#3a210e;font:600 18px/1.25 "Baloo 2",system-ui,sans-serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+[hidden]{display:none!important}
+#oben{position:fixed;left:12px;right:12px;top:max(10px,env(safe-area-inset-top));display:flex;gap:10px;align-items:center;justify-content:space-between;pointer-events:none}
+.schild{background:#fbe9c2;border-radius:16px;padding:6px 14px;min-height:46px;display:flex;align-items:center;gap:9px;font-weight:800;white-space:nowrap}
+.schild img{height:32px}#weg{flex:0 1 330px}#bahn{flex:1;min-width:50px;height:13px;border-radius:7px;background:#c9ad77;overflow:hidden}#bahn i{display:block;height:100%;width:0;background:#d8402f}
+#ruf{position:fixed;left:50%;top:70px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);text-align:center;pointer-events:none;background:#fbe9c2;border-radius:16px;padding:7px 18px}
+#ruf.gefahr{background:#c93423;color:#fff;font-weight:800;font-size:23px}
+button{font:inherit;font-weight:800;border:0;cursor:pointer;touch-action:none}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.rot{background:#c93423;color:#fff;border-radius:18px;min-height:58px;padding:6px 28px;font-size:21px}.rot:disabled{background:#8d8171;cursor:default}
+#ton{pointer-events:auto;white-space:nowrap;background:#fbe9c2;color:inherit;border-radius:16px;min-height:46px;padding:0 14px;font-size:16px}
+#steg{position:fixed;left:0;right:0;bottom:0;padding:10px 12px max(12px,env(safe-area-inset-bottom));background:#7d471b;border-top:7px solid #b9793a;display:flex;align-items:center;justify-content:center;gap:12px}
+#ware{display:flex;flex-wrap:wrap;gap:6px;min-height:64px}.stueck{width:62px;height:62px;border-radius:12px;background:#5b3413;padding:6px;display:grid;place-items:center}.stueck img{max-width:50px;max-height:50px;pointer-events:none}
+#ende{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#0b1a2a66}#karte{background:#fbe9c2;border-radius:24px;padding:22px 26px;max-width:430px;width:100%;text-align:center}
+#karte h1{font-size:30px;line-height:1.1;margin:0 0 8px}#karte p{margin:6px 0 14px}#liste{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}#liste img{height:42px}#liste .weg{opacity:.28;filter:grayscale(1)}
+@media(max-width:700px){#steg{flex-direction:column}#ware{justify-content:center}.stueck{width:52px;height:52px;padding:4px}#ware{min-height:52px}.schild{padding:4px 10px;font-size:16px}#ruf{font-size:16px}#ruf.gefahr{font-size:20px}}
+</style></head><body>
+<canvas id="c" aria-label="Schiff im Sturm"></canvas>
+<div id="oben"><div class="schild"><img src="kiste.webp" alt="Ladung"><span id="zahl">0</span></div><div class="schild" id="weg" hidden><div id="bahn"><i></i></div>Hafen</div><button id="ton">Ton an</button></div>
+<div id="ruf" aria-live="polite"></div>
+<div id="steg"><div id="ware"></div><button class="rot" id="los">Leinen los!</button></div>
+<div id="ende" hidden><div id="karte"><h1 id="titel"></h1><div id="liste"></div><p id="satz"></p><button class="rot" id="nochmal">Neu beladen</button></div></div>
+<script src="matter.min.js"></script>
+<script>
+{
+// ===== ZUM SELBER ANPASSEN =====
+const WAREN = {          // hoch = Größe, schwer = Gewicht, punkte = Wert, reibung = wie gut es haftet
+  kiste:  { name: 'Kiste',        hoch: 104, schwer: 3,  punkte: 2, reibung: .34 },
+  fass:   { name: 'Fass',         hoch: 100, schwer: 3,  punkte: 2, reibung: .28 },
+  wasser: { name: 'Wasserfass',   hoch: 104, schwer: 4,  punkte: 2, reibung: .28 },
+  truhe:  { name: 'Schatztruhe',  hoch: 88,  schwer: 6,  punkte: 5, reibung: .36 },
+  krug:   { name: 'Tonkrug',      hoch: 74,  schwer: 1.5, punkte: 4, reibung: .32, zerbrechlich: true },
+  koko:   { name: 'Kokosnuss',    hoch: 40,  schwer: .5, punkte: 1, reibung: .3, rund: true } };
+const AM_STEG = ['kiste', 'kiste', 'kiste', 'fass', 'fass', 'wasser', 'truhe', 'krug', 'koko', 'koko', 'koko'];
+const STURM = {
+  dauer: 42,             // Sekunden bis zum Hafen
+  schaukeln: [4, 10],    // Grad: am Anfang, am Ende
+  grosseWelle: [15, 24], // Grad: erste, letzte große Welle
+  grosseWellen: 5,       // wie viele große Wellen
+  warnung: 1.6,          // Sekunden Vorwarnung
+  steuer: 24,            // Grad, die das Steuerrad ausgleichen kann
+  schiefeLadung: 6,      // Grad, wenn alles auf einer Seite liegt
+  haften: .65,           // größer = Ladung rutscht weniger
+  kante: 2,              // Höhe der Kante am Rand des Decks
+  bruch: 5.2 };          // ab diesem Aufprall zerbricht der Tonkrug
+// ===============================
+
+for (const [k, v] of new URLSearchParams(location.search)) if (typeof STURM[k] === 'number') STURM[k] = +v;
+const M = Matter, $ = i => document.getElementById(i), cv = $('c'), c = cv.getContext('2d'), klemm = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t, G = Math.PI / 180;
+const ruhig = matchMedia('(prefers-reduced-motion:reduce)').matches;
+const bilder = {}; for (const k of [...Object.keys(WAREN), 'momo', 'rad']) { bilder[k] = new Image(); bilder[k].src = k + '.webp'; }
+const DECK = 366, motor = M.Engine.create({ positionIterations: 10, velocityIterations: 8 });
+// Alles wird im "Schiffs-Raum" gerechnet: Das Deck bleibt gerade, stattdessen dreht sich die Schwerkraft.
+M.Composite.add(motor.world, [M.Bodies.rectangle(0, 60, DECK * 2, 120, { isStatic: true, friction: 0, frictionStatic: 0, label: 'deck' }), ...[-1, 1].map(s => M.Bodies.rectangle(s * (DECK - 5), 10 - STURM.kante, 10, 20, { isStatic: true, chamfer: { radius: 4 }, friction: 0, frictionStatic: 0, label: 'deck' }))]);
+let B, H, d, phase, zeit = 0, fahrt = 0, neig = 0, dreh = 0, rad = 0, radWinkel = 0, waren = [], treibt = [], teile = [], hand = null, radHand = null, wellen = [], blitz = 0, naechsterBlitz = 5, tasten = 0, dunkel = 0, geladen = 0, best = 0;
+try { best = +localStorage.getItem('sturmfahrt_v1') || 0; } catch (e) {}
+
+// --- Töne ---
+let a, tonAn = true, rausch; const an = () => { try { a = a || new (window.AudioContext || window.webkitAudioContext)(); if (a.state === 'suspended') a.resume(); } catch (e) {} };
+function ton(hz, dauer, art = 'sine', laut = .12, bis = hz, start = 0) { if (!a || !tonAn) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + start; o.type = art; o.frequency.setValueAtTime(hz, t); o.frequency.exponentialRampToValueAtTime(bis, t + dauer); g.gain.setValueAtTime(laut, t); g.gain.exponentialRampToValueAtTime(.001, t + dauer); o.connect(g).connect(a.destination); o.start(t); o.stop(t + dauer); }
+function rauschen(dauer, laut, hz) { if (!a || !tonAn) return; if (!rausch) { rausch = a.createBuffer(1, a.sampleRate * 2, a.sampleRate); const x = rausch.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1; } const q = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime; q.buffer = rausch; f.frequency.value = hz; g.gain.setValueAtTime(laut, t); g.gain.exponentialRampToValueAtTime(.001, t + dauer); q.connect(f).connect(g).connect(a.destination); q.start(t, 0, dauer); }
+
+const ruf = (t, gefahr = false) => { const r = $('ruf'); if (r.textContent !== t) r.textContent = t; r.hidden = !t; r.classList.toggle('gefahr', gefahr); };
+function masse() { d = Math.min(devicePixelRatio || 1, 2); B = innerWidth; H = innerHeight; cv.width = B * d; cv.height = H * d; }
+const mass = () => Math.min(B / 900, H / 900);
+function lage() { const s = mass(), steg = phase === 'laden' ? $('steg').offsetHeight : 0; return { s, x: phase === 'fahrt' && B > H ? Math.max(432 * s + 10, B / 2 - 130 * s) : B / 2, y: phase === 'laden' ? Math.min(H - steg - 120 * s, H * .72) : H * (B > H ? .7 : .66) }; }
+let schiff = null; // weich nachgeführte Lage
+const wogen = () => Math.sin(zeit * 1.1) * (phase === 'fahrt' ? 9 : 3);
+function zumBild(x, y) { const l = schiff, w = neig * G, py = y - 70; return { x: l.x + (x * Math.cos(w) - py * Math.sin(w)) * l.s, y: l.y + (x * Math.sin(w) + py * Math.cos(w) + 70 + wogen()) * l.s }; }
+function zumSchiff(X, Y) { const l = schiff, w = neig * G, x = (X - l.x) / l.s, y = (Y - l.y) / l.s - 70 - wogen(); return { x: x * Math.cos(w) + y * Math.sin(w), y: -x * Math.sin(w) + y * Math.cos(w) + 70 }; }
+
+// --- Ladung ---
+function koerper(art, x, y) { const w = WAREN[art], im = bilder[art], h = w.hoch, b = h * (im.naturalWidth / im.naturalHeight || 1), o = { friction: 0, frictionStatic: 0, frictionAir: .004, restitution: .04, label: art };
+  const k = w.rund ? M.Bodies.circle(x, y, h * .47, o) : M.Bodies.rectangle(x, y, b * .9, h * .93, { ...o, chamfer: { radius: 5 } }); M.Body.setMass(k, w.schwer); k.art = art; k.b = b; k.h = h; return k; }
+function regal() { $('ware').replaceChildren(...AM_STEG.map((art, i) => ({ art, i })).filter(x => !waren.some(w => w.nr === x.i) && !(hand && hand.nr === x.i)).map(({ art, i }) => { const k = document.createElement('button'); k.className = 'stueck'; k.setAttribute('aria-label', WAREN[art].name + ' aufs Schiff'); k.innerHTML = `<img src="${art}.webp" alt="">`; k.onpointerdown = e => { e.preventDefault(); an(); if (hand) return; hand = { art, nr: i, X: e.clientX, Y: e.clientY, id: e.pointerId, w: 0 }; k.style.visibility = 'hidden'; };
+  k.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); lege(art, i, (Math.random() - .5) * 400, -300, 0); regal(); } }; return k; })); zaehlen(); }
+function zaehlen() { $('zahl').textContent = phase === 'laden' ? `${waren.length} an Bord` : `${waren.length} von ${geladen}`; $('los').disabled = waren.length < 3; }
+function lege(art, nr, x, y, w) { const k = koerper(art, x, y); k.nr = nr; M.Body.setAngle(k, w); for (let i = 0; i < 80 && M.Query.collides(k, M.Composite.allBodies(motor.world)).length; i++) M.Body.translate(k, { x: 0, y: -8 }); waren.push(k); M.Composite.add(motor.world, k); return k; }
+function weg(k) { M.Composite.remove(motor.world, k); waren = waren.filter(x => x !== k); }
+const handOrt = () => zumSchiff(hand.X, hand.Y - (hand.finger ? 46 : 10) * 1);
+
+function laden() { phase = 'laden'; for (const k of [...waren]) weg(k); treibt = []; teile = []; wellen = []; hand = radHand = null; neig = dreh = rad = radWinkel = fahrt = 0; $('steg').hidden = false; $('ende').hidden = $('weg').hidden = true; regal(); ruf('Zieh die Ladung aufs Schiff. Mindestens 3 Stücke!'); }
+function ablegen() { if (waren.length < 3 || phase !== 'laden') return; an(); phase = 'fahrt'; fahrt = 0; geladen = waren.length; hand = null; $('steg').hidden = true; $('weg').hidden = false; ladung0 = waren.map(k => ({ art: k.art, nr: k.nr })); naechsterBlitz = 5;
+  const n = STURM.grosseWellen, luecke = (STURM.dauer - 9) / n; let seite = Math.random() < .5 ? -1 : 1; wellen = Array.from({ length: n }, (_, i) => { if (Math.random() < .65) seite = -seite; return { t: 6 + i * luecke + Math.random() * 1.5, seite, grad: mix(...STURM.grosseWelle, n > 1 ? i / (n - 1) : 1) }; });
+  zaehlen(); ruf('Dreh das Steuerrad und halte das Schiff gerade!'); ton(220, .5, 'sawtooth', .05); }
+let ladung0 = [];
+function ankommen() { phase = 'hafen'; radHand = null; const da = new Set(waren.map(k => k.nr)), punkte = waren.reduce((s, k) => s + WAREN[k.art].punkte, 0), neu = punkte > best; if (neu) { best = punkte; try { localStorage.setItem('sturmfahrt_v1', best); } catch (e) {} }
+  $('titel').textContent = waren.length === geladen ? 'Alles heil im Hafen!' : waren.length ? 'Ihr seid im Hafen!' : 'Leeres Schiff, aber ihr lebt!';
+  $('liste').innerHTML = ladung0.map(l => `<img src="${l.art}.webp" alt="${WAREN[l.art].name}${da.has(l.nr) ? '' : ' (verloren)'}" class="${da.has(l.nr) ? '' : 'weg'}">`).join('');
+  $('satz').textContent = `${waren.length} von ${geladen} Stücken gerettet: ${punkte} ${punkte === 1 ? 'Punkt' : 'Punkte'}. ` + (neu ? 'Das ist dein neuer Rekord!' : `Dein Rekord: ${best}.`) + (waren.length === geladen && geladen < AM_STEG.length ? ' Schaffst du es auch mit mehr Ladung?' : '');
+  $('ende').hidden = false; ruf(''); [523, 659, 784].forEach((f, i) => ton(f, .4, 'triangle', .1, f, i * .14)); }
+function verloren(k, bruch) { const p = zumBild(k.position.x, k.position.y); weg(k); if (phase === 'laden') { regal(); return; }
+  if (bruch) { ton(1900, .15, 'square', .05, 700); rauschen(.2, .15, 5000); for (let i = 0; i < 12; i++) teile.push({ x: p.x, y: p.y, vx: (Math.random() - .5) * 260, vy: -Math.random() * 240, t: 1, f: '#c67a35' }); }
+  else treibt.push({ art: k.art, b: k.b, h: k.h, x: p.x, y: p.y, vx: Math.sign(k.position.x) * 60, vy: 40, w: k.angle + neig * G, nass: false }); zaehlen(); }
+M.Events.on(motor, 'collisionStart', e => { if (phase === 'laden' && !waren.length) return; for (const p of e.pairs) { const v = Math.hypot(p.bodyA.velocity.x - p.bodyB.velocity.x, p.bodyA.velocity.y - p.bodyB.velocity.y); if (v > 1.5) ton(95 + Math.random() * 40, .1, 'triangle', Math.min(.14, v * .025), 50); if (phase === 'fahrt') for (const k of [p.bodyA, p.bodyB]) if (WAREN[k.art]?.zerbrechlich && v > STURM.bruch) k.kaputt = true; } });
+
+// Eigene Reibung: Ein Stück rutscht erst, wenn das Deck schräger steht, als sein Haftwert erlaubt.
+const haft = k => k.label === 'deck' ? 1 : WAREN[k.art].rund ? .25 : WAREN[k.art].reibung * STURM.haften;
+function reibung() { const gs = .001 * (1000 / 60) ** 2, gx = motor.gravity.x * gs, gy = motor.gravity.y * gs;
+  for (const p of motor.pairs.list) { if (!p.isActive || p.isSensor) continue; let o = p.bodyA.parent, u = p.bodyB.parent; if (u.isStatic ? false : o.isStatic || u.position.y < o.position.y) [o, u] = [u, o]; if (o.isStatic) continue;
+    const n = p.collision.normal, tx = -n.y, ty = n.x, st = p.collision.supports.slice(0, p.collision.supportCount ?? 2).filter(Boolean); if (!st.length) continue; const px = st.reduce((q, v) => q + v.x, 0) / st.length, py = st.reduce((q, v) => q + v.y, 0) / st.length;
+    const seite = k => { if (k.isStatic) return { v: 0, i: 0, a: 0, f: 0 }; const rx = px - k.position.x, ry = py - k.position.y, a = rx * ty - ry * tx, w = k.angle - k.anglePrev; return { a, f: k.inverseInertia, i: k.inverseMass + a * a * k.inverseInertia, v: (k.position.x - k.positionPrev.x + gx) * tx + (k.position.y - k.positionPrev.y + gy) * ty + w * a }; };
+    const A = seite(o), U = seite(u), max = Math.min(haft(o), haft(u)) * o.mass * Math.abs(gx * n.x + gy * n.y), J = klemm(-(A.v - U.v) / (A.i + U.i), -max, max);
+    for (const [k, S, q] of [[o, A, J], [u, U, -J]]) if (!k.isStatic) { k.positionPrev.x -= tx * q * k.inverseMass; k.positionPrev.y -= ty * q * k.inverseMass; k.anglePrev -= S.a * q * S.f; } } }
+
+// --- Rechnen, immer in gleichen Schritten ---
+function schritt(dt) {
+  zeit += dt; let ziel = 0;
+  if (waren.length) { let m = 0, s = 0; for (const k of waren) { m += k.mass; s += k.mass * k.position.x; } ziel += klemm(s / (12 + m) / (DECK * .55), -1, 1) * STURM.schiefeLadung; }
+  if (phase === 'fahrt') { fahrt += dt; const t = klemm(fahrt / STURM.dauer, 0, 1), sanft = klemm(fahrt / 3, 0, 1) * klemm((STURM.dauer - fahrt) / 2.5, 0, 1);
+    ziel += (Math.sin(zeit * 1.15) * .7 + Math.sin(zeit * .67 + 1) * .5) * mix(...STURM.schaukeln, t) * sanft;
+    let warn = null; for (const w of wellen) { const q = fahrt - w.t; if (q > -STURM.warnung && q < 2.2) warn = w; if (q > 0 && q < 3.4) ziel += w.seite * w.grad * Math.sin(Math.PI * q / 3.4); if (q > 0 && !w.laut) { w.laut = true; rauschen(1.8, .22, 700); } }
+    if (warn) ruf(warn.seite > 0 ? 'Große Welle! Nach links steuern!' : 'Große Welle! Nach rechts steuern!', true); else ruf(fahrt < 6 ? 'Dreh das Steuerrad und halte das Schiff gerade!' : fahrt > STURM.dauer - 5 ? 'Der Hafen ist in Sicht!' : ''); warnung = warn;
+    if (tasten) rad = klemm(rad + tasten * dt * 1.8, -1, 1); else if (!radHand) rad *= Math.exp(-dt * 2.2); ziel += rad * STURM.steuer;
+    $('bahn').firstChild.style.width = t * 100 + '%'; if (fahrt >= STURM.dauer) ankommen();
+    if (fahrt > naechsterBlitz) { naechsterBlitz = fahrt + 7 + Math.random() * 7; blitz = 1; rauschen(2, .2, 220); }
+  } else { rad *= Math.exp(-dt * 3); ziel += Math.sin(zeit * .9) * .8; warnung = null; }
+  dreh += ((ziel - neig) * 5.2 - dreh * 2.7) * dt; neig = klemm(neig + dreh * dt, -34, 34);
+  if (phase === 'hafen') return;
+  motor.gravity.x = Math.sin(neig * G); motor.gravity.y = Math.cos(neig * G);
+  reibung();
+  M.Engine.update(motor, 1000 / 60);
+  for (const k of [...waren]) if (k.kaputt) verloren(k, true); else if (Math.abs(k.position.x) > DECK + 14 || k.position.y > 50) verloren(k);
+}
+let warnung = null;
+
+// --- Zeichnen ---
+const P = s => new Path2D(s), F = {
+  mast: P('M-14 -418h22v430h-22z'), segel1: P('M10 -393Q160 -353 198 -228Q110 -198 10 -206Q44 -298 10 -393Z'), segel2: P('M-14 -378Q-80 -313 -170 -222Q-80 -202 -14 -210Z'),
+  flagge: P('M0 -418q-34 -22 -76 -4q26 10 18 26q34 -12 58 4z'), rumpf: P('M-366 0H366L406 -34H432Q416 140 308 178H-288Q-392 144 -426 -46H-400Z'),
+  linie: P('M-411 20Q0 52 422 20'), fugen: P('M-404 52Q0 84 416 52M-378 104Q0 132 384 104'), planken: P('M-360 16H376'), korb: P('M-50 -414H44L32 -362H-38Z') };
+const tropfen = Array.from({ length: 110 }, () => [Math.random(), Math.random(), .7 + Math.random() * .6]);
+function woge(y, ampl, lang, tempo, farbe, rand, dick) { const s = schiff.s; c.beginPath(); c.moveTo(-9, H + 9); for (let x = -9; x <= B + 12; x += 12) { let yy = y + (Math.sin(x / lang / s + zeit * tempo) + .35 * Math.sin(x / lang / s * 2.3 + zeit * tempo * 1.6)) * ampl * s;
+  for (const w of wellen) { const q = (fahrt - w.t + 1.3) / 3; if (q > 0 && q < 1) { const mitte = w.seite > 0 ? mix(-.2, 1.2, q) : mix(1.2, -.2, q); yy -= Math.exp(-(((x / B - mitte) / .16) ** 2)) * 62 * s * Math.sin(Math.PI * q); } } c.lineTo(x, yy); }
+  c.lineTo(B + 12, H + 9); c.closePath(); c.fillStyle = farbe; c.fill(); c.strokeStyle = rand; c.lineWidth = dick; c.stroke(); }
+const bild = (k, x, y, b, h, w) => { c.save(); c.translate(x, y); c.rotate(w); c.drawImage(bilder[k], -b / 2, -h / 2, b, h); c.restore(); };
+const radOrt = () => { const r = klemm(Math.min(B, H) * .15, 62, 105); return B < H ? { x: B / 2, y: H - r - 34, r } : { x: B - r - 34, y: H - r - 30, r }; };
+function male(dt) {
+  const L = lage(); if (!schiff) schiff = L; const f = 1 - Math.exp(-dt * 4); for (const k of ['s', 'x', 'y']) schiff[k] = mix(schiff[k], L[k], f); const s = schiff.s;
+  dunkel = mix(dunkel, phase === 'fahrt' ? klemm(fahrt / 4, 0, 1) * klemm((STURM.dauer - fahrt) / 4, .25, 1) : 0, f * .5);
+  c.setTransform(d, 0, 0, d, 0, 0); let g = c.createLinearGradient(0, 0, 0, H * .7); g.addColorStop(0, `rgb(${mix(96, 19, dunkel)},${mix(168, 31, dunkel)},${mix(204, 51, dunkel)})`); g.addColorStop(1, `rgb(${mix(214, 71, dunkel)},${mix(232, 106, dunkel)},${mix(226, 125, dunkel)})`); c.fillStyle = g; c.fillRect(0, 0, B, H);
+  for (const [i, x, y, z] of [[0, .12, .12, 1.2], [1, .48, .08, 1.5], [2, .85, .13, 1.3]]) { c.fillStyle = `rgba(${mix(255, 34, dunkel)},${mix(255, 49, dunkel)},${mix(255, 69, dunkel)},${mix(.55, .95, dunkel)})`; const X = ((x * B - zeit * 9 * (1 + i * .3)) % (B + 400) + B + 400) % (B + 400) - 200, k = z * s; c.beginPath(); c.ellipse(X, y * H, 150 * k, 50 * k, 0, 0, 7); c.arc(X - 70 * k, y * H - 28 * k, 56 * k, 0, 7); c.arc(X + 15 * k, y * H - 46 * k, 70 * k, 0, 7); c.arc(X + 90 * k, y * H - 20 * k, 52 * k, 0, 7); c.fill('nonzero'); }
+  if (blitz > 0) { blitz -= dt * 1.6; if (!ruhig) { c.fillStyle = `rgba(225,238,255,${klemm(blitz, 0, 1) * .22})`; c.fillRect(0, 0, B, H); } c.save(); c.globalAlpha = klemm(blitz * 1.5, 0, 1); c.translate(B * .82, H * .14); c.scale(s, s); c.fillStyle = '#fff3b0'; c.strokeStyle = '#ffd95e'; c.lineWidth = 4; const z = P('M74 0L19 118L58 112L12 202L46 196L0 302L100 172L64 178L112 90L74 96L118 0Z'); c.fill(z); c.stroke(z); c.restore(); }
+  const wasser = schiff.y + 118 * s; woge(wasser - 72 * s, 16, 120, .5, dunkel > .5 ? '#2a5b70' : '#4d93a6', '#0000', 0);
+  // Schiff
+  c.save(); c.translate(schiff.x, schiff.y); c.scale(s, s); c.translate(0, 70 + wogen()); c.rotate(neig * G); c.translate(0, -70); c.lineJoin = 'round';
+  const teil = (p, fl, st, w) => { if (fl) { c.fillStyle = fl; c.fill(p); } if (st) { c.strokeStyle = st; c.lineWidth = w; c.stroke(p); } };
+  teil(F.segel2, '#dcc795', '#2f1909', 5); teil(F.segel1, '#ead9b0', '#2f1909', 5); teil(F.mast, '#6d3f19', '#2f1909', 4);
+  const mh = 104, mb = mh * bilder.momo.naturalWidth / (bilder.momo.naturalHeight || 1); if (mb) { const links = warnung && warnung.seite > 0; c.save(); c.translate(-4, -452 + Math.sin(zeit * 5) * (warnung ? 3 : 1)); if (links) c.scale(-1, 1); c.drawImage(bilder.momo, -mb / 2, -mh / 2, mb, mh); c.restore(); } teil(F.korb, '#8a5222', '#2f1909', 4);
+  for (const k of waren) if (bilder[k.art].complete) bild(k.art, k.position.x, k.position.y, k.b, k.h, k.angle);
+  teil(F.rumpf, '#7d471b', '#2f1909', 6); teil(F.planken, 0, '#b9793a', 7); teil(F.fugen, 0, '#4e2b0f', 5); teil(F.linie, 0, '#e2ac3f', 8);
+  for (const x of [-240, -120, 0, 120, 240]) { c.beginPath(); c.arc(x, 81, 17, 0, 7); c.fillStyle = '#1a3344'; c.fill(); c.strokeStyle = '#e2ac3f'; c.lineWidth = 6; c.stroke(); } c.restore();
+  // Was über Bord ging
+  for (const t of treibt) { t.x += t.vx * dt; if (!t.nass) { t.vy += 900 * s * dt; t.y += t.vy * dt; t.w += dt * 2; if (t.y > wasser) { t.nass = true; t.vx = -70 * s; rauschen(.5, .2, 1200); for (let i = 0; i < 14; i++) teile.push({ x: t.x, y: wasser, vx: (Math.random() - .5) * 220, vy: -120 - Math.random() * 220, t: 1, f: '#dff3f7' }); } } else { t.y = mix(t.y, wasser - 4 * s + Math.sin(zeit * 2 + t.b) * 8 * s, f); t.w = mix(t.w, Math.sin(zeit * 1.5) * .3 + .5, f * .3); } if (bilder[t.art].complete) bild(t.art, t.x, t.y, t.b * s, t.h * s, t.w); } treibt = treibt.filter(t => t.x > -100 && t.x < B + 100);
+  for (const t of teile) { t.vy += 700 * dt; t.x += t.vx * dt; t.y += t.vy * dt; t.t -= dt * 1.1; c.globalAlpha = klemm(t.t, 0, 1); c.fillStyle = t.f; c.beginPath(); c.arc(t.x, t.y, 5 * s + 1, 0, 7); c.fill(); } c.globalAlpha = 1; teile = teile.filter(t => t.t > 0);
+  g = c.createLinearGradient(0, wasser, 0, H); g.addColorStop(0, dunkel > .5 ? '#2f7389' : '#3f93a8'); g.addColorStop(1, '#0d2f45'); woge(wasser, phase === 'fahrt' ? 17 : 8, 105, .9, g, '#cfeaf0', 5 * s + 1); woge(wasser + 85 * s, 13, 80, 1.2, '#0b2a3ecc', '#6ba4b5', 3 * s + 1);
+  if (dunkel > .15) { c.strokeStyle = `rgba(207,230,238,${dunkel * .42})`; c.lineWidth = 2; c.beginPath(); const n = ruhig ? 30 : 110; for (const [x, y, v] of tropfen.slice(0, n)) { const Y = ((y + zeit * v * 1.3) % 1.1) * H, X = (((x - zeit * v * .3) % 1) + 1) % 1 * B; c.moveTo(X, Y); c.lineTo(X - 9, Y + 26); } c.stroke(); }
+  if (phase === 'fahrt') { const o = radOrt(); c.fillStyle = '#fbe9c244'; c.beginPath(); c.arc(o.x, o.y, o.r * 1.18, 0, 7); c.fill(); bild('rad', o.x, o.y, o.r * 2, o.r * 2, rad * 1.7);
+    if (warnung || fahrt < 6) { const seiten = warnung ? [-warnung.seite] : [-1, 1]; c.strokeStyle = '#fff'; c.lineWidth = 8; c.lineCap = 'round'; c.globalAlpha = .75 + Math.sin(zeit * 9) * .25; for (const q of seiten) { const R = o.r * 1.2, w1 = -Math.PI / 2 + q * .15, w2 = -Math.PI / 2 + q * .85, X = o.x + Math.cos(w2) * R, Y = o.y + Math.sin(w2) * R; c.beginPath(); c.arc(o.x, o.y, R, w1, w2, q < 0); c.moveTo(X - q * 19, Y + 2); c.lineTo(X, Y); c.lineTo(X + q * 3, Y - 20); c.stroke(); } c.globalAlpha = 1; } }
+  if (hand) { const w = WAREN[hand.art], im = bilder[hand.art], p = handOrt(), q = zumBild(p.x, p.y), h = w.hoch * s, b = h * im.naturalWidth / im.naturalHeight; c.globalAlpha = .9; bild(hand.art, q.x, q.y, b, h, hand.w + neig * G); c.globalAlpha = 1; }
+}
+
+// --- Finger ---
+cv.addEventListener('pointerdown', e => { an(); if (phase === 'laden' && !hand) { const p = zumSchiff(e.clientX, e.clientY); let k = M.Query.point(waren, p)[0]; if (!k) k = waren.map(w => [Math.hypot(w.position.x - p.x, w.position.y - p.y), w]).filter(x => x[0] < 44).sort((x, y) => x[0] - y[0])[0]?.[1]; if (k) { weg(k); hand = { art: k.art, nr: k.nr, X: e.clientX, Y: e.clientY, id: e.pointerId, w: 0, finger: e.pointerType === 'touch' }; zaehlen(); } }
+  if (phase === 'fahrt' && !radHand) { const o = radOrt(); if (Math.hypot(e.clientX - o.x, e.clientY - o.y) < o.r * 1.5) radHand = { id: e.pointerId, w: Math.atan2(e.clientY - o.y, e.clientX - o.x) }; } });
+addEventListener('pointermove', e => { if (hand && e.pointerId === hand.id) { hand.X = e.clientX; hand.Y = e.clientY; hand.finger = e.pointerType === 'touch'; }
+  if (radHand && e.pointerId === radHand.id) { const o = radOrt(); if (Math.hypot(e.clientX - o.x, e.clientY - o.y) < 14) return; const w = Math.atan2(e.clientY - o.y, e.clientX - o.x); let u = w - radHand.w; if (u > Math.PI) u -= 2 * Math.PI; if (u < -Math.PI) u += 2 * Math.PI; radHand.w = w; rad = klemm(rad + u / 1.35, -1, 1); } });
+const auf = e => { if (hand && e.pointerId === hand.id) { const p = handOrt(), h = hand; hand = null; if (phase === 'laden' && Math.abs(p.x) < DECK - 8 && p.y < 60 && p.y > -640) lege(h.art, h.nr, p.x, Math.min(p.y, -WAREN[h.art].hoch / 2 - 4), h.w); regal(); if (waren.length >= 3) ruf('Schweres nach unten? Mehr Ladung? Dann: Leinen los!'); } if (radHand && e.pointerId === radHand.id) radHand = null; };
+addEventListener('pointerup', auf); addEventListener('pointercancel', auf);
+addEventListener('keydown', e => { if (phase === 'fahrt' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) tasten = e.key === 'ArrowLeft' ? -1 : 1; }); addEventListener('keyup', e => { if (e.key.startsWith('Arrow')) tasten = 0; });
+addEventListener('contextmenu', e => e.preventDefault()); addEventListener('resize', masse);
+$('los').onclick = ablegen; $('nochmal').onclick = laden; $('ton').onclick = () => { tonAn = !tonAn; $('ton').textContent = tonAn ? 'Ton an' : 'Ton aus'; };
+let alt = 0, rest = 0; function lauf(t) { const dt = Math.min(.05, (t - alt) / 1000 || 0); alt = t; if (!window.sturm.halt) { rest += dt; while (rest >= 1 / 60) { rest -= 1 / 60; schritt(1 / 60); } } male(dt); requestAnimationFrame(lauf); }
+window.sturm = { schritt, lege, ablegen, laden, halt: false, setzRad: x => { rad = klemm(x, -1, 1); radHand = { id: -9, w: 0 }; }, stand: () => ({ phase, fahrt, neig, dreh, rad, warnung: warnung && warnung.seite, da: waren.map(k => k.art), geladen, orte: waren.map(k => [k.art, Math.round(k.position.x), Math.round(k.position.y), +k.angle.toFixed(2)]) }), radOrt, zumBild };
+masse(); laden(); requestAnimationFrame(lauf);
+}
+</script></body></html>
