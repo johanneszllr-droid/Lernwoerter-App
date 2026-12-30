@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Momos Angelspiel</title>
+<meta name="claude:search" content="Ein Angelspiel für Kinder, das man mit dem Finger spielt. Momo sitzt im Ruderboot vor einem nächtlichen Piratenhafen und angelt Fisch, Krabbe, Seestern und Kleinkrake, jedes Tier mit einem anderen Köder. Aufträge füllen nach und nach ein Aquarium, das Fangbuch merkt sich die größten Fänge.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+:root{color-scheme:dark;--holz:#5a3218;--holz2:#7b4a24;--papier:#fbe9c2;--tinte:#3a210e;--rot:#d8402f;--gold:#ffc94d}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:flex;flex-direction:column;background:var(--holz);color:var(--papier);font:600 17px/1.3 "Baloo 2",system-ui,sans-serif;overflow:hidden;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;touch-action:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+header{display:flex;align-items:center;gap:10px;padding:8px 14px;background:var(--holz);border-bottom:4px solid #3c200e}
+h1{margin:0;font-size:17px;line-height:1.15;font-weight:800;flex:1}
+#ziele{display:flex;gap:8px}
+.ziel{display:flex;align-items:center;gap:4px;background:#3c200e;border-radius:12px;padding:3px 10px 3px 5px;font-weight:800;font-size:18px;white-space:nowrap}
+.ziel img{width:36px;height:36px;object-fit:contain}
+.ziel.fertig{background:#2f7a43}
+.rund{height:44px;padding:0 14px;border-radius:12px;background:var(--holz2);font-size:15px}
+main{flex:1;position:relative;min-height:0}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+#tipp{position:absolute;left:50%;top:10px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);background:var(--papier);color:var(--tinte);padding:6px 16px;border-radius:14px;text-align:center;pointer-events:none}
+footer{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;padding:8px 12px max(8px,env(safe-area-inset-bottom));background:var(--holz);border-top:4px solid #3c200e}
+.koeder{display:flex;align-items:center;justify-content:center;gap:8px;min-height:64px;padding:4px 8px;border-radius:14px;background:var(--holz2);border:4px solid transparent;text-align:left;line-height:1.1}
+.koeder img{width:48px;height:48px;object-fit:contain}
+.koeder small{display:block;font-size:14px;opacity:.85}
+.koeder[aria-pressed=true]{background:var(--papier);color:var(--tinte);border-color:var(--gold)}
+.koeder:disabled{opacity:.45;cursor:default}
+dialog{border:0;padding:22px;border-radius:22px;width:min(460px,calc(100% - 32px));max-height:calc(100% - 24px);overflow:auto;background:var(--papier);color:var(--tinte);text-align:center;touch-action:pan-y}
+dialog::backdrop{background:#04121ccc}
+dialog h2{margin:0 0 6px;font-size:32px;line-height:1.05;font-weight:800}
+dialog p{margin:6px 0 14px}
+dialog>img{width:190px;height:190px;object-fit:contain;display:block;margin:0 auto 8px}
+.los{min-height:54px;padding:0 30px;border-radius:16px;background:var(--rot);color:#fff;font-size:21px;font-weight:800}
+.leise{min-height:44px;background:none;color:#7a4a22;text-decoration:underline;font-size:15px}
+#buch ul{list-style:none;margin:10px 0 16px;padding:0;text-align:left}
+#buch li{display:grid;grid-template-columns:58px 1fr 50px;gap:10px;align-items:center;padding:6px 0;border-bottom:2px solid #e3c88e}
+#buch li img{width:54px;height:54px;object-fit:contain}
+#buch li b{font-size:19px;font-weight:800}
+#buch li small{display:block;font-size:15px}
+#buch .mag{width:44px;height:44px}
+.unbekannt{filter:brightness(0);opacity:.35}
+@media(max-width:600px){header{padding:6px 10px;gap:6px;flex-wrap:wrap}h1{font-size:15px;flex:1 1 40%;min-height:44px;display:flex;align-items:center}#ziele{order:4;width:100%;min-height:34px}.ziel img{width:28px;height:28px}.rund{padding:0 9px;font-size:14px}
+  footer{gap:6px;padding-inline:8px}.koeder{flex-direction:column;gap:0;text-align:center;font-size:15px}.koeder img{width:38px;height:38px}#tipp{font-size:15px}}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="auftrag">Momos Angelspiel</h1>
+  <div id="ziele"></div>
+  <button class="rund" id="buchKnopf">Fangbuch</button>
+  <button class="rund" id="tonKnopf" aria-pressed="true">Ton an</button>
+</header>
+<main>
+  <canvas id="see" tabindex="0" aria-label="Das Meer. Haken mit dem Finger oder den Pfeiltasten bewegen, mit Tippen oder der Leertaste angeln."></canvas>
+  <div id="tipp" aria-live="polite"></div>
+</main>
+<footer id="koederleiste"></footer>
+
+<dialog id="karte"><img id="kBild" alt=""><h2 id="kTitel"></h2><p id="kText"></p><button class="los" id="kWeiter">Weiter</button></dialog>
+<dialog id="buch"><h2>Fangbuch</h2><ul id="buchListe"></ul><button class="los" id="buchZu">Zurück</button><br><button class="leise" id="neu">Neu anfangen</button></dialog>
+
+<script>
+{
+// ============================================================================
+// ZUM SELBER ANPASSEN: Diese Werte darfst du gefahrlos ändern.
+// ============================================================================
+const TIERE = {
+  // koeder: womit es beißt · boden: lebt am Meeresgrund · tiefe: wo es schwimmt (0 = oben, 1 = unten)
+  // tempo: Schwimmtempo · kraft: wie schwer es einzuholen ist (1 = leicht) · anzahl: wie viele es gibt · cm: Größe von bis
+  Fisch:      { koeder: 'Wurm',    boden: false, tiefe: [.12, .55], tempo: 55, kraft: 1,    anzahl: 4, cm: [12, 48], groesse: 78 },
+  Krabbe:     { koeder: 'Fisch',   boden: true,                     tempo: 38, kraft: 1.25, anzahl: 2, cm: [8, 26],  groesse: 76 },
+  Seestern:   { koeder: 'Muschel', boden: true,                     tempo: 10, kraft: 1.1,  anzahl: 2, cm: [10, 34], groesse: 66 },
+  Kleinkrake: { koeder: 'Tonkrug', boden: false, tiefe: [.6, .82],  tempo: 34, kraft: 1.6,  anzahl: 1, cm: [15, 60], groesse: 88 },
+};
+const AUFTRAEGE = [
+  { text: 'Fang 2 Fische!',                      ziel: { Fisch: 2 } },
+  { text: 'Wer mag wohl einen Fisch als Köder?', ziel: { Krabbe: 1 } },
+  { text: 'Such Muscheln am Grund!',             ziel: { Seestern: 2 } },
+  { text: 'Wer versteckt sich gern im Krug?',    ziel: { Kleinkrake: 1 }, hai: true },
+  { text: 'Der große Fang. Achtung, Hai!',       ziel: { Fisch: 2, Krabbe: 2, Kleinkrake: 1 }, hai: true },
+];
+const REGELN = {
+  zeitZumTippen: 1.4,    // Sekunden, die „Jetzt!“ stehen bleibt
+  einholTempo: 95,       // wie schnell man einholt
+  schnurRuhig: .22,      // wie schnell die Schnur sich spannt, wenn das Tier ruhig ist
+  schnurRuck: 1.15,      // … und wenn es zieht
+  schnurErholung: .75,   // wie schnell sie sich beim Loslassen erholt
+  haiTempo: 95,
+  muschelnAmGrund: 3,
+};
+// ============================================================================
+
+const BILDER = location.pathname.includes('/spiel/') ? '../images/' : 'images/';
+const DATEI = { Fisch: 'items/Fisch', Krabbe: 'items/Krabbe', Seestern: 'items/Seestern2', Kleinkrake: 'items/Krake_mini', Wurm: 'items/Wurm', Muschel: 'items/Muschel',
+  Tonkrug: 'items/Tonkrug', Stiefel: 'items/Stiefel', Koralle: 'items/Koralle', Boot: 'items/Ruderboot', Haken: 'items/Angelhaken', Aquarium: 'items/Meerwasseraquarium',
+  Hafen: 'hafenbecken', Momo: 'momo-tipp_1', MomoJubel: 'momo-richtig' };
+const pfad = n => BILDER + DATEI[n] + '.webp';
+const bild = {};
+for (const n in DATEI) { bild[n] = new Image(); bild[n].onload = () => { if (n === 'Hafen' || n === 'Koralle') malHintergrund(); }; bild[n].src = pfad(n); }
+
+const $ = id => document.getElementById(id);
+const zufall = (a, b) => a + Math.random() * (b - a);
+const klemm = (x, a, b) => Math.max(a, Math.min(b, x));
+const abstand = (a, b, c, d) => Math.hypot(a - c, b - d);
+const c = $('see').getContext('2d');
+const hinten = document.createElement('canvas');
+
+// --- Spielstand ---------------------------------------------------------------
+const SCHLUESSEL = 'angelspiel_v1';
+const leer = () => ({ auftrag: 0, gefangen: {}, vorrat: { Fisch: 0, Muschel: 0 }, buch: {}, gewusst: {}, ton: true });
+let stand = leer();
+try { stand = Object.assign(leer(), JSON.parse(localStorage.getItem(SCHLUESSEL) || '{}')); } catch (e) {}
+const sichern = () => { try { localStorage.setItem(SCHLUESSEL, JSON.stringify(stand)); } catch (e) {} };
+
+let B = 800, H = 500, u = 1, wasser = 150, grund = 460;   // Maße: u ist der Maßstab
+let koeder = 'Wurm', zeit = 0, pause = true, kampf = null, jubel = 0, fehlversuche = {};
+let tiere = [], muscheln = [], stiefel = null, hai = null, blasen = [], sprueche = [];
+const haken = { x: 400, y: 260 }, boot = { x: 400 }, finger = { an: false, x: 0, y: 0 }, tasten = new Set();
+const auftrag = () => AUFTRAEGE[stand.auftrag];
+
+// --- Töne -----------------------------------------------------------------------
+let audio;
+function ton(folge, art = 'triangle', laut = .12) {
+  if (!stand.ton) return;
+  try {
+    audio = audio || new (window.AudioContext || window.webkitAudioContext)();
+    if (audio.state === 'suspended') audio.resume();
+    folge.forEach(([hz, start, dauer]) => {
+      const o = audio.createOscillator(), g = audio.createGain(), t = audio.currentTime + start;
+      o.type = art; o.frequency.setValueAtTime(hz, t); g.gain.setValueAtTime(laut, t); g.gain.exponentialRampToValueAtTime(.001, t + dauer);
+      o.connect(g).connect(audio.destination); o.start(t); o.stop(t + dauer);
+    });
+  } catch (e) {}
+}
+const klang = { zupf: () => ton([[330, 0, .08]]), biss: () => ton([[660, 0, .12], [880, .1, .2]]), fang: () => ton([[523, 0, .15], [659, .12, .15], [784, .24, .15], [1047, .36, .4]]),
+  weg: () => ton([[300, 0, .15], [200, .12, .3]]), nimm: () => ton([[784, 0, .08], [1047, .07, .15]]), nein: () => ton([[220, 0, .12], [196, .1, .18]]) };
+
+// --- Aufbau ---------------------------------------------------------------------
+function neuesTier(art, amRand) {
+  const t = TIERE[art], links = Math.random() < .5;
+  const g = Math.random();
+  return { art, cm: Math.round(t.cm[0] + (t.cm[1] - t.cm[0]) * g * g), groesse: t.groesse * (.8 + .45 * g * g), x: amRand ? (links ? -60 : B + 60) : zufall(60, B - 60),
+    y: t.boden ? grund : wasser + (grund - wasser) * zufall(...t.tiefe), zx: zufall(60, B - 60), zy: null, r: 1, tut: 'schwimm', warte: 0, scheu: amRand ? 0 : 1.5, phase: Math.random() * 9 };
+}
+function neueMuschel() { muscheln.push({ x: zufall(40, B - 40), y: grund + zufall(0, 10) * u }); }
+function besiedle() {
+  tiere = []; for (const art in TIERE) for (let i = 0; i < TIERE[art].anzahl; i++) tiere.push(neuesTier(art));
+  muscheln = []; for (let i = 0; i < REGELN.muschelnAmGrund; i++) neueMuschel();
+  stiefel = { x: zufall(60, B - 60), y: grund };
+}
+function passeAn() {
+  const r = $('see').getBoundingClientRect(), alt = { B, wasser, grund }, d = Math.min(devicePixelRatio || 1, 2);
+  if (!r.width || !r.height) return;
+  B = r.width; H = r.height; u = klemm(Math.min(B / 900, H / 560), .58, 1.5); wasser = H * .33; grund = H - 40 * u;
+  $('see').width = B * d; $('see').height = H * d; c.setTransform(d, 0, 0, d, 0, 0);
+  const nx = x => x / alt.B * B, ny = y => wasser + (y - alt.wasser) / (alt.grund - alt.wasser) * (grund - wasser);
+  for (const t of [...tiere, ...muscheln, haken, stiefel].filter(Boolean)) { t.x = nx(t.x); t.y = ny(t.y); if (t.zx) t.zx = nx(t.zx); t.zy = null; }
+  boot.x = nx(boot.x); if (hai) hai.y = ny(hai.y);
+  hinten.width = B * d; hinten.height = H * d; malHintergrund();
+}
+function malHintergrund() {
+  if (!hinten.width) return;
+  const h = hinten.getContext('2d'), d = hinten.width / B; h.setTransform(d, 0, 0, d, 0, 0); h.clearRect(0, 0, B, H);
+  const b = bild.Hafen;
+  if (b.complete && b.naturalWidth) {   // nur Himmel und Hafen über der Wasserlinie zeigen
+    const s = { x: 420, y: 40, w: 924, h: 370 }, f = Math.max(B / s.w, wasser / s.h), w = B / f, hh = wasser / f;
+    h.drawImage(b, s.x + (s.w - w) * .55, s.y + s.h - hh, w, hh, 0, 0, B, wasser);
+  }
+  let g = h.createLinearGradient(0, wasser, 0, H); g.addColorStop(0, '#2a7f93'); g.addColorStop(.5, '#17556f'); g.addColorStop(1, '#0c3450');
+  h.fillStyle = g; h.fillRect(0, wasser, B, H - wasser);
+  h.fillStyle = '#ffffff0c';
+  for (let i = 0; i < 5; i++) { const x = B * (.05 + i * .22); h.beginPath(); h.moveTo(x, wasser); h.lineTo(x + 50 * u, wasser); h.lineTo(x - 60 * u, H); h.lineTo(x - 190 * u, H); h.fill(); }
+  const huegel = (farbe, hoch, n, v) => { h.fillStyle = farbe; h.beginPath(); h.moveTo(0, H); for (let x = 0; x <= B + 10; x += 10) h.lineTo(x, grund - hoch * u - Math.sin(x / B * n + v) * 22 * u); h.lineTo(B, H); h.fill(); };
+  huegel('#114560', 70, 7, 1); huegel('#1a5264', 28, 11, 3);
+  g = h.createLinearGradient(0, grund - 14 * u, 0, H); g.addColorStop(0, '#c9a877'); g.addColorStop(1, '#8a6b48'); h.fillStyle = g;
+  h.beginPath(); h.moveTo(0, H); for (let x = 0; x <= B + 10; x += 10) h.lineTo(x, grund + 12 * u + Math.sin(x / 70) * 4 * u); h.lineTo(B, H); h.fill();
+  if (bild.Koralle.complete) [[.04, 105], [.93, 120], [.62, 70]].forEach(([x, s]) => h.drawImage(bild.Koralle, B * x - s * u / 2, grund + 26 * u - s * u, s * u, s * u));
+}
+
+// --- Oberfläche -------------------------------------------------------------------
+function zeigeTipp(t) { if ($('tipp').textContent !== t) $('tipp').textContent = t; }
+function zeichneLeisten() {
+  const a = auftrag();
+  $('auftrag').textContent = a ? a.text : 'Freies Angeln: Wer fängt den größten?';
+  $('ziele').innerHTML = a ? Object.entries(a.ziel).map(([art, n]) => { const g = Math.min(stand.gefangen[art] || 0, n); return `<div class="ziel ${g >= n ? 'fertig' : ''}"><img src="${pfad(art)}" alt="${art}">${g}/${n}</div>`; }).join('') : '';
+  $('koederleiste').innerHTML = ['Wurm', 'Fisch', 'Muschel', 'Tonkrug'].map(k => {
+    const n = k in stand.vorrat ? stand.vorrat[k] : null;
+    return `<button class="koeder" id="k-${k}" data-k="${k}" aria-pressed="${k === koeder}" ${n === 0 ? 'disabled' : ''}><img src="${pfad(k)}" alt=""><span>${k}<small>${n === null ? 'immer da' : n === 0 ? 'keiner da'.replace('keiner', k === 'Muschel' ? 'keine' : 'keiner') : n + ' Stück'}</small></span></button>`;
+  }).join('');
+  $('tonKnopf').textContent = stand.ton ? 'Ton an' : 'Ton aus'; $('tonKnopf').setAttribute('aria-pressed', stand.ton);
+}
+$('koederleiste').addEventListener('click', e => {
+  const k = e.target.closest('.koeder'); if (!k || kampf) return;
+  koeder = k.dataset.k; klang.zupf(); tiere.forEach(t => { if (t.tut !== 'schwimm') lass(t, .5); t.scheu = Math.min(t.scheu, .5); }); zeichneLeisten();
+});
+$('tonKnopf').onclick = () => { stand.ton = !stand.ton; sichern(); zeichneLeisten(); klang.nimm(); };
+
+let nachKarte = null;
+function karte(b, titel, text, knopf = 'Weiter', danach = null) {
+  pause = true; finger.an = false; nachKarte = danach;
+  $('kBild').src = pfad(b); $('kTitel').textContent = titel; $('kText').textContent = text; $('kWeiter').textContent = knopf; $('karte').showModal();
+}
+$('kWeiter').onclick = () => $('karte').close();
+$('karte').addEventListener('close', () => { const f = nachKarte; nachKarte = null; pause = false; if (f) f(); });
+$('buchKnopf').onclick = () => {
+  pause = true; finger.an = false; $('neu').textContent = 'Neu anfangen';
+  $('buchListe').innerHTML = [...Object.keys(TIERE), 'Stiefel'].map(art => {
+    const e = stand.buch[art], t = TIERE[art];
+    return `<li><img src="${pfad(art)}" alt="" class="${e ? '' : 'unbekannt'}"><div><b>${e ? art : '???'}</b><small>${!e ? 'Noch nicht gefangen' : t ? `${e.n} gefangen, größter Fang: ${e.cm} cm` : `${e.n} gefunden. Passt leider nicht.`}</small></div>${t && stand.gewusst[art] ? `<img class="mag" src="${pfad(t.koeder)}" alt="mag ${t.koeder}" title="mag ${t.koeder}">` : '<span></span>'}</li>`;
+  }).join('');
+  $('buch').showModal();
+};
+$('buchZu').onclick = () => $('buch').close();
+$('buch').addEventListener('close', () => { pause = false; });
+$('neu').onclick = e => {
+  if (e.target.textContent === 'Neu anfangen') { e.target.textContent = 'Wirklich alles löschen? Noch einmal tippen.'; return; }
+  const an = stand.ton; stand = leer(); stand.ton = an; koeder = 'Wurm'; fehlversuche = {}; kampf = null; hai = null; besiedle(); sichern(); zeichneLeisten(); $('buch').close();
+};
+
+// --- Spielregeln ---------------------------------------------------------------------
+function lass(t, scheu = 4) { t.tut = 'schwimm'; t.scheu = scheu; t.zx = t.x < B / 2 ? zufall(B * .55, B - 50) : zufall(50, B * .45); t.zy = null; }
+function spruch(x, y, inhalt, dauer = 2) { sprueche = sprueche.filter(s => abstand(s.x, s.y, x, y) > 60 * u); sprueche.push({ x, y, ...inhalt, bis: zeit + dauer }); }
+const freier = () => tiere.find(t => t.tut !== 'schwimm');
+
+function beruehrt(x, y) {      // Finger geht aufs Wasser
+  const t = freier();
+  if (t && t.tut === 'biss') {
+    t.tut = 'kampf'; kampf = { t, spannung: .1, ruck: false, wechsel: zufall(.9, 1.5) }; klang.biss(); stand.gewusst[t.art] = 1;
+  } else if (t && t.tut === 'knabbert') { spruch(t.x, t.y - 60 * u, { text: 'Zu früh!' }); klang.weg(); lass(t, 2.5); }
+}
+function entwischt(warum) {
+  const t = kampf.t; kampf = null; klang.weg(); spruch(haken.x, haken.y - 50 * u, { text: warum }, 2.2);
+  lass(t, 5); t.y = haken.y;
+}
+function gefangen() {
+  const t = kampf.t, art = t.art, k = TIERE[art].koeder; kampf = null; jubel = zeit + 2.5; klang.fang(); platsch(haken.x);
+  const e = stand.buch[art] || { n: 0, cm: 0 }, rekord = e.n > 0 && t.cm > e.cm;
+  stand.buch[art] = { n: e.n + 1, cm: Math.max(e.cm, t.cm) }; stand.gefangen[art] = (stand.gefangen[art] || 0) + 1;
+  if (k in stand.vorrat) stand.vorrat[k]--;
+  if (art === 'Fisch') stand.vorrat.Fisch++;
+  if (stand.vorrat[koeder] === 0) koeder = 'Wurm';
+  tiere.splice(tiere.indexOf(t), 1); setTimeout(() => tiere.push(neuesTier(art, true)), 2500);
+  haken.y = wasser + 70 * u; sichern(); zeichneLeisten();
+  const a = auftrag(), fertig = a && Object.entries(a.ziel).every(([x, n]) => (stand.gefangen[x] || 0) >= n);
+  const text = rekord ? `${t.cm} cm. Das ist dein neuer Rekord!` : e.n === 0 && art === 'Fisch' ? `${t.cm} cm lang. Du kannst ihn auch als Köder nehmen!` : `${t.cm} cm groß.`;
+  karte(art, { Fisch: 'Ein Fisch!', Krabbe: 'Eine Krabbe!', Seestern: 'Ein Seestern!', Kleinkrake: 'Ein Kleinkrake!' }[art], text, 'Weiter', fertig ? auftragFertig : null);
+}
+function auftragFertig() {
+  stand.auftrag++; stand.gefangen = {}; sichern(); zeichneLeisten();
+  if (auftrag()) karte('MomoJubel', 'Auftrag geschafft!', `Als Nächstes: ${auftrag().text}`, 'Weiter angeln');
+  else karte('Aquarium', 'Das Aquarium ist voll!', 'Du hast alle Aufträge geschafft. Jetzt kannst du frei angeln und Rekorde aufstellen.', 'Weiter angeln');
+}
+function platsch(x) { for (let i = 0; i < 14; i++) blasen.push({ x: x + zufall(-24, 24) * u, y: wasser, vx: zufall(-60, 60) * u, vy: zufall(-190, -60) * u, r: zufall(2, 5) * u, tropfen: true }); }
+
+function schritt(dt) {
+  zeit += dt;
+  // Haken bewegen
+  const px = (tasten.has('ArrowRight') - tasten.has('ArrowLeft')), py = (tasten.has('ArrowDown') - tasten.has('ArrowUp'));
+  if (kampf) {
+    const t = kampf.t, zieht = finger.an || tasten.has(' ');
+    kampf.wechsel -= dt;
+    if (kampf.wechsel < 0) { kampf.ruck = !kampf.ruck; kampf.wechsel = kampf.ruck ? zufall(.7, 1.1) : zufall(1.3, 2.3); if (kampf.ruck) klang.zupf(); }
+    if (zieht) {
+      haken.y -= REGELN.einholTempo * u * dt / TIERE[t.art].kraft * (kampf.ruck ? .3 : 1);
+      kampf.spannung += dt * (kampf.ruck ? REGELN.schnurRuck : REGELN.schnurRuhig);
+      if (finger.an) haken.x += klemm(finger.x - haken.x, -110 * u * dt, 110 * u * dt);
+    } else { kampf.spannung -= dt * REGELN.schnurErholung; haken.y += 16 * u * dt; }
+    haken.x += px * 110 * u * dt; kampf.spannung = Math.max(0, kampf.spannung);
+    haken.y = Math.min(haken.y, grund - 8 * u); haken.x = klemm(haken.x, 30 * u, B - 30 * u);
+    t.x = haken.x + (kampf.ruck ? Math.sin(zeit * 38) * 5 * u : 0); t.y = haken.y + t.groesse * u * .35;
+    zeigeTipp(kampf.ruck ? 'Es zieht! Loslassen!' : 'Halten zum Einholen');
+    if (kampf.spannung >= 1) entwischt('Zu fest gezogen!'); else if (haken.y <= wasser + 8 * u) return gefangen();
+  } else {
+    let zx = haken.x, zy = haken.y; const ax = zx, ay = zy, v = 330 * u * dt;
+    if (finger.an) { zx = finger.x; zy = finger.y - 26 * u; }
+    if (px || py) { zx += px * v; zy += py * v; }
+    const d = abstand(zx, zy, haken.x, haken.y), f = d > v ? v / d : 1;
+    haken.x = klemm(haken.x + (zx - haken.x) * f, 24 * u, B - 24 * u); haken.y = klemm(haken.y + (zy - haken.y) * f, wasser + 26 * u, grund - 8 * u);
+    if (abstand(ax, ay, haken.x, haken.y) > 45 * u * dt) haken.ruhe = 0; else haken.ruhe = (haken.ruhe || 0) + dt;
+    const t = freier();
+    zeigeTipp(!t ? (haken.y < wasser + 60 * u ? 'Zieh den Haken mit dem Finger zu den Tieren' : 'Halt den Haken neben ein Tier und warte') : t.tut === 'biss' ? 'Jetzt tippen!' : t.tut === 'knabbert' ? 'Warte noch …' : 'Da kommt jemand …');
+    for (const m of [...muscheln]) if (abstand(m.x, m.y, haken.x, haken.y) < 34 * u) {
+      muscheln.splice(muscheln.indexOf(m), 1); stand.vorrat.Muschel++; klang.nimm(); spruch(m.x, m.y - 40 * u, { text: '+1 Muschel' }, 1.3); sichern(); zeichneLeisten(); setTimeout(neueMuschel, 12000);
+    }
+    if (stiefel && abstand(stiefel.x, stiefel.y, haken.x, haken.y) < 34 * u) {
+      stiefel = null; const e = stand.buch.Stiefel || { n: 0 }; stand.buch.Stiefel = { n: e.n + 1 }; sichern(); klang.nein(); haken.y = wasser + 70 * u;
+      setTimeout(() => { stiefel = { x: zufall(60, B - 60), y: grund }; }, 45000);
+      return karte('Stiefel', 'Alte Stiefel!', 'Wem die wohl gehören? Der Pirat hat nasse Socken …');
+    }
+  }
+  boot.x += (klemm(haken.x, 90 * u, B - 90 * u) - boot.x) * Math.min(1, dt * 1.6);
+
+  // Tiere
+  for (const t of tiere) {
+    const T = TIERE[t.art]; t.scheu -= dt; t.warte -= dt;
+    if (t.tut === 'kampf') continue;
+    const ziel = (x, y, v) => { const d = abstand(x, y, t.x, t.y); if (d > 2) { const s = Math.min(d, v * u * dt); t.x += (x - t.x) / d * s; t.y += (y - t.y) / d * s; if (Math.abs(x - t.x) > 4) t.r = x < t.x ? 1 : -1; } return d; };
+    if (t.tut === 'schwimm') {
+      if (t.zy === null) t.zy = T.boden ? grund : wasser + (grund - wasser) * zufall(...T.tiefe);
+      if (ziel(t.zx, t.zy, T.tempo * (t.scheu > 0 && !kampf ? 1.7 : 1)) < 8 * u) { t.zx = zufall(40, B - 40); t.zy = null; }
+      if (!kampf && !freier() && t.scheu <= 0 && haken.ruhe > .3 && haken.y > wasser + 40 * u && abstand(t.x, t.y, haken.x, haken.y) < 145 * u && (!T.boden || haken.y > grund - 62 * u)) { t.tut = 'neugierig'; t.warte = 5; }
+    } else if (t.tut === 'neugierig') {
+      const seite = t.x < haken.x ? -1 : 1, d = ziel(haken.x + seite * 34 * u, T.boden ? grund : haken.y, Math.max(70, T.tempo * 1.4)); t.r = seite;
+      if (abstand(t.x, t.y, haken.x, haken.y) > 190 * u || t.warte < 0 || (T.boden && haken.y < grund - 66 * u)) lass(t, 1.5);
+      else if (d < 6 * u && abstand(t.x, t.y, haken.x, haken.y) < 75 * u) {
+        if (T.koeder === koeder) { t.tut = 'knabbert'; t.zupfer = 1 + Math.floor(Math.random() * 3); t.warte = .6; }
+        else {
+          fehlversuche[t.art] = (fehlversuche[t.art] || 0) + 1; klang.nein();
+          spruch(t.x, t.y - 66 * u, fehlversuche[t.art] > 1 || stand.gewusst[t.art] ? { bild: T.koeder, text: 'Ich mag' } : { bild: koeder, nein: true }, 2.6); lass(t, 5);
+        }
+      }
+    } else {
+      if (abstand(t.x, t.y, haken.x, haken.y) > 90 * u) { lass(t, 1.5); continue; }
+      if (t.tut === 'knabbert' && t.warte < 0) { if (t.zupfer-- > 0) { t.warte = zufall(.5, .9); t.zuck = zeit; klang.zupf(); } else { t.tut = 'biss'; t.warte = REGELN.zeitZumTippen; klang.biss(); } }
+      else if (t.tut === 'biss' && t.warte < 0) { spruch(t.x, t.y - 60 * u, { text: 'Zu spät!' }); klang.weg(); lass(t, 2.5); }
+    }
+  }
+  // Hai: nimmt einem den Fang weg, wenn man ihn berührt
+  if (auftrag() ? auftrag().hai : true) {
+    if (!hai) hai = { x: -260 * u, y: wasser + (grund - wasser) * .4, r: -1, warte: 3 };
+    if ((hai.warte -= dt) < 0) {
+      hai.x -= hai.r * REGELN.haiTempo * u * dt; hai.y += Math.sin(zeit * .9) * 10 * u * dt;
+      if (hai.x < -300 * u || hai.x > B + 300 * u) { hai.r = hai.x < 0 ? -1 : 1; hai.warte = zufall(4, 8); hai.y = wasser + (grund - wasser) * zufall(.25, .5); hai.x = hai.r < 0 ? -280 * u : B + 280 * u; }
+      if (kampf && Math.abs(hai.x - kampf.t.x) < 95 * u && Math.abs(hai.y - kampf.t.y) < 42 * u) entwischt('Der Hai hat ihn verscheucht!');
+    }
+  } else hai = null;
+  // Blasen
+  if (Math.random() < dt * 2) blasen.push({ x: zufall(0, B), y: grund, vx: 0, vy: -zufall(25, 50) * u, r: zufall(1.5, 5) * u });
+  for (const b of blasen) { b.x += b.vx * dt; b.y += b.vy * dt; if (b.tropfen) b.vy += 420 * u * dt; }
+  blasen = blasen.filter(b => b.tropfen ? b.y <= wasser : b.y > wasser + 4); sprueche = sprueche.filter(s => s.bis > zeit);
+}
+
+// --- Zeichnen ------------------------------------------------------------------------
+function sprite(n, x, y, s, r = 1, dreh = 0) {
+  const b = bild[n]; if (!b.complete || !b.naturalWidth) return;
+  const f = s / Math.max(b.naturalWidth, b.naturalHeight); c.save(); c.translate(x, y); c.rotate(dreh); c.scale(r, 1);
+  c.drawImage(b, -b.naturalWidth * f / 2, -b.naturalHeight * f / 2, b.naturalWidth * f, b.naturalHeight * f); c.restore();
+}
+function schrift(t, x, y, s, farbe, rand) { c.font = `800 ${s}px "Baloo 2",system-ui,sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; if (rand) { c.lineWidth = s * .22; c.lineJoin = 'round'; c.strokeStyle = rand; c.strokeText(t, x, y); } c.fillStyle = farbe; c.fillText(t, x, y); }
+function malHai() {
+  c.save(); c.translate(hai.x, hai.y); c.scale(hai.r * u, u); const w = Math.sin(zeit * 5) * 9;
+  c.fillStyle = '#3d5a6e'; c.beginPath(); c.moveTo(-125, 4); c.bezierCurveTo(-80, -42, 20, -44, 105, -6); c.lineTo(150, -48 + w); c.quadraticCurveTo(134, 0, 152, 34 + w); c.lineTo(104, 8); c.bezierCurveTo(30, 36, -70, 40, -125, 4); c.fill();
+  c.beginPath(); c.moveTo(-22, -32); c.quadraticCurveTo(12, -66, 34, -80); c.quadraticCurveTo(26, -46, 40, -26); c.fill();
+  c.fillStyle = '#b9cdd6'; c.beginPath(); c.moveTo(-118, 8); c.bezierCurveTo(-60, 12, 30, 20, 100, 8); c.bezierCurveTo(30, 36, -70, 40, -118, 8); c.fill();
+  c.fillStyle = '#2f495b'; c.beginPath(); c.moveTo(-30, 16); c.quadraticCurveTo(0, 30, 14, 62); c.quadraticCurveTo(24, 34, 12, 14); c.fill();
+  c.strokeStyle = '#2f495b'; c.lineWidth = 3; for (let i = 0; i < 3; i++) { c.beginPath(); c.moveTo(-58 + i * 9, -10); c.quadraticCurveTo(-52 + i * 9, 0, -58 + i * 9, 10); c.stroke(); }
+  c.fillStyle = '#fff'; c.beginPath(); c.arc(-88, -8, 7, 0, 7); c.fill(); c.fillStyle = '#111'; c.beginPath(); c.arc(-90, -7, 3.6, 0, 7); c.fill();
+  c.beginPath(); c.moveTo(-97, -19); c.lineTo(-79, -14); c.lineWidth = 4; c.strokeStyle = '#1c2f3c'; c.stroke();
+  c.fillStyle = '#fff'; for (let i = 0; i < 5; i++) { c.beginPath(); c.moveTo(-108 + i * 9, 9); c.lineTo(-99 + i * 9, 10); c.lineTo(-104 + i * 9, 18); c.fill(); }
+  c.restore();
+}
+function mal() {
+  c.drawImage(hinten, 0, 0, B, H);
+  // Seegras
+  c.lineCap = 'round'; for (let i = 0; i < 9; i++) { const x = B * ((i * .117 + .13) % 1), h = (50 + i * 13 % 50) * u; c.strokeStyle = i % 2 ? '#2f7f5b' : '#276b52'; c.lineWidth = 7 * u; c.beginPath(); c.moveTo(x, grund + 16 * u); c.quadraticCurveTo(x + Math.sin(zeit + i) * 8 * u, grund - h * .4, x + Math.sin(zeit * 1.2 + i) * 18 * u, grund - h); c.stroke(); }
+  if (hai) malHai();
+  for (const m of muscheln) sprite('Muschel', m.x, m.y, 40 * u);
+  if (stiefel) sprite('Stiefel', stiefel.x, stiefel.y, 54 * u, 1, .3);
+  for (const t of tiere) if (t.tut !== 'kampf') {
+    const wippe = TIERE[t.art].boden ? Math.abs(Math.sin(zeit * 6 + t.phase)) * 3 * u : Math.sin(zeit * 2 + t.phase) * 5 * u, zuck = t.zuck && zeit - t.zuck < .18 ? -t.r * 9 * u : 0;
+    sprite(t.art, t.x + zuck, t.y - wippe, t.groesse * u, t.r, t.art === 'Seestern' ? t.x * .02 : Math.sin(zeit * 3 + t.phase) * .05);
+  }
+  // Boot, Momo, Rute, Schnur
+  const by = wasser + Math.sin(zeit * 1.4) * 3 * u, bx = boot.x, seite = haken.x < bx ? -1 : 1, sp = { x: bx + seite * 92 * u, y: by - 108 * u + (kampf ? kampf.spannung * 26 * u : 0) };
+  c.save(); c.beginPath(); c.rect(0, 0, B, wasser + 4 * u); c.clip();   // was unter Wasser liegt, bleibt verborgen
+  if (jubel > zeit) sprite('MomoJubel', bx, by - 62 * u, 112 * u);
+  else if (bild.Momo.complete) { const s = .52 * u; c.drawImage(bild.Momo, 0, 0, 162, 212, bx - 81 * s, by - 112 * u, 162 * s, 212 * s); }
+  c.strokeStyle = '#7a4a22'; c.lineWidth = 6 * u; c.beginPath(); c.moveTo(bx + seite * 14 * u, by - 26 * u); c.quadraticCurveTo(bx + seite * 46 * u, by - 96 * u, sp.x, sp.y); c.stroke();
+  sprite('Boot', bx, by - 6 * u, 176 * u);
+  c.restore();
+  // Wasseroberfläche und Schnur
+  c.strokeStyle = '#9ddbe0'; c.lineWidth = 2.5 * u; c.beginPath(); for (let x = 0; x <= B + 12; x += 12) c.lineTo(x, wasser + 4 * u + Math.sin(x / 34 + zeit * 2) * 3 * u); c.stroke();
+  const gespannt = kampf ? kampf.spannung : 0; c.strokeStyle = gespannt > .7 ? '#ff5a45' : '#fff'; c.lineWidth = 2 * u; c.beginPath(); c.moveTo(sp.x, sp.y); c.quadraticCurveTo((sp.x + haken.x) / 2, (sp.y + haken.y) / 2 + (1 - gespannt) * 20 * u, haken.x, haken.y - 24 * u); c.stroke();
+  // Haken mit Köder, darum ein Lichtschein
+  const t = freier(), biss = t && t.tut === 'biss', zup = t && t.zuck && zeit - t.zuck < .18 ? 6 * u : 0, licht = c.createRadialGradient(haken.x, haken.y, 4, haken.x, haken.y, 80 * u);
+  licht.addColorStop(0, '#fff3b855'); licht.addColorStop(1, '#fff3b800'); c.fillStyle = licht; c.fillRect(haken.x - 80 * u, haken.y - 80 * u, 160 * u, 160 * u);
+  sprite('Haken', haken.x, haken.y - 4 * u + zup, 44 * u);
+  if (kampf) sprite(kampf.t.art, kampf.t.x, kampf.t.y, kampf.t.groesse * u, 1, kampf.t.art === 'Fisch' ? 1.2 + Math.sin(zeit * 12) * .15 : Math.sin(zeit * 9) * .18);
+  else sprite(koeder, haken.x, haken.y + 12 * u + zup, (koeder === 'Tonkrug' ? 50 : 34) * u);
+  if (biss) { const p = 1 + Math.sin(zeit * 14) * .08; c.strokeStyle = '#ffc94d'; c.lineWidth = 6 * u; c.beginPath(); c.arc(haken.x, haken.y, (48 + 26 * t.warte) * u, 0, 7); c.stroke(); schrift('Jetzt!', haken.x, haken.y - 92 * u, 44 * u * p, '#ffc94d', '#3a210e'); }
+  for (const b of blasen) { c.fillStyle = b.tropfen ? '#d8f4f6' : '#ffffff40'; c.beginPath(); c.arc(b.x, b.y, b.r, 0, 7); c.fill(); }
+  // Schnurspannung
+  if (kampf) {
+    const w = 190 * u, h = 22 * u, x = klemm(haken.x - w / 2, 8, B - w - 8), y = Math.max(wasser + 40 * u, haken.y - 78 * u);
+    c.fillStyle = '#3a210e'; c.beginPath(); c.roundRect(x - 4 * u, y - 4 * u, w + 8 * u, h + 8 * u, 12 * u); c.fill();
+    c.fillStyle = gespannt > .7 ? '#ff5a45' : gespannt > .4 ? '#ffc94d' : '#6ccb74'; c.beginPath(); c.roundRect(x, y, Math.max(h, w * Math.min(1, gespannt)), h, 9 * u); c.fill();
+    if (kampf.ruck) schrift('Loslassen!', klemm(haken.x, 90 * u, B - 90 * u), y - 26 * u, 32 * u, '#ff7a63', '#3a210e');
+  }
+  // Sprechblasen
+  for (const s of sprueche) {
+    if (!s.bild) { schrift(s.text, klemm(s.x, 110 * u, B - 110 * u), Math.max(s.y, wasser + 30 * u), 28 * u, '#fff', '#0c3450'); continue; }
+    const w = (s.text ? 148 : 76) * u, h = 64 * u, x = klemm(s.x, w / 2 + 6, B - w / 2 - 6), y = Math.max(s.y, wasser + 50 * u);
+    c.fillStyle = '#fbe9c2'; c.beginPath(); c.roundRect(x - w / 2, y - h / 2, w, h, 18 * u); c.fill(); c.beginPath(); c.moveTo(x - 10 * u, y + h / 2 - 1); c.lineTo(x, y + h / 2 + 13 * u); c.lineTo(x + 10 * u, y + h / 2 - 1); c.fill();
+    if (s.text) schrift(s.text, x - 32 * u, y, 21 * u, '#3a210e'); sprite(s.bild, x + (s.text ? 42 : 0) * u, y, 48 * u);
+    if (s.nein) { c.strokeStyle = '#d8402f'; c.lineWidth = 7 * u; c.beginPath(); c.moveTo(x - 20 * u, y - 20 * u); c.lineTo(x + 20 * u, y + 20 * u); c.moveTo(x + 20 * u, y - 20 * u); c.lineTo(x - 20 * u, y + 20 * u); c.stroke(); }
+  }
+}
+
+// --- Eingabe ---------------------------------------------------------------------------
+const see = $('see'), ort = e => { const r = see.getBoundingClientRect(); finger.x = e.clientX - r.left; finger.y = e.clientY - r.top; };
+see.addEventListener('pointerdown', e => { if (pause || finger.an) return; e.preventDefault(); see.focus({ preventScroll: true }); try { see.setPointerCapture(e.pointerId); } catch (x) {} ort(e); finger.id = e.pointerId; beruehrt(); finger.an = true; });
+see.addEventListener('pointermove', e => { if (finger.an && e.pointerId === finger.id) ort(e); });
+for (const n of ['pointerup', 'pointercancel', 'lostpointercapture']) see.addEventListener(n, e => { if (e.pointerId === finger.id) finger.an = false; });
+see.addEventListener('contextmenu', e => e.preventDefault());
+see.addEventListener('keydown', e => { if (e.key === ' ' || e.key.startsWith('Arrow')) { e.preventDefault(); if (e.key === ' ' && !e.repeat && !pause) beruehrt(); tasten.add(e.key); } });
+see.addEventListener('keyup', e => tasten.delete(e.key));
+see.addEventListener('blur', () => { tasten.clear(); finger.an = false; });
+
+// --- Los geht's --------------------------------------------------------------------------
+let letzte = 0;
+function bildlauf(t) { const dt = Math.min(.05, (t - letzte) / 1000 || 0); letzte = t; if (!pause) schritt(dt); mal(); requestAnimationFrame(bildlauf); }
+passeAn(); besiedle(); haken.x = boot.x = B / 2; haken.y = wasser + 40 * u;
+const groesse = new ResizeObserver(passeAn); groesse.observe(see);
+zeichneLeisten(); zeigeTipp('Zieh den Haken mit dem Finger zu den Tieren');
+karte('MomoJubel', 'Momos Angelspiel', 'Jedes Tier mag einen anderen Köder. Wenn „Jetzt!“ erscheint, tipp schnell. Dann halten zum Einholen. Und loslassen, wenn es zieht!', "Los geht's");
+requestAnimationFrame(bildlauf);
+window.angelspiel = { tiere: () => tiere, haken, stand: () => stand, kampf: () => kampf, masse: () => ({ B, H, u, wasser, grund }), hai: () => hai };   // nur zum Testen
+}
+</script>
+</body>
+</html>
