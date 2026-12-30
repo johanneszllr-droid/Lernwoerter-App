@@ -5,7 +5,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Lernwörter-App</title>
  <!-- Manuelle Versionsnummer, wird unter „Settings“ angezeigt. -->
- <meta name="app-version" content="1.4.12">
+ <meta name="app-version" content="1.5.0">
  <meta name="theme-color" content="#f8fafc">
  <link rel="icon" type="image/png" href="./Momo_Maus.png">
  <link rel="apple-touch-icon" href="./Momo_Maus.png">
@@ -424,6 +424,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 @keyframes nebel-weg { from { opacity: 1; } to { opacity: 0; } }
 .pirat-rolle { position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: center; padding: 6px 10px; border: 0; background: none; cursor: pointer; animation: rolle-wackelt 2.4s ease-in-out infinite; }
 .pirat-rolle[hidden], .setting-row[hidden], .pirat-fund[hidden], .pirat-beutel[hidden] { display: none; }
+.pirat-rolle.ruhig { animation: none; }
 .pirat-rolle img { width: auto; height: 80px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
 .pirat-rolle span { margin-top: 2px; padding: 2px 10px; border-radius: 999px; background: #5b3a12; color: #fff6df; font-size: 14px; font-weight: 800; }
 .pirat-rolle:focus-visible { outline: 3px solid #a5b4fc; border-radius: 12px; }
@@ -455,13 +456,19 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .klipp-hinten { position: absolute; z-index: 1; right: 2%; bottom: 14%; width: clamp(66px, 19%, 90px); padding: 0; border: 0; background: none; cursor: pointer; transform-origin: 50% 100%; animation: klipp-schaukeln 4s ease-in-out infinite, klipp-schimmer 4s ease-in-out infinite; }
 .klipp-hinten img { display: block; width: 100%; height: auto; }
 .klipp-hinten[hidden], .klipp-erinnerung[hidden], .klipp-inselbild[hidden] { display: none; }
+/* Noch nicht vorgestellt: deutlich wackeln, hell und mit „Psst!“ */
+.klipp-psst { display: none; position: absolute; left: 50%; top: -26px; transform: translateX(-50%); padding: 2px 10px; border-radius: 999px; background: #fcd34d; color: #3b2a14; font-size: 14px; font-weight: 800; }
+.klipp-hinten.winkt { animation: klipp-winkt 1.8s ease-in-out infinite; filter: drop-shadow(0 0 10px rgba(252,211,77,.9)); }
+.klipp-hinten.winkt .klipp-psst { display: block; }
+@keyframes klipp-winkt { 0%, 40%, 100% { transform: rotate(0); } 50%, 70% { transform: rotate(-14deg) scale(1.08); } 60%, 80% { transform: rotate(14deg) scale(1.08); } 90% { transform: rotate(-6deg); } }
 .klipp-hinten:focus-visible { outline: 3px solid #fcd34d; outline-offset: 2px; border-radius: 8px; }
 @keyframes klipp-schaukeln { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(3deg); } }
 @keyframes klipp-schimmer { 0%, 70%, 100% { filter: brightness(.72) saturate(.8); } 85% { filter: brightness(.95) drop-shadow(0 0 8px rgba(252,211,77,.7)); } }
 .klipp-dialog { box-sizing: border-box; width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 18px; border: 3px solid #b45309; border-radius: 18px; color: #fff6df; background: radial-gradient(circle at 50% 62%, rgba(251,191,36,.28), transparent 55%), linear-gradient(rgba(15,23,42,.55), rgba(15,23,42,.92)), url('./images/hafenlokal.webp') 88% 70% / 900px auto no-repeat, #10151f; }
 .klipp-dialog::backdrop { background: rgba(15,23,42,.75); }
 .klipp-name { margin: 0 0 10px; text-align: center; font-size: 13px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: #fcd34d; }
-.klipp-kapitel { display: block; margin-bottom: 4px; font-family: system-ui, sans-serif; font-size: 12px; font-weight: 800; color: #92400e; text-transform: uppercase; letter-spacing: .04em; }
+.klipp-kapitel:empty { display: none; }
+.klipp-kapitel:not(:empty) { display: block; margin-bottom: 4px; font-family: system-ui, sans-serif; font-size: 12px; font-weight: 800; color: #92400e; text-transform: uppercase; letter-spacing: .04em; }
 .klipp-dialog .pirat-blase { font-family: Georgia, "Times New Roman", serif; font-weight: 600; }
 .klipp-figur { display: block; width: 170px; height: auto; margin: 0 auto 4px; filter: drop-shadow(0 8px 10px rgba(0,0,0,.6)); }
 .klipp-figur.klein { width: 110px; }
@@ -510,6 +517,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .papagei-knopf:focus-visible { outline: 3px solid #a5b4fc; border-radius: 12px; }
 .papagei-dialog { box-sizing: border-box; width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 18px; border: 3px solid #047857; border-radius: 18px; background: linear-gradient(#065f46, #1e293b); color: #fff6df; }
 .papagei-dialog::backdrop { background: rgba(15,23,42,.75); }
+.papagei-dialog .pirat-blase { white-space: pre-line; }
 .papagei-gross { margin: 0 0 10px; font-size: 56px; text-align: center; }
 .papagei-gross img { width: 110px; height: 110px; object-fit: contain; vertical-align: middle; }
 .papagei-plaene { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
@@ -568,7 +576,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .papagei-blaettern[hidden] { display: none; }
 .papagei-blaettern button { min-width: 48px; min-height: 44px; border: 0; border-radius: 12px; background: rgba(255,255,255,.9); color: #065f46; font-size: 20px; cursor: pointer; }
 .papagei-blaettern button:focus-visible { outline: 3px solid #a5b4fc; }
-@media (prefers-reduced-motion: reduce) { .papagei-knopf, .pirat-rolle, .klipp-hinten, .karte-nebel-weg, .expedition-karte::after, .post-knopf img, .post-treiben, .post-schwimmt, .post-spiegel, .post-schaum, .post-brief { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .papagei-knopf, .pirat-rolle, .klipp-hinten, .klipp-hinten.winkt, .karte-nebel-weg, .expedition-karte::after, .post-knopf img, .post-treiben, .post-schwimmt, .post-spiegel, .post-schaum, .post-brief { animation: none; } }
 .schatzkarte-leer { margin: 0; font-style: italic; }
 .schaetze-bereich { margin: 14px 0 18px; }
 .schaetze-bereich h3 { margin: 0; font-size: 17px; }
@@ -1483,7 +1491,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
  <dialog id="pirat-dialog" class="pirat-dialog" aria-label="Gespräch mit dem Piraten">
   <p id="pirat-text" class="pirat-blase" tabindex="-1" aria-live="polite"></p>
   <div class="pirat-buehne">
-   <button id="klipp-hinten" class="klipp-hinten" type="button" onclick="UIController.klippAntippen()" aria-label="Wer sitzt da hinten? Antippen" hidden><img src="./images/klipp.webp" alt=""></button>
+   <button id="klipp-hinten" class="klipp-hinten" type="button" onclick="UIController.klippAntippen()" aria-label="Wer sitzt da hinten? Antippen" hidden><span class="klipp-psst" aria-hidden="true">Psst!</span><img src="./images/klipp.webp" alt=""></button>
    <img id="pirat-bild" class="pirat-bild" src="./images/pirat-haendler.webp" alt="Ein Pirat im Hafenlokal" width="560" height="397">
   </div>
   <div id="pirat-fund" class="pirat-fund" hidden></div>
@@ -1492,7 +1500,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
  </dialog>
  <dialog id="klipp-dialog" class="klipp-dialog" aria-label="Der alte Klipp erzählt">
   <p class="klipp-name">Der verrückte Klipp</p>
-  <p class="pirat-blase" aria-live="polite"><span id="klipp-kapitel" class="klipp-kapitel"></span><span id="klipp-text"></span></p>
+  <p id="klipp-blase" class="pirat-blase" tabindex="-1" aria-live="polite"><span id="klipp-kapitel" class="klipp-kapitel"></span><span id="klipp-text"></span></p>
   <div id="klipp-fund" class="klipp-fund" hidden></div>
   <img id="klipp-inselbild" class="klipp-inselbild" src="./images/klipp-insel.webp" alt="Altes Bild der Insel: zwei hohe Felsen ragen aus dem Meer" width="730" height="345" hidden>
   <div id="klipp-erinnerung" class="klipp-erinnerung" hidden>
@@ -1500,9 +1508,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
    <button type="button" class="klipp-nochmal" onclick="UIController.klippErinnern()">💭 Nochmal erinnern</button>
   </div>
   <img id="klipp-figur" class="klipp-figur" src="./images/klipp.webp" alt="Der alte Klipp, ein uralter Mäuserich" width="301" height="460">
-  <div class="pirat-knoepfe">
-   <button id="klipp-weiter" class="btn btn-success" type="button" onclick="UIController.klippWeiter()">Danke, Klipp!</button>
-  </div>
+  <div id="klipp-antworten" class="pirat-antworten" role="group" aria-label="Deine Antwort"></div>
  </dialog>
 
 
@@ -2835,9 +2841,12 @@ const InselName = (() => {
 // ============================================================================
 // MODUL 4d: EXPEDITIONEN (Münz-Challenges je Insel = Etikett)
 // Regeln: F-06, F-16 (Münzleiter), F-17 (Truhen-Wörter), F-18 (geschafft), O-24, Entscheidung 04.12.2026:
-// Münzen der Reihe nach, falsches Wort kommt später nochmal, richtig beantwortete nie zweimal.
-// Gespeichert im Profil: expeditionen = { laufend: { <Insel>: { muenze, start, woerter: [ids], geschafft: [ids] } },
-//                                          verdient: [{ insel, muenze, datum, woerter: [ids] }] }
+// Münzen der Reihe nach, richtig beantwortete Wörter nie zweimal.
+// Falsches Wort (30.12.2026): ein anderes, mindestens gleich schweres Wort rückt nach, das falsche kommt in die nächste
+// Expedition der Insel (vorgemerkt) und ist dort ab dem nächsten Tag dran (nachholen).
+// Gespeichert im Profil: expeditionen = { laufend: { <Insel>: { muenze, start, woerter: [ids], geschafft: [ids], nachholen: [ids] } },
+//                                          verdient: [{ insel, muenze, datum, woerter: [ids] }],
+//                                          vorgemerkt: { <Insel>: [ids] } }
 // ============================================================================
 // Expeditionen gibt es nur auf entdeckten Inseln (T-039, siehe entdeckteInseln im UIController).
 
@@ -2852,7 +2861,7 @@ const ExpeditionModule = (() => {
   // Schlüssel aus Lernständen und Sicherungen vor dem 27.12.2026 (F-61)
   const ALTE_MUENZEN = { diamant: 'kristall', atomic: 'rubin' };
   const muenzeNeu = eintrag => ALTE_MUENZEN[eintrag?.muenze] ? { ...eintrag, muenze: ALTE_MUENZEN[eintrag.muenze] } : eintrag;
-  const leer = () => ({ laufend: {}, verdient: [] });
+  const leer = () => ({ laufend: {}, verdient: [], vorgemerkt: {} });
   const dWert = w => SchwierigkeitModule.wert(w.stammdaten);
   const box = w => w.userdaten?.box ?? 0;
 
@@ -2861,7 +2870,8 @@ const ExpeditionModule = (() => {
     const d = daten && typeof daten === 'object' ? daten : {};
     const ergebnis = {
       laufend: d.laufend && typeof d.laufend === 'object' && !Array.isArray(d.laufend) ? { ...d.laufend } : {},
-      verdient: Array.isArray(d.verdient) ? d.verdient : []
+      verdient: Array.isArray(d.verdient) ? d.verdient : [],
+      vorgemerkt: d.vorgemerkt && typeof d.vorgemerkt === 'object' && !Array.isArray(d.vorgemerkt) ? { ...d.vorgemerkt } : {}
     };
     (Array.isArray(altMuenzen) ? altMuenzen : []).forEach(v => {
       if (!v || !v.etikett || !v.muenze) return;
@@ -2972,7 +2982,12 @@ const ExpeditionModule = (() => {
       return [...bevorzugt, ...auffuellen];
     };
     const nachKlasse = liste => muenze.pflicht4 ? ordne(liste) : [...ordne(liste.filter(passt)), ...ordne(liste.filter(w => !passt(w)))];
-    const reihenfolge = [...nachKlasse(ws.filter(w => box(w) !== 6)), ...ordne(ws.filter(w => box(w) === 6))];
+    // Fehlerwörter der vorigen Expedition zuerst; bei Kristall und Rubin bleibt Platz für die schweren Pflichtwörter
+    const merkliste = new Set((daten.vorgemerkt?.[insel] || []).map(String));
+    let platz = muenze.woerter - muenze.pflicht4;
+    const vorgemerkt = ws.filter(w => merkliste.has(String(w.id)) && (dWert(w) === 4 || platz-- > 0));
+    const rest = ws.filter(w => !vorgemerkt.includes(w));
+    const reihenfolge = [...vorgemerkt, ...nachKlasse(rest.filter(w => box(w) !== 6)), ...ordne(rest.filter(w => box(w) === 6))];
     return reihenfolge.slice(0, muenze.woerter).map(w => w.id);
   }
 
@@ -2982,7 +2997,11 @@ const ExpeditionModule = (() => {
     const woerter = auswahl(words, daten, insel, muenze, passt);
     // Truhen-Wörter zählen sofort als geschafft (F-17)
     const geschafft = woerter.filter(id => box(words.find(w => String(w.id) === String(id)) || {}) === 6);
-    daten.laufend[insel] = { muenze: muenze.key, start: DailyLearningModule.getLocalDate(), woerter, geschafft };
+    const dabei = new Set(woerter.map(String));
+    const vorgemerkt = (daten.vorgemerkt?.[insel] || []).map(String);
+    daten.laufend[insel] = { muenze: muenze.key, start: DailyLearningModule.getLocalDate(), woerter, geschafft,
+      nachholen: vorgemerkt.filter(id => dabei.has(id)) };
+    daten.vorgemerkt = { ...daten.vorgemerkt, [insel]: vorgemerkt.filter(id => !dabei.has(id)) };
     return daten.laufend[insel];
   }
 
@@ -2999,6 +3018,41 @@ const ExpeditionModule = (() => {
     const ids = new Set(exp.woerter.map(String));
     const geschafft = new Set(exp.geschafft.map(String));
     return words.filter(w => ids.has(String(w.id)) && !geschafft.has(String(w.id)) && box(w) !== 6);
+  }
+
+  // Ist das Wort in dieser Expedition heute dran? Fehlerwörter (nachholen) warten nicht den Abstand ihrer Box ab,
+  // sondern nur bis zum nächsten Tag: Am selben Tag darf ein falsches Wort nicht noch einmal geschrieben werden.
+  // Eine solche vorgezogene Abfrage zählt nur für die Münze; Box und Termin der Lernbox bleiben unverändert.
+  function istDran(exp, w) {
+    if (w.userdaten?.inselFehler === DailyLearningModule.getLocalDate()) return false;
+    return LeitnerModule.isDue(w) || (exp.nachholen || []).map(String).includes(String(w.id));
+  }
+
+  // Falsche Antwort oder Tipp: In jeder laufenden Expedition mit diesem Wort rückt ein anderes, heute fälliges Wort der
+  // Insel nach, gleich schwer oder schwerer (möglichst gleich schwer). Das Fehlerwort wandert in die nächste Expedition
+  // der Insel. Gibt es keinen Ersatz, bleibt es und ist morgen wieder dran.
+  function falsch(words, daten, wortId, passt = () => true) {
+    const id = String(wortId);
+    const wort = words.find(w => String(w.id) === id);
+    if (!wort) return;
+    wort.userdaten.inselFehler = DailyLearningModule.getLocalDate(); // heute auf keiner Insel nochmal
+    Object.entries(daten.laufend).forEach(([insel, exp]) => {
+      const platz = exp.woerter.map(String).indexOf(id);
+      if (platz < 0 || exp.geschafft.map(String).includes(id)) return;
+      const vorgemerkt = (daten.vorgemerkt?.[insel] || []).map(String);
+      const gesperrt = new Set([...exp.woerter.map(String), ...vorgemerkt]);
+      const schonDran = new Set(daten.verdient.filter(v => v.insel === insel).flatMap(v => v.woerter || []).map(String));
+      const strengeKlasse = !muenzeInfo(exp.muenze)?.pflicht4; // Kristall und Rubin: Klassenstufe gilt nicht (F-64)
+      const rang = w => (strengeKlasse && !passt(w) ? 100 : 0) + dWert(w) * 10 + (schonDran.has(String(w.id)) ? 1 : 0);
+      const ersatz = mische(inselWoerter(words, insel))
+        .filter(w => !gesperrt.has(String(w.id)) && box(w) !== 6 && dWert(w) >= dWert(wort) && LeitnerModule.isDue(w))
+        .sort((a, b) => rang(a) - rang(b))[0];
+      const nachholen = (exp.nachholen || []).map(String).filter(x => x !== id);
+      if (!ersatz) { exp.nachholen = [...nachholen, id]; return; }
+      exp.woerter = [...exp.woerter.slice(0, platz), ...exp.woerter.slice(platz + 1), ersatz.id];
+      exp.nachholen = nachholen;
+      daten.vorgemerkt = { ...daten.vorgemerkt, [insel]: [...vorgemerkt, id] };
+    });
   }
 
   // Richtige Antwort ohne Tipp: Wort in allen laufenden Expeditionen abhaken.
@@ -3020,7 +3074,7 @@ const ExpeditionModule = (() => {
 
   const wertDerMuenzen = daten => daten.verdient.reduce((s, v) => s + (muenzeInfo(v.muenze)?.wert || 0), 0);
 
-  return { LEITER, wertDerMuenzen, leer, normalisiere, nachfolger, inseln, inselWoerter, muenzeInfo, naechsteMuenze, angebot, ausruestungFehlt, rangFehlt, fehlende, starte, fortschritt, offen, richtig };
+  return { LEITER, wertDerMuenzen, leer, normalisiere, nachfolger, inseln, inselWoerter, muenzeInfo, naechsteMuenze, angebot, ausruestungFehlt, rangFehlt, fehlende, starte, fortschritt, offen, istDran, falsch, richtig };
 })();
 
 // ============================================================================
@@ -3308,7 +3362,7 @@ const RangModule = (() => {
 const GEGENSTAND_DATEN = {
   stand: "28.12.2026",
   // alle Gegenstände der ersten Fassung in Board-Reihenfolge (F-38)
-  namen: ["Stoff", "Schnur", "Piratenhemd", "Leder", "Nagel", "Hammer", "Stiefel", "Treibholz", "Säge", "Planke", "Teer", "Boot", "Hobel", "Brett", "Paddel", "Ruderboot", "Schaufel", "Wabe", "Wachs", "Honig", "Kerze", "Kompassgehäuse", "Kompassnadel", "Kompass", "Pottasche", "Muschel", "Stein", "Mörser", "Kalk", "Quarzsand", "Lehm", "Lehmofen", "Kohle", "Glas", "Fernrohr", "Steuerrad", "Segeltuch", "Segel", "Seil", "Küstensegler", "Laterne", "Spitzhacke", "Hartkeks", "Gewürzbeutel", "Salz", "Sanduhr", "Kupfererz", "Kupfer", "Kupferkessel", "Medizin", "Zitrone", "Sextant", "Seekarte", "Zink", "Messing", "Sturmsegel", "Kiel", "Sturmsegler", "Kork", "Rettungsring", "Öl", "Sturmlaterne", "Logbuch", "Zinn", "Ziegel", "Blasebalg", "Schmelzofen", "Bronze", "Schiffsglocke", "Gold", "Galionsfigur", "Achterdeck", "Anker", "Mast", "Takelage", "Krähennest", "Fregatte", "Goldlaterne", "Fackel", "Fass", "Salpeter", "Schwefel", "Schwarzpulver", "Zündschnur", "Sprengladung", "Kapitänskajüte", "Piratenkodex", "Eisenerz", "Schamottstein", "Doppelter Blasebalg", "Hochofen", "Eisen", "Stahl", "Harpune", "Blei", "Linse", "Scheinwerfer", "Goldkompass", "Admiralssäbel", "Pistole", "Aquarium", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Angelhaken", "Angel", "Wurm", "Fisch", "Goldfisch", "Meerwasseraquarium", "Dreispitz", "Taschenuhr", "Schiffschronometer", "Ambra", "Süßholz", "Duftöl", "Flakon", "Parfüm", "Panzerung", "Kanone", "Enterhaken", "Teleskop", "Sternwarte", "Expeditionsschiff", "Kanonenkugel", "Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett", "Lupe", "Bullauge", "Spiegel", "Periskop", "U-Boot", "Papagei", "Siegelring", "Höhlenbild", "Holzfigur", "Goldkäse", "Muschelhorn", "Tonkrug", "Knochenflöte", "Himmelsscheibe", "Faustkeil", "Sonnenscheibe", "Steintafel", "Sphinx", "Schachfigur", "Wasseruhr", "Zahnrad", "Sternkarte", "Kristallauge"],
+  namen: ["Stoff", "Schnur", "Piratenhemd", "Leder", "Nagel", "Hammer", "Stiefel", "Treibholz", "Säge", "Planke", "Teer", "Boot", "Hobel", "Brett", "Paddel", "Ruderboot", "Schaufel", "Wabe", "Wachs", "Honig", "Kerze", "Kompassgehäuse", "Kompassnadel", "Kompass", "Pottasche", "Muschel", "Stein", "Mörser", "Kalk", "Quarzsand", "Lehm", "Lehmofen", "Kohle", "Glas", "Fernrohr", "Steuerrad", "Segeltuch", "Segel", "Seil", "Küstensegler", "Laterne", "Spitzhacke", "Hartkeks", "Gewürzbeutel", "Salz", "Sanduhr", "Kupfererz", "Kupfer", "Kupferkessel", "Medizin", "Zitrone", "Sextant", "Seekarte", "Zink", "Messing", "Sturmsegel", "Kiel", "Sturmsegler", "Kork", "Rettungsring", "Öl", "Sturmlaterne", "Logbuch", "Zinn", "Ziegel", "Blasebalg", "Schmelzofen", "Bronze", "Schiffsglocke", "Gold", "Galionsfigur", "Achterdeck", "Anker", "Mast", "Takelage", "Krähennest", "Fregatte", "Goldlaterne", "Fackel", "Fass", "Salpeter", "Schwefel", "Schwarzpulver", "Zündschnur", "Sprengladung", "Kapitänskajüte", "Piratenkodex", "Eisenerz", "Schamottstein", "Doppelter Blasebalg", "Hochofen", "Eisen", "Stahl", "Harpune", "Blei", "Linse", "Scheinwerfer", "Goldkompass", "Admiralssäbel", "Pistole", "Aquarium", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Angelhaken", "Angel", "Wurm", "Fisch", "Goldfisch", "Meerwasseraquarium", "Dreispitz", "Taschenuhr", "Schiffschronometer", "Ambra", "Süßholz", "Duftöl", "Flakon", "Parfüm", "Panzerung", "Kanone", "Enterhaken", "Teleskop", "Sternwarte", "Expeditionsschiff", "Kanonenkugel", "Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett", "Lupe", "Bullauge", "Spiegel", "Periskop", "U-Boot", "Papagei", "Faustkeil", "Höhlenbild", "Holzfigur", "Tonkrug", "Muschelhorn", "Knochenflöte", "Himmelsscheibe", "Steintafel", "Sphinx", "Wasseruhr", "Zahnrad", "Schachfigur", "Sternkarte", "Siegelring", "Goldkäse", "Kristallauge", "Sonnenscheibe"],
   // Rezepte: Zutaten werden nicht verbraucht (F-33); schiff = Schiffs-Rezept
   rezepte: [
     {"ergebnis": "Piratenhemd", "zutaten": ["Stoff", "Schnur"]},
@@ -3401,9 +3455,11 @@ const GEGENSTAND_DATEN = {
   // Begleiter (F-47): Name → Rang, bei dessen Erreichen er zufliegt (Wort in Box 1, ab Box 2 Gefährte)
   begleiter: {"Papagei": "Schiffsjunge"},
   // Artefakte je Insel (F-55): ausgegraben, sobald die Münze der Insel erobert ist
-  artefakteJeInsel: {"Gemeinschaft": [{"name": "Siegelring", "muenze": "gold", "klipp": "Ein Siegelring! Damit hat König Pakuzuma Beschlüsse besiegelt: ein Klecks Wachs, Ring drauf, fertig. Dann galt es für alle Mäuse im ganzen Reich!"}], "Tiere": [{"name": "Höhlenbild", "muenze": "gold", "klipp": "Das haben unsere Urahnen gemalt, vor vielen tausend Jahren in der Steinzeit. Schreiben konnte damals noch keine Maus. Also haben sie ihre Geschichten an die Wand gemalt!"}], "Wald": [{"name": "Holzfigur", "muenze": "gold", "klipp": "Die haben unsere Urahnen geschnitzt, als sie noch in Höhlen wohnten. Da gab es noch keinen König und kein einziges Schiff. Älter als jeder Käse, hehe!"}], "Essen&Trinken": [{"name": "Goldkäse", "muenze": "gold", "klipp": "Ein Goldkäse aus der Zeit von König Pakuzuma! Den hat er nur an Festtagen gezeigt. Schmeckt nach nichts, glänzt aber herrlich!"}], "Sport": [{"name": "Muschelhorn", "muenze": "gold", "klipp": "Tuuut! So haben sich unsere Seefahrer von Schiff zu Schiff gerufen. Wer das Horn hörte, wusste auch im Nebel: Da ist noch jemand!"}, {"name": "Tonkrug", "muenze": "gold", "klipp": "Hörst du es rasseln? Darin liegen Samen aus dem alten Mäusereich. In solchen Krügen blieben die Vorräte trocken. Steck einen Samen in die Erde, vielleicht wächst er noch!"}], "Körper": [{"name": "Knochenflöte", "muenze": "gold", "klipp": "Flöten aus Knochen gab es schon in der Steinzeit. Sie gehören zu den ältesten Instrumenten der Welt! Damit haben unsere Urahnen am Feuer Musik gemacht."}], "Herbst": [{"name": "Himmelsscheibe", "muenze": "gold", "klipp": "Sonne, Mond und Sterne auf Bronze! Die ist aus der Bronzezeit, gleich nach der Steinzeit. Kalender aus Papier gab es nicht. Die Mäuse haben in den Himmel geschaut, um die Jahreszeiten zu erkennen."}], "Winter": [{"name": "Faustkeil", "muenze": "gold", "klipp": "Mit so einem Stein hat alles angefangen! In der Steinzeit war das Messer und Werkzeug zugleich. Unsere Urahnen haben ihn mit viel Geduld zurechtgeschlagen."}], "Sommer": [{"name": "Sonnenscheibe", "muenze": "gold", "klipp": "Die Sonnenscheibe! Damit wussten die alten Mäuse, wann der Sommer kommt. Und wann man Käse für den Winter einlagern muss, hehe!"}], "Fremdwörter": [{"name": "Steintafel", "muenze": "gold", "klipp": "Das ist die alte Mäuseschrift! Papier gab es noch nicht, darum haben sie die Zeichen in Stein geritzt. Lesen kann ich sie nicht. Das konnte nur noch meine Großmutter."}], "Wüste": [{"name": "Sphinx", "muenze": "gold", "klipp": "Halb Löwe, halb Maus! Solche Figuren haben im alten Ägypten Tempel und Gräber bewacht. Unsere Seefahrer waren bestimmt dort zu Besuch. Ganz echt!"}], "Länder": [{"name": "Schachfigur", "muenze": "gold", "klipp": "Ein Mäusekönig aus einem Schachspiel! Im Mittelalter hat man an vielen Königshöfen Schach gespielt. Ich verliere ja immer. Aber nur, weil ich die Figuren anknabbere!"}], "Zeit": [{"name": "Wasseruhr", "muenze": "gold", "klipp": "Plitsch, plitsch! Uhren mit Zeigern gab es noch lange nicht. Da haben die alten Mäuse das Wasser tropfen lassen und so die Stunden gezählt."}], "Technik": [{"name": "Zahnrad", "muenze": "gold", "klipp": "Ein Zahnrad! Mäuse und Zähne, das passt. Das steckte in einer Maschine unserer Erfinder. Dreht sich ein Rad, dreht sich das nächste mit. Da staunst du!"}], "Weltall": [{"name": "Sternkarte", "muenze": "gold", "klipp": "Eine Sternkarte! Nach den Sternen haben unsere Seefahrer nachts den Weg gefunden, ganz ohne Kompass. Schlaue Mäuse waren das!"}], "Meer": [{"name": "Kristallauge", "muenze": "gold", "klipp": "Ein Auge aus Kristall … So etwas Kostbares gab es nur im Mäusereich von König Pakuzuma. Auge in Auge … Was wollte Großmutter mir damit nur sagen?"}]},
+  artefakteJeInsel: {"Gemeinschaft": [{"name": "Faustkeil", "muenze": "gold", "klipp": "Mit so einem Stein hat alles angefangen! In der Steinzeit war das Messer und Werkzeug zugleich. Unsere Urahnen haben ihn mit viel Geduld zurechtgeschlagen."}], "Tiere": [{"name": "Höhlenbild", "muenze": "gold", "klipp": "Das haben unsere Urahnen gemalt, vor vielen tausend Jahren in der Steinzeit. Schreiben konnte damals noch keine Maus. Also haben sie ihre Geschichten an die Wand gemalt!"}], "Wald": [{"name": "Holzfigur", "muenze": "gold", "klipp": "Die haben unsere Urahnen geschnitzt, als sie noch in Höhlen wohnten. Da gab es noch keinen König und kein einziges Schiff. Älter als jeder Käse, hehe!"}], "Essen&Trinken": [{"name": "Tonkrug", "muenze": "gold", "klipp": "Hörst du es rasseln? Darin liegen Samen aus dem alten Mäusereich. In solchen Krügen blieben die Vorräte trocken. Steck einen Samen in die Erde, vielleicht wächst er noch!"}], "Sport": [{"name": "Muschelhorn", "muenze": "gold", "klipp": "Tuuut! So haben sich unsere Seefahrer von Schiff zu Schiff gerufen. Wer das Horn hörte, wusste auch im Nebel: Da ist noch jemand!"}], "Körper": [{"name": "Knochenflöte", "muenze": "gold", "klipp": "Flöten aus Knochen gab es schon in der Steinzeit. Sie gehören zu den ältesten Instrumenten der Welt! Damit haben unsere Urahnen am Feuer Musik gemacht."}], "Herbst": [{"name": "Himmelsscheibe", "muenze": "gold", "klipp": "Sonne, Mond und Sterne auf Bronze! Die ist aus der Bronzezeit, gleich nach der Steinzeit. Kalender aus Papier gab es nicht. Die Mäuse haben in den Himmel geschaut, um die Jahreszeiten zu erkennen."}], "Winter": [{"name": "Steintafel", "muenze": "gold", "klipp": "Das ist die alte Mäuseschrift! Papier gab es noch nicht, darum haben sie die Zeichen in Stein geritzt. Lesen kann ich sie nicht. Das konnte nur noch meine Großmutter."}], "Sommer": [{"name": "Sphinx", "muenze": "gold", "klipp": "Halb Löwe, halb Maus! Solche Figuren haben im alten Ägypten Tempel und Gräber bewacht. Unsere Seefahrer waren bestimmt dort zu Besuch. Ganz echt!"}], "Fremdwörter": [{"name": "Wasseruhr", "muenze": "gold", "klipp": "Plitsch, plitsch! Uhren mit Zeigern gab es noch lange nicht. Da haben die alten Mäuse das Wasser tropfen lassen und so die Stunden gezählt."}], "Wüste": [{"name": "Zahnrad", "muenze": "gold", "klipp": "Ein Zahnrad! Mäuse und Zähne, das passt. Das steckte in einer Maschine unserer Erfinder. Dreht sich ein Rad, dreht sich das nächste mit. Da staunst du!"}], "Länder": [{"name": "Schachfigur", "muenze": "gold", "klipp": "Ein Mäusekönig aus einem Schachspiel! Im Mittelalter hat man an vielen Königshöfen Schach gespielt. Ich verliere ja immer. Aber nur, weil ich die Figuren anknabbere!"}], "Zeit": [{"name": "Sternkarte", "muenze": "gold", "klipp": "Eine Sternkarte! Nach den Sternen haben unsere Seefahrer nachts den Weg gefunden, ganz ohne Kompass. Schlaue Mäuse waren das!"}], "Technik": [{"name": "Siegelring", "muenze": "gold", "klipp": "Ein Siegelring! Damit hat König Pakuzuma Beschlüsse besiegelt: ein Klecks Wachs, Ring drauf, fertig. Dann galt es für alle Mäuse im ganzen Reich!"}], "Weltall": [{"name": "Goldkäse", "muenze": "gold", "klipp": "Ein Goldkäse aus der Zeit von König Pakuzuma! Den hat er nur an Festtagen gezeigt. Schmeckt nach nichts, glänzt aber herrlich!"}], "Meer": [{"name": "Kristallauge", "muenze": "gold", "klipp": "Ein Auge aus Kristall … So etwas Kostbares gab es nur im Mäusereich von König Pakuzuma. Auge in Auge … Was wollte Großmutter mir damit nur sagen?"}]},
+  // Früher auffindbare Artefakte: kein neuer Fund mehr, bleiben aber in der Sammlung
+  alteArtefakte: ["Sonnenscheibe"],
   // Bilddatei in images/items/ (ohne .webp); fehlt ein Eintrag, zeigt die App einen Platzhalter
-  bilder: {"Stoff": "Stoff", "Schnur": "Schnur", "Piratenhemd": "Kleidung", "Leder": "Leder", "Nagel": "Nägel", "Hammer": "Hammer", "Stiefel": "Stiefel", "Treibholz": "Treibholz", "Säge": "Säge", "Planke": "Planke", "Teer": "Teer", "Boot": "Boot", "Hobel": "Hobel", "Brett": "Brett", "Paddel": "Paddel", "Ruderboot": "Ruderboot", "Schaufel": "Schaufel", "Wabe": "Wabe", "Wachs": "Wachs", "Honig": "Honig", "Kerze": "Kerze", "Kompassgehäuse": "Kompassgehäuse", "Kompassnadel": "Kompassnadel", "Kompass": "Kompass", "Pottasche": "Pottasche", "Muschel": "Muschel", "Stein": "Stein", "Mörser": "Mörser", "Kalk": "Kalk", "Quarzsand": "Quarz", "Lehm": "Lehm", "Lehmofen": "Lehmofen", "Kohle": "Kohle", "Glas": "Glas", "Fernrohr": "Fernrohr", "Steuerrad": "Steuerrad", "Segeltuch": "Segeltuch", "Segel": "Segel", "Seil": "Tau", "Küstensegler": "Küstenseegler", "Laterne": "Laterne", "Spitzhacke": "Spitzhake", "Hartkeks": "Hartkeks", "Gewürzbeutel": "Gewürzbeutel", "Salz": "Salz", "Sanduhr": "Sanduhr", "Kupfererz": "Kupfererz", "Kupfer": "Kupferblech", "Kupferkessel": "Kupferkessel", "Medizin": "Medizin", "Zitrone": "Zitrusfrüchte", "Sextant": "Sextant", "Seekarte": "Karte", "Zink": "Zink", "Messing": "Messing", "Sturmsegel": "Sturmseegel", "Kiel": "Kiel", "Sturmsegler": "Sturmsegler", "Kork": "Kork", "Rettungsring": "Rettungsring", "Öl": "Öl", "Sturmlaterne": "Sturmlampe", "Logbuch": "Buch", "Zinn": "Zinn", "Ziegel": "Ziegel", "Blasebalg": "Blasebalg", "Schmelzofen": "Schmelzofen_1", "Bronze": "Bronze", "Schiffsglocke": "Schiffsglocke", "Gold": "Gold", "Galionsfigur": "Galleonsfigur", "Achterdeck": "Achterdeck", "Anker": "Anker", "Mast": "Mast", "Takelage": "Takelage", "Krähennest": "Krähennest", "Fregatte": "Fregatte", "Goldlaterne": "Goldlaterne", "Fackel": "Fackel", "Fass": "Fass", "Salpeter": "Salpeter", "Schwefel": "Schwefel", "Schwarzpulver": "Schwarzpulver", "Zündschnur": "Zündschnur", "Sprengladung": "Sprengladung", "Kapitänskajüte": "Kapitänskajüte", "Piratenkodex": "Piratenkodex", "Eisenerz": "Eisenerz", "Schamottstein": "Schamotten", "Doppelter Blasebalg": "doppelter_Blasebalg", "Hochofen": "Hochofen", "Eisen": "Eisen", "Stahl": "Stahl_1", "Harpune": "Harpune", "Blei": "Blei", "Linse": "Linse", "Scheinwerfer": "Scheinwerfer", "Goldkompass": "Kompass_gold", "Admiralssäbel": "Säbel", "Pistole": "Pistole", "Aquarium": "Aquarium_leer", "Krabbe": "Krabbe", "Kleinkrake": "Krake_mini", "Seestern": "Seestern2", "Koralle": "Koralle", "Angelhaken": "Angelhaken", "Angel": "Angel", "Wurm": "Wurm", "Fisch": "Fisch", "Goldfisch": "Goldfisch", "Meerwasseraquarium": "Meerwasseraquarium", "Dreispitz": "Hut", "Taschenuhr": "Taschenuhr", "Schiffschronometer": "Schiffschronometer", "Ambra": "Ambra", "Süßholz": "Süßholz", "Duftöl": "Duftöl", "Flakon": "Flakon", "Parfüm": "Parfüm", "Panzerung": "Panzerung", "Kanone": "Kanone", "Enterhaken": "Enterhaken", "Teleskop": "Teleskop", "Sternwarte": "Sternwarte", "Expeditionsschiff": "Expeditionsschiff", "Kanonenkugel": "Kanonenkugel", "Globus": "Globus", "Astrolabium": "Astrolabium", "Stechzirkel": "Stechzirkel", "Schatzkarte": "Schatzkarte", "Kraken-Ei": "Kraken-Ei", "Kristallschädel": "Kristallschädel", "Walskelett": "Walskelett", "Lupe": "Lupe", "Bullauge": "Bullauge", "Spiegel": "Spiegel", "Periskop": "Periskop", "U-Boot": "Uboot", "Papagei": "Papagei", "Siegelring": "Siegelring", "Höhlenbild": "Höhlenbild", "Holzfigur": "Holzfigur", "Goldkäse": "Goldkäse", "Muschelhorn": "Muschelhorn", "Tonkrug": "Tonkrug", "Knochenflöte": "Knochenflöte", "Himmelsscheibe": "Himmelsscheibe", "Faustkeil": "Faustkeil", "Sonnenscheibe": "Sonnenscheibe", "Steintafel": "Steintafel", "Sphinx": "Sphinx", "Schachfigur": "Schachfigur", "Wasseruhr": "Wasseruhr", "Zahnrad": "Zahnrad", "Sternkarte": "Sternkarte", "Kristallauge": "Kristallauge"},
+  bilder: {"Stoff": "Stoff", "Schnur": "Schnur", "Piratenhemd": "Kleidung", "Leder": "Leder", "Nagel": "Nägel", "Hammer": "Hammer", "Stiefel": "Stiefel", "Treibholz": "Treibholz", "Säge": "Säge", "Planke": "Planke", "Teer": "Teer", "Boot": "Boot", "Hobel": "Hobel", "Brett": "Brett", "Paddel": "Paddel", "Ruderboot": "Ruderboot", "Schaufel": "Schaufel", "Wabe": "Wabe", "Wachs": "Wachs", "Honig": "Honig", "Kerze": "Kerze", "Kompassgehäuse": "Kompassgehäuse", "Kompassnadel": "Kompassnadel", "Kompass": "Kompass", "Pottasche": "Pottasche", "Muschel": "Muschel", "Stein": "Stein", "Mörser": "Mörser", "Kalk": "Kalk", "Quarzsand": "Quarz", "Lehm": "Lehm", "Lehmofen": "Lehmofen", "Kohle": "Kohle", "Glas": "Glas", "Fernrohr": "Fernrohr", "Steuerrad": "Steuerrad", "Segeltuch": "Segeltuch", "Segel": "Segel", "Seil": "Tau", "Küstensegler": "Küstenseegler", "Laterne": "Laterne", "Spitzhacke": "Spitzhake", "Hartkeks": "Hartkeks", "Gewürzbeutel": "Gewürzbeutel", "Salz": "Salz", "Sanduhr": "Sanduhr", "Kupfererz": "Kupfererz", "Kupfer": "Kupferblech", "Kupferkessel": "Kupferkessel", "Medizin": "Medizin", "Zitrone": "Zitrusfrüchte", "Sextant": "Sextant", "Seekarte": "Karte", "Zink": "Zink", "Messing": "Messing", "Sturmsegel": "Sturmseegel", "Kiel": "Kiel", "Sturmsegler": "Sturmsegler", "Kork": "Kork", "Rettungsring": "Rettungsring", "Öl": "Öl", "Sturmlaterne": "Sturmlampe", "Logbuch": "Buch", "Zinn": "Zinn", "Ziegel": "Ziegel", "Blasebalg": "Blasebalg", "Schmelzofen": "Schmelzofen_1", "Bronze": "Bronze", "Schiffsglocke": "Schiffsglocke", "Gold": "Gold", "Galionsfigur": "Galleonsfigur", "Achterdeck": "Achterdeck", "Anker": "Anker", "Mast": "Mast", "Takelage": "Takelage", "Krähennest": "Krähennest", "Fregatte": "Fregatte", "Goldlaterne": "Goldlaterne", "Fackel": "Fackel", "Fass": "Fass", "Salpeter": "Salpeter", "Schwefel": "Schwefel", "Schwarzpulver": "Schwarzpulver", "Zündschnur": "Zündschnur", "Sprengladung": "Sprengladung", "Kapitänskajüte": "Kapitänskajüte", "Piratenkodex": "Piratenkodex", "Eisenerz": "Eisenerz", "Schamottstein": "Schamotten", "Doppelter Blasebalg": "doppelter_Blasebalg", "Hochofen": "Hochofen", "Eisen": "Eisen", "Stahl": "Stahl_1", "Harpune": "Harpune", "Blei": "Blei", "Linse": "Linse", "Scheinwerfer": "Scheinwerfer", "Goldkompass": "Kompass_gold", "Admiralssäbel": "Säbel", "Pistole": "Pistole", "Aquarium": "Aquarium_leer", "Krabbe": "Krabbe", "Kleinkrake": "Krake_mini", "Seestern": "Seestern2", "Koralle": "Koralle", "Angelhaken": "Angelhaken", "Angel": "Angel", "Wurm": "Wurm", "Fisch": "Fisch", "Goldfisch": "Goldfisch", "Meerwasseraquarium": "Meerwasseraquarium", "Dreispitz": "Hut", "Taschenuhr": "Taschenuhr", "Schiffschronometer": "Schiffschronometer", "Ambra": "Ambra", "Süßholz": "Süßholz", "Duftöl": "Duftöl", "Flakon": "Flakon", "Parfüm": "Parfüm", "Panzerung": "Panzerung", "Kanone": "Kanone", "Enterhaken": "Enterhaken", "Teleskop": "Teleskop", "Sternwarte": "Sternwarte", "Expeditionsschiff": "Expeditionsschiff", "Kanonenkugel": "Kanonenkugel", "Globus": "Globus", "Astrolabium": "Astrolabium", "Stechzirkel": "Stechzirkel", "Schatzkarte": "Schatzkarte", "Kraken-Ei": "Kraken-Ei", "Kristallschädel": "Kristallschädel", "Walskelett": "Walskelett", "Lupe": "Lupe", "Bullauge": "Bullauge", "Spiegel": "Spiegel", "Periskop": "Periskop", "U-Boot": "Uboot", "Papagei": "Papagei", "Faustkeil": "Faustkeil", "Höhlenbild": "Höhlenbild", "Holzfigur": "Holzfigur", "Tonkrug": "Tonkrug", "Muschelhorn": "Muschelhorn", "Knochenflöte": "Knochenflöte", "Himmelsscheibe": "Himmelsscheibe", "Steintafel": "Steintafel", "Sphinx": "Sphinx", "Wasseruhr": "Wasseruhr", "Zahnrad": "Zahnrad", "Schachfigur": "Schachfigur", "Sternkarte": "Sternkarte", "Siegelring": "Siegelring", "Goldkäse": "Goldkäse", "Kristallauge": "Kristallauge", "Sonnenscheibe": "Sonnenscheibe"},
   // Wortdaten aus lernwoerter-blank.json: so kommt ein fehlendes Gegenstands-Wort in die Wörterliste
   woerter: {
     "Stoff": {"id": 1795460510930, "stammdaten": {"wort": "Stoff", "beispielsatz": "Aus Stoff und Schnur näht der Pirat ein einfaches Piratenhemd.", "artikel": "der", "wortart": "Substantiv", "plural": "Stoffe", "emoji": "🧵", "strategie": ["Verlängern: die Stoffe"], "tags": [], "grundwortschatz": "3/4", "schwierigkeit": 2, "schwierigkeitManuell": null}},
@@ -3545,23 +3601,23 @@ const GEGENSTAND_DATEN = {
     "Periskop": {"id": 1795762240207, "stammdaten": {"wort": "Periskop", "beispielsatz": "Ein Periskop baut man aus Messing, einem Spiegel und einer Linse.", "artikel": "das", "wortart": "Substantiv", "plural": "Periskope", "emoji": "🔭", "strategie": ["Schwingen: Pe-ri-skop"], "tags": ["Fremdwörter", "Meer"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "U-Boot": {"id": 1795460511628, "stammdaten": {"wort": "U-Boot", "beispielsatz": "Momo taucht mit dem U-Boot zu den bunten Fischen hinab.", "artikel": "das", "wortart": "Substantiv", "plural": "U-Boote", "emoji": "🤿", "strategie": ["Zerlegen: U + Boot", "Merkwort: U-Boot schreibt man mit Bindestrich und oo"], "tags": ["Technik", "Länder", "Meer"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Papagei": {"id": 1795460511627, "stammdaten": {"wort": "der Papagei", "beispielsatz": "Momo staunt, denn auf seiner Schulter landet ein bunter Papagei.", "artikel": "der", "wortart": "Substantiv", "plural": "Papageien", "emoji": "🦜", "strategie": ["Schwingen: Pa-pa-gei"], "tags": ["Tiere"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
-    "Siegelring": {"id": 1795762240267, "stammdaten": {"wort": "Siegelring", "beispielsatz": "Mit dem Siegelring drückt der Mäusekönig sein Zeichen in das weiche Wachs.", "artikel": "der", "wortart": "Substantiv", "plural": "Siegelringe", "emoji": "💍", "strategie": ["Zerlegen: Siegel + Ring"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Faustkeil": {"id": 1795762240275, "stammdaten": {"wort": "Faustkeil", "beispielsatz": "In der Steinzeit war der Faustkeil ein wichtiges Werkzeug aus Stein.", "artikel": "der", "wortart": "Substantiv", "plural": "Faustkeile", "emoji": "🪨", "strategie": ["Zerlegen: Faust + Keil"], "tags": ["Zeit"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Höhlenbild": {"id": 1795762240268, "stammdaten": {"wort": "Höhlenbild", "beispielsatz": "Auf dem Höhlenbild jagen viele kleine Mäuse einen riesigen Käse.", "artikel": "das", "wortart": "Substantiv", "plural": "Höhlenbilder", "emoji": "🖼️", "strategie": ["Zerlegen: Höhle + Bild", "Verlängern: die Höhlenbilder"], "tags": ["Zeit"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Holzfigur": {"id": 1795762240269, "stammdaten": {"wort": "Holzfigur", "beispielsatz": "Opa schnitzt für Momo eine kleine Holzfigur mit runden Ohren.", "artikel": "die", "wortart": "Substantiv", "plural": "Holzfiguren", "emoji": "🐭", "strategie": ["Zerlegen: Holz + Figur"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
-    "Goldkäse": {"id": 1795762240270, "stammdaten": {"wort": "Goldkäse", "beispielsatz": "Der Goldkäse glänzt herrlich, aber hineinbeißen kann Momo leider nicht.", "artikel": "der", "wortart": "Substantiv", "plural": "", "emoji": "🧀", "strategie": ["Zerlegen: Gold + Käse"], "tags": ["Essen&Trinken"], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
-    "Muschelhorn": {"id": 1795762240271, "stammdaten": {"wort": "Muschelhorn", "beispielsatz": "Momo bläst in das Muschelhorn, und am Strand hören es alle.", "artikel": "das", "wortart": "Substantiv", "plural": "Muschelhörner", "emoji": "🐚", "strategie": ["Zerlegen: Muschel + Horn"], "tags": ["Meer"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Tonkrug": {"id": 1795762240272, "stammdaten": {"wort": "Tonkrug", "beispielsatz": "Im alten Tonkrug bleibt das Wasser auch im Sommer schön kühl.", "artikel": "der", "wortart": "Substantiv", "plural": "Tonkrüge", "emoji": "🏺", "strategie": ["Zerlegen: Ton + Krug", "Verlängern: die Tonkrüge"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Muschelhorn": {"id": 1795762240271, "stammdaten": {"wort": "Muschelhorn", "beispielsatz": "Momo bläst in das Muschelhorn, und am Strand hören es alle.", "artikel": "das", "wortart": "Substantiv", "plural": "Muschelhörner", "emoji": "🐚", "strategie": ["Zerlegen: Muschel + Horn"], "tags": ["Meer"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Knochenflöte": {"id": 1795762240273, "stammdaten": {"wort": "Knochenflöte", "beispielsatz": "Schon vor langer Zeit spielten Menschen Musik auf einer Knochenflöte.", "artikel": "die", "wortart": "Substantiv", "plural": "Knochenflöten", "emoji": "🦴", "strategie": ["Zerlegen: Knochen + Flöte"], "tags": ["Zeit"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Himmelsscheibe": {"id": 1795762240274, "stammdaten": {"wort": "Himmelsscheibe", "beispielsatz": "Auf der Himmelsscheibe leuchten ein goldener Mond und viele Sterne.", "artikel": "die", "wortart": "Substantiv", "plural": "Himmelsscheiben", "emoji": "🌙", "strategie": ["Zerlegen: Himmel + Scheibe", "Merkwort: Himmelsscheibe hat in der Mitte zwei s"], "tags": ["Weltall"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
-    "Faustkeil": {"id": 1795762240275, "stammdaten": {"wort": "Faustkeil", "beispielsatz": "In der Steinzeit war der Faustkeil ein wichtiges Werkzeug aus Stein.", "artikel": "der", "wortart": "Substantiv", "plural": "Faustkeile", "emoji": "🪨", "strategie": ["Zerlegen: Faust + Keil"], "tags": ["Zeit"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
-    "Sonnenscheibe": {"id": 1795762240276, "stammdaten": {"wort": "Sonnenscheibe", "beispielsatz": "Die goldene Sonnenscheibe zeigt den Mäusen, wann der Sommer beginnt.", "artikel": "die", "wortart": "Substantiv", "plural": "Sonnenscheiben", "emoji": "☀️", "strategie": ["Zerlegen: Sonne + Scheibe"], "tags": ["Sommer"], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Steintafel": {"id": 1795762240277, "stammdaten": {"wort": "Steintafel", "beispielsatz": "Auf der Steintafel stehen geheimnisvolle Zeichen aus einer alten Zeit.", "artikel": "die", "wortart": "Substantiv", "plural": "Steintafeln", "emoji": "📜", "strategie": ["Zerlegen: Stein + Tafel"], "tags": ["Schrift"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Sphinx": {"id": 1795762240278, "stammdaten": {"wort": "Sphinx", "beispielsatz": "Die Sphinx hat den Körper eines Löwen und liegt im Wüstensand.", "artikel": "die", "wortart": "Substantiv", "plural": "Sphinxe", "emoji": "🦁", "strategie": ["Merkwort: Sphinx schreibt man mit ph und x"], "tags": ["Fremdwörter", "Länder", "Wüste"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
-    "Schachfigur": {"id": 1795762240279, "stammdaten": {"wort": "Schachfigur", "beispielsatz": "Momo zieht seine Schachfigur ein Feld nach vorne und lächelt.", "artikel": "die", "wortart": "Substantiv", "plural": "Schachfiguren", "emoji": "♟️", "strategie": ["Zerlegen: Schach + Figur"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Wasseruhr": {"id": 1795762240280, "stammdaten": {"wort": "Wasseruhr", "beispielsatz": "In der Wasseruhr tropft das Wasser langsam und zeigt die Zeit.", "artikel": "die", "wortart": "Substantiv", "plural": "Wasseruhren", "emoji": "💧", "strategie": ["Zerlegen: Wasser + Uhr"], "tags": ["Technik", "Zeit"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Zahnrad": {"id": 1795762240281, "stammdaten": {"wort": "Zahnrad", "beispielsatz": "Ein kleines Zahnrad dreht sich und treibt die ganze Maschine an.", "artikel": "das", "wortart": "Substantiv", "plural": "Zahnräder", "emoji": "⚙️", "strategie": ["Zerlegen: Zahn + Rad", "Verlängern: die Zahnräder"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Schachfigur": {"id": 1795762240279, "stammdaten": {"wort": "Schachfigur", "beispielsatz": "Momo zieht seine Schachfigur ein Feld nach vorne und lächelt.", "artikel": "die", "wortart": "Substantiv", "plural": "Schachfiguren", "emoji": "♟️", "strategie": ["Zerlegen: Schach + Figur"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Sternkarte": {"id": 1795762240282, "stammdaten": {"wort": "Sternkarte", "beispielsatz": "Mit der Sternkarte findet Momo nachts den Großen Wagen am Himmel.", "artikel": "die", "wortart": "Substantiv", "plural": "Sternkarten", "emoji": "🌌", "strategie": ["Zerlegen: Stern + Karte"], "tags": ["Weltall"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
-    "Kristallauge": {"id": 1795762240283, "stammdaten": {"wort": "Kristallauge", "beispielsatz": "Das Kristallauge funkelt blau, sobald ein Sonnenstrahl darauf fällt.", "artikel": "das", "wortart": "Substantiv", "plural": "Kristallaugen", "emoji": "👁️", "strategie": ["Zerlegen: Kristall + Auge"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}}
+    "Siegelring": {"id": 1795762240267, "stammdaten": {"wort": "Siegelring", "beispielsatz": "Mit dem Siegelring drückt der Mäusekönig sein Zeichen in das weiche Wachs.", "artikel": "der", "wortart": "Substantiv", "plural": "Siegelringe", "emoji": "💍", "strategie": ["Zerlegen: Siegel + Ring"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Goldkäse": {"id": 1795762240270, "stammdaten": {"wort": "Goldkäse", "beispielsatz": "Der Goldkäse glänzt herrlich, aber hineinbeißen kann Momo leider nicht.", "artikel": "der", "wortart": "Substantiv", "plural": "", "emoji": "🧀", "strategie": ["Zerlegen: Gold + Käse"], "tags": ["Essen&Trinken"], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Kristallauge": {"id": 1795762240283, "stammdaten": {"wort": "Kristallauge", "beispielsatz": "Das Kristallauge funkelt blau, sobald ein Sonnenstrahl darauf fällt.", "artikel": "das", "wortart": "Substantiv", "plural": "Kristallaugen", "emoji": "👁️", "strategie": ["Zerlegen: Kristall + Auge"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Sonnenscheibe": {"id": 1795762240276, "stammdaten": {"wort": "Sonnenscheibe", "beispielsatz": "Die goldene Sonnenscheibe zeigt den Mäusen, wann der Sommer beginnt.", "artikel": "die", "wortart": "Substantiv", "plural": "Sonnenscheiben", "emoji": "☀️", "strategie": ["Zerlegen: Sonne + Scheibe"], "tags": ["Sommer"], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}}
   }
 };
 // <<< GEGENSTAND-DATEN
@@ -3620,7 +3676,7 @@ const GegenstandModule = (() => {
     ['🍋 Vorräte', ['Honig', 'Öl', 'Hartkeks', 'Gewürzbeutel', 'Salz', 'Medizin', 'Zitrone', 'Kupferkessel', 'Fass']],
     ['⚔️ Verteidigung', ['Kanone', 'Kanonenkugel', 'Pistole', 'Harpune', 'Admiralssäbel', 'Schwarzpulver', 'Zündschnur', 'Sprengladung']],
     ['🐠 Tiere und Meer', ['Papagei', 'Muschel', 'Krabbe', 'Kleinkrake', 'Seestern', 'Koralle', 'Fisch', 'Goldfisch', 'Aquarium', 'Meerwasseraquarium']],
-    ['🏺 Artefakte des Mäusereichs', Object.values(D.artefakteJeInsel || {}).flat().map(a => a.name)],
+    ['🏺 Artefakte des Mäusereichs', [...Object.values(D.artefakteJeInsel || {}).flat().map(a => a.name), ...(D.alteArtefakte || [])]],
     ['📜 Besonderes', ['Piratenkodex']]
   ];
   const ALBUM_REST = '🪵 Baustoffe und Material';
@@ -5578,7 +5634,8 @@ const UIController = (() => {
     document.getElementById('daily-goal-celebration').hidden = true;
     document.getElementById('celebration-confetti').replaceChildren();
     // F-89: Nach einem Artefakt-Fund erzählt erst Klipp etwas dazu, danach geht es weiter
-    if (!klippFundZeigen(aktuellesWortVorlesen)) aktuellesWortVorlesen();
+    // Nach dem Tagesziel gibt es die Klipp-Geschichte des Tages
+    if (!klippFundZeigen(aktuellesWortVorlesen) && !klippTagZeigen(aktuellesWortVorlesen)) aktuellesWortVorlesen();
   }
   function aktuellesWortVorlesen() {
     const learnTabVisible = document.getElementById('learn-tab').style.display !== 'none';
@@ -5675,7 +5732,8 @@ const UIController = (() => {
     if (tab === 'deck') { renderTrainingSettings(); renderIntensivUebersicht(); }
     zeigePiratRolle(tab);
     zeigePapagei(tab);
-    if (tab === 'hafen') klippFundZeigen(); // Artefakte zu früher eroberten Münzen (F-89)
+    // Artefakte zu früher eroberten Münzen (F-89), sonst die Klipp-Geschichte des Tages (nach dem Tagesziel)
+    if (tab === 'hafen' && !klippFundZeigen()) klippTagZeigen();
     if (tab === 'learn') {
       const promotedWords = taeglichAuffuellen();
       if (promotedWords.length > 0) {
@@ -6055,7 +6113,7 @@ const UIController = (() => {
       // Nur fällige, noch nicht geschaffte Expeditionswörter; Wörterspeicher-Wörter gelten als fällig (F-06)
       const exp = ladeExpeditionen().laufend[state.expeditionInsel];
       if (!exp) return -1;
-      const kandidaten = ExpeditionModule.offen(state.words, exp).filter(w => LeitnerModule.isDue(w));
+      const kandidaten = ExpeditionModule.offen(state.words, exp).filter(w => ExpeditionModule.istDran(exp, w));
       if (!kandidaten.length) return -1;
       const ohneLetztes = kandidaten.filter(w => w.id !== state.lastExpeditionWordId);
       const auswahl = ohneLetztes.length ? ohneLetztes : kandidaten;
@@ -6954,26 +7012,29 @@ function revealWord() {
       if (inTraining) trainingAuswerten(answeredWord, !hadError && !state.helpUsed);
       const inExpedition = state.selectedBoxFilter === 'expedition';
       const ausSpeicher = (answeredWord.userdaten?.box ?? 0) === 0;
-      // Saison-Wörter, die eigentlich noch nicht dran sind, bleiben in ihrer Box (richtig wie falsch)
+      // Saison-Wörter und Fehlerwörter einer Expedition, die eigentlich noch nicht dran sind, bleiben in ihrer Box (richtig wie falsch)
       const inSaison = state.selectedBoxFilter === 'saison';
-      const boxBleibt = inTraining || (inSaison && !LeitnerModule.isDue(answeredWord));
+      const boxBleibt = inTraining || ((inSaison || inExpedition) && !LeitnerModule.isDue(answeredWord));
       const { letztePruefung = null, letzteAntwort } = answeredWord.userdaten || {};
       LeitnerModule.evaluateAnswer(answeredWord, isCorrect, state.words, skipPromotion || boxBleibt, boxBleibt, hadError, rueckfallRegel());
-      // Übungsdeck: Prüfdatum behalten, sonst käme ein fälliges Wort im normalen Lernen erst Tage später dran
-      if (inTraining) {
+      // Übungsdeck: Prüfdatum behalten, sonst käme ein fälliges Wort im normalen Lernen erst Tage später dran.
+      // Vorgezogenes Fehlerwort einer Expedition: ebenso, damit sein Termin in der Lernbox gleich bleibt
+      if (inTraining || (inExpedition && boxBleibt)) {
         answeredWord.userdaten.letztePruefung = letztePruefung;
         if (letzteAntwort === undefined) delete answeredWord.userdaten.letzteAntwort;
         else answeredWord.userdaten.letzteAntwort = letzteAntwort;
-        answeredWord.userdaten.uebungAntwort = hadError ? 'falsch' : 'richtig'; // für die Liste im Übungsdeck
+        if (inTraining) answeredWord.userdaten.uebungAntwort = hadError ? 'falsch' : 'richtig'; // für die Liste im Übungsdeck
       }
       // Expedition: Wörterspeicher-Wort richtig → direkt Box 2 (F-06)
       if ((inExpedition || inSaison) && ausSpeicher && !hadError && !state.helpUsed) answeredWord.userdaten.box = 2;
       if (inExpedition) state.lastExpeditionWordId = answeredWord.id;
       // Im ersten Versuch richtig und ohne Tipp zählt in allen laufenden Expeditionen; richtige Wörter kommen dort nie wieder
       let gewonnen = [];
-      if (!hadError && !state.helpUsed && !inTraining && !serverMode) {
+      // Fehler oder Tipp: Ersatzwort rückt nach, das Fehlerwort kommt in die nächste Expedition der Insel
+      if (!inTraining && !serverMode) {
         const daten = ladeExpeditionen();
-        gewonnen = ExpeditionModule.richtig(state.words, daten, answeredWord.id);
+        if (hadError || state.helpUsed) ExpeditionModule.falsch(state.words, daten, answeredWord.id, klassePasst());
+        else gewonnen = ExpeditionModule.richtig(state.words, daten, answeredWord.id);
         if (!speichereExpeditionen(daten)) alert('Der Expeditions-Fortschritt konnte nicht gespeichert werden.');
       }
       // Saison-Skin (F-49): zählt auch beim normalen Üben, aber nicht auf dem Übungsdeck
@@ -7270,6 +7331,7 @@ function revealWord() {
       bonus: StorageModule.getProfilDaten('bonus') || [],
       dublonen: StorageModule.getProfilDaten('dublonen') || [],
       pirat: StorageModule.getProfilDaten('pirat') || null,
+      klipp: StorageModule.getProfilDaten('klipp') || null,
       saison: ladeSaison(),
       gegenstaende: GegenstandModule.normalisiere(StorageModule.getProfilDaten('gegenstaende'))
     }, `Lernwoerter-Lernstand-${dateiName(profil?.name)}-${heuteText()}.json`);
@@ -7618,6 +7680,7 @@ function revealWord() {
       bonus: Array.isArray(daten.bonus) ? daten.bonus : [],
       dublonen: Array.isArray(daten.dublonen) ? daten.dublonen : [],
       pirat: daten.pirat && typeof daten.pirat === 'object' ? daten.pirat : null,
+      ...(daten.klipp && typeof daten.klipp === 'object' ? { klipp: daten.klipp } : {}), // fehlt in Sicherungen vor dem 29.12.2026
       saison: SaisonModule.normalisiere(daten.saison),
       gegenstaende: GegenstandModule.normalisiere(daten.gegenstaende) };
     if (!serverMode) felder.lernstand = lernstand; // ruhende Einträge aus der Datei bleiben erhalten
@@ -7979,7 +8042,7 @@ function revealWord() {
   // Gespräche mit dem Piraten (F-65): kurze Sätze, immer mindestens zwei Antworten, manche führen im Kreis.
   // Aufbau: Name des Schritts: [Gesicht, Satz des Piraten, [Antwort des Kindes, nächster Schritt], …]. Beginn ist immer „a“.
   // Das Gesicht ist ein Name aus PIRAT_GESICHTER und passt zum Satz.
-  // Ziele mit „!“: !ende (Fenster zu), !kaufen, !ablehnen (Pirat kommt morgen wieder), !klipp (zu Klipp), !zurueck
+  // Ziele mit „!“: !ende (Abschied, siehe piratAbschied), !raus (Fenster zu), !kaufen, !ablehnen (Pirat kommt morgen wieder), !klipp (zu Klipp), !zurueck
   // (weiter, wo das Kind vorher war). Ein Fund geht nie verloren: Auf jeden faulen Handel folgt ein Rückzieher.
   const PIRAT_GESICHTER = {
     karte: 'Der Pirat hält eine Seekarte hin', angebot: 'Der Pirat hält zwei Goldmünzen hoch', denkt: 'Der Pirat denkt nach',
@@ -8128,6 +8191,10 @@ function revealWord() {
     nichts: ['motzig', 'Du fällst aber auch auf nichts herein!', ['Nö. Ahoi!', '!ende'], ['Versuch es morgen wieder!', '!ende']]
   }];
   // Was der Pirat über Klipp sagt: die ersten drei Male der Reihe nach, danach abwechselnd die letzten beiden
+  // Nach jedem Gespräch, sobald Klipp im Hafenlokal sitzt
+  const PIRAT_ABSCHIED = {
+    a: ['laestert', 'Ich bin fertig mit dir! Der Alte da hinten hat aber noch Zeit.', ['👂 Zu Klipp gehen', '!klipp'], ['Tschüss, ihr beiden!', '!raus']]
+  };
   const ZU_KLIPP = [['👂 Zu Klipp gehen', '!klipp'], ['Zurück zum Piraten', '!zurueck']];
   const PIRAT_KLIPP = [{
     a: ['laestert', 'Der da? Das ist der alte Klipp. Vergiss ihn!', ['Warum denn?', 'garn'], ['Fährt er zur See?', 'riech']],
@@ -8163,6 +8230,14 @@ function revealWord() {
     ober: ['verlegen', 'Küchenjunge … äh, Oberkapitän!', ['Küchenjunge? Haha!', 'geh'], ['Jawohl, Oberkapitän!', 'geh']],
     geh: ['laestert', 'Na los, geh schon zu deinem Klipp!', ...ZU_KLIPP]
   }];
+  // Der Pirat macht einmal auf Klipp aufmerksam, falls das Kind ihn noch nicht gesehen hat
+  const PIRAT_STELLT_VOR = {
+    a: ['laestert', 'Siehst du den da hinten? Der wackelt schon den ganzen Tag!', ['Wer ist das?', 'wer'], ['Warum wackelt er?', 'warum']],
+    warum: ['genervt', 'Er will dir etwas erzählen. Das will er bei jedem!', ['Wer ist er denn?', 'wer'], ['Was erzählt er?', 'was']],
+    wer: ['verrueckt', 'Das ist der alte Klipp. Ein Mäuserich, so alt wie das Meer.', ['Was erzählt er?', 'was'], ['Ich gehe mal hin.', 'geh']],
+    was: ['prahlt', 'Von Mäusen und Schätzen. Alles Seemannsgarn!', ['Das will ich hören!', 'geh'], ['Vielleicht später.', 'geh']],
+    geh: ['genervt', 'Geh ruhig hin. Er findet dich sowieso!', ['👂 Zu Klipp gehen', '!klipp'], ['Ein andermal.', '!ende']]
+  };
   // Ältere Profile haben hier noch einen eigenen Preis gespeichert; er gilt nicht mehr
   const piratDaten = () => ({ pause: StorageModule.getProfilDaten('pirat')?.pause || null });
   // Inseln, die der Pirat noch verkaufen kann, in der Reihenfolge der Schatzkarte
@@ -8178,19 +8253,33 @@ function revealWord() {
   // Die nächste Seekarte gibt es erst, wenn jede entdeckte Insel besiegelt ist: Bronze, Silber und Gold erobert.
   // Münzen, für die eine Insel zu wenige Wörter hat, zählen nicht mit, sonst ginge es nie weiter.
   const SIEGEL_MUENZEN = ExpeditionModule.LEITER.slice(0, ExpeditionModule.LEITER.findIndex(m => m.key === 'gold') + 1);
-  function unbesiegelteInsel() {
+  // Je Insel die Münzen, die noch fehlen: [{ insel, muenzen }]. Leer = alles besiegelt.
+  function unbesiegelteInseln() {
     const daten = ladeExpeditionen();
     const spielbar = new Set(ExpeditionModule.inseln(state.words));
-    return entdeckteInseln().map(e => e.insel).find(insel => {
-      const muenze = spielbar.has(insel) && ExpeditionModule.naechsteMuenze(daten, insel);
-      return muenze && SIEGEL_MUENZEN.includes(muenze) && ExpeditionModule.angebot(state.words, insel, muenze).ok;
-    }) || null;
+    return entdeckteInseln().filter(e => spielbar.has(e.insel)).map(({ insel }) => {
+      const naechste = SIEGEL_MUENZEN.indexOf(ExpeditionModule.naechsteMuenze(daten, insel));
+      const offen = naechste < 0 ? [] : SIEGEL_MUENZEN.slice(naechste);
+      const zuWenig = offen.findIndex(m => !ExpeditionModule.angebot(state.words, insel, m).ok);
+      return { insel, muenzen: zuWenig < 0 ? offen : offen.slice(0, zuWenig) };
+    }).filter(e => e.muenzen.length);
+  }
+  // Was fehlt bis zur nächsten Seekarte? Alle Bedingungen an einer Stelle, für den Piraten und den Papagei.
+  // insel null = es gibt keine Karte mehr zu kaufen
+  function seekartenLage() {
+    const insel = piratInsel();
+    const preis = insel ? seekartenPreis(insel) : 0;
+    return {
+      insel, preis,
+      fehlenDublonen: insel ? Math.max(0, preis - dublonenStand()) : 0,
+      unbesiegelt: insel ? unbesiegelteInseln() : [],
+      pause: piratDaten().pause === DailyLearningModule.getLocalDate()
+    };
   }
   function piratDa() {
     if (serverMode) return false;
-    const { pause } = piratDaten();
-    const insel = piratInsel();
-    return Boolean(insel) && !unbesiegelteInsel() && dublonenStand() >= seekartenPreis(insel) && pause !== DailyLearningModule.getLocalDate();
+    const { insel, fehlenDublonen, unbesiegelt, pause } = seekartenLage();
+    return Boolean(insel) && !fehlenDublonen && !unbesiegelt.length && !pause;
   }
   // Nur im Hafen und in der Schatztruhe, damit beim Üben nichts ablenkt.
   // Der Pirat kommt mit einer Seekarte oder, seit Klipp (22.12.2026), auch nach einem neuen Schiff oder Fund.
@@ -8199,7 +8288,15 @@ function revealWord() {
     piratTab = tab;
     const rolle = document.getElementById('pirat-rolle');
     const anlass = (tab === 'hafen' || tab === 'treasure') ? piratAnlass() : null;
-    rolle.hidden = !anlass;
+    // Ohne Pirat sitzt im Hafen Klipp an dieser Stelle, damit das Kind ihn immer besuchen kann
+    const klipp = !anlass && tab === 'hafen' && klippImHafen();
+    rolle.hidden = !anlass && !klipp;
+    rolle.classList.toggle('ruhig', klipp);
+    if (klipp) {
+      rolle.querySelector('img').src = './images/klipp.webp';
+      rolle.querySelector('span').textContent = 'Klipp';
+      rolle.setAttribute('aria-label', 'Den alten Klipp besuchen');
+    }
     if (!anlass) return;
     const angebot = anlass === 'angebot';
     rolle.querySelector('img').src = angebot ? './images/schatzkarte-rolle.webp' : './images/pirat-haendler.webp';
@@ -8208,6 +8305,15 @@ function revealWord() {
   }
   // Laufendes Gespräch: { szene, schritt, fund }; piratVorher = Stelle, an der das Kind zu Klipp abgebogen ist
   let piratGespraech = null, piratVorher = null;
+  // Antwortknöpfe für Pirat und Klipp: Reihenfolge jedes Mal gemischt und kurz gesperrt, damit blindes Weitertippen nicht hilft
+  function antwortenZeigen(feldId, antworten) {
+    const feld = document.getElementById(feldId);
+    const gemischt = antworten.map(a => ({ a, z: Math.random() })).sort((x, y) => x.z - y.z).map(x => x.a);
+    feld.innerHTML = gemischt.map(([antwort, ziel]) => `<button type="button" class="pirat-antwort" data-ziel="${escapeHtml(ziel)}">${escapeHtml(antwort)}</button>`).join('');
+    feld.classList.add('wartet');
+    clearTimeout(antwortenZeigen[feldId]);
+    antwortenZeigen[feldId] = setTimeout(() => feld.classList.remove('wartet'), 900);
+  }
   function piratZeige(schritt) {
     piratGespraech.schritt = schritt;
     const { szene, fund } = piratGespraech;
@@ -8225,14 +8331,10 @@ function revealWord() {
     beutel.hidden = !antworten.some(([, ziel]) => ziel === '!kaufen');
     beutel.textContent = `In deinem Beutel: ${dublonenStand().toLocaleString('de-DE')} Dublonen`;
     // Klipp sitzt hinten, solange der Pirat nicht gerade über ihn redet
-    document.getElementById('klipp-hinten').hidden = Boolean(piratVorher) || klippGebiet() < 0;
-    // Reihenfolge jedes Mal gemischt und kurz gesperrt, damit blindes Weitertippen nicht hilft
-    const feld = document.getElementById('pirat-antworten');
-    const gemischt = antworten.map(a => ({ a, z: Math.random() })).sort((x, y) => x.z - y.z).map(x => x.a);
-    feld.innerHTML = gemischt.map(([antwort, ziel]) => `<button type="button" class="pirat-antwort" data-ziel="${escapeHtml(ziel)}">${escapeHtml(antwort)}</button>`).join('');
-    feld.classList.add('wartet');
-    clearTimeout(piratZeige.uhr);
-    piratZeige.uhr = setTimeout(() => feld.classList.remove('wartet'), 900);
+    const klipp = document.getElementById('klipp-hinten');
+    klipp.hidden = Boolean(piratVorher) || klippGebiet() < 0;
+    klipp.classList.toggle('winkt', !klippVorgestellt() || (piratGespraech.szene === PIRAT_ABSCHIED && !klippHeuteErzaehlt()));
+    antwortenZeigen('pirat-antworten', antworten);
     if (document.getElementById('pirat-dialog').open) document.getElementById('pirat-text').focus();
   }
   function piratAntwort(ziel) {
@@ -8240,12 +8342,24 @@ function revealWord() {
     else if (ziel === '!ablehnen') piratAblehnen();
     else if (ziel === '!klipp') klippOeffnen();
     else if (ziel === '!zurueck') piratZurueck();
-    else if (ziel === '!ende') document.getElementById('pirat-dialog').close();
+    else if (ziel === '!ende') piratAbschied();
+    else if (ziel === '!raus') document.getElementById('pirat-dialog').close();
     else piratZeige(ziel);
+  }
+  // Ende eines Gesprächs: erst zurück zur Stelle vor dem Abstecher zu Klipp, sonst verabschiedet sich der Pirat, und
+  // das Kind kann noch zu Klipp gehen. Beim Vorstellen (PIRAT_STELLT_VOR) wurde das schon gefragt.
+  function piratAbschied() {
+    if (piratVorher) { piratZurueck(); return; }
+    if (klippGebiet() < 0 || [PIRAT_ABSCHIED, PIRAT_STELLT_VOR].includes(piratGespraech.szene)) {
+      document.getElementById('pirat-dialog').close();
+      return;
+    }
+    piratGespraech = { szene: PIRAT_ABSCHIED };
+    piratZeige('a');
   }
   function piratOeffnen() {
     const anlass = piratAnlass();
-    if (!anlass) return;
+    if (!anlass) { if (klippImHafen()) klippBesuchen(); return; }
     const k = klippDaten();
     if (anlass === 'angebot') {
       const insel = piratInsel();
@@ -8257,6 +8371,8 @@ function revealWord() {
       const nr = Number.isSafeInteger(k.spottNr) ? k.spottNr : 0;
       klippMerken({ schiffe: [...new Set([...(k.schiffe || []), ...neu])], spottNr: nr + 1 });
       piratGespraech = { szene: PIRAT_SCHIFF[nr % PIRAT_SCHIFF.length](neu.at(-1)) };
+    } else if (anlass === 'klipp') {
+      piratGespraech = { szene: PIRAT_STELLT_VOR };
     } else {
       const nr = Number.isSafeInteger(k.fundNr) ? k.fundNr : 0;
       klippMerken({ funde: fundZahl(), fundNr: nr + 1 });
@@ -8292,34 +8408,433 @@ function revealWord() {
     piratZeige('weg');
   }
   // ---------------------------------------------------------------------------
-  // KLIPP (Vorschlag 22.12.2026, Demo dashboard/klipp-vorschau.html): ein uralter Mäuserich sitzt hinten im
-  // Hafenlokal, ab Rang Schiffsjunge. Wer ihn antippt, hört erst den Piraten über ihn lästern, dann erzählt
-  // Klipp die Sage der Schatzinsel: je Besuch das nächste Kapitel, das das Kind noch nicht kennt, aber nie
-  // über das aktuelle Gebiet hinaus (so holt ein Kind, das schon weit ist, die frühen Kapitel nach).
-  // Profilfeld `klipp`: { besuche, kapitel, schiffe: [...], spottNr, funde, fundNr, artefakte: [...] }
+  // KLIPP (22.12.2026, Umbau 29.12.2026): ein uralter Mäuserich hinten im Hafenlokal, ab Rang Schiffsjunge.
+  // Bis er vorgestellt ist, wackelt er dort deutlich. Danach erzählt er jeden Tag nach dem Tagesziel eine kurze
+  // Geschichte, immer als Dialog. Wer ihn im Hafenlokal antippt, hört vorher den Piraten lästern.
+  // Vier Arten: 'sage' (der Reihe nach, höchstens bis zum aktuellen Gebiet), 'fund' (Artefakt gehört dem Kind),
+  // 'insel' (Insel ist entdeckt). Sie wechseln sich ab, jede kommt einmal. Ist alles erzählt: 'plausch', reihum.
+  // Aufbau wie beim Piraten, nur ohne Gesicht: Schritt: [Satz, [Antwort, nächster Schritt], …]. Beginn ist „a“.
+  // Höchstens drei kurze Sätze je Sprechblase. Schritt „erinnerung“ zeigt die Gedankenwolke, „bild“ das Inselbild.
+  // Profilfeld `klipp`: { vorgestellt, tag, erzaehlt: [ids], zuletzt: id, plauschNr, besuche, schiffe: [...],
+  // spottNr, funde, fundNr, artefakte: [...], zuletztErzaehlt }; `kapitel` stammt aus der ersten Fassung mit langen Kapiteln.
   // ---------------------------------------------------------------------------
   const KLIPP_GEBIETE = ['Küstengebiet', 'Offenes Wasser', 'Skorbut-Gebiet', 'Wirbelsturm', 'Tiefsee', 'Krakengebiet', 'Piratengebiet', 'Niemandsland'];
-  // Ein Kapitel je Gebiet (das letzte, die Auflösung auf der Schatzinsel, kommt erst mit O-51)
-  const KLIPP_KAPITEL = [
-    'Hehehe … Komm näher, Kleines. Hat der Pirat wieder gesagt, ich hätte Angst vor Wasser? Pah! Ich war schon auf hoher See, da hat der Hafenpirat noch in die Windeln gemacht! Unsere Ur-ur-ur-ur-ur … hm, wie viele waren es noch … Ahnen waren ein großes Seefahrervolk und haben viele Inseln besegelt. Ganz echt!',
-    'Damals lebte ein riesiges Mäusevolk unter dem großen Mäusekönig Pakuzuma. Es waren große Seefahrer, und sie hatten Schätze angehäuft, davon machst du dir keine Vorstellung … Truhen voller Gold, so hoch wie ein Schiffsmast! Und Käse … ach, der Käse!',
-    [ // zwei Sprechblasen
-      'Doch sie waren zu gierig. Denn beim Schürfen nach Gold und Edelsteinen hatten sie tief unter der Erde etwas geweckt, das besser nicht geweckt worden wäre. Ein Nebel stieg auf, den die Einwohner Zamku nannten. Er roch nach faulen Eiern und Schwefel und war so dicht und undurchsichtig, dass man darin jede Orientierung verlor.',
-      'Zusammen mit dem Zamku, dem schrecklichen Nebel, kamen auch die Grumak an die Oberfläche und verbreiteten ihr schauriges Geheul über die ganze Insel. Hüte dich vor den Grumak, mein Kleines, und renn um dein Leben, wenn der Zamku aus den Höhlen emporsteigt! Hahaha!'
-    ],
-    [ // zwei Sprechblasen
-      'Die Mäuse, die fliehen konnten, rannten zu ihren Booten und verließen die Insel, so schnell sie konnten. Sie ließen alles zurück: alle Schätze, alle Bücher und all das Wissen über diese wunderbare Insel.',
-      'Seit Jahrhunderten hat niemand mehr die Insel betreten. Um sie herum tobt ein Sturm, der nie aufhört. Wer zu nah kommt, den wirbelt er herum, bis ihm schwindelig ist. So wie mir. Hehe. Und die Felsen, spitz wie die Reißzähne von Haien, machen es unmöglich, dort vor Anker zu gehen.',
-      { erinnerung: true, text: 'Manchmal, wenn ich die Augen schließe, sehe ich sie vor mir. Ganz verschwommen, so wie die Alten sie mir beschrieben haben … Sturm, Nebel, und mittendrin … Huuu!' }
-    ],
-    'Und dann die Felsen! Spitz wie Haifischzähne ragen sie aus dem Wasser. Kein Schiff kann dort ankern. Und man sagt, die Insel hat Ohren. Sie hört alles und lässt niemanden an Land.',
-    'Auf der Insel spuken Geister. Und in den Felsen hausen grausige Geschöpfe mit glühenden Augen. Sie bewachen den Schatz. Ich hab sie heulen hören, Kleines, ganz bestimmt!',
-    'Viele Piraten wollten den Schatz. Mit Kanonen, mit Leitern, mit Seilen. Keiner kam an. Meine Großmutter sagte immer: „Nur wer der Insel ins Antlitz schaut, Auge in Auge sozusagen, kann sie betreten.“ Ich hab nie verstanden, was sie meinte …',
-    'Was sagst du da? Du hast ein Boot, das unter Wasser fährt? Hehe … So eins hatte damals niemand. Keine Maus und kein Pirat. Auge in Auge … Hmmm. Na dann: Halt die Luft an! Hahahaha!',
-    'Du warst drin? In den Augen der Insel? Natürlich! Die Augenhöhlen liegen unter Wasser, und dahinter führt ein Gang in die Schatzhöhle! Großmutter, du hattest recht. Und ich auch! Hehehe! Erzähl es deinen Ur-ur-ur-Enkeln, Kleines.'
+  // Die Sage: ab = Index in KLIPP_GEBIETE. Die Auflösung (ab 8) kommt erst mit O-51.
+  const KLIPP_SAGE = [
+    { ab: 0, szene: {
+      a: ['Hehehe … Komm näher, Kleines! Hat der Pirat wieder gesagt, ich hätte Angst vor Wasser?', ['Ja, hat er.', 'pah'], ['Er sagt, du redest wirr.', 'pah']],
+      pah: ['Pah! Ich war schon auf hoher See, da trug der noch Windeln!', ['Der Pirat in Windeln? Haha!', 'ahnen'], ['Du warst auf hoher See?', 'ahnen']],
+      ahnen: ['Ganz echt! Das liegt in der Familie. Schon meine Ur-ur-ur … hm, wie viele waren es noch?', ['Drei?', 'volk'], ['Hundert?', 'volk']],
+      volk: ['Egal! Unsere Ahnen waren ein großes Seefahrervolk. Von denen erzähle ich dir noch viel!', ['Au ja!', '!ende'], ['Bis bald, Klipp!', '!ende']]
+    } },
+    { ab: 0, szene: {
+      a: ['Wo war ich? Ach ja, unsere Ahnen! Sie haben viele Inseln besegelt.', ['Mäuse auf Schiffen?', 'schiff'], ['Hatten sie keine Angst?', 'angst']],
+      schiff: ['Auf riesigen Schiffen! Na ja. Riesig für Mäuse.', ['Und was haben sie gemacht?', 'spur'], ['So groß wie ein Schuh?', 'schuh']],
+      schuh: ['Wie zwei Schuhe! Mindestens!', ['Wow, zwei Schuhe!', 'spur'], ['Und wo fuhren sie hin?', 'spur']],
+      angst: ['Nur vor Katzen. Und auf dem Meer gibt es keine Katzen. Schlau, oder?', ['Sehr schlau!', 'spur'], ['Und Seekatzen?', 'schiff']],
+      spur: ['Überall haben sie Spuren hinterlassen. Halt auf den Inseln die Augen offen!', ['Das mache ich!', '!ende'], ['Ich finde sie alle!', '!ende']]
+    } },
+    { ab: 1, szene: {
+      a: ['Heute erzähle ich dir vom großen Mäusekönig. Er hieß Pakuzuma!', ['Paku-was?', 'name'], ['War er ein guter König?', 'gut']],
+      name: ['Pa-ku-zu-ma! Sag es dreimal schnell, dann kitzelt es in der Nase.', ['Hatschi!', 'gut'], ['Und was hat er gemacht?', 'gut']],
+      gut: ['Ein riesiges Mäusevolk hörte auf ihn. Und alle waren Seefahrer, vom Opa bis zum Baby!', ['Auch die Babys?', 'baby'], ['Da wäre ich gern dabei!', 'dabei']],
+      baby: ['Na klar! Die schliefen in Nussschalen. Das schaukelt so schön.', ['Wie süß!', '!ende'], ['Hast du auch so geschlafen?', 'dabei']],
+      dabei: ['Ich auch, Kleines. Ich auch …', ['Erzähl bald mehr!', '!ende'], ['Tschüss, Klipp!', '!ende']]
+    } },
+    { ab: 1, szene: {
+      a: ['Die alten Mäuse hatten Schätze, davon machst du dir keine Vorstellung!', ['Wie viele denn?', 'gold'], ['Doch, ich habe viel Fantasie!', 'gold']],
+      gold: ['Truhen voller Gold, gestapelt so hoch wie ein Schiffsmast!', ['So viel Gold?', 'kaese'], ['Gab es auch Käse?', 'kaese']],
+      kaese: ['Und Käse! Ach, der Käse! Ganze Keller voll …', ['Du sabberst, Klipp.', 'sabber'], ['Wo ist das alles jetzt?', 'wo']],
+      sabber: ['Oh. Entschuldigung. Das passiert mir bei Käse immer.', ['Schon gut. Und wo ist der Schatz?', 'wo'], ['Mir auch! Tschüss!', '!ende']],
+      wo: ['Auf ihrer Insel! Aber die ist verschwunden. Fast.', ['Fast?', 'fast'], ['Das wird ja spannend!', 'fast']],
+      fast: ['Psst! Nicht so laut. Das erzähle ich dir ein andermal.', ['Versprochen?', '!ende'], ['Na gut. Bis bald!', '!ende']]
+    } },
+    { ab: 1, szene: {
+      a: ['Willst du wissen, wie die Insel der alten Mäuse hieß?', ['Ja, sag schon!', 'name'], ['Steht sie auf meiner Karte?', 'karte']],
+      karte: ['Auf keiner Karte der Welt! Der Name ist überall verschwunden.', ['Kennst du ihn trotzdem?', 'name'], ['Hat ihn jemand ausradiert?', 'radiert']],
+      radiert: ['So ähnlich. Aber das ist eine gruselige Geschichte. Die kommt später!', ['Und der Name?', 'name'], ['Ich habe keine Angst!', 'name']],
+      name: ['Umakori hieß sie. U-ma-ko-ri!', ['Das klingt geheimnisvoll.', 'oma'], ['Woher weißt du das?', 'oma']],
+      oma: ['Meine Großmutter hat sich den Namen gemerkt. Jetzt sind wir schon zwei, die ihn kennen!', ['Ich merke ihn mir!', '!ende'], ['Umakori. Verstanden!', '!ende']]
+    } },
+    { ab: 2, szene: {
+      a: ['Die Mäuse auf Umakori hatten einen Fehler. Sie waren zu gierig!', ['Wollten sie noch mehr Käse?', 'gold'], ['Was wollten sie denn?', 'gold']],
+      gold: ['Gold und Edelsteine! Sie gruben tiefer und tiefer und tiefer …', ['Und dann?', 'weck'], ['Das geht bestimmt nicht gut.', 'weck']],
+      weck: ['Dann haben sie etwas geweckt. Tief unter der Erde.', ['Was denn?', 'was'], ['Ein Monster?', 'was']],
+      was: ['Etwas, das besser weitergeschlafen hätte. Mehr sage ich heute nicht. Sonst träumst du schlecht!', ['Wie gemein!', '!ende'], ['Puh. Danke!', '!ende']]
+    } },
+    { ab: 2, szene: {
+      a: ['Riechst du das? Faule Eier! Genau so fing es damals an.', ['Bist du das?', 'nein'], ['Was fing an?', 'nebel']],
+      nein: ['Ich? Frechheit! Das war der Nebel!', ['Welcher Nebel?', 'nebel'], ['Das sagen alle.', 'nebel']],
+      nebel: ['Er stieg aus der Tiefe auf. So dicht, dass du deine eigene Pfote nicht siehst!', ['Wie unheimlich!', 'name'], ['Hatte er einen Namen?', 'name']],
+      name: ['Die Mäuse nannten ihn Konkayu. Die Wolke des Vergessens!', ['Warum denn Vergessen?', 'warum'], ['Brrr!', 'warum']],
+      warum: ['Das … äh … habe ich jetzt vergessen. Morgen vielleicht!', ['Klipp!', '!ende'], ['Haha! Bis morgen!', '!ende']]
+    } },
+    { ab: 2, szene: {
+      a: ['Jetzt weiß ich es wieder! Der Konkayu hat die Wörter gefressen.', ['Welche Wörter?', 'buch'], ['Wörter kann man nicht essen!', 'buch']],
+      buch: ['Die aus den Büchern! Erst war ein Wort weg. Dann eine Zeile. Dann ganze Seiten!', ['Und was stand noch drin?', 'leer'], ['Die armen Bücher!', 'leer']],
+      leer: ['Nichts mehr! Alle Bücher waren leer. Darum steht nirgends etwas über Umakori.', ['Man kann sie neu schreiben!', 'neu'], ['Wie traurig.', 'neu']],
+      neu: ['Dafür braucht man jemanden, der viele Wörter schreiben kann. Kennst du zufällig so jemanden?', ['Ja, mich!', 'du'], ['Hm, den Piraten?', 'pirat']],
+      pirat: ['Den? Der kann nur Kreuze auf Karten malen!', ['Dann mache ich es!', 'du'], ['Haha! Tschüss!', '!ende']],
+      du: ['Hehe! Das habe ich mir gedacht. Übe schön weiter, Kleines!', ['Mache ich!', '!ende'], ['Ahoi, Klipp!', '!ende']]
+    } },
+    { ab: 2, szene: {
+      a: ['Mit dem Nebel kamen auch die Grumak aus der Erde. Huuu!', ['Was sind Grumak?', 'was'], ['Hast du gerade geheult?', 'heul']],
+      heul: ['So klingen sie! Nur viel, viel schlimmer.', ['Wie sehen sie aus?', 'was'], ['Heul noch mal!', 'noch']],
+      noch: ['Huuuuuu! … Hust. Hust. Mein Hals ist zu alt dafür.', ['Und wie sehen sie aus?', 'was'], ['Trink lieber einen Tee.', '!ende']],
+      was: ['Das weiß keiner. Wer sie hört, rennt weg und guckt nicht mehr hin!', ['Das würde ich auch!', 'renn'], ['Ich würde hingucken.', 'renn']],
+      renn: ['Merk dir: Steigt der Konkayu aus den Höhlen, dann renn! Hahaha!', ['Ich renne sehr schnell.', '!ende'], ['Hilfe! Tschüss!', '!ende']]
+    } },
+    { ab: 3, szene: {
+      a: ['Als der Nebel kam, rannten alle Mäuse zu ihren Booten.', ['Haben sie es geschafft?', 'ja'], ['Und der Schatz?', 'schatz']],
+      ja: ['Viele, ja. Aber sie hatten nur Platz für das Nötigste.', ['Also für Käse?', 'schatz'], ['Und das Gold?', 'schatz']],
+      schatz: ['Das ganze Gold blieb zurück. Und die leeren Bücher auch.', ['Liegt es noch dort?', 'dort'], ['Hauptsache, sie sind gerettet!', 'gut']],
+      dort: ['Niemand hat es je geholt. Also … ja!', ['Dann hole ich es!', '!ende'], ['Spannend! Bis bald!', '!ende']],
+      gut: ['Da hast du recht. Du bist klüger als so mancher Pirat.', ['Danke!', '!ende'], ['Und liegt das Gold noch dort?', 'dort']]
+    } },
+    { ab: 3, szene: {
+      a: ['König Pakuzuma hatte eine kluge Idee, bevor alle flohen!', ['Welche Idee?', 'idee'], ['Ein größeres Boot?', 'idee']],
+      idee: ['Jede Familie bekam ein Stück aus der Geschichte der Mäuse. Vom ersten Werkzeug bis zu seinen eigenen Schätzen.', ['Warum das?', 'warum'], ['Die Artefakte!', 'genau']],
+      genau: ['Genau die! Die du auf den Inseln ausgräbst.', ['Warum hat er sie verteilt?', 'warum'], ['Jetzt verstehe ich!', 'warum']],
+      warum: ['Der Nebel frisst Wörter. Aber was man in der Pfote hält, kann er nicht löschen!', ['Schlauer König!', 'insel'], ['Und wohin fuhren alle?', 'insel']],
+      insel: ['Jede Familie fuhr zu einer anderen Insel. Und du findest ihre Spuren wieder.', ['Ich suche weiter!', '!ende'], ['Wie aufregend!', '!ende']]
+    } },
+    { ab: 3, szene: {
+      a: ['Seit Jahrhunderten war niemand mehr auf Umakori. Weißt du, warum?', ['Wegen der Grumak?', 'sturm'], ['Weil keiner den Weg kennt?', 'sturm']],
+      sturm: ['Auch! Aber vor allem tobt dort ein Sturm. Er hört nie auf.', ['Nie? Auch nicht sonntags?', 'sonntag'], ['Und wenn man hinsegelt?', 'dreh']],
+      sonntag: ['Sonntags ist er sogar am schlimmsten!', ['Oje!', 'dreh'], ['Und wenn man hinsegelt?', 'dreh']],
+      dreh: ['Dann wirbelt er dich herum, bis dir schwindelig ist. So wie mir. Hui!', ['Halt dich fest, Klipp!', '!ende'], ['Setz dich lieber hin!', '!ende']]
+    } },
+    { ab: 3, szene: {
+      a: ['Psst. Manchmal mache ich die Augen zu. Dann sehe ich Umakori vor mir.', ['Warst du dort?', 'alt'], ['Was siehst du?', 'erinnerung']],
+      alt: ['Nein. Aber die Alten haben mir alles beschrieben. Warte, ich mache die Augen zu …', ['Und?', 'erinnerung'], ['Nicht einschlafen!', 'erinnerung']],
+      erinnerung: ['Ganz verschwommen … Sturm. Nebel. Und mittendrin … Huuu!', ['Das habe ich auch gesehen!', 'weg'], ['Was war das?', 'weg']],
+      weg: ['Und schon ist es weg. So ist das mit alten Erinnerungen.', ['Ruh dich aus, Klipp.', '!ende'], ['Bis zum nächsten Mal!', '!ende']]
+    } },
+    { ab: 4, szene: {
+      a: ['Guck mal, was ich in meiner Jacke gefunden habe!', ['Einen alten Keks?', 'keks'], ['Zeig her!', 'bild']],
+      keks: ['Den auch. Aber ich meine das Bild hier!', ['Zeig mal!', 'bild'], ['Darf ich den Keks haben?', 'bild']],
+      bild: ['Das ist Umakori! Siehst du die Felsen? Spitz wie Haifischzähne!', ['Da kann man nicht landen.', 'anker'], ['Sie sehen seltsam aus.', 'seltsam']],
+      seltsam: ['Ja, nicht wahr? Als ob sie zurückgucken. Aber das bilde ich mir ein. Oder?', ['Bestimmt!', 'anker'], ['Ich weiß nicht …', 'anker']],
+      anker: ['Kein Schiff kann dort ankern. Nicht mal das beste.', ['Es gibt sicher einen Weg.', '!ende'], ['Ich denke darüber nach.', '!ende']]
+    } },
+    { ab: 4, szene: {
+      a: ['Sprich leise, Kleines. Man sagt, die Insel hat Ohren!', ['Inseln haben keine Ohren.', 'doch'], ['Flüster, flüster …', 'gut']],
+      doch: ['Diese schon! Sie hört jedes Schiff, das kommt.', ['Und dann?', 'dann'], ['Hört sie auch uns?', 'gut']],
+      gut: ['Sehr gut. So ist es richtig. Sie hört nämlich alles!', ['Und was macht sie dann?', 'dann'], ['Auch wenn ich pupse?', 'pups']],
+      pups: ['Hahaha! Das hört sogar der Pirat!', ['Ups!', '!ende'], ['Und was macht die Insel?', 'dann']],
+      dann: ['Sie lässt niemanden an Land. Ohren hat sie also. Was sie wohl noch alles hat?', ['Eine Nase?', '!ende'], ['Ich finde es heraus.', '!ende']]
+    } },
+    { ab: 5, szene: {
+      a: ['Buh! Hast du dich erschreckt?', ['Nein.', 'nein'], ['Ja, sehr!', 'ja']],
+      ja: ['Hehe! Dann pass gut auf: Auf Umakori spuken echte Geister!', ['Hast du sie gesehen?', 'heul'], ['Geister gibt es nicht.', 'heul']],
+      nein: ['Mutig! Das musst du auch sein. Auf Umakori spuken Geister!', ['Woher weißt du das?', 'heul'], ['Pah, Geister!', 'heul']],
+      heul: ['Ich habe sie heulen gehört, Kleines. Ganz bestimmt!', ['Vielleicht war es der Wind.', 'wind'], ['Mir wird kalt.', 'wind']],
+      wind: ['Hm. Der Wind? Der sagt aber nicht „Kliiipp“!', ['Gruselig!', '!ende'], ['Haha! Gute Nacht!', '!ende']]
+    } },
+    { ab: 5, szene: {
+      a: ['In den Felsen von Umakori wohnt jemand. Jemand mit glühenden Augen!', ['Ein Drache?', 'wer'], ['Eine Katze?', 'katze']],
+      katze: ['Sag nicht dieses Wort! Da stellen sich mir die Haare auf.', ['Entschuldigung!', 'wer'], ['Wer wohnt denn dort?', 'wer']],
+      wer: ['Grausige Geschöpfe. Sie schlafen nie und passen auf den Schatz auf.', ['Nie? Die sind bestimmt müde.', 'muede'], ['Wie kommt man vorbei?', 'vorbei']],
+      muede: ['Hehe! Darum haben sie wohl so schlechte Laune.', ['Ich singe ihnen etwas vor.', 'vorbei'], ['Wie kommt man vorbei?', 'vorbei']],
+      vorbei: ['Das hat noch keiner geschafft. Noch keiner!', ['Bis jetzt!', '!ende'], ['Ich übe schon mal.', '!ende']]
+    } },
+    { ab: 6, szene: {
+      a: ['Viele Piraten wollten den Schatz von Umakori. Mit Kanonen und Leitern!', ['Hat es geklappt?', 'nein'], ['Leitern? Auf einem Schiff?', 'leiter']],
+      leiter: ['Ja! Einer ist hochgeklettert und ins Wasser geplumpst. Platsch!', ['Haha!', 'nein'], ['Und die anderen?', 'nein']],
+      nein: ['Keiner kam an. Auch nicht mit Seilen oder mit Geschrei.', ['War unser Pirat dabei?', 'unser'], ['Sie waren wohl nicht schlau genug.', 'schlau']],
+      unser: ['Der? Der wurde schon am Hafen seekrank! Verrate nicht, dass ich das weiß.', ['Mein Mund ist zu.', '!ende'], ['Hihihi!', '!ende']],
+      schlau: ['Genau! Kraft hilft da nicht. Man braucht Köpfchen.', ['Das habe ich!', '!ende'], ['Und war unser Pirat dabei?', 'unser']]
+    } },
+    { ab: 6, szene: {
+      a: ['Meine Großmutter kannte ein Rätsel über Umakori. Willst du es hören?', ['Ja, bitte!', 'raetsel'], ['Ich liebe Rätsel!', 'raetsel']],
+      raetsel: ['„Nur wer der Insel Auge in Auge gegenübersteht, kann sie betreten.“', ['Was heißt das?', 'heisst'], ['Sag es noch mal!', 'raetsel2']],
+      raetsel2: ['Auge … in … Auge. So hat sie es gesagt. Jeden Abend!', ['Was heißt das?', 'heisst'], ['Hat die Insel Augen?', 'augen']],
+      heisst: ['Ich habe es nie verstanden. Und ich denke seit siebzig Jahren nach!', ['Hat die Insel Augen?', 'augen'], ['Ich helfe dir.', 'augen']],
+      augen: ['Eine Insel mit Augen? Hmmm … Denk weiter darüber nach, Kleines!', ['Das mache ich!', '!ende'], ['Ich habe eine Idee …', '!ende']]
+    } },
+    { ab: 7, szene: {
+      a: ['Was höre ich da? Es gibt ein Boot, das unter Wasser fährt?', ['Ja, ein U-Boot!', 'uboot'], ['Wer hat dir das erzählt?', 'wer']],
+      wer: ['Die Möwen. Die können nichts für sich behalten!', ['Es stimmt. Ein U-Boot!', 'uboot'], ['Diese Plappermöwen!', 'uboot']],
+      uboot: ['Hehe! So eins hatte damals niemand. Keine Maus und kein Pirat!', ['Hilft das bei Umakori?', 'auge'], ['Willst du mitfahren?', 'mit']],
+      mit: ['Ich? Unter Wasser? Äh … ich muss heute Socken waschen.', ['Schade!', 'auge'], ['Hast du doch Angst vor Wasser?', 'auge']],
+      auge: ['Auge in Auge … unter Wasser … Hmmm! Na dann: Halt die Luft an! Hahaha!', ['Ich tauche ab!', '!ende'], ['Danke für den Tipp!', '!ende']]
+    } },
+    { ab: 8, szene: {
+      a: ['Du warst drin? In den Augen der Insel?', ['Ja!', 'gang'], ['Es war sehr dunkel.', 'gang']],
+      gang: ['Natürlich! Die Augen liegen unter Wasser. Und dahinter führt ein Gang in die Schatzhöhle!', ['Deine Großmutter hatte recht!', 'recht'], ['Und du auch!', 'recht']],
+      recht: ['Großmutter hatte recht! Und ich auch! Hehehe! Erzähl es deinen Ur-ur-ur-Enkeln, Kleines.', ['Das mache ich!', '!ende'], ['Danke, Klipp!', '!ende']]
+    } }
   ];
+  // Zu jeder entdeckten Insel eine Geschichte (Etikett der Insel)
+  const KLIPP_INSEL = {
+    'Gemeinschaft': {
+      a: ['Du kennst die Lagerfeuerbucht? Dort habe ich meinen besten Käse gegrillt!', ['Lecker!', 'faden'], ['Und nichts angebrannt?', 'brand']],
+      brand: ['Nur mein Schnurrbart. Riech mal!', ['Iiih! Verbrannte Haare!', 'faden'], ['Und der Käse?', 'faden']],
+      faden: ['Der Käse zog Fäden bis zum Strand. Wir haben daraus eine Hängematte gemacht!', ['Eine Käse-Hängematte?', 'nacht'], ['Das glaube ich nicht!', 'nacht']],
+      nacht: ['Doch! Leider war sie am Morgen aufgegessen. Von mir.', ['Haha! Guten Appetit!', '!ende'], ['Typisch Klipp!', '!ende']]
+    },
+    'Tiere': {
+      a: ['Auf dem Fuchsfelsen wohnte früher ein Fuchs. Rate, wer ihn ausgetrickst hat!', ['Du?', 'ich'], ['Der Pirat?', 'pirat']],
+      pirat: ['Der? Der hat den Fuchs für einen Hund gehalten!', ['Dann warst du es!', 'ich'], ['Oje!', 'ich']],
+      ich: ['Ich! Ich habe gerufen: „Schau mal, ein Huhn!“ Und weg war ich.', ['War da ein Huhn?', 'huhn'], ['Du bist ja selbst ein Fuchs!', 'huhn']],
+      huhn: ['Natürlich nicht. Der Fuchs sucht es bis heute!', ['Der arme Fuchs!', '!ende'], ['Guter Trick!', '!ende']]
+    },
+    'Wald': {
+      a: ['Im Eichelwald ist mir mal eine Eichel auf den Kopf gefallen. Bonk!', ['Aua!', 'beule'], ['Und dann?', 'beule']],
+      beule: ['Dann noch eine. Und noch eine. Da saß ein Eichhörnchen und hat gezielt!', ['Warum denn?', 'warum'], ['Hat es getroffen?', 'treffer']],
+      treffer: ['Zehnmal! Es war sehr gut. Ich war sogar ein bisschen stolz auf das Tier.', ['Warum hat es geworfen?', 'warum'], ['Haha!', 'warum']],
+      warum: ['Ich saß auf seinem Vorrat. Seitdem gucke ich, bevor ich mich hinsetze.', ['Das merke ich mir.', '!ende'], ['Kluges Eichhörnchen!', '!ende']]
+    },
+    'Essen&Trinken': {
+      a: ['Der Hungerfelsen! Weißt du, warum er so heißt?', ['Weil es dort nichts gibt?', 'nichts'], ['Weil er Hunger hat?', 'er']],
+      er: ['Ein Felsen mit Hunger? Hehe! Dann hat er wohl mein Brot gefressen.', ['Und wer war es wirklich?', 'moewe'], ['Mampf!', 'moewe']],
+      nichts: ['Genau! Ich hatte nur ein Brot dabei. Und dann war es weg!', ['Wer hat es genommen?', 'moewe'], ['Hast du es gegessen?', 'moewe']],
+      moewe: ['Eine Möwe! Sie hat mir dafür einen Fisch gebracht. Einen halben.', ['Das ist doch nett.', 'fisch'], ['Und die andere Hälfte?', 'fisch']],
+      fisch: ['Die andere Hälfte hatte sie schon probiert!', ['Igitt!', '!ende'], ['Teilen ist gut.', '!ende']]
+    },
+    'Sport': {
+      a: ['Auf dem Grätschenacker habe ich im Tor gestanden!', ['Warst du gut?', 'tor'], ['Mäuse spielen Fußball?', 'nuss']],
+      nuss: ['Klar! Mit einer Haselnuss als Ball. Der Pokal war ein Fingerhut.', ['Und wie warst du im Tor?', 'tor'], ['Wer hat gewonnen?', 'sieg']],
+      tor: ['Ich habe keinen Ball durchgelassen! Ich habe ihn nämlich aufgegessen.', ['Den Ball?', 'sieg'], ['Haha!', 'sieg']],
+      sieg: ['Danach mussten alle aufhören. Kein Ball mehr da! Unentschieden.', ['Rote Karte für Klipp!', '!ende'], ['Nächstes Mal lieber mit Stein!', '!ende']]
+    },
+    'Körper': {
+      a: ['An der Skelettküste klappert es nachts. Klapp, klapp, klapp!', ['Sind das Skelette?', 'zahn'], ['Hattest du Angst?', 'angst']],
+      angst: ['Ich? Nie! Gut, meine Knie haben gezittert. Aber nur vor Kälte!', ['Und was hat geklappert?', 'zahn'], ['Na klar, vor Kälte.', 'zahn']],
+      zahn: ['Ich bin mit einer Kerze hingeschlichen. Und weißt du, was es war?', ['Ein Gespenst?', 'gebiss'], ['Sag schon!', 'gebiss']],
+      gebiss: ['Meine eigenen Zähne! Ich hatte meine Jacke vergessen.', ['Hahaha!', '!ende'], ['Zieh dich warm an, Klipp!', '!ende']]
+    },
+    'Herbst': {
+      a: ['Im Sturmwald ist mir der Hut weggeflogen. Bis in die höchste Baumkrone!', ['Hast du ihn geholt?', 'hoch'], ['Und dann?', 'hoch']],
+      hoch: ['Ich bin hochgeklettert. Da saß schon ein Vogel drin. Und brütete!', ['In deinem Hut?', 'ei'], ['Wie süß!', 'ei']],
+      ei: ['Drei Eier lagen drin. Da konnte ich ihn doch nicht wegnehmen!', ['Das war lieb von dir.', 'kalt'], ['Und dein Kopf?', 'kalt']],
+      kalt: ['Seitdem habe ich kalte Ohren. Aber drei Vögel mit Hut kennen mich!', ['Du bist nett, Klipp.', '!ende'], ['Drei Vögel mit Hut? Haha!', '!ende']]
+    },
+    'Winter': {
+      a: ['Bei den Eisklippen war es so kalt, dass meine Wörter gefroren sind!', ['Wie geht das?', 'wort'], ['Du schwindelst!', 'ehre']],
+      ehre: ['Großes Mäuse-Ehrenwort! Hör zu.', ['Na gut.', 'wort'], ['Ich höre.', 'wort']],
+      wort: ['Ich rief: „Hallo!“ Aber man hörte nichts. Das Hallo fiel als Eisklumpen herunter.', ['Und dann?', 'tau'], ['Haha! Plumps!', 'tau']],
+      tau: ['Im Frühling ist es getaut. Da hat es den ganzen Tag „Hallo“ gerufen!', ['Hallo, hallo, hallo!', '!ende'], ['Das glaube ich dir nicht!', '!ende']]
+    },
+    'Sommer': {
+      a: ['In der Bucht der langen Tage geht die Sonne kaum unter. Herrlich!', ['Dann kann man lange spielen!', 'schlaf'], ['Und wann schläft man?', 'schlaf']],
+      schlaf: ['Das ist es ja! Ich wollte warten, bis es dunkel wird. Dann wollte ich schlafen.', ['Und wurde es dunkel?', 'tage'], ['Oje!', 'tage']],
+      tage: ['Ich habe drei Tage gewartet! Dann bin ich im Stehen eingeschlafen.', ['Im Stehen?', 'moewe'], ['Du Armer!', 'moewe']],
+      moewe: ['Ja! Eine Möwe dachte, ich bin ein Pfahl. Sie saß den ganzen Tag auf meinem Kopf.', ['Haha!', '!ende'], ['Zum Glück nur eine Möwe!', '!ende']]
+    },
+    'Fremdwörter': {
+      a: ['In der Grotte der fremden Zeichen stand etwas an der Wand. Ich konnte es nicht lesen!', ['Was hast du gemacht?', 'stunden'], ['Ich kann es bestimmt.', 'stunden']],
+      stunden: ['Ich habe stundenlang gerätselt. Dann habe ich es abgemalt und einen Gelehrten gefragt.', ['Was stand da?', 'text'], ['War es ein Geheimnis?', 'text']],
+      text: ['Er hat lange geguckt. Dann sagte er: „Hier steht: Vorsicht, frisch gestrichen!“', ['Hahaha!', 'pfote'], ['War noch Farbe dran?', 'pfote']],
+      pfote: ['Meine Pfoten waren noch eine Woche lang blau.', ['Lesen hilft eben!', '!ende'], ['Blau steht dir gut!', '!ende']]
+    },
+    'Wüste': {
+      a: ['Am Dünenkap habe ich ein Kamel getroffen. Es hat mich gefragt, ob ich Wasser habe!', ['Kamele können sprechen?', 'sprach'], ['Hattest du Wasser?', 'wasser']],
+      sprach: ['Es hat so geguckt! Das ist fast wie sprechen.', ['Und hattest du Wasser?', 'wasser'], ['Ach so!', 'wasser']],
+      wasser: ['Eine ganze Flasche! Das Kamel hat sie in einem Schluck geleert.', ['Und was hast du getrunken?', 'ritt'], ['So ein Frechdachs!', 'ritt']],
+      ritt: ['Zum Dank hat es mich bis zur nächsten Quelle getragen. Teilen lohnt sich!', ['Schöne Geschichte!', '!ende'], ['Ich will auch auf ein Kamel!', '!ende']]
+    },
+    'Länder': {
+      a: ['Am Kap der vier Winde weht es von allen Seiten zugleich!', ['Von allen vier?', 'haare'], ['Und wohin segelt man da?', 'kreis']],
+      haare: ['Ja! Meine Haare standen nach vorn, nach hinten, nach links und nach rechts.', ['Das sah bestimmt toll aus!', 'kreis'], ['Und dein Schiff?', 'kreis']],
+      kreis: ['Mein Schiff fuhr nur noch im Kreis. Einen ganzen Tag lang!', ['Wie kamst du da raus?', 'raus'], ['Mir wird schon schwindelig.', 'raus']],
+      raus: ['Ich habe geniest! Hatschi! Das war der fünfte Wind, und weg war ich.', ['Gesundheit!', '!ende'], ['Haha! Der fünfte Wind!', '!ende']]
+    },
+    'Zeit': {
+      a: ['Im Strudel der Zeit habe ich mich selbst getroffen!', ['Dich selbst?', 'jung'], ['Wie sahst du aus?', 'jung']],
+      jung: ['Jung und schön! Mit allen Zähnen. Ich habe gesagt: „Iss nicht so viel Käse!“', ['Und was hast du geantwortet?', 'antwort'], ['Guter Rat!', 'antwort']],
+      antwort: ['Ich habe geantwortet: „Niemals, Opa!“ So eine Frechheit!', ['Hahaha!', 'heute'], ['Du warst frech zu dir!', 'heute']],
+      heute: ['Aber er hatte ja recht. Käse ist einfach zu gut!', ['Stimmt!', '!ende'], ['Tschüss, ihr beiden!', '!ende']]
+    },
+    'Technik': {
+      a: ['Am Leuchtturm der Geistesblitze hatte ich die beste Idee meines Lebens!', ['Welche?', 'idee'], ['Erzähl!', 'idee']],
+      idee: ['Ein Schiff mit Rädern! Dann kann man auch an Land segeln.', ['Tolle Idee!', 'bau'], ['Hat das geklappt?', 'bau']],
+      bau: ['Ich habe es gebaut! Es rollte den Berg hinunter. Schneller und schneller!', ['Hatte es Bremsen?', 'bremse'], ['Und dann?', 'bremse']],
+      bremse: ['Bremsen! Genau das hatte ich vergessen. Platsch!', ['Haha! Wieder im Wasser!', '!ende'], ['Beim nächsten Mal!', '!ende']]
+    },
+    'Weltall': {
+      a: ['Vom Schattenmond sieht man die Sterne ganz nah. Ich wollte mal einen pflücken!', ['Das geht nicht!', 'leiter'], ['Hast du einen bekommen?', 'leiter']],
+      leiter: ['Ich habe zwei Leitern zusammengebunden. Dann bin ich hochgestiegen.', ['Wie hoch?', 'fast'], ['Pass auf!', 'fast']],
+      fast: ['So hoch, dass die Möwen unter mir flogen! Aber der Stern hat nur geblinzelt.', ['Hat er dich ausgelacht?', 'wunsch'], ['Schade!', 'wunsch']],
+      wunsch: ['Vielleicht. Da habe ich mir einfach etwas gewünscht. Das ging auch vom Boden!', ['Was denn?', 'geheim'], ['Schön!', '!ende']],
+      geheim: ['Das darf man nicht verraten. Sonst klappt es nicht!', ['Na gut!', '!ende'], ['Bestimmt Käse!', '!ende']]
+    },
+    'Meer': {
+      a: ['Das Geisterriff! Dort singt nachts jemand unter Wasser.', ['Eine Meerjungfrau?', 'sing'], ['Ein Geist?', 'sing']],
+      sing: ['Das dachte ich auch. Ich habe mitgesungen. Ganz laut!', ['Und dann?', 'still'], ['Kannst du denn singen?', 'still']],
+      still: ['Dann war es plötzlich still. Und eine Stimme sagte: „Bitte aufhören!“', ['Hahaha!', 'wer'], ['Wer war das?', 'wer']],
+      wer: ['Das weiß ich bis heute nicht. Aber Geschmack hatte der Geist keinen!', ['Sing mir mal was vor!', '!ende'], ['Der arme Geist!', '!ende']]
+    }
+  };
+  // Zu jedem Artefakt, das dem Kind gehört, eine Geschichte (Name des Artefakts). {wo} = Insel, auf der es lag
+  const KLIPP_ARTEFAKT = {
+    'Faustkeil': {
+      a: ['Ich musste an deinen Faustkeil denken. Weißt du, wofür er gut ist?', ['Zum Schneiden?', 'ja'], ['Zum Kratzen?', 'kratz']],
+      kratz: ['Am Rücken vielleicht! Aber vor allem zum Schneiden und Schaben.', ['Wie ein Messer?', 'ja'], ['Ohne Griff?', 'ja']],
+      ja: ['Es war das erste Werkzeug unserer Urahnen. Ein Stein, und die Welt war neu!', ['Wie lange ist das her?', 'lang'], ['Schlaue Mäuse!', 'lang']],
+      lang: ['Sehr, sehr lange. Da war sogar ich noch nicht geboren!', ['Wirklich? Haha!', '!ende'], ['Ich passe gut darauf auf.', '!ende']]
+    },
+    'Höhlenbild': {
+      a: ['Dein Höhlenbild lässt mich nicht los. Siehst du die Mäuse darauf?', ['Ja, sie jagen einen Käse!', 'jagd'], ['Was machen sie da?', 'jagd']],
+      jagd: ['Eine Käsejagd! Vielleicht war es so. Vielleicht hat der Maler auch nur geträumt.', ['Ich träume auch von Essen.', 'mal'], ['Wer hat es gemalt?', 'mal']],
+      mal: ['Eine Maus ohne Namen. Schreiben konnte sie nicht. Aber wir verstehen sie noch heute!', ['Das ist schön.', 'du'], ['Bilder sind toll!', 'du']],
+      du: ['Und du kannst beides, malen und schreiben. Da staunen die Urahnen!', ['Hallo, Urahnen!', '!ende'], ['Danke, Klipp!', '!ende']]
+    },
+    'Holzfigur': {
+      a: ['Deine Holzfigur ist ganz glatt. Weißt du, warum?', ['Weil sie so alt ist?', 'pfoten'], ['Weil sie poliert wurde?', 'pfoten']],
+      pfoten: ['Weil viele kleine Pfoten sie gehalten haben! Jeden Abend beim Einschlafen.', ['Wie ein Kuscheltier!', 'kuschel'], ['Schläft man gut mit Holz?', 'holz']],
+      holz: ['Hehe, ein bisschen hart. Aber man hatte ja nichts Weicheres!', ['Ich habe es weicher.', 'kuschel'], ['Arme Mäuse!', 'kuschel']],
+      kuschel: ['Und dann lag sie {wo}. Ganz allein, bis du kamst.', ['Jetzt ist sie nicht mehr allein.', '!ende'], ['Ich gebe ihr einen Namen!', '!ende']]
+    },
+    'Tonkrug': {
+      a: ['Rasselt dein Tonkrug noch? Da sind doch Samen drin!', ['Ja, er rasselt!', 'was'], ['Was für Samen sind das?', 'was']],
+      was: ['Keine Ahnung! Ich hoffe auf einen Käsebaum.', ['Käse wächst nicht auf Bäumen!', 'baum'], ['Oh ja, ein Käsebaum!', 'baum']],
+      baum: ['Schade. Dann eben Getreide. Daraus wird Brot!', ['Und auf das Brot kommt Käse!', 'klug'], ['Warum in einem Krug?', 'maus']],
+      maus: ['Damit keine Maus daran knabbert! Moment … das waren ja Mäuse.', ['Hahaha!', '!ende'], ['Kluge Mäuse!', '!ende']],
+      klug: ['Du denkst wie eine echte Maus! Das ist das größte Lob, das ich habe.', ['Piep!', '!ende'], ['Danke!', '!ende']]
+    },
+    'Muschelhorn': {
+      a: ['Hast du schon in dein Muschelhorn geblasen? Mach mal!', ['Tuuuut!', 'toll'], ['Pffft …', 'pff']],
+      pff: ['Haha! Das klang wie der Pirat nach der Bohnensuppe. Noch mal!', ['Tuuuut!', 'toll'], ['Pffft …', 'toll']],
+      toll: ['Hui! Früher rief man so von Schiff zu Schiff. Einmal hieß: Hier bin ich!', ['Und zweimal?', 'zwei'], ['Wie ein Telefon!', 'zwei']],
+      zwei: ['Zweimal hieß: Das Essen ist fertig! Da kamen alle sofort.', ['Tuuut, tuuut!', '!ende'], ['Jetzt habe ich Hunger!', '!ende']]
+    },
+    'Knochenflöte': {
+      a: ['Leg deine Knochenflöte ans Ohr. Hörst du die alten Lieder?', ['Ich höre nichts.', 'nichts'], ['Ja, ganz leise!', 'leise']],
+      nichts: ['Dann musst du die Ohren spitzen! Mäuse können das.', ['Jetzt höre ich etwas!', 'leise'], ['Kannst du darauf spielen?', 'spiel']],
+      leise: ['So klang es abends am Feuer. Alle saßen zusammen, Groß und Klein.', ['Spiel mir etwas vor!', 'spiel'], ['Das ist gemütlich.', 'spiel']],
+      spiel: ['Ich kann nur ein Lied. Es heißt „Der Käse ist weg“. Sehr traurig!', ['Schnief!', '!ende'], ['Ich lerne es auch!', '!ende']]
+    },
+    'Himmelsscheibe': {
+      a: ['Schau deine Himmelsscheibe an. Mond und Sterne! Weißt du, wozu sie gut war?', ['Als Teller?', 'teller'], ['Um die Zeit zu wissen?', 'zeit']],
+      teller: ['Ein Teller! Hahaha! Dann lag wohl Mondkäse darauf.', ['Und wozu wirklich?', 'zeit'], ['Hmm, Mondkäse!', 'zeit']],
+      zeit: ['Sie war wie ein Kalender. Die Mäuse wussten: Wann säen wir, wann ernten wir?', ['Ohne Papier?', 'himmel'], ['Sehr praktisch!', 'himmel']],
+      himmel: ['Der Himmel war ihr Buch. Und das konnte kein Nebel leer fressen!', ['Schlau!', '!ende'], ['Heute gucke ich in die Sterne.', '!ende']]
+    },
+    'Steintafel': {
+      a: ['Ich habe deine Steintafel lange angeguckt. Mein Kopf raucht!', ['Kannst du sie lesen?', 'nein'], ['Ich rieche nichts.', 'nein']],
+      nein: ['Nein. Aber ich habe eine Idee, was da steht!', ['Was denn?', 'idee'], ['Ein Geheimnis?', 'idee']],
+      idee: ['„Bitte Füße abputzen!“ So etwas steht doch überall.', ['Haha! Bestimmt nicht!', 'ernst'], ['Meinst du das ernst?', 'ernst']],
+      ernst: ['Hehe, nein. Großmutter hätte es gewusst. Schrift muss man üben, sonst geht sie verloren!', ['Ich übe jeden Tag!', '!ende'], ['Das finden wir noch heraus.', '!ende']]
+    },
+    'Sphinx': {
+      a: ['Deine Sphinx hat mir zugezwinkert! Glaube ich.', ['Sie ist aus Stein!', 'stein'], ['Mir auch!', 'raetsel']],
+      stein: ['Steine können auch zwinkern. Nur sehr, sehr langsam.', ['Ach so!', 'raetsel'], ['Klipp!', 'raetsel']],
+      raetsel: ['Man sagt, eine Sphinx stellt Rätsel. Hier ist eins: Was hat Zähne, kann aber nicht beißen?', ['Ein Kamm!', 'kamm'], ['Du, Klipp!', 'klipp']],
+      klipp: ['Frechheit! Ich habe noch drei. Es ist ein Kamm!', ['Hihi!', '!ende'], ['Gutes Rätsel!', '!ende']],
+      kamm: ['Richtig! Die Sphinx nickt. Sehr, sehr langsam.', ['Danke, Sphinx!', '!ende'], ['Ich kenne noch mehr Rätsel!', '!ende']]
+    },
+    'Wasseruhr': {
+      a: ['Plitsch, plitsch! Deine Wasseruhr macht mich ganz nervös.', ['Warum?', 'klo'], ['Wie spät ist es?', 'spaet']],
+      klo: ['Bei dem Geplätscher muss ich ständig aufs Klo!', ['Hahaha!', 'spaet'], ['Dann geh schnell!', 'spaet']],
+      spaet: ['Es ist genau … siebzehn Tropfen nach Mittag!', ['Das ist keine Uhrzeit!', 'alt'], ['Dann habe ich noch Zeit.', 'alt']],
+      alt: ['Früher schon! War der Krug leer, war die Zeit um. So einfach ist das.', ['Und dann neu füllen!', '!ende'], ['Meine Zeit ist auch um. Tschüss!', '!ende']]
+    },
+    'Zahnrad': {
+      a: ['Dein Zahnrad ist schlau gebaut. Weißt du, was es allein kann?', ['Sich drehen?', 'dreh'], ['Nichts?', 'nichts']],
+      dreh: ['Ja, aber mehr auch nicht. Es braucht einen Freund!', ['Ein zweites Zahnrad?', 'freund'], ['Wozu?', 'freund']],
+      nichts: ['Genau! Allein kann es fast nichts. Es braucht einen Freund!', ['Ein zweites Zahnrad?', 'freund'], ['Wozu?', 'freund']],
+      freund: ['Dreht sich das eine, dreht sich das andere mit. Zusammen heben sie sogar ein Schiff!', ['Wie du und ich!', 'wir'], ['Stark!', 'wir']],
+      wir: ['Wir beide sind auch so. Ich erzähle, und du fragst. Rrrrr, es läuft!', ['Rrrrr!', '!ende'], ['Bis zum nächsten Mal!', '!ende']]
+    },
+    'Schachfigur': {
+      a: ['Ich habe mit deiner Schachfigur gespielt. Gegen die Möwe!', ['Wer hat gewonnen?', 'wer'], ['Möwen können Schach?', 'wer']],
+      wer: ['Die Möwe. Sie hat meinen König geklaut und ist weggeflogen!', ['Das ist gemogelt!', 'zurueck'], ['Hast du die Figur wieder?', 'zurueck']],
+      zurueck: ['Keine Sorge! Für einen Keks hat sie die Figur zurückgegeben.', ['Puh!', 'koenig'], ['Noch mal Glück gehabt!', 'koenig']],
+      koenig: ['Merk dir: Der König ist der Wichtigste. Aber er geht nur kleine Schritte!', ['Kleine Schritte sind gut.', '!ende'], ['Nächstes Mal spiele ich mit!', '!ende']]
+    },
+    'Sternkarte': {
+      a: ['Mit deiner Sternkarte findest du nachts den Weg. Such mal den Polarstern!', ['Wozu?', 'nord'], ['Wo ist der?', 'nord']],
+      nord: ['Er zeigt immer nach Norden. Er bleibt stehen, und alle anderen Sterne wandern um ihn herum.', ['Praktisch!', 'verirrt'], ['Bist du damit gesegelt?', 'verirrt']],
+      verirrt: ['Einmal bin ich die ganze Nacht einem Licht gefolgt. Es war eine Laterne!', ['Haha! Welche denn?', 'schiff'], ['Oje!', 'schiff']],
+      schiff: ['Die an meinem eigenen Schiff. Ich bin mir selbst hinterhergesegelt!', ['Hahaha!', '!ende'], ['Nimm nächstes Mal die Karte!', '!ende']]
+    },
+    'Siegelring': {
+      a: ['Oh, ich verneige mich! Du hast den Ring des Königs.', ['Bin ich jetzt König?', 'brief'], ['Danke, danke!', 'brief']],
+      brief: ['Fast! Mit dem Ring durfte er bestimmen. Wachs, Ring drauf, und es galt für alle!', ['Ich bestimme: Ferien!', 'ferien'], ['Was hat er bestimmt?', 'gesetz']],
+      ferien: ['Ein weiser Beschluss! Ich schlafe sofort los. Chrrr …', ['Aufwachen, Klipp!', '!ende'], ['Gute Nacht!', '!ende']],
+      gesetz: ['Zum Beispiel: Jeden Freitag gibt es Käse für alle! Der beste Beschluss der Welt.', ['Den nehme ich auch!', '!ende'], ['Guter König!', '!ende']]
+    },
+    'Goldkäse': {
+      a: ['Ich muss dir etwas beichten. Es geht um deinen Goldkäse …', ['Was hast du getan?', 'biss'], ['Oh nein!', 'biss']],
+      biss: ['Ich habe hineingebissen. Nur ganz kurz!', ['Klipp!', 'zahn'], ['Und? Hat es geschmeckt?', 'zahn']],
+      zahn: ['Knirsch! Jetzt wackelt mein Zahn. Der Käse hat nicht mal einen Kratzer.', ['Gold kann man nicht essen!', 'lehre'], ['Du Armer!', 'lehre']],
+      lehre: ['Ja, ja. Nicht alles, was glänzt, schmeckt auch!', ['Hier, ein echter Käse.', '!ende'], ['Gute Besserung, Zahn!', '!ende']]
+    },
+    'Kristallauge': {
+      a: ['Dein Kristallauge guckt mich an. Dreh es mal um!', ['Hast du Angst?', 'oma'], ['Es guckt immer noch!', 'oma']],
+      oma: ['Es erinnert mich an Großmutter. „Auge in Auge“, sagte sie immer.', ['Was meinte sie damit?', 'zwei'], ['Vielleicht dieses Auge?', 'zwei']],
+      zwei: ['Hm. Ein Auge kommt selten allein. Wo ist wohl das andere?', ['Auf Umakori?', 'gans'], ['Ich suche es!', 'gans']],
+      gans: ['Oh! Jetzt habe ich Gänsehaut. Und das als Maus!', ['Mausehaut! Haha!', '!ende'], ['Ich finde es heraus.', '!ende']]
+    }
+  };
+  // Wenn alles erzählt ist: kleine Plaudereien, immer reihum
+  const KLIPP_PLAUSCH = [
+    {
+      a: ['Hehe, da bist du ja! Kennst du den? Was macht eine Maus auf dem Schiff?', ['Käse essen?', 'witz'], ['Keine Ahnung!', 'witz']],
+      witz: ['Sie geht an Bord, äh … an Brot! Verstehst du?', ['Haha!', 'gut'], ['Der war schlecht.', 'schlecht']],
+      gut: ['Endlich lacht mal jemand! Der Pirat lacht nie.', ['Den nächsten, bitte!', '!ende'], ['Bis morgen!', '!ende']],
+      schlecht: ['Er wird besser, wenn man alt ist. Warte noch achtzig Jahre!', ['So lange?', '!ende'], ['Na gut. Bis dann!', '!ende']]
+    },
+    {
+      a: ['Pst! Hast du meine Brille gesehen?', ['Die sitzt auf deiner Nase!', 'nase'], ['Wo war sie zuletzt?', 'zuletzt']],
+      zuletzt: ['Heute Morgen hatte ich sie noch. Da habe ich sie nämlich gesucht!', ['Fass dir mal an die Nase!', 'nase'], ['Warte, ich helfe dir.', 'nase']],
+      nase: ['Oh! Da ist sie ja. Darum konnte ich so gut suchen!', ['Haha, Klipp!', '!ende'], ['Gern geschehen!', '!ende']]
+    },
+    {
+      a: ['Heute Nacht habe ich vom größten Käse der Welt geträumt!', ['Wie groß war er?', 'gross'], ['Hast du ihn gegessen?', 'iss']],
+      gross: ['So groß wie der ganze Hafen! Mit Löchern zum Durchsegeln.', ['Und dann?', 'iss'], ['Da will ich hin!', 'iss']],
+      iss: ['Ich habe gegessen und gegessen. Dann bin ich aufgewacht.', ['Und?', 'kissen'], ['Schade!', 'kissen']],
+      kissen: ['Mein Kissen war weg!', ['Hahaha!', '!ende'], ['Hast du es gegessen?', '!ende']]
+    },
+    {
+      a: ['Der Pirat hat mir zugewinkt! Glaube ich.', ['Das ist doch nett!', 'fliege'], ['Bist du sicher?', 'fliege']],
+      fliege: ['Nein. Er hat eine Fliege verscheucht. Ich habe trotzdem zurückgewinkt!', ['Und dann?', 'wink'], ['Du bist nett.', 'wink']],
+      wink: ['Dann hat die Fliege gewinkt. Jetzt sind wir befreundet!', ['Wie heißt sie?', 'summ'], ['Haha!', '!ende']],
+      summ: ['Summ! Sie hat es mir selbst gesagt.', ['Grüß Summ von mir!', '!ende'], ['Schöner Name!', '!ende']]
+    },
+    {
+      a: ['Weißt du, warum Möwen am Meer wohnen?', ['Weil es dort Fisch gibt?', 'fisch'], ['Nein, warum?', 'witz']],
+      fisch: ['Das auch! Aber es gibt noch einen Grund.', ['Welchen?', 'witz'], ['Sag schon!', 'witz']],
+      witz: ['Im Wald würden sie ja dauernd gegen Bäume fliegen. Bonk!', ['Hihi!', '!ende'], ['Und die Eulen?', 'eule']],
+      eule: ['Hm. Über die Eulen muss ich noch nachdenken. Bis morgen!', ['Bis morgen!', '!ende'], ['Denk nicht zu lange!', '!ende']]
+    },
+    {
+      a: ['Früher konnte ich zehn Knoten in einer Minute! Seemannsknoten!', ['Und heute?', 'heute'], ['Zeig mal!', 'heute']],
+      heute: ['Pass auf! Links herum, rechts herum, durch … Moment …', ['Und jetzt?', 'fest'], ['Klipp? Dein Bart!', 'fest']],
+      fest: ['Hilfe! Ich habe meinen Bart an den Stuhl geknotet!', ['Halt still, ich helfe!', 'frei'], ['Hahaha!', 'frei']],
+      frei: ['Uff. Danke! Siehst du? Der Knoten hat gehalten!', ['Ein guter Knoten!', '!ende'], ['Tschüss, Käpten Knoten!', '!ende']]
+    },
+    {
+      a: ['Ich habe heute meine Socken gewaschen. Rate, wie viele es waren!', ['Zwei?', 'nein'], ['Hundert?', 'nein']],
+      nein: ['Falsch! Es waren drei. Und keiner passt zum anderen.', ['Wo sind die anderen?', 'wo'], ['Das macht nichts!', 'egal']],
+      wo: ['Auf hoher See! Eine Socke hat bestimmt schon ihr eigenes Schiff.', ['Käpten Socke!', '!ende'], ['Gute Fahrt, Socke!', '!ende']],
+      egal: ['Finde ich auch! So hat jeder Fuß seine eigene Farbe.', ['Das mache ich auch!', '!ende'], ['Schick, Klipp!', '!ende']]
+    },
+    {
+      a: ['Wollen wir ein Spiel spielen? Wer zuerst redet, verliert!', ['Ja!', 'jetzt'], ['Du verlierst bestimmt.', 'jetzt']],
+      jetzt: ['Gut. Es geht los … jetzt!', ['…', 'still'], ['Hallo?', 'gewonnen']],
+      still: ['… … … Du bist aber gut! Oh. Mist!', ['Gewonnen!', '!ende'], ['Hihi! Bis morgen!', '!ende']],
+      gewonnen: ['Haha! Du hast geredet! Ich habe gewonnen! Noch mal?', ['Ja, noch mal!', 'jetzt'], ['Morgen wieder!', '!ende']]
+    }
+  ];
+  // Heute hat Klipp schon erzählt
+  const KLIPP_FERTIG = {
+    a: ['Hehe, für heute habe ich genug erzählt. Mein Hals ist schon ganz trocken!', ['Erzähl die letzte noch mal!', '!nochmal'], ['Dann bis morgen!', '!ende']]
+  };
+  // Besuch im Hafen vor dem Tagesziel: Die neue Geschichte gibt es erst danach
+  const KLIPP_WARTET = nochmal => ({
+    a: ['Hallo, Kleines! Schaff erst dein Tagesziel. Dann erzähle ich dir etwas Neues!',
+      nochmal ? ['Erzähl die letzte noch mal!', '!nochmal'] : ['Au ja, ich beeile mich!', '!ende'], ['Bis später, Klipp!', '!ende']]
+  });
+  // Neutrale Antworten für die Erklärung direkt beim Fund (der Text steht in artefakteJeInsel und wird dafür geteilt)
+  const KLIPP_NACHFRAGEN = [['Erzähl weiter!', 'Wirklich?'], ['Und was noch?', 'Spannend!']];
+  const KLIPP_TSCHUESS = ['Danke, Klipp!', 'Das ist ja toll!'];
+
   const klippDaten = () => StorageModule.getProfilDaten('klipp') || {};
   const klippMerken = neu => StorageModule.setProfilDaten({ klipp: { ...klippDaten(), ...neu } });
+  // Vorgestellt ist er, sobald das Kind ihn im Hafenlokal gesehen hat (oder dort früher schon einmal war)
+  const klippVorgestellt = () => { const k = klippDaten(); return Boolean(k.vorgestellt || k.besuche || k.kapitel); };
   // Gebiet des Kindes (Index in KLIPP_GEBIETE): das letzte, dessen Rang erreicht ist; -1 = noch keins (blinder Passagier)
   function klippGebiet() {
     const rangVon = {};
@@ -8347,15 +8862,16 @@ function revealWord() {
     return ladeGegenstaende().filter(g => g.quelle === 'gefunden' && istVorhanden(g.name)).map(g => ({ name: g.name, ...daten(g.name) }))
       .sort((a, b) => a.box - b.box || String(b.letztePruefung || '').localeCompare(String(a.letztePruefung || '')))[0]?.name || null;
   }
-  // Warum kommt der Pirat? 'angebot' (Seekarte), 'schiff', 'fund' oder null
+  // Warum kommt der Pirat? 'angebot' (Seekarte), 'schiff', 'fund', 'klipp' (stellt Klipp vor) oder null
   function piratAnlass() {
     if (serverMode) return null;
     if (piratDa()) return 'angebot';
     if (klippGebiet() < 0) return null;
     if (neueSchiffe().length) return 'schiff';
     const k = klippDaten();
-    if (!Number.isSafeInteger(k.funde)) { klippMerken({ funde: fundZahl() }); return null; } // erste Zählung: alte Funde zählen nicht
-    return fundZahl() > k.funde ? 'fund' : null;
+    if (!Number.isSafeInteger(k.funde)) klippMerken({ funde: fundZahl() }); // erste Zählung: alte Funde zählen nicht
+    else if (fundZahl() > k.funde) return 'fund';
+    return klippVorgestellt() ? null : 'klipp';
   }
   // Klipp antippen: der Pirat lästert über ihn, dann kann das Kind zu Klipp gehen
   function klippAntippen() {
@@ -8373,62 +8889,143 @@ function revealWord() {
     piratVorher = null;
     piratZeige(piratGespraech.schritt);
   }
-  // Klipp erzählt: nächstes ungehörtes Kapitel, höchstens bis zum aktuellen Gebiet; sonst das letzte noch einmal
-  let klippTeile = [], klippTeil = 0, nachKlipp = null;
-  function klippOeffnen() {
-    const gebiet = klippGebiet();
-    if (gebiet < 0) return;
-    const gehoert = Number.isSafeInteger(klippDaten().kapitel) ? klippDaten().kapitel : 0;
-    const nr = Math.min(gehoert, gebiet);
-    const nochmal = nr < gehoert;
-    if (!nochmal) klippMerken({ kapitel: gehoert + 1 });
-    klippTeile = [].concat(KLIPP_KAPITEL[nr]).map(t => typeof t === 'string' ? { text: t } : t);
-    klippTeil = 0;
-    document.getElementById('klipp-kapitel').textContent = `Kapitel ${nr + 1} von ${KLIPP_GEBIETE.length}${nochmal ? ' · noch einmal' : ''}`;
-    document.getElementById('klipp-inselbild').hidden = nr !== 4;
-    document.getElementById('klipp-figur').classList.toggle('klein', nr === 4);
-    klippZeigeTeil();
+  // Alle Geschichten, die gerade passen und noch nicht erzählt sind, je Art
+  function klippOffen(art) {
+    const erzaehlt = new Set(klippDaten().erzaehlt || []);
+    const alle = art === 'sage' ? KLIPP_SAGE.map((_, i) => `sage:${i + 1}`).filter((_, i) => KLIPP_SAGE[i].ab <= klippGebiet())
+      : art === 'fund' ? Object.keys(KLIPP_ARTEFAKT).filter(istVorhanden).map(n => `fund:${n}`)
+        : entdeckteInseln().map(e => e.insel).filter(insel => Object.hasOwn(KLIPP_INSEL, insel)).map(insel => `insel:${insel}`);
+    return alle.filter(id => !erzaehlt.has(id));
+  }
+  // Nächste Geschichte: Sage, Fund und Insel wechseln sich ab; erst wenn nichts mehr offen ist, wird geplaudert
+  function klippNaechste() {
+    const arten = ['sage', 'fund', 'insel'];
+    const start = arten.indexOf(String(klippDaten().zuletzt || '').split(':')[0]) + 1;
+    for (let i = 0; i < arten.length; i++) {
+      const [id] = klippOffen(arten[(start + i) % arten.length]);
+      if (id) return id;
+    }
+    return `plausch:${(klippDaten().plauschNr || 0) % KLIPP_PLAUSCH.length + 1}`;
+  }
+  // Kennung → { titel, szene, fund }; null, wenn es die Geschichte nicht (mehr) gibt
+  function klippGeschichte(id) {
+    const trenner = String(id || '').indexOf(':');
+    const art = String(id || '').slice(0, trenner), name = String(id || '').slice(trenner + 1);
+    if (art === 'sage' && KLIPP_SAGE[name - 1]) return { titel: `Die Sage der Mäuse · Teil ${name}`, szene: KLIPP_SAGE[name - 1].szene };
+    if (art === 'insel' && Object.hasOwn(KLIPP_INSEL, name)) return { titel: InselName.titel(name), szene: KLIPP_INSEL[name] };
+    if (art === 'plausch' && KLIPP_PLAUSCH[name - 1]) return { titel: '', szene: KLIPP_PLAUSCH[name - 1] };
+    if (art === 'fund' && Object.hasOwn(KLIPP_ARTEFAKT, name)) return { titel: `Dein Fund: ${name}`, szene: KLIPP_ARTEFAKT[name], fund: name };
+    return null;
+  }
+  // Fundort eines Artefakts („auf dem Fuchsfelsen“) für {wo}
+  function artefaktWo(name) {
+    const insel = Object.entries(GEGENSTAND_DATEN.artefakteJeInsel || {}).find(([, liste]) => liste.some(a => a.name === name))?.[0];
+    return insel ? InselName.wo(insel) : 'auf einer Insel';
+  }
+  // Längeren Text in kurze Sprechblasen mit Antworten teilen (ganze Sätze, je Blase höchstens rund 110 Zeichen)
+  function klippSzeneAus(text) {
+    const blasen = [];
+    (text.match(/[^.!?…]+[.!?…]*/g) || [text]).map(s => s.trim()).filter(Boolean).forEach(satz => {
+      const letzte = blasen.at(-1);
+      if (letzte && letzte.length + satz.length < 110) blasen[blasen.length - 1] = `${letzte} ${satz}`;
+      else blasen.push(satz);
+    });
+    return Object.fromEntries(blasen.map((blase, i) => {
+      const ende = i === blasen.length - 1;
+      const antworten = ende ? KLIPP_TSCHUESS : KLIPP_NACHFRAGEN[i % KLIPP_NACHFRAGEN.length];
+      return [i ? `b${i}` : 'a', [blase, ...antworten.map(a => [a, ende ? '!ende' : `b${i + 1}`])]];
+    }));
+  }
+
+  // Laufendes Gespräch mit Klipp; klippSchlange = weitere Geschichten direkt danach (mehrere Funde auf einmal)
+  let klippGespraech = null, klippSchlange = [], nachKlipp = null;
+  function klippStarten(geschichten, danach = null) {
+    klippSchlange = geschichten;
+    nachKlipp = danach;
+    klippNaechsteSzene();
     document.getElementById('klipp-dialog').showModal();
+    document.getElementById('klipp-blase').focus();
+  }
+  function klippNaechsteSzene() {
+    klippGespraech = klippSchlange.shift();
+    klippGespraech.beginn?.();
+    const kapitel = document.getElementById('klipp-kapitel');
+    kapitel.textContent = klippGespraech.titel || '';
+    const fund = document.getElementById('klipp-fund');
+    fund.hidden = !klippGespraech.fund;
+    fund.innerHTML = klippGespraech.fund ? gegenstandBildHtml(klippGespraech.fund) : '';
+    klippZeige('a');
+  }
+  function klippZeige(schritt) {
+    const [text, ...antworten] = klippGespraech.szene[schritt];
+    document.getElementById('klipp-text').textContent = text.replace('{wo}', () => artefaktWo(klippGespraech.fund));
+    document.getElementById('klipp-inselbild').hidden = schritt !== 'bild';
+    document.getElementById('klipp-figur').classList.toggle('klein', Boolean(klippGespraech.fund) || schritt === 'bild' || schritt === 'erinnerung');
+    if (schritt === 'erinnerung') klippErinnern();
+    else document.getElementById('klipp-erinnerung').hidden = true;
+    antwortenZeigen('klipp-antworten', antworten);
+    if (document.getElementById('klipp-dialog').open) document.getElementById('klipp-blase').focus();
+  }
+  function klippAntwort(ziel) {
+    if (ziel === '!nochmal') {
+      const id = klippDaten().zuletztErzaehlt;
+      klippSchlange = [klippGeschichte(id)].filter(Boolean);
+      ziel = '!ende';
+    }
+    if (ziel !== '!ende') klippZeige(ziel);
+    else if (klippSchlange.length) klippNaechsteSzene();
+    else document.getElementById('klipp-dialog').close();
+  }
+  // Die Geschichte für heute; gemerkt wird sie, sobald sie beginnt
+  function klippHeute() {
+    const id = klippNaechste();
+    const plausch = id.startsWith('plausch:');
+    return { ...klippGeschichte(id), beginn: () => {
+      const k = klippDaten();
+      klippMerken({
+        vorgestellt: true, tag: DailyLearningModule.getLocalDate(), zuletztErzaehlt: id,
+        ...(plausch ? { plauschNr: (k.plauschNr || 0) + 1 } : { zuletzt: id, erzaehlt: [...new Set([...(k.erzaehlt || []), id])] })
+      });
+    } };
+  }
+  const klippHeuteErzaehlt = () => klippDaten().tag === DailyLearningModule.getLocalDate();
+  // Im Hafenlokal zu Klipp gegangen: die Geschichte für heute, danach nur noch die letzte noch einmal
+  function klippOeffnen() {
+    if (klippGebiet() < 0) return;
+    klippStarten([klippHeuteErzaehlt() ? { szene: KLIPP_FERTIG } : klippHeute()]);
+  }
+  // Klipp direkt im Hafen besuchen, auch wenn der Pirat nicht da ist (erst, wenn das Kind ihn kennt)
+  const klippImHafen = () => !serverMode && klippGebiet() >= 0 && klippVorgestellt();
+  function klippBesuchen() {
+    const { count, goal } = DailyLearningModule.getStatus();
+    if (klippHeuteErzaehlt() || count >= goal) { klippOeffnen(); return; }
+    klippStarten([{ szene: KLIPP_WARTET(Boolean(klippGeschichte(klippDaten().zuletztErzaehlt))) }]);
+  }
+  // Jeden Tag einmal von selbst, sobald das Tagesziel erreicht ist. danach: läuft, sobald das Fenster zu ist.
+  // Gibt false zurück, wenn Klipp heute nichts (mehr) erzählt.
+  function klippTagZeigen(danach = null) {
+    if (serverMode || klippGebiet() < 0 || !klippVorgestellt() || klippHeuteErzaehlt()) return false;
+    if (document.querySelector('dialog[open]') || !document.getElementById('daily-goal-celebration').hidden) return false;
+    const { count, goal } = DailyLearningModule.getStatus();
+    if (count < goal) return false;
+    klippStarten([klippHeute()], danach);
+    return true;
   }
   // F-89: Klipp ordnet gefundene Artefakte ein, jedes einmal (Profilfeld klipp.artefakte = schon erzählt).
   // Direkt nach der Münz-Meldung, bei Funden zu früheren Münzen im Hafen. danach: läuft, sobald das Fenster zu ist.
   // Gibt false zurück, wenn es nichts zu erzählen gibt.
   function klippFundZeigen(danach = null) {
-    const dialog = document.getElementById('klipp-dialog');
-    if (serverMode || dialog.open) return false;
+    if (serverMode || document.getElementById('klipp-dialog').open) return false;
     const erzaehlt = klippDaten().artefakte || [];
     const besitz = new Set(ladeGegenstaende().map(g => g.name));
-    const teile = Object.values(GEGENSTAND_DATEN.artefakteJeInsel || {}).flat()
-      .filter(a => a.klipp && besitz.has(a.name) && !erzaehlt.includes(a.name)).map(a => ({ text: a.klipp, fund: a.name }));
-    if (!teile.length) return false;
-    klippTeile = teile;
-    klippTeil = 0;
-    nachKlipp = danach;
-    document.getElementById('klipp-inselbild').hidden = true;
-    document.getElementById('klipp-figur').classList.add('klein');
-    klippZeigeTeil();
-    dialog.showModal();
+    const funde = Object.values(GEGENSTAND_DATEN.artefakteJeInsel || {}).flat()
+      .filter(a => a.klipp && besitz.has(a.name) && !erzaehlt.includes(a.name));
+    if (!funde.length) return false;
+    klippStarten(funde.map(a => ({
+      titel: `Dein Fund: ${a.name}`, fund: a.name, szene: klippSzeneAus(a.klipp),
+      beginn: () => klippMerken({ artefakte: [...new Set([...(klippDaten().artefakte || []), a.name])] })
+    })), danach);
     return true;
-  }
-  function klippZeigeTeil() {
-    const t = klippTeile[klippTeil];
-    document.getElementById('klipp-text').textContent = t.text;
-    const fund = document.getElementById('klipp-fund');
-    fund.hidden = !t.fund;
-    fund.innerHTML = t.fund ? gegenstandBildHtml(t.fund) : '';
-    if (t.fund) {
-      document.getElementById('klipp-kapitel').textContent = `Dein Fund: ${t.fund}`;
-      klippMerken({ artefakte: [...new Set([...(klippDaten().artefakte || []), t.fund])] });
-    }
-    document.getElementById('klipp-weiter').textContent = klippTeil < klippTeile.length - 1 ? 'Und weiter?' : 'Danke, Klipp!';
-    if (t.erinnerung) klippErinnern();
-    else document.getElementById('klipp-erinnerung').hidden = true;
-  }
-  function klippWeiter() {
-    if (klippTeil < klippTeile.length - 1) { klippTeil++; klippZeigeTeil(); return; }
-    const warFund = Boolean(klippTeile[klippTeil]?.fund);
-    document.getElementById('klipp-dialog').close();
-    if (!warFund) piratZurueck();
   }
   // Klipps verschwommene Erinnerung: kurze Animation (3 s) in einer Gedankenwolke, danach verblasst sie
   function klippErinnern() {
@@ -8439,9 +9036,21 @@ function revealWord() {
     clearTimeout(klippErinnern.uhr);
     klippErinnern.uhr = setTimeout(() => wolke.classList.add('verblasst'), 3000);
   }
-  document.getElementById('pirat-dialog').addEventListener('close', () => zeigePiratRolle());
+  document.getElementById('pirat-dialog').addEventListener('close', () => {
+    if (klippGebiet() >= 0 && !klippVorgestellt()) klippMerken({ vorgestellt: true }); // hat hinten gewackelt
+    zeigePiratRolle();
+  });
   // Auch beim Schließen mit Esc weitermachen (z. B. das nächste Wort vorlesen)
-  document.getElementById('klipp-dialog').addEventListener('close', () => { const weiter = nachKlipp; nachKlipp = null; weiter?.(); });
+  document.getElementById('klipp-dialog').addEventListener('close', () => {
+    // Im Hafenlokal geht es beim Piraten dort weiter, wo das Kind abgebogen ist; sonst ist das Gespräch zu Ende
+    const pirat = document.getElementById('pirat-dialog');
+    if (pirat.open) { if (piratVorher) piratZurueck(); else pirat.close(); }
+    const weiter = nachKlipp; nachKlipp = null; weiter?.();
+  });
+  document.getElementById('klipp-antworten').addEventListener('click', e => {
+    const knopf = e.target.closest('[data-ziel]');
+    if (knopf && !e.currentTarget.classList.contains('wartet')) klippAntwort(knopf.dataset.ziel);
+  });
   document.getElementById('pirat-antworten').addEventListener('click', e => {
     const knopf = e.target.closest('[data-ziel]');
     if (knopf && !e.currentTarget.classList.contains('wartet')) piratAntwort(knopf.dataset.ziel);
@@ -8560,7 +9169,8 @@ function revealWord() {
   //  besucher   – das Kind hat ihn noch nicht: er sitzt nur da, wenn er Baupläne aufbewahrt (F-54)
   //  zugeflogen – ab Rang Schiffsjunge gehört er zu den Gegenständen, sein Wort liegt in Box 1 (❓)
   //  gefaehrte  – Wort ab Box 2: er sitzt immer im Hafen und in der Schatztruhe, gibt Tipps und erklärt das Spiel
-  // Profilfeld `begleiter`: { begruesst, freund, tippTag, lageNr, erklNr, zuletzt }
+  // Reichen die Dublonen, fehlen aber Münzen für die nächste Seekarte, erklärt er das in jeder Phase (seekarteBlockiert).
+  // Profilfeld `begleiter`: { begruesst, freund, tippTag, lageNr, erklNr, zuletzt, seekarte }
   const PAPAGEI = 'Papagei';
   const begleiterDaten = () => StorageModule.getProfilDaten('begleiter') || {};
   const begleiterMerken = neu => StorageModule.setProfilDaten({ begleiter: { ...begleiterDaten(), ...neu } });
@@ -8598,7 +9208,8 @@ function revealWord() {
     'Dein Rang geht nie verloren, auch wenn mal ein paar Sterne fehlen.',
     'In der Werkstatt in der Schatztruhe baust du neue Gegenstände. Die Zutaten bleiben dir dabei erhalten!',
     'Ein Gegenstand mit ❓ gehört dir erst, wenn du sein Wort einmal richtig geschrieben hast. So wie ich!',
-    'Mit Dublonen kaufst du beim Piraten Seekarten. So entdeckst du neue Inseln. Je weiter draußen eine Insel liegt, desto teurer ist die Karte. Erobere vorher auf jeder entdeckten Insel Bronze, Silber und Gold!',
+    'Mit Dublonen kaufst du beim Piraten Seekarten. So entdeckst du neue Inseln. Je weiter draußen eine Insel liegt, desto teurer ist die Karte.',
+    'Der Pirat kommt nur, wenn zwei Dinge stimmen:\n1. Du hast genug Dublonen.\n2. Du hast auf allen entdeckten Inseln Bronze, Silber und Gold erobert.\nSchickst du ihn weg, kommt er am nächsten Tag wieder.',
     'Tipp auf der Schatzkarte eine entdeckte Insel an. Dort kannst du Expeditionen starten und Münzen erobern.',
     'Lieber jeden Tag ein bisschen üben als einmal ganz viel. So bleiben die Wörter im Kopf!',
     'Merk dir eins, Schiffskamerad: Jedes Meeresgebiet hat seine eigenen Gefahren. Darum braucht jedes sein eigenes Schiff und seine eigene Ausrüstung. Frag mich, ich weiß alles darüber!',
@@ -8607,9 +9218,50 @@ function revealWord() {
   // Gebiete der entdeckten Inseln (je einmal, in Reihenfolge der Karte), für die es eine Erklärung gibt
   const papageiGebiete = () => [...new Set(entdeckteInseln().map(e => GEGENSTAND_DATEN.gebietJeInsel?.[e.insel]))]
     .filter(g => GEGENSTAND_DATEN.gebietWarum?.[g]);
+  // Warum kommt der Pirat (noch) nicht? Nennt genau, was bis zur nächsten Seekarte fehlt.
+  const HOECHSTENS_INSELN = 3; // sonst wird die Nachricht zu lang
+  function papageiSeekarte() {
+    const { insel, preis, fehlenDublonen, unbesiegelt, pause } = seekartenLage();
+    if (!insel) return verdeckteInseln().length
+      ? 'Der Pirat hat gerade keine Seekarte mehr für dich. Für die übrigen Inseln fehlen noch Wörter.'
+      : 'Du hast alle Inseln entdeckt! Mehr Seekarten hat der Pirat nicht.';
+    const geld = `Die nächste Seekarte kostet ${preis} Dublonen. Dir fehlen noch ${fehlenDublonen}.`
+      + (preis > PIRAT_PREIS_START ? ' Je weiter draußen die Insel liegt, desto mehr verlangt der Pirat!' : '');
+    if (!unbesiegelt.length) {
+      if (fehlenDublonen) return geld;
+      return pause ? 'Du hast den Piraten heute weggeschickt. Morgen kommt er mit seiner Seekarte wieder!'
+        : 'Psst! Du hast genug Dublonen für eine Seekarte. Der Pirat wartet schon mit seiner Schriftrolle!';
+    }
+    const zeilen = unbesiegelt.slice(0, HOECHSTENS_INSELN).map(e => `🏝️ ${InselName.titel(e.insel)}: ${undListe(e.muenzen.map(m => m.name))}`);
+    const mehr = unbesiegelt.length - HOECHSTENS_INSELN;
+    if (mehr > 0) zeilen.push(`und noch ${mehr} ${mehr === 1 ? 'Insel' : 'Inseln'}`);
+    const erste = unbesiegelt[0];
+    return [
+      fehlenDublonen ? `${geld} Außerdem musst du erst diese Münzen erobern:`
+        : 'Deine Dublonen reichen schon für eine Seekarte! Der Pirat kommt aber erst, wenn du auch diese Münzen erobert hast:',
+      ...zeilen, papageiInselHilfe(erste.insel, erste.muenzen[0])
+    ].filter(Boolean).join('\n');
+  }
+  // Wie geht es auf dieser Insel weiter? (fehlende Ausrüstung, Wartezeit oder: gleich lossegeln)
+  function papageiInselHilfe(insel, muenze) {
+    const exp = ladeExpeditionen().laufend[insel];
+    if (!exp) {
+      const fehlt = ExpeditionModule.fehlende(state.words, insel, rangIndex(), muenze);
+      if (fehlt.length) return `Für die Fahrt ${InselName.zu(insel)} brauchst du noch: ${undListe(fehlt.map(f => f.text))}.`;
+    }
+    const tage = exp ? expeditionWeiterIn(exp) : 0;
+    return tage ? `${InselName.titel(insel)}: Weiter geht es ${weiterText(tage)}.` : 'Tipp die Insel auf der Schatzkarte im Hafen an!';
+  }
+  // Genug Dublonen, aber der Pirat kommt nicht: Das kann das Kind nicht sehen, darum ruft der Papagei von selbst.
+  // Gibt einen Schlüssel für diese Lage zurück (je Lage ruft er einmal), sonst null.
+  function seekarteBlockiert() {
+    if (serverMode) return null;
+    const { insel, fehlenDublonen, unbesiegelt } = seekartenLage();
+    return insel && !fehlenDublonen && unbesiegelt.length ? [insel, ...unbesiegelt.map(e => e.insel)].join('|') : null;
+  }
   // Tipps zur Lage: was das Kind gerade als Nächstes tun kann
   function papageiLageTipps() {
-    const tipps = [];
+    const tipps = [papageiSeekarte()];
     const status = DailyLearningModule.getStatus();
     const offen = status.goal - status.count;
     if (offen > 0) tipps.push(`Heute fehlen dir noch ${offen} ${offen === 1 ? 'Wort' : 'Wörter'} bis zum Tagesziel. Dafür gibt es ${DUBLONEN_TAGESZIEL} Dublonen!`);
@@ -8625,13 +9277,6 @@ function revealWord() {
         + (dinge.length ? ` Außerdem brauchst du: ${undListe(dinge)}.` : ''));
       else if (dinge.length) tipps.push(`Die Sterne für den Rang ${naechster.name} hast du schon! Es fehlt nur noch: ${undListe(dinge)}.`);
     }
-    if (piratDa()) tipps.push('Psst! Du hast genug Dublonen für eine Seekarte. Der Pirat wartet schon mit seiner Schriftrolle!');
-    const naechsteInsel = piratInsel();
-    const fehlenDublonen = naechsteInsel ? seekartenPreis(naechsteInsel) - dublonenStand() : 0;
-    const unbesiegelt = naechsteInsel && fehlenDublonen <= 0 ? unbesiegelteInsel() : null;
-    if (unbesiegelt) tipps.push(`Deine Dublonen reichen schon für eine Seekarte! Der Pirat kommt aber erst, wenn du ${InselName.wo(unbesiegelt)} Bronze, Silber und Gold erobert hast.`);
-    if (fehlenDublonen > 0) tipps.push(`Die nächste Seekarte kostet ${seekartenPreis(naechsteInsel)} Dublonen. Dir fehlen noch ${fehlenDublonen}.`
-      + (seekartenPreis(naechsteInsel) > PIRAT_PREIS_START ? ' Je weiter draußen die Insel liegt, desto mehr verlangt der Pirat!' : ''));
     const daten = ladeExpeditionen();
     const insel = entdeckteInseln().map(x => x.insel).find(i => {
       const muenze = ExpeditionModule.naechsteMuenze(daten, i);
@@ -8655,6 +9300,8 @@ function revealWord() {
   // Hat der Papagei etwas Neues zu sagen? (dann ruft und wackelt er)
   function papageiHatNeues(phase = papageiPhase()) {
     const b = begleiterDaten();
+    const blockiert = seekarteBlockiert();
+    if (blockiert && b.seekarte !== blockiert) return true;
     if (phase === 'zugeflogen') return !b.begruesst;
     if (phase === 'gefaehrte') return !b.freund || b.tippTag !== DailyLearningModule.getLocalDate();
     return false;
@@ -8668,7 +9315,7 @@ function revealWord() {
     const phase = papageiPhase();
     const neues = papageiHatNeues(phase);
     zeigeFlaschenpost(tab);
-    knopf.hidden = !((tab === 'hafen' || tab === 'treasure') && (neues || phase === 'gefaehrte' || aufbewahrteBauplaene().length));
+    knopf.hidden = !((tab === 'hafen' || tab === 'treasure') && (neues || phase === 'gefaehrte' || aufbewahrteBauplaene().length || seekarteBlockiert()));
     if (knopf.hidden) return;
     knopf.classList.toggle('ruhig', !neues);
     document.getElementById('papagei-ruf').textContent = neues ? 'Krraah!' : 'Tipp?';
@@ -8689,7 +9336,8 @@ function revealWord() {
     const phase = papageiPhase();
     const b = begleiterDaten();
     const plaene = aufbewahrteBauplaene();
-    const vogel = gegenstandBildHtml(PAPAGEI);
+    const vogel = phase === 'besucher' ? '🦜' : gegenstandBildHtml(PAPAGEI);
+    const blockiert = seekarteBlockiert();
     let text, bild = `${vogel}💬`;
     if (phase === 'zugeflogen' && !b.begruesst) {
       text = `Krraah! Hallo, ${RangModule.RAENGE[rangIndex()].name}! Ich bin dir zugeflogen und will auf deinem Schiff bleiben. `
@@ -8701,6 +9349,9 @@ function revealWord() {
         + 'Tipp mich an, wann immer du Hilfe brauchst. Ich erkläre dir alles!';
       bild = `${vogel}❤️`;
       begleiterMerken({ freund: DailyLearningModule.getLocalDate(), tippTag: DailyLearningModule.getLocalDate() });
+    } else if (blockiert && (phase !== 'gefaehrte' || b.seekarte !== blockiert)) {
+      text = `Krraah! ${papageiSeekarte()}`;
+      begleiterMerken({ seekarte: blockiert, tippTag: DailyLearningModule.getLocalDate() });
     } else if (phase === 'gefaehrte') {
       text = `Krraah! ${papageiNaechsterTipp()}`;
     } else if (phase === 'zugeflogen') {
@@ -8726,7 +9377,7 @@ function revealWord() {
         text: phase === 'besucher' ? 'Krraah! Ich bin nur zu Besuch, aber ich hebe deine Baupläne auf. Bau sie in der Werkstatt in der Schatztruhe!'
           : plaene.length > 1 ? 'Krraah! Diese Baupläne hebe ich für dich auf. Bau sie in der Werkstatt in der Schatztruhe!'
           : 'Krraah! Diesen Bauplan hebe ich für dich auf. Bau ihn in der Werkstatt in der Schatztruhe!',
-        bild: `${phase === 'besucher' ? '🦜' : vogel}📜`, plaene
+        bild: `${vogel}📜`, plaene
       });
       if (text) papageiPos++;
     }
@@ -8817,7 +9468,8 @@ function revealWord() {
   // die heute schon gefragt wurden, sind morgen wieder dran. null = kein offenes Wort.
   function expeditionWeiterIn(exp) {
     const tage = ExpeditionModule.offen(state.words, exp).map(w => {
-      if (LeitnerModule.isDue(w)) return 0;
+      if (ExpeditionModule.istDran(exp, w)) return 0;
+      if ((exp.nachholen || []).map(String).includes(String(w.id))) return 1; // Fehlerwort: morgen wieder
       return (w.userdaten?.box ?? 0) === 0 ? 1 : LeitnerModule.tageBisFaellig(w);
     }).filter(n => Number.isFinite(n));
     return tage.length ? Math.min(...tage) : null;
@@ -9905,7 +10557,6 @@ function revealWord() {
     flaschenpostLesen,
     flaschenpostZurWerkstatt,
     klippAntippen,
-    klippWeiter,
     klippErinnern,
     werkstattLeeren,
     werkstattBauen,
