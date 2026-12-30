@@ -8158,7 +8158,7 @@ function revealWord() {
       frech: ['lacht_2', 'Frech! Das könnte von mir sein.', ['Danke. Ahoi!', '!ende'], ['Wie war die Frage noch mal?', 'beste']]
     })
   ];
-  // Der Pirat will einen neuen Fund sehen oder abschwatzen
+  // Gewöhnliche Funde: Spott, aber nie Geld. Dublonen bietet er nur für wenige Artefakte (PIRAT_KAUFT).
   const PIRAT_NACH_FUND = [{
     a: ['gierig', 'Oh, du hast was entdeckt? Zeig mal her!', ['Nur gucken, nicht anfassen!', 'kurz'], ['Nein, das ist meins.', 'geizig']],
     kurz: ['reibt_haende', 'Ich fasse es nur ganz kurz an …', ['Finger weg!', 'geizig'], ['Na gut, kurz.', 'glueck']],
@@ -8172,24 +8172,113 @@ function revealWord() {
     loeffel: ['gierig', 'Einen goldenen Löffel! Damit habe ich Suppe gegessen …', ['Und wo ist er jetzt?', 'schluck'], ['Erzähl es mir morgen.', '!ende']],
     schluck: ['verlegen', 'Äh … verschluckt. Kein Wort mehr davon!', ['Haha! Ahoi!', '!ende'], ['Guten Appetit!', '!ende']]
   }, {
-    a: ['angebot', 'Das funkelt ja! Ist aber nichts wert. 5 Dublonen?', ['Warum willst du es dann?', 'schrott'], ['Das ist zu wenig.', 'zehn']],
-    schrott: ['verlegen', 'Ich … äh … sammle Schrott!', ['Das ist kein Schrott!', 'zehn'], ['So wie deinen Hut?', 'hut']],
-    hut: ['motzig', 'He! Der Hut ist von meiner Oma!', ['Entschuldigung.', 'zehn'], ['Ist deine Oma auch Piratin?', 'oma']],
-    oma: ['erschrocken', 'Die schlimmste von allen! Sie hätte das hier längst.', ['Und was bietest du?', 'zehn'], ['Ich behalte es.', 'schade']],
-    zehn: ['angebot', 'Na gut: 10 Dublonen! Mein letztes Angebot.', ['Einverstanden!', 'leer'], ['Nein, ich behalte es.', 'schade']],
-    leer: ['verlegen', 'Oh. Mein Beutel ist leer. Leihst du mir 10?', ['Nein! Dann behalte ich es.', 'schade'], ['Moment. Wie bitte?', 'tausch']],
-    tausch: ['reibt_haende', 'Du gibst mir 10, ich gebe dir 10. Ganz einfach!', ['Da stimmt was nicht!', 'schade'], ['Und mein Fund?', 'fund']],
-    fund: ['gierig', 'Den behalte ich. Klingt gut, oder?', ['Nein!', 'schade'], ['Noch mal von vorne …', 'zehn']],
-    schade: ['genervt', 'Schade! Du lässt dich einfach nicht reinlegen.', ['Genau. Ahoi!', '!ende'], ['Versuch es morgen wieder!', '!ende']]
+    a: ['lacht', 'Und dafür bist du so weit gesegelt? Haha!', ['Das brauche ich!', 'brauch'], ['Was hast du denn gefunden?', 'socke']],
+    brauch: ['verrueckt', 'So was werfe ich jeden Morgen über Bord!', ['Warum denn?', 'platz'], ['Dann hole ich es mir!', 'gut']],
+    platz: ['prahlt', 'Ich brauche Platz für meine Schätze!', ['Welche Schätze?', 'socke'], ['Ist dein Schiff so klein?', 'gut']],
+    socke: ['prahlt', 'Eine Socke! Mit nur drei Löchern.', ['Ein Loch hat jede Socke.', 'loch'], ['Und die zweite Socke?', 'zwei']],
+    loch: ['denkt', 'Stimmt … Dann sind es nur zwei Löcher zu viel.', ['Gut gerechnet!', 'gut'], ['Und die zweite Socke?', 'zwei']],
+    zwei: ['verlegen', 'Die hat ein Krake. Der braucht ja acht!', ['Haha! Ahoi!', '!ende'], ['Hol sie dir zurück!', 'gut']],
+    gut: ['genervt', 'Ach, nimm dein Zeug und segle los!', ['Mache ich. Ahoi!', '!ende'], ['Tschüss, du Socke!', '!ende']]
+  }, {
+    a: ['laestert', 'Das nennst du einen Fund? Das liegt hier überall rum!', ['Wo denn?', 'wo'], ['Damit baue ich was!', 'bau']],
+    wo: ['denkt', 'Na, da! Nein, da … Moment. Wer hat hier aufgeräumt?', ['Ich nicht! Ich baue was.', 'bau'], ['Hier ist gar nichts.', 'besen']],
+    besen: ['erschrocken', 'Jemand hat gefegt! In einem Piratenlokal! Unerhört!', ['Das war nötig. Ahoi!', '!ende'], ['Ich gehe lieber was bauen.', 'bau']],
+    bau: ['fragt', 'Und was willst du damit bauen?', ['Ein Schiff!', 'schiff'], ['Das verrate ich nicht.', 'geheim']],
+    schiff: ['lacht_2', 'Daraus? Das wird höchstens eine Badeente!', ['Dann eine schnelle Ente!', 'ente'], ['Warte es nur ab!', '!ende']],
+    geheim: ['motzig', 'Pah! Ist mir auch egal. … Ist es groß?', ['Riesig!', 'ente'], ['Kein Wort! Ahoi!', '!ende']],
+    ente: ['verlegen', 'Äh … baust du mir auch so was?', ['Vielleicht. Ahoi!', '!ende'], ['Nur, wenn du nett bist!', '!ende']]
+  }];
+  // Artefakte des Mäusereichs: Der Pirat tut, als wäre alles Seemannsgarn, verrät sich aber von Gebiet zu Gebiet mehr.
+  // Das Kind soll merken: Er hat Interesse, an Klipps Geschichte ist wohl doch etwas dran.
+  // Drei Stufen: Gebiete 1 und 2 (Spott mit ersten Zweifeln), 3 bis 5 (er fragt aus), 6 bis 8 (er glaubt längst daran).
+  const PIRAT_ARTEFAKT = [[{
+    a: ['lacht', 'Und das soll von alten Mäusen sein? Haha!', ['Ja, von den Urahnen!', 'alt'], ['Klipp sagt das.', 'klipp']],
+    alt: ['laestert', 'Pah! Das hat jemand gestern gemacht. Bestimmt!', ['Es ist aber voller Staub.', 'staub'], ['Warum guckst du dann so genau?', 'guck']],
+    staub: ['denkt', 'Hm. Das ist wirklich sehr alter Staub …', ['Siehst du!', 'guck'], ['Hat Klipp also recht?', 'recht']],
+    klipp: ['verrueckt', 'Klipp sagt auch, der Mond ist aus Käse!', ['Und wenn er hier recht hat?', 'recht'], ['Guck es dir doch mal an.', 'staub']],
+    guck: ['verlegen', 'Ich gucke gar nicht! Ich habe was im Auge.', ['Soso. Ahoi!', '!ende'], ['Hat Klipp also recht?', 'recht']],
+    recht: ['motzig', 'Quatsch! Ein altes Ding ist noch kein Königreich.', ['Dann finde ich noch mehr!', '!ende'], ['Warte es nur ab!', '!ende']]
   }, {
     a: ['erschrocken', 'Oh, das sieht alt aus! Bestimmt ist es verflucht.', ['Verflucht? Wie denn?', 'gruen'], ['Ich habe keine Angst.', 'mutig']],
     gruen: ['fluestert', 'Wer es behält, bekommt … grüne Haare!', ['Meine sind noch normal.', 'dauert'], ['Und du willst es haben?', 'hut']],
     dauert: ['gierig', 'Das dauert eben. Gib es lieber mir!', ['Dann wirst du ja grün!', 'hut'], ['Nein!', 'mutig']],
     hut: ['verlegen', 'Äh … ich trage doch einen Hut!', ['Netter Versuch!', 'nichts'], ['Was macht der Fluch noch?', 'huepf']],
     huepf: ['verrueckt', 'Man muss den ganzen Montag rückwärts hüpfen!', ['Klingt lustig!', 'mutig'], ['Und was noch?', 'gruen']],
-    mutig: ['angebot', 'Mutig! Ich gebe dir 3 Dublonen dafür.', ['Nein, ich behalte es.', 'nichts'], ['Für etwas Verfluchtes?', 'hut']],
+    mutig: ['denkt', 'Mutig! Klipp sagt ja auch immer … äh, nichts.', ['Was sagt Klipp?', 'klipp'], ['Du hörst ihm also zu!', 'klipp']],
+    klipp: ['verlegen', 'Ich? Dem Alten? Nie! Höchstens mit einem Ohr.', ['Mit welchem?', 'nichts'], ['Und der Fluch?', 'gruen']],
     nichts: ['motzig', 'Du fällst aber auch auf nichts herein!', ['Nö. Ahoi!', '!ende'], ['Versuch es morgen wieder!', '!ende']]
-  }];
+  }], [{
+    a: ['fragt', 'Wo hast du das gefunden? Ich frage nur aus Langeweile!', ['Auf einer Insel.', 'insel'], ['Warum willst du das wissen?', 'warum']],
+    insel: ['fluestert', 'Wie tief lag es? Links oder rechts vom Baum?', ['Du fragst aber viel!', 'warum'], ['Schreibst du etwa mit?', 'zettel']],
+    warum: ['verlegen', 'Nur so! Es ist mir völlig egal. Also: wo genau?', ['Was ist das für ein Zettel?', 'zettel'], ['Ich denke, das ist Seemannsgarn?', 'garn']],
+    zettel: ['erschrocken', 'Das hier? Das ist … mein Einkaufszettel!', ['Da steht „Mäusereich“!', 'garn'], ['Was kaufst du denn?', 'kauf']],
+    kauf: ['denkt', 'Eier, Brot, ein Königreich … äh, Butter!', ['Ein Königreich?', 'garn'], ['Guten Einkauf! Ahoi!', '!ende']],
+    garn: ['motzig', 'Alles Seemannsgarn! Aber … sehr gutes.', ['Du glaubst Klipp ja doch!', 'nie'], ['Soso. Ahoi!', '!ende']],
+    nie: ['genervt', 'Niemals! Und wehe, du sagst ihm das!', ['Hihi! Versprochen.', '!ende'], ['Mal sehen …', '!ende']]
+  }, {
+    a: ['denkt', 'So etwas macht heute keiner mehr. Merkwürdig …', ['Also ist es alt?', 'alt'], ['Das waren die Mäuse!', 'maus']],
+    alt: ['denkt', 'Uralt. Älter als mein Hut. Und der ist sehr alt!', ['Wer hat es wohl gemacht?', 'maus'], ['Klipp weiß das!', 'klipp']],
+    maus: ['laestert', 'Mäuse? Mit so kleinen Pfoten? Nie im Leben!', ['Wer denn sonst?', 'sonst'], ['Klipp sagt es aber.', 'klipp']],
+    sonst: ['verlegen', 'Äh … sehr kleine Piraten?', ['Mit Schnurrhaaren?', 'klipp'], ['Das glaubst du selbst nicht!', 'klipp']],
+    klipp: ['fluestert', 'Sag mal … Was erzählt der Alte denn noch so?', ['Frag ihn doch selbst!', 'selbst'], ['Interessiert dich das etwa?', 'selbst']],
+    selbst: ['motzig', 'Mich? Da lache ich ja! Ha. Ha.', ['Das klang nicht echt.', '!ende'], ['Klipp beißt nicht. Ahoi!', '!ende']]
+  }], [{
+    a: ['gierig', 'Noch ein Stück! Dann fehlen nur noch … äh, nichts.', ['Zählst du etwa mit?', 'zaehlt'], ['Was fehlt denn noch?', 'fehlt']],
+    zaehlt: ['verlegen', 'Ich übe nur Rechnen! Eins, zwei, Pakuzuma …', ['Das ist der Mäusekönig!', 'koenig'], ['Das ist keine Zahl!', 'koenig']],
+    fehlt: ['fluestert', 'Ein Schiff, ein Plan und … ach, vergiss es!', ['Suchst du die Mäuseinsel?', 'insel'], ['Zählst du etwa mit?', 'zaehlt']],
+    koenig: ['denkt', 'König Pakuzuma … Den gab es nicht. Oder doch?', ['Klipp sagt, es gab ihn.', 'klipp'], ['Suchst du seine Insel?', 'insel']],
+    insel: ['erschrocken', 'Psst! Nicht so laut! Äh … welche Insel?', ['Die von Klipp.', 'klipp'], ['Ich sage nichts. Ahoi!', '!ende']],
+    klipp: ['verlegen', 'Vielleicht … ist Klipp gar nicht so verrückt.', ['Sag ihm das mal!', 'nie'], ['Das wusste ich!', 'nie']],
+    nie: ['motzig', 'Was? Ich habe nichts gesagt! Kein Wort!', ['Doch! Hihi!', '!ende'], ['Na klar. Ahoi!', '!ende']]
+  }, {
+    a: ['reibt_haende', 'Na, mein liebster Seebär! Gut siehst du aus!', ['Was willst du?', 'will'], ['Bist du krank?', 'krank']],
+    krank: ['lacht', 'Haha! Nein, nur nett. Das kennst du noch nicht.', ['Stimmt. Was willst du?', 'will'], ['Das ist mir unheimlich!', 'team']],
+    will: ['gierig', 'Nur wissen, wo noch mehr davon liegt!', ['Ich denke, Klipp spinnt?', 'spinnt'], ['Das sage ich nicht!', 'team']],
+    spinnt: ['denkt', 'Das habe ich nie gesagt! Höchstens … zwanzigmal.', ['Und jetzt glaubst du ihm?', 'glaubt'], ['Entschuldige dich bei ihm!', 'glaubt']],
+    team: ['fluestert', 'Wir teilen! Du suchst, und ich nehme den Schatz.', ['Das ist nicht geteilt!', 'glaubt'], ['Welchen Schatz denn?', 'glaubt']],
+    glaubt: ['erschrocken', 'Ich glaube nur an den Schatz der Mäu… äh, der Möwen!', ['Mäuse, meinst du!', '!ende'], ['Haha! Ahoi!', '!ende']]
+  }]];
+  // Nur für diese drei bietet er Geld, damit das Kind merkt: Das hier ist wertvoll. Der Fund geht nie verloren.
+  const PIRAT_KAUFT = {
+    'Holzfigur': {
+      a: ['angebot', 'Die sieht alt aus! Ist aber nichts wert. 5 Dublonen?', ['Warum willst du sie dann?', 'schrott'], ['Das ist zu wenig.', 'zehn']],
+      schrott: ['verlegen', 'Ich … äh … sammle Schrott!', ['Das ist kein Schrott!', 'zehn'], ['So wie deinen Hut?', 'hut']],
+      hut: ['motzig', 'He! Der Hut ist von meiner Oma!', ['Entschuldigung.', 'zehn'], ['Ist deine Oma auch Piratin?', 'oma']],
+      oma: ['erschrocken', 'Die schlimmste von allen! Sie hätte die Figur längst.', ['Und was bietest du?', 'zehn'], ['Ich behalte sie.', 'schade']],
+      zehn: ['angebot', 'Na gut: 10 Dublonen! Mein letztes Angebot.', ['Einverstanden!', 'leer'], ['Nein, ich behalte sie.', 'schade']],
+      leer: ['verlegen', 'Oh. Mein Beutel ist leer. Leihst du mir 10?', ['Nein! Dann behalte ich sie.', 'schade'], ['Moment. Wie bitte?', 'tausch']],
+      tausch: ['reibt_haende', 'Du gibst mir 10, ich gebe dir 10. Ganz einfach!', ['Da stimmt was nicht!', 'schade'], ['Noch mal von vorne …', 'zehn']],
+      schade: ['denkt', 'Schade! Dabei sagt Klipp, so was ist sehr … äh, hässlich.', ['Du hörst Klipp zu?', 'klipp'], ['Ich finde sie schön. Ahoi!', '!ende']],
+      klipp: ['verlegen', 'Nur aus Versehen! Meine Ohren waren gerade offen.', ['Hihi! Ahoi!', '!ende'], ['Soso, aus Versehen.', '!ende']]
+    },
+    'Steintafel': {
+      a: ['erschrocken', 'Da sind ja Zeichen drauf! Äh … nur Gekritzel. 20 Dublonen?', ['20 für Gekritzel?', 'stopper'], ['Kannst du das lesen?', 'lesen']],
+      stopper: ['verlegen', 'Ich brauche … äh … einen Türstopper!', ['Der ist aber teuer!', 'lesen'], ['Einverstanden!', 'handel']],
+      lesen: ['denkt', 'Nein. Das konnte nur Klipps Großmutter.', ['Woher weißt du das?', 'ertappt'], ['Was steht da wohl?', 'schatz']],
+      schatz: ['gierig', 'Vielleicht der Weg zum Schatz! Äh … oder ein Kuchenrezept.', ['Gibt es den Schatz also?', 'ertappt'], ['Dann behalte ich sie!', 'schade']],
+      handel: ['gierig', 'Her damit! Jetzt finde ich das Mäuserei… äh, die Tür!', ['Das Mäusereich?', 'ertappt'], ['Halt! Ich behalte sie.', 'schade']],
+      ertappt: ['erschrocken', 'Ich habe nie gelauscht! Nicht am Montag und nicht gestern!', ['Du glaubst Klipp!', 'schade'], ['Soso …', 'schade']],
+      schade: ['genervt', 'Behalt deine Tafel! Und kein Wort zu Klipp!', ['Hihi! Ahoi!', '!ende'], ['Klipp wird sich freuen!', '!ende']]
+    },
+    'Sternkarte': {
+      a: ['gierig', '50 Dublonen! Sofort! Und ein fast neuer Zahnstocher!', ['Wofür brauchst du sie?', 'wofuer'], ['Fast neu?', 'zahn']],
+      zahn: ['prahlt', 'Nur zweimal benutzt! Einmal davon von mir.', ['Igitt! Wofür brauchst du sie?', 'wofuer'], ['Einverstanden!', 'handel']],
+      wofuer: ['verlegen', 'Äh … als Tapete. Ich mag Sterne.', ['Du willst zur Mäuseinsel!', 'insel'], ['Das glaube ich dir nicht.', 'insel']],
+      handel: ['gierig', 'Gib schon her! Ich segle heute Nacht noch los!', ['Wohin denn?', 'insel'], ['Halt! Sie gehört mir.', 'recht']],
+      insel: ['erschrocken', 'Klipp sagt doch, die Sterne zeigen den … Mist!', ['Klipp hat also recht!', 'recht'], ['Den Weg zur Insel?', 'recht']],
+      recht: ['motzig', 'Na und? Dann hat er eben recht. Ein einziges Mal!', ['Das sage ich ihm!', '!ende'], ['Die Karte bleibt hier. Ahoi!', '!ende']]
+    }
+  };
+  // Artefakte in der Reihenfolge der Inseln
+  const artefaktNamen = () => Object.values(GEGENSTAND_DATEN.artefakteJeInsel || {}).flat().map(a => a.name);
+  // Zwei Gespräche je Stufe, abwechselnd
+  function artefaktSzene(name) {
+    if (PIRAT_KAUFT[name]) return PIRAT_KAUFT[name];
+    const insel = Object.entries(GEGENSTAND_DATEN.artefakteJeInsel).find(([, liste]) => liste.some(a => a.name === name))[0];
+    const gebiet = KLIPP_GEBIETE.indexOf(GEGENSTAND_DATEN.gebietJeInsel?.[insel]);
+    const stufe = PIRAT_ARTEFAKT[gebiet < 2 ? 0 : gebiet < 5 ? 1 : 2];
+    return stufe[artefaktNamen().indexOf(name) % stufe.length];
+  }
   // Was der Pirat über Klipp sagt: die ersten drei Male der Reihe nach, danach abwechselnd die letzten beiden
   // Nach jedem Gespräch, sobald Klipp im Hafenlokal sitzt
   const PIRAT_ABSCHIED = {
@@ -8371,6 +8460,10 @@ function revealWord() {
       const nr = Number.isSafeInteger(k.spottNr) ? k.spottNr : 0;
       klippMerken({ schiffe: [...new Set([...(k.schiffe || []), ...neu])], spottNr: nr + 1 });
       piratGespraech = { szene: PIRAT_SCHIFF[nr % PIRAT_SCHIFF.length](neu.at(-1)) };
+    } else if (anlass === 'artefakt') {
+      const fund = neueArtefakte()[0];
+      klippMerken({ piratArtefakte: [...new Set([...(k.piratArtefakte || []), fund])], piratArtefaktTag: DailyLearningModule.getLocalDate() });
+      piratGespraech = { szene: artefaktSzene(fund), fund };
     } else if (anlass === 'klipp') {
       piratGespraech = { szene: PIRAT_STELLT_VOR };
     } else {
@@ -8854,19 +8947,28 @@ function revealWord() {
     const gesehen = new Set(klippDaten().schiffe || []);
     return (GEGENSTAND_DATEN.rezepte || []).filter(r => r.schiff).map(r => r.ergebnis).filter(n => istVorhanden(n) && !gesehen.has(n));
   }
-  // Gefundene Gegenstände, die dem Kind schon gehören (Wort ab Box 2)
-  const fundZahl = () => ladeGegenstaende().filter(g => g.quelle === 'gefunden' && istVorhanden(g.name)).length;
+  // Artefakte des Kindes (ab Box 2), über die der Pirat noch nicht gesprochen hat; höchstens eins am Tag
+  function neueArtefakte() {
+    const k = klippDaten();
+    if (k.piratArtefaktTag === DailyLearningModule.getLocalDate()) return [];
+    const besitz = new Set(ladeGegenstaende().map(g => g.name));
+    return artefaktNamen().filter(n => besitz.has(n) && istVorhanden(n) && !(k.piratArtefakte || []).includes(n));
+  }
+  // Gewöhnliche Funde, die dem Kind schon gehören (Wort ab Box 2); Artefakte haben eigene Gespräche
+  const gewoehnlicheFunde = () => ladeGegenstaende().filter(g => g.quelle === 'gefunden' && !artefaktNamen().includes(g.name) && istVorhanden(g.name));
+  const fundZahl = () => gewoehnlicheFunde().length;
   // Um welchen Fund geht es dem Piraten? Der zuletzt dazugekommene: niedrigste Box (gerade erst Box 2), dann zuletzt geübt
   function neuesterFund() {
     const daten = name => GegenstandModule.wortVon(name, state.words)?.userdaten || {};
-    return ladeGegenstaende().filter(g => g.quelle === 'gefunden' && istVorhanden(g.name)).map(g => ({ name: g.name, ...daten(g.name) }))
+    return gewoehnlicheFunde().map(g => ({ name: g.name, ...daten(g.name) }))
       .sort((a, b) => a.box - b.box || String(b.letztePruefung || '').localeCompare(String(a.letztePruefung || '')))[0]?.name || null;
   }
-  // Warum kommt der Pirat? 'schiff', 'angebot' (Seekarte), 'fund', 'klipp' (stellt Klipp vor) oder null
+  // Warum kommt der Pirat? 'schiff', 'artefakt', 'angebot' (Seekarte), 'fund', 'klipp' (stellt Klipp vor) oder null
   function piratAnlass() {
     if (serverMode) return null;
-    // Ein neues Schiff geht vor, sonst wartet es, solange er eine Seekarte loswerden will
+    // Schiff und Artefakt gehen vor, sonst warten sie, solange er eine Seekarte loswerden will
     if (klippGebiet() >= 0 && neueSchiffe().length) return 'schiff';
+    if (klippGebiet() >= 0 && neueArtefakte().length) return 'artefakt';
     if (piratDa()) return 'angebot';
     if (klippGebiet() < 0) return null;
     const k = klippDaten();
