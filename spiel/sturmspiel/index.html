@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>Ladung festhalten!</title>
-<meta name="claude:search" content="Ein Geschicklichkeitsspiel für Kinder. Man belädt ein Schiff mit Kisten, Fässern und einer Schatztruhe und hält es dann im Sturm mit dem Steuerrad gerade, damit möglichst viel Ladung im Hafen ankommt.">
+<meta name="claude:search" content="Ein Geschicklichkeitsspiel für Kinder. Ein Pirat verspricht Dublonen für jedes heil gelieferte Stück. Man belädt ein Schiff mit Kisten, Fässern und einer Schatztruhe und hält es dann im Sturm mit dem Steuerrad gerade, damit möglichst viel Ladung auf der Insel ankommt.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
 <style>
 :root{color-scheme:light}*{box-sizing:border-box}html,body{height:100%}
@@ -18,29 +18,46 @@ button{font:inherit;font-weight:800;border:0;cursor:pointer;touch-action:none}bu
 #ton{pointer-events:auto;white-space:nowrap;background:#fbe9c2;color:inherit;border-radius:16px;min-height:46px;padding:0 14px;font-size:16px}
 #steg{position:fixed;left:0;right:0;bottom:0;padding:10px 12px max(12px,env(safe-area-inset-bottom));background:#7d471b;border-top:7px solid #b9793a;display:flex;align-items:center;justify-content:center;gap:12px}
 #ware{display:flex;flex-wrap:wrap;gap:6px;min-height:64px}.stueck{width:62px;height:62px;border-radius:12px;background:#5b3413;padding:6px;display:grid;place-items:center}.stueck img{max-width:50px;max-height:50px;pointer-events:none}
-#ende{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#0b1a2a66}#karte{background:#fbe9c2;border-radius:24px;padding:22px 26px;max-width:430px;width:100%;text-align:center}
-#karte h1{font-size:30px;line-height:1.1;margin:0 0 8px}#karte p{margin:6px 0 14px}#liste{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}#liste img{height:42px}#liste .weg{opacity:.28;filter:grayscale(1)}
+.decke{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#0b1a2a66}.karte{max-height:100%;overflow:auto;background:#fbe9c2;border-radius:24px;padding:22px 26px;max-width:430px;width:100%;text-align:center}
+.karte h1{font-size:30px;line-height:1.1;margin:0 0 8px}.karte p{margin:6px 0 14px}#liste{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:12px 0}#liste span{display:grid;justify-items:center;font-size:16px;font-weight:800}#liste img{height:38px}#liste .weg img{opacity:.28;filter:grayscale(1)}
+.pirat{display:block;height:min(24vh,190px);margin:0 auto}.karte .rede{background:#fff8e6;border-radius:16px;padding:10px 14px;margin:0 0 12px;font-size:20px}
+#antworten{display:grid;gap:10px}#antworten button{background:#c93423;color:#fff;border-radius:16px;min-height:54px;padding:8px 16px;font-size:19px}#weiter{background:none;color:#6b4a2a;min-height:44px;margin-top:6px;font-size:16px;text-decoration:underline}
+#lohn{display:flex;align-items:center;justify-content:center;gap:10px;font-size:27px}#lohn img{height:52px}
 @media(max-width:700px){#steg{flex-direction:column}#ware{justify-content:center}.stueck{width:52px;height:52px;padding:4px}#ware{min-height:52px}.schild{padding:4px 10px;font-size:16px}#ruf{font-size:16px}#ruf.gefahr{font-size:20px}}
 </style></head><body>
 <canvas id="c" aria-label="Schiff im Sturm"></canvas>
-<div id="oben"><div class="schild"><img src="kiste.webp" alt="Ladung"><span id="zahl">0</span></div><div class="schild" id="weg" hidden><div id="bahn"><i></i></div>Hafen</div><button id="ton">Ton an</button></div>
+<div id="oben"><div class="schild"><img src="kiste.webp" alt="Ladung"><span id="zahl">0</span></div><div class="schild" id="weg" hidden><div id="bahn"><i></i></div><span id="wohin"></span></div><button id="ton">Ton an</button></div>
 <div id="ruf" aria-live="polite"></div>
 <div id="steg"><div id="ware"></div><button class="rot" id="los">Leinen los!</button></div>
-<div id="ende" hidden><div id="karte"><h1 id="titel"></h1><div id="liste"></div><p id="satz"></p><button class="rot" id="nochmal">Neu beladen</button></div></div>
+<div class="decke" id="auftrag" hidden><div class="karte"><img class="pirat" id="gesicht" alt=""><p class="rede" id="rede" aria-live="polite"></p><div id="antworten"></div><button id="weiter">Gespräch überspringen</button></div></div>
+<div class="decke" id="ende" hidden><div class="karte"><img class="pirat" id="endgesicht" alt=""><h1 id="titel"></h1><p class="rede" id="endrede"></p><div id="liste"></div><div id="lohn"><img src="beutel.webp" alt=""><strong id="summe"></strong></div><p id="satz"></p><button class="rot" id="nochmal">Neu beladen</button></div></div>
 <script src="matter.min.js"></script>
 <script>
 {
 // ===== ZUM SELBER ANPASSEN =====
-const WAREN = {          // hoch = Größe, schwer = Gewicht, punkte = Wert, reibung = wie gut es haftet
-  kiste:  { name: 'Kiste',        hoch: 104, schwer: 3,  punkte: 2, reibung: .34 },
-  fass:   { name: 'Fass',         hoch: 100, schwer: 3,  punkte: 2, reibung: .28 },
-  wasser: { name: 'Wasserfass',   hoch: 104, schwer: 4,  punkte: 2, reibung: .28 },
-  truhe:  { name: 'Schatztruhe',  hoch: 88,  schwer: 6,  punkte: 5, reibung: .36 },
-  krug:   { name: 'Tonkrug',      hoch: 74,  schwer: 1.5, punkte: 4, reibung: .32, zerbrechlich: true },
-  koko:   { name: 'Kokosnuss',    hoch: 40,  schwer: .5, punkte: 1, reibung: .3, rund: true } };
+const WAREN = {          // hoch = Größe, schwer = Gewicht, dublonen = Lohn vom Piraten, reibung = wie gut es haftet
+  kiste:  { name: 'Kiste',        hoch: 104, schwer: 3,  dublonen: 1, reibung: .34 },
+  fass:   { name: 'Fass',         hoch: 100, schwer: 3,  dublonen: 1, reibung: .28 },
+  wasser: { name: 'Wasserfass',   hoch: 104, schwer: 4,  dublonen: 1, reibung: .28 },
+  truhe:  { name: 'Schatztruhe',  hoch: 88,  schwer: 6,  dublonen: 3, reibung: .36 },
+  krug:   { name: 'Tonkrug',      hoch: 74,  schwer: 1.5, dublonen: 2, reibung: .32, zerbrechlich: true },
+  koko:   { name: 'Kokosnuss',    hoch: 40,  schwer: .5, dublonen: 1, reibung: .3, rund: true } };
 const AM_STEG = ['kiste', 'kiste', 'kiste', 'fass', 'fass', 'wasser', 'truhe', 'krug', 'koko', 'koko', 'koko'];
+// Der Auftrag des Piraten. Aufbau wie die Gespräche in der App:
+// Schritt: [Gesicht, Satz des Piraten, [Antwort des Kindes, nächster Schritt], …]. Beginn ist „a“, „!los“ nimmt den Auftrag an.
+const INSEL = { name: 'Sturmwald', im: 'im Sturmwald' };
+const AUFTRAG = {
+  a: ['fluestert', `Psst … he, du! Du hast doch meine Karte vom ${INSEL.name}!`, ['Ja, und?', 'freund'], ['Die war ganz schön teuer!', 'teuer']],
+  teuer: ['verlegen', 'Teuer? Fast geschenkt! Aber heute kannst du dir etwas zurückverdienen.', ['Wie denn?', 'freund'], ['Wo ist der Haken?', 'haken']],
+  freund: ['denkt', 'Dort wohnt ein guter Freund von mir. Er wartet auf ein paar Kisten.', ['Warum fährst du nicht selbst?', 'selbst'], ['Was bekomme ich dafür?', 'lohn']],
+  selbst: ['verlegen', 'Ich? Bei dem Sturm? Mein … äh … Holzbein wird so leicht nass.', ['Was ist in den Kisten?', 'inhalt'], ['Was bekomme ich dafür?', 'lohn']],
+  inhalt: ['fluestert', 'Socken. Nur Socken! Und in der Truhe … äh … noch mehr Socken.', ['Na klar. Socken.', 'lohn'], ['Was bekomme ich dafür?', 'lohn']],
+  lohn: ['angebot', 'Dublonen! Für jedes Stück, das heil ankommt. Versprochen, bei meinem Bart!', ['Abgemacht!', '!los'], ['Und wenn etwas ins Wasser fällt?', 'haken']],
+  haken: ['motzig', 'Was untergeht oder zerbricht, bringt nichts. Aber bezahlen musst du es auch nicht.', ['Abgemacht!', '!los'], ['Was bekomme ich noch mal?', 'lohn']] };
+// Was der Pirat am Ende sagt
+const SCHLUSS = { alles: ['lacht', 'Alles heil! Mein Freund tanzt vor Freude!'], viel: ['angebot', 'Gute Fahrt! Und ein Pirat hält sein Wort. Meistens.'], wenig: ['motzig', 'Na ja. Der Rest gehört jetzt den Fischen.'], nichts: ['erschrocken', 'Alles weg?! Meine schönen … Socken!'] };
 const STURM = {
-  dauer: 42,             // Sekunden bis zum Hafen
+  dauer: 42,             // Sekunden bis zur Insel
   schaukeln: [4, 10],    // Grad: am Anfang, am Ende
   grosseWelle: [15, 24], // Grad: erste, letzte große Welle
   grosseWellen: 5,       // wie viele große Wellen
@@ -91,11 +108,15 @@ function ablegen() { if (waren.length < 3 || phase !== 'laden') return; an(); ph
   const n = STURM.grosseWellen, luecke = (STURM.dauer - 9) / n; let seite = Math.random() < .5 ? -1 : 1; wellen = Array.from({ length: n }, (_, i) => { if (Math.random() < .65) seite = -seite; return { t: 6 + i * luecke + Math.random() * 1.5, seite, grad: mix(...STURM.grosseWelle, n > 1 ? i / (n - 1) : 1) }; });
   zaehlen(); ruf('Dreh das Steuerrad und halte das Schiff gerade!'); ton(220, .5, 'sawtooth', .05); }
 let ladung0 = [];
-function ankommen() { phase = 'hafen'; radHand = null; const da = new Set(waren.map(k => k.nr)), punkte = waren.reduce((s, k) => s + WAREN[k.art].punkte, 0), neu = punkte > best; if (neu) { best = punkte; try { localStorage.setItem('sturmfahrt_v1', best); } catch (e) {} }
-  $('titel').textContent = waren.length === geladen ? 'Alles heil im Hafen!' : waren.length ? 'Ihr seid im Hafen!' : 'Leeres Schiff, aber ihr lebt!';
-  $('liste').innerHTML = ladung0.map(l => `<img src="${l.art}.webp" alt="${WAREN[l.art].name}${da.has(l.nr) ? '' : ' (verloren)'}" class="${da.has(l.nr) ? '' : 'weg'}">`).join('');
-  $('satz').textContent = `${waren.length} von ${geladen} Stücken gerettet: ${punkte} ${punkte === 1 ? 'Punkt' : 'Punkte'}. ` + (neu ? 'Das ist dein neuer Rekord!' : `Dein Rekord: ${best}.`) + (waren.length === geladen && geladen < AM_STEG.length ? ' Schaffst du es auch mit mehr Ladung?' : '');
+const geld = n => `${n} ${n === 1 ? 'Dublone' : 'Dublonen'}`;
+function ankommen() { phase = 'hafen'; radHand = null; const da = new Set(waren.map(k => k.nr)), lohn = waren.reduce((s, k) => s + WAREN[k.art].dublonen, 0), neu = lohn > best; if (neu) { best = lohn; try { localStorage.setItem('sturmfahrt_v1', best); } catch (e) {} }
+  const [g, satz] = SCHLUSS[waren.length === geladen ? 'alles' : !waren.length ? 'nichts' : waren.length * 2 >= geladen ? 'viel' : 'wenig'];
+  $('endgesicht').src = `pirat-${g}.webp`; $('endrede').textContent = satz; $('titel').textContent = `Angekommen ${INSEL.im}!`;
+  $('liste').innerHTML = ladung0.map(l => { const ok = da.has(l.nr), w = WAREN[l.art]; return `<span class="${ok ? '' : 'weg'}"><img src="${l.art}.webp" alt="${w.name}${ok ? '' : ' (verloren)'}">${ok ? '+' + w.dublonen : '–'}</span>`; }).join('');
+  $('summe').textContent = geld(lohn); $('satz').textContent = `${waren.length} von ${geladen} sind heil angekommen. ` + (neu ? 'Das ist deine beste Fahrt!' : best ? `Deine beste Fahrt: ${geld(best)}.` : 'Versuch es gleich noch einmal!') + (waren.length === geladen && geladen < AM_STEG.length ? ' Schaffst du auch mehr Ladung?' : '');
   $('ende').hidden = false; ruf(''); [523, 659, 784].forEach((f, i) => ton(f, .4, 'triangle', .1, f, i * .14)); }
+function gespraech(schritt) { if (schritt === '!los') { $('auftrag').hidden = true; laden(); return; } const [g, satz, ...antworten] = AUFTRAG[schritt]; $('auftrag').hidden = false; $('gesicht').src = `pirat-${g}.webp`; $('rede').textContent = satz;
+  $('antworten').replaceChildren(...antworten.map(([t, z]) => { const k = document.createElement('button'); k.textContent = t; k.onclick = () => { an(); ton(300, .08, 'triangle', .07, 420); gespraech(z); }; return k; })); }
 function verloren(k, bruch) { const p = zumBild(k.position.x, k.position.y); weg(k); if (phase === 'laden') { regal(); return; }
   if (bruch) { ton(1900, .15, 'square', .05, 700); rauschen(.2, .15, 5000); for (let i = 0; i < 12; i++) teile.push({ x: p.x, y: p.y, vx: (Math.random() - .5) * 260, vy: -Math.random() * 240, t: 1, f: '#c67a35' }); }
   else treibt.push({ art: k.art, b: k.b, h: k.h, x: p.x, y: p.y, vx: Math.sign(k.position.x) * 60, vy: 40, w: k.angle + neig * G, nass: false }); zaehlen(); }
@@ -117,7 +138,7 @@ function schritt(dt) {
   if (phase === 'fahrt') { fahrt += dt; const t = klemm(fahrt / STURM.dauer, 0, 1), sanft = klemm(fahrt / 3, 0, 1) * klemm((STURM.dauer - fahrt) / 2.5, 0, 1);
     ziel += (Math.sin(zeit * 1.15) * .7 + Math.sin(zeit * .67 + 1) * .5) * mix(...STURM.schaukeln, t) * sanft;
     let warn = null; for (const w of wellen) { const q = fahrt - w.t; if (q > -STURM.warnung && q < 2.2) warn = w; if (q > 0 && q < 3.4) ziel += w.seite * w.grad * Math.sin(Math.PI * q / 3.4); if (q > 0 && !w.laut) { w.laut = true; rauschen(1.8, .22, 700); } }
-    if (warn) ruf(warn.seite > 0 ? 'Große Welle! Nach links steuern!' : 'Große Welle! Nach rechts steuern!', true); else ruf(fahrt < 6 ? 'Dreh das Steuerrad und halte das Schiff gerade!' : fahrt > STURM.dauer - 5 ? 'Der Hafen ist in Sicht!' : ''); warnung = warn;
+    if (warn) ruf(warn.seite > 0 ? 'Große Welle! Nach links steuern!' : 'Große Welle! Nach rechts steuern!', true); else ruf(fahrt < 6 ? 'Dreh das Steuerrad und halte das Schiff gerade!' : fahrt > STURM.dauer - 5 ? `Der ${INSEL.name} ist in Sicht!` : ''); warnung = warn;
     if (tasten) rad = klemm(rad + tasten * dt * 1.8, -1, 1); else if (!radHand) rad *= Math.exp(-dt * 2.2); ziel += rad * STURM.steuer;
     $('bahn').firstChild.style.width = t * 100 + '%'; if (fahrt >= STURM.dauer) ankommen();
     if (fahrt > naechsterBlitz) { naechsterBlitz = fahrt + 7 + Math.random() * 7; blitz = 1; rauschen(2, .2, 220); }
@@ -176,9 +197,10 @@ const auf = e => { if (hand && e.pointerId === hand.id) { const p = handOrt(), h
 addEventListener('pointerup', auf); addEventListener('pointercancel', auf);
 addEventListener('keydown', e => { if (phase === 'fahrt' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) tasten = e.key === 'ArrowLeft' ? -1 : 1; }); addEventListener('keyup', e => { if (e.key.startsWith('Arrow')) tasten = 0; });
 addEventListener('contextmenu', e => e.preventDefault()); addEventListener('resize', masse);
-$('los').onclick = ablegen; $('nochmal').onclick = laden; $('ton').onclick = () => { tonAn = !tonAn; $('ton').textContent = tonAn ? 'Ton an' : 'Ton aus'; };
+$('los').onclick = ablegen; $('nochmal').onclick = laden; $('weiter').onclick = () => gespraech('!los'); $('wohin').textContent = INSEL.name; $('ton').onclick = () => { tonAn = !tonAn; $('ton').textContent = tonAn ? 'Ton an' : 'Ton aus'; };
 let alt = 0, rest = 0; function lauf(t) { const dt = Math.min(.05, (t - alt) / 1000 || 0); alt = t; if (!window.sturm.halt) { rest += dt; while (rest >= 1 / 60) { rest -= 1 / 60; schritt(1 / 60); } } male(dt); requestAnimationFrame(lauf); }
 window.sturm = { schritt, lege, ablegen, laden, halt: false, setzRad: x => { rad = klemm(x, -1, 1); radHand = { id: -9, w: 0 }; }, stand: () => ({ phase, fahrt, neig, dreh, rad, warnung: warnung && warnung.seite, da: waren.map(k => k.art), geladen, orte: waren.map(k => [k.art, Math.round(k.position.x), Math.round(k.position.y), +k.angle.toFixed(2)]) }), radOrt, zumBild };
-masse(); laden(); requestAnimationFrame(lauf);
+for (const g of new Set([...Object.values(AUFTRAG), ...Object.values(SCHLUSS)].map(x => x[0]))) new Image().src = `pirat-${g}.webp`;
+masse(); laden(); ruf(''); gespraech('a'); requestAnimationFrame(lauf);
 }
 </script></body></html>
