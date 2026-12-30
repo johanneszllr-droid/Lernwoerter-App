@@ -2839,9 +2839,12 @@ const InselName = (() => {
 // ============================================================================
 // MODUL 4d: EXPEDITIONEN (Münz-Challenges je Insel = Etikett)
 // Regeln: F-06, F-16 (Münzleiter), F-17 (Truhen-Wörter), F-18 (geschafft), O-24, Entscheidung 04.12.2026:
-// Münzen der Reihe nach, falsches Wort kommt später nochmal, richtig beantwortete nie zweimal.
-// Gespeichert im Profil: expeditionen = { laufend: { <Insel>: { muenze, start, woerter: [ids], geschafft: [ids] } },
-//                                          verdient: [{ insel, muenze, datum, woerter: [ids] }] }
+// Münzen der Reihe nach, richtig beantwortete Wörter nie zweimal.
+// Falsches Wort (30.12.2026): ein anderes, mindestens gleich schweres Wort rückt nach, das falsche kommt in die nächste
+// Expedition der Insel (vorgemerkt) und ist dort ab dem nächsten Tag dran (nachholen).
+// Gespeichert im Profil: expeditionen = { laufend: { <Insel>: { muenze, start, woerter: [ids], geschafft: [ids], nachholen: [ids] } },
+//                                          verdient: [{ insel, muenze, datum, woerter: [ids] }],
+//                                          vorgemerkt: { <Insel>: [ids] } }
 // ============================================================================
 // Expeditionen gibt es nur auf entdeckten Inseln (T-039, siehe entdeckteInseln im UIController).
 
@@ -2856,7 +2859,7 @@ const ExpeditionModule = (() => {
   // Schlüssel aus Lernständen und Sicherungen vor dem 27.12.2026 (F-61)
   const ALTE_MUENZEN = { diamant: 'kristall', atomic: 'rubin' };
   const muenzeNeu = eintrag => ALTE_MUENZEN[eintrag?.muenze] ? { ...eintrag, muenze: ALTE_MUENZEN[eintrag.muenze] } : eintrag;
-  const leer = () => ({ laufend: {}, verdient: [] });
+  const leer = () => ({ laufend: {}, verdient: [], vorgemerkt: {} });
   const dWert = w => SchwierigkeitModule.wert(w.stammdaten);
   const box = w => w.userdaten?.box ?? 0;
 
@@ -2865,7 +2868,8 @@ const ExpeditionModule = (() => {
     const d = daten && typeof daten === 'object' ? daten : {};
     const ergebnis = {
       laufend: d.laufend && typeof d.laufend === 'object' && !Array.isArray(d.laufend) ? { ...d.laufend } : {},
-      verdient: Array.isArray(d.verdient) ? d.verdient : []
+      verdient: Array.isArray(d.verdient) ? d.verdient : [],
+      vorgemerkt: d.vorgemerkt && typeof d.vorgemerkt === 'object' && !Array.isArray(d.vorgemerkt) ? { ...d.vorgemerkt } : {}
     };
     (Array.isArray(altMuenzen) ? altMuenzen : []).forEach(v => {
       if (!v || !v.etikett || !v.muenze) return;
@@ -2976,7 +2980,12 @@ const ExpeditionModule = (() => {
       return [...bevorzugt, ...auffuellen];
     };
     const nachKlasse = liste => muenze.pflicht4 ? ordne(liste) : [...ordne(liste.filter(passt)), ...ordne(liste.filter(w => !passt(w)))];
-    const reihenfolge = [...nachKlasse(ws.filter(w => box(w) !== 6)), ...ordne(ws.filter(w => box(w) === 6))];
+    // Fehlerwörter der vorigen Expedition zuerst; bei Kristall und Rubin bleibt Platz für die schweren Pflichtwörter
+    const merkliste = new Set((daten.vorgemerkt?.[insel] || []).map(String));
+    let platz = muenze.woerter - muenze.pflicht4;
+    const vorgemerkt = ws.filter(w => merkliste.has(String(w.id)) && (dWert(w) === 4 || platz-- > 0));
+    const rest = ws.filter(w => !vorgemerkt.includes(w));
+    const reihenfolge = [...vorgemerkt, ...nachKlasse(rest.filter(w => box(w) !== 6)), ...ordne(rest.filter(w => box(w) === 6))];
     return reihenfolge.slice(0, muenze.woerter).map(w => w.id);
   }
 
@@ -2986,7 +2995,11 @@ const ExpeditionModule = (() => {
     const woerter = auswahl(words, daten, insel, muenze, passt);
     // Truhen-Wörter zählen sofort als geschafft (F-17)
     const geschafft = woerter.filter(id => box(words.find(w => String(w.id) === String(id)) || {}) === 6);
-    daten.laufend[insel] = { muenze: muenze.key, start: DailyLearningModule.getLocalDate(), woerter, geschafft };
+    const dabei = new Set(woerter.map(String));
+    const vorgemerkt = (daten.vorgemerkt?.[insel] || []).map(String);
+    daten.laufend[insel] = { muenze: muenze.key, start: DailyLearningModule.getLocalDate(), woerter, geschafft,
+      nachholen: vorgemerkt.filter(id => dabei.has(id)) };
+    daten.vorgemerkt = { ...daten.vorgemerkt, [insel]: vorgemerkt.filter(id => !dabei.has(id)) };
     return daten.laufend[insel];
   }
 
@@ -3003,6 +3016,41 @@ const ExpeditionModule = (() => {
     const ids = new Set(exp.woerter.map(String));
     const geschafft = new Set(exp.geschafft.map(String));
     return words.filter(w => ids.has(String(w.id)) && !geschafft.has(String(w.id)) && box(w) !== 6);
+  }
+
+  // Ist das Wort in dieser Expedition heute dran? Fehlerwörter (nachholen) warten nicht den Abstand ihrer Box ab,
+  // sondern nur bis zum nächsten Tag: Am selben Tag darf ein falsches Wort nicht noch einmal geschrieben werden.
+  // Eine solche vorgezogene Abfrage zählt nur für die Münze; Box und Termin der Lernbox bleiben unverändert.
+  function istDran(exp, w) {
+    if (w.userdaten?.inselFehler === DailyLearningModule.getLocalDate()) return false;
+    return LeitnerModule.isDue(w) || (exp.nachholen || []).map(String).includes(String(w.id));
+  }
+
+  // Falsche Antwort oder Tipp: In jeder laufenden Expedition mit diesem Wort rückt ein anderes, heute fälliges Wort der
+  // Insel nach, gleich schwer oder schwerer (möglichst gleich schwer). Das Fehlerwort wandert in die nächste Expedition
+  // der Insel. Gibt es keinen Ersatz, bleibt es und ist morgen wieder dran.
+  function falsch(words, daten, wortId, passt = () => true) {
+    const id = String(wortId);
+    const wort = words.find(w => String(w.id) === id);
+    if (!wort) return;
+    wort.userdaten.inselFehler = DailyLearningModule.getLocalDate(); // heute auf keiner Insel nochmal
+    Object.entries(daten.laufend).forEach(([insel, exp]) => {
+      const platz = exp.woerter.map(String).indexOf(id);
+      if (platz < 0 || exp.geschafft.map(String).includes(id)) return;
+      const vorgemerkt = (daten.vorgemerkt?.[insel] || []).map(String);
+      const gesperrt = new Set([...exp.woerter.map(String), ...vorgemerkt]);
+      const schonDran = new Set(daten.verdient.filter(v => v.insel === insel).flatMap(v => v.woerter || []).map(String));
+      const strengeKlasse = !muenzeInfo(exp.muenze)?.pflicht4; // Kristall und Rubin: Klassenstufe gilt nicht (F-64)
+      const rang = w => (strengeKlasse && !passt(w) ? 100 : 0) + dWert(w) * 10 + (schonDran.has(String(w.id)) ? 1 : 0);
+      const ersatz = mische(inselWoerter(words, insel))
+        .filter(w => !gesperrt.has(String(w.id)) && box(w) !== 6 && dWert(w) >= dWert(wort) && LeitnerModule.isDue(w))
+        .sort((a, b) => rang(a) - rang(b))[0];
+      const nachholen = (exp.nachholen || []).map(String).filter(x => x !== id);
+      if (!ersatz) { exp.nachholen = [...nachholen, id]; return; }
+      exp.woerter = [...exp.woerter.slice(0, platz), ...exp.woerter.slice(platz + 1), ersatz.id];
+      exp.nachholen = nachholen;
+      daten.vorgemerkt = { ...daten.vorgemerkt, [insel]: [...vorgemerkt, id] };
+    });
   }
 
   // Richtige Antwort ohne Tipp: Wort in allen laufenden Expeditionen abhaken.
@@ -3024,7 +3072,7 @@ const ExpeditionModule = (() => {
 
   const wertDerMuenzen = daten => daten.verdient.reduce((s, v) => s + (muenzeInfo(v.muenze)?.wert || 0), 0);
 
-  return { LEITER, wertDerMuenzen, leer, normalisiere, nachfolger, inseln, inselWoerter, muenzeInfo, naechsteMuenze, angebot, ausruestungFehlt, rangFehlt, fehlende, starte, fortschritt, offen, richtig };
+  return { LEITER, wertDerMuenzen, leer, normalisiere, nachfolger, inseln, inselWoerter, muenzeInfo, naechsteMuenze, angebot, ausruestungFehlt, rangFehlt, fehlende, starte, fortschritt, offen, istDran, falsch, richtig };
 })();
 
 // ============================================================================
@@ -6063,7 +6111,7 @@ const UIController = (() => {
       // Nur fällige, noch nicht geschaffte Expeditionswörter; Wörterspeicher-Wörter gelten als fällig (F-06)
       const exp = ladeExpeditionen().laufend[state.expeditionInsel];
       if (!exp) return -1;
-      const kandidaten = ExpeditionModule.offen(state.words, exp).filter(w => LeitnerModule.isDue(w));
+      const kandidaten = ExpeditionModule.offen(state.words, exp).filter(w => ExpeditionModule.istDran(exp, w));
       if (!kandidaten.length) return -1;
       const ohneLetztes = kandidaten.filter(w => w.id !== state.lastExpeditionWordId);
       const auswahl = ohneLetztes.length ? ohneLetztes : kandidaten;
@@ -6962,26 +7010,29 @@ function revealWord() {
       if (inTraining) trainingAuswerten(answeredWord, !hadError && !state.helpUsed);
       const inExpedition = state.selectedBoxFilter === 'expedition';
       const ausSpeicher = (answeredWord.userdaten?.box ?? 0) === 0;
-      // Saison-Wörter, die eigentlich noch nicht dran sind, bleiben in ihrer Box (richtig wie falsch)
+      // Saison-Wörter und Fehlerwörter einer Expedition, die eigentlich noch nicht dran sind, bleiben in ihrer Box (richtig wie falsch)
       const inSaison = state.selectedBoxFilter === 'saison';
-      const boxBleibt = inTraining || (inSaison && !LeitnerModule.isDue(answeredWord));
+      const boxBleibt = inTraining || ((inSaison || inExpedition) && !LeitnerModule.isDue(answeredWord));
       const { letztePruefung = null, letzteAntwort } = answeredWord.userdaten || {};
       LeitnerModule.evaluateAnswer(answeredWord, isCorrect, state.words, skipPromotion || boxBleibt, boxBleibt, hadError, rueckfallRegel());
-      // Übungsdeck: Prüfdatum behalten, sonst käme ein fälliges Wort im normalen Lernen erst Tage später dran
-      if (inTraining) {
+      // Übungsdeck: Prüfdatum behalten, sonst käme ein fälliges Wort im normalen Lernen erst Tage später dran.
+      // Vorgezogenes Fehlerwort einer Expedition: ebenso, damit sein Termin in der Lernbox gleich bleibt
+      if (inTraining || (inExpedition && boxBleibt)) {
         answeredWord.userdaten.letztePruefung = letztePruefung;
         if (letzteAntwort === undefined) delete answeredWord.userdaten.letzteAntwort;
         else answeredWord.userdaten.letzteAntwort = letzteAntwort;
-        answeredWord.userdaten.uebungAntwort = hadError ? 'falsch' : 'richtig'; // für die Liste im Übungsdeck
+        if (inTraining) answeredWord.userdaten.uebungAntwort = hadError ? 'falsch' : 'richtig'; // für die Liste im Übungsdeck
       }
       // Expedition: Wörterspeicher-Wort richtig → direkt Box 2 (F-06)
       if ((inExpedition || inSaison) && ausSpeicher && !hadError && !state.helpUsed) answeredWord.userdaten.box = 2;
       if (inExpedition) state.lastExpeditionWordId = answeredWord.id;
       // Im ersten Versuch richtig und ohne Tipp zählt in allen laufenden Expeditionen; richtige Wörter kommen dort nie wieder
       let gewonnen = [];
-      if (!hadError && !state.helpUsed && !inTraining && !serverMode) {
+      // Fehler oder Tipp: Ersatzwort rückt nach, das Fehlerwort kommt in die nächste Expedition der Insel
+      if (!inTraining && !serverMode) {
         const daten = ladeExpeditionen();
-        gewonnen = ExpeditionModule.richtig(state.words, daten, answeredWord.id);
+        if (hadError || state.helpUsed) ExpeditionModule.falsch(state.words, daten, answeredWord.id, klassePasst());
+        else gewonnen = ExpeditionModule.richtig(state.words, daten, answeredWord.id);
         if (!speichereExpeditionen(daten)) alert('Der Expeditions-Fortschritt konnte nicht gespeichert werden.');
       }
       // Saison-Skin (F-49): zählt auch beim normalen Üben, aber nicht auf dem Übungsdeck
@@ -9323,7 +9374,8 @@ function revealWord() {
   // die heute schon gefragt wurden, sind morgen wieder dran. null = kein offenes Wort.
   function expeditionWeiterIn(exp) {
     const tage = ExpeditionModule.offen(state.words, exp).map(w => {
-      if (LeitnerModule.isDue(w)) return 0;
+      if (ExpeditionModule.istDran(exp, w)) return 0;
+      if ((exp.nachholen || []).map(String).includes(String(w.id))) return 1; // Fehlerwort: morgen wieder
       return (w.userdaten?.box ?? 0) === 0 ? 1 : LeitnerModule.tageBisFaellig(w);
     }).filter(n => Number.isFinite(n));
     return tage.length ? Math.min(...tage) : null;
