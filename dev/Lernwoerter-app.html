@@ -424,6 +424,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 @keyframes nebel-weg { from { opacity: 1; } to { opacity: 0; } }
 .pirat-rolle { position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: center; padding: 6px 10px; border: 0; background: none; cursor: pointer; animation: rolle-wackelt 2.4s ease-in-out infinite; }
 .pirat-rolle[hidden], .setting-row[hidden], .pirat-fund[hidden], .pirat-beutel[hidden] { display: none; }
+.pirat-rolle.ruhig { animation: none; }
 .pirat-rolle img { width: auto; height: 80px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
 .pirat-rolle span { margin-top: 2px; padding: 2px 10px; border-radius: 999px; background: #5b3a12; color: #fff6df; font-size: 14px; font-weight: 800; }
 .pirat-rolle:focus-visible { outline: 3px solid #a5b4fc; border-radius: 12px; }
@@ -516,6 +517,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .papagei-knopf:focus-visible { outline: 3px solid #a5b4fc; border-radius: 12px; }
 .papagei-dialog { box-sizing: border-box; width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 18px; border: 3px solid #047857; border-radius: 18px; background: linear-gradient(#065f46, #1e293b); color: #fff6df; }
 .papagei-dialog::backdrop { background: rgba(15,23,42,.75); }
+.papagei-dialog .pirat-blase { white-space: pre-line; }
 .papagei-gross { margin: 0 0 10px; font-size: 56px; text-align: center; }
 .papagei-gross img { width: 110px; height: 110px; object-fit: contain; vertical-align: middle; }
 .papagei-plaene { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
@@ -2839,9 +2841,12 @@ const InselName = (() => {
 // ============================================================================
 // MODUL 4d: EXPEDITIONEN (Münz-Challenges je Insel = Etikett)
 // Regeln: F-06, F-16 (Münzleiter), F-17 (Truhen-Wörter), F-18 (geschafft), O-24, Entscheidung 04.12.2026:
-// Münzen der Reihe nach, falsches Wort kommt später nochmal, richtig beantwortete nie zweimal.
-// Gespeichert im Profil: expeditionen = { laufend: { <Insel>: { muenze, start, woerter: [ids], geschafft: [ids] } },
-//                                          verdient: [{ insel, muenze, datum, woerter: [ids] }] }
+// Münzen der Reihe nach, richtig beantwortete Wörter nie zweimal.
+// Falsches Wort (30.12.2026): ein anderes, mindestens gleich schweres Wort rückt nach, das falsche kommt in die nächste
+// Expedition der Insel (vorgemerkt) und ist dort ab dem nächsten Tag dran (nachholen).
+// Gespeichert im Profil: expeditionen = { laufend: { <Insel>: { muenze, start, woerter: [ids], geschafft: [ids], nachholen: [ids] } },
+//                                          verdient: [{ insel, muenze, datum, woerter: [ids] }],
+//                                          vorgemerkt: { <Insel>: [ids] } }
 // ============================================================================
 // Expeditionen gibt es nur auf entdeckten Inseln (T-039, siehe entdeckteInseln im UIController).
 
@@ -2856,7 +2861,7 @@ const ExpeditionModule = (() => {
   // Schlüssel aus Lernständen und Sicherungen vor dem 27.12.2026 (F-61)
   const ALTE_MUENZEN = { diamant: 'kristall', atomic: 'rubin' };
   const muenzeNeu = eintrag => ALTE_MUENZEN[eintrag?.muenze] ? { ...eintrag, muenze: ALTE_MUENZEN[eintrag.muenze] } : eintrag;
-  const leer = () => ({ laufend: {}, verdient: [] });
+  const leer = () => ({ laufend: {}, verdient: [], vorgemerkt: {} });
   const dWert = w => SchwierigkeitModule.wert(w.stammdaten);
   const box = w => w.userdaten?.box ?? 0;
 
@@ -2865,7 +2870,8 @@ const ExpeditionModule = (() => {
     const d = daten && typeof daten === 'object' ? daten : {};
     const ergebnis = {
       laufend: d.laufend && typeof d.laufend === 'object' && !Array.isArray(d.laufend) ? { ...d.laufend } : {},
-      verdient: Array.isArray(d.verdient) ? d.verdient : []
+      verdient: Array.isArray(d.verdient) ? d.verdient : [],
+      vorgemerkt: d.vorgemerkt && typeof d.vorgemerkt === 'object' && !Array.isArray(d.vorgemerkt) ? { ...d.vorgemerkt } : {}
     };
     (Array.isArray(altMuenzen) ? altMuenzen : []).forEach(v => {
       if (!v || !v.etikett || !v.muenze) return;
@@ -2976,7 +2982,12 @@ const ExpeditionModule = (() => {
       return [...bevorzugt, ...auffuellen];
     };
     const nachKlasse = liste => muenze.pflicht4 ? ordne(liste) : [...ordne(liste.filter(passt)), ...ordne(liste.filter(w => !passt(w)))];
-    const reihenfolge = [...nachKlasse(ws.filter(w => box(w) !== 6)), ...ordne(ws.filter(w => box(w) === 6))];
+    // Fehlerwörter der vorigen Expedition zuerst; bei Kristall und Rubin bleibt Platz für die schweren Pflichtwörter
+    const merkliste = new Set((daten.vorgemerkt?.[insel] || []).map(String));
+    let platz = muenze.woerter - muenze.pflicht4;
+    const vorgemerkt = ws.filter(w => merkliste.has(String(w.id)) && (dWert(w) === 4 || platz-- > 0));
+    const rest = ws.filter(w => !vorgemerkt.includes(w));
+    const reihenfolge = [...vorgemerkt, ...nachKlasse(rest.filter(w => box(w) !== 6)), ...ordne(rest.filter(w => box(w) === 6))];
     return reihenfolge.slice(0, muenze.woerter).map(w => w.id);
   }
 
@@ -2986,7 +2997,11 @@ const ExpeditionModule = (() => {
     const woerter = auswahl(words, daten, insel, muenze, passt);
     // Truhen-Wörter zählen sofort als geschafft (F-17)
     const geschafft = woerter.filter(id => box(words.find(w => String(w.id) === String(id)) || {}) === 6);
-    daten.laufend[insel] = { muenze: muenze.key, start: DailyLearningModule.getLocalDate(), woerter, geschafft };
+    const dabei = new Set(woerter.map(String));
+    const vorgemerkt = (daten.vorgemerkt?.[insel] || []).map(String);
+    daten.laufend[insel] = { muenze: muenze.key, start: DailyLearningModule.getLocalDate(), woerter, geschafft,
+      nachholen: vorgemerkt.filter(id => dabei.has(id)) };
+    daten.vorgemerkt = { ...daten.vorgemerkt, [insel]: vorgemerkt.filter(id => !dabei.has(id)) };
     return daten.laufend[insel];
   }
 
@@ -3003,6 +3018,41 @@ const ExpeditionModule = (() => {
     const ids = new Set(exp.woerter.map(String));
     const geschafft = new Set(exp.geschafft.map(String));
     return words.filter(w => ids.has(String(w.id)) && !geschafft.has(String(w.id)) && box(w) !== 6);
+  }
+
+  // Ist das Wort in dieser Expedition heute dran? Fehlerwörter (nachholen) warten nicht den Abstand ihrer Box ab,
+  // sondern nur bis zum nächsten Tag: Am selben Tag darf ein falsches Wort nicht noch einmal geschrieben werden.
+  // Eine solche vorgezogene Abfrage zählt nur für die Münze; Box und Termin der Lernbox bleiben unverändert.
+  function istDran(exp, w) {
+    if (w.userdaten?.inselFehler === DailyLearningModule.getLocalDate()) return false;
+    return LeitnerModule.isDue(w) || (exp.nachholen || []).map(String).includes(String(w.id));
+  }
+
+  // Falsche Antwort oder Tipp: In jeder laufenden Expedition mit diesem Wort rückt ein anderes, heute fälliges Wort der
+  // Insel nach, gleich schwer oder schwerer (möglichst gleich schwer). Das Fehlerwort wandert in die nächste Expedition
+  // der Insel. Gibt es keinen Ersatz, bleibt es und ist morgen wieder dran.
+  function falsch(words, daten, wortId, passt = () => true) {
+    const id = String(wortId);
+    const wort = words.find(w => String(w.id) === id);
+    if (!wort) return;
+    wort.userdaten.inselFehler = DailyLearningModule.getLocalDate(); // heute auf keiner Insel nochmal
+    Object.entries(daten.laufend).forEach(([insel, exp]) => {
+      const platz = exp.woerter.map(String).indexOf(id);
+      if (platz < 0 || exp.geschafft.map(String).includes(id)) return;
+      const vorgemerkt = (daten.vorgemerkt?.[insel] || []).map(String);
+      const gesperrt = new Set([...exp.woerter.map(String), ...vorgemerkt]);
+      const schonDran = new Set(daten.verdient.filter(v => v.insel === insel).flatMap(v => v.woerter || []).map(String));
+      const strengeKlasse = !muenzeInfo(exp.muenze)?.pflicht4; // Kristall und Rubin: Klassenstufe gilt nicht (F-64)
+      const rang = w => (strengeKlasse && !passt(w) ? 100 : 0) + dWert(w) * 10 + (schonDran.has(String(w.id)) ? 1 : 0);
+      const ersatz = mische(inselWoerter(words, insel))
+        .filter(w => !gesperrt.has(String(w.id)) && box(w) !== 6 && dWert(w) >= dWert(wort) && LeitnerModule.isDue(w))
+        .sort((a, b) => rang(a) - rang(b))[0];
+      const nachholen = (exp.nachholen || []).map(String).filter(x => x !== id);
+      if (!ersatz) { exp.nachholen = [...nachholen, id]; return; }
+      exp.woerter = [...exp.woerter.slice(0, platz), ...exp.woerter.slice(platz + 1), ersatz.id];
+      exp.nachholen = nachholen;
+      daten.vorgemerkt = { ...daten.vorgemerkt, [insel]: [...vorgemerkt, id] };
+    });
   }
 
   // Richtige Antwort ohne Tipp: Wort in allen laufenden Expeditionen abhaken.
@@ -3024,7 +3074,7 @@ const ExpeditionModule = (() => {
 
   const wertDerMuenzen = daten => daten.verdient.reduce((s, v) => s + (muenzeInfo(v.muenze)?.wert || 0), 0);
 
-  return { LEITER, wertDerMuenzen, leer, normalisiere, nachfolger, inseln, inselWoerter, muenzeInfo, naechsteMuenze, angebot, ausruestungFehlt, rangFehlt, fehlende, starte, fortschritt, offen, richtig };
+  return { LEITER, wertDerMuenzen, leer, normalisiere, nachfolger, inseln, inselWoerter, muenzeInfo, naechsteMuenze, angebot, ausruestungFehlt, rangFehlt, fehlende, starte, fortschritt, offen, istDran, falsch, richtig };
 })();
 
 // ============================================================================
@@ -6063,7 +6113,7 @@ const UIController = (() => {
       // Nur fällige, noch nicht geschaffte Expeditionswörter; Wörterspeicher-Wörter gelten als fällig (F-06)
       const exp = ladeExpeditionen().laufend[state.expeditionInsel];
       if (!exp) return -1;
-      const kandidaten = ExpeditionModule.offen(state.words, exp).filter(w => LeitnerModule.isDue(w));
+      const kandidaten = ExpeditionModule.offen(state.words, exp).filter(w => ExpeditionModule.istDran(exp, w));
       if (!kandidaten.length) return -1;
       const ohneLetztes = kandidaten.filter(w => w.id !== state.lastExpeditionWordId);
       const auswahl = ohneLetztes.length ? ohneLetztes : kandidaten;
@@ -6962,26 +7012,29 @@ function revealWord() {
       if (inTraining) trainingAuswerten(answeredWord, !hadError && !state.helpUsed);
       const inExpedition = state.selectedBoxFilter === 'expedition';
       const ausSpeicher = (answeredWord.userdaten?.box ?? 0) === 0;
-      // Saison-Wörter, die eigentlich noch nicht dran sind, bleiben in ihrer Box (richtig wie falsch)
+      // Saison-Wörter und Fehlerwörter einer Expedition, die eigentlich noch nicht dran sind, bleiben in ihrer Box (richtig wie falsch)
       const inSaison = state.selectedBoxFilter === 'saison';
-      const boxBleibt = inTraining || (inSaison && !LeitnerModule.isDue(answeredWord));
+      const boxBleibt = inTraining || ((inSaison || inExpedition) && !LeitnerModule.isDue(answeredWord));
       const { letztePruefung = null, letzteAntwort } = answeredWord.userdaten || {};
       LeitnerModule.evaluateAnswer(answeredWord, isCorrect, state.words, skipPromotion || boxBleibt, boxBleibt, hadError, rueckfallRegel());
-      // Übungsdeck: Prüfdatum behalten, sonst käme ein fälliges Wort im normalen Lernen erst Tage später dran
-      if (inTraining) {
+      // Übungsdeck: Prüfdatum behalten, sonst käme ein fälliges Wort im normalen Lernen erst Tage später dran.
+      // Vorgezogenes Fehlerwort einer Expedition: ebenso, damit sein Termin in der Lernbox gleich bleibt
+      if (inTraining || (inExpedition && boxBleibt)) {
         answeredWord.userdaten.letztePruefung = letztePruefung;
         if (letzteAntwort === undefined) delete answeredWord.userdaten.letzteAntwort;
         else answeredWord.userdaten.letzteAntwort = letzteAntwort;
-        answeredWord.userdaten.uebungAntwort = hadError ? 'falsch' : 'richtig'; // für die Liste im Übungsdeck
+        if (inTraining) answeredWord.userdaten.uebungAntwort = hadError ? 'falsch' : 'richtig'; // für die Liste im Übungsdeck
       }
       // Expedition: Wörterspeicher-Wort richtig → direkt Box 2 (F-06)
       if ((inExpedition || inSaison) && ausSpeicher && !hadError && !state.helpUsed) answeredWord.userdaten.box = 2;
       if (inExpedition) state.lastExpeditionWordId = answeredWord.id;
       // Im ersten Versuch richtig und ohne Tipp zählt in allen laufenden Expeditionen; richtige Wörter kommen dort nie wieder
       let gewonnen = [];
-      if (!hadError && !state.helpUsed && !inTraining && !serverMode) {
+      // Fehler oder Tipp: Ersatzwort rückt nach, das Fehlerwort kommt in die nächste Expedition der Insel
+      if (!inTraining && !serverMode) {
         const daten = ladeExpeditionen();
-        gewonnen = ExpeditionModule.richtig(state.words, daten, answeredWord.id);
+        if (hadError || state.helpUsed) ExpeditionModule.falsch(state.words, daten, answeredWord.id, klassePasst());
+        else gewonnen = ExpeditionModule.richtig(state.words, daten, answeredWord.id);
         if (!speichereExpeditionen(daten)) alert('Der Expeditions-Fortschritt konnte nicht gespeichert werden.');
       }
       // Saison-Skin (F-49): zählt auch beim normalen Üben, aber nicht auf dem Übungsdeck
@@ -7989,7 +8042,7 @@ function revealWord() {
   // Gespräche mit dem Piraten (F-65): kurze Sätze, immer mindestens zwei Antworten, manche führen im Kreis.
   // Aufbau: Name des Schritts: [Gesicht, Satz des Piraten, [Antwort des Kindes, nächster Schritt], …]. Beginn ist immer „a“.
   // Das Gesicht ist ein Name aus PIRAT_GESICHTER und passt zum Satz.
-  // Ziele mit „!“: !ende (Fenster zu), !kaufen, !ablehnen (Pirat kommt morgen wieder), !klipp (zu Klipp), !zurueck
+  // Ziele mit „!“: !ende (Abschied, siehe piratAbschied), !raus (Fenster zu), !kaufen, !ablehnen (Pirat kommt morgen wieder), !klipp (zu Klipp), !zurueck
   // (weiter, wo das Kind vorher war). Ein Fund geht nie verloren: Auf jeden faulen Handel folgt ein Rückzieher.
   const PIRAT_GESICHTER = {
     karte: 'Der Pirat hält eine Seekarte hin', angebot: 'Der Pirat hält zwei Goldmünzen hoch', denkt: 'Der Pirat denkt nach',
@@ -8138,6 +8191,10 @@ function revealWord() {
     nichts: ['motzig', 'Du fällst aber auch auf nichts herein!', ['Nö. Ahoi!', '!ende'], ['Versuch es morgen wieder!', '!ende']]
   }];
   // Was der Pirat über Klipp sagt: die ersten drei Male der Reihe nach, danach abwechselnd die letzten beiden
+  // Nach jedem Gespräch, sobald Klipp im Hafenlokal sitzt
+  const PIRAT_ABSCHIED = {
+    a: ['laestert', 'Ich bin fertig mit dir! Der Alte da hinten hat aber noch Zeit.', ['👂 Zu Klipp gehen', '!klipp'], ['Tschüss, ihr beiden!', '!raus']]
+  };
   const ZU_KLIPP = [['👂 Zu Klipp gehen', '!klipp'], ['Zurück zum Piraten', '!zurueck']];
   const PIRAT_KLIPP = [{
     a: ['laestert', 'Der da? Das ist der alte Klipp. Vergiss ihn!', ['Warum denn?', 'garn'], ['Fährt er zur See?', 'riech']],
@@ -8196,19 +8253,33 @@ function revealWord() {
   // Die nächste Seekarte gibt es erst, wenn jede entdeckte Insel besiegelt ist: Bronze, Silber und Gold erobert.
   // Münzen, für die eine Insel zu wenige Wörter hat, zählen nicht mit, sonst ginge es nie weiter.
   const SIEGEL_MUENZEN = ExpeditionModule.LEITER.slice(0, ExpeditionModule.LEITER.findIndex(m => m.key === 'gold') + 1);
-  function unbesiegelteInsel() {
+  // Je Insel die Münzen, die noch fehlen: [{ insel, muenzen }]. Leer = alles besiegelt.
+  function unbesiegelteInseln() {
     const daten = ladeExpeditionen();
     const spielbar = new Set(ExpeditionModule.inseln(state.words));
-    return entdeckteInseln().map(e => e.insel).find(insel => {
-      const muenze = spielbar.has(insel) && ExpeditionModule.naechsteMuenze(daten, insel);
-      return muenze && SIEGEL_MUENZEN.includes(muenze) && ExpeditionModule.angebot(state.words, insel, muenze).ok;
-    }) || null;
+    return entdeckteInseln().filter(e => spielbar.has(e.insel)).map(({ insel }) => {
+      const naechste = SIEGEL_MUENZEN.indexOf(ExpeditionModule.naechsteMuenze(daten, insel));
+      const offen = naechste < 0 ? [] : SIEGEL_MUENZEN.slice(naechste);
+      const zuWenig = offen.findIndex(m => !ExpeditionModule.angebot(state.words, insel, m).ok);
+      return { insel, muenzen: zuWenig < 0 ? offen : offen.slice(0, zuWenig) };
+    }).filter(e => e.muenzen.length);
+  }
+  // Was fehlt bis zur nächsten Seekarte? Alle Bedingungen an einer Stelle, für den Piraten und den Papagei.
+  // insel null = es gibt keine Karte mehr zu kaufen
+  function seekartenLage() {
+    const insel = piratInsel();
+    const preis = insel ? seekartenPreis(insel) : 0;
+    return {
+      insel, preis,
+      fehlenDublonen: insel ? Math.max(0, preis - dublonenStand()) : 0,
+      unbesiegelt: insel ? unbesiegelteInseln() : [],
+      pause: piratDaten().pause === DailyLearningModule.getLocalDate()
+    };
   }
   function piratDa() {
     if (serverMode) return false;
-    const { pause } = piratDaten();
-    const insel = piratInsel();
-    return Boolean(insel) && !unbesiegelteInsel() && dublonenStand() >= seekartenPreis(insel) && pause !== DailyLearningModule.getLocalDate();
+    const { insel, fehlenDublonen, unbesiegelt, pause } = seekartenLage();
+    return Boolean(insel) && !fehlenDublonen && !unbesiegelt.length && !pause;
   }
   // Nur im Hafen und in der Schatztruhe, damit beim Üben nichts ablenkt.
   // Der Pirat kommt mit einer Seekarte oder, seit Klipp (22.12.2026), auch nach einem neuen Schiff oder Fund.
@@ -8217,7 +8288,15 @@ function revealWord() {
     piratTab = tab;
     const rolle = document.getElementById('pirat-rolle');
     const anlass = (tab === 'hafen' || tab === 'treasure') ? piratAnlass() : null;
-    rolle.hidden = !anlass;
+    // Ohne Pirat sitzt im Hafen Klipp an dieser Stelle, damit das Kind ihn immer besuchen kann
+    const klipp = !anlass && tab === 'hafen' && klippImHafen();
+    rolle.hidden = !anlass && !klipp;
+    rolle.classList.toggle('ruhig', klipp);
+    if (klipp) {
+      rolle.querySelector('img').src = './images/klipp.webp';
+      rolle.querySelector('span').textContent = 'Klipp';
+      rolle.setAttribute('aria-label', 'Den alten Klipp besuchen');
+    }
     if (!anlass) return;
     const angebot = anlass === 'angebot';
     rolle.querySelector('img').src = angebot ? './images/schatzkarte-rolle.webp' : './images/pirat-haendler.webp';
@@ -8254,7 +8333,7 @@ function revealWord() {
     // Klipp sitzt hinten, solange der Pirat nicht gerade über ihn redet
     const klipp = document.getElementById('klipp-hinten');
     klipp.hidden = Boolean(piratVorher) || klippGebiet() < 0;
-    klipp.classList.toggle('winkt', !klippVorgestellt());
+    klipp.classList.toggle('winkt', !klippVorgestellt() || (piratGespraech.szene === PIRAT_ABSCHIED && !klippHeuteErzaehlt()));
     antwortenZeigen('pirat-antworten', antworten);
     if (document.getElementById('pirat-dialog').open) document.getElementById('pirat-text').focus();
   }
@@ -8263,12 +8342,24 @@ function revealWord() {
     else if (ziel === '!ablehnen') piratAblehnen();
     else if (ziel === '!klipp') klippOeffnen();
     else if (ziel === '!zurueck') piratZurueck();
-    else if (ziel === '!ende') document.getElementById('pirat-dialog').close();
+    else if (ziel === '!ende') piratAbschied();
+    else if (ziel === '!raus') document.getElementById('pirat-dialog').close();
     else piratZeige(ziel);
+  }
+  // Ende eines Gesprächs: erst zurück zur Stelle vor dem Abstecher zu Klipp, sonst verabschiedet sich der Pirat, und
+  // das Kind kann noch zu Klipp gehen. Beim Vorstellen (PIRAT_STELLT_VOR) wurde das schon gefragt.
+  function piratAbschied() {
+    if (piratVorher) { piratZurueck(); return; }
+    if (klippGebiet() < 0 || [PIRAT_ABSCHIED, PIRAT_STELLT_VOR].includes(piratGespraech.szene)) {
+      document.getElementById('pirat-dialog').close();
+      return;
+    }
+    piratGespraech = { szene: PIRAT_ABSCHIED };
+    piratZeige('a');
   }
   function piratOeffnen() {
     const anlass = piratAnlass();
-    if (!anlass) return;
+    if (!anlass) { if (klippImHafen()) klippBesuchen(); return; }
     const k = klippDaten();
     if (anlass === 'angebot') {
       const insel = piratInsel();
@@ -8731,6 +8822,11 @@ function revealWord() {
   const KLIPP_FERTIG = {
     a: ['Hehe, für heute habe ich genug erzählt. Mein Hals ist schon ganz trocken!', ['Erzähl die letzte noch mal!', '!nochmal'], ['Dann bis morgen!', '!ende']]
   };
+  // Besuch im Hafen vor dem Tagesziel: Die neue Geschichte gibt es erst danach
+  const KLIPP_WARTET = nochmal => ({
+    a: ['Hallo, Kleines! Schaff erst dein Tagesziel. Dann erzähle ich dir etwas Neues!',
+      nochmal ? ['Erzähl die letzte noch mal!', '!nochmal'] : ['Au ja, ich beeile mich!', '!ende'], ['Bis später, Klipp!', '!ende']]
+  });
   // Neutrale Antworten für die Erklärung direkt beim Fund (der Text steht in artefakteJeInsel und wird dafür geteilt)
   const KLIPP_NACHFRAGEN = [['Erzähl weiter!', 'Wirklich?'], ['Und was noch?', 'Spannend!']];
   const KLIPP_TSCHUESS = ['Danke, Klipp!', 'Das ist ja toll!'];
@@ -8897,6 +8993,13 @@ function revealWord() {
   function klippOeffnen() {
     if (klippGebiet() < 0) return;
     klippStarten([klippHeuteErzaehlt() ? { szene: KLIPP_FERTIG } : klippHeute()]);
+  }
+  // Klipp direkt im Hafen besuchen, auch wenn der Pirat nicht da ist (erst, wenn das Kind ihn kennt)
+  const klippImHafen = () => !serverMode && klippGebiet() >= 0 && klippVorgestellt();
+  function klippBesuchen() {
+    const { count, goal } = DailyLearningModule.getStatus();
+    if (klippHeuteErzaehlt() || count >= goal) { klippOeffnen(); return; }
+    klippStarten([{ szene: KLIPP_WARTET(Boolean(klippGeschichte(klippDaten().zuletztErzaehlt))) }]);
   }
   // Jeden Tag einmal von selbst, sobald das Tagesziel erreicht ist. danach: läuft, sobald das Fenster zu ist.
   // Gibt false zurück, wenn Klipp heute nichts (mehr) erzählt.
@@ -9066,7 +9169,8 @@ function revealWord() {
   //  besucher   – das Kind hat ihn noch nicht: er sitzt nur da, wenn er Baupläne aufbewahrt (F-54)
   //  zugeflogen – ab Rang Schiffsjunge gehört er zu den Gegenständen, sein Wort liegt in Box 1 (❓)
   //  gefaehrte  – Wort ab Box 2: er sitzt immer im Hafen und in der Schatztruhe, gibt Tipps und erklärt das Spiel
-  // Profilfeld `begleiter`: { begruesst, freund, tippTag, lageNr, erklNr, zuletzt }
+  // Reichen die Dublonen, fehlen aber Münzen für die nächste Seekarte, erklärt er das in jeder Phase (seekarteBlockiert).
+  // Profilfeld `begleiter`: { begruesst, freund, tippTag, lageNr, erklNr, zuletzt, seekarte }
   const PAPAGEI = 'Papagei';
   const begleiterDaten = () => StorageModule.getProfilDaten('begleiter') || {};
   const begleiterMerken = neu => StorageModule.setProfilDaten({ begleiter: { ...begleiterDaten(), ...neu } });
@@ -9104,7 +9208,8 @@ function revealWord() {
     'Dein Rang geht nie verloren, auch wenn mal ein paar Sterne fehlen.',
     'In der Werkstatt in der Schatztruhe baust du neue Gegenstände. Die Zutaten bleiben dir dabei erhalten!',
     'Ein Gegenstand mit ❓ gehört dir erst, wenn du sein Wort einmal richtig geschrieben hast. So wie ich!',
-    'Mit Dublonen kaufst du beim Piraten Seekarten. So entdeckst du neue Inseln. Je weiter draußen eine Insel liegt, desto teurer ist die Karte. Erobere vorher auf jeder entdeckten Insel Bronze, Silber und Gold!',
+    'Mit Dublonen kaufst du beim Piraten Seekarten. So entdeckst du neue Inseln. Je weiter draußen eine Insel liegt, desto teurer ist die Karte.',
+    'Der Pirat kommt nur, wenn zwei Dinge stimmen:\n1. Du hast genug Dublonen.\n2. Du hast auf allen entdeckten Inseln Bronze, Silber und Gold erobert.\nSchickst du ihn weg, kommt er am nächsten Tag wieder.',
     'Tipp auf der Schatzkarte eine entdeckte Insel an. Dort kannst du Expeditionen starten und Münzen erobern.',
     'Lieber jeden Tag ein bisschen üben als einmal ganz viel. So bleiben die Wörter im Kopf!',
     'Merk dir eins, Schiffskamerad: Jedes Meeresgebiet hat seine eigenen Gefahren. Darum braucht jedes sein eigenes Schiff und seine eigene Ausrüstung. Frag mich, ich weiß alles darüber!',
@@ -9113,9 +9218,50 @@ function revealWord() {
   // Gebiete der entdeckten Inseln (je einmal, in Reihenfolge der Karte), für die es eine Erklärung gibt
   const papageiGebiete = () => [...new Set(entdeckteInseln().map(e => GEGENSTAND_DATEN.gebietJeInsel?.[e.insel]))]
     .filter(g => GEGENSTAND_DATEN.gebietWarum?.[g]);
+  // Warum kommt der Pirat (noch) nicht? Nennt genau, was bis zur nächsten Seekarte fehlt.
+  const HOECHSTENS_INSELN = 3; // sonst wird die Nachricht zu lang
+  function papageiSeekarte() {
+    const { insel, preis, fehlenDublonen, unbesiegelt, pause } = seekartenLage();
+    if (!insel) return verdeckteInseln().length
+      ? 'Der Pirat hat gerade keine Seekarte mehr für dich. Für die übrigen Inseln fehlen noch Wörter.'
+      : 'Du hast alle Inseln entdeckt! Mehr Seekarten hat der Pirat nicht.';
+    const geld = `Die nächste Seekarte kostet ${preis} Dublonen. Dir fehlen noch ${fehlenDublonen}.`
+      + (preis > PIRAT_PREIS_START ? ' Je weiter draußen die Insel liegt, desto mehr verlangt der Pirat!' : '');
+    if (!unbesiegelt.length) {
+      if (fehlenDublonen) return geld;
+      return pause ? 'Du hast den Piraten heute weggeschickt. Morgen kommt er mit seiner Seekarte wieder!'
+        : 'Psst! Du hast genug Dublonen für eine Seekarte. Der Pirat wartet schon mit seiner Schriftrolle!';
+    }
+    const zeilen = unbesiegelt.slice(0, HOECHSTENS_INSELN).map(e => `🏝️ ${InselName.titel(e.insel)}: ${undListe(e.muenzen.map(m => m.name))}`);
+    const mehr = unbesiegelt.length - HOECHSTENS_INSELN;
+    if (mehr > 0) zeilen.push(`und noch ${mehr} ${mehr === 1 ? 'Insel' : 'Inseln'}`);
+    const erste = unbesiegelt[0];
+    return [
+      fehlenDublonen ? `${geld} Außerdem musst du erst diese Münzen erobern:`
+        : 'Deine Dublonen reichen schon für eine Seekarte! Der Pirat kommt aber erst, wenn du auch diese Münzen erobert hast:',
+      ...zeilen, papageiInselHilfe(erste.insel, erste.muenzen[0])
+    ].filter(Boolean).join('\n');
+  }
+  // Wie geht es auf dieser Insel weiter? (fehlende Ausrüstung, Wartezeit oder: gleich lossegeln)
+  function papageiInselHilfe(insel, muenze) {
+    const exp = ladeExpeditionen().laufend[insel];
+    if (!exp) {
+      const fehlt = ExpeditionModule.fehlende(state.words, insel, rangIndex(), muenze);
+      if (fehlt.length) return `Für die Fahrt ${InselName.zu(insel)} brauchst du noch: ${undListe(fehlt.map(f => f.text))}.`;
+    }
+    const tage = exp ? expeditionWeiterIn(exp) : 0;
+    return tage ? `${InselName.titel(insel)}: Weiter geht es ${weiterText(tage)}.` : 'Tipp die Insel auf der Schatzkarte im Hafen an!';
+  }
+  // Genug Dublonen, aber der Pirat kommt nicht: Das kann das Kind nicht sehen, darum ruft der Papagei von selbst.
+  // Gibt einen Schlüssel für diese Lage zurück (je Lage ruft er einmal), sonst null.
+  function seekarteBlockiert() {
+    if (serverMode) return null;
+    const { insel, fehlenDublonen, unbesiegelt } = seekartenLage();
+    return insel && !fehlenDublonen && unbesiegelt.length ? [insel, ...unbesiegelt.map(e => e.insel)].join('|') : null;
+  }
   // Tipps zur Lage: was das Kind gerade als Nächstes tun kann
   function papageiLageTipps() {
-    const tipps = [];
+    const tipps = [papageiSeekarte()];
     const status = DailyLearningModule.getStatus();
     const offen = status.goal - status.count;
     if (offen > 0) tipps.push(`Heute fehlen dir noch ${offen} ${offen === 1 ? 'Wort' : 'Wörter'} bis zum Tagesziel. Dafür gibt es ${DUBLONEN_TAGESZIEL} Dublonen!`);
@@ -9131,13 +9277,6 @@ function revealWord() {
         + (dinge.length ? ` Außerdem brauchst du: ${undListe(dinge)}.` : ''));
       else if (dinge.length) tipps.push(`Die Sterne für den Rang ${naechster.name} hast du schon! Es fehlt nur noch: ${undListe(dinge)}.`);
     }
-    if (piratDa()) tipps.push('Psst! Du hast genug Dublonen für eine Seekarte. Der Pirat wartet schon mit seiner Schriftrolle!');
-    const naechsteInsel = piratInsel();
-    const fehlenDublonen = naechsteInsel ? seekartenPreis(naechsteInsel) - dublonenStand() : 0;
-    const unbesiegelt = naechsteInsel && fehlenDublonen <= 0 ? unbesiegelteInsel() : null;
-    if (unbesiegelt) tipps.push(`Deine Dublonen reichen schon für eine Seekarte! Der Pirat kommt aber erst, wenn du ${InselName.wo(unbesiegelt)} Bronze, Silber und Gold erobert hast.`);
-    if (fehlenDublonen > 0) tipps.push(`Die nächste Seekarte kostet ${seekartenPreis(naechsteInsel)} Dublonen. Dir fehlen noch ${fehlenDublonen}.`
-      + (seekartenPreis(naechsteInsel) > PIRAT_PREIS_START ? ' Je weiter draußen die Insel liegt, desto mehr verlangt der Pirat!' : ''));
     const daten = ladeExpeditionen();
     const insel = entdeckteInseln().map(x => x.insel).find(i => {
       const muenze = ExpeditionModule.naechsteMuenze(daten, i);
@@ -9161,6 +9300,8 @@ function revealWord() {
   // Hat der Papagei etwas Neues zu sagen? (dann ruft und wackelt er)
   function papageiHatNeues(phase = papageiPhase()) {
     const b = begleiterDaten();
+    const blockiert = seekarteBlockiert();
+    if (blockiert && b.seekarte !== blockiert) return true;
     if (phase === 'zugeflogen') return !b.begruesst;
     if (phase === 'gefaehrte') return !b.freund || b.tippTag !== DailyLearningModule.getLocalDate();
     return false;
@@ -9174,7 +9315,7 @@ function revealWord() {
     const phase = papageiPhase();
     const neues = papageiHatNeues(phase);
     zeigeFlaschenpost(tab);
-    knopf.hidden = !((tab === 'hafen' || tab === 'treasure') && (neues || phase === 'gefaehrte' || aufbewahrteBauplaene().length));
+    knopf.hidden = !((tab === 'hafen' || tab === 'treasure') && (neues || phase === 'gefaehrte' || aufbewahrteBauplaene().length || seekarteBlockiert()));
     if (knopf.hidden) return;
     knopf.classList.toggle('ruhig', !neues);
     document.getElementById('papagei-ruf').textContent = neues ? 'Krraah!' : 'Tipp?';
@@ -9195,7 +9336,8 @@ function revealWord() {
     const phase = papageiPhase();
     const b = begleiterDaten();
     const plaene = aufbewahrteBauplaene();
-    const vogel = gegenstandBildHtml(PAPAGEI);
+    const vogel = phase === 'besucher' ? '🦜' : gegenstandBildHtml(PAPAGEI);
+    const blockiert = seekarteBlockiert();
     let text, bild = `${vogel}💬`;
     if (phase === 'zugeflogen' && !b.begruesst) {
       text = `Krraah! Hallo, ${RangModule.RAENGE[rangIndex()].name}! Ich bin dir zugeflogen und will auf deinem Schiff bleiben. `
@@ -9207,6 +9349,9 @@ function revealWord() {
         + 'Tipp mich an, wann immer du Hilfe brauchst. Ich erkläre dir alles!';
       bild = `${vogel}❤️`;
       begleiterMerken({ freund: DailyLearningModule.getLocalDate(), tippTag: DailyLearningModule.getLocalDate() });
+    } else if (blockiert && (phase !== 'gefaehrte' || b.seekarte !== blockiert)) {
+      text = `Krraah! ${papageiSeekarte()}`;
+      begleiterMerken({ seekarte: blockiert, tippTag: DailyLearningModule.getLocalDate() });
     } else if (phase === 'gefaehrte') {
       text = `Krraah! ${papageiNaechsterTipp()}`;
     } else if (phase === 'zugeflogen') {
@@ -9232,7 +9377,7 @@ function revealWord() {
         text: phase === 'besucher' ? 'Krraah! Ich bin nur zu Besuch, aber ich hebe deine Baupläne auf. Bau sie in der Werkstatt in der Schatztruhe!'
           : plaene.length > 1 ? 'Krraah! Diese Baupläne hebe ich für dich auf. Bau sie in der Werkstatt in der Schatztruhe!'
           : 'Krraah! Diesen Bauplan hebe ich für dich auf. Bau ihn in der Werkstatt in der Schatztruhe!',
-        bild: `${phase === 'besucher' ? '🦜' : vogel}📜`, plaene
+        bild: `${vogel}📜`, plaene
       });
       if (text) papageiPos++;
     }
@@ -9323,7 +9468,8 @@ function revealWord() {
   // die heute schon gefragt wurden, sind morgen wieder dran. null = kein offenes Wort.
   function expeditionWeiterIn(exp) {
     const tage = ExpeditionModule.offen(state.words, exp).map(w => {
-      if (LeitnerModule.isDue(w)) return 0;
+      if (ExpeditionModule.istDran(exp, w)) return 0;
+      if ((exp.nachholen || []).map(String).includes(String(w.id))) return 1; // Fehlerwort: morgen wieder
       return (w.userdaten?.box ?? 0) === 0 ? 1 : LeitnerModule.tageBisFaellig(w);
     }).filter(n => Number.isFinite(n));
     return tage.length ? Math.min(...tage) : null;
