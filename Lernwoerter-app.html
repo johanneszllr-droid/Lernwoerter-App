@@ -8862,12 +8862,13 @@ function revealWord() {
     return ladeGegenstaende().filter(g => g.quelle === 'gefunden' && istVorhanden(g.name)).map(g => ({ name: g.name, ...daten(g.name) }))
       .sort((a, b) => a.box - b.box || String(b.letztePruefung || '').localeCompare(String(a.letztePruefung || '')))[0]?.name || null;
   }
-  // Warum kommt der Pirat? 'angebot' (Seekarte), 'schiff', 'fund', 'klipp' (stellt Klipp vor) oder null
+  // Warum kommt der Pirat? 'schiff', 'angebot' (Seekarte), 'fund', 'klipp' (stellt Klipp vor) oder null
   function piratAnlass() {
     if (serverMode) return null;
+    // Ein neues Schiff geht vor, sonst wartet es, solange er eine Seekarte loswerden will
+    if (klippGebiet() >= 0 && neueSchiffe().length) return 'schiff';
     if (piratDa()) return 'angebot';
     if (klippGebiet() < 0) return null;
-    if (neueSchiffe().length) return 'schiff';
     const k = klippDaten();
     if (!Number.isSafeInteger(k.funde)) klippMerken({ funde: fundZahl() }); // erste Zählung: alte Funde zählen nicht
     else if (fundZahl() > k.funde) return 'fund';
