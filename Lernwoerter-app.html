@@ -516,6 +516,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .papagei-knopf:focus-visible { outline: 3px solid #a5b4fc; border-radius: 12px; }
 .papagei-dialog { box-sizing: border-box; width: min(520px, calc(100vw - 16px)); max-height: calc(100dvh - 16px); overflow: auto; padding: 18px; border: 3px solid #047857; border-radius: 18px; background: linear-gradient(#065f46, #1e293b); color: #fff6df; }
 .papagei-dialog::backdrop { background: rgba(15,23,42,.75); }
+.papagei-dialog .pirat-blase { white-space: pre-line; }
 .papagei-gross { margin: 0 0 10px; font-size: 56px; text-align: center; }
 .papagei-gross img { width: 110px; height: 110px; object-fit: contain; vertical-align: middle; }
 .papagei-plaene { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
@@ -8247,19 +8248,33 @@ function revealWord() {
   // Die nächste Seekarte gibt es erst, wenn jede entdeckte Insel besiegelt ist: Bronze, Silber und Gold erobert.
   // Münzen, für die eine Insel zu wenige Wörter hat, zählen nicht mit, sonst ginge es nie weiter.
   const SIEGEL_MUENZEN = ExpeditionModule.LEITER.slice(0, ExpeditionModule.LEITER.findIndex(m => m.key === 'gold') + 1);
-  function unbesiegelteInsel() {
+  // Je Insel die Münzen, die noch fehlen: [{ insel, muenzen }]. Leer = alles besiegelt.
+  function unbesiegelteInseln() {
     const daten = ladeExpeditionen();
     const spielbar = new Set(ExpeditionModule.inseln(state.words));
-    return entdeckteInseln().map(e => e.insel).find(insel => {
-      const muenze = spielbar.has(insel) && ExpeditionModule.naechsteMuenze(daten, insel);
-      return muenze && SIEGEL_MUENZEN.includes(muenze) && ExpeditionModule.angebot(state.words, insel, muenze).ok;
-    }) || null;
+    return entdeckteInseln().filter(e => spielbar.has(e.insel)).map(({ insel }) => {
+      const naechste = SIEGEL_MUENZEN.indexOf(ExpeditionModule.naechsteMuenze(daten, insel));
+      const offen = naechste < 0 ? [] : SIEGEL_MUENZEN.slice(naechste);
+      const zuWenig = offen.findIndex(m => !ExpeditionModule.angebot(state.words, insel, m).ok);
+      return { insel, muenzen: zuWenig < 0 ? offen : offen.slice(0, zuWenig) };
+    }).filter(e => e.muenzen.length);
+  }
+  // Was fehlt bis zur nächsten Seekarte? Alle Bedingungen an einer Stelle, für den Piraten und den Papagei.
+  // insel null = es gibt keine Karte mehr zu kaufen
+  function seekartenLage() {
+    const insel = piratInsel();
+    const preis = insel ? seekartenPreis(insel) : 0;
+    return {
+      insel, preis,
+      fehlenDublonen: insel ? Math.max(0, preis - dublonenStand()) : 0,
+      unbesiegelt: insel ? unbesiegelteInseln() : [],
+      pause: piratDaten().pause === DailyLearningModule.getLocalDate()
+    };
   }
   function piratDa() {
     if (serverMode) return false;
-    const { pause } = piratDaten();
-    const insel = piratInsel();
-    return Boolean(insel) && !unbesiegelteInsel() && dublonenStand() >= seekartenPreis(insel) && pause !== DailyLearningModule.getLocalDate();
+    const { insel, fehlenDublonen, unbesiegelt, pause } = seekartenLage();
+    return Boolean(insel) && !fehlenDublonen && !unbesiegelt.length && !pause;
   }
   // Nur im Hafen und in der Schatztruhe, damit beim Üben nichts ablenkt.
   // Der Pirat kommt mit einer Seekarte oder, seit Klipp (22.12.2026), auch nach einem neuen Schiff oder Fund.
@@ -9117,7 +9132,8 @@ function revealWord() {
   //  besucher   – das Kind hat ihn noch nicht: er sitzt nur da, wenn er Baupläne aufbewahrt (F-54)
   //  zugeflogen – ab Rang Schiffsjunge gehört er zu den Gegenständen, sein Wort liegt in Box 1 (❓)
   //  gefaehrte  – Wort ab Box 2: er sitzt immer im Hafen und in der Schatztruhe, gibt Tipps und erklärt das Spiel
-  // Profilfeld `begleiter`: { begruesst, freund, tippTag, lageNr, erklNr, zuletzt }
+  // Reichen die Dublonen, fehlen aber Münzen für die nächste Seekarte, erklärt er das in jeder Phase (seekarteBlockiert).
+  // Profilfeld `begleiter`: { begruesst, freund, tippTag, lageNr, erklNr, zuletzt, seekarte }
   const PAPAGEI = 'Papagei';
   const begleiterDaten = () => StorageModule.getProfilDaten('begleiter') || {};
   const begleiterMerken = neu => StorageModule.setProfilDaten({ begleiter: { ...begleiterDaten(), ...neu } });
@@ -9155,7 +9171,8 @@ function revealWord() {
     'Dein Rang geht nie verloren, auch wenn mal ein paar Sterne fehlen.',
     'In der Werkstatt in der Schatztruhe baust du neue Gegenstände. Die Zutaten bleiben dir dabei erhalten!',
     'Ein Gegenstand mit ❓ gehört dir erst, wenn du sein Wort einmal richtig geschrieben hast. So wie ich!',
-    'Mit Dublonen kaufst du beim Piraten Seekarten. So entdeckst du neue Inseln. Je weiter draußen eine Insel liegt, desto teurer ist die Karte. Erobere vorher auf jeder entdeckten Insel Bronze, Silber und Gold!',
+    'Mit Dublonen kaufst du beim Piraten Seekarten. So entdeckst du neue Inseln. Je weiter draußen eine Insel liegt, desto teurer ist die Karte.',
+    'Der Pirat kommt nur, wenn zwei Dinge stimmen:\n1. Du hast genug Dublonen.\n2. Du hast auf allen entdeckten Inseln Bronze, Silber und Gold erobert.\nSchickst du ihn weg, kommt er am nächsten Tag wieder.',
     'Tipp auf der Schatzkarte eine entdeckte Insel an. Dort kannst du Expeditionen starten und Münzen erobern.',
     'Lieber jeden Tag ein bisschen üben als einmal ganz viel. So bleiben die Wörter im Kopf!',
     'Merk dir eins, Schiffskamerad: Jedes Meeresgebiet hat seine eigenen Gefahren. Darum braucht jedes sein eigenes Schiff und seine eigene Ausrüstung. Frag mich, ich weiß alles darüber!',
@@ -9164,9 +9181,50 @@ function revealWord() {
   // Gebiete der entdeckten Inseln (je einmal, in Reihenfolge der Karte), für die es eine Erklärung gibt
   const papageiGebiete = () => [...new Set(entdeckteInseln().map(e => GEGENSTAND_DATEN.gebietJeInsel?.[e.insel]))]
     .filter(g => GEGENSTAND_DATEN.gebietWarum?.[g]);
+  // Warum kommt der Pirat (noch) nicht? Nennt genau, was bis zur nächsten Seekarte fehlt.
+  const HOECHSTENS_INSELN = 3; // sonst wird die Nachricht zu lang
+  function papageiSeekarte() {
+    const { insel, preis, fehlenDublonen, unbesiegelt, pause } = seekartenLage();
+    if (!insel) return verdeckteInseln().length
+      ? 'Der Pirat hat gerade keine Seekarte mehr für dich. Für die übrigen Inseln fehlen noch Wörter.'
+      : 'Du hast alle Inseln entdeckt! Mehr Seekarten hat der Pirat nicht.';
+    const geld = `Die nächste Seekarte kostet ${preis} Dublonen. Dir fehlen noch ${fehlenDublonen}.`
+      + (preis > PIRAT_PREIS_START ? ' Je weiter draußen die Insel liegt, desto mehr verlangt der Pirat!' : '');
+    if (!unbesiegelt.length) {
+      if (fehlenDublonen) return geld;
+      return pause ? 'Du hast den Piraten heute weggeschickt. Morgen kommt er mit seiner Seekarte wieder!'
+        : 'Psst! Du hast genug Dublonen für eine Seekarte. Der Pirat wartet schon mit seiner Schriftrolle!';
+    }
+    const zeilen = unbesiegelt.slice(0, HOECHSTENS_INSELN).map(e => `🏝️ ${InselName.titel(e.insel)}: ${undListe(e.muenzen.map(m => m.name))}`);
+    const mehr = unbesiegelt.length - HOECHSTENS_INSELN;
+    if (mehr > 0) zeilen.push(`und noch ${mehr} ${mehr === 1 ? 'Insel' : 'Inseln'}`);
+    const erste = unbesiegelt[0];
+    return [
+      fehlenDublonen ? `${geld} Außerdem musst du erst diese Münzen erobern:`
+        : 'Deine Dublonen reichen schon für eine Seekarte! Der Pirat kommt aber erst, wenn du auch diese Münzen erobert hast:',
+      ...zeilen, papageiInselHilfe(erste.insel, erste.muenzen[0])
+    ].filter(Boolean).join('\n');
+  }
+  // Wie geht es auf dieser Insel weiter? (fehlende Ausrüstung, Wartezeit oder: gleich lossegeln)
+  function papageiInselHilfe(insel, muenze) {
+    const exp = ladeExpeditionen().laufend[insel];
+    if (!exp) {
+      const fehlt = ExpeditionModule.fehlende(state.words, insel, rangIndex(), muenze);
+      if (fehlt.length) return `Für die Fahrt ${InselName.zu(insel)} brauchst du noch: ${undListe(fehlt.map(f => f.text))}.`;
+    }
+    const tage = exp ? expeditionWeiterIn(exp) : 0;
+    return tage ? `${InselName.titel(insel)}: Weiter geht es ${weiterText(tage)}.` : 'Tipp die Insel auf der Schatzkarte im Hafen an!';
+  }
+  // Genug Dublonen, aber der Pirat kommt nicht: Das kann das Kind nicht sehen, darum ruft der Papagei von selbst.
+  // Gibt einen Schlüssel für diese Lage zurück (je Lage ruft er einmal), sonst null.
+  function seekarteBlockiert() {
+    if (serverMode) return null;
+    const { insel, fehlenDublonen, unbesiegelt } = seekartenLage();
+    return insel && !fehlenDublonen && unbesiegelt.length ? [insel, ...unbesiegelt.map(e => e.insel)].join('|') : null;
+  }
   // Tipps zur Lage: was das Kind gerade als Nächstes tun kann
   function papageiLageTipps() {
-    const tipps = [];
+    const tipps = [papageiSeekarte()];
     const status = DailyLearningModule.getStatus();
     const offen = status.goal - status.count;
     if (offen > 0) tipps.push(`Heute fehlen dir noch ${offen} ${offen === 1 ? 'Wort' : 'Wörter'} bis zum Tagesziel. Dafür gibt es ${DUBLONEN_TAGESZIEL} Dublonen!`);
@@ -9182,13 +9240,6 @@ function revealWord() {
         + (dinge.length ? ` Außerdem brauchst du: ${undListe(dinge)}.` : ''));
       else if (dinge.length) tipps.push(`Die Sterne für den Rang ${naechster.name} hast du schon! Es fehlt nur noch: ${undListe(dinge)}.`);
     }
-    if (piratDa()) tipps.push('Psst! Du hast genug Dublonen für eine Seekarte. Der Pirat wartet schon mit seiner Schriftrolle!');
-    const naechsteInsel = piratInsel();
-    const fehlenDublonen = naechsteInsel ? seekartenPreis(naechsteInsel) - dublonenStand() : 0;
-    const unbesiegelt = naechsteInsel && fehlenDublonen <= 0 ? unbesiegelteInsel() : null;
-    if (unbesiegelt) tipps.push(`Deine Dublonen reichen schon für eine Seekarte! Der Pirat kommt aber erst, wenn du ${InselName.wo(unbesiegelt)} Bronze, Silber und Gold erobert hast.`);
-    if (fehlenDublonen > 0) tipps.push(`Die nächste Seekarte kostet ${seekartenPreis(naechsteInsel)} Dublonen. Dir fehlen noch ${fehlenDublonen}.`
-      + (seekartenPreis(naechsteInsel) > PIRAT_PREIS_START ? ' Je weiter draußen die Insel liegt, desto mehr verlangt der Pirat!' : ''));
     const daten = ladeExpeditionen();
     const insel = entdeckteInseln().map(x => x.insel).find(i => {
       const muenze = ExpeditionModule.naechsteMuenze(daten, i);
@@ -9212,6 +9263,8 @@ function revealWord() {
   // Hat der Papagei etwas Neues zu sagen? (dann ruft und wackelt er)
   function papageiHatNeues(phase = papageiPhase()) {
     const b = begleiterDaten();
+    const blockiert = seekarteBlockiert();
+    if (blockiert && b.seekarte !== blockiert) return true;
     if (phase === 'zugeflogen') return !b.begruesst;
     if (phase === 'gefaehrte') return !b.freund || b.tippTag !== DailyLearningModule.getLocalDate();
     return false;
@@ -9225,7 +9278,7 @@ function revealWord() {
     const phase = papageiPhase();
     const neues = papageiHatNeues(phase);
     zeigeFlaschenpost(tab);
-    knopf.hidden = !((tab === 'hafen' || tab === 'treasure') && (neues || phase === 'gefaehrte' || aufbewahrteBauplaene().length));
+    knopf.hidden = !((tab === 'hafen' || tab === 'treasure') && (neues || phase === 'gefaehrte' || aufbewahrteBauplaene().length || seekarteBlockiert()));
     if (knopf.hidden) return;
     knopf.classList.toggle('ruhig', !neues);
     document.getElementById('papagei-ruf').textContent = neues ? 'Krraah!' : 'Tipp?';
@@ -9246,7 +9299,8 @@ function revealWord() {
     const phase = papageiPhase();
     const b = begleiterDaten();
     const plaene = aufbewahrteBauplaene();
-    const vogel = gegenstandBildHtml(PAPAGEI);
+    const vogel = phase === 'besucher' ? '🦜' : gegenstandBildHtml(PAPAGEI);
+    const blockiert = seekarteBlockiert();
     let text, bild = `${vogel}💬`;
     if (phase === 'zugeflogen' && !b.begruesst) {
       text = `Krraah! Hallo, ${RangModule.RAENGE[rangIndex()].name}! Ich bin dir zugeflogen und will auf deinem Schiff bleiben. `
@@ -9258,6 +9312,9 @@ function revealWord() {
         + 'Tipp mich an, wann immer du Hilfe brauchst. Ich erkläre dir alles!';
       bild = `${vogel}❤️`;
       begleiterMerken({ freund: DailyLearningModule.getLocalDate(), tippTag: DailyLearningModule.getLocalDate() });
+    } else if (blockiert && (phase !== 'gefaehrte' || b.seekarte !== blockiert)) {
+      text = `Krraah! ${papageiSeekarte()}`;
+      begleiterMerken({ seekarte: blockiert, tippTag: DailyLearningModule.getLocalDate() });
     } else if (phase === 'gefaehrte') {
       text = `Krraah! ${papageiNaechsterTipp()}`;
     } else if (phase === 'zugeflogen') {
@@ -9283,7 +9340,7 @@ function revealWord() {
         text: phase === 'besucher' ? 'Krraah! Ich bin nur zu Besuch, aber ich hebe deine Baupläne auf. Bau sie in der Werkstatt in der Schatztruhe!'
           : plaene.length > 1 ? 'Krraah! Diese Baupläne hebe ich für dich auf. Bau sie in der Werkstatt in der Schatztruhe!'
           : 'Krraah! Diesen Bauplan hebe ich für dich auf. Bau ihn in der Werkstatt in der Schatztruhe!',
-        bild: `${phase === 'besucher' ? '🦜' : vogel}📜`, plaene
+        bild: `${vogel}📜`, plaene
       });
       if (text) papageiPos++;
     }
