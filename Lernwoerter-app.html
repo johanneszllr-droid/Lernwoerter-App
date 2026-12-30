@@ -424,6 +424,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 @keyframes nebel-weg { from { opacity: 1; } to { opacity: 0; } }
 .pirat-rolle { position: fixed; right: 16px; bottom: calc(96px + env(safe-area-inset-bottom)); z-index: 41; display: flex; flex-direction: column; align-items: center; padding: 6px 10px; border: 0; background: none; cursor: pointer; animation: rolle-wackelt 2.4s ease-in-out infinite; }
 .pirat-rolle[hidden], .setting-row[hidden], .pirat-fund[hidden], .pirat-beutel[hidden] { display: none; }
+.pirat-rolle.ruhig { animation: none; }
 .pirat-rolle img { width: auto; height: 80px; filter: drop-shadow(0 4px 6px rgba(0,0,0,.35)); }
 .pirat-rolle span { margin-top: 2px; padding: 2px 10px; border-radius: 999px; background: #5b3a12; color: #fff6df; font-size: 14px; font-weight: 800; }
 .pirat-rolle:focus-visible { outline: 3px solid #a5b4fc; border-radius: 12px; }
@@ -8041,7 +8042,7 @@ function revealWord() {
   // Gespräche mit dem Piraten (F-65): kurze Sätze, immer mindestens zwei Antworten, manche führen im Kreis.
   // Aufbau: Name des Schritts: [Gesicht, Satz des Piraten, [Antwort des Kindes, nächster Schritt], …]. Beginn ist immer „a“.
   // Das Gesicht ist ein Name aus PIRAT_GESICHTER und passt zum Satz.
-  // Ziele mit „!“: !ende (Fenster zu), !kaufen, !ablehnen (Pirat kommt morgen wieder), !klipp (zu Klipp), !zurueck
+  // Ziele mit „!“: !ende (Abschied, siehe piratAbschied), !raus (Fenster zu), !kaufen, !ablehnen (Pirat kommt morgen wieder), !klipp (zu Klipp), !zurueck
   // (weiter, wo das Kind vorher war). Ein Fund geht nie verloren: Auf jeden faulen Handel folgt ein Rückzieher.
   const PIRAT_GESICHTER = {
     karte: 'Der Pirat hält eine Seekarte hin', angebot: 'Der Pirat hält zwei Goldmünzen hoch', denkt: 'Der Pirat denkt nach',
@@ -8190,6 +8191,10 @@ function revealWord() {
     nichts: ['motzig', 'Du fällst aber auch auf nichts herein!', ['Nö. Ahoi!', '!ende'], ['Versuch es morgen wieder!', '!ende']]
   }];
   // Was der Pirat über Klipp sagt: die ersten drei Male der Reihe nach, danach abwechselnd die letzten beiden
+  // Nach jedem Gespräch, sobald Klipp im Hafenlokal sitzt
+  const PIRAT_ABSCHIED = {
+    a: ['laestert', 'Ich bin fertig mit dir! Der Alte da hinten hat aber noch Zeit.', ['👂 Zu Klipp gehen', '!klipp'], ['Tschüss, ihr beiden!', '!raus']]
+  };
   const ZU_KLIPP = [['👂 Zu Klipp gehen', '!klipp'], ['Zurück zum Piraten', '!zurueck']];
   const PIRAT_KLIPP = [{
     a: ['laestert', 'Der da? Das ist der alte Klipp. Vergiss ihn!', ['Warum denn?', 'garn'], ['Fährt er zur See?', 'riech']],
@@ -8283,7 +8288,15 @@ function revealWord() {
     piratTab = tab;
     const rolle = document.getElementById('pirat-rolle');
     const anlass = (tab === 'hafen' || tab === 'treasure') ? piratAnlass() : null;
-    rolle.hidden = !anlass;
+    // Ohne Pirat sitzt im Hafen Klipp an dieser Stelle, damit das Kind ihn immer besuchen kann
+    const klipp = !anlass && tab === 'hafen' && klippImHafen();
+    rolle.hidden = !anlass && !klipp;
+    rolle.classList.toggle('ruhig', klipp);
+    if (klipp) {
+      rolle.querySelector('img').src = './images/klipp.webp';
+      rolle.querySelector('span').textContent = 'Klipp';
+      rolle.setAttribute('aria-label', 'Den alten Klipp besuchen');
+    }
     if (!anlass) return;
     const angebot = anlass === 'angebot';
     rolle.querySelector('img').src = angebot ? './images/schatzkarte-rolle.webp' : './images/pirat-haendler.webp';
@@ -8320,7 +8333,7 @@ function revealWord() {
     // Klipp sitzt hinten, solange der Pirat nicht gerade über ihn redet
     const klipp = document.getElementById('klipp-hinten');
     klipp.hidden = Boolean(piratVorher) || klippGebiet() < 0;
-    klipp.classList.toggle('winkt', !klippVorgestellt());
+    klipp.classList.toggle('winkt', !klippVorgestellt() || (piratGespraech.szene === PIRAT_ABSCHIED && !klippHeuteErzaehlt()));
     antwortenZeigen('pirat-antworten', antworten);
     if (document.getElementById('pirat-dialog').open) document.getElementById('pirat-text').focus();
   }
@@ -8329,12 +8342,24 @@ function revealWord() {
     else if (ziel === '!ablehnen') piratAblehnen();
     else if (ziel === '!klipp') klippOeffnen();
     else if (ziel === '!zurueck') piratZurueck();
-    else if (ziel === '!ende') document.getElementById('pirat-dialog').close();
+    else if (ziel === '!ende') piratAbschied();
+    else if (ziel === '!raus') document.getElementById('pirat-dialog').close();
     else piratZeige(ziel);
+  }
+  // Ende eines Gesprächs: erst zurück zur Stelle vor dem Abstecher zu Klipp, sonst verabschiedet sich der Pirat, und
+  // das Kind kann noch zu Klipp gehen. Beim Vorstellen (PIRAT_STELLT_VOR) wurde das schon gefragt.
+  function piratAbschied() {
+    if (piratVorher) { piratZurueck(); return; }
+    if (klippGebiet() < 0 || [PIRAT_ABSCHIED, PIRAT_STELLT_VOR].includes(piratGespraech.szene)) {
+      document.getElementById('pirat-dialog').close();
+      return;
+    }
+    piratGespraech = { szene: PIRAT_ABSCHIED };
+    piratZeige('a');
   }
   function piratOeffnen() {
     const anlass = piratAnlass();
-    if (!anlass) return;
+    if (!anlass) { if (klippImHafen()) klippBesuchen(); return; }
     const k = klippDaten();
     if (anlass === 'angebot') {
       const insel = piratInsel();
@@ -8797,6 +8822,11 @@ function revealWord() {
   const KLIPP_FERTIG = {
     a: ['Hehe, für heute habe ich genug erzählt. Mein Hals ist schon ganz trocken!', ['Erzähl die letzte noch mal!', '!nochmal'], ['Dann bis morgen!', '!ende']]
   };
+  // Besuch im Hafen vor dem Tagesziel: Die neue Geschichte gibt es erst danach
+  const KLIPP_WARTET = nochmal => ({
+    a: ['Hallo, Kleines! Schaff erst dein Tagesziel. Dann erzähle ich dir etwas Neues!',
+      nochmal ? ['Erzähl die letzte noch mal!', '!nochmal'] : ['Au ja, ich beeile mich!', '!ende'], ['Bis später, Klipp!', '!ende']]
+  });
   // Neutrale Antworten für die Erklärung direkt beim Fund (der Text steht in artefakteJeInsel und wird dafür geteilt)
   const KLIPP_NACHFRAGEN = [['Erzähl weiter!', 'Wirklich?'], ['Und was noch?', 'Spannend!']];
   const KLIPP_TSCHUESS = ['Danke, Klipp!', 'Das ist ja toll!'];
@@ -8963,6 +8993,13 @@ function revealWord() {
   function klippOeffnen() {
     if (klippGebiet() < 0) return;
     klippStarten([klippHeuteErzaehlt() ? { szene: KLIPP_FERTIG } : klippHeute()]);
+  }
+  // Klipp direkt im Hafen besuchen, auch wenn der Pirat nicht da ist (erst, wenn das Kind ihn kennt)
+  const klippImHafen = () => !serverMode && klippGebiet() >= 0 && klippVorgestellt();
+  function klippBesuchen() {
+    const { count, goal } = DailyLearningModule.getStatus();
+    if (klippHeuteErzaehlt() || count >= goal) { klippOeffnen(); return; }
+    klippStarten([{ szene: KLIPP_WARTET(Boolean(klippGeschichte(klippDaten().zuletztErzaehlt))) }]);
   }
   // Jeden Tag einmal von selbst, sobald das Tagesziel erreicht ist. danach: läuft, sobald das Fenster zu ist.
   // Gibt false zurück, wenn Klipp heute nichts (mehr) erzählt.
