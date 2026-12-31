@@ -67,6 +67,8 @@
  .menu-backdrop[hidden] { display: none; }
  .nav-tab { width: 100%; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 0; border-radius: 13px; background: transparent; color: #475569; font-size: 14px; font-weight: 650; text-align: left; white-space: nowrap; cursor: pointer; transition: background .18s ease, color .18s ease; }
  .nav-tab small { display: block; margin-top: 1px; color: #64748b; font-size: 11px; font-weight: 600; white-space: normal; }
+ .nav-tab small#nav-update-hinweis { color: #047857; font-weight: 800; }
+ .nav-tab small#nav-update-hinweis[hidden], .data-card[hidden], .data-card-actions button[hidden] { display: none; }
  .nav-tab:hover { background: #f8fafc; }
 /* Elternmenü → Hilfe: Anleitung, „Sprache verbessern“, „App installieren“ */
 .geraet-dialog { width: min(92vw, 480px); max-height: 88vh; overflow-y: auto; padding: 22px; border: 0; border-radius: 20px; color: #334155; font-size: 15px; line-height: 1.5; }
@@ -299,6 +301,7 @@
  .word-search input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 12px; background: white; color: #1e293b; outline: none; }
  .word-search input:focus { border-color: #6366f1; }
  .word-add-button { width: 100%; margin-top: 8px; overflow-wrap: anywhere; }
+ .neue-woerter-knopf { width: 100%; margin-bottom: 10px; }
  .word-add-button[hidden], .word-group-actions[hidden] { display: none; }
  .word-group-toggle:disabled { cursor: default; }
  .word-group-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
@@ -1019,7 +1022,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
    <button class="nav-tab" id="nav-deck" data-tab="deck" onclick="showTab('deck')">🎯 <span>Übungsdeck<small>Fokus-Lernen: Übungsfelder und Fokus-Wörter</small></span></button>
    <button class="nav-tab" id="nav-logbuch" data-tab="logbuch" onclick="showTab('logbuch')">📊 <span>Logbuch</span></button>
    <button class="nav-tab" id="nav-storage" data-tab="storage" onclick="showTab('storage')">📋 <span>Reihenfolge der Aufträge</span></button>
-   <button class="nav-tab" id="nav-data" data-tab="data" onclick="showTab('data')">⚙️ <span>Settings</span></button>
+   <button class="nav-tab" id="nav-data" data-tab="data" onclick="showTab('data')">⚙️ <span>Settings<small id="nav-update-hinweis" hidden>Neue App-Version verfügbar</small></span></button>
    <button class="nav-tab" id="nav-profiles" type="button" hidden onclick="UIController.openProfileDialog('verwalten')">👤 <span>Profile</span></button>
    <button class="nav-tab" id="nav-hilfe" type="button" onclick="UIController.openHilfe()">❓ <span>Hilfe<small>Anleitung, Vorlesestimme, App installieren</small></span></button>
   </nav>
@@ -1133,6 +1136,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
      </select>
     </div>
    </div>
+   <button class="btn-secondary neue-woerter-knopf" type="button" id="neue-woerter-btn" onclick="UIController.importBlankWordsFromWeb()">Wörterliste abgleichen</button>
    <div class="word-search">
     <label for="word-search">Wort suchen oder hinzufügen</label>
     <input type="search" id="word-search" placeholder="Wort eingeben..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" oninput="renderWordList()">
@@ -1351,11 +1355,10 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
    </article>
    <div class="data-grid">
     <article class="data-card">
-     <div><div class="data-card-icon">📚</div><h3>Wortliste</h3><p>Alle Wörter mit Bild, Beispielsatz und Lernregel – ohne Lernstand. Die Wortliste gilt für alle Profile.</p></div>
+     <div><div class="data-card-icon">📚</div><h3>Wortliste</h3><p>Alle Wörter mit Bild, Beispielsatz und Lernregel – ohne Lernstand. Die Wortliste gilt für alle Profile. Neue Wörter aus der Startliste holen Sie im Wörterbuch.</p></div>
      <div class="data-card-actions">
       <button class="btn-success" onclick="UIController.exportWortliste()">Wortliste herunterladen</button>
       <label class="btn file-button">Wortliste aus Datei importieren<input type="file" id="import-wortliste-file" accept=".json,application/json" onchange="UIController.importWortlisteDatei(event)"></label>
-      <button class="btn" onclick="UIController.importBlankWordsFromWeb()">Web-Import: aktuellste Wörterliste abrufen</button>
      </div>
     </article>
     <article class="data-card">
@@ -1363,6 +1366,13 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
      <div class="data-card-actions">
       <button class="btn-success" onclick="UIController.exportLernstand()">Lernstand herunterladen</button>
       <label class="btn file-button">Lernstand importieren<input type="file" id="import-lernstand-file" accept=".json,application/json" onchange="UIController.importLernstandDatei(event)"></label>
+     </div>
+    </article>
+    <article class="data-card" id="update-card" hidden>
+     <div><div class="data-card-icon">🔄</div><h3>App aktualisieren</h3><p id="update-status" aria-live="polite"></p></div>
+     <div class="data-card-actions">
+      <button class="btn-success" id="update-installieren" type="button" hidden onclick="UIController.appUpdate('installieren')">Jetzt aktualisieren</button>
+      <button class="btn-secondary" id="update-zurueck" type="button" hidden onclick="UIController.appUpdate('zurueck')">Vorherige Version zurückholen</button>
      </div>
     </article>
     <article class="data-card" id="komplett-card">
@@ -1636,6 +1646,13 @@ const StorageModule = (() => {
   function anServer(voll, wert) {
     ausstehend.set(voll, wert);
     void sendeAnServer(voll);
+  }
+
+  // Wartet (höchstens 10 Sekunden), bis alle Änderungen beim Server angekommen sind, z. B. vor dem Neuladen
+  async function warteAufServer() {
+    for (let i = 0; i < 100 && (ausstehend.size || unterwegs.size); i++) {
+      await new Promise(weiter => setTimeout(weiter, 100));
+    }
   }
 
   // Holt beim Start alle Schlüssel vom Server. Gibt true zurück, wenn es den Server-Speicher gibt.
@@ -2096,7 +2113,7 @@ const StorageModule = (() => {
 
   // Öffentliche Schnittstelle des Moduls
   return {
-    load, save, downloadJson, readFileText, erkenneFormat, parseJsonText, fetchBlankWordList,
+    warteAufServer, load, save, downloadJson, readFileText, erkenneFormat, parseJsonText, fetchBlankWordList,
     exportKomplett, importKomplett, zusammenstecken,
     kv, isDev: IS_DEV, getProfilDaten, setProfilDaten, setEinstellung, getKlassenstufe, setKlassenstufe, getAktivesProfil,
     getProfile, profilAnlegen, profilAendern, profilLoeschen, profilWechseln, woerterFuerAktivesProfil,
@@ -5128,6 +5145,57 @@ const UIController = (() => {
     }
   }
 
+  // App-Update (nur eigener Server mit /api/update): Hinweis und Knöpfe stehen nur im Elternbereich.
+  // Gefragt wird erst beim Öffnen des Menüs bzw. der Settings, nie während des Lernens.
+  let updateLaeuft = false;
+  const versionText = info => {
+    const datum = new Date(info?.builtAt || NaN);
+    const vom = Number.isNaN(datum.getTime()) ? '' : ` vom ${datum.toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}`;
+    return `${vom}: „${info?.commitName || 'unbekannt'}“`;
+  };
+
+  async function pruefeUpdate() {
+    if (!imServerSpeicher || updateLaeuft) return;
+    let stand;
+    try {
+      const res = await fetch('/api/update', { cache: 'no-store' });
+      if (!res.ok) return; // älterer Server ohne Update-Funktion
+      stand = await res.json();
+    } catch (e) { return; }
+    if (updateLaeuft) return;
+    const gibtNeues = Boolean(stand.neu) && !stand.aktuell;
+    document.getElementById('nav-update-hinweis').hidden = !gibtNeues;
+    document.getElementById('update-card').hidden = false;
+    document.getElementById('update-installieren').hidden = !gibtNeues;
+    document.getElementById('update-zurueck').hidden = !stand.vorherige;
+    document.getElementById('update-status').textContent = gibtNeues
+      ? `Neue Version${versionText(stand.neu)}. Lernstände bleiben erhalten.`
+      : stand.neu ? `Die App ist auf dem neuesten Stand. Version${versionText(stand.installiert)}.`
+        : 'Es konnte nicht nach einer neuen Version gesucht werden. Der Server erreicht GitHub gerade nicht.';
+  }
+
+  async function appUpdate(aktion) {
+    if (updateLaeuft) return;
+    if (aktion === 'zurueck' && !confirm('Vorherige App-Version zurückholen?\n\nLernstände bleiben erhalten. Die jetzige Version kannst du danach genauso wieder zurückholen.')) return;
+    updateLaeuft = true;
+    const knoepfe = ['update-installieren', 'update-zurueck'].map(id => document.getElementById(id));
+    const status = document.getElementById('update-status');
+    knoepfe.forEach(knopf => { knopf.disabled = true; });
+    status.textContent = 'Einen Moment, die Version wird ausgetauscht. Das kann ein bis zwei Minuten dauern …';
+    try {
+      const res = await fetch('/api/update/' + aktion, { method: 'POST', headers: { 'X-Lernwoerter': '1' } });
+      const antwort = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(antwort.fehler || `HTTP ${res.status}`);
+      status.textContent = 'Fertig. Die App lädt neu …';
+      await StorageModule.warteAufServer();
+      window.location.reload();
+    } catch (error) {
+      status.textContent = `Das hat nicht geklappt: ${error.message} Die bisherige Version läuft weiter.`;
+      knoepfe.forEach(knopf => { knopf.disabled = false; });
+      updateLaeuft = false;
+    }
+  }
+
   // Sorgt dafür, dass jedes Wort eine eindeutige, gültige ID hat und die Box eine gültige Zahl (0–6) ist.
   // Gültig sind bisherige Zahlen-IDs und Hash-IDs ("w-…"). Fehlende, doppelte oder ungültige IDs
   // (z. B. aus importierten Dateien) werden durch eine neue Hash-ID ersetzt.
@@ -5674,6 +5742,7 @@ const UIController = (() => {
     backdrop.hidden = false;
     nav.hidden = false;
     renderSheetProfiles();
+    void pruefeUpdate();
     menuButton.setAttribute('aria-expanded', 'true');
     requestAnimationFrame(() => {
       nav.classList.add('open');
@@ -5723,12 +5792,12 @@ const UIController = (() => {
       if (active) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     });
-    if (tab === 'manage') resetWordListView();
+    if (tab === 'manage') { resetWordListView(); void pruefeNeueWoerter(); }
     if (tab === 'logbuch') renderStatistics();
     if (tab === 'storage') renderStorageWordList();
     if (tab === 'treasure') renderTreasureList();
     if (tab === 'hafen') renderHafen();
-    if (tab === 'data') { updateDailyGoalUI(); renderRueckfall(); }
+    if (tab === 'data') { updateDailyGoalUI(); renderRueckfall(); void pruefeUpdate(); }
     if (tab === 'deck') { renderTrainingSettings(); renderIntensivUebersicht(); }
     zeigePiratRolle(tab);
     zeigePapagei(tab);
@@ -7603,12 +7672,27 @@ function revealWord() {
     showImportDialog(datei.eintraege, datei.name, true);
   }
 
+  // Knopf oben im Wörterbuch: zählt die Wörter der Startliste, die hier noch fehlen. Geänderte Wörter
+  // zählen nicht mit, sonst bliebe der Hinweis bei selbst angepassten Beispielsätzen für immer stehen.
+  async function pruefeNeueWoerter() {
+    let anzahl = 0;
+    try {
+      const eintraege = StorageModule.parseJsonText(await StorageModule.fetchBlankWordList());
+      anzahl = planeWortlistenImport(eintraege).neu.length;
+    } catch (err) {} // offline: Der Knopf bleibt neutral, beim Antippen kommt die Fehlermeldung
+    const knopf = document.getElementById('neue-woerter-btn');
+    knopf.className = (anzahl ? 'btn-success' : 'btn-secondary') + ' neue-woerter-knopf';
+    knopf.textContent = anzahl
+      ? `📥 ${anzahl} ${anzahl === 1 ? 'neues Wort' : 'neue Wörter'} verfügbar – ansehen`
+      : 'Wörterliste abgleichen';
+  }
+
   async function importBlankWordsFromWeb() {
     try {
       const eintraege = StorageModule.parseJsonText(await StorageModule.fetchBlankWordList());
       showImportDialog(eintraege, 'lernwoerter-blank.json', false);
     } catch (err) {
-      alert('Fehler beim Web-Import: ' + err.message);
+      alert('Die Wörterliste konnte nicht geladen werden: ' + err.message);
     }
   }
 
@@ -7642,6 +7726,7 @@ function revealWord() {
       return;
     }
     renderWordList();
+    void pruefeNeueWoerter();
     nextWord(false);
     const geaendert = uebernehmen ? plan.abweichend.length : 0;
     alert(`Import fertig: ${plan.neu.length} neu, ${geaendert} aktualisiert` + (mitLernstand ? ', Lernstand übernommen.' : '.'));
@@ -8143,7 +8228,7 @@ function revealWord() {
       klang: ['denkt', 'Stimmt. Aber es klingt gut, oder?', ['Ja. Ahoi!', '!ende'], ['Nein, du Landratte!', 'ratte']]
     }),
     schiff => ({
-      a: ['laestert', `${schiff}? „Landratte bleibt Landratte“, sagte mein Onkel.`, ['Wer ist dein Onkel?', 'lukas'], ['Ich bin keine Landratte!', 'anker']],
+      a: ['laestert', `${schiff}? „Strandmatte bleibt Strandmatte, und Landratte bleibt Landratte“, sagte mein Onkel.`, ['Wer ist dein Onkel?', 'lukas'], ['Ich bin keine Landratte!', 'anker']],
       lukas: ['prahlt', 'Zahnlücken-Lukas! Er war sehr gut im Sachen-Sagen.', ['Was hat er noch gesagt?', 'rat'], ['Warum Zahnlücken?', 'knack']],
       rat: ['fluestert', 'Er sagte: „Beiß nie in eine Kanonenkugel!“', ['Guter Rat.', 'baer'], ['Hat er das gemacht?', 'knack']],
       knack: ['erschrocken', 'Er hat in eine Kanonenkugel gebissen. Knack!', ['Aua!', 'baer'], ['Warum macht er das?', 'knoedel']],
@@ -8158,7 +8243,7 @@ function revealWord() {
       frech: ['lacht_2', 'Frech! Das könnte von mir sein.', ['Danke. Ahoi!', '!ende'], ['Wie war die Frage noch mal?', 'beste']]
     })
   ];
-  // Der Pirat will einen neuen Fund sehen oder abschwatzen
+  // Gewöhnliche Funde: Spott, aber nie Geld. Dublonen bietet er nur für wenige Artefakte (PIRAT_KAUFT).
   const PIRAT_NACH_FUND = [{
     a: ['gierig', 'Oh, du hast was entdeckt? Zeig mal her!', ['Nur gucken, nicht anfassen!', 'kurz'], ['Nein, das ist meins.', 'geizig']],
     kurz: ['reibt_haende', 'Ich fasse es nur ganz kurz an …', ['Finger weg!', 'geizig'], ['Na gut, kurz.', 'glueck']],
@@ -8172,24 +8257,113 @@ function revealWord() {
     loeffel: ['gierig', 'Einen goldenen Löffel! Damit habe ich Suppe gegessen …', ['Und wo ist er jetzt?', 'schluck'], ['Erzähl es mir morgen.', '!ende']],
     schluck: ['verlegen', 'Äh … verschluckt. Kein Wort mehr davon!', ['Haha! Ahoi!', '!ende'], ['Guten Appetit!', '!ende']]
   }, {
-    a: ['angebot', 'Das funkelt ja! Ist aber nichts wert. 5 Dublonen?', ['Warum willst du es dann?', 'schrott'], ['Das ist zu wenig.', 'zehn']],
-    schrott: ['verlegen', 'Ich … äh … sammle Schrott!', ['Das ist kein Schrott!', 'zehn'], ['So wie deinen Hut?', 'hut']],
-    hut: ['motzig', 'He! Der Hut ist von meiner Oma!', ['Entschuldigung.', 'zehn'], ['Ist deine Oma auch Piratin?', 'oma']],
-    oma: ['erschrocken', 'Die schlimmste von allen! Sie hätte das hier längst.', ['Und was bietest du?', 'zehn'], ['Ich behalte es.', 'schade']],
-    zehn: ['angebot', 'Na gut: 10 Dublonen! Mein letztes Angebot.', ['Einverstanden!', 'leer'], ['Nein, ich behalte es.', 'schade']],
-    leer: ['verlegen', 'Oh. Mein Beutel ist leer. Leihst du mir 10?', ['Nein! Dann behalte ich es.', 'schade'], ['Moment. Wie bitte?', 'tausch']],
-    tausch: ['reibt_haende', 'Du gibst mir 10, ich gebe dir 10. Ganz einfach!', ['Da stimmt was nicht!', 'schade'], ['Und mein Fund?', 'fund']],
-    fund: ['gierig', 'Den behalte ich. Klingt gut, oder?', ['Nein!', 'schade'], ['Noch mal von vorne …', 'zehn']],
-    schade: ['genervt', 'Schade! Du lässt dich einfach nicht reinlegen.', ['Genau. Ahoi!', '!ende'], ['Versuch es morgen wieder!', '!ende']]
+    a: ['lacht', 'Und dafür bist du so weit gesegelt? Haha!', ['Das brauche ich!', 'brauch'], ['Was hast du denn gefunden?', 'socke']],
+    brauch: ['verrueckt', 'So was werfe ich jeden Morgen über Bord!', ['Warum denn?', 'platz'], ['Dann hole ich es mir!', 'gut']],
+    platz: ['prahlt', 'Ich brauche Platz für meine Schätze!', ['Welche Schätze?', 'socke'], ['Ist dein Schiff so klein?', 'gut']],
+    socke: ['prahlt', 'Eine Socke! Mit nur drei Löchern.', ['Ein Loch hat jede Socke.', 'loch'], ['Und die zweite Socke?', 'zwei']],
+    loch: ['denkt', 'Stimmt … Dann sind es nur zwei Löcher zu viel.', ['Gut gerechnet!', 'gut'], ['Und die zweite Socke?', 'zwei']],
+    zwei: ['verlegen', 'Die hat ein Krake. Der braucht ja acht!', ['Haha! Ahoi!', '!ende'], ['Hol sie dir zurück!', 'gut']],
+    gut: ['genervt', 'Ach, nimm dein Zeug und segle los!', ['Mache ich. Ahoi!', '!ende'], ['Tschüss, du Socke!', '!ende']]
+  }, {
+    a: ['laestert', 'Das nennst du einen Fund? Das liegt hier überall rum!', ['Wo denn?', 'wo'], ['Damit baue ich was!', 'bau']],
+    wo: ['denkt', 'Na, da! Nein, da … Moment. Wer hat hier aufgeräumt?', ['Ich nicht! Ich baue was.', 'bau'], ['Hier ist gar nichts.', 'besen']],
+    besen: ['erschrocken', 'Jemand hat gefegt! In einem Piratenlokal! Unerhört!', ['Das war nötig. Ahoi!', '!ende'], ['Ich gehe lieber was bauen.', 'bau']],
+    bau: ['fragt', 'Und was willst du damit bauen?', ['Ein Schiff!', 'schiff'], ['Das verrate ich nicht.', 'geheim']],
+    schiff: ['lacht_2', 'Daraus? Das wird höchstens eine Badeente!', ['Dann eine schnelle Ente!', 'ente'], ['Warte es nur ab!', '!ende']],
+    geheim: ['motzig', 'Pah! Ist mir auch egal. … Ist es groß?', ['Riesig!', 'ente'], ['Kein Wort! Ahoi!', '!ende']],
+    ente: ['verlegen', 'Äh … baust du mir auch so was?', ['Vielleicht. Ahoi!', '!ende'], ['Nur, wenn du nett bist!', '!ende']]
+  }];
+  // Artefakte des Mäusereichs: Der Pirat tut, als wäre alles Seemannsgarn, verrät sich aber von Gebiet zu Gebiet mehr.
+  // Das Kind soll merken: Er hat Interesse, an Klipps Geschichte ist wohl doch etwas dran.
+  // Drei Stufen: Gebiete 1 und 2 (Spott mit ersten Zweifeln), 3 bis 5 (er fragt aus), 6 bis 8 (er glaubt längst daran).
+  const PIRAT_ARTEFAKT = [[{
+    a: ['lacht', 'Und das soll von alten Mäusen sein? Haha!', ['Ja, von den Urahnen!', 'alt'], ['Klipp sagt das.', 'klipp']],
+    alt: ['laestert', 'Pah! Das hat jemand gestern gemacht. Bestimmt!', ['Es ist aber voller Staub.', 'staub'], ['Warum guckst du dann so genau?', 'guck']],
+    staub: ['denkt', 'Hm. Das ist wirklich sehr alter Staub …', ['Siehst du!', 'guck'], ['Hat Klipp also recht?', 'recht']],
+    klipp: ['verrueckt', 'Klipp sagt auch, der Mond ist aus Käse!', ['Und wenn er hier recht hat?', 'recht'], ['Guck es dir doch mal an.', 'staub']],
+    guck: ['verlegen', 'Ich gucke gar nicht! Ich habe was im Auge.', ['Soso. Ahoi!', '!ende'], ['Hat Klipp also recht?', 'recht']],
+    recht: ['motzig', 'Quatsch! Ein altes Ding ist noch kein Königreich.', ['Dann finde ich noch mehr!', '!ende'], ['Warte es nur ab!', '!ende']]
   }, {
     a: ['erschrocken', 'Oh, das sieht alt aus! Bestimmt ist es verflucht.', ['Verflucht? Wie denn?', 'gruen'], ['Ich habe keine Angst.', 'mutig']],
     gruen: ['fluestert', 'Wer es behält, bekommt … grüne Haare!', ['Meine sind noch normal.', 'dauert'], ['Und du willst es haben?', 'hut']],
     dauert: ['gierig', 'Das dauert eben. Gib es lieber mir!', ['Dann wirst du ja grün!', 'hut'], ['Nein!', 'mutig']],
     hut: ['verlegen', 'Äh … ich trage doch einen Hut!', ['Netter Versuch!', 'nichts'], ['Was macht der Fluch noch?', 'huepf']],
     huepf: ['verrueckt', 'Man muss den ganzen Montag rückwärts hüpfen!', ['Klingt lustig!', 'mutig'], ['Und was noch?', 'gruen']],
-    mutig: ['angebot', 'Mutig! Ich gebe dir 3 Dublonen dafür.', ['Nein, ich behalte es.', 'nichts'], ['Für etwas Verfluchtes?', 'hut']],
+    mutig: ['denkt', 'Mutig! Klipp sagt ja auch immer … äh, nichts.', ['Was sagt Klipp?', 'klipp'], ['Du hörst ihm also zu!', 'klipp']],
+    klipp: ['verlegen', 'Ich? Dem Alten? Nie! Höchstens mit einem Ohr.', ['Mit welchem?', 'nichts'], ['Und der Fluch?', 'gruen']],
     nichts: ['motzig', 'Du fällst aber auch auf nichts herein!', ['Nö. Ahoi!', '!ende'], ['Versuch es morgen wieder!', '!ende']]
-  }];
+  }], [{
+    a: ['fragt', 'Wo hast du das gefunden? Ich frage nur aus Langeweile!', ['Auf einer Insel.', 'insel'], ['Warum willst du das wissen?', 'warum']],
+    insel: ['fluestert', 'Wie tief lag es? Links oder rechts vom Baum?', ['Du fragst aber viel!', 'warum'], ['Schreibst du etwa mit?', 'zettel']],
+    warum: ['verlegen', 'Nur so! Es ist mir völlig egal. Also: wo genau?', ['Was ist das für ein Zettel?', 'zettel'], ['Ich denke, das ist Seemannsgarn?', 'garn']],
+    zettel: ['erschrocken', 'Das hier? Das ist … mein Einkaufszettel!', ['Da steht „Mäusereich“!', 'garn'], ['Was kaufst du denn?', 'kauf']],
+    kauf: ['denkt', 'Eier, Brot, ein Königreich … äh, Butter!', ['Ein Königreich?', 'garn'], ['Guten Einkauf! Ahoi!', '!ende']],
+    garn: ['motzig', 'Alles Seemannsgarn! Aber … sehr gutes.', ['Du glaubst Klipp ja doch!', 'nie'], ['Soso. Ahoi!', '!ende']],
+    nie: ['genervt', 'Niemals! Und wehe, du sagst ihm das!', ['Hihi! Versprochen.', '!ende'], ['Mal sehen …', '!ende']]
+  }, {
+    a: ['denkt', 'So etwas macht heute keiner mehr. Merkwürdig …', ['Also ist es alt?', 'alt'], ['Das waren die Mäuse!', 'maus']],
+    alt: ['denkt', 'Uralt. Älter als mein Hut. Und der ist sehr alt!', ['Wer hat es wohl gemacht?', 'maus'], ['Klipp weiß das!', 'klipp']],
+    maus: ['laestert', 'Mäuse? Mit so kleinen Pfoten? Nie im Leben!', ['Wer denn sonst?', 'sonst'], ['Klipp sagt es aber.', 'klipp']],
+    sonst: ['verlegen', 'Äh … sehr kleine Piraten?', ['Mit Schnurrhaaren?', 'klipp'], ['Das glaubst du selbst nicht!', 'klipp']],
+    klipp: ['fluestert', 'Sag mal … Was erzählt der Alte denn noch so?', ['Frag ihn doch selbst!', 'selbst'], ['Interessiert dich das etwa?', 'selbst']],
+    selbst: ['motzig', 'Mich? Da lache ich ja! Ha. Ha.', ['Das klang nicht echt.', '!ende'], ['Klipp beißt nicht. Ahoi!', '!ende']]
+  }], [{
+    a: ['gierig', 'Noch ein Stück! Dann fehlen nur noch … äh, nichts.', ['Zählst du etwa mit?', 'zaehlt'], ['Was fehlt denn noch?', 'fehlt']],
+    zaehlt: ['verlegen', 'Ich übe nur Rechnen! Eins, zwei, Pakuzuma …', ['Das ist der Mäusekönig!', 'koenig'], ['Das ist keine Zahl!', 'koenig']],
+    fehlt: ['fluestert', 'Ein Schiff, ein Plan und … ach, vergiss es!', ['Suchst du die Mäuseinsel?', 'insel'], ['Zählst du etwa mit?', 'zaehlt']],
+    koenig: ['denkt', 'König Pakuzuma … Den gab es nicht. Oder doch?', ['Klipp sagt, es gab ihn.', 'klipp'], ['Suchst du seine Insel?', 'insel']],
+    insel: ['erschrocken', 'Psst! Nicht so laut! Äh … welche Insel?', ['Die von Klipp.', 'klipp'], ['Ich sage nichts. Ahoi!', '!ende']],
+    klipp: ['verlegen', 'Vielleicht … ist Klipp gar nicht so verrückt.', ['Sag ihm das mal!', 'nie'], ['Das wusste ich!', 'nie']],
+    nie: ['motzig', 'Was? Ich habe nichts gesagt! Kein Wort!', ['Doch! Hihi!', '!ende'], ['Na klar. Ahoi!', '!ende']]
+  }, {
+    a: ['reibt_haende', 'Na, mein liebster Seebär! Gut siehst du aus!', ['Was willst du?', 'will'], ['Bist du krank?', 'krank']],
+    krank: ['lacht', 'Haha! Nein, nur nett. Das kennst du noch nicht.', ['Stimmt. Was willst du?', 'will'], ['Das ist mir unheimlich!', 'team']],
+    will: ['gierig', 'Nur wissen, wo noch mehr davon liegt!', ['Ich denke, Klipp spinnt?', 'spinnt'], ['Das sage ich nicht!', 'team']],
+    spinnt: ['denkt', 'Das habe ich nie gesagt! Höchstens … zwanzigmal.', ['Und jetzt glaubst du ihm?', 'glaubt'], ['Entschuldige dich bei ihm!', 'glaubt']],
+    team: ['fluestert', 'Wir teilen! Du suchst, und ich nehme den Schatz.', ['Das ist nicht geteilt!', 'glaubt'], ['Welchen Schatz denn?', 'glaubt']],
+    glaubt: ['erschrocken', 'Ich glaube nur an den Schatz der Mäu… äh, der Möwen!', ['Mäuse, meinst du!', '!ende'], ['Haha! Ahoi!', '!ende']]
+  }]];
+  // Nur für diese drei bietet er Geld, damit das Kind merkt: Das hier ist wertvoll. Der Fund geht nie verloren.
+  const PIRAT_KAUFT = {
+    'Holzfigur': {
+      a: ['angebot', 'Die sieht alt aus! Ist aber nichts wert. 5 Dublonen?', ['Warum willst du sie dann?', 'schrott'], ['Das ist zu wenig.', 'zehn']],
+      schrott: ['verlegen', 'Ich … äh … sammle Schrott!', ['Das ist kein Schrott!', 'zehn'], ['So wie deinen Hut?', 'hut']],
+      hut: ['motzig', 'He! Der Hut ist von meiner Oma!', ['Entschuldigung.', 'zehn'], ['Ist deine Oma auch Piratin?', 'oma']],
+      oma: ['erschrocken', 'Die schlimmste von allen! Sie hätte die Figur längst.', ['Und was bietest du?', 'zehn'], ['Ich behalte sie.', 'schade']],
+      zehn: ['angebot', 'Na gut: 10 Dublonen! Mein letztes Angebot.', ['Einverstanden!', 'leer'], ['Nein, ich behalte sie.', 'schade']],
+      leer: ['verlegen', 'Oh. Mein Beutel ist leer. Leihst du mir 10?', ['Nein! Dann behalte ich sie.', 'schade'], ['Moment. Wie bitte?', 'tausch']],
+      tausch: ['reibt_haende', 'Du gibst mir 10, ich gebe dir 10. Ganz einfach!', ['Da stimmt was nicht!', 'schade'], ['Noch mal von vorne …', 'zehn']],
+      schade: ['denkt', 'Schade! Dabei sagt Klipp, so was ist sehr … äh, hässlich.', ['Du hörst Klipp zu?', 'klipp'], ['Ich finde sie schön. Ahoi!', '!ende']],
+      klipp: ['verlegen', 'Nur aus Versehen! Meine Ohren waren gerade offen.', ['Hihi! Ahoi!', '!ende'], ['Soso, aus Versehen.', '!ende']]
+    },
+    'Steintafel': {
+      a: ['erschrocken', 'Da sind ja Zeichen drauf! Äh … nur Gekritzel. 20 Dublonen?', ['20 für Gekritzel?', 'stopper'], ['Kannst du das lesen?', 'lesen']],
+      stopper: ['verlegen', 'Ich brauche … äh … einen Türstopper!', ['Der ist aber teuer!', 'lesen'], ['Einverstanden!', 'handel']],
+      lesen: ['denkt', 'Nein. Das konnte nur Klipps Großmutter.', ['Woher weißt du das?', 'ertappt'], ['Was steht da wohl?', 'schatz']],
+      schatz: ['gierig', 'Vielleicht der Weg zum Schatz! Äh … oder ein Kuchenrezept.', ['Gibt es den Schatz also?', 'ertappt'], ['Dann behalte ich sie!', 'schade']],
+      handel: ['gierig', 'Her damit! Jetzt finde ich das Mäuserei… äh, die Tür!', ['Das Mäusereich?', 'ertappt'], ['Halt! Ich behalte sie.', 'schade']],
+      ertappt: ['erschrocken', 'Ich habe nie gelauscht! Nicht am Montag und nicht gestern!', ['Du glaubst Klipp!', 'schade'], ['Soso …', 'schade']],
+      schade: ['genervt', 'Behalt deine Tafel! Und kein Wort zu Klipp!', ['Hihi! Ahoi!', '!ende'], ['Klipp wird sich freuen!', '!ende']]
+    },
+    'Sternkarte': {
+      a: ['gierig', '50 Dublonen! Sofort! Und ein fast neuer Zahnstocher!', ['Wofür brauchst du sie?', 'wofuer'], ['Fast neu?', 'zahn']],
+      zahn: ['prahlt', 'Nur zweimal benutzt! Einmal davon von mir.', ['Igitt! Wofür brauchst du sie?', 'wofuer'], ['Einverstanden!', 'handel']],
+      wofuer: ['verlegen', 'Äh … als Tapete. Ich mag Sterne.', ['Du willst zur Mäuseinsel!', 'insel'], ['Das glaube ich dir nicht.', 'insel']],
+      handel: ['gierig', 'Gib schon her! Ich segle heute Nacht noch los!', ['Wohin denn?', 'insel'], ['Halt! Sie gehört mir.', 'recht']],
+      insel: ['erschrocken', 'Klipp sagt doch, die Sterne zeigen den … Mist!', ['Klipp hat also recht!', 'recht'], ['Den Weg zur Insel?', 'recht']],
+      recht: ['motzig', 'Na und? Dann hat er eben recht. Ein einziges Mal!', ['Das sage ich ihm!', '!ende'], ['Die Karte bleibt hier. Ahoi!', '!ende']]
+    }
+  };
+  // Artefakte in der Reihenfolge der Inseln
+  const artefaktNamen = () => Object.values(GEGENSTAND_DATEN.artefakteJeInsel || {}).flat().map(a => a.name);
+  // Zwei Gespräche je Stufe, abwechselnd
+  function artefaktSzene(name) {
+    if (PIRAT_KAUFT[name]) return PIRAT_KAUFT[name];
+    const insel = Object.entries(GEGENSTAND_DATEN.artefakteJeInsel).find(([, liste]) => liste.some(a => a.name === name))[0];
+    const gebiet = KLIPP_GEBIETE.indexOf(GEGENSTAND_DATEN.gebietJeInsel?.[insel]);
+    const stufe = PIRAT_ARTEFAKT[gebiet < 2 ? 0 : gebiet < 5 ? 1 : 2];
+    return stufe[artefaktNamen().indexOf(name) % stufe.length];
+  }
   // Was der Pirat über Klipp sagt: die ersten drei Male der Reihe nach, danach abwechselnd die letzten beiden
   // Nach jedem Gespräch, sobald Klipp im Hafenlokal sitzt
   const PIRAT_ABSCHIED = {
@@ -8371,6 +8545,10 @@ function revealWord() {
       const nr = Number.isSafeInteger(k.spottNr) ? k.spottNr : 0;
       klippMerken({ schiffe: [...new Set([...(k.schiffe || []), ...neu])], spottNr: nr + 1 });
       piratGespraech = { szene: PIRAT_SCHIFF[nr % PIRAT_SCHIFF.length](neu.at(-1)) };
+    } else if (anlass === 'artefakt') {
+      const fund = neueArtefakte()[0];
+      klippMerken({ piratArtefakte: [...new Set([...(k.piratArtefakte || []), fund])], piratArtefaktTag: DailyLearningModule.getLocalDate() });
+      piratGespraech = { szene: artefaktSzene(fund), fund };
     } else if (anlass === 'klipp') {
       piratGespraech = { szene: PIRAT_STELLT_VOR };
     } else {
@@ -8854,20 +9032,30 @@ function revealWord() {
     const gesehen = new Set(klippDaten().schiffe || []);
     return (GEGENSTAND_DATEN.rezepte || []).filter(r => r.schiff).map(r => r.ergebnis).filter(n => istVorhanden(n) && !gesehen.has(n));
   }
-  // Gefundene Gegenstände, die dem Kind schon gehören (Wort ab Box 2)
-  const fundZahl = () => ladeGegenstaende().filter(g => g.quelle === 'gefunden' && istVorhanden(g.name)).length;
+  // Artefakte des Kindes (ab Box 2), über die der Pirat noch nicht gesprochen hat; höchstens eins am Tag
+  function neueArtefakte() {
+    const k = klippDaten();
+    if (k.piratArtefaktTag === DailyLearningModule.getLocalDate()) return [];
+    const besitz = new Set(ladeGegenstaende().map(g => g.name));
+    return artefaktNamen().filter(n => besitz.has(n) && istVorhanden(n) && !(k.piratArtefakte || []).includes(n));
+  }
+  // Gewöhnliche Funde, die dem Kind schon gehören (Wort ab Box 2); Artefakte haben eigene Gespräche
+  const gewoehnlicheFunde = () => ladeGegenstaende().filter(g => g.quelle === 'gefunden' && !artefaktNamen().includes(g.name) && istVorhanden(g.name));
+  const fundZahl = () => gewoehnlicheFunde().length;
   // Um welchen Fund geht es dem Piraten? Der zuletzt dazugekommene: niedrigste Box (gerade erst Box 2), dann zuletzt geübt
   function neuesterFund() {
     const daten = name => GegenstandModule.wortVon(name, state.words)?.userdaten || {};
-    return ladeGegenstaende().filter(g => g.quelle === 'gefunden' && istVorhanden(g.name)).map(g => ({ name: g.name, ...daten(g.name) }))
+    return gewoehnlicheFunde().map(g => ({ name: g.name, ...daten(g.name) }))
       .sort((a, b) => a.box - b.box || String(b.letztePruefung || '').localeCompare(String(a.letztePruefung || '')))[0]?.name || null;
   }
-  // Warum kommt der Pirat? 'angebot' (Seekarte), 'schiff', 'fund', 'klipp' (stellt Klipp vor) oder null
+  // Warum kommt der Pirat? 'schiff', 'artefakt', 'angebot' (Seekarte), 'fund', 'klipp' (stellt Klipp vor) oder null
   function piratAnlass() {
     if (serverMode) return null;
+    // Schiff und Artefakt gehen vor, sonst warten sie, solange er eine Seekarte loswerden will
+    if (klippGebiet() >= 0 && neueSchiffe().length) return 'schiff';
+    if (klippGebiet() >= 0 && neueArtefakte().length) return 'artefakt';
     if (piratDa()) return 'angebot';
     if (klippGebiet() < 0) return null;
-    if (neueSchiffe().length) return 'schiff';
     const k = klippDaten();
     if (!Number.isSafeInteger(k.funde)) klippMerken({ funde: fundZahl() }); // erste Zählung: alte Funde zählen nicht
     else if (fundZahl() > k.funde) return 'fund';
@@ -10530,6 +10718,7 @@ function revealWord() {
   // Nach außen gereichte globale Funktionen für die HTML-Buttons (onclick)
   return {
     showTab,
+    appUpdate,
     setMode,
     toggleBoxFilter,
     setDailyGoal,
