@@ -22,7 +22,7 @@ Die App ist ein kostenloses, nicht kommerzielles Lernprojekt für private und sc
 ## Schnellstart für Eltern
 
 1. **App öffnen:** `https://johanneszllr-droid.github.io/Lernwoerter-App/Lernwoerter-app.html`
-2. **Wörterliste:** Beim ersten Start lädt die App die aktuelle Wörterliste automatisch. Neue Wörter holen Sie später über Menü **☰** → **⚙️ Settings** → **Web-Import: aktuellste Wörterliste abrufen**.
+2. **Wörterliste:** Beim ersten Start lädt die App die aktuelle Wörterliste automatisch. Neue Wörter holen Sie später über Menü **☰** → **📖 Wörterbuch**: Gibt es neue Wörter, steht oben der Knopf **📥 … neue Wörter verfügbar – ansehen**.
 3. **Mehrere Kinder?** Menü **☰** → **👤 Profile** → **➕ Neues Profil**. Jedes Kind hat dann seinen eigenen Lernstand (siehe [Profile](#profile-mehrere-kinder)).
 4. **Lernmodus wählen:** Im Bereich **🧭 Entdecken** oben zwischen **✍️ Stift & Papier** und **⌨️ Digital** wählen (siehe unten).
 5. **Tagesziel festlegen** (optional): In **⚙️ Settings** unter *Tägliche Lerneinheit*, z. B. 5 oder 10 Karten pro Tag.
@@ -118,7 +118,7 @@ Unter **Entdecken** gibt es dann neben **Alle** den Knopf **🎯 Übungsdeck**. 
 2. **Schreiben:** Bis zu zehn ganze Wörter, wie gewohnt auf Papier oder digital. Jedes Wort, das beim ersten Versuch und ohne Tipp richtig ist, bringt 1 Dublone, aber höchstens einmal am Tag.
 3. **Abschluss:** Ihr Kind sieht seine Dublonen und die Wörter, die es noch einmal üben sollte. In der nächsten Runde kommen sie wieder dran. Nach **Fertig** ist erst einmal Pause: Das nächste Wort wird erst vorgelesen, wenn Ihr Kind auf **Weiter lernen** tippt.
 
-Das normale Lernen bleibt davon unberührt: Die Wörter behalten ihre Box und ihren Termin. Die Karten zählen nicht fürs Tagesziel, aber für die Streak. Hat ein Feld zu wenige passende Wörter, lässt es sich nicht einschalten. Laden Sie dann die aktuelle Wörterliste per Web-Import.
+Das normale Lernen bleibt davon unberührt: Die Wörter behalten ihre Box und ihren Termin. Die Karten zählen nicht fürs Tagesziel, aber für die Streak. Hat ein Feld zu wenige passende Wörter, lässt es sich nicht einschalten. Holen Sie dann im Wörterbuch die neuen Wörter (**Wörterliste abgleichen**).
 
 ### Das Tagesziel
 
@@ -232,7 +232,7 @@ Für jüngere Kinder ist die ganze Wortliste zu viel. Unter **☰** → **👤 P
 - **Immer dabei** sind Wörter, die Sie selbst eingetragen haben, und die Gegenstände aus dem Piratenspiel.
 - **Expeditionen und „Gezielt üben“** nehmen zuerst passende Wörter und füllen nur auf, wenn es zu wenige sind. Für die Münzen **Kristall und Rubin** sind schwere Wörter nötig; dort gilt die Klassenstufe nicht.
 - Unter **📋 Reihenfolge der Aufträge** sind Wörter, die gerade nicht nachrücken, mit ⏸️ markiert.
-- Ist Ihre Wortliste schon älter, holen Sie einmal den **Web-Import**, damit alle Wörter ihre Klasse bekommen.
+- Ist Ihre Wortliste schon älter, tippen Sie im Wörterbuch einmal auf **Wörterliste abgleichen** (bzw. **neue Wörter verfügbar**), damit alle Wörter ihre Klasse bekommen.
 
 ### Schatztruhe
 
@@ -314,13 +314,13 @@ Unter **☰** → **⚙️ Settings**:
 | **Saison-Skin** | Vom 1. Dezember bis 6. Januar zeigt die App einen verschneiten Hafen, und Momo und der Papagei tragen Weihnachtsmützen. Freigeschaltet wird der Skin jedes Jahr neu: Das Kind schreibt in dieser Zeit **4 verschiedene Weihnachtswörter** im ersten Versuch und ohne Tipp richtig. Im **Hafen** gibt es dafür die Karte „Weihnachts-Skin“. Wörter, die eigentlich noch nicht dran sind, bleiben dabei in ihrer Box. Zuerst eingeschaltet, gilt je Profil. |
 | **Tägliche Lerneinheit** | Anzahl der Karten pro Tag (Standard: 5). |
 | **Nach einem Fehler** | **Zurück in Box 1** (Standard) oder **Eine Box zurück**. Gilt je Profil, siehe „Die Regeln“ unten. |
-| **📚 Wortliste** | **herunterladen**, **aus Datei importieren** oder per **Web-Import** die aktuelle Start-Wörterliste holen. Enthält nur die Wörter (mit Bild, Beispielsatz, Lernregel), keinen Lernstand. |
+| **📚 Wortliste** | **herunterladen** oder **aus Datei importieren**. Neue Wörter aus der Startliste holen Sie im Wörterbuch. Enthält nur die Wörter (mit Bild, Beispielsatz, Lernregel), keinen Lernstand. |
 | **📈 Lernstand** | Lernstand des **aktiven Profils** herunterladen oder importieren (ersetzt dessen bisherigen Lernstand, andere Profile bleiben unverändert). |
 | **🛟 Komplettsicherung** | Wortliste und **alle** Profile in einer Datei herunterladen bzw. wiederherstellen (siehe unten). |
 | **Lernstände zurücksetzen** | Alle Wörter des aktiven Profils fangen wieder von vorn an (die ersten 10 in Box 1, der Rest im Wörterspeicher). Die Wörter selbst und das Übungsdeck bleiben erhalten. |
 | **Lokales Wörterbuch leeren** | Leert die Wortliste in diesem Browser für alle Profile. Die Lernstände bleiben gespeichert und sind wieder da, wenn die Wörter erneut importiert werden. |
 
-Beim **Import einer Wortliste** (Datei oder Web-Import) vergleicht die App die Datei mit der vorhandenen Liste:
+Beim **Import einer Wortliste** (Datei oder Abgleich im Wörterbuch) vergleicht die App die Datei mit der vorhandenen Liste:
 
 - **Neue Wörter** werden ergänzt und landen in allen Profilen im Wörterspeicher.
 - **Gleiche Wörter** (gleiche ID oder gleiches Wort ohne Artikel) werden nie doppelt angelegt.
@@ -506,11 +506,11 @@ Die `stammdaten` eines Worts:
 - `fehlerZaehler` (im Lernstand) zählt bei jeder falschen Antwort hoch und wird beim Zurücksetzen geleert.
 - **Weiter importierbar** über „Wortliste aus Datei importieren“: das alte Format (JSON-Array oder Objekt mit `words`-Array, pro Eintrag `id`, `stammdaten`, `userdaten`), `lernwoerter-blank.json` und eine einfache Liste von Wörtern als Text (`["Haus", "Baum"]`). Fehlende, doppelte oder ungültige IDs sowie ungültige Box-Werte werden automatisch repariert.
 
-Die Start-Wörterliste für den **Web-Import** liegt als `lernwoerter-blank.json` im selben Verzeichnis wie die App (Groß-/Kleinschreibung des Dateinamens beachten).
+Die Start-Wörterliste für den **Abgleich im Wörterbuch** liegt als `lernwoerter-blank.json` im selben Verzeichnis wie die App (Groß-/Kleinschreibung des Dateinamens beachten).
 
 ### Lokal testen
 
-Die App muss über einen Webserver geöffnet werden, nicht per Doppelklick (`file://`), sonst funktionieren Web-Import und Speichern nicht zuverlässig. Im Projektordner:
+Die App muss über einen Webserver geöffnet werden, nicht per Doppelklick (`file://`), sonst funktionieren Wörterlisten-Abgleich und Speichern nicht zuverlässig. Im Projektordner:
 
 ```bash
 python3 -m http.server 8000
@@ -523,6 +523,7 @@ Dann `http://localhost:8000/Lernwoerter-app.html` öffnen.
 - **`main`** enthält die veröffentlichte Version (GitHub Pages).
 - **`dev`** ist der Entwicklungsstand. Ein GitHub-Workflow kopiert jeden Push auf `dev` nach `main/dev/` – die Testversion ist unter `…/Lernwoerter-App/dev/Lernwoerter-app.html` erreichbar. Testversion und veröffentlichte Version liegen auf derselben Domain; die Testversion speichert aber nur unter Schlüsseln mit dem Präfix `dev_` und verändert den echten Lernstand deshalb nie.
 - Der Workflow erzeugt dabei `build-info.json` mit Commit-Titel, Kurz-Hash und Build-Zeit. Die App zeigt Version und Commit-Titel unter **Settings** an.
+- **Eigener Server:** Bietet der Server `/api/update` an, vergleicht die App beim Öffnen des Elternmenüs ihre `build-info.json` mit der Testversion. Gibt es etwas Neues, steht ein Hinweis bei **Settings**; dort lässt sich die neue Version holen oder die vorherige zurückholen. Beim Lernen erscheint keine Meldung.
 - Die Versionsnummer wird von Hand im Meta-Feld `app-version` am Anfang von `Lernwoerter-app.html` gepflegt: Fehlerkorrektur → letzte Zahl, neue Funktion → mittlere Zahl, inkompatible Änderung → erste Zahl.
 
 ### Web-App / Startbildschirm

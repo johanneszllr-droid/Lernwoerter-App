@@ -1,5 +1,5 @@
 {
-  "commitName": "Pirat: neugierige Gespräche zu Artefakten, Dublonen nur noch für drei davon, sonst nur Spott über Funde",
-  "commitHash": "b23cf26a3992",
-  "builtAt": "2026-12-30T15:45:05Z"
+  "commitName": "T-072: Neue Wörter direkt im Wörterbuch holen statt per Web-Import in den Settings",
+  "commitHash": "5db0fa67023c",
+  "builtAt": "2026-12-31T16:07:59Z"
 }
