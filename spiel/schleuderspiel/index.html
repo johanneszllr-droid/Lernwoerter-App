@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>Stinkeschlacht</title>
+<meta name="claude:search" content="Ein ruhiges Schleuderspiel für Kinder. Von einem Schiff aus schießt man mit einer großen Schleuder Kokosnüsse, Gammelfische und faule Eier auf ein Piratenschiff, bis alle Piraten mit zugehaltener Nase ins Wasser springen.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&display=swap">
+<style>
+:root{color-scheme:light}*{box-sizing:border-box}html,body{height:100%}
+body{margin:0;background:#3f93a8;color:#3a210e;font:600 18px/1.25 "Baloo 2",system-ui,sans-serif;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}[hidden]{display:none!important}
+#oben{position:fixed;left:12px;right:12px;top:10px;display:flex;gap:10px;justify-content:space-between;align-items:center;pointer-events:none}
+.schild{background:#fbe9c2;border-radius:16px;padding:6px 16px;min-height:46px;display:flex;align-items:center;font-weight:800}
+button{font:inherit;font-weight:800;border:0;cursor:pointer;touch-action:manipulation;color:inherit}button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#ton{pointer-events:auto;background:#fbe9c2;border-radius:16px;min-height:46px;padding:0 14px;font-size:16px}
+#ruf{position:fixed;left:50%;top:66px;transform:translateX(-50%);width:max-content;max-width:calc(100% - 24px);text-align:center;pointer-events:none;background:#fbe9c2;border-radius:16px;padding:7px 18px}
+#korb{position:fixed;left:0;right:0;bottom:12px;display:flex;justify-content:center;gap:10px;padding:0 10px}
+#korb button{background:#fbe9c2;border:4px solid #0000;border-radius:18px;min-width:104px;min-height:84px;padding:5px 8px;font-size:15px;display:grid;justify-items:center;align-content:center;gap:1px}
+#korb button[aria-pressed=true]{border-color:#c93423;background:#fff8e6}#korb button:disabled{opacity:.45;cursor:default}#korb img,#korb svg{height:36px}
+.decke{position:fixed;inset:0;display:grid;place-items:center;padding:16px;background:#0b1a2a66}.karte{background:#fbe9c2;border-radius:24px;padding:20px 26px;max-width:420px;width:100%;max-height:100%;overflow:auto;text-align:center}
+.karte img{height:min(28vh,200px)}h1{font-size:30px;line-height:1.1;margin:4px 0 8px}.karte p{margin:0 0 16px}.rot{background:#c93423;color:#fff;border-radius:18px;min-height:58px;padding:6px 28px;font-size:21px}
+</style></head><body>
+<canvas id="c" aria-label="Zwei Schiffe auf dem Meer"></canvas>
+<div id="oben"><div class="schild" id="zahl"></div><button id="ton">Ton an</button></div><div id="ruf" aria-live="polite"></div>
+<div id="korb"></div>
+<div class="decke" id="ende" hidden><div class="karte"><img id="bild" alt=""><h1 id="titel"></h1><p id="satz"></p><button class="rot" id="neu">Neue Schlacht</button></div></div>
+<script src="matter.min.js"></script>
+<script>
+{
+// ===== ZUM SELBER ANPASSEN =====
+const KORB = {   // anzahl = wie viele du hast, schwer = Wucht, stinkt = Größe der Wolke, dauer = Sekunden
+  koko:  { name: 'Kokosnuss',  anzahl: 3, schwer: 4 },
+  fisch: { name: 'Gammelfisch', anzahl: 2, schwer: 2, stinkt: 105, dauer: 6, stark: .4 },
+  ei:    { name: 'Faules Ei',  anzahl: 1, schwer: 1,   stinkt: 125, dauer: 4, stark: .5 } };
+const PIRATEN = 5;        // höchstens 5
+let AUTSCH = 6;         // ab dieser Wucht hat ein Pirat genug
+const RUFE = { stink: ['Igitt!', 'Puh, wie das müffelt!', 'Meine Nase!', 'Ich geh baden!'], hieb: ['Autsch!', 'Mein Hut!', 'Menno!', 'He, das gilt nicht!'], platsch: ['Hilfe, nass!', 'Uaaah!'] };
+// ===============================
+const M = Matter, $ = i => document.getElementById(i), cv = $('c'), c = cv.getContext('2d'), G = Math.PI / 180, klemm = (x, a, b) => Math.max(a, Math.min(b, x)), mix = (a, b, t) => a + (b - a) * t, zufall = l => l[Math.floor(Math.random() * l.length)];
+const bilder = {}; for (const k of ['koko', 'fisch', 'kiste', 'fass', 'momo', 'flagge']) { bilder[k] = new Image(); bilder[k].src = k + '.webp'; }
+const motor = M.Engine.create({ positionIterations: 10, velocityIterations: 8 }), g0 = .001 * (1000 / 60) ** 2, VMAX = 21.5, ZUG = 130;
+const DECK = -84, HALB = 285; // Höhe des Piratendecks über dem Meer, halbe Decklänge
+let B, H, d, s, W, meer, SX, SY = -205, PX, zeit = 0, phase, kisten, piraten, flug, wolken, teile, springer, blasen, treibt, wahl, rest, zug = null, seit = 9, ruhe = 0, flucht = 0, jubel = 0;
+
+let a, tonAn = true, rausch; const an = () => { try { a = a || new (window.AudioContext || window.webkitAudioContext)(); if (a.state === 'suspended') a.resume(); } catch (e) {} };
+function ton(hz, dauer, art = 'sine', laut = .12, bis = hz, start = 0) { if (!a || !tonAn) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + start; o.type = art; o.frequency.setValueAtTime(hz, t); o.frequency.exponentialRampToValueAtTime(bis, t + dauer); g.gain.setValueAtTime(laut, t); g.gain.exponentialRampToValueAtTime(.001, t + dauer); o.connect(g).connect(a.destination); o.start(t); o.stop(t + dauer); }
+function rauschen(dauer, laut, hz) { if (!a || !tonAn) return; if (!rausch) { rausch = a.createBuffer(1, a.sampleRate, a.sampleRate); const x = rausch.getChannelData(0); for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1; } const q = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(), t = a.currentTime; q.buffer = rausch; f.frequency.value = hz; g.gain.setValueAtTime(laut, t); g.gain.exponentialRampToValueAtTime(.001, t + dauer); q.connect(f).connect(g).connect(a.destination); q.start(t, 0, dauer); }
+const ruf = t => { if ($('ruf').textContent !== t) $('ruf').textContent = t; $('ruf').hidden = !t; };
+
+function masse() { d = Math.min(devicePixelRatio || 1, 2); B = innerWidth; H = innerHeight; cv.width = B * d; cv.height = H * d; const alt = PX; W = klemm(850 * B / H, 860, 1450); s = B / W; meer = Math.max(H - 118 - 70 * s, H * .55); SX = W < 1000 ? 120 : 215; PX = W - HALB - (W < 1000 ? 22 : 50);
+  if (alt !== undefined && alt !== PX) for (const k of M.Composite.allBodies(motor.world)) M.Body.translate(k, { x: PX - alt, y: 0 }); }
+const EI = '<svg viewBox="0 0 40 50" aria-hidden="true"><path d="M20 2C31 2 38 20 38 31A18 17 0 0 1 2 31C2 20 9 2 20 2Z" fill="#dfe6a8" stroke="#5d6a20" stroke-width="3"/><path d="M12 20l5 5-4 5 6 4" fill="none" stroke="#5d6a20" stroke-width="2.5"/></svg>';
+function korb() { $('korb').replaceChildren(...Object.entries(KORB).map(([k, w]) => { const b = document.createElement('button'); b.innerHTML = (k === 'ei' ? EI : `<img src="${k}.webp" alt="">`) + `<span>${w.name}</span><span>noch ${rest[k]}</span>`; b.disabled = !rest[k]; b.setAttribute('aria-pressed', wahl === k); b.onclick = () => { an(); wahl = k; korb(); }; return b; })); $('zahl').textContent = piraten.length === 1 ? 'Noch 1 Pirat' : `Noch ${piraten.length} Piraten`; }
+
+// --- Aufbau: jedes Mal anders ---
+function koerper(art, x, y, b, h, m) { const k = M.Bodies.rectangle(x, y, b, h, { friction: .12, frictionStatic: .6, frictionAir: .003, restitution: .05, label: art, chamfer: { radius: 5 } }); M.Body.setMass(k, m); k.art = art; k.b = b; k.h = h; M.Composite.add(motor.world, k); return k; }
+function neu() { M.Composite.clear(motor.world, false); const st = { isStatic: true, label: 'schiff', friction: .5 }; M.Composite.add(motor.world, M.Bodies.rectangle(PX, DECK + 75, HALB * 2, 150, st));
+  kisten = []; piraten = []; flug = []; wolken = []; teile = []; springer = []; blasen = []; treibt = []; rest = Object.fromEntries(Object.entries(KORB).map(([k, w]) => [k, w.anzahl])); wahl = 'koko'; seit = 9; ruhe = flucht = jubel = 0; phase = 'spiel'; zug = null;
+  const plaetze = [-206, -103, 0, 103, 206], frei = [...plaetze.keys()].sort(() => Math.random() - .5), mit = new Set(frei.slice(0, PIRATEN)), hoch = plaetze.map(() => zufall([0, 1, 1, 2])); if (hoch.every(h => !h)) hoch[1] = 2; if (mit.has(0) && !hoch[0] && !hoch[1]) hoch[1] = 1;
+  plaetze.forEach((x, i) => { let y = DECK; for (let n = 0; n < (mit.has(i) ? hoch[i] : Math.max(1, hoch[i])); n++) { const f = Math.random() < .35, h = f ? 82 : 78, b = f ? 64 : 82; kisten.push(koerper(f ? 'fass' : 'kiste', PX + x, y - h / 2, b, h, f ? 2.6 : 2.4)); y -= h; } if (mit.has(i)) { const p = koerper('pirat', PX + x, y - 38, 50, 74, 2); p.stink = 0; p.tuch = ['#c93423', '#2f6fb0', '#e0a021', '#7b4a9e', '#2f8f63'][i]; p.blick = Math.random() * 9; piraten.push(p); } });
+  for (let i = 0; i < 60; i++) M.Engine.update(motor, 1000 / 60); for (const p of piraten) p.hieb = 0; $('ende').hidden = true; korb(); ruf('Zieh irgendwo auf dem Meer zurück, ziele und lass los!'); }
+
+// --- Schleudern ---
+const kraft = () => { const x = klemm(Math.hypot(zug.x, zug.y), 0, ZUG), w = Math.atan2(zug.y, zug.x); return { x: -Math.cos(w) * x / ZUG * VMAX, y: -Math.sin(w) * x / ZUG * VMAX, l: x, w }; };
+function schuss(vx, vy) { if (phase !== 'spiel' || !rest[wahl] || seit < .8) return false; const art = wahl, w = KORB[art], o = { friction: .1, frictionAir: 0, restitution: art === 'koko' ? .3 : .02, label: art };
+  const k = art === 'fisch' ? M.Bodies.rectangle(SX, SY, 66, 30, { ...o, chamfer: { radius: 12 } }) : M.Bodies.circle(SX, SY, art === 'koko' ? 21 : 17, o); M.Body.setMass(k, w.schwer); M.Body.setVelocity(k, { x: vx, y: vy }); M.Body.setAngularVelocity(k, .06); k.art = art; k.alter = 0; M.Composite.add(motor.world, k); flug.push(k); rest[art]--; seit = 0; ruhe = 0; if (!rest[art]) wahl = Object.keys(rest).find(x => rest[x]) || art; korb(); ruf(''); ton(180, .25, 'triangle', .16, 620); return true; }
+const wolke = (x, y, art, an) => { const w = KORB[art]; wolken.push({ x, y, r: w.stinkt, t: w.dauer, ganz: w.dauer, stark: w.stark, an }); };
+M.Events.on(motor, 'collisionStart', e => { if (phase !== 'spiel') return; for (const p of e.pairs) { const A = p.bodyA.parent, C = p.bodyB.parent, v = Math.hypot(A.velocity.x - C.velocity.x, A.velocity.y - C.velocity.y); if (v > 2) ton(90 + Math.random() * 50, .12, 'triangle', Math.min(.16, v * .02), 45);
+  for (const [k, o] of [[A, C], [C, A]]) { if (k.art === 'pirat') { const wucht = v * Math.min(1, (o.isStatic ? 1.2 : o.mass) / 2.2); if (o.art !== 'ei' && wucht > AUTSCH) k.hieb = 1; } if (k.alter !== undefined && !k.getroffen) { k.getroffen = true; if (k.art !== 'koko') { M.Body.setVelocity(k, { x: k.velocity.x * .3, y: k.velocity.y * .3 }); wolke(k.position.x, k.position.y, k.art, k.art === 'fisch' ? k : null); rauschen(.4, .14, k.art === 'ei' ? 1500 : 500); ton(150, .5, 'sawtooth', .05, 60); } } } } });
+const weg = k => M.Composite.remove(motor.world, k), spritzer = (x, y, f, n) => { for (let i = 0; i < n; i++) teile.push({ x, y, vx: (Math.random() - .5) * 260, vy: -90 - Math.random() * 260, t: 1, f }); };
+function haut_ab(p, grund) { weg(p); piraten = piraten.filter(x => x !== p); const r = p.position.x > PX - 40 ? 1 : -1; springer.push({ x: p.position.x, y: p.position.y, vx: r * (120 + Math.abs(PX + r * HALB - p.position.x) * .75), vy: grund === 'platsch' ? -60 : -430, w: 0, tuch: p.tuch, stink: p.stink, r }); blasen.push({ x: p.position.x, y: p.position.y - 70, text: zufall(RUFE[grund]), t: 1.8 }); ton(520, .35, 'square', .05, 190); korb(); }
+
+function schritt(dt) { zeit += dt; seit += dt; if (phase !== 'karte') M.Engine.update(motor, 1000 / 60);
+  for (const k of [...flug]) { k.alter += dt; const p = k.position; if (p.y > 0) { spritzer(p.x, 0, '#e6f6fa', 12); rauschen(.4, .15, 1200); weg(k); flug = flug.filter(x => x !== k); } else if ((k.art === 'ei' && k.getroffen) || p.x > W + 300 || p.x < -300 || k.alter > 9) { if (k.art === 'ei') spritzer(p.x, p.y, '#c9d14a', 12); weg(k); flug = flug.filter(x => x !== k); } }
+  for (const k of [...kisten]) if (k.position.y > -8) { spritzer(k.position.x, 0, '#e6f6fa', 14); rauschen(.5, .16, 900); weg(k); kisten = kisten.filter(x => x !== k); treibt.push({ art: k.art, x: k.position.x, b: k.b, h: k.h, w: k.angle, t: 7 }); }
+  for (const w of wolken) { w.t -= dt; if (w.an) { w.x = w.an.position.x; w.y = w.an.position.y; } for (const p of piraten) if (Math.hypot(p.position.x - w.x, p.position.y - w.y) < w.r) p.stink += w.stark * dt; } wolken = wolken.filter(w => w.t > 0);
+  if (phase === 'spiel') { for (const p of [...piraten]) if (p.position.y > -10 || Math.abs(p.position.x - PX) > HALB + 30) haut_ab(p, 'platsch'); else if (p.hieb) haut_ab(p, 'hieb'); else if (p.stink >= 1) haut_ab(p, 'stink');
+    if (!piraten.length) { phase = 'sieg'; flucht = 0; [523, 659, 784, 1047].forEach((f, i) => ton(f, .4, 'triangle', .1, f, i * .13)); ruf('Das Piratenschiff haut ab!'); }
+    else if (!Object.values(rest).some(Boolean)) { ruhe += dt; if (ruhe > 5 && !wolken.length) ende(false); } }
+  if (phase === 'sieg') { flucht += dt; jubel = 1; if (flucht > 3.4) ende(true); }
+  for (const p of springer) { if (!p.nass) { p.vy += 1000 * dt; p.x += p.vx * dt; p.y += p.vy * dt; p.w += dt * 5 * p.r; if (p.y > -4) { p.nass = true; p.w = 0; spritzer(p.x, 0, '#e6f6fa', 18); rauschen(.5, .2, 1000); } } else { p.x += p.r * 55 * dt; p.stink = Math.max(0, p.stink - dt); } }
+  for (const x of blasen) { x.t -= dt; x.y -= 14 * dt; } blasen = blasen.filter(x => x.t > 0); for (const x of treibt) { x.t -= dt; x.x += 12 * dt; } treibt = treibt.filter(x => x.t > 0);
+  for (const t of teile) { t.vy += 700 * dt; t.x += t.vx * dt; t.y += t.vy * dt; t.t -= dt * 1.2; } teile = teile.filter(t => t.t > 0); }
+function ende(sieg) { phase = 'karte'; const n = Object.values(rest).reduce((x, y) => x + y, 0); $('bild').src = sieg ? 'nase.webp' : 'lacht.webp'; $('titel').textContent = sieg ? 'Die Piraten fliehen!' : 'Der Korb ist leer!'; $('satz').textContent = sieg ? (n ? `Alle im Wasser, und du hast noch ${n} ${n === 1 ? 'Geschoss' : 'Geschosse'} übrig!` : 'Mit dem allerletzten Wurf!') : `${piraten.length === 1 ? 'Ein Pirat lacht' : piraten.length + ' Piraten lachen'} sich schlapp. Das lässt du nicht auf dir sitzen!`; $('ende').hidden = false; ruf(''); if (!sieg) ton(300, .7, 'sawtooth', .05, 110); }
+
+// --- Zeichnen (in Meeres-Maßen: x nach rechts, 0 = Wasserlinie) ---
+const P = x => new Path2D(x), wiege = x => Math.sin(zeit * 1.1 + x / 420) * 4;
+const teil = (p, f, r = '#2f1909', w = 5) => { if (f) { c.fillStyle = f; c.fill(p); } if (r) { c.strokeStyle = r; c.lineWidth = w; c.stroke(p); } };
+const RP = P('M-285 -84H285L322 -128H350Q332 20 250 60H-240Q-322 20 -346 -128H-318Z'), RM = P('M-420 -96H120L166 -136H190Q176 10 110 60H-420Z');
+function male_bild(k, x, y, b, h, w) { const i = bilder[k]; if (!i.naturalWidth) return; c.save(); c.translate(x, y); c.rotate(w); c.drawImage(i, -b / 2, -h / 2, b, h); c.restore(); }
+function geschoss(art, x, y, w) { if (art === 'koko') male_bild('koko', x, y, 50, 44, w); else if (art === 'fisch') { male_bild('fisch', x, y, 84, 84 * bilder.fisch.naturalHeight / (bilder.fisch.naturalWidth || 1), w); } else { c.save(); c.translate(x, y); c.rotate(w); const p = P('M0 -23C11 -23 18 -5 18 6A18 17 0 0 1 -18 6C-18 -5 -11 -23 0 -23Z'); teil(p, '#dfe6a8', '#5d6a20', 3); teil(P('M-8 -5l5 5-4 5 6 4'), 0, '#5d6a20', 2.5); c.restore(); } if (art !== 'koko') { c.strokeStyle = '#7f9a2acc'; c.lineWidth = 3; c.lineCap = 'round'; for (const q of [-14, 2, 18]) { c.beginPath(); for (let i = 0; i <= 8; i++) c.lineTo(x + q + Math.sin(i * .9 + zeit * 5 + q) * 4, y - 28 - i * 3.4); c.stroke(); } } }
+function pirat(x, y, w, p, schwimmt) { c.save(); c.translate(x, y); c.rotate(w); c.lineJoin = 'round'; const g = klemm(p.stink, 0, 1), haut = `rgb(${mix(240, 150, g)},${mix(190, 196, g)},${mix(148, 96, g)})`;
+  if (!schwimmt) { teil(P('M-20 24h15v14h-19v-6zM5 24h15l4 8v6h-19z'), '#3b2413', '#2f1909', 3); teil(P('M-24 -4Q0 -14 24 -4L22 28H-22Z'), '#f4ead2', '#2f1909', 4); c.save(); c.clip(P('M-24 -4Q0 -14 24 -4L22 28H-22Z')); c.fillStyle = p.tuch; for (const q of [2, 15]) c.fillRect(-26, q, 52, 6); c.restore(); }
+  c.beginPath(); c.arc(0, -17, 21, 0, 7); c.fillStyle = haut; c.fill(); c.strokeStyle = '#2f1909'; c.lineWidth = 4; c.stroke(); teil(P('M-22 -20Q-20 -41 0 -41T22 -20Q0 -28 -22 -20Z'), p.tuch, '#2f1909', 4); teil(P('M20 -24l13 -5 -3 9 6 6 -14 -3z'), p.tuch, '#2f1909', 3);
+  c.fillStyle = '#2f1909'; const zu = g > .3 || schwimmt; c.lineWidth = 3; if (zu) { c.beginPath(); c.moveTo(-13, -17); c.lineTo(-5, -14); c.lineTo(-13, -11); c.stroke(); } else { c.fillStyle = '#fff'; c.beginPath(); c.arc(-8, -15, 5.5, 0, 7); c.fill(); c.fillStyle = '#2f1909'; c.beginPath(); c.arc(-9.5 + Math.sin(zeit + (p.blick || 0)) * 1.5, -15, 2.8, 0, 7); c.fill(); } c.beginPath(); c.arc(8, -15, 6, 0, 7); c.fill(); c.beginPath(); c.moveTo(-19, -22); c.lineTo(20, -11); c.stroke();
+  c.beginPath(); if (zu) { c.ellipse(0, -3, 5, 4, 0, 0, 7); c.fill(); if (!schwimmt) { c.beginPath(); c.arc(-1, -9, 6, 0, 7); c.fillStyle = haut; c.fill(); c.stroke(); } } else { c.arc(0, -8, 8, .3, 2.8); c.stroke(); } c.restore(); }
+function woge(y, h, l, v, f, r, w) { c.beginPath(); c.moveTo(-20, 900); for (let x = -20; x <= W + 20; x += 14) c.lineTo(x, y + Math.sin(x / l + zeit * v) * h + Math.sin(x / l * 2.3 + zeit * v * 1.5) * h * .35); c.lineTo(W + 20, 900); c.closePath(); c.fillStyle = f; c.fill(); if (r) { c.strokeStyle = r; c.lineWidth = w; c.stroke(); } }
+function male() { c.setTransform(d, 0, 0, d, 0, 0); let g = c.createLinearGradient(0, 0, 0, meer); g.addColorStop(0, '#5fa9cf'); g.addColorStop(1, '#f6e3b4'); c.fillStyle = g; c.fillRect(0, 0, B, H); c.translate(0, meer); c.scale(s, s); c.lineJoin = 'round'; const oben = -meer / s;
+  c.fillStyle = '#fff4c9'; c.beginPath(); c.arc(W * .5, -210, 58, 0, 7); c.fill(); c.fillStyle = '#ffffff99'; for (const [q, y, z] of [[.1, .3, 1], [.55, .2, 1.25], [.9, .36, .85]]) { const x = (q * W + zeit * 7) % (W + 300) - 100; c.beginPath(); c.ellipse(x, oben * (1 - y), 105 * z, 30 * z, 0, 0, 7); c.arc(x - 35 * z, oben * (1 - y) - 22 * z, 38 * z, 0, 7); c.arc(x + 25 * z, oben * (1 - y) - 30 * z, 46 * z, 0, 7); c.fill(); }
+  woge(-26, 7, 90, .5, '#5fb0c0');
+  // Piratenschiff
+  const fx = phase === 'sieg' || (phase === 'karte' && !piraten.length) ? Math.max(0, flucht - .8) ** 2 * 130 : 0; c.save(); c.translate(PX + fx, wiege(PX)); teil(P('M-9 -84V-500H9V-84Z'), '#4d2b12'); teil(P('M-150 -440Q0 -470 150 -440Q172 -340 150 -262Q0 -296 -150 -262Q-128 -340 -150 -440Z'), '#4a3a44'); c.fillStyle = '#f0e6cf'; c.beginPath(); c.arc(0, -368, 30, 0, 7); c.fill(); c.fillRect(-16, -348, 32, 22); c.fillStyle = '#4a3a44'; for (const q of [-11, 11]) { c.beginPath(); c.arc(q, -368, 8, 0, 7); c.fill(); } for (const q of [-6, 4]) c.fillRect(q, -336, 3, 12); const fl = bilder.flagge; if (fl.naturalWidth) c.drawImage(fl, -4, -574, 92 * fl.naturalWidth / fl.naturalHeight, 92); c.restore();
+  c.save(); c.translate(fx, wiege(PX)); for (const k of kisten) male_bild(k.art, k.position.x, k.position.y, k.b * 1.1, k.h * 1.06, k.angle); for (const p of piraten) pirat(p.position.x, p.position.y, p.angle, p); c.restore();
+  c.save(); c.translate(PX + fx, wiege(PX)); teil(RP, '#5b3020', '#2f1909', 6); teil(P('M-330 -58Q0 -30 334 -58'), 0, '#c93423', 9); teil(P('M-312 -18Q0 8 312 -18'), 0, '#3d1d12', 5); for (const q of [-180, -60, 60, 180]) teil(P(`M${q - 17} -36h34v28h-34z`), '#1f1210', '#c98a3a', 4); c.restore();
+  for (const k of flug) geschoss(k.art, k.position.x, k.position.y + wiege(k.position.x), k.angle);
+  // Momos Schiff mit Schleuder
+  c.save(); c.translate(SX, wiege(SX)); const mo = bilder.momo, mh = 138, mb = mh * mo.naturalWidth / (mo.naturalHeight || 1); if (mb) c.drawImage(mo, -mb - 16, -96 - mh + 6 - (jubel ? Math.abs(Math.sin(zeit * 7)) * 16 : 0), mb, mh);
+  const k = zug ? kraft() : null, bx = k ? Math.cos(k.w) * k.l * .62 : 0, by = k ? Math.sin(k.w) * k.l * .62 : 0, bereit = phase === 'spiel' && rest[wahl] && seit > .8; c.strokeStyle = '#7a1f17'; c.lineWidth = 9; c.lineCap = 'round'; c.beginPath(); c.moveTo(24, SY - 8); c.lineTo(bx, SY + by); c.stroke(); teil(P('M-8 -96V-150Q-34 -168 -34 -214h17Q-15 -184 1 -174Q17 -184 19 -214h17Q36 -168 12 -150V-96Z'), '#8a5222', '#2f1909', 5); if (bereit) geschoss(wahl, bx, SY + by, k ? k.w + Math.PI : 0); c.strokeStyle = '#a32c20'; c.beginPath(); c.moveTo(-26, SY - 8); c.lineTo(bx, SY + by); c.stroke(); teil(RM, '#8a5222', '#2f1909', 6); teil(P('M-420 -66H100Q150 -72 182 -92'), 0, '#e2ac3f', 8); teil(P('M-420 -22H150'), 0, '#5b3413', 5); c.restore();
+  if (k && k.l > 18 && bereit) { let x = SX, y = SY, vx = k.x, vy = k.y; c.fillStyle = '#fff'; c.strokeStyle = '#2f1909'; c.lineWidth = 2; for (let i = 1; i < 46; i++) { vy += g0; x += vx; y += vy; if (i % 5 === 0) { c.globalAlpha = 1 - i / 90; c.beginPath(); c.arc(x, y + wiege(x), Math.max(7, 4 / s) * (1 - i * .008), 0, 7); c.fill(); c.stroke(); } } c.globalAlpha = 1; }
+  for (const w of wolken) { const z = klemm(Math.min((w.ganz - w.t) * 4, w.t), 0, 1); for (let i = 0; i < 11; i++) { const q = i * 2.4 + zeit * .35, r = w.r * (.12 + (i % 4) * .18); c.fillStyle = i % 2 ? `rgba(150,176,48,${.3 * z})` : `rgba(196,208,84,${.32 * z})`; c.beginPath(); c.arc(w.x + Math.cos(q) * r, w.y + Math.sin(q * 1.2) * r * .7, w.r * .42, 0, 7); c.fill(); } }
+  for (const p of springer) if (!p.nass) pirat(p.x, p.y, p.w, p); else if (p.x > -60 && p.x < W + 60) pirat(p.x, 12 + Math.sin(zeit * 4 + p.x / 30) * 5, 0, p, true); for (const t of treibt) { c.globalAlpha = klemm(t.t, 0, 1); male_bild(t.art, t.x, 4 + Math.sin(zeit * 2 + t.b) * 5, t.b, t.h, t.w + Math.sin(zeit * 1.4) * .15); } c.globalAlpha = 1;
+  g = c.createLinearGradient(0, 0, 0, 260); g.addColorStop(0, '#3f93a8'); g.addColorStop(1, '#0f4660'); woge(12, 7, 70, .9, g, '#e3f5f8', 5); woge(74, 7, 60, 1.2, '#0f4660aa', '#7dbccb', 3);
+  for (const t of teile) { c.globalAlpha = klemm(t.t, 0, 1); c.fillStyle = t.f; c.beginPath(); c.arc(t.x, t.y, 6, 0, 7); c.fill(); } c.globalAlpha = 1;
+  c.font = '800 25px "Baloo 2",system-ui,sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; for (const t of blasen) { const b = c.measureText(t.text).width + 28, x = klemm(t.x, b / 2 + 6, W - b / 2 - 6); c.globalAlpha = klemm(t.t * 2, 0, 1); c.fillStyle = '#fff'; c.strokeStyle = '#2f1909'; c.lineWidth = 3; c.beginPath(); c.roundRect(x - b / 2, t.y - 21, b, 42, 16); c.fill(); c.stroke(); c.fillStyle = '#2f1909'; c.fillText(t.text, x, t.y + 1); } c.globalAlpha = 1; }
+
+// --- Finger: Ziehen geht überall, damit der Daumen nichts verdeckt ---
+let start = null; cv.addEventListener('pointerdown', e => { an(); if (start || phase !== 'spiel') return; start = { x: e.clientX, y: e.clientY, id: e.pointerId }; zug = { x: 0, y: 0 }; try { cv.setPointerCapture(e.pointerId); } catch (x) {} });
+cv.addEventListener('pointermove', e => { if (!start || e.pointerId !== start.id) return; const f = Math.min(1.5, Math.max(1, .8 / s)); zug = { x: (e.clientX - start.x) * f, y: (e.clientY - start.y) * f }; });
+const los = e => { if (!start || e.pointerId !== start.id) return; const k = kraft(); start = zug = null; if (e.type === 'pointerup' && k.l > 18) schuss(k.x, k.y); }; cv.addEventListener('pointerup', los); cv.addEventListener('pointercancel', los);
+$('neu').onclick = neu; $('ton').onclick = () => { tonAn = !tonAn; $('ton').textContent = tonAn ? 'Ton an' : 'Ton aus'; }; addEventListener('contextmenu', e => e.preventDefault()); addEventListener('resize', masse);
+let alt = 0, uebrig = 0; function lauf(t) { const dt = Math.min(.05, (t - alt) / 1000 || 0); alt = t; if (!schleuder.halt) { uebrig += dt; while (uebrig >= 1 / 60) { uebrig -= 1 / 60; schritt(1 / 60); } } male(); requestAnimationFrame(lauf); }
+window.schleuder = { KORB, autsch: x => { AUTSCH = x; }, halt: false, neu, schuss, schritt, nimm: k => { wahl = k; korb(); }, stand: () => ({ phase, rest: { ...rest }, wahl, SX, SY, g0, VMAX, W, s, meer, piraten: piraten.map(p => ({ x: p.position.x, y: p.position.y, stink: p.stink })), kisten: kisten.length }) };
+masse(); neu(); requestAnimationFrame(lauf);
+}
+</script></body></html>
