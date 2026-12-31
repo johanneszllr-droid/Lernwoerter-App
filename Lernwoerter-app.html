@@ -301,6 +301,7 @@
  .word-search input { width: 100%; min-height: 44px; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 12px; background: white; color: #1e293b; outline: none; }
  .word-search input:focus { border-color: #6366f1; }
  .word-add-button { width: 100%; margin-top: 8px; overflow-wrap: anywhere; }
+ .neue-woerter-knopf { width: 100%; margin-bottom: 10px; }
  .word-add-button[hidden], .word-group-actions[hidden] { display: none; }
  .word-group-toggle:disabled { cursor: default; }
  .word-group-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 8px; }
@@ -1135,6 +1136,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
      </select>
     </div>
    </div>
+   <button class="btn-secondary neue-woerter-knopf" type="button" id="neue-woerter-btn" onclick="UIController.importBlankWordsFromWeb()">Wörterliste abgleichen</button>
    <div class="word-search">
     <label for="word-search">Wort suchen oder hinzufügen</label>
     <input type="search" id="word-search" placeholder="Wort eingeben..." autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" oninput="renderWordList()">
@@ -1353,11 +1355,10 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
    </article>
    <div class="data-grid">
     <article class="data-card">
-     <div><div class="data-card-icon">📚</div><h3>Wortliste</h3><p>Alle Wörter mit Bild, Beispielsatz und Lernregel – ohne Lernstand. Die Wortliste gilt für alle Profile.</p></div>
+     <div><div class="data-card-icon">📚</div><h3>Wortliste</h3><p>Alle Wörter mit Bild, Beispielsatz und Lernregel – ohne Lernstand. Die Wortliste gilt für alle Profile. Neue Wörter aus der Startliste holen Sie im Wörterbuch.</p></div>
      <div class="data-card-actions">
       <button class="btn-success" onclick="UIController.exportWortliste()">Wortliste herunterladen</button>
       <label class="btn file-button">Wortliste aus Datei importieren<input type="file" id="import-wortliste-file" accept=".json,application/json" onchange="UIController.importWortlisteDatei(event)"></label>
-      <button class="btn" onclick="UIController.importBlankWordsFromWeb()">Web-Import: aktuellste Wörterliste abrufen</button>
      </div>
     </article>
     <article class="data-card">
@@ -5791,7 +5792,7 @@ const UIController = (() => {
       if (active) button.setAttribute('aria-current', 'page');
       else button.removeAttribute('aria-current');
     });
-    if (tab === 'manage') resetWordListView();
+    if (tab === 'manage') { resetWordListView(); void pruefeNeueWoerter(); }
     if (tab === 'logbuch') renderStatistics();
     if (tab === 'storage') renderStorageWordList();
     if (tab === 'treasure') renderTreasureList();
@@ -7671,12 +7672,27 @@ function revealWord() {
     showImportDialog(datei.eintraege, datei.name, true);
   }
 
+  // Knopf oben im Wörterbuch: zählt die Wörter der Startliste, die hier noch fehlen. Geänderte Wörter
+  // zählen nicht mit, sonst bliebe der Hinweis bei selbst angepassten Beispielsätzen für immer stehen.
+  async function pruefeNeueWoerter() {
+    let anzahl = 0;
+    try {
+      const eintraege = StorageModule.parseJsonText(await StorageModule.fetchBlankWordList());
+      anzahl = planeWortlistenImport(eintraege).neu.length;
+    } catch (err) {} // offline: Der Knopf bleibt neutral, beim Antippen kommt die Fehlermeldung
+    const knopf = document.getElementById('neue-woerter-btn');
+    knopf.className = (anzahl ? 'btn-success' : 'btn-secondary') + ' neue-woerter-knopf';
+    knopf.textContent = anzahl
+      ? `📥 ${anzahl} ${anzahl === 1 ? 'neues Wort' : 'neue Wörter'} verfügbar – ansehen`
+      : 'Wörterliste abgleichen';
+  }
+
   async function importBlankWordsFromWeb() {
     try {
       const eintraege = StorageModule.parseJsonText(await StorageModule.fetchBlankWordList());
       showImportDialog(eintraege, 'lernwoerter-blank.json', false);
     } catch (err) {
-      alert('Fehler beim Web-Import: ' + err.message);
+      alert('Die Wörterliste konnte nicht geladen werden: ' + err.message);
     }
   }
 
@@ -7710,6 +7726,7 @@ function revealWord() {
       return;
     }
     renderWordList();
+    void pruefeNeueWoerter();
     nextWord(false);
     const geaendert = uebernehmen ? plan.abweichend.length : 0;
     alert(`Import fertig: ${plan.neu.length} neu, ${geaendert} aktualisiert` + (mitLernstand ? ', Lernstand übernommen.' : '.'));
