@@ -1,5 +1,5 @@
 {
-  "commitName": "Schatzkarte zeigt je Insel, wie viele Wörter bis zur nächsten Münze fehlen",
-  "commitHash": "40aa18d95314",
-  "builtAt": "2026-12-28T21:48:38Z"
+  "commitName": "Web-Import: Wörterliste online von GitHub laden, wenn sie lokal fehlt",
+  "commitHash": "d98e5166455c",
+  "builtAt": "2026-11-26T21:15:43Z"
 }
