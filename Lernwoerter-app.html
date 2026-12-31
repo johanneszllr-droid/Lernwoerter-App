@@ -67,6 +67,8 @@
  .menu-backdrop[hidden] { display: none; }
  .nav-tab { width: 100%; min-height: 48px; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 0; border-radius: 13px; background: transparent; color: #475569; font-size: 14px; font-weight: 650; text-align: left; white-space: nowrap; cursor: pointer; transition: background .18s ease, color .18s ease; }
  .nav-tab small { display: block; margin-top: 1px; color: #64748b; font-size: 11px; font-weight: 600; white-space: normal; }
+ .nav-tab small#nav-update-hinweis { color: #047857; font-weight: 800; }
+ .nav-tab small#nav-update-hinweis[hidden], .data-card[hidden], .data-card-actions button[hidden] { display: none; }
  .nav-tab:hover { background: #f8fafc; }
 /* Elternmenü → Hilfe: Anleitung, „Sprache verbessern“, „App installieren“ */
 .geraet-dialog { width: min(92vw, 480px); max-height: 88vh; overflow-y: auto; padding: 22px; border: 0; border-radius: 20px; color: #334155; font-size: 15px; line-height: 1.5; }
@@ -1019,7 +1021,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
    <button class="nav-tab" id="nav-deck" data-tab="deck" onclick="showTab('deck')">🎯 <span>Übungsdeck<small>Fokus-Lernen: Übungsfelder und Fokus-Wörter</small></span></button>
    <button class="nav-tab" id="nav-logbuch" data-tab="logbuch" onclick="showTab('logbuch')">📊 <span>Logbuch</span></button>
    <button class="nav-tab" id="nav-storage" data-tab="storage" onclick="showTab('storage')">📋 <span>Reihenfolge der Aufträge</span></button>
-   <button class="nav-tab" id="nav-data" data-tab="data" onclick="showTab('data')">⚙️ <span>Settings</span></button>
+   <button class="nav-tab" id="nav-data" data-tab="data" onclick="showTab('data')">⚙️ <span>Settings<small id="nav-update-hinweis" hidden>Neue App-Version verfügbar</small></span></button>
    <button class="nav-tab" id="nav-profiles" type="button" hidden onclick="UIController.openProfileDialog('verwalten')">👤 <span>Profile</span></button>
    <button class="nav-tab" id="nav-hilfe" type="button" onclick="UIController.openHilfe()">❓ <span>Hilfe<small>Anleitung, Vorlesestimme, App installieren</small></span></button>
   </nav>
@@ -1365,6 +1367,13 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
       <label class="btn file-button">Lernstand importieren<input type="file" id="import-lernstand-file" accept=".json,application/json" onchange="UIController.importLernstandDatei(event)"></label>
      </div>
     </article>
+    <article class="data-card" id="update-card" hidden>
+     <div><div class="data-card-icon">🔄</div><h3>App aktualisieren</h3><p id="update-status" aria-live="polite"></p></div>
+     <div class="data-card-actions">
+      <button class="btn-success" id="update-installieren" type="button" hidden onclick="UIController.appUpdate('installieren')">Jetzt aktualisieren</button>
+      <button class="btn-secondary" id="update-zurueck" type="button" hidden onclick="UIController.appUpdate('zurueck')">Vorherige Version zurückholen</button>
+     </div>
+    </article>
     <article class="data-card" id="komplett-card">
      <div><div class="data-card-icon">🛟</div><h3>Komplettsicherung</h3><p>Wortliste und alle Profile in einer Datei. Beim Wiederherstellen wird alles in diesem Browser durch die Sicherung ersetzt.</p></div>
      <div class="data-card-actions">
@@ -1636,6 +1645,13 @@ const StorageModule = (() => {
   function anServer(voll, wert) {
     ausstehend.set(voll, wert);
     void sendeAnServer(voll);
+  }
+
+  // Wartet (höchstens 10 Sekunden), bis alle Änderungen beim Server angekommen sind, z. B. vor dem Neuladen
+  async function warteAufServer() {
+    for (let i = 0; i < 100 && (ausstehend.size || unterwegs.size); i++) {
+      await new Promise(weiter => setTimeout(weiter, 100));
+    }
   }
 
   // Holt beim Start alle Schlüssel vom Server. Gibt true zurück, wenn es den Server-Speicher gibt.
@@ -2096,7 +2112,7 @@ const StorageModule = (() => {
 
   // Öffentliche Schnittstelle des Moduls
   return {
-    load, save, downloadJson, readFileText, erkenneFormat, parseJsonText, fetchBlankWordList,
+    warteAufServer, load, save, downloadJson, readFileText, erkenneFormat, parseJsonText, fetchBlankWordList,
     exportKomplett, importKomplett, zusammenstecken,
     kv, isDev: IS_DEV, getProfilDaten, setProfilDaten, setEinstellung, getKlassenstufe, setKlassenstufe, getAktivesProfil,
     getProfile, profilAnlegen, profilAendern, profilLoeschen, profilWechseln, woerterFuerAktivesProfil,
@@ -5128,6 +5144,57 @@ const UIController = (() => {
     }
   }
 
+  // App-Update (nur eigener Server mit /api/update): Hinweis und Knöpfe stehen nur im Elternbereich.
+  // Gefragt wird erst beim Öffnen des Menüs bzw. der Settings, nie während des Lernens.
+  let updateLaeuft = false;
+  const versionText = info => {
+    const datum = new Date(info?.builtAt || NaN);
+    const vom = Number.isNaN(datum.getTime()) ? '' : ` vom ${datum.toLocaleString('de-DE', { dateStyle: 'medium', timeStyle: 'short' })}`;
+    return `${vom}: „${info?.commitName || 'unbekannt'}“`;
+  };
+
+  async function pruefeUpdate() {
+    if (!imServerSpeicher || updateLaeuft) return;
+    let stand;
+    try {
+      const res = await fetch('/api/update', { cache: 'no-store' });
+      if (!res.ok) return; // älterer Server ohne Update-Funktion
+      stand = await res.json();
+    } catch (e) { return; }
+    if (updateLaeuft) return;
+    const gibtNeues = Boolean(stand.neu) && !stand.aktuell;
+    document.getElementById('nav-update-hinweis').hidden = !gibtNeues;
+    document.getElementById('update-card').hidden = false;
+    document.getElementById('update-installieren').hidden = !gibtNeues;
+    document.getElementById('update-zurueck').hidden = !stand.vorherige;
+    document.getElementById('update-status').textContent = gibtNeues
+      ? `Neue Version${versionText(stand.neu)}. Lernstände bleiben erhalten.`
+      : stand.neu ? `Die App ist auf dem neuesten Stand. Version${versionText(stand.installiert)}.`
+        : 'Es konnte nicht nach einer neuen Version gesucht werden. Der Server erreicht GitHub gerade nicht.';
+  }
+
+  async function appUpdate(aktion) {
+    if (updateLaeuft) return;
+    if (aktion === 'zurueck' && !confirm('Vorherige App-Version zurückholen?\n\nLernstände bleiben erhalten. Die jetzige Version kannst du danach genauso wieder zurückholen.')) return;
+    updateLaeuft = true;
+    const knoepfe = ['update-installieren', 'update-zurueck'].map(id => document.getElementById(id));
+    const status = document.getElementById('update-status');
+    knoepfe.forEach(knopf => { knopf.disabled = true; });
+    status.textContent = 'Einen Moment, die Version wird ausgetauscht. Das kann ein bis zwei Minuten dauern …';
+    try {
+      const res = await fetch('/api/update/' + aktion, { method: 'POST', headers: { 'X-Lernwoerter': '1' } });
+      const antwort = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(antwort.fehler || `HTTP ${res.status}`);
+      status.textContent = 'Fertig. Die App lädt neu …';
+      await StorageModule.warteAufServer();
+      window.location.reload();
+    } catch (error) {
+      status.textContent = `Das hat nicht geklappt: ${error.message} Die bisherige Version läuft weiter.`;
+      knoepfe.forEach(knopf => { knopf.disabled = false; });
+      updateLaeuft = false;
+    }
+  }
+
   // Sorgt dafür, dass jedes Wort eine eindeutige, gültige ID hat und die Box eine gültige Zahl (0–6) ist.
   // Gültig sind bisherige Zahlen-IDs und Hash-IDs ("w-…"). Fehlende, doppelte oder ungültige IDs
   // (z. B. aus importierten Dateien) werden durch eine neue Hash-ID ersetzt.
@@ -5674,6 +5741,7 @@ const UIController = (() => {
     backdrop.hidden = false;
     nav.hidden = false;
     renderSheetProfiles();
+    void pruefeUpdate();
     menuButton.setAttribute('aria-expanded', 'true');
     requestAnimationFrame(() => {
       nav.classList.add('open');
@@ -5728,7 +5796,7 @@ const UIController = (() => {
     if (tab === 'storage') renderStorageWordList();
     if (tab === 'treasure') renderTreasureList();
     if (tab === 'hafen') renderHafen();
-    if (tab === 'data') { updateDailyGoalUI(); renderRueckfall(); }
+    if (tab === 'data') { updateDailyGoalUI(); renderRueckfall(); void pruefeUpdate(); }
     if (tab === 'deck') { renderTrainingSettings(); renderIntensivUebersicht(); }
     zeigePiratRolle(tab);
     zeigePapagei(tab);
@@ -10633,6 +10701,7 @@ function revealWord() {
   // Nach außen gereichte globale Funktionen für die HTML-Buttons (onclick)
   return {
     showTab,
+    appUpdate,
     setMode,
     toggleBoxFilter,
     setDailyGoal,
