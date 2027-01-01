@@ -531,7 +531,7 @@ Dann `http://localhost:8000/Lernwoerter-app.html` öffnen.
 - **`main`** enthält die veröffentlichte Version (GitHub Pages).
 - **`dev`** ist der Entwicklungsstand. Ein GitHub-Workflow kopiert jeden Push auf `dev` nach `main/dev/` – die Testversion ist unter `…/Lernwoerter-App/dev/Lernwoerter-app.html` erreichbar. Testversion und veröffentlichte Version liegen auf derselben Domain; die Testversion speichert aber nur unter Schlüsseln mit dem Präfix `dev_` und verändert den echten Lernstand deshalb nie.
 - Der Workflow erzeugt dabei `build-info.json` mit Commit-Titel, Kurz-Hash und Build-Zeit. Die App zeigt Version und Commit-Titel unter **Settings** an.
-- **Eigener Server:** Bietet der Server `/api/update` an, vergleicht die App beim Öffnen des Elternmenüs ihre `build-info.json` mit der Testversion. Gibt es etwas Neues, steht ein Hinweis bei **Settings**; dort lässt sich die neue Version holen oder die vorherige zurückholen. Beim Lernen erscheint keine Meldung.
+- **Eigener Server:** Bietet der Server `/api/update` an, vergleicht die App beim Öffnen des Elternmenüs ihre `build-info.json` mit der veröffentlichten Version (`main`). Gibt es etwas Neues, steht ein Hinweis bei **Settings**; dort lässt sich die neue Version holen oder die vorherige zurückholen. Beim Lernen erscheint keine Meldung.
 - Die Versionsnummer wird von Hand im Meta-Feld `app-version` am Anfang von `Lernwoerter-app.html` gepflegt: Fehlerkorrektur → letzte Zahl, neue Funktion → mittlere Zahl, inkompatible Änderung → erste Zahl.
 
 ### Web-App / Startbildschirm
