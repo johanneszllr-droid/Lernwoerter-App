@@ -348,6 +348,16 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .geldbeutel-text { flex: 1 1 200px; }
 .celebration-beutel { width: 64px; height: auto; flex: 0 0 auto; }
 #celebration-bonus:not([hidden]) { display: flex; align-items: center; justify-content: center; gap: 12px; }
+/* Dublonen in Säcken: Truhe 1000, großer Sack 100, kleiner Sack 10, Münze 1 */
+.saecke { display: inline-flex; flex-wrap: wrap; align-items: flex-end; gap: 4px 12px; }
+.saecke > span { display: inline-flex; align-items: center; gap: 4px; color: #78350f; font-size: 18px; font-weight: 800; white-space: nowrap; }
+.sack-bild { flex: 0 0 auto; }
+#dublonen-saecke { margin: 6px 0; }
+#dublonen-saecke[hidden] { display: none; }
+.saecke-legende { gap: 4px 14px; margin-top: 8px; }
+.saecke-legende > span { font-size: 14px; font-weight: 700; }
+.pirat-beutel-zeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; margin: 6px 0; }
+.pirat-beutel-zeile .saecke > span { color: inherit; }
 .geldbeutel-bild { flex: 0 0 auto; width: 72px; height: auto; }
 .taler-table { border-collapse: collapse; font-size: 13px; color: #78350f; }
 .taler-table th, .taler-table td { padding: 2px 8px; text-align: right; }
@@ -1114,6 +1124,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
      <h2 id="celebration-title" data-teil="erfolg">Geschafft!</h2>
      <h2 class="celebration-schritt-titel" data-teil="taler">Deine Belohnung</h2>
      <h2 class="celebration-schritt-titel" data-teil="frage">Wie geht es weiter?</h2>
+     <p id="celebration-extra" class="celebration-taler" data-teil="frage" hidden></p>
      <p id="celebration-text" data-teil="erfolg">Herzlichen Glückwunsch, du hast deine tägliche Lerneinheit absolviert</p>
      <p id="celebration-result" class="celebration-result" data-teil="erfolg" hidden></p>
      <p id="celebration-taler" class="celebration-taler" data-teil="taler" hidden></p>
@@ -1270,7 +1281,9 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
      <img class="geldbeutel-bild" src="./images/beutel-maeusekoenig.webp" alt="" width="72" height="71">
      <div class="geldbeutel-text">
       <div class="taler-total"><strong id="dublonen-total">0</strong> <span id="dublonen-wort">Dublonen</span></div>
+      <div id="dublonen-saecke" class="saecke" aria-hidden="true" hidden></div>
       <p id="dublonen-hinweis" class="taler-hinweis"></p>
+      <div id="dublonen-legende" class="saecke saecke-legende"></div>
      </div>
     </div>
     <div class="schaetze-bereich" id="schaetze-bereich">
@@ -1514,7 +1527,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
    <img id="pirat-bild" class="pirat-bild" src="./images/pirat-haendler.webp" alt="Ein Pirat im Hafenlokal" width="560" height="397">
   </div>
   <div id="pirat-fund" class="pirat-fund" hidden></div>
-  <p id="pirat-beutel" class="pirat-beutel" hidden></p>
+  <div id="pirat-beutel" class="pirat-beutel" hidden></div>
   <div id="pirat-antworten" class="pirat-antworten" role="group" aria-label="Deine Antwort"></div>
  </dialog>
  <dialog id="klipp-dialog" class="klipp-dialog" aria-label="Der alte Klipp erzählt">
@@ -1764,7 +1777,7 @@ const StorageModule = (() => {
       hoechststand: null,     // höchster je erreichter Gesamtwert, sinkt nie
       rang: null,             // erreichter Rang (Index in RangModule.RAENGE), F-34: Sterne und Gegenstände; fehlt er, gilt der Rang des Höchststands
       bonus: [],             // frühere Streak-Boni in Erfahrungspunkten (bis 06.12.2026), bleiben erhalten: [{ art: 'streak', datum, tage, taler }]
-      dublonen: [],           // Geldbeutel, jede Buchung einzeln: [{ art: 'tagesziel' | 'intensiv' | 'training' | 'streak' | 'rang' | 'seekarte', datum, betrag, tage?, rang?, insel? }]
+      dublonen: [],           // Geldbeutel, jede Buchung einzeln: [{ art: 'tagesziel' | 'extra' | 'intensiv' | 'training' | 'streak' | 'rang' | 'seekarte', datum, betrag, tage?, rang?, insel? }]
       pirat: { pause: null }, // Pirat: Tag der letzten Ablehnung
       gegenstaende: [],       // Gegenstände (F-32): [{ name, quelle, datum, box, letztePruefung, fehlerZaehler }], siehe GegenstandModule
       uebergang: null         // Datum, an dem der Übergang (F-34) die Grundstoffe bis zum Rang verteilt hat; danach nie wieder
@@ -4358,6 +4371,8 @@ const DailyLearningModule = (() => {
   const DEFAULT_GOAL = 5;
   // Spätestens nach so vielen Karten kommt wieder eine Erfolgsmeldung (Zwischenbilanz)
   const ZWISCHENBILANZ_NACH = 10;
+  // Extra-Bonus: so viele Karten freiwillig nach dem Tagesziel (einmal am Tag, 01.01.2027)
+  const EXTRA_KARTEN = 5;
 
   function getLocalDate() {
     const now = new Date();
@@ -4367,7 +4382,7 @@ const DailyLearningModule = (() => {
   }
 
   let goal = DEFAULT_GOAL;
-  let progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false, letzteMeldungBei: 0, talerBasis: null };
+  let progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false, letzteMeldungBei: 0, zielBei: null, talerBasis: null };
 
   // Speichert Tagesziel und Fortschritt im aktiven Profil
   function persist() {
@@ -4383,7 +4398,7 @@ const DailyLearningModule = (() => {
   // Liest Tagesziel und Fortschritt des aktiven Profils (nach StorageModule.load aufrufen)
   function load() {
     goal = DEFAULT_GOAL;
-    progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false, letzteMeldungBei: 0, talerBasis: null };
+    progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false, letzteMeldungBei: 0, zielBei: null, talerBasis: null };
     try {
       const zielWert = StorageModule.getProfilDaten('einstellungen')?.tagesziel;
       if (Number.isSafeInteger(zielWert) && zielWert > 0) goal = zielWert;
@@ -4402,9 +4417,12 @@ const DailyLearningModule = (() => {
             : Number.isSafeInteger(data.celebratedGoal) && data.count >= data.celebratedGoal,
           // Kartenzahl bei der letzten Erfolgsmeldung (fehlt in älteren Daten: dann zählt der Tagesstand)
           letzteMeldungBei: Math.min(data.count, Number.isSafeInteger(data.letzteMeldungBei) && data.letzteMeldungBei >= 0 ? data.letzteMeldungBei : data.count),
+          // Kartenzahl, bei der das Tagesziel erreicht wurde (fehlt in älteren Daten: dann zählt das Tagesziel)
+          zielBei: Number.isSafeInteger(data.zielBei) && data.zielBei >= 0 ? Math.min(data.count, data.zielBei) : null,
           // Taler-Stand bei der letzten Erfolgsmeldung (bzw. vor der ersten Karte des Tages)
           talerBasis: Number.isSafeInteger(data.talerBasis) ? data.talerBasis : null
         };
+        if (progress.celebrated && progress.zielBei === null) progress.zielBei = Math.min(progress.count, goal);
       }
     } catch (error) {
       console.warn('Die täglichen Lern-Settings konnten nicht geladen werden:', error);
@@ -4413,7 +4431,7 @@ const DailyLearningModule = (() => {
 
   function ensureToday() {
     if (progress.date === getLocalDate()) return false;
-    progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false, letzteMeldungBei: 0, talerBasis: null };
+    progress = { date: getLocalDate(), count: 0, correct: 0, wrong: 0, celebrated: false, letzteMeldungBei: 0, zielBei: null, talerBasis: null };
     return true;
   }
 
@@ -4423,7 +4441,9 @@ const DailyLearningModule = (() => {
       goal,
       count: progress.count,
       correct: progress.correct,
-      wrong: progress.wrong
+      wrong: progress.wrong,
+      // Karten, die nach dem Tagesziel noch bis zum Extra-Bonus fehlen (0 = geschafft, null = Tagesziel noch offen)
+      extraOffen: progress.zielBei === null ? null : Math.max(0, EXTRA_KARTEN - (progress.count - progress.zielBei))
     };
   }
 
@@ -4434,6 +4454,7 @@ const DailyLearningModule = (() => {
     const completedNow = progress.count >= goal && !progress.celebrated;
     if (completedNow) {
       progress.celebrated = true;
+      progress.zielBei = progress.count;
       progress.letzteMeldungBei = progress.count;
     }
     return { valid: true, saved: persist(), completedNow };
@@ -4441,7 +4462,8 @@ const DailyLearningModule = (() => {
 
   // hadError: mindestens ein falscher Versuch auf der Karte; zählt auf dem Geschafft-Bildschirm und im Protokoll als falsch,
   // auch wenn der 2. Versuch richtig war
-  // Ergebnis: completedNow = Tagesziel gerade erreicht; zwischenbilanz = 10 Karten seit der letzten Erfolgsmeldung
+  // Ergebnis: completedNow = Tagesziel gerade erreicht; zwischenbilanz = 10 Karten seit der letzten Erfolgsmeldung;
+  // extraGeschafft = gerade EXTRA_KARTEN Karten nach dem Tagesziel geschafft
   // zaehlt = false (Übungsdeck F-42, F-59): nicht fürs Tagesziel, aber im Protokoll (Streak, Eltern-Übersicht)
   function recordCard(isCorrect, hadError = !isCorrect, zaehlt = true) {
     ensureToday();
@@ -4450,9 +4472,13 @@ const DailyLearningModule = (() => {
       if (hadError) progress.wrong++; else progress.correct++;
     }
     const completedNow = zaehlt && progress.count >= goal && !progress.celebrated;
-    if (completedNow) progress.celebrated = true;
+    if (completedNow) {
+      progress.celebrated = true;
+      progress.zielBei = progress.count;
+    }
+    const extraGeschafft = zaehlt && !completedNow && progress.zielBei !== null && progress.count - progress.zielBei === EXTRA_KARTEN;
     const zwischenbilanz = zaehlt && !completedNow && progress.count - progress.letzteMeldungBei >= ZWISCHENBILANZ_NACH;
-    if (completedNow || zwischenbilanz) progress.letzteMeldungBei = progress.count;
+    if (completedNow || zwischenbilanz || extraGeschafft) progress.letzteMeldungBei = progress.count;
     // Tagesprotokoll: pro Tag (lokale Zeit) beantwortete Karten und Karten mit mindestens einem falschen Versuch
     const protokollVorher = StorageModule.getProfilDaten('protokoll') || {};
     const protokoll = { ...protokollVorher };
@@ -4461,7 +4487,7 @@ const DailyLearningModule = (() => {
     StorageModule.setProfilDaten({ protokoll });
     // Streak: Bei der ersten Karte des Tages kann es einen neuen Rekord oder ein Willkommen geben
     const streak = StreakModule.ereignis(protokollVorher, protokoll, progress.date);
-    return { saved: persist(), completedNow, zwischenbilanz, streak };
+    return { saved: persist(), completedNow, zwischenbilanz, extraGeschafft, streak };
   }
 
   // Merkt sich den Taler-Stand vor der ersten Karte des Tages (nur, wenn noch keiner gemerkt ist)
@@ -4485,7 +4511,7 @@ const DailyLearningModule = (() => {
     return StreakModule.berechne(StorageModule.getProfilDaten('protokoll') || {}, getLocalDate());
   }
 
-  return { load, getStatus, setGoal, recordCard, getLocalDate, getStreak, merkeTalerBasis, talerAbrechnen };
+  return { load, getStatus, setGoal, recordCard, getLocalDate, getStreak, merkeTalerBasis, talerAbrechnen, EXTRA_KARTEN };
 })();
 
 // ============================================================================
@@ -5590,6 +5616,10 @@ const UIController = (() => {
     if (art === 'streak' && streakMeldung) ({ titel, text } = streakMeldung);
     document.getElementById('celebration-muenze').hidden = true;
     document.getElementById('celebration-bonus').hidden = true;
+    // Nach dem Tagesziel: Hinweis auf den Extra-Bonus beim Schritt „Wie geht es weiter?“
+    const extraZeile = document.getElementById('celebration-extra');
+    extraZeile.hidden = serverMode || art !== 'tagesziel' || extraBonusHeute();
+    extraZeile.textContent = `Schaffst du noch ${DailyLearningModule.EXTRA_KARTEN} Wörter, bekommst du ${DUBLONEN_EXTRA} Dublonen extra!`;
     // Neu entdeckte Wörter seit der letzten Meldung
     // T-005: als kleine Schatzkarte; ohne neue Wörter keine Karte, bei vielen kompakt
     const entdeckt = document.getElementById('celebration-entdeckt');
@@ -7075,7 +7105,8 @@ function revealWord() {
       const inTraining = imTraining();
       const dailyProgress = DailyLearningModule.recordCard(isCorrect, hadError, !inTraining);
       const streakBonus = dublonenStreak();
-      const dublonenNeu = [dailyProgress.completedNow ? dublonenTagesziel() : null, streakBonus];
+      const extraBonus = dailyProgress.extraGeschafft ? dublonenExtra() : null;
+      const dublonenNeu = [dailyProgress.completedNow ? dublonenTagesziel() : null, extraBonus, streakBonus];
       // Taler-Stand vor der Bewertung merken (nur vor der ersten Karte des Tages)
       DailyLearningModule.merkeTalerBasis(TalerModule.berechne(state.words).gesamt);
       updateDailyGoalUI();
@@ -7187,7 +7218,7 @@ function revealWord() {
       // Streak-Ereignis (neuer Rekord / Willkommen zurück) bei der ersten Karte des Tages
       const meldung = dailyProgress.completedNow ? 'tagesziel'
         : dailyProgress.streak ? 'streak'
-        : dailyProgress.zwischenbilanz ? 'zwischenbilanz' : null;
+        : dailyProgress.zwischenbilanz || extraBonus ? 'zwischenbilanz' : null;
       updateStreakUI();
       // Im Papier-Modus: nach einer falschen Antwort vor dem nächsten Wort zum Nochmal-Schreiben auffordern
       if (state.learningMode === 'paper' && !isCorrect && !meldung && !streakBonus) {
@@ -7200,6 +7231,10 @@ function revealWord() {
       if (meldung) {
         AudioModule.playDailyGoalSuccess();
         showDailyGoalCelebration(meldung, dailyProgress.streak);
+        if (extraBonus) {
+          document.getElementById('celebration-title').textContent = 'Extra-Bonus! 🌟';
+          document.getElementById('celebration-text').textContent = `Du hast nach dem Tagesziel noch ${DailyLearningModule.EXTRA_KARTEN} Wörter geschafft!`;
+        }
         if (aufstieg) zeigeAufstiegZeile(aufstieg);
         zeigeDublonenZeile(dublonenNeu);
       } else if (streakBonus) {
@@ -8108,8 +8143,9 @@ function revealWord() {
   // ---------------------------------------------------------------------------
   // Preis je Insel nach Gebiet: Spätere Ränge dauern länger, und die Dublonen sammeln sich an.
   // Gleiche Werte wie „preis“ in dashboard/spielwelt-daten.js.
+  // Alle Preise sind durch 10 teilbar, damit sie in Säcken aufgehen (siehe dublonenSaecke).
   const PIRAT_PREISE = {
-    'Küstengebiet': 30, 'Offenes Wasser': 30, 'Skorbut-Gebiet': 60, 'Wirbelsturm': 75,
+    'Küstengebiet': 30, 'Offenes Wasser': 30, 'Skorbut-Gebiet': 60, 'Wirbelsturm': 80,
     'Tiefsee': 90, 'Krakengebiet': 150, 'Piratengebiet': 240, 'Niemandsland': 360
   };
   const PIRAT_PREIS_START = 30; // auch für Inseln, die in keinem Gebiet liegen
@@ -8374,7 +8410,7 @@ function revealWord() {
     return stufe[artefaktNamen().indexOf(name) % stufe.length];
   }
   // Was der Pirat über Klipp sagt: die ersten drei Male der Reihe nach, danach abwechselnd die letzten beiden
-  // Nach jedem Gespräch, solange Klipp im Hafenlokal sitzt
+  // Nach einem Gespräch, wenn Klipp im Hafenlokal sitzt und heute noch etwas zu erzählen hat
   const PIRAT_ABSCHIED = {
     a: ['laestert', 'Ich bin fertig mit dir! Der Alte da hinten hat aber noch Zeit.', ['👂 Zu Klipp gehen', '!klipp'], ['Tschüss, ihr beiden!', '!raus']]
   };
@@ -8512,7 +8548,10 @@ function revealWord() {
     // Der Beutel erscheint, sobald es ums Bezahlen geht
     const beutel = document.getElementById('pirat-beutel');
     beutel.hidden = !antworten.some(([, ziel]) => ziel === '!kaufen');
-    beutel.textContent = `In deinem Beutel: ${dublonenStand().toLocaleString('de-DE')} Dublonen`;
+    if (!beutel.hidden) {
+      const zeile = (titel, n) => `<div class="pirat-beutel-zeile"><span>${titel}: ${n.toLocaleString('de-DE')} Dublonen</span><span class="saecke" aria-hidden="true">${dublonenSaecke(n)}</span></div>`;
+      beutel.innerHTML = zeile('Die Karte kostet', seekartenLage().preis) + zeile('In deinem Beutel', dublonenStand());
+    }
     // Klipp sitzt hinten, wenn er heute noch etwas zu erzählen hat und der Pirat nicht gerade über ihn redet
     const klipp = document.getElementById('klipp-hinten');
     klipp.hidden = Boolean(piratVorher) || klippGebiet() < 0 || klippHeuteErzaehlt();
@@ -8530,7 +8569,8 @@ function revealWord() {
     else piratZeige(ziel);
   }
   // Ende eines Gesprächs: erst zurück zur Stelle vor dem Abstecher zu Klipp, sonst verabschiedet sich der Pirat, und
-  // das Kind kann noch zu Klipp gehen, falls der heute noch nichts erzählt hat. Beim Vorstellen (PIRAT_STELLT_VOR) wurde das schon gefragt.
+  // das Kind kann noch zu Klipp gehen. Beim Vorstellen (PIRAT_STELLT_VOR) wurde das schon gefragt.
+  // Hat Klipp heute schon erzählt, verweist der Pirat nicht mehr auf ihn: Das Gespräch endet gleich (01.01.2027).
   function piratAbschied() {
     if (piratVorher) { piratZurueck(); return; }
     if (klippGebiet() < 0 || klippHeuteErzaehlt() || [PIRAT_ABSCHIED, PIRAT_STELLT_VOR].includes(piratGespraech.szene)) {
@@ -9855,7 +9895,7 @@ function revealWord() {
     'Jedes Wort, das du richtig schreibst, rückt eine Box weiter. Nach Box 5 kommt es als Schatz in die Schatztruhe.',
     'Ein Fehler ist nicht schlimm! Das Wort kommt dann einfach öfter dran, bis du es sicher kannst.',
     'Sterne ⭐ bekommst du für Wörter in deinen Boxen. Je weiter hinten ein Wort liegt, desto mehr Sterne ist es wert.',
-    `Dublonen gibt es fürs Dranbleiben: ${DUBLONEN_TAGESZIEL} für dein Tagesziel, ${DUBLONEN_DECK} für jedes richtige Wort auf dem Übungsdeck, ${DUBLONEN_STREAK} für ${STREAK_BONUS_TAGE} Tage am Stück und ${DUBLONEN_RANG} für jeden neuen Rang.`,
+    `Dublonen gibt es fürs Dranbleiben: ${DUBLONEN_TAGESZIEL} für dein Tagesziel, ${DUBLONEN_EXTRA} extra, wenn du danach noch ${DailyLearningModule.EXTRA_KARTEN} Wörter schaffst, ${DUBLONEN_DECK} für jedes richtige Wort auf dem Übungsdeck, ${DUBLONEN_STREAK} für ${STREAK_BONUS_TAGE} Tage am Stück und ${DUBLONEN_RANG} für jeden neuen Rang.`,
     'Dein Rang geht nie verloren, auch wenn mal ein paar Sterne fehlen.',
     'In der Werkstatt in der Schatztruhe baust du neue Gegenstände. Die Zutaten bleiben dir dabei erhalten!',
     'Ein Gegenstand mit ❓ gehört dir erst, wenn du sein Wort einmal richtig geschrieben hast. So wie ich!',
@@ -9916,6 +9956,7 @@ function revealWord() {
     const status = DailyLearningModule.getStatus();
     const offen = status.goal - status.count;
     if (offen > 0) tipps.push(`Heute fehlen dir noch ${offen} ${offen === 1 ? 'Wort' : 'Wörter'} bis zum Tagesziel. Dafür gibt es ${DUBLONEN_TAGESZIEL} Dublonen!`);
+    else if (status.extraOffen > 0 && !extraBonusHeute()) tipps.push(`Dein Tagesziel hast du geschafft! Schaffst du noch ${status.extraOffen} ${status.extraOffen === 1 ? 'Wort' : 'Wörter'}, bekommst du ${DUBLONEN_EXTRA} Dublonen extra.`);
     const neu = ladeGegenstaende().filter(g => g.name !== PAPAGEI && !istVorhanden(g.name)).map(g => g.name);
     if (neu.length) tipps.push(neu.length > 1
       ? `In Box 1 warten ${neu.length > 3 ? `${neu.slice(0, 3).join(', ')} und noch mehr` : undListe(neu)} mit Fragezeichen. Schreib die Wörter einmal richtig, dann gehören sie dir!`
@@ -10375,9 +10416,10 @@ function revealWord() {
   // Frühere Streak-Boni in Erfahrungspunkten: kommen nicht mehr dazu, zählen aber weiter zu Gesamtwert und Rang
   const bonusTaler = () => (StorageModule.getProfilDaten('bonus') || []).reduce((s, b) => s + (Number(b.taler) || 0), 0);
 
-  // Dublonen verdienen (T-036): fürs Dranbleiben, auf dem Übungsdeck je Wort (F-42). Tagesziel und Streak höchstens einmal am Tag,
+  // Dublonen verdienen (T-036): fürs Dranbleiben, auf dem Übungsdeck je Wort (F-42). Tagesziel, Extra-Bonus und Streak höchstens einmal am Tag,
   // Rangaufstieg (T-037) einmalig je Rang.
   const DUBLONEN_TAGESZIEL = 10;
+  const DUBLONEN_EXTRA = 5; // nach dem Tagesziel freiwillig weitergelernt (EXTRA_KARTEN)
   const DUBLONEN_DECK = 1;
   const DUBLONEN_STREAK = 20;
   const DUBLONEN_RANG = 25;
@@ -10395,6 +10437,8 @@ function revealWord() {
     return buchung;
   }
   const dublonenTagesziel = () => dublonenGutschreiben('tagesziel', DUBLONEN_TAGESZIEL);
+  const dublonenExtra = () => dublonenGutschreiben('extra', DUBLONEN_EXTRA);
+  const extraBonusHeute = () => dublonenListe().some(b => b.art === 'extra' && b.datum === DailyLearningModule.getLocalDate());
   // Übungsdeck (F-42, F-59): jedes Wort bringt höchstens eine Dublone am Tag, damit sich endloses Wiederholen nicht lohnt.
   // Eine Buchung pro Tag; die Wort-Liste wird nur für heute gebraucht und bei älteren Buchungen entfernt.
   function dublonenTraining(wortId) {
@@ -10426,7 +10470,8 @@ function revealWord() {
     const neu = buchungen.filter(Boolean);
     if (!neu.length) return;
     const gruende = neu.map(b => b.art === 'rang' ? `+${b.betrag} Dublonen für deinen neuen Rang ${b.rang}`
-      : b.art === 'streak' ? `+${b.betrag} Dublonen für ${b.tage} Tage am Stück 🔥` : `+${b.betrag} Dublonen für dein Tagesziel`);
+      : b.art === 'streak' ? `+${b.betrag} Dublonen für ${b.tage} Tage am Stück 🔥`
+      : b.art === 'extra' ? `+${b.betrag} Dublonen extra fürs Weiterlernen` : `+${b.betrag} Dublonen für dein Tagesziel`);
     const zeile = document.getElementById('celebration-bonus');
     zeile.innerHTML = `<img class="celebration-beutel" src="./images/beutel-maeusekoenig.webp" alt=""><span>${gruende.join('<br>')}<br>Im Beutel: ${dublonenStand().toLocaleString('de-DE')}</span>`;
     zeile.hidden = false;
@@ -10510,14 +10555,42 @@ function revealWord() {
     return `<div class="rang-gegenstaende"><p>Dafür brauchst du außerdem:</p><ul>${eintraege}</ul></div>`;
   }
 
+  // Dublonen in Säcken (01.01.2027): nur die Anzeige, gespeichert und gerechnet wird weiter in Dublonen.
+  // 10 Münzen sind ein kleiner Sack, 10 kleine ein großer, 10 große eine Truhe.
+  const SACK = farbe => `<path d="M14 13 Q4 21 4 29 Q4 37 20 37 Q36 37 36 29 Q36 21 26 13 Z" fill="${farbe}" stroke="#5b3a1a" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M14 12 L10 4 Q15 7 20 4 Q25 7 30 4 L26 12 Z" fill="${farbe}" stroke="#5b3a1a" stroke-width="2" stroke-linejoin="round"/><path d="M13 13 H27" stroke="#eab308" stroke-width="3.5" stroke-linecap="round"/>`;
+  const MUENZE = (x, y, rad) => `<circle cx="${x}" cy="${y}" r="${rad}" fill="#facc15" stroke="#a16207" stroke-width="2"/>`;
+  const GELD_STUFEN = [
+    { wert: 1000, name: 'Truhe', groesse: 40, bild: `${MUENZE(13, 14, 5)}${MUENZE(21, 12, 5)}${MUENZE(28, 14, 5)}<path d="M5 17 L8 5 Q20 1 32 5 L35 17" fill="none" stroke="#5b3a1a" stroke-width="3.5" stroke-linejoin="round"/>
+      <rect x="4" y="17" width="32" height="19" rx="2" fill="#a8622b" stroke="#5b3a1a" stroke-width="2"/><path d="M11 17 V36 M29 17 V36" stroke="#eab308" stroke-width="3"/><rect x="16.5" y="20" width="7" height="8" rx="1.5" fill="#facc15" stroke="#5b3a1a" stroke-width="1.5"/>` },
+    { wert: 100, name: 'großer Sack', groesse: 38, bild: `${SACK('#b45309')}${MUENZE(14, 27, 4.5)}${MUENZE(26, 27, 4.5)}${MUENZE(20, 24, 4.5)}` },
+    { wert: 10, name: 'kleiner Sack', groesse: 26, bild: `${SACK('#dcb27a')}${MUENZE(20, 26, 5.5)}` },
+    { wert: 1, name: 'Münze', groesse: 18, bild: `${MUENZE(20, 20, 17)}<circle cx="20" cy="20" r="10.5" fill="none" stroke="#a16207" stroke-width="2.5"/>` }
+  ];
+  const geldBild = ({ bild, groesse }) => `<svg class="sack-bild" viewBox="0 0 40 40" width="${groesse}" height="${groesse}" aria-hidden="true" focusable="false">${bild}</svg>`;
+  // Zerlegt einen Betrag, z. B. 245 = 2 große Säcke, 4 kleine Säcke, 5 Münzen; nur vorkommende Stufen
+  function dublonenSaecke(betrag) {
+    let rest = Math.max(0, Math.floor(betrag));
+    return GELD_STUFEN.map(stufe => {
+      const anzahl = Math.floor(rest / stufe.wert);
+      rest %= stufe.wert;
+      return anzahl ? `<span>${anzahl.toLocaleString('de-DE')} × ${geldBild(stufe)}</span>` : '';
+    }).join('');
+  }
+
   // Geldbeutel (F-29): Dublonen zum Ausgeben, getrennt von den Erfahrungspunkten.
   // Ausgeben: Seekarten beim Piraten (T-038).
   function renderGeldbeutel() {
     document.getElementById('geldbeutel-panel').hidden = serverMode;
     const dublonen = dublonenStand();
-    document.getElementById('dublonen-hinweis').textContent = `${DUBLONEN_TAGESZIEL} Dublonen gibt es, wenn du dein Tagesziel schaffst, ${DUBLONEN_DECK} für jedes richtige Wort auf dem Übungsdeck, ${DUBLONEN_STREAK} für je ${STREAK_BONUS_TAGE} Tage am Stück und ${DUBLONEN_RANG} für jeden neuen Rang.`;
+    document.getElementById('dublonen-hinweis').textContent = `${DUBLONEN_TAGESZIEL} Dublonen gibt es, wenn du dein Tagesziel schaffst, ${DUBLONEN_EXTRA} extra für ${DailyLearningModule.EXTRA_KARTEN} weitere Wörter danach, ${DUBLONEN_DECK} für jedes richtige Wort auf dem Übungsdeck, ${DUBLONEN_STREAK} für je ${STREAK_BONUS_TAGE} Tage am Stück und ${DUBLONEN_RANG} für jeden neuen Rang.`;
     document.getElementById('dublonen-total').textContent = dublonen.toLocaleString('de-DE');
     document.getElementById('dublonen-wort').textContent = dublonen === 1 ? 'Dublone' : 'Dublonen';
+    const saecke = document.getElementById('dublonen-saecke');
+    saecke.innerHTML = dublonenSaecke(dublonen);
+    saecke.hidden = dublonen < 1;
+    document.getElementById('dublonen-legende').innerHTML = GELD_STUFEN.slice(0, -1).reverse()
+      .map(stufe => `<span>${geldBild(stufe)} ${stufe.name} = ${stufe.wert.toLocaleString('de-DE')}</span>`).join('');
   }
 
   // Münzen in der Schatztruhe auf- und zuklappen, je Profil gemerkt; fehlt der Wert, sind sie offen
