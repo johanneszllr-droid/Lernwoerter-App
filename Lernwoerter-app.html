@@ -5,7 +5,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Lernwörter-App</title>
  <!-- Manuelle Versionsnummer, wird unter „Settings“ angezeigt. -->
- <meta name="app-version" content="1.8.0">
+ <meta name="app-version" content="1.9.0">
  <meta name="theme-color" content="#f8fafc">
  <link rel="icon" type="image/png" href="./Momo_Maus.png">
  <link rel="apple-touch-icon" href="./Momo_Maus.png">
@@ -650,6 +650,12 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .expedition-dialog h2 { font-family: Georgia, serif; font-size: 24px; line-height: 1.25; text-wrap: balance; }
 .expedition-dialog p { margin: 0 0 16px; font-size: 18px; line-height: 1.4; text-wrap: balance; }
 .expedition-muenze svg { display: block; width: 150px; height: 150px; margin: 10px auto; }
+.insel-fund { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 72px; margin: 0 0 14px; padding: 6px 12px 6px 6px; border: 2px solid #b98f4a; border-radius: 14px; background: #fffaf0; color: #3b2a14; font: inherit; font-size: 17px; font-weight: 800; line-height: 1.25; text-align: left; cursor: pointer; }
+.insel-fund:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
+.insel-fund .gegenstand-bild { position: relative; flex: none; width: 60px; height: 60px; }
+.insel-fund .gegenstand-bild img { width: 100%; height: 100%; object-fit: contain; }
+.insel-fund small { display: block; font-size: 14px; font-weight: 600; }
+.mit-fund .expedition-muenze svg { width: 110px; height: 110px; }
 .expedition-knoepfe { display: grid; gap: 10px; }
 .expedition-knoepfe .btn { width: 100%; min-height: 54px; }
 .expedition-dialog .btn[hidden] { display: none; }
@@ -1480,12 +1486,14 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
  <dialog id="insel-fehlt-dialog" class="bau-dialog insel-fehlt-dialog" aria-labelledby="insel-fehlt-titel">
   <h2 id="insel-fehlt-titel"></h2>
   <div class="rang-gegenstaende"><ul id="insel-fehlt-liste"></ul></div>
+  <div id="insel-fehlt-funde"></div>
   <form method="dialog"><button class="btn btn-success">Verstanden</button></form>
  </dialog>
  <dialog id="expedition-dialog" class="bau-dialog expedition-dialog" aria-labelledby="expedition-dialog-titel" aria-describedby="expedition-dialog-text">
   <h2 id="expedition-dialog-titel"></h2>
   <div id="expedition-dialog-muenze" class="expedition-muenze" aria-hidden="true"></div>
   <p id="expedition-dialog-text"></p>
+  <div id="expedition-dialog-funde"></div>
   <form method="dialog" class="expedition-knoepfe">
    <button id="expedition-dialog-ja" class="btn btn-success" value="ja"></button>
    <button id="expedition-dialog-nein" class="btn btn-secondary" value="nein">Noch nicht</button>
@@ -3494,7 +3502,7 @@ const GEGENSTAND_DATEN = {
   // Begleiter (F-47): Name → Rang, bei dessen Erreichen er zufliegt (Wort in Box 1, ab Box 2 Gefährte)
   begleiter: {"Papagei": "Schiffsjunge"},
   // Artefakte je Insel (F-55): ausgegraben, sobald die Münze der Insel erobert ist
-  artefakteJeInsel: {"Gemeinschaft": [{"name": "Faustkeil", "muenze": "gold", "klipp": "Mit so einem Stein hat alles angefangen! In der Steinzeit war das Messer und Werkzeug zugleich. Unsere Urahnen haben ihn mit viel Geduld zurechtgeschlagen."}], "Tiere": [{"name": "Höhlenbild", "muenze": "gold", "klipp": "Das haben unsere Urahnen gemalt, vor vielen tausend Jahren in der Steinzeit. Schreiben konnte damals noch keine Maus. Also haben sie ihre Geschichten an die Wand gemalt!"}], "Wald": [{"name": "Holzfigur", "muenze": "gold", "klipp": "Die haben unsere Urahnen geschnitzt, als sie noch in Höhlen wohnten. Da gab es noch keinen König und kein einziges Schiff. Älter als jeder Käse, hehe!"}], "Essen&Trinken": [{"name": "Tonkrug", "muenze": "gold", "klipp": "Hörst du es rasseln? Darin liegen Samen aus dem alten Mäusereich. In solchen Krügen blieben die Vorräte trocken. Steck einen Samen in die Erde, vielleicht wächst er noch!"}], "Sport": [{"name": "Muschelhorn", "muenze": "gold", "klipp": "Tuuut! So haben sich unsere Seefahrer von Schiff zu Schiff gerufen. Wer das Horn hörte, wusste auch im Nebel: Da ist noch jemand!"}], "Körper": [{"name": "Knochenflöte", "muenze": "gold", "klipp": "Flöten aus Knochen gab es schon in der Steinzeit. Sie gehören zu den ältesten Instrumenten der Welt! Damit haben unsere Urahnen am Feuer Musik gemacht."}], "Herbst": [{"name": "Himmelsscheibe", "muenze": "gold", "klipp": "Sonne, Mond und Sterne auf Bronze! Die ist aus der Bronzezeit, gleich nach der Steinzeit. Kalender aus Papier gab es nicht. Die Mäuse haben in den Himmel geschaut, um die Jahreszeiten zu erkennen."}], "Winter": [{"name": "Steintafel", "muenze": "gold", "klipp": "Das ist die alte Mäuseschrift! Papier gab es noch nicht, darum haben sie die Zeichen in Stein geritzt. Lesen kann ich sie nicht. Das konnte nur noch meine Großmutter."}], "Sommer": [{"name": "Sphinx", "muenze": "gold", "klipp": "Halb Löwe, halb Maus! Solche Figuren haben im alten Ägypten Tempel und Gräber bewacht. Unsere Seefahrer waren bestimmt dort zu Besuch. Ganz echt!"}], "Fremdwörter": [{"name": "Wasseruhr", "muenze": "gold", "klipp": "Plitsch, plitsch! Uhren mit Zeigern gab es noch lange nicht. Da haben die alten Mäuse das Wasser tropfen lassen und so die Stunden gezählt."}], "Wüste": [{"name": "Zahnrad", "muenze": "gold", "klipp": "Ein Zahnrad! Mäuse und Zähne, das passt. Das steckte in einer Maschine unserer Erfinder. Dreht sich ein Rad, dreht sich das nächste mit. Da staunst du!"}], "Länder": [{"name": "Schachfigur", "muenze": "gold", "klipp": "Ein Mäusekönig aus einem Schachspiel! Im Mittelalter hat man an vielen Königshöfen Schach gespielt. Ich verliere ja immer. Aber nur, weil ich die Figuren anknabbere!"}], "Zeit": [{"name": "Sternkarte", "muenze": "gold", "klipp": "Eine Sternkarte! Nach den Sternen haben unsere Seefahrer nachts den Weg gefunden, ganz ohne Kompass. Schlaue Mäuse waren das!"}], "Technik": [{"name": "Siegelring", "muenze": "gold", "klipp": "Ein Siegelring! Damit hat König Pakuzuma Beschlüsse besiegelt: ein Klecks Wachs, Ring drauf, fertig. Dann galt es für alle Mäuse im ganzen Reich!"}], "Weltall": [{"name": "Goldkäse", "muenze": "gold", "klipp": "Ein Goldkäse aus der Zeit von König Pakuzuma! Den hat er nur an Festtagen gezeigt. Schmeckt nach nichts, glänzt aber herrlich!"}], "Meer": [{"name": "Kristallauge", "muenze": "gold", "klipp": "Ein Auge aus Kristall … So etwas Kostbares gab es nur im Mäusereich von König Pakuzuma. Auge in Auge … Was wollte Großmutter mir damit nur sagen?"}]},
+  artefakteJeInsel: {"Gemeinschaft": [{"name": "Faustkeil", "muenze": "gold", "klipp": "Mit so einem Stein hat alles angefangen! In der Steinzeit war das Messer und Werkzeug zugleich. Nimm ihn mal in die Hand. Viel zu klein für dich! Er passt nur in eine Mäusepfote. Unsere Urahnen haben ihn mit viel Geduld zurechtgeschlagen."}], "Tiere": [{"name": "Höhlenbild", "muenze": "gold", "klipp": "Das haben unsere Urahnen gemalt, vor vielen tausend Jahren in der Steinzeit. Schreiben konnte damals noch keine Maus. Also haben sie ihre Geschichten an die Wand gemalt!"}], "Wald": [{"name": "Holzfigur", "muenze": "gold", "klipp": "Die haben unsere Urahnen geschnitzt, als sie noch in Höhlen wohnten. Da gab es noch keinen König und kein einziges Schiff. Älter als jeder Käse, hehe!"}], "Essen&Trinken": [{"name": "Tonkrug", "muenze": "gold", "klipp": "Hörst du es rasseln? Darin liegen Samen aus dem alten Mäusereich. Der Krug ist kaum größer als ein Fingerhut. So kleine Krüge brauchen nur Mäuse! Darin blieben die Vorräte trocken. Steck einen Samen in die Erde, vielleicht wächst er noch!"}], "Sport": [{"name": "Muschelhorn", "muenze": "gold", "klipp": "Tuuut! So haben sich unsere Seefahrer von Schiff zu Schiff gerufen. Schau dir das goldene Mundstück an. Zu winzig für deinen Mund, aber genau richtig für eine Mäuseschnauze! Wer das Horn hörte, wusste auch im Nebel: Da ist noch jemand!"}], "Körper": [{"name": "Knochenflöte", "muenze": "gold", "klipp": "Flöten aus Knochen gab es schon in der Steinzeit. Sie gehören zu den ältesten Instrumenten der Welt! Sieh dir die Löcher an. Dein Finger deckt gleich drei auf einmal zu! Darauf können nur Mäusepfoten spielen. Damit haben unsere Urahnen am Feuer Musik gemacht."}], "Herbst": [{"name": "Himmelsscheibe", "muenze": "gold", "klipp": "Sonne, Mond und Sterne auf Bronze! Die ist aus der Bronzezeit, gleich nach der Steinzeit. Sie ist so klein wie ein Knopf, und doch sitzt jeder Stern an seinem Platz. So fein arbeiten nur Mäusepfoten! Kalender aus Papier gab es nicht. Die Mäuse haben in den Himmel geschaut, um die Jahreszeiten zu erkennen."}], "Winter": [{"name": "Steintafel", "muenze": "gold", "klipp": "Das ist die alte Mäuseschrift! Papier gab es noch nicht, darum haben sie die Zeichen in Stein geritzt. Lesen kann ich sie nicht. Das konnte nur noch meine Großmutter."}], "Sommer": [{"name": "Sphinx", "muenze": "gold", "klipp": "Halb Löwe, halb Maus! Solche Figuren haben im alten Ägypten Tempel und Gräber bewacht. Unsere Seefahrer waren bestimmt dort zu Besuch. Ganz echt!"}], "Fremdwörter": [{"name": "Wasseruhr", "muenze": "gold", "klipp": "Plitsch, plitsch! Uhren mit Zeigern gab es noch lange nicht. Da haben die alten Mäuse das Wasser tropfen lassen und so die Stunden gezählt. Schau, die Schalen sind so klein wie Nussschalen! Du würdest sie mit einem Schluck austrinken."}], "Wüste": [{"name": "Zahnrad", "muenze": "gold", "klipp": "Ein Zahnrad! Mäuse und Zähne, das passt. Es ist kleiner als dein Fingernagel, und doch ist jeder Zahn gleich groß. Das hat eine Maus gefeilt, mit ganz ruhiger Pfote! Es steckte in einer Maschine unserer Erfinder. Dreht sich ein Rad, dreht sich das nächste mit. Da staunst du!"}], "Länder": [{"name": "Schachfigur", "muenze": "gold", "klipp": "Ein Mäusekönig aus einem Schachspiel! Im Mittelalter hat man an vielen Königshöfen Schach gespielt. Ich verliere ja immer. Aber nur, weil ich die Figuren anknabbere!"}], "Zeit": [{"name": "Sternkarte", "muenze": "gold", "klipp": "Eine Sternkarte! Siehst du, wie fein die Linien sind? Die hat eine Maus mit einem Schnurrhaar gezeichnet. Du brauchst fast eine Lupe dafür! Nach den Sternen haben unsere Seefahrer nachts den Weg gefunden, ganz ohne Kompass. Schlaue Mäuse waren das!"}], "Technik": [{"name": "Siegelring", "muenze": "gold", "klipp": "Ein Siegelring! Damit hat König Pakuzuma Beschlüsse besiegelt: ein Klecks Wachs, Ring drauf, fertig. Dann galt es für alle Mäuse im ganzen Reich!"}], "Weltall": [{"name": "Goldkäse", "muenze": "gold", "klipp": "Ein Goldkäse aus der Zeit von König Pakuzuma! Den hat er nur an Festtagen gezeigt. Menschen machen aus Gold Kronen. Nur Mäuse kommen auf die Idee, daraus einen Käse zu machen! Schmeckt nach nichts, glänzt aber herrlich!"}], "Meer": [{"name": "Kristallauge", "muenze": "gold", "klipp": "Ein Auge aus Kristall … So etwas Kostbares gab es nur im Mäusereich von König Pakuzuma. Sieh dir den goldenen Rand an! Jede Kerbe ist so fein wie ein Mäusezahn. Kein Mensch kann so winzig arbeiten. Auge in Auge … Was wollte Großmutter mir damit nur sagen?"}]},
   // Früher auffindbare Artefakte: kein neuer Fund mehr, bleiben aber in der Sammlung
   alteArtefakte: ["Sonnenscheibe"],
   // Bilddatei in images/items/ (ohne .webp); fehlt ein Eintrag, zeigt die App einen Platzhalter
@@ -9701,6 +9709,12 @@ function revealWord() {
     klippStarten([klippHeute()], danach);
     return true;
   }
+  const klippFundSzene = a => ({ titel: `Dein Fund: ${a.name}`, fund: a.name, szene: klippSzeneAus(a.klipp) });
+  // Fund im Fenster der Insel angetippt: dieselbe Erklärung noch einmal, beliebig oft. Das Fenster bleibt dahinter offen.
+  function klippFundNochmal(name) {
+    const a = Object.values(GEGENSTAND_DATEN.artefakteJeInsel || {}).flat().find(x => x.name === name);
+    if (a?.klipp && !document.getElementById('klipp-dialog').open) klippStarten([klippFundSzene(a)]);
+  }
   // F-89: Klipp ordnet gefundene Artefakte ein, jedes einmal (Profilfeld klipp.artefakte = schon erzählt).
   // Direkt nach der Münz-Meldung, bei Funden zu früheren Münzen im Hafen. danach: läuft, sobald das Fenster zu ist.
   // Gibt false zurück, wenn es nichts zu erzählen gibt.
@@ -9712,7 +9726,7 @@ function revealWord() {
       .filter(a => a.klipp && besitz.has(a.name) && !erzaehlt.includes(a.name));
     if (!funde.length) return false;
     klippStarten(funde.map(a => ({
-      titel: `Dein Fund: ${a.name}`, fund: a.name, szene: klippSzeneAus(a.klipp),
+      ...klippFundSzene(a),
       beginn: () => klippMerken({ artefakte: [...new Set([...(klippDaten().artefakte || []), a.name])] })
     })), danach);
     return true;
@@ -10237,6 +10251,16 @@ function revealWord() {
     }
     if (GegenstandModule.baubar(name)) zeigeBauplan(name);
   }
+  // Artefakte, die das Kind auf dieser Insel schon ausgegraben hat
+  const inselFunde = insel => {
+    const besitz = new Set(ladeGegenstaende().map(g => g.name));
+    return (GEGENSTAND_DATEN.artefakteJeInsel?.[insel] || []).filter(a => besitz.has(a.name));
+  };
+  // Fund der Insel als Knopf; Antippen: Klipp erklärt das Artefakt noch einmal
+  const inselFundeHtml = insel => inselFunde(insel).map(a =>
+    `<button type="button" class="insel-fund" onclick="UIController.klippFundNochmal(${escapeHtml(JSON.stringify(a.name))})">`
+    + `<span class="gegenstand-bild">${gegenstandBildHtml(a.name)}${istVorhanden(a.name) ? '' : '<span class="gegenstand-frage" aria-hidden="true">❓</span>'}</span>`
+    + `<span>Dein Fund: ${escapeHtml(a.name)}<small>👂 Was sagt Klipp dazu?</small></span></button>`).join('');
   // Eigenes Fenster statt confirm/alert: Münze der Insel, Text und Knöpfe. Ohne frage gibt es nur einen Knopf zum Schließen.
   // Liefert true, wenn das Kind auf den grünen Knopf tippt (Zurück-Taste und Esc zählen als Nein).
   function expeditionFenster({ insel, muenze, titel, text, knopf, frage = false }) {
@@ -10245,6 +10269,9 @@ function revealWord() {
     document.getElementById('expedition-dialog-titel').textContent = titel;
     document.getElementById('expedition-dialog-text').textContent = text;
     document.getElementById('expedition-dialog-muenze').innerHTML = MuenzModule.svg(insel, muenze, 150);
+    const funde = inselFundeHtml(insel);
+    document.getElementById('expedition-dialog-funde').innerHTML = funde;
+    dialog.classList.toggle('mit-fund', Boolean(funde));
     document.getElementById('expedition-dialog-ja').textContent = knopf;
     document.getElementById('expedition-dialog-nein').hidden = !frage;
     dialog.returnValue = '';
@@ -10313,6 +10340,7 @@ function revealWord() {
     document.getElementById('insel-fehlt-titel').textContent = `🏝️ Für ${InselName.wen(insel)} fehlt noch:`;
     document.getElementById('insel-fehlt-liste').innerHTML = fehlt.map(f =>
       `<li class="fehlt">${fehltBildHtml(f)}<span>${escapeHtml(f.text)}<small>${escapeHtml(status(f))}</small></span></li>`).join('');
+    document.getElementById('insel-fehlt-funde').innerHTML = inselFundeHtml(insel);
     document.getElementById('insel-fehlt-dialog').showModal();
   }
   // Bild zu einem fehlenden Teil: Rangbild, Gegenstands-/Schiffsbild oder ein Wörter-Symbol
@@ -10339,6 +10367,14 @@ function revealWord() {
         alert('Die Expedition konnte nicht gespeichert werden.');
         return;
       }
+    } else if (inselFunde(insel).length) {
+      // Läuft schon: Das Fenster kommt nur, wenn es dort auch einen Fund zu sehen gibt
+      const exp = daten.laufend[insel];
+      const { fertig, gesamt } = ExpeditionModule.fortschritt(state.words, exp);
+      const name = ExpeditionModule.muenzeInfo(exp.muenze)?.name || '';
+      const rest = gesamt - fertig;
+      if (!await expeditionFenster({ insel, muenze: exp.muenze, frage: true, titel: `Expedition ${InselName.zu(insel)}`,
+        text: `Noch ${rest} ${rest === 1 ? 'Wort' : 'Wörter'} bis zur ${name}-Münze!`, knopf: '⛵ Weitersegeln' })) return;
     }
     document.getElementById('karte-dialog').close();
     state.expeditionInsel = insel;
@@ -11305,6 +11341,7 @@ function revealWord() {
     flaschenpostLesen,
     flaschenpostZurWerkstatt,
     klippAntippen,
+    klippFundNochmal,
     klippErinnern,
     werkstattLeeren,
     werkstattBauen,
