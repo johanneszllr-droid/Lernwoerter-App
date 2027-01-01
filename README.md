@@ -118,7 +118,7 @@ Unter **Entdecken** gibt es dann neben **Alle** den Knopf **🎯 Übungsdeck**. 
 2. **Schreiben:** Bis zu zehn ganze Wörter, wie gewohnt auf Papier oder digital. Jedes Wort, das beim ersten Versuch und ohne Tipp richtig ist, bringt 1 Dublone, aber höchstens einmal am Tag.
 3. **Abschluss:** Ihr Kind sieht seine Dublonen und die Wörter, die es noch einmal üben sollte. In der nächsten Runde kommen sie wieder dran. Nach **Fertig** ist erst einmal Pause: Das nächste Wort wird erst vorgelesen, wenn Ihr Kind auf **Weiter lernen** tippt.
 
-Das normale Lernen bleibt davon unberührt: Die Wörter behalten ihre Box und ihren Termin. Die Karten zählen nicht fürs Tagesziel, aber für die Streak. Hat ein Feld zu wenige passende Wörter, lässt es sich nicht einschalten. Holen Sie dann im Wörterbuch die neuen Wörter (**Wörterliste abgleichen**).
+**Box:** Ist ein Wort gerade fällig und Ihr Kind schreibt es sofort und ohne Tipp richtig, rückt es auch hier eine Box weiter. Wörter, die noch nicht dran sind, behalten Box und Termin. Ein Fehler kostet hier keine Box, aber an diesem Tag steigt das Wort auf dem Übungsdeck nicht mehr auf. Die Karten zählen nicht fürs Tagesziel, aber für die Streak. Hat ein Feld zu wenige passende Wörter, lässt es sich nicht einschalten. Holen Sie dann im Wörterbuch die neuen Wörter (**Wörterliste abgleichen**).
 
 ### Das Tagesziel
 
@@ -378,7 +378,7 @@ Gezählt werden **Kalendertage**, nicht Stunden: Wurde ein Wort am Montagabend r
 - **Falsch geschrieben** → das Wort fällt **zurück in Box 1**, egal aus welcher Box. So wird es wieder häufig geübt. In **⚙️ Settings** können Sie unter *Nach einem Fehler* stattdessen **Eine Box zurück** wählen: Dann fällt ein Wort z. B. aus Box 4 nur in Box 3 und aus der Schatztruhe in Box 5. Das ist weniger frustrierend, das Wort kommt aber seltener dran als in Box 1.
 - **Erst im 2. Versuch richtig** (Modus Digital) → zählt wie falsch geschrieben. Über die Box entscheidet immer der erste Versuch. Auch für eine Expedition zählt das Wort dann noch nicht.
 - **Mit Tipp richtig** → das Wort bleibt in seiner Box.
-- **Auf dem Übungsdeck** → Box und Termin ändern sich nicht, egal ob richtig oder falsch. Deshalb gibt es dort keine Sterne, sondern 1 Dublone pro richtig geschriebenem Wort (jedes Wort einmal am Tag).
+- **Auf dem Übungsdeck** → Fällige Wörter rücken bei einer richtigen Antwort (erster Versuch, ohne Tipp) eine Box weiter und bringen damit auch Sterne. Sonst ändern sich Box und Termin nicht, auch nicht bei einem Fehler. Außerdem gibt es 1 Dublone pro richtig geschriebenem Wort (jedes Wort einmal am Tag).
 
 Der Grundgedanke: Wörter, die Ihr Kind sicher kann, kommen in immer größeren Abständen dran – gerade so, dass sie nicht vergessen werden. Unsichere Wörter werden dagegen oft geübt. Ein Wort, das nach Wochen noch sitzt, ist im Langzeitgedächtnis angekommen.
 

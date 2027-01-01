@@ -7112,7 +7112,7 @@ function revealWord() {
     try {
       const hadError = !isCorrect || state.kartenFehler;
       state.kartenFehler = false;
-      // Übungsdeck (F-59, F-60): Box bleibt, kein Tagesziel, keine Expedition, zählt aber für den Streak
+      // Übungsdeck (F-59, F-60, F-93): Box steigt nur bei fälligen Wörtern, kein Tagesziel, keine Expedition, zählt aber für den Streak
       const inTraining = imTraining();
       const dailyProgress = DailyLearningModule.recordCard(isCorrect, hadError, !inTraining);
       const streakBonus = dublonenStreak();
@@ -7125,8 +7125,13 @@ function revealWord() {
       if (state.learningMode === 'paper') {
         isCorrect ? AudioModule.playSuccess() : AudioModule.playError();
       }
-      const skipPromotion = (inTraining || state.helpUsed);
       const answeredWord = state.words[state.currentWordIndex];
+      // F-93: Ein fälliges Wort steigt auch auf dem Übungsdeck auf, wenn es sofort und ohne Tipp richtig ist. Nicht am
+      // selben Tag nach einem Fehler dort: Die Lösung stand ja gerade erst da. Fehler auf dem Übungsdeck kosten keine Box.
+      const heute = DailyLearningModule.getLocalDate();
+      const deckAufstieg = inTraining && !hadError && !state.helpUsed && (answeredWord.userdaten?.box ?? 0) > 0
+        && LeitnerModule.isDue(answeredWord) && answeredWord.userdaten.uebungFehler !== heute;
+      const skipPromotion = (inTraining && !deckAufstieg) || state.helpUsed;
       // Schon beantwortet = nicht mehr „neu entdeckt“ (die nächste Erfolgsmeldung zeigt es nicht mehr)
       state.neuEntdeckt = state.neuEntdeckt.filter(w => String(w.id) !== String(answeredWord.id));
       if (inTraining) trainingAuswerten(answeredWord, !hadError && !state.helpUsed);
@@ -7134,16 +7139,19 @@ function revealWord() {
       const ausSpeicher = (answeredWord.userdaten?.box ?? 0) === 0;
       // Saison-Wörter und Fehlerwörter einer Expedition, die eigentlich noch nicht dran sind, bleiben in ihrer Box (richtig wie falsch)
       const inSaison = state.selectedBoxFilter === 'saison';
-      const boxBleibt = inTraining || ((inSaison || inExpedition) && !LeitnerModule.isDue(answeredWord));
+      const boxBleibt = (inTraining && !deckAufstieg) || ((inSaison || inExpedition) && !LeitnerModule.isDue(answeredWord));
       const { letztePruefung = null, letzteAntwort } = answeredWord.userdaten || {};
       LeitnerModule.evaluateAnswer(answeredWord, isCorrect, state.words, skipPromotion || boxBleibt, boxBleibt, hadError, rueckfallRegel());
-      // Übungsdeck: Prüfdatum behalten, sonst käme ein fälliges Wort im normalen Lernen erst Tage später dran.
+      // Übungsdeck ohne Aufstieg: Prüfdatum behalten, sonst käme ein fälliges Wort im normalen Lernen erst Tage später dran.
       // Vorgezogenes Fehlerwort einer Expedition: ebenso, damit sein Termin in der Lernbox gleich bleibt
-      if (inTraining || (inExpedition && boxBleibt)) {
+      if ((inTraining && !deckAufstieg) || (inExpedition && boxBleibt)) {
         answeredWord.userdaten.letztePruefung = letztePruefung;
         if (letzteAntwort === undefined) delete answeredWord.userdaten.letzteAntwort;
         else answeredWord.userdaten.letzteAntwort = letzteAntwort;
-        if (inTraining) answeredWord.userdaten.uebungAntwort = hadError ? 'falsch' : 'richtig'; // für die Liste im Übungsdeck
+      }
+      if (inTraining) {
+        if (hadError) answeredWord.userdaten.uebungFehler = heute;
+        answeredWord.userdaten.uebungAntwort = hadError ? 'falsch' : 'richtig'; // für die Liste im Übungsdeck
       }
       // Expedition: Wörterspeicher-Wort richtig → direkt Box 2 (F-06)
       if ((inExpedition || inSaison) && ausSpeicher && !hadError && !state.helpUsed) answeredWord.userdaten.box = 2;
