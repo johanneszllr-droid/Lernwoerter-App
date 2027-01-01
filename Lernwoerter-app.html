@@ -5,7 +5,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Lernwörter-App</title>
  <!-- Manuelle Versionsnummer, wird unter „Settings“ angezeigt. -->
- <meta name="app-version" content="1.5.0">
+ <meta name="app-version" content="1.7.0">
  <meta name="theme-color" content="#f8fafc">
  <link rel="icon" type="image/png" href="./Momo_Maus.png">
  <link rel="apple-touch-icon" href="./Momo_Maus.png">
@@ -8589,18 +8589,20 @@ function revealWord() {
   // KLIPP (22.12.2026, Umbau 29.12.2026): ein uralter Mäuserich hinten im Hafenlokal, ab Rang Schiffsjunge.
   // Bis er vorgestellt ist, wackelt er dort deutlich. Danach erzählt er jeden Tag nach dem Tagesziel eine kurze
   // Geschichte, immer als Dialog. Wer ihn im Hafenlokal antippt, hört vorher den Piraten lästern.
-  // Vier Arten: 'sage' (der Reihe nach, höchstens bis zum aktuellen Gebiet), 'fund' (Artefakt gehört dem Kind),
-  // 'insel' (Insel ist entdeckt). Sie wechseln sich ab, jede kommt einmal. Ist alles erzählt: 'plausch', reihum.
+  // Reihen (KLIPP_REIHEN: 'sage', 'baum', 'grumak'): der Reihe nach, höchstens bis zum aktuellen Gebiet. Dazu 'fund' (Artefakt gehört dem Kind),
+  // 'insel' (Insel ist entdeckt). Sie wechseln sich ab, jede kommt einmal, höchstens an jedem zweiten Tag.
+  // Dazwischen reagiert er auf den Tag ('schiff', 'serie', 'muenze', 'ding' = Gegenstand, 'lage') oder plaudert ('plausch').
   // Aufbau wie beim Piraten, nur ohne Gesicht: Schritt: [Satz, [Antwort, nächster Schritt], …]. Beginn ist „a“.
   // Höchstens drei kurze Sätze je Sprechblase. Schritt „erinnerung“ zeigt die Gedankenwolke, „bild“ das Inselbild.
   // Profilfeld `klipp`: { vorgestellt, tag, erzaehlt: [ids], zuletzt: id, plauschNr, besuche, schiffe: [...],
-  // spottNr, funde, fundNr, artefakte: [...], zuletztErzaehlt }; `kapitel` stammt aus der ersten Fassung mit langen Kapiteln.
+  // spottNr, funde, fundNr, artefakte: [...], gesternGeschichte,
+  // zwischenNr, dinge: [Namen], klippSchiffe: [Namen], reihum: { <Art>: Anzahl }, zuletztErzaehlt }; `kapitel` stammt aus der ersten Fassung mit langen Kapiteln.
   // ---------------------------------------------------------------------------
   const KLIPP_GEBIETE = ['Küstengebiet', 'Offenes Wasser', 'Skorbut-Gebiet', 'Wirbelsturm', 'Tiefsee', 'Krakengebiet', 'Piratengebiet', 'Niemandsland'];
   // Die Sage: ab = Index in KLIPP_GEBIETE. Die Auflösung (ab 8) kommt erst mit O-51.
   const KLIPP_SAGE = [
     { ab: 0, szene: {
-      a: ['Hehehe … Komm näher, Kleines! Hat der Pirat wieder gesagt, ich hätte Angst vor Wasser?', ['Ja, hat er.', 'pah'], ['Er sagt, du redest wirr.', 'pah']],
+      a: ['Hehehe … Komm näher, mein Kind! Hat der Pirat wieder gesagt, ich hätte Angst vor Wasser?', ['Ja, hat er.', 'pah'], ['Er sagt, du redest wirr.', 'pah']],
       pah: ['Pah! Ich war schon auf hoher See, da trug der noch Windeln!', ['Der Pirat in Windeln? Haha!', 'ahnen'], ['Du warst auf hoher See?', 'ahnen']],
       ahnen: ['Ganz echt! Das liegt in der Familie. Schon meine Ur-ur-ur … hm, wie viele waren es noch?', ['Drei?', 'volk'], ['Hundert?', 'volk']],
       volk: ['Egal! Unsere Ahnen waren ein großes Seefahrervolk. Von denen erzähle ich dir noch viel!', ['Au ja!', '!ende'], ['Bis bald, Klipp!', '!ende']]
@@ -8617,7 +8619,7 @@ function revealWord() {
       name: ['Pa-ku-zu-ma! Sag es dreimal schnell, dann kitzelt es in der Nase.', ['Hatschi!', 'gut'], ['Und was hat er gemacht?', 'gut']],
       gut: ['Ein riesiges Mäusevolk hörte auf ihn. Und alle waren Seefahrer, vom Opa bis zum Baby!', ['Auch die Babys?', 'baby'], ['Da wäre ich gern dabei!', 'dabei']],
       baby: ['Na klar! Die schliefen in Nussschalen. Das schaukelt so schön.', ['Wie süß!', '!ende'], ['Hast du auch so geschlafen?', 'dabei']],
-      dabei: ['Ich auch, Kleines. Ich auch …', ['Erzähl bald mehr!', '!ende'], ['Tschüss, Klipp!', '!ende']]
+      dabei: ['Ich auch, mein Kind. Ich auch …', ['Erzähl bald mehr!', '!ende'], ['Tschüss, Klipp!', '!ende']]
     } },
     { ab: 1, szene: {
       a: ['Die alten Mäuse hatten Schätze, davon machst du dir keine Vorstellung!', ['Wie viele denn?', 'gold'], ['Doch, ich habe viel Fantasie!', 'gold']],
@@ -8653,7 +8655,7 @@ function revealWord() {
       leer: ['Nichts mehr! Alle Bücher waren leer. Darum steht nirgends etwas über Umakori.', ['Man kann sie neu schreiben!', 'neu'], ['Wie traurig.', 'neu']],
       neu: ['Dafür braucht man jemanden, der viele Wörter schreiben kann. Kennst du zufällig so jemanden?', ['Ja, mich!', 'du'], ['Hm, den Piraten?', 'pirat']],
       pirat: ['Den? Der kann nur Kreuze auf Karten malen!', ['Dann mache ich es!', 'du'], ['Haha! Tschüss!', '!ende']],
-      du: ['Hehe! Das habe ich mir gedacht. Übe schön weiter, Kleines!', ['Mache ich!', '!ende'], ['Ahoi, Klipp!', '!ende']]
+      du: ['Hehe! Das habe ich mir gedacht. Übe schön weiter, mein Kind!', ['Mache ich!', '!ende'], ['Ahoi, Klipp!', '!ende']]
     } },
     { ab: 2, szene: {
       a: ['Mit dem Nebel kamen auch die Grumak aus der Erde. Huuu!', ['Was sind Grumak?', 'was'], ['Hast du gerade geheult?', 'heul']],
@@ -8696,7 +8698,7 @@ function revealWord() {
       anker: ['Kein Schiff kann dort ankern. Nicht mal das beste.', ['Es gibt sicher einen Weg.', '!ende'], ['Ich denke darüber nach.', '!ende']]
     } },
     { ab: 4, szene: {
-      a: ['Sprich leise, Kleines. Man sagt, die Insel hat Ohren!', ['Inseln haben keine Ohren.', 'doch'], ['Flüster, flüster …', 'gut']],
+      a: ['Sprich leise, mein Kind. Man sagt, die Insel hat Ohren!', ['Inseln haben keine Ohren.', 'doch'], ['Flüster, flüster …', 'gut']],
       doch: ['Diese schon! Sie hört jedes Schiff, das kommt.', ['Und dann?', 'dann'], ['Hört sie auch uns?', 'gut']],
       gut: ['Sehr gut. So ist es richtig. Sie hört nämlich alles!', ['Und was macht sie dann?', 'dann'], ['Auch wenn ich pupse?', 'pups']],
       pups: ['Hahaha! Das hört sogar der Pirat!', ['Ups!', '!ende'], ['Und was macht die Insel?', 'dann']],
@@ -8706,7 +8708,7 @@ function revealWord() {
       a: ['Buh! Hast du dich erschreckt?', ['Nein.', 'nein'], ['Ja, sehr!', 'ja']],
       ja: ['Hehe! Dann pass gut auf: Auf Umakori spuken echte Geister!', ['Hast du sie gesehen?', 'heul'], ['Geister gibt es nicht.', 'heul']],
       nein: ['Mutig! Das musst du auch sein. Auf Umakori spuken Geister!', ['Woher weißt du das?', 'heul'], ['Pah, Geister!', 'heul']],
-      heul: ['Ich habe sie heulen gehört, Kleines. Ganz bestimmt!', ['Vielleicht war es der Wind.', 'wind'], ['Mir wird kalt.', 'wind']],
+      heul: ['Ich habe sie heulen gehört, mein Kind. Ganz bestimmt!', ['Vielleicht war es der Wind.', 'wind'], ['Mir wird kalt.', 'wind']],
       wind: ['Hm. Der Wind? Der sagt aber nicht „Kliiipp“!', ['Gruselig!', '!ende'], ['Haha! Gute Nacht!', '!ende']]
     } },
     { ab: 5, szene: {
@@ -8728,7 +8730,7 @@ function revealWord() {
       raetsel: ['„Nur wer der Insel Auge in Auge gegenübersteht, kann sie betreten.“', ['Was heißt das?', 'heisst'], ['Sag es noch mal!', 'raetsel2']],
       raetsel2: ['Auge … in … Auge. So hat sie es gesagt. Jeden Abend!', ['Was heißt das?', 'heisst'], ['Hat die Insel Augen?', 'augen']],
       heisst: ['Ich habe es nie verstanden. Und ich denke seit siebzig Jahren nach!', ['Hat die Insel Augen?', 'augen'], ['Ich helfe dir.', 'augen']],
-      augen: ['Eine Insel mit Augen? Hmmm … Denk weiter darüber nach, Kleines!', ['Das mache ich!', '!ende'], ['Ich habe eine Idee …', '!ende']]
+      augen: ['Eine Insel mit Augen? Hmmm … Denk weiter darüber nach, mein Kind!', ['Das mache ich!', '!ende'], ['Ich habe eine Idee …', '!ende']]
     } },
     { ab: 7, szene: {
       a: ['Was höre ich da? Es gibt ein Boot, das unter Wasser fährt?', ['Ja, ein U-Boot!', 'uboot'], ['Wer hat dir das erzählt?', 'wer']],
@@ -8740,9 +8742,87 @@ function revealWord() {
     { ab: 8, szene: {
       a: ['Du warst drin? In den Augen der Insel?', ['Ja!', 'gang'], ['Es war sehr dunkel.', 'gang']],
       gang: ['Natürlich! Die Augen liegen unter Wasser. Und dahinter führt ein Gang in die Schatzhöhle!', ['Deine Großmutter hatte recht!', 'recht'], ['Und du auch!', 'recht']],
-      recht: ['Großmutter hatte recht! Und ich auch! Hehehe! Erzähl es deinen Ur-ur-ur-Enkeln, Kleines.', ['Das mache ich!', '!ende'], ['Danke, Klipp!', '!ende']]
+      recht: ['Großmutter hatte recht! Und ich auch! Hehehe! Erzähl es deinen Ur-ur-ur-Enkeln, mein Kind.', ['Das mache ich!', '!ende'], ['Danke, Klipp!', '!ende']]
     } }
   ];
+  // Die sprechende Eiche im Eichelwald: je Gebiet ein Wort weiter, Hinweis auf den Ober-Grumak im Finale.
+  // Der ganze Satz: „Habt keine Angst vor dem weißen Umhang“. nach = diese Geschichte muss schon erzählt sein.
+  const KLIPP_BAUM = [
+    { ab: 1, nach: 'sage:5', szene: {
+      a: ['Im Eichelwald können die Bäume sprechen! Aber du brauchst viel Geduld.', ['Was sagen sie denn?', 'morgen'], ['Bäume können sprechen?', 'morgen']],
+      morgen: ['Morgens habe ich „Guten Morgen“ gesagt. Am Abend kam die Antwort: „Mooor…gen!“', ['So langsam?', 'eiche'], ['Da war ja schon Nacht!', 'eiche']],
+      eiche: ['Die älteste Eiche kannte noch die Mäuse von Umakori! Sie will mir ein Geheimnis verraten.', ['Welches?', 'wort'], ['Psst, sag es mir!', 'wort']],
+      wort: ['Bis jetzt hat sie nur ein Wort gesagt: „Habt“. Nun überlegt sie am zweiten!', ['Habt … was?', '!ende'], ['Ich warte mit dir!', '!ende']]
+    } },
+    { ab: 2, nach: 'sage:8', szene: {
+      a: ['Die alte Eiche hat wieder gesprochen! Das zweite Wort ist da!', ['Endlich! Wie heißt es?', 'wort'], ['Wie war noch mal das erste?', 'erst']],
+      erst: ['„Habt“! Das habe ich mir auf die Pfote geschrieben.', ['Und das zweite?', 'wort'], ['Kluge Idee!', 'wort']],
+      wort: ['Es heißt: „keine“! Also: „Habt keine …“', ['Habt keine Socken?', 'raten'], ['Habt keine Läuse?', 'raten']],
+      raten: ['Hehe, wer weiß! Der Nebel frisst nur geschriebene Wörter. Was ein Baum im Kopf hat, bleibt da!', ['Schlauer Baum!', '!ende'], ['Hat ein Baum einen Kopf?', '!ende']]
+    } },
+    { ab: 3, szene: {
+      a: ['Ich habe drei Tage unter der Eiche gesessen. Auf meinem Hut wächst schon Moos!', ['Du hast doch gar keinen Hut!', 'hut'], ['Hat sie etwas gesagt?', 'wort']],
+      hut: ['Stimmt. Dann wächst es auf meinem Kopf. Oje!', ['Steht dir gut!', 'wort'], ['Und was sagt die Eiche?', 'wort']],
+      wort: ['Das dritte Wort heißt: „Angst“! „Habt keine Angst.“', ['Ist das schon alles?', 'weiter'], ['Das ist lieb von ihr!', 'weiter']],
+      weiter: ['Nein! Sie hat danach tief Luft geholt. Da kommt noch etwas!', ['Ich bin gespannt!', '!ende'], ['Wovor denn keine Angst?', '!ende']]
+    } },
+    { ab: 4, szene: {
+      a: ['Rate mal, wer wieder ein Wort geschafft hat!', ['Die Eiche!', 'wort'], ['Der Pirat?', 'pirat']],
+      pirat: ['Der? Der redet viel und sagt nichts. Ich meine die Eiche!', ['Und was sagt sie?', 'wort'], ['Hihi!', 'wort']],
+      wort: ['Das vierte Wort heißt „vor“! „Habt keine Angst vor …“', ['Vor wem?', 'specht'], ['Vor Spinnen?', 'specht']],
+      specht: ['Genau da kam ein Specht. Das hat die Eiche so gekitzelt, dass sie lachen musste!', ['Wie lacht ein Baum?', 'lach'], ['Blöder Specht!', '!ende']],
+      lach: ['Es regnet Eicheln! Ich hatte zum Glück einen Topf auf dem Kopf.', ['Haha! Bis bald!', '!ende'], ['Gut gemacht!', '!ende']]
+    } },
+    { ab: 5, szene: {
+      a: ['Das fünfte Wort ist da! Aber freu dich nicht zu früh.', ['Warum nicht?', 'wort'], ['Sag schon!', 'wort']],
+      wort: ['Es heißt nur: „dem“. „Habt keine Angst vor dem …“', ['Oh nein! So wenig?', 'dank'], ['Vor dem Piraten?', 'pirat']],
+      pirat: ['Vor dem hat doch sowieso keiner Angst! Hahaha!', ['Stimmt!', 'dank'], ['Lass ihn das nicht hören!', 'dank']],
+      dank: ['Drei Buchstaben, und dafür so lange Pause! Aber gut. Bäume haben eben Zeit.', ['Wir auch!', '!ende'], ['Beeil dich, liebe Eiche!', '!ende']]
+    } },
+    { ab: 6, szene: {
+      a: ['Psst! Die Eiche hat geflüstert. Und wenn Eichen flüstern, wird es ernst!', ['Was hat sie geflüstert?', 'wort'], ['Mein Herz klopft!', 'wort']],
+      wort: ['Das Wort heißt „weißen“! „Habt keine Angst vor dem weißen …“', ['Vor dem weißen Hai?', 'hai'], ['Vor dem weißen Käse?', 'kaese']],
+      hai: ['Vor dem hätte ich aber Angst! Hoffentlich ist es nicht der Hai.', ['Ein Wort fehlt noch!', 'letzt'], ['Hilfe!', 'letzt']],
+      kaese: ['Vor Käse? Nie im Leben! Den würde ich sofort umarmen.', ['Ein Wort fehlt noch!', 'letzt'], ['Haha!', 'letzt']],
+      letzt: ['Ich glaube, es fehlt nur noch ein Wort. Drück die Pfoten!', ['Fest gedrückt!', '!ende'], ['Ich kann kaum warten!', '!ende']]
+    } },
+    { ab: 7, szene: {
+      a: ['Sie hat es geschafft! Die Eiche hat ihren Satz fertig gesprochen!', ['Wie heißt er?', 'wort'], ['Hurra!', 'wort']],
+      wort: ['„Habt keine Angst vor dem weißen Umhang.“', ['Ein weißer Umhang?', 'wer'], ['Wer trägt denn so etwas?', 'wer']],
+      wer: ['Das habe ich sie auch gefragt. Sie denkt jetzt über die Antwort nach …', ['Oh nein, das dauert!', 'merk'], ['Dann finde ich es selbst heraus!', 'merk']],
+      merk: ['Merk dir den Satz gut, mein Kind. Bäume reden nicht zum Spaß!', ['Ich merke ihn mir!', '!ende'], ['Danke, liebe Eiche!', '!ende']]
+    } }
+  ];
+  // Wie die Grumak aussehen: Klipp findet nach und nach drei Stücke eines alten Bildes
+  const KLIPP_GRUMAK = [
+    { ab: 3, nach: 'sage:9', szene: {
+      a: ['Schau mal! Das Stück Papier steckte in Großmutters Teekanne.', ['Was ist das?', 'bild'], ['Ist da noch Tee dran?', 'tee']],
+      tee: ['Ein bisschen. Es riecht nach Pfefferminze!', ['Und was ist drauf?', 'bild'], ['Hmm, lecker!', 'bild']],
+      bild: ['Ein Stück von einem alten Bild. Bilder kann der Nebel nicht fressen! Unten steht nichts mehr.', ['Was sieht man darauf?', 'augen'], ['Zeig her!', 'augen']],
+      augen: ['Zwei rote Augen! Das müssen die Grumak sein. Huuu!', ['Rote Augen? Gruselig!', 'rest'], ['Vielleicht sind sie nur müde.', 'rest']],
+      rest: ['Der Rest ist abgerissen. Ich suche weiter. Großmutter hatte viele Kannen!', ['Viel Glück!', '!ende'], ['Such lieber nicht nachts!', '!ende']]
+    } },
+    { ab: 4, szene: {
+      a: ['Ich habe noch ein Stück vom Bild gefunden! In der Zuckerdose!', ['Das mit den roten Augen?', 'fell'], ['Zeig!', 'fell']],
+      fell: ['Es passt genau an das erste. Man sieht zottiges Fell! Ganz verfilzt.', ['Die brauchen einen Kamm!', 'kamm'], ['Wie ein alter Teppich?', 'teppich']],
+      kamm: ['Hehe! Geh du hin und kämme sie. Ich warte hier.', ['Lieber nicht!', 'nase'], ['Mit einem langen Kamm!', 'nase']],
+      teppich: ['Genau wie der Teppich hier! Moment … hat der sich gerade bewegt?', ['Nein, Klipp!', 'nase'], ['Hilfe!', 'nase']],
+      nase: ['Ein Stück fehlt noch. Genau da, wo die Nase ist!', ['Bestimmt eine Riesennase!', '!ende'], ['Such weiter!', '!ende']]
+    } },
+    { ab: 6, szene: {
+      a: ['Das letzte Stück vom Bild! Weißt du, wo es war?', ['In der Teekanne?', 'socke'], ['Im Käse?', 'socke']],
+      socke: ['In meiner linken Socke! Ich laufe seit Jahren darauf herum.', ['Haha! Und die Nase?', 'nase'], ['Iiih!', 'nase']],
+      nase: ['Halt dich fest: Die Grumak haben … eine Schweinenase!', ['Eine Schweinenase? Haha!', 'suess'], ['Oink, oink!', 'suess']],
+      suess: ['Rote Augen, zottiges Fell und so eine Nase. Jetzt sehen sie fast nett aus!', ['Vielleicht sind sie nett?', 'nett'], ['Ich habe keine Angst mehr.', 'nett']],
+      nett: ['Hm. Alle sind immer nur weggerannt. Gefragt hat sie noch keiner …', ['Dann frage ich sie!', '!ende'], ['Die armen Grumak!', '!ende']]
+    } }
+  ];
+  // Geschichten in fester Reihenfolge, je Gebiet geht es weiter
+  const KLIPP_REIHEN = {
+    sage: { titel: 'Die Sage der Mäuse', teile: KLIPP_SAGE },
+    baum: { titel: 'Die alte Eiche', teile: KLIPP_BAUM, insel: 'Wald' }, // erst, wenn der Eichelwald entdeckt ist
+    grumak: { titel: 'Das zerrissene Bild', teile: KLIPP_GRUMAK }
+  };
   // Zu jeder entdeckten Insel eine Geschichte (Etikett der Insel)
   const KLIPP_INSEL = {
     'Gemeinschaft': {
@@ -8946,7 +9026,7 @@ function revealWord() {
       gans: ['Oh! Jetzt habe ich Gänsehaut. Und das als Maus!', ['Mausehaut! Haha!', '!ende'], ['Ich finde es heraus.', '!ende']]
     }
   };
-  // Wenn alles erzählt ist: kleine Plaudereien, immer reihum
+  // Kleine Plaudereien, Witze und Rätsel für die Tage dazwischen, immer reihum
   const KLIPP_PLAUSCH = [
     {
       a: ['Hehe, da bist du ja! Kennst du den? Was macht eine Maus auf dem Schiff?', ['Käse essen?', 'witz'], ['Keine Ahnung!', 'witz']],
@@ -8994,15 +9074,317 @@ function revealWord() {
       jetzt: ['Gut. Es geht los … jetzt!', ['…', 'still'], ['Hallo?', 'gewonnen']],
       still: ['… … … Du bist aber gut! Oh. Mist!', ['Gewonnen!', '!ende'], ['Hihi! Bis morgen!', '!ende']],
       gewonnen: ['Haha! Du hast geredet! Ich habe gewonnen! Noch mal?', ['Ja, noch mal!', 'jetzt'], ['Morgen wieder!', '!ende']]
+    },
+    {
+      a: ['Rätsel! Was wird nass, wenn es andere trocken macht?', ['Ein Handtuch!', 'ja'], ['Ein Schwamm?', 'nein']],
+      nein: ['Fast! Man nimmt es nach dem Baden. Der Pirat hat keins. Na?', ['Ein Handtuch!', 'ja'], ['Eine Ente?', 'ente']],
+      ente: ['Du trocknest dich mit einer Ente ab? Die arme Ente!', ['Nein, mit einem Handtuch!', 'ja'], ['Quak!', 'ja']],
+      ja: ['Ein Handtuch! Richtig. Nächstes Mal wird es schwerer.', ['Ich bin bereit!', '!ende'], ['Bis dann!', '!ende']]
+    },
+    {
+      a: ['Rätsel! Was hat ein Bett, schläft aber nie?', ['Ein Fluss!', 'ja'], ['Du, Klipp!', 'nein']],
+      nein: ['Ich schlafe sehr viel! Denk an Wasser. Es fließt und fließt …', ['Ein Fluss!', 'ja'], ['Ein Wasserhahn?', 'hahn']],
+      hahn: ['Der hat kein Bett. Der tropft nur und weckt mich!', ['Dann ist es ein Fluss.', 'ja'], ['Oh, ein Flussbett!', 'ja']],
+      ja: ['Der Fluss! Du bist heute ja richtig wach.', ['Im Gegensatz zu dir!', '!ende'], ['Danke!', '!ende']]
+    },
+    {
+      a: ['Rätsel! Je mehr man wegnimmt, desto größer wird es. Was ist das?', ['Ein Loch!', 'ja'], ['Ein Kuchen?', 'nein']],
+      nein: ['Schön wäre es! Denk an eine Schaufel im Sand.', ['Ein Loch!', 'ja'], ['Eine Sandburg?', 'burg']],
+      burg: ['Und was bleibt neben der Burg im Sand zurück?', ['Ein Loch!', 'ja'], ['Meine Schuhe.', 'schuhe']],
+      schuhe: ['Haha! Die auch. Aber ich meine das Loch!', ['Ach, na klar!', 'ja'], ['Darauf komme ich nie!', 'ja']],
+      ja: ['Ein Loch! Im Käse ist es mir allerdings lieber.', ['Mir auch!', '!ende'], ['Gutes Rätsel!', '!ende']]
+    },
+    {
+      a: ['Rätsel! Welcher Hut passt auf keinen Kopf?', ['Der Fingerhut!', 'ja'], ['Der vom Piraten?', 'nein']],
+      nein: ['Der passt leider zu gut. Denk ans Nähen!', ['Der Fingerhut!', 'ja'], ['Der Nadelhut?', 'nadel']],
+      nadel: ['Ganz nah dran! Man steckt den Finger hinein.', ['Der Fingerhut!', 'ja'], ['Aua!', 'ja']],
+      ja: ['Der Fingerhut! Für Mäuse passt er aber doch. Ich habe drei davon.', ['Haha! Schick!', '!ende'], ['Setz mal einen auf!', '!ende']]
+    },
+    {
+      a: ['Rätsel! Es hat vier Beine und kann doch nicht laufen. Was ist es?', ['Ein Tisch!', 'ja'], ['Eine müde Katze?', 'nein']],
+      nein: ['Bitte keine Katzen! Man isst daran. Na?', ['Ein Tisch!', 'ja'], ['Ein Teller?', 'ja']],
+      ja: ['Der Tisch! Meiner hat nur drei Beine. Der kann nicht mal stehen.', ['Armer Tisch!', '!ende'], ['Ich baue dir einen neuen!', '!ende']]
+    },
+    {
+      a: ['Rätsel! Was geht durch jede Tür, kommt aber nie herein?', ['Ein Geist?', 'nein'], ['Das Schlüsselloch!', 'loch']],
+      loch: ['Oho! Das geht durch die Tür und bleibt doch immer da. Richtig!', ['Juhu!', 'mehr'], ['Das war leicht!', 'mehr']],
+      nein: ['Der käme bestimmt herein! Schau mal genau auf die Tür. Unter die Klinke!', ['Das Schlüsselloch!', 'loch'], ['Ich gebe auf.', 'loch']],
+      mehr: ['Als Maus passe ich fast hindurch. Aber nur vor dem Essen!', ['Hihi!', '!ende'], ['Bleib nicht stecken!', '!ende']]
+    },
+    {
+      a: ['Was sagt ein großer Stift zu einem kleinen Stift?', ['Was denn?', 'witz'], ['Stifte reden nicht!', 'witz']],
+      witz: ['„Wachs mal, Stift!“ Hehehe! Wachsmalstift!', ['Haha!', 'gut'], ['Oh, Klipp …', 'gut']],
+      gut: ['Den habe ich mir ganz allein ausgedacht. Vor sechzig Jahren!', ['Er ist immer noch gut.', '!ende'], ['Das merkt man!', '!ende']]
+    },
+    {
+      a: ['Treffen sich zwei Fische. Sagt der eine: „Hai!“', ['Und der andere?', 'witz'], ['Oh nein, ein Hai!', 'witz']],
+      witz: ['Der andere fragt: „Wo?!“ Hahaha!', ['Haha!', 'noch'], ['Den kenne ich schon.', 'noch']],
+      noch: ['Den hat mir ein Hering erzählt. Er lacht immer noch.', ['Blubb, blubb!', '!ende'], ['Hai, Klipp! Ich muss los.', '!ende']]
+    },
+    {
+      a: ['Warum nimmt der Pirat eine Leiter mit ins Bett?', ['Warum?', 'witz'], ['Weil es so hoch ist?', 'witz']],
+      witz: ['Damit er in den Tiefschlaf hinuntersteigen kann!', ['Haha!', 'schnarch'], ['Oje, Klipp!', 'schnarch']],
+      schnarch: ['Da unten schnarcht er dann so laut, dass die Fische aufwachen!', ['Chrrrr!', '!ende'], ['Die armen Fische!', '!ende']]
+    },
+    {
+      a: ['Was ist grün und klopft an die Tür?', ['Ein Frosch?', 'witz'], ['Keine Ahnung!', 'witz']],
+      witz: ['Ein Klopfsalat! Hehehe!', ['Haha! Klopfsalat!', 'rein'], ['Au, der war schlimm!', 'rein']],
+      rein: ['Ich habe ihn hereingelassen. Er war lecker!', ['Guten Appetit!', '!ende'], ['Du isst deinen Besuch?', '!ende']]
+    },
+    {
+      a: ['Ich habe eine neue Sprache erfunden: Mäusisch! „Piep“ heißt Hallo.', ['Piep, Klipp!', 'zwei'], ['Und was heißt Tschüss?', 'tschuess']],
+      zwei: ['Sehr gut! „Piep, piep“ heißt: Ich habe Hunger.', ['Und Tschüss?', 'tschuess'], ['Piep, piep!', 'tschuess']],
+      tschuess: ['Tschüss heißt auch „Piep“. Mäusisch ist sehr praktisch!', ['Piep!', '!ende'], ['Piep, piep, piep!', '!ende']]
+    },
+    {
+      a: ['Heute wollte ich Frühsport machen. Drei Kniebeugen!', ['Und, geschafft?', 'eins'], ['Sehr gesund!', 'eins']],
+      eins: ['Eine! Runter ging es prima. Dann bin ich unten geblieben.', ['Wie lange?', 'mittag'], ['Oje, Klipp!', 'mittag']],
+      mittag: ['Bis zum Mittagessen. Da kam der Käse, und ich stand sofort auf!', ['Käse hilft immer!', '!ende'], ['Morgen schaffst du zwei!', '!ende']]
+    },
+    {
+      a: ['Ich habe eine Flaschenpost ins Meer geworfen! Rate, wer geantwortet hat.', ['Wer?', 'ich'], ['Ein Wal?', 'ich']],
+      ich: ['Ich! Die Flasche kam zurück. Da habe ich mir eben selbst geschrieben.', ['Was stand drin?', 'post'], ['Das ist ja lustig!', 'post']],
+      post: ['„Lieber Klipp, du bist toll. Dein Klipp.“ So ein netter Kerl!', ['Stimmt ja auch!', '!ende'], ['Schreib mir auch mal!', '!ende']]
+    },
+    {
+      a: ['Eben war eine Krabbe hier. Sie wollte zur Tür hinaus.', ['Und?', 'seite'], ['Konnte sie sie öffnen?', 'seite']],
+      seite: ['Krabben laufen doch seitwärts! Sie ist dreimal gegen die Wand gelaufen.', ['Hast du ihr geholfen?', 'dreh'], ['Autsch!', 'dreh']],
+      dreh: ['Ich habe einfach das Fass umgedreht, auf dem sie saß. Zack, war sie draußen!', ['Gute Idee!', '!ende'], ['Tschüss, Krabbe!', '!ende']]
+    },
+    {
+      a: ['Gestern wollte ich Schafe zählen, um einzuschlafen.', ['Hat es geholfen?', 'schaf'], ['Wie viele waren es?', 'schaf']],
+      schaf: ['Hier gibt es keine Schafe. Also habe ich Möwen gezählt.', ['Und dann?', 'laut'], ['Die sind doch laut!', 'laut']],
+      laut: ['Eins: Kreisch! Zwei: Kreisch! Ich habe die ganze Nacht kein Auge zugemacht.', ['Zähl lieber Käse!', '!ende'], ['Gute Nacht, Klipp!', '!ende']]
+    },
+    {
+      a: ['Ich habe ein Gedicht geschrieben! „Der Käse, der ist gelb und rund …“', ['Und weiter?', 'zwei'], ['Wie schön!', 'zwei']],
+      zwei: ['„… drum steck ich ihn in meinen Mund!“ Fertig!', ['Bravo!', 'reim'], ['Das ist aber kurz.', 'reim']],
+      reim: ['Der Rest wurde leider aufgegessen. Der Käse, nicht das Gedicht.', ['Dichte noch eins!', '!ende'], ['Tolles Gedicht!', '!ende']]
+    },
+    {
+      a: ['Was ist dir lieber: fliegen können oder unter Wasser atmen?', ['Fliegen!', 'flieg'], ['Unter Wasser atmen!', 'wasser']],
+      flieg: ['Dann könntest du mich morgens am Ohr wecken. Aber leise!', ['Mache ich! Und du?', 'ich'], ['Ich wecke lieber den Piraten.', '!ende']],
+      wasser: ['Dann grüß die Fische von mir! Ein Hering schuldet mir noch zwei Dublonen.', ['Ich sage es ihm! Und du?', 'ich'], ['Blubb!', '!ende']],
+      ich: ['Ich? Ich möchte so viel Käse essen können, wie ich will. Ohne Bauchweh!', ['Das ist auch gut.', '!ende'], ['Typisch Klipp!', '!ende']]
+    },
+    {
+      a: ['Mein Bein kribbelt. Das heißt, es gibt morgen Regen!', ['Stimmt das immer?', 'immer'], ['Oder du sitzt zu lange.', 'sitz']],
+      immer: ['Immer! Na ja. Einmal gab es Schnee und zweimal Sonne.', ['Also fast nie!', 'sitz'], ['Und sonst?', 'sitz']],
+      sitz: ['Hm. Vielleicht sollte ich mal von diesem Fass aufstehen.', ['Gute Idee!', '!ende'], ['Soll ich dir helfen?', '!ende']]
+    },
+    {
+      a: ['Schau mal, ich kann zaubern! Siehst du diesen Käse?', ['Ja!', 'weg'], ['Der ist aber klein.', 'weg']],
+      weg: ['Mampf, mampf … Simsalabim! Weg ist er!', ['Du hast ihn gegessen!', 'trick'], ['Wow!', 'trick']],
+      trick: ['Ein guter Zauberer verrät nie seinen Trick. Hicks!', ['Zauber ihn wieder her!', 'her'], ['Applaus!', '!ende']],
+      her: ['Das willst du nicht. Glaub mir!', ['Stimmt!', '!ende'], ['Iiih, Klipp!', '!ende']]
+    },
+    {
+      a: ['Heute feiere ich Geburtstag! Glaube ich.', ['Herzlichen Glückwunsch!', 'alt'], ['Weißt du das nicht?', 'weiss']],
+      weiss: ['Ich habe es vergessen. Darum feiere ich einfach ab und zu. Sicher ist sicher!', ['Schlau! Wie alt wirst du?', 'alt'], ['Dann herzlichen Glückwunsch!', 'alt']],
+      alt: ['Neunundneunzig! Wie letztes Jahr. Und wie nächstes Jahr.', ['Alles Gute!', '!ende'], ['Gibt es Käsetorte?', '!ende']]
+    },
+    {
+      a: ['Rate, was ich in meiner Tasche habe!', ['Käse?', 'nein'], ['Einen Schatz?', 'nein']],
+      nein: ['Nein! Noch mal raten. Es ist rund!', ['Ein Knopf?', 'loch'], ['Eine Murmel?', 'loch']],
+      loch: ['Ein Loch! Darum finde ich auch meinen Käse nicht mehr.', ['Haha!', '!ende'], ['Ich nähe es dir zu.', '!ende']]
+    },
+    {
+      a: ['Sprich mir nach: Mutige Mäuse mögen mächtig Mus!', ['Mutige Mäuse mögen mächtig Mus!', 'gut'], ['Mutige Muse mägen Mäus!', 'falsch']],
+      falsch: ['Hahaha! Ich mag auch Mäus! Jetzt du mit Fischen: Flinke Fische fressen frische Flocken!', ['Flinke Fische fressen frische Flocken!', 'gut'], ['Frische Fische flessen …', 'gut']],
+      gut: ['Bravo! Der Pirat hat dabei einen Knoten in die Zunge bekommen.', ['Der Arme!', '!ende'], ['Das übe ich noch!', '!ende']]
     }
   ];
+  // Sprüche zu den Gegenständen, deren Wort das Kind heute richtig geschrieben hat, jeder einmal:
+  // [Satz nach „Du hast heute … geschrieben!“, Antwort, Antwort, Pointe]
+  const KLIPP_DING = {
+    'Stoff': ['Aus so einem Stoff ist meine Jacke!', 'Die hat aber Löcher.', 'Sie ist sehr schick!', 'Das sind Fenster! Damit meine Flöhe hinausgucken können.'],
+    'Schnur': ['Damit habe ich mal einen Wal angebunden.', 'Hat das gehalten?', 'Der arme Wal!', 'Nein. Aber ich bin noch nie so schnell gesegelt!'],
+    'Piratenhemd': ['Ich hatte auch mal eins, mit Streifen.', 'Längs oder quer?', 'Wo ist es jetzt?', 'Es ist beim Waschen eingelaufen. Jetzt trägt es ein Hamster.'],
+    'Leder': ['Lederstiefel halten ewig, sagt man.', 'Stimmt das?', 'Wie alt sind deine?', 'Meine hielten bis zur großen Hungersnot. Dann gab es Stiefelsuppe!'],
+    'Nagel': ['Ein Nagel hält ein ganzes Schiff zusammen!', 'Nur einer?', 'Wirklich?', 'Bei mir war es so. Darum ist es auch gesunken.'],
+    'Hammer': ['Ich habe mir mal auf den Daumen gehauen!', 'Aua!', 'Hast du geweint?', 'Ich habe so laut gequiekt, dass drei Möwen vom Mast fielen!'],
+    'Stiefel': ['In einem Stiefel habe ich mal gewohnt!', 'War es gemütlich?', 'Hat es gestunken?', 'Unten roch es streng. Aber oben hatte ich Meerblick!'],
+    'Treibholz': ['Auf Treibholz bin ich mal bis nach Hause gepaddelt.', 'Wie weit war das?', 'Du Held!', 'Drei Meter. Aber gegen die Wellen!'],
+    'Säge': ['Ritze, ratze! Ich wollte mal einen Ast absägen.', 'Und dann?', 'Hat es geklappt?', 'Ja! Leider saß ich darauf.'],
+    'Planke': ['Der Pirat ist mal über die Planke gegangen.', 'Musste er springen?', 'Warum denn?', 'Er wollte seinem Hut hinterher. Platsch!'],
+    'Teer': ['Puh, das klebt! Ich bin mal hineingetreten.', 'Bist du festgeklebt?', 'Iiih!', 'Zwei Wochen lang! Das Essen musste man mir bringen. Herrlich!'],
+    'Boot': ['Mein erstes Boot war eine halbe Walnuss.', 'Ist es geschwommen?', 'Wie klein!', 'Prima ist es geschwommen! Dann kam ein Eichhörnchen und hat es aufgegessen.'],
+    'Hobel': ['Mit einem Hobel macht man alles schön glatt.', 'Auch Bretter?', 'Auch dein Fell?', 'Finger weg von meinem Fell! Ich nehme ihn nur für Käsescheiben.'],
+    'Brett': ['Ich habe mal auf einem Brett geschlafen.', 'War das hart?', 'Warum denn?', 'Ich dachte, es wäre ein sehr dünnes Bett!'],
+    'Paddel': ['Mit nur einem Paddel fährt man im Kreis.', 'Woher weißt du das?', 'Und mit zwei?', 'Ich habe es ausprobiert. Einen ganzen Dienstag lang!'],
+    'Ruderboot': ['Beim Rudern sitzt man rückwärts. Verrückt, oder?', 'Dann sieht man ja nichts!', 'Wo fährt man da hin?', 'Dahin, wo es kracht! Darum habe ich drei Beulen.'],
+    'Schaufel': ['Ich habe mal einen Schatz ausgegraben!', 'War es Gold?', 'Wo denn?', 'Es war mein eigener Käse. Ich hatte ihn ein Jahr vorher versteckt.'],
+    'Wabe': ['Bienen bauen lauter Sechsecke. Schlau!', 'Hast du mal probiert?', 'Wie machen sie das?', 'Ich habe gefragt. Die Antwort war: Summ! Und dann: Pieks!'],
+    'Wachs': ['Mit Wachs habe ich mal meinen Schnurrbart gezwirbelt.', 'Sah das gut aus?', 'Und dann?', 'Sehr vornehm! Bis die Sonne kam. Da ist er geschmolzen.'],
+    'Honig': ['Hmm, Honig! Den liebe ich fast so wie Käse.', 'Honig auf Käse!', 'Fast?', 'Moment. Honig UND Käse? Du bist ein Genie!'],
+    'Kerze': ['Ich lese abends gern bei Kerzenlicht.', 'Was liest du?', 'Pass auf dein Fell auf!', 'Die Speisekarte. Immer wieder. So spannend!'],
+    'Kompassgehäuse': ['Was für ein langes Wort! Und so nützlich.', 'Es war ganz leicht!', 'Was ist ein Gehäuse?', 'Ein Haus für den Kompass! Ob es darin auch ein Bett gibt?'],
+    'Kompassnadel': ['Die Nadel zeigt immer nach Norden.', 'Immer?', 'Kann man damit nähen?', 'Meine zeigt immer zum Käse. Die ist viel besser!'],
+    'Kompass': ['Mein Kompass hat mich nie im Stich gelassen.', 'Wirklich nie?', 'Darf ich ihn sehen?', 'Einmal schon. Da habe ich ihn falsch herum gehalten!'],
+    'Pottasche': ['So ein komisches Wort! Asche aus dem Pott.', 'Wofür ist die gut?', 'Kann man das essen?', 'Man macht Glas daraus. Und im Lebkuchen ist auch welche!'],
+    'Muschel': ['Halt sie ans Ohr, dann hörst du das Meer!', 'Ich höre es rauschen!', 'Und was hörst du?', 'Bei mir sagt sie immer: „Hier ist besetzt!“'],
+    'Stein': ['Ich hatte mal einen Stein als Haustier.', 'Einen Stein?', 'Wie hieß er?', 'Er hieß Brocken. Sehr brav! Er lief nie weg.'],
+    'Mörser': ['Damit zerkleinert man Kräuter. Rumms, rumms!', 'Oder Pfeffer!', 'Macht das Krach?', 'Ich habe mal Pfeffer gestampft. Hatschi! Drei Tage lang!'],
+    'Kalk': ['Damit streicht man Wände schön weiß.', 'Hast du das mal gemacht?', 'Und den Boden?', 'Ja! Danach war alles weiß. Ich auch. Man hielt mich für ein Gespenst!'],
+    'Quarzsand': ['Aus Sand wird Glas. Ist das nicht wie Zauberei?', 'Wie geht das?', 'Unglaublich!', 'Mit sehr viel Hitze! Ich habe es in der Sonne versucht. Es gab nur warmen Sand.'],
+    'Lehm': ['Matsch, matsch! Mit Lehm kann man toll bauen.', 'Was hast du gebaut?', 'Oder sich damit bewerfen!', 'Eine Statue von mir. Dann kam der Regen. Jetzt ist es eine Pfütze.'],
+    'Lehmofen': ['In so einem Ofen wird das Brot am besten!', 'Mit Käse überbacken?', 'Ich rieche es schon!', 'Ich habe mal darin geschlafen. Schön warm! Bis der Bäcker kam.'],
+    'Kohle': ['Kohle macht ganz schwarze Pfoten.', 'Hast du dich gewaschen?', 'Und eine schwarze Nase!', 'Wozu? So sieht mich nachts keine Katze!'],
+    'Glas': ['Ich bin mal gegen eine Glastür gelaufen. Dong!', 'Tat das weh?', 'War sie so sauber?', 'Sehr! Seitdem weiß ich: Sauberkeit ist gefährlich.'],
+    'Fernrohr': ['Damit habe ich mal ein Riesenmonster gesehen!', 'Wo denn?', 'Was war es?', 'Eine Ameise. Sie saß vorne auf dem Glas.'],
+    'Steuerrad': ['Links, rechts, links! Steuern ist mein Leben.', 'Darf ich mal?', 'Fährst du auch gut?', 'Ich habe einmal so schnell gedreht, dass ich mitgedreht wurde. Huiii!'],
+    'Segeltuch': ['Das ist fest und stark. Kein Wind macht es kaputt.', 'Auch kein Sturm?', 'Und Mäusezähne?', 'Nur Mäusezähne schaffen das. Hmpf. Entschuldigung!'],
+    'Segel': ['Mein Segel hatte ein Loch, genau in der Mitte.', 'Hast du es geflickt?', 'Und der Wind?', 'Ich habe einfach hindurchgeguckt. Da vorne ist Land!'],
+    'Seil': ['Ich war mal Seiltänzer. Auf dem Schiff!', 'Bist du gefallen?', 'Toll!', 'Nur elfmal. Beim zwölften Mal lag das Seil am Boden. Das ging prima!'],
+    'Küstensegler': ['Der bleibt immer schön nah am Land.', 'Warum denn?', 'Das ist sicher!', 'So kann man zum Abendessen schnell nach Hause!'],
+    'Laterne': ['Nachts trage ich immer eine Laterne bei mir.', 'Hast du Angst im Dunkeln?', 'Sehr vernünftig!', 'Ich nicht! Aber die Laterne. Darum lasse ich sie nie allein.'],
+    'Spitzhacke': ['Damit wollte ich mal einen Berg abtragen.', 'Den ganzen Berg?', 'Warum denn?', 'Er stand mir in der Sonne! Nach einem Tag war ein Krümel weg.'],
+    'Hartkeks': ['Der ist so hart, dass er hundert Jahre hält!', 'Kann man ihn kauen?', 'Schmeckt er?', 'Ich kaue seit vierzig Jahren an einem. Der wird langsam weich!'],
+    'Gewürzbeutel': ['Schnupper mal! Zimt, Pfeffer, Nelken …', 'Hmm, lecker!', 'Hatschi!', 'Früher war das so wertvoll wie Gold. Aber bei Gold muss man nie niesen!'],
+    'Salz': ['Das Meer ist voll davon. Weißt du, warum?', 'Nein, warum?', 'Weil die Fische schwitzen?', 'Ich sage: Jemand hat den Salzstreuer nicht richtig zugedreht!'],
+    'Sanduhr': ['Rieselt sie noch? Oder schläft sie schon?', 'Sie rieselt!', 'Ich drehe sie um.', 'Ich habe mal eine umgedreht und gehofft, dass ich wieder jung werde.'],
+    'Kupfererz': ['Da steckt Kupfer drin, man sieht es kaum!', 'Wie holt man es heraus?', 'Wie bei einem Überraschungsei!', 'Mit Feuer! Bitten hilft nicht. Das habe ich schon probiert.'],
+    'Kupfer': ['Das glänzt so schön rot, wie die Abendsonne!', 'Und wird es grün?', 'Wie schön!', 'Nach langer Zeit wird es grün. Wie mein Käse!'],
+    'Kupferkessel': ['Darin habe ich mal Suppe für alle gekocht.', 'Welche Suppe?', 'War sie gut?', 'Käsesuppe ohne Käse. Den hatte ich vorher schon gegessen.'],
+    'Medizin': ['Bäh! Die bittere schmeckt mir gar nicht.', 'Aber sie hilft!', 'Mir auch nicht!', 'Meine Großmutter gab mir immer ein Stück Käse danach. Da war ich sehr oft krank!'],
+    'Zitrone': ['Sauer! Guck mal, was ich für ein Gesicht mache!', 'Haha!', 'Mach es noch mal!', 'Die Zitrone hat genauso geguckt. Ich glaube, ich war ihr auch zu sauer.'],
+    'Sextant': ['Damit misst man, wie hoch die Sterne stehen.', 'Kannst du das?', 'Klingt schwer!', 'Klar! Sie stehen sehr hoch. Fertig gemessen!'],
+    'Seekarte': ['Meine alte hat einen großen Fleck.', 'Eine Insel?', 'Kaffee?', 'Marmelade! Ich bin drei Tage um den Fleck herumgesegelt.'],
+    'Zink': ['Vier Buchstaben, und doch so wichtig!', 'Wofür braucht man es?', 'Das ging schnell!', 'Zusammen mit Kupfer wird Messing daraus. Allein ist es nur ein bisschen grau.'],
+    'Messing': ['Das glänzt fast wie Gold!', 'Kann man es verwechseln?', 'Aber nur fast!', 'Der Pirat hat mal eine Türklinke geklaut. Er hält sie bis heute für einen Schatz!'],
+    'Sturmsegel': ['Klein und stark, so wie ich!', 'Warum ist es so klein?', 'Du bist wirklich klein!', 'Damit der Sturm nicht so viel zum Festhalten hat. Bei mir ist es genauso!'],
+    'Kiel': ['Der sitzt ganz unten am Schiff.', 'Damit es nicht umkippt!', 'Man sieht ihn gar nicht.', 'Ich brauche auch so was. Nach dem Essen kippe ich immer um!'],
+    'Sturmsegler': ['Damit traut man sich sogar in den Sturm!', 'Du auch?', 'Ich habe keine Angst!', 'Ich bin mutig! Ich mache dabei nur gern die Augen zu.'],
+    'Kork': ['Kork geht nie unter. So möchte ich auch sein!', 'Kannst du schwimmen?', 'Dann iss Korken!', 'Ich habe mal einen verschluckt. Seitdem schwimme ich wie eine Ente!'],
+    'Rettungsring': ['Der hat ein Loch, und das ist auch gut so!', 'Da passt man hinein!', 'Wie ein Donut!', 'Ich habe mal hineingebissen. Es war kein Donut.'],
+    'Öl': ['Zwei Buchstaben, und man rutscht darauf aus!', 'Bist du ausgerutscht?', 'Das ist ein kurzes Wort!', 'Quer durch das ganze Hafenlokal! Das war mein schnellster Tag.'],
+    'Sturmlaterne': ['Die geht bei keinem Wind aus!', 'Auch nicht, wenn man pustet?', 'Sehr praktisch!', 'Ich habe es versucht. Ich war danach aus, die Laterne nicht!'],
+    'Logbuch': ['Da schreibt der Kapitän jeden Tag hinein.', 'Was stand in deinem?', 'Wie ein Tagebuch!', '„Montag: Käse. Dienstag: Käse. Mittwoch: kein Käse. Schlimmer Tag!“'],
+    'Zinn': ['Früher waren viele Teller aus Zinn.', 'Gehen die kaputt?', 'Deine auch?', 'Die gehen nie kaputt! Ich habe es versucht, weil ich nicht abwaschen wollte.'],
+    'Ziegel': ['Stein auf Stein, so wird ein Haus daraus!', 'Hast du ein Haus?', 'Wie bei den drei Schweinchen!', 'Ich habe zwei Ziegel. Das Dach und die Tür fehlen noch.'],
+    'Blasebalg': ['Pffft! Pffft! Der macht mächtig Wind!', 'Wie ein kleiner Sturm!', 'Pffft!', 'Ich habe damit mal mein Boot angetrieben. Dann war ich außer Puste!'],
+    'Schmelzofen': ['Da drin wird sogar Metall flüssig!', 'Wie heiß ist das?', 'Und Käse?', 'So heiß, dass ich mein Käsebrot nur kurz vorbeitragen musste. Perfekt!'],
+    'Bronze': ['Kupfer und Zinn, gut gemischt!', 'Wie beim Kochen!', 'Gibt es dafür Medaillen?', 'Ich habe Bronze im Käse-Wettessen! Die Erste war meine Großmutter.'],
+    'Schiffsglocke': ['Bimm, bamm! Die weckt jeden auf.', 'Dich auch?', 'Bimm, bamm!', 'Mich nicht. Da muss man „Käse!“ rufen.'],
+    'Gold': ['Oh, wie das glänzt! Pakuzuma hatte ganze Berge davon.', 'Hättest du auch gern Gold?', 'Ist es schwer?', 'Man kann es nicht essen. Und im Bett ist es sehr unbequem!'],
+    'Galionsfigur': ['Die sitzt ganz vorne am Schiff.', 'Wie sah deine aus?', 'Bei jedem Wetter!', 'Ich hatte keine. Also habe ich mich selbst vorne hingesetzt. Brrr, nass!'],
+    'Achterdeck': ['Das ist ganz hinten. Da steht der Kapitän.', 'Warum hinten?', 'Hat es acht Ecken?', '„Achtern“ heißt hinten! Ich habe trotzdem mal acht Ecken gesucht.'],
+    'Anker': ['Ein Anker ist schwer. Sehr schwer!', 'Hast du mal einen getragen?', 'Der hält das Schiff fest!', 'Ich habe ihn über Bord geworfen und vergessen loszulassen. Blubb!'],
+    'Mast': ['Von da oben sieht man am weitesten!', 'Warst du mal oben?', 'Wie hoch ist er?', 'Hinauf ging es leicht. Zum Herunterkommen habe ich eine Woche gebraucht!'],
+    'Takelage': ['So viele Seile! Wer blickt da noch durch?', 'Du bestimmt!', 'Ich nicht!', 'Ich habe mich mal darin verheddert. Alle dachten, ich bin eine Flagge!'],
+    'Krähennest': ['Das ist ganz oben am Mast.', 'Wohnen da Krähen?', 'Schaukelt es da?', 'Ich habe mal eine Krähe getroffen. Sie wollte Miete von mir!'],
+    'Fregatte': ['Ein stolzes, schnelles Schiff!', 'Bist du mal mitgefahren?', 'Das will ich steuern!', 'Als blinder Passagier! Im Käsefach. Es war die beste Reise meines Lebens.'],
+    'Goldlaterne': ['Die leuchtet und ist auch noch aus Gold!', 'Die ist schön!', 'Passt sie zu dir?', 'Neben ihr sehe sogar ich vornehm aus. Mach sie mal aus. Siehst du? Weg!'],
+    'Fackel': ['Mit einer Fackel war ich mal in einer Höhle.', 'Was war da drin?', 'War es dunkel?', 'Lauter Fledermäuse! Sie sagten: „Hallo, Cousin! Wo sind deine Flügel?“'],
+    'Fass': ['Das ist mein Lieblingsmöbel. Ich sitze ja darauf!', 'Was ist drin?', 'Ist das bequem?', 'Psst! Mein Käsevorrat. Verrate es nicht dem Piraten!'],
+    'Salpeter': ['Den Namen finde ich lustig. Wer ist dieser Peter?', 'Sal Peter?', 'Der Peter vom Hafen?', 'Ich habe drei Peter gefragt. Keiner wollte etwas damit zu tun haben!'],
+    'Schwefel': ['Puh! Der stinkt nach faulen Eiern!', 'Wie der Konkayu?', 'Nase zu!', 'Einmal war ich es selbst. Ich habe trotzdem auf den Schwefel gezeigt!'],
+    'Schwarzpulver': ['Vorsicht! Damit spielt man nicht.', 'Das weiß ich!', 'Hast du mal …?', 'Ich habe es mal für Pfeffer gehalten. Das war eine sehr laute Suppe!'],
+    'Zündschnur': ['Zisch! Wenn die brennt, muss man weg.', 'Schnell weg!', 'Bist du gerannt?', 'So schnell, dass mein Schatten erst am nächsten Tag ankam!'],
+    'Sprengladung': ['Kawumm! Da wackelt der ganze Felsen.', 'Halt dir die Ohren zu!', 'Hast du dich erschreckt?', 'Meine Ohren haben drei Tage gepiept. Und ich dachte, da ruft eine Maus!'],
+    'Kapitänskajüte': ['So ein langes Wort! Bravo!', 'Danke!', 'War deine schön?', 'Meine war so klein, dass ich zum Umdrehen hinausgehen musste.'],
+    'Piratenkodex': ['Da stehen alle Regeln für Piraten drin.', 'Welche ist die wichtigste?', 'Kennt der Pirat sie?', 'Regel eins: Wer den letzten Käse nimmt, holt neuen. Unser Pirat kennt sie nicht!'],
+    'Eisenerz': ['Rot und schwer. Da steckt Eisen drin!', 'Woher weißt du das?', 'Wie ein Geheimnis!', 'Ich habe hineingebissen. Der Stein hat gewonnen.'],
+    'Schamottstein': ['Was für ein Wort! Der hält jede Hitze aus.', 'Jede?', 'Schamott, Schamott!', 'Ich nenne meinen einfach Otto. Otto ist nie heiß!'],
+    'Doppelter Blasebalg': ['Doppelt pustet besser!', 'Pffft, pffft!', 'Zwei Winde auf einmal!', 'Einer für das Feuer, einer für meine Füße. So herrlich!'],
+    'Hochofen': ['Der ist höher als ein Haus!', 'Und so heiß!', 'Kann man hinaufklettern?', 'Ich habe unten geklopft. Oben kam Rauch heraus. Das hieß wohl: Nein!'],
+    'Eisen': ['Hart wie meine Zähne! Früher jedenfalls.', 'Und heute?', 'Hast du Eisen gebissen?', 'Heute sind sie eher wie Butter. Gib mir lieber Weichkäse!'],
+    'Stahl': ['Der ist noch härter als Eisen!', 'Wow!', 'Und härter als Hartkeks?', 'Fast so hart wie der Hartkeks! Aber nur fast.'],
+    'Harpune': ['Damit wehrt man sich gegen Riesenkraken.', 'Hast du einen getroffen?', 'Das ist gefährlich!', 'Ich habe ihn nur gefragt, ob er bitte Platz macht. Das ging auch!'],
+    'Blei': ['Schwer wie Blei! So sind meine Beine am Abend.', 'Ruh dich aus!', 'Vom vielen Tanzen?', 'Vom vielen Sitzen! Das ist sehr anstrengend.'],
+    'Linse': ['Meinst du die zum Gucken oder die zum Essen?', 'Die zum Gucken!', 'Die zum Essen!', 'Ich habe mal beide verwechselt. Die Suppe war danach sehr klar!'],
+    'Scheinwerfer': ['Wirft der wirklich mit Scheinen?', 'Nein, mit Licht!', 'Mit Geldscheinen?', 'Schade! Ich stand schon mit einem Sack davor.'],
+    'Goldkompass': ['Der zeigt auf vornehme Art nach Norden!', 'Bitte sehr, Norden!', 'Ist er besser?', 'Er zeigt dasselbe an. Aber man verirrt sich viel eleganter!'],
+    'Admiralssäbel': ['Damit hat ein Admiral immer sehr wichtig ausgesehen!', 'Hattest du auch einen?', 'Und gekämpft?', 'Meistens hat er damit nur seinen Kuchen geschnitten. Ich habe es gesehen!'],
+    'Pistole': ['Eine alte Piratenpistole! Die ist zum Glück leer.', 'Gut so!', 'Hat der Pirat auch eine?', 'In seiner wohnt eine Spinne. Sie heißt Frieda und ist sehr friedlich!'],
+    'Aquarium': ['Ein Wohnzimmer für Fische!', 'Mit Sofa?', 'Und wer putzt da?', 'Ich habe mal davor gesessen. Die Fische dachten, ICH bin im Aquarium!'],
+    'Krabbe': ['Die laufen immer zur Seite.', 'Warum denn?', 'Zwick, zwick!', 'Ich habe mal mit einer getanzt. Wir haben uns ständig verpasst!'],
+    'Kleinkrake': ['Acht kleine Arme! Wie süß!', 'Und alle umarmen dich!', 'Der kann viel tragen!', 'Beim Kartenspielen gewinnt er immer. Er hat einfach zu viele Hände!'],
+    'Seestern': ['Ein Stern, der ins Wasser gefallen ist!', 'Wirklich?', 'Darf man sich was wünschen?', 'Ich habe mir trocknere Socken gewünscht. Der Seestern hat gelacht!'],
+    'Koralle': ['Sie sieht aus wie eine Pflanze. Ist sie aber nicht!', 'Was denn dann?', 'Das wusste ich!', 'Lauter winzige Tiere! Ich habe eine gegossen. Unter Wasser! Peinlich.'],
+    'Angelhaken': ['Der ist spitz! Pass auf deine Pfoten auf.', 'Ich passe auf!', 'Hast du dich gestochen?', 'Ich habe mal meine eigene Hose geangelt. Ich war noch drin!'],
+    'Angel': ['Beim Angeln muss man ganz still sein.', 'Kannst du das?', 'Pssst!', 'Nein! Ich habe den Fischen Geschichten erzählt. Sie sind geblieben, um zuzuhören.'],
+    'Wurm': ['Ringel, ringel! Die kitzeln in der Pfote.', 'Iiih!', 'Wie niedlich!', 'Einer hat mich gefragt, wo vorne ist. Er wusste es selbst nicht!'],
+    'Fisch': ['Blubb! Ich spreche fließend Fischisch.', 'Was heißt „Blubb“?', 'Blubb, blubb!', '„Blubb“ heißt alles. Man muss nur gut hinhören!'],
+    'Goldfisch': ['Ist der aus echtem Gold?', 'Nein, Klipp!', 'Er glänzt nur so!', 'Gut, dass er schwimmen kann. Mit echtem Gold wäre das schwierig!'],
+    'Meerwasseraquarium': ['Puh, das ist ja ein Wort wie eine Seeschlange!', 'Ich habe es geschafft!', 'Es ist riesig lang!', 'Bis ich das geschrieben habe, sind die Fische schon in Rente!'],
+    'Dreispitz': ['Ein Hut mit drei Ecken! Sehr elegant.', 'Der hat drei Ecken!', 'Steht er dir?', 'In den Ecken sammelt sich Regen. So hatte ich immer Suppe dabei!'],
+    'Taschenuhr': ['Tick, tack! Meine geht immer richtig.', 'Immer?', 'Zeig mal!', 'Zweimal am Tag! Sie ist nämlich stehen geblieben.'],
+    'Schiffschronometer': ['Du meine Güte, was für ein schweres Wort!', 'Das ist eine genaue Uhr!', 'Uff!', 'Für mich heißt das Ding: Wann-gibt-es-Essen-Zeiger.'],
+    'Ambra': ['Weißt du, woher das kommt? Aus dem Wal!', 'Aus dem Wal?', 'Iiih!', 'Und daraus macht man feines Parfüm. Ich habe mich beim Wal bedankt!'],
+    'Süßholz': ['Daraus macht man Lakritze. Man kann es sogar kauen!', 'Das will ich probieren!', 'Ein süßer Ast?', 'Ich habe danach an jedem Baum geknabbert. Die anderen schmecken nicht!'],
+    'Duftöl': ['Ein Tropfen, und alles riecht nach Blumen.', 'Nimmst du das auch?', 'Der Pirat braucht das!', 'Ich habe es dem Piraten geschenkt. Er hat es in den Salat getan!'],
+    'Flakon': ['So ein vornehmes Fläschchen!', 'Was ist drin?', 'Das klingt schick!', 'In meinem ist Käsewasser. Damit bin ich nie allein!'],
+    'Parfüm': ['Mmmh! Riecht wie eine Königin.', 'Hast du auch eins?', 'Schnupper mal!', 'Ich habe „Alter Gouda“. Die Fliegen lieben es!'],
+    'Panzerung': ['Damit prallt alles ab!', 'Auch Kanonenkugeln?', 'Wie bei einer Schildkröte!', 'Ich hatte mal Topfdeckel als Rüstung. Beim Laufen klang ich wie eine Küche!'],
+    'Kanone': ['Rumms! Die ist nichts für kleine Ohren.', 'Hast du mal geschossen?', 'Ohren zu!', 'Mit Konfetti! Der Pirat hatte es noch im Sommer im Bart.'],
+    'Enterhaken': ['Den wirft man aufs andere Schiff hinüber.', 'Hast du getroffen?', 'Hepp!', 'Ich habe meinen eigenen Mast getroffen. Dann habe ich mich selbst geentert!'],
+    'Teleskop': ['Damit sieht man sogar die Berge auf dem Mond!', 'Ist der aus Käse?', 'Toll!', 'Ich habe die ganze Nacht nach Käse gesucht. Nur Löcher! Also doch Käse?'],
+    'Sternwarte': ['Da wartet man auf die Sterne, oder?', 'Man beobachtet sie!', 'Haha! Fast!', 'Ich habe mal am Mittag gewartet. Das dauert sehr lange!'],
+    'Expeditionsschiff': ['Damit kommt man bis ans Ende der Welt!', 'Kommst du mit?', 'Was ist dort?', 'Dort hängt bestimmt ein Schild: „Hier ist Schluss. Bitte umdrehen!“'],
+    'Kanonenkugel': ['Rund und schwer. Der Onkel vom Piraten hat ja mal hineingebissen!', 'Zahnlücken-Lukas!', 'Aua!', 'Ich kegle lieber damit. Leider ist danach der Boden kaputt.'],
+    'Globus': ['Die ganze Welt auf einer Kugel!', 'Dreh ihn mal!', 'Wo sind wir?', 'Ich habe gedreht und den Finger draufgehalten. Seitdem hat die Welt eine Delle.'],
+    'Astrolabium': ['Das kann ja nicht mal der Pirat aussprechen!', 'As-tro-la-bi-um!', 'Ich schon!', 'Er sagt immer „Astro-Dingsbums“. Damit misst man die Sterne, du Schlaukopf!'],
+    'Stechzirkel': ['Damit misst man Wege auf der Seekarte.', 'Das ist spitz!', 'Wie weit ist es zum Käse?', 'Ich bin damit mal über die Karte spaziert. In zwei Minuten um die Welt!'],
+    'Schatzkarte': ['Ein großes X! Da muss man graben.', 'Hast du etwas gefunden?', 'Wo ist das X?', 'Ich habe das X mal selbst gemalt. Dann war ich ganz überrascht!'],
+    'Kraken-Ei': ['Psst! Nicht zu laut, sonst schlüpft es!', 'Was mache ich dann?', 'Hallo, kleiner Krake!', 'Dann brauchst du acht Socken. Kleine Kraken haben immer kalte Füße!'],
+    'Kristallschädel': ['Huh! Der grinst ja noch mehr als ich.', 'Er ist gruselig!', 'Er sieht dir ähnlich!', 'Ich habe ihm einen Witz erzählt. Er hat gar nicht mehr aufgehört zu grinsen!'],
+    'Walskelett': ['So groß wie ein Haus!', 'Kann man darin wohnen?', 'Ganz schön viele Knochen!', 'Ich habe mal darin übernachtet. Es zieht sehr. Lauter Fenster!'],
+    'Lupe': ['Damit wird alles ganz groß!', 'Auch du?', 'Was schaust du an?', 'Ich halte sie immer über mein Käsebrot. Dann werde ich doppelt satt!'],
+    'Bullauge': ['Ein rundes Fenster im Schiff. Hat nichts mit Bullen zu tun!', 'Schade!', 'Muuuh!', 'Einmal hat ein Fisch hereingeguckt. Ich habe den Vorhang zugezogen!'],
+    'Spiegel': ['Huch! Wer ist denn dieser hübsche Mäuserich?', 'Das bist du!', 'Keine Ahnung!', 'Er macht mir alles nach! Sehr höflich ist das nicht.'],
+    'Periskop': ['Damit guckt man um die Ecke! Oder aus dem Wasser.', 'Das ist wie Spionieren!', 'Was hast du gesehen?', 'Ich habe geguckt, wer hinter mir steht. Es war mein eigener Schwanz!'],
+    'U-Boot': ['Ein Schiff, das absichtlich untergeht!', 'Und wieder auftaucht!', 'Das ist verrückt!', 'Meine sind immer ohne Absicht untergegangen. Ich war der Zeit voraus!'],
+    'Papagei': ['Der plappert ja alles nach!', 'Alles?', 'Krraah!', 'Ich habe ihm „Käse für Klipp!“ beigebracht. Leider hört keiner auf ihn.']
+  };
+  // Klipp freut sich über ein neues Schiff (reihum), {schiff}
+  const KLIPP_SCHIFF = [
+    ['Du hast ein neues Schiff: {schiff}! Da wird mir ganz warm ums Herz.', 'Willst du mitfahren?', 'Ich habe es selbst gebaut!', 'Ich komme gern mit! Aber nur, wenn es Käse an Bord gibt.'],
+    ['{schiff}! Früher hätten sich alle Seefahrer die Pfoten danach geleckt.', 'Das ist auch toll!', 'Danke, Klipp!', 'Hast du schon einen Namen dafür? Ich schlage vor: „Schneller Käse“!'],
+    ['Ich habe durchs Fenster geguckt. Da liegt ein neues Schiff im Hafen: {schiff}!', 'Das gehört mir!', 'Schön, oder?', 'Wunderschön! Darf ich am Steuerrad stehen? Nur kurz? Bitte?'],
+    ['{schiff}! Unsere Ahnen wären stolz auf dich.', 'Wirklich?', 'Ich bin auch stolz!', 'Und wie! Auf hoher See zählt Mut. Den hast du, mein Kind.']
+  ];
+  // Heute eroberte Münze (reihum), {muenze} und {wo}
+  const KLIPP_MUENZE = [
+    ['Du hast die {muenze}-Münze erobert! Und das {wo}!', 'Hast du das gehört?', 'Ja, sie glänzt!', 'Der ganze Hafen redet davon! Sogar die Möwen kreischen es herum.'],
+    ['Zeig mal deine neue {muenze}-Münze! Darf ich hineinbeißen?', 'Nein!', 'Aber nur kurz!', 'Schon gut. Ich habe ja nur noch drei Zähne. Die brauche ich für den Käse!'],
+    ['{muenze}! Gewonnen {wo}! Ich habe vor Freude getanzt.', 'Zeig mal den Tanz!', 'Danke!', 'Links, rechts, hopp! Autsch, mein Rücken. Den Rest denkst du dir dazu.'],
+    ['Eine {muenze}-Münze! Als ich jung war, bekam man für so etwas einen Kuss vom Walross.', 'Bitte nicht!', 'Hihi!', 'Es kratzt ein bisschen. Sei froh, dass es heute Münzen gibt!'],
+    ['Klimper, klimper! Das ist doch die {muenze}-Münze, die {wo} lag!', 'Genau die!', 'Du hast gute Ohren!', 'Pass auf sie auf! Der Pirat hat schon ganz große Augen gemacht.']
+  ];
+  // Lernserie erreicht, {tage}
+  const KLIPP_SERIE = [
+    ['Du warst {tage} Tage am Stück hier! Ich habe mitgezählt.', 'So viele?', 'Kannst du so weit zählen?', 'Mit allen Pfoten und dem Schwanz! Danach musste ich mir Zehen leihen.'],
+    ['{tage} Tage hintereinander! So fleißig war nicht mal meine Großmutter.', 'Danke!', 'Ich mache weiter!', 'Und die hat jeden Tag Wörter geübt! Darum wusste sie auch so viel.'],
+    ['{tage} Tage ohne Pause! Weißt du, was ich so lange ohne Pause kann?', 'Schlafen?', 'Käse essen?', 'Genau das! Aber deins ist viel schwieriger. Ich verneige mich!']
+  ];
+  // Wie es heute lief (reihum)
+  const KLIPP_LAGE = {
+    gut: [
+      ['Heute war ja gar kein Fehler dabei! Hast du gezaubert?', 'Nein, geübt!', 'Vielleicht!', 'Üben ist der beste Zauber. Man braucht nicht mal einen Hut!'],
+      ['Kein einziger Fehler! Ich habe vor Schreck meinen Käse fallen lassen.', 'Oh nein!', 'Heb ihn wieder auf!', 'Alles gut. Drei Sekunden zählen nicht. Mampf!'],
+      ['Alles richtig heute! Da staunt sogar der Konkayu.', 'Der Nebel?', 'Der soll nur kommen!', 'So viele Wörter in deinem Kopf! Die kriegt er niemals alle.']
+    ],
+    fleissig: [
+      ['Du hast heute viel mehr geschafft, als du musstest!', 'Es hat Spaß gemacht.', 'Puh, ja!', 'Früher hätte man dich zum Obermaat gemacht. Ich gebe dir eine halbe Nuss!'],
+      ['So viele Karten an einem Tag! Raucht dir der Kopf?', 'Ein bisschen.', 'Nein, gar nicht!', 'Bei mir raucht es schon beim Zuschauen. Komm, wir ruhen uns aus!'],
+      ['Ich wollte deine Karten zählen. Bei zehn bin ich eingeschlafen.', 'Es waren mehr!', 'Typisch Klipp!', 'Viel mehr! Das hat mir die Möwe erzählt. Gut gemacht, mein Kind!']
+    ],
+    trost: [
+      ['Heute waren ein paar knifflige Wörter dabei, was?', 'Ja, leider.', 'Morgen klappt es besser!', 'Ich habe das Wort „Käse“ hundertmal falsch geschrieben. Heute kann ich es im Schlaf!'],
+      ['Nicht ärgern über die Fehler! Ich mache jeden Tag welche.', 'Welche denn?', 'Du auch?', 'Heute habe ich Salz in den Tee getan. Jetzt weiß ich: Zucker ist die andere Dose!'],
+      ['Weißt du, was Seefahrer sagen? Glattes Meer macht keine guten Segler!', 'Was heißt das?', 'Schöner Spruch!', 'An den schweren Wörtern wirst du stark. Die leichten kann ja jeder!']
+    ]
+  };
+  // Abschied nach einer Reaktion, zufällig zwei davon
+  const KLIPP_ABSCHIED = ['Haha! Bis bald, Klipp!', 'Hihi! Tschüss!', 'Oh, Klipp!', 'Bis zum nächsten Mal!', 'Du bist lustig!', 'Ahoi, Klipp!'];
   // Heute hat Klipp schon erzählt
   const KLIPP_FERTIG = {
     a: ['Hehe, für heute habe ich genug erzählt. Mein Hals ist schon ganz trocken!', ['Erzähl die letzte noch mal!', '!nochmal'], ['Dann bis morgen!', '!ende']]
   };
   // Besuch im Hafen vor dem Tagesziel: Die neue Geschichte gibt es erst danach
   const KLIPP_WARTET = nochmal => ({
-    a: ['Hallo, Kleines! Schaff erst dein Tagesziel. Dann erzähle ich dir etwas Neues!',
+    a: ['Hallo, mein Kind! Schaff erst dein Tagesziel. Dann erzähle ich dir etwas Neues!',
       nochmal ? ['Erzähl die letzte noch mal!', '!nochmal'] : ['Au ja, ich beeile mich!', '!ende'], ['Bis später, Klipp!', '!ende']]
   });
   // Neutrale Antworten für die Erklärung direkt beim Fund (der Text steht in artefakteJeInsel und wird dafür geteilt)
@@ -9080,28 +9462,101 @@ function revealWord() {
   // Alle Geschichten, die gerade passen und noch nicht erzählt sind, je Art
   function klippOffen(art) {
     const erzaehlt = new Set(klippDaten().erzaehlt || []);
-    const alle = art === 'sage' ? KLIPP_SAGE.map((_, i) => `sage:${i + 1}`).filter((_, i) => KLIPP_SAGE[i].ab <= klippGebiet())
-      : art === 'fund' ? Object.keys(KLIPP_ARTEFAKT).filter(istVorhanden).map(n => `fund:${n}`)
+    const reihe = KLIPP_REIHEN[art];
+    if (reihe) { // immer nur der nächste Teil
+      const nr = reihe.teile.findIndex((_, i) => !erzaehlt.has(`${art}:${i + 1}`));
+      const teil = reihe.teile[nr];
+      const passt = teil && teil.ab <= klippGebiet() && (!teil.nach || erzaehlt.has(teil.nach))
+        && (!reihe.insel || entdeckteInseln().some(e => e.insel === reihe.insel));
+      return passt ? [`${art}:${nr + 1}`] : [];
+    }
+    const alle = art === 'fund' ? Object.keys(KLIPP_ARTEFAKT).filter(istVorhanden).map(n => `fund:${n}`)
         : entdeckteInseln().map(e => e.insel).filter(insel => Object.hasOwn(KLIPP_INSEL, insel)).map(insel => `insel:${insel}`);
     return alle.filter(id => !erzaehlt.has(id));
   }
-  // Nächste Geschichte: Sage, Fund und Insel wechseln sich ab; erst wenn nichts mehr offen ist, wird geplaudert
+  // Der wievielte Spruch einer Art ist dran? (Profilfeld klipp.reihum: { <Art>: Anzahl })
+  const klippReihum = (art, anzahl) => ((klippDaten().reihum || {})[art] || 0) % anzahl + 1;
+  // Schiffe, zu denen Klipp noch nichts gesagt hat
+  function klippNeueSchiffe() {
+    const gesehen = new Set(klippDaten().klippSchiffe || []);
+    return GegenstandModule.SCHIFFE.filter(n => istVorhanden(n) && !gesehen.has(n));
+  }
+  // Besonderes Ereignis, das auch eine Geschichte verschiebt: neues Schiff oder Lernserie (3, 5, 7, 10, 20, 30 … Tage)
+  function klippEreignis() {
+    const schiff = klippNeueSchiffe().at(-1);
+    if (schiff) return `schiff:${klippReihum('schiff', KLIPP_SCHIFF.length)}:${schiff}`;
+    const tage = DailyLearningModule.getStreak().aktuell;
+    if ([3, 5, 7].includes(tage) || (tage > 0 && tage % 10 === 0)) return `serie:${klippReihum('serie', KLIPP_SERIE.length)}:${tage}`;
+    return null;
+  }
+  // Gegenstand, dessen Wort das Kind heute richtig geschrieben hat und zu dem Klipp noch nichts gesagt hat; neue zuerst
+  function klippDing() {
+    const heute = DailyLearningModule.getLocalDate(), gesagt = new Set(klippDaten().dinge || []);
+    return Object.keys(KLIPP_DING).filter(n => !gesagt.has(n)).map(name => ({ name, ...(GegenstandModule.wortVon(name, state.words)?.userdaten || {}) }))
+      .filter(d => d.letzteAntwort === 'richtig' && d.letztePruefung && tagesSchluessel(new Date(d.letztePruefung)) === heute)
+      .sort((a, b) => a.box - b.box)[0]?.name || null;
+  }
+  // Wie lief es heute? null, wenn es nichts Besonderes zu sagen gibt
+  function klippLage() {
+    const { count, goal, wrong } = DailyLearningModule.getStatus();
+    const art = count < goal ? null : wrong >= 3 ? 'trost' : count >= goal * 2 ? 'fleissig' : wrong === 0 ? 'gut' : null;
+    return art && `lage:${klippReihum(`lage-${art}`, KLIPP_LAGE[art].length)}:${art}`;
+  }
+  // Tag ohne Geschichte: Klipp reagiert auf das, was das Kind heute gemacht hat, oder plaudert
+  function klippDazwischen() {
+    const heute = DailyLearningModule.getLocalDate();
+    const muenze = ladeExpeditionen().verdient.filter(v => v.datum === heute).at(-1);
+    if (muenze) return `muenze:${klippReihum('muenze', KLIPP_MUENZE.length)}:${muenze.muenze}:${muenze.insel}`;
+    const plausch = `plausch:${(klippDaten().plauschNr || 0) % KLIPP_PLAUSCH.length + 1}`;
+    const nr = klippDaten().zwischenNr || 0;
+    if (nr % 3 === 2) return plausch; // jedes dritte Mal ein Witz oder Rätsel
+    const ding = klippDing();
+    if (ding) return `ding:${ding}`;
+    return (nr % 2 === 0 && klippLage()) || plausch;
+  }
+  // Was Klipp heute erzählt: höchstens an jedem zweiten Tag eine Geschichte, dazwischen Kurzes zum Tag.
+  // Sage, Fund, Eiche, Insel und Grumak wechseln sich ab.
   function klippNaechste() {
-    const arten = ['sage', 'fund', 'insel'];
+    const ereignis = klippEreignis();
+    if (ereignis) return ereignis;
+    if (klippDaten().gesternGeschichte) return klippDazwischen();
+    const arten = ['sage', 'fund', 'baum', 'insel', 'grumak'];
     const start = arten.indexOf(String(klippDaten().zuletzt || '').split(':')[0]) + 1;
     for (let i = 0; i < arten.length; i++) {
       const [id] = klippOffen(arten[(start + i) % arten.length]);
       if (id) return id;
     }
-    return `plausch:${(klippDaten().plauschNr || 0) % KLIPP_PLAUSCH.length + 1}`;
+    return klippDazwischen();
+  }
+  // [Satz, Antwort, Antwort, Pointe] → kurzes Gespräch; {name} in den Sätzen wird durch werte ersetzt
+  function klippKurz([satz, antwort1, antwort2, pointe], werte = {}) {
+    const fuellen = s => s.replace(/\{(\w+)\}/g, (alles, name) => werte[name] ?? alles);
+    const i = Math.floor(Math.random() * KLIPP_ABSCHIED.length);
+    return {
+      a: [fuellen(satz), [antwort1, 'b'], [antwort2, 'b']],
+      b: [fuellen(pointe), [KLIPP_ABSCHIED[i], '!ende'], [KLIPP_ABSCHIED[(i + 1) % KLIPP_ABSCHIED.length], '!ende']]
+    };
   }
   // Kennung → { titel, szene, fund }; null, wenn es die Geschichte nicht (mehr) gibt
   function klippGeschichte(id) {
     const trenner = String(id || '').indexOf(':');
     const art = String(id || '').slice(0, trenner), name = String(id || '').slice(trenner + 1);
-    if (art === 'sage' && KLIPP_SAGE[name - 1]) return { titel: `Die Sage der Mäuse · Teil ${name}`, szene: KLIPP_SAGE[name - 1].szene };
+    const reihe = Object.hasOwn(KLIPP_REIHEN, art) ? KLIPP_REIHEN[art] : null;
+    if (reihe?.teile[name - 1]) return { titel: `${reihe.titel} · Teil ${name}`, szene: reihe.teile[name - 1].szene };
     if (art === 'insel' && Object.hasOwn(KLIPP_INSEL, name)) return { titel: InselName.titel(name), szene: KLIPP_INSEL[name] };
     if (art === 'plausch' && KLIPP_PLAUSCH[name - 1]) return { titel: '', szene: KLIPP_PLAUSCH[name - 1] };
+    if (art === 'ding' && Object.hasOwn(KLIPP_DING, name)) {
+      const [satz, ...rest] = KLIPP_DING[name];
+      return { titel: '', szene: klippKurz([`Du hast heute „${name}“ geschrieben! ${satz}`, ...rest]), fund: name };
+    }
+    const [nr, wert, insel] = name.split(':');
+    if (art === 'schiff' && KLIPP_SCHIFF[nr - 1]) return { titel: '', szene: klippKurz(KLIPP_SCHIFF[nr - 1], { schiff: wert }), fund: wert };
+    if (art === 'serie' && KLIPP_SERIE[nr - 1]) return { titel: '', szene: klippKurz(KLIPP_SERIE[nr - 1], { tage: wert }) };
+    if (art === 'lage' && KLIPP_LAGE[wert]?.[nr - 1]) return { titel: '', szene: klippKurz(KLIPP_LAGE[wert][nr - 1]) };
+    if (art === 'muenze' && KLIPP_MUENZE[nr - 1] && insel) {
+      const muenze = ExpeditionModule.LEITER.find(m => m.key === wert)?.name || '';
+      return { titel: '', szene: klippKurz(KLIPP_MUENZE[nr - 1], { muenze, wo: InselName.wo(insel) }) };
+    }
     if (art === 'fund' && Object.hasOwn(KLIPP_ARTEFAKT, name)) return { titel: `Dein Fund: ${name}`, szene: KLIPP_ARTEFAKT[name], fund: name };
     return null;
   }
@@ -9167,13 +9622,21 @@ function revealWord() {
   // Die Geschichte für heute; gemerkt wird sie, sobald sie beginnt
   function klippHeute() {
     const id = klippNaechste();
-    const plausch = id.startsWith('plausch:');
+    const [art, rest] = id.split(':');
+    const istGeschichte = Object.hasOwn(KLIPP_REIHEN, art) || art === 'fund' || art === 'insel';
     return { ...klippGeschichte(id), beginn: () => {
       const k = klippDaten();
-      klippMerken({
-        vorgestellt: true, tag: DailyLearningModule.getLocalDate(), zuletztErzaehlt: id,
-        ...(plausch ? { plauschNr: (k.plauschNr || 0) + 1 } : { zuletzt: id, erzaehlt: [...new Set([...(k.erzaehlt || []), id])] })
-      });
+      const neu = { vorgestellt: true, tag: DailyLearningModule.getLocalDate(), zuletztErzaehlt: id, gesternGeschichte: istGeschichte };
+      if (istGeschichte) Object.assign(neu, { zuletzt: id, erzaehlt: [...new Set([...(k.erzaehlt || []), id])] });
+      else if (art === 'plausch') neu.plauschNr = (k.plauschNr || 0) + 1;
+      else if (art === 'ding') neu.dinge = [...new Set([...(k.dinge || []), rest])];
+      else {
+        const zaehler = art === 'lage' ? `lage-${id.split(':')[2]}` : art;
+        neu.reihum = { ...(k.reihum || {}), [zaehler]: ((k.reihum || {})[zaehler] || 0) + 1 };
+        if (art === 'schiff') neu.klippSchiffe = GegenstandModule.SCHIFFE.filter(n => istVorhanden(n));
+      }
+      if (['plausch', 'ding', 'lage'].includes(art)) neu.zwischenNr = (k.zwischenNr || 0) + 1;
+      klippMerken(neu);
     } };
   }
   const klippHeuteErzaehlt = () => klippDaten().tag === DailyLearningModule.getLocalDate();
