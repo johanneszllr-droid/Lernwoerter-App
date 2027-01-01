@@ -8410,7 +8410,7 @@ function revealWord() {
     return stufe[artefaktNamen().indexOf(name) % stufe.length];
   }
   // Was der Pirat über Klipp sagt: die ersten drei Male der Reihe nach, danach abwechselnd die letzten beiden
-  // Nach jedem Gespräch, sobald Klipp im Hafenlokal sitzt
+  // Nach einem Gespräch, wenn Klipp im Hafenlokal sitzt und heute noch etwas zu erzählen hat
   const PIRAT_ABSCHIED = {
     a: ['laestert', 'Ich bin fertig mit dir! Der Alte da hinten hat aber noch Zeit.', ['👂 Zu Klipp gehen', '!klipp'], ['Tschüss, ihr beiden!', '!raus']]
   };
@@ -8570,9 +8570,10 @@ function revealWord() {
   }
   // Ende eines Gesprächs: erst zurück zur Stelle vor dem Abstecher zu Klipp, sonst verabschiedet sich der Pirat, und
   // das Kind kann noch zu Klipp gehen. Beim Vorstellen (PIRAT_STELLT_VOR) wurde das schon gefragt.
+  // Hat Klipp heute schon erzählt, verweist der Pirat nicht mehr auf ihn: Das Gespräch endet gleich (01.01.2027).
   function piratAbschied() {
     if (piratVorher) { piratZurueck(); return; }
-    if (klippGebiet() < 0 || [PIRAT_ABSCHIED, PIRAT_STELLT_VOR].includes(piratGespraech.szene)) {
+    if (klippGebiet() < 0 || klippHeuteErzaehlt() || [PIRAT_ABSCHIED, PIRAT_STELLT_VOR].includes(piratGespraech.szene)) {
       document.getElementById('pirat-dialog').close();
       return;
     }
