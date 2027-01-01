@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Momo am Ball</title>
+<meta name="claude:search" content="Lernspiel für Grundschulkinder: Die Maus Momo dribbelt mit einer Haselnuss über den Fußballplatz Grätschenacker und sammelt Trikots mit Buchstaben, bis das gemerkte Lernwort richtig geschrieben ist. Maulwürfe grätschen dazwischen. Nach jedem Wort folgt ein Torschuss gegen den Torwart Klipp. Eigene Wörter lassen sich eintragen. Rechtschreibspiel, Buchstabenjagd, Fußballspiel, Ausweichspiel.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lilita+One&display=swap">
+<style>
+:root{--ink:#17351f;--chalk:#fffdf2;--red:#d8261c;--sun:#ffd04a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#3f9a3c;color:var(--ink);font:17px/1.5 Andika,Verdana,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+h1,h2{font-family:"Lilita One",Andika,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:700 17px Andika,Verdana,sans-serif;min-height:46px;padding:8px 18px;border:0;border-radius:12px;background:var(--chalk);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button.main{background:var(--red);color:#fff;font-size:20px;min-height:54px;padding:10px 28px}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+#field{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#hud{position:fixed;inset:10px 10px auto;display:flex;gap:8px;align-items:center;pointer-events:none}
+#hud button{pointer-events:auto}
+#nuts{display:flex;gap:3px}
+#nuts i{width:22px;height:25px;border-radius:46% 46% 50% 50%/36% 36% 64% 64%;background:linear-gradient(#d9b787 0 34%,#a65f26 34%);border:2px solid #5d3210}
+#nuts i.off{background:none;opacity:.4}
+#goals{font:22px "Lilita One",sans-serif;margin-right:auto;white-space:nowrap}
+#slots{position:fixed;inset:auto 0 14px;display:flex;justify-content:center;gap:5px;padding:0 10px;pointer-events:none}
+#slots b{flex:0 1 48px;height:54px;border-radius:8px;background:#17351fb8;border:2px solid #fffdf299;display:grid;place-items:center;font-size:29px;line-height:1}
+#slots b.on{background:var(--chalk);border-color:var(--chalk)}
+#slots b.next{border:4px solid var(--sun)}
+#msg{position:fixed;inset:auto 0 78px;text-align:center;pointer-events:none}
+#msg span{display:inline-block;background:var(--ink);color:var(--chalk);font-weight:700;border-radius:10px;padding:4px 14px}
+#msg span:empty{display:none}
+.card{position:fixed;inset:0;overflow:auto;display:grid;padding:16px}
+.card>div{margin:auto;width:min(100%,460px);background:var(--chalk);border-radius:22px;padding:22px;text-align:center;box-shadow:0 10px 0 #17351f55}
+.card h1{font-size:44px;color:var(--red)}.card h2{font-size:32px}.card p{margin:10px 0 16px}
+.card img{display:block;height:130px;margin:0 auto 8px}
+#start{align-items:end}#start>div{margin-bottom:2vh}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+.card button:not(.main){background:#d6ecc6}
+#word{font-size:clamp(32px,11vw,56px);font-weight:700;line-height:1.2;margin:4px 0 16px}
+#word small{display:block;font-size:22px;font-weight:400}
+textarea,select{font:18px Andika,Verdana,sans-serif;color:var(--ink);background:#fff;border:2px solid #5d8a5b;border-radius:10px;padding:8px 10px}
+textarea{width:100%;height:220px;user-select:text;-webkit-user-select:text}
+#cup{width:130px}#list{font-weight:700}
+@media(max-width:480px){#hud{gap:5px}#hud button{padding:8px 9px;font-size:15px}#nuts i{width:16px;height:19px}#nuts{gap:2px}#goals{font-size:17px}}
+@media(max-height:560px){.card img{height:80px}}
+</style></head><body>
+<canvas id="field" aria-label="Spielfeld: Momo dribbelt über den Grätschenacker"></canvas>
+<div id="hud" hidden>
+  <div id="nuts" role="img"></div><div id="goals"></div>
+  <button id="bHear">Hören</button><button id="bShow">Zeigen</button><button id="bPause">Pause</button>
+</div>
+<div id="slots" hidden></div><div id="msg" role="status"><span></span></div>
+
+<section class="card" id="start"><div>
+  <h1>Momo am Ball</h1>
+  <p>Merk dir das Wort. Dribble über den Grätschenacker und hol dir die Trikots mit den richtigen Buchstaben.</p>
+  <div class="row"><button class="main" id="bGo">Anpfiff</button></div>
+  <div class="row" style="margin-top:14px"><label for="tempo">Tempo</label><select id="tempo"><option value=".75">ruhig</option><option value="1" selected>normal</option><option value="1.35">flott</option></select><button id="bEdit">Eigene Wörter</button></div>
+</div></section>
+<section class="card" id="edit" hidden><div>
+  <h2>Eigene Wörter</h2>
+  <p>Ein Wort pro Zeile, gern mit Artikel. Höchstens 12 Buchstaben.</p>
+  <textarea id="own" aria-label="Eigene Wörter" spellcheck="false"></textarea>
+  <p id="own-info"></p>
+  <div class="row"><button class="main" id="bSave">Speichern</button><button id="bReset">Beispielwörter</button></div>
+</div></section>
+<section class="card" id="memo" hidden><div>
+  <img src="momo-tipp_1.webp" alt="Momo hat einen Tipp"><p id="memo-top"></p><div id="word"></div>
+  <div class="row"><button id="bHear2">Hören</button><button class="main" id="bReady">Gemerkt!</button></div>
+</div></section>
+<section class="card" id="find" hidden><div>
+  <img id="find-pic" src="momo-richtig.webp" alt=""><h2 id="find-t"></h2><p id="find-p"></p>
+  <button class="main" id="bNext">Weiter</button>
+</div></section>
+<section class="card" id="pause" hidden><div>
+  <h2>Pause</h2><p>Momo wartet auf dich.</p>
+  <div class="row"><button class="main" id="bOn">Weiter</button><button id="bQuit">Spiel beenden</button></div>
+</div></section>
+<section class="card" id="end" hidden><div>
+  <canvas id="cup" width="260" height="260" role="img" aria-label="Der Pokal: ein Fingerhut"></canvas>
+  <h2>Der Pokal gehört dir!</h2>
+  <p id="end-r"></p>
+  <p>Diese Wörter hast du geschafft:<br><span id="list"></span></p>
+  <div class="row"><button class="main" id="bAgain">Neues Spiel</button><button id="bHome">Zum Anfang</button></div>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('field'),c=cv.getContext('2d'),R=Math.random,TAU=Math.PI*2;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=s=>s[R()*s.length|0];
+// ---------- Wörter: hier später die Wortliste der App anschließen ----------
+const SAMPLE=['das Tor','der Ball','der Fuß','der Fußball','der Verein','das Abseits','das Ergebnis','der Elfmeter','die Mannschaft','der Lederball','gewinnen','rennen','laufen','spielen','kämpfen'];
+// Verwechslungen: ähnlicher Klang oder ähnliche Form
+const MIX={b:'dp',d:'bt',p:'bq',t:'dt',g:'kq',k:'gc',v:'fw',f:'vw',w:'vf',s:'ßz',ß:'sz',z:'sß',i:'jel',e:'äi',ä:'ea',ö:'oü',ü:'uö',o:'öu',u:'üo',a:'äo',m:'nw',n:'mu',h:'nk',c:'ks',l:'it',r:'nl'};
+const load=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const parse=t=>t.split('\n').map(s=>{const m=s.trim().match(/^(?:(der|die|das)\s+)?([A-Za-zÄÖÜäöüß]{2,12})$/);return m&&{a:m[1]||'',w:m[2]}}).filter(Boolean);
+let words=parse(load('fussball-words',SAMPLE.join('\n')));if(!words.length)words=parse(SAMPLE.join('\n'));
+
+const LIVES=4,ROW=1.15,KEEPZ=.65;
+let W,H,state='start',back='play',game=[],n=0,pos=0,goals=0,lives=LIVES,t=0,dist=0,nextRow=0,shake=0,safe=0,lastLane=-1;
+let me={x:0,tx:0,lean:0},obs=[],dust=[],keys={},shot=null,keeper={x:0,hop:0};
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)};
+// Blick übers Feld: x von -1 bis 1, z=0 ist bei Momo, größeres z ist weiter weg
+const hz=()=>H*.24,base=()=>H-155,half=()=>Math.min(W*.47,340),U=()=>clamp(Math.min(W/460,H/720),.72,1.25);
+const P=(x,z)=>{const f=1/(1+Math.max(z,-.45)*1.05);return{x:W/2+x*half()*f,y:hz()+(base()-hz())*f,f}};
+
+// ---------- Ton ----------
+let ac;const tone=(f,d=.15,type='sine',v=.12)=>{try{ac??=new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),q=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,q);g.gain.exponentialRampToValueAtTime(.001,q+d);o.connect(g).connect(ac.destination);o.start();o.stop(q+d)}catch{}};
+const tune=a=>a.forEach((f,i)=>setTimeout(()=>tone(f,.3),i*110));
+const say=()=>{const w=game[n];if(!w||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance((w.a+' '+w.w).trim());u.lang='de-DE';u.rate=.8;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('de'));if(v)u.voice=v;speechSynthesis.speak(u)}catch{}};
+let msgT;const msg=(s,ms=1800)=>{$('msg').firstChild.textContent=s;clearTimeout(msgT);if(ms)msgT=setTimeout(()=>$('msg').firstChild.textContent='',ms)};
+
+// ---------- Ablauf ----------
+const live=()=>state==='play'||state==='shoot';
+const show=s=>{state=s;for(const i of['start','edit','memo','find','pause','end'])$(i).hidden=i!==s;const g=live()||s==='pause';$('hud').hidden=$('slots').hidden=!g;$('bShow').hidden=s!=='play';if(!g)msg('');keys={}};
+const hud=()=>{$('nuts').innerHTML=Array.from({length:LIVES},(_,i)=>`<i class="${i<lives?'':'off'}"></i>`).join('');$('nuts').setAttribute('aria-label',`Noch ${lives} von ${LIVES} Nüssen`);$('goals').textContent=goals===1?'1 Tor':goals+' Tore';
+  $('slots').replaceChildren(...[...game[n].w].map((l,i)=>{const b=document.createElement('b');if(i<pos){b.textContent=l;b.className='on'}else if(i===pos)b.className='next';return b}))};
+const memo=top=>{pos=0;lives=LIVES;obs=[];shot=null;$('memo-top').textContent=top;const w=game[n],s=document.createElement('small');s.textContent=w.a;$('word').replaceChildren(s,w.w);show('memo');say()};
+const begin=()=>{const pool=[...words];game=[];while(game.length<5){if(!pool.length)pool.push(...words);game.push(pool.splice(R()*pool.length|0,1)[0])}n=0;goals=0;memo('Wort 1 von 5')};
+const play=()=>{obs=[];nextRow=0;safe=0;me.x=me.tx=0;show('play');hud()};
+const lose=s=>{lives--;safe=.7;shake=.3;tone(130,.25,'sawtooth',.07);if(lives<=0)memo('Alle Nüsse weg! Schau dir das Wort noch einmal an.');else{hud();msg(s)}};
+const puff=(x,z,k,col)=>{for(let i=0;i<k;i++)dust.push({x:x+(R()-.5)*.2,z,h:R()*30,vx:(R()-.5)*.7,vh:40+R()*90,l:.7,col})};
+const take=o=>{o.gone=true;
+  if(o.foe){puff(o.x,0,9,'#8a5a33');lose(o.slide?'Autsch, gegrätscht!':'Der Maulwurf hat die Nuss!');return}
+  const need=game[n].w[pos];
+  if(o.l===need){pos++;puff(o.x,0,8,'#ffd04a');tone(420+pos*60,.2);hud();if(pos===game[n].w.length){obs=[];tune([523,659,784]);show('shoot');keeper={x:0,hop:0};shot=null;msg('Wort geschafft! Tippe ins Tor und schieß.',0)}}
+  else lose(o.l.toLowerCase()===need.toLowerCase()?'Groß oder klein? Schau genau.':`${o.l} passt hier nicht.`)};
+const shoot=x=>{if(shot)return;x=clamp(x,-.62,.62);msg('');tone(200,.12,'triangle',.2);
+  // Klipp hechtet, kommt aber nicht überall hin
+  shot={from:me.x,x,k:0,kx:keeper.x,to:keeper.x+clamp(x-keeper.x,-.24,.24)};shot.in=Math.abs(x-shot.to)>.17};
+const scored=()=>{if(shot.in){goals++;tune([523,659,784,1047])}else tone(160,.4,'triangle',.12);
+  $('find-pic').src=shot.in?'momo-richtig.webp':'klipp.webp';$('find-t').textContent=shot.in?'Tor!':'Mampf!';
+  $('find-p').textContent=`${shot.in?'Klipp kam nicht an die Nuss.':'Klipp hat den Ball gefangen und aufgegessen.'} Dein Wort „${game[n].w}“ ist richtig geschrieben.`;
+  $('bNext').textContent=n<4?'Nächstes Wort':'Zum Pokal';show('find')};
+const next=()=>{shot=null;if(n<4){n++;memo(`Wort ${n+1} von 5`)}else{
+  $('list').textContent=game.map(w=>w.w).join(', ');$('end-r').textContent=`Fünf Wörter richtig und ${goals===1?'ein Tor':goals+' Tore'} gegen Klipp. Der Pokal ist ein echter Fingerhut.`;
+  const g=$('cup').getContext('2d');g.clearRect(0,0,260,260);thimble(g);show('end')}};
+
+// ---------- Zeichnen ----------
+const el=(x,y,a,b,f,r=0)=>{c.fillStyle=f;c.beginPath();c.ellipse(x,y,a,b,r,0,TAU);c.fill()};
+const poly=(p,f)=>{c.fillStyle=f;c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()};
+const line=(w,col,f)=>{c.strokeStyle=col;c.lineWidth=w;c.lineCap='round';c.beginPath();f();c.stroke()};
+function thimble(g){const l=g.createLinearGradient(60,0,200,0);l.addColorStop(0,'#ffe9a0');l.addColorStop(.45,'#f0b93a');l.addColorStop(1,'#a96f14');
+  g.fillStyle='#17351f33';g.beginPath();g.ellipse(132,238,88,14,0,0,TAU);g.fill();g.fillStyle=l;g.beginPath();g.moveTo(58,214);g.lineTo(78,72);g.quadraticCurveTo(84,28,130,28);g.quadraticCurveTo(176,28,182,72);g.lineTo(202,214);g.fill();
+  g.beginPath();g.roundRect(44,208,172,28,14);g.fill();g.fillStyle='#8f5b0eaa';for(let r=0;r<6;r++)for(let i=-3;i<4;i++){g.beginPath();g.arc(130+(i+(r%2)/2)*(13+r*1.5),66+r*19,3.6,0,TAU);g.fill()}
+  g.fillStyle='#fff8d8aa';g.beginPath();g.ellipse(92,128,6,50,.12,0,TAU);g.fill()}
+function nut(x,y,s,r){c.save();c.translate(x,y);c.rotate(r);c.scale(s,s);el(0,0,15,16,'#7b4216');el(-1,-1,13,14,'#b56c2c');el(-5,-4,4,6,'#dda05e',.5);c.fillStyle='#e0c39a';c.beginPath();c.ellipse(0,-9,11,6,0,0,TAU);c.fill();c.restore()}
+function jersey(o){const p=P(o.x,o.z),s=p.f*U(),y=p.y-34*s;el(p.x,p.y+6*s,34*s,8*s,'#17351f44');c.save();c.translate(p.x,y+(calm?0:Math.sin(t*3+o.x*4)*2*s));c.scale(s,s);
+  const b=()=>{c.beginPath();c.moveTo(-16,-38);c.quadraticCurveTo(0,-26,16,-38);c.lineTo(44,-22);c.lineTo(36,-1);c.lineTo(27,-6);c.lineTo(27,36);c.lineTo(-27,36);c.lineTo(-27,-6);c.lineTo(-36,-1);c.lineTo(-44,-22);c.closePath()};
+  b();c.fillStyle='#fffdf2';c.fill();c.lineJoin='round';c.lineWidth=5;c.strokeStyle='#d8261c';c.stroke();
+  c.fillStyle='#17351f';c.font='700 50px Andika,Verdana,sans-serif';c.textAlign='center';c.textBaseline='alphabetic';c.fillText(o.l,0,/[gjpqy]/.test(o.l)?14:22);c.restore()}
+function mole(o){const p=P(o.x,o.z),s=p.f*U()*1.05;c.save();c.translate(p.x,p.y);c.scale(s,s);el(0,5,38,9,'#17351f55');
+  if(o.slide){const d=o.dir;el(-d*44,0,16,9,'#a9713fcc');el(-d*62,3,10,6,'#a9713f99');c.scale(d,1);c.rotate(-.95)}else if(!calm)c.translate(0,-Math.abs(Math.sin(t*9+o.x))*6);
+  el(-14,-2,11,7,'#f0a79a');el(14,-2,11,7,'#f0a79a');el(0,-34,30,36,'#3a3040');c.save();c.beginPath();c.ellipse(0,-34,30,36,0,0,TAU);c.clip();c.fillStyle='#2f6fd0';c.fillRect(-32,-34,64,40);c.fillStyle='#ffd04a';c.fillRect(-7,-34,14,40);c.restore();
+  el(-32,-32,11,8,'#f0a79a',.6);el(32,-32,11,8,'#f0a79a',-.6);el(0,-56,24,20,'#4a3f52');el(-9,-61,6,7,'#fff');el(9,-61,6,7,'#fff');el(-8,-60,2.6,3.4,'#17202a');el(8,-60,2.6,3.4,'#17202a');line(3,'#2a2230',()=>{c.moveTo(-15,-71);c.lineTo(-4,-67);c.moveTo(15,-71);c.lineTo(4,-67)});
+  el(0,-49,9,7,'#f0a79a');line(2,'#2a2230',()=>{c.moveTo(-8,-40);c.quadraticCurveTo(0,-37,8,-40)});c.restore()}
+// Momo von hinten, mit rotem Halstuch
+function momo(){const p=P(me.x,0),s=U()*1.05,run=calm||state==='pause'||state==='shoot'?0:Math.sin(t*13);c.save();c.translate(p.x,p.y);c.scale(s,s);if(safe>0&&!calm&&Math.sin(t*26)>0)c.globalAlpha=.5;
+  el(0,8,36,9,'#17351f55');c.rotate(me.lean);if(!calm)c.translate(0,-Math.abs(run)*5);
+  line(5,'#a98f8c',()=>{c.moveTo(0,-12);c.bezierCurveTo(30,4,48,-6,44,-30+run*6)});
+  el(-13,2-Math.max(0,run)*9,11,8,'#6d6a70');el(13,2-Math.max(0,-run)*9,11,8,'#6d6a70');
+  line(13,'#7f7c83',()=>{c.moveTo(-24,-42);c.lineTo(-40,-26-run*8);c.moveTo(24,-42);c.lineTo(40,-26+run*8)});
+  el(0,-28,28,31,'#77747b');el(-5,-31,21,25,'#8d8a91');
+  el(-30,-90,21,22,'#6d6a70');el(30,-90,21,22,'#6d6a70');el(-31,-91,16,17,'#85828a');el(29,-91,16,17,'#85828a');
+  el(0,-70,31,27,'#7f7c83');el(-5,-74,23,19,'#96939a');
+  line(2,'#a5a2a9',()=>{for(let r=0;r<3;r++)for(let i=-2;i<3;i++){const x=i*9+(r%2)*4,y=-82+r*9;c.moveTo(x-3,y);c.lineTo(x,y+3);c.lineTo(x+3,y)}});
+  poly([[-26,-52],[26,-52],[12,-34],[0,-26],[-12,-34]],'#d8261c');line(8,'#b51a12',()=>{c.moveTo(-25,-52);c.quadraticCurveTo(0,-44,25,-52)});
+  poly([[-5,-50],[-30,-34+run*3],[-20,-26+run*4]],'#d8261c');c.restore();
+  if(!shot&&state!=='start')nut(p.x+(calm?10:10+run*7)*s,p.y-4*s,s*.95,calm?0:-dist*9)}
+const strip=(a,b,x0,x1,f)=>{const p=P(x0,a),q=P(x1,a),r=P(x1,b),s=P(x0,b);poly([[p.x,p.y],[q.x,q.y],[r.x,r.y],[s.x,s.y]],f)};
+function scene(){const h=hz(),far=P(0,7).y;let g=c.createLinearGradient(0,0,0,h*1.3);g.addColorStop(0,'#59b9e6');g.addColorStop(1,'#fff0c4');c.fillStyle=g;c.fillRect(0,0,W,H);
+  el(W*.82,h*.38,34,34,'#fff6cf');for(const[x,y,s]of[[.14,.34,1],[.55,.2,.7]]){const q=x*W+(calm?0:Math.sin(t*.08+x*9)*20);el(q,y*h,44*s,14*s,'#ffffffdd');el(q-16*s,y*h-9*s,20*s,15*s,'#ffffffdd');el(q+14*s,y*h-13*s,24*s,18*s,'#ffffffdd')}
+  c.fillStyle='#2f93b8';c.fillRect(0,h*.86,W,h);
+  const hill=(f,y,a,k)=>{c.fillStyle=f;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W+20;x+=20)c.lineTo(x,y-Math.abs(Math.sin(x*k+1))*a);c.lineTo(W,H);c.fill()};
+  hill('#7fbf86',h*.98,h*.3,.006);hill('#3f8f4f',far-14,h*.15,.021);
+  // Zuschauer: Mäuse hinter der Bande
+  const k=Math.ceil(W/26);for(let i=0;i<=k;i++){const x=i*26+4,y=far-15-(calm?0:Math.abs(Math.sin(t*(live()?5:2)+i*1.7))*5),f=['#8a7f86','#b59a7d','#6f6a72','#c9b8a4'][i*7%4];el(x-7,y-9,5,5,f);el(x+7,y-9,5,5,f);el(x,y,9,9,f)}
+  c.fillStyle='#fffdf2';c.fillRect(0,far-12,W,15);c.fillStyle='#d8261c';for(let x=0;x<W;x+=52)c.fillRect(x,far-12,26,15);
+  c.fillStyle='#3f9a3c';c.fillRect(0,far,W,H);
+  const B=.6,o=dist%(B*2);for(let i=-2;i<13;i++){const a=i*B-o,b=a+B;if(b<-.45)continue;strip(Math.max(a,-.45),b,-4,4,i%2?'#4bab43':'#419c3c')}
+  const e=P(0,-.45);c.fillStyle='#419c3c';if(e.y<H)c.fillRect(0,e.y,W,H);
+  for(const x of[-1,1])strip(-.45,7,x-.018,x+.018,'#fffdf2cc');
+  const mid=7-dist%7.5;strip(mid,mid+.04,-1,1,'#fffdf2cc');
+  // Maulwurfshügel und Blumen neben dem Feld
+  for(let i=13;i>=0;i--){const z=(i*.55-dist%.55),id=i+Math.floor(dist/.55),x=(id%2?1:-1)*(1.16+(id*37%10)*.06);if(z<-.4)continue;const p=P(x,z),s=p.f*U();
+    if(id%3){for(const[a,b,f]of[[0,0,'#fffdf2'],[16,6,'#ffd04a'],[-14,7,'#fffdf2']]){el(p.x+a*s,p.y+b*s,5*s,5*s,f);el(p.x+a*s,p.y+b*s,2*s,2*s,'#e0762a')}}
+    else{el(p.x,p.y,34*s,15*s,'#6f4526');el(p.x-5*s,p.y-6*s,24*s,13*s,'#8f5c34')}}}
+const kimg=new Image();kimg.src='klipp.webp';
+function goal(){const a=P(-.8,KEEPZ),b=P(.8,KEEPZ),h=(b.x-a.x)*.42,d=h*.16;strip(KEEPZ-.02,KEEPZ+.02,-1,1,'#fffdf2');
+  c.fillStyle='#17351f33';c.fillRect(a.x+d,a.y-h+d,b.x-a.x-2*d,h-d);line(1.5,'#ffffffaa',()=>{const m=14;for(let i=0;i<=m;i++){const k=i/m,x=a.x+(b.x-a.x)*k,u=a.x+d+(b.x-a.x-2*d)*k;c.moveTo(x,a.y-h);c.lineTo(u,a.y-h+d);c.lineTo(u,a.y)}for(let i=1;i<7;i++){const y=a.y-h+d+(h-d)*i/7;c.moveTo(a.x+d,y);c.lineTo(b.x-d,y)}});
+  const p=P(keeper.x,KEEPZ),kh=h*.9,kw=kh*301/460;el(p.x,p.y+3,kw*.5,7,'#17351f55');
+  if(kimg.complete&&kimg.naturalWidth){c.save();c.translate(p.x,p.y+5-keeper.hop*h*.07);if(shot)c.rotate(clamp((shot.to-shot.kx)*2,-.5,.5)*Math.min(1,shot.k));c.drawImage(kimg,-kw/2,-kh,kw,kh);c.restore()}
+  line(Math.max(5,h*.05),'#fffdf2',()=>{c.moveTo(a.x,a.y);c.lineTo(a.x,a.y-h);c.lineTo(b.x,b.y-h);c.lineTo(b.x,b.y)});
+  if(shot){const k=Math.min(1,shot.k),q=P(shot.from+(shot.x-shot.from)*k,KEEPZ*k);if(k<1||shot.in)nut(q.x,q.y-Math.sin(k*2.3)*h*.5-4,q.f*U()*1.1,t*14)}
+  else if(!calm){const q=P(0,KEEPZ);line(4,'#ffd04a',()=>{for(const x of[-.58,.58]){const u=P(x,KEEPZ).x;c.moveTo(u+13+Math.sin(t*5)*2,q.y-h*.45);c.arc(u,q.y-h*.45,13+Math.sin(t*5)*2,0,TAU)}})}}
+
+// ---------- Spiel ----------
+function wrong(need,not){const lo=need.toLowerCase(),up=need!==lo;let l,i=0;do{const z=R();
+  if(z<.28&&lo!=='ß'&&(up||pos===0))l=up?lo:lo.toUpperCase();
+  else{l=pick(z<.75?MIX[lo]||'aeinrst':'aeinrstlhmu');if(up&&l!=='ß')l=l.toUpperCase()}
+  if(++i>40)l=pick('aeinrst')}while(l===need||not.includes(l));return l}
+// Eine Reihe: immer das richtige Trikot, dazu ein bis zwei falsche oder ein Maulwurf.
+// Die Trikots kommen leer an; Buchstaben gibt es erst in der vordersten Reihe, denn vorher steht nicht fest, welcher fehlt.
+function spawn(z){let lane;do lane=R()*3|0;while(lane===lastLane&&R()<.8);lastLane=lane;
+  for(let i=0;i<3;i++){const x=(i-1)*.66,r=R();if(i===lane)obs.push({x,z,l:'',ok:true});
+    else if(n>0&&r<.12+n*.04)obs.push({x,z,foe:true});else if(r<.82)obs.push({x,z,l:''})}
+  if(n>1&&R()<.3+n*.05){const d=pick([-1,1]);obs.push({foe:true,slide:true,dir:d,x:-d*1.25,z:z+ROW*.5,v:.5+R()*.6})}}
+function fill(){const need=game[n].w[pos],used=[];for(const o of obs)if(!o.foe&&!o.l&&o.z<ROW-.02){o.l=o.ok?need:wrong(need,used);used.push(o.l)}}
+function step(d){t+=d;shake=Math.max(0,shake-d);safe=Math.max(0,safe-d);
+  for(const q of dust){q.x+=q.vx*d;q.h+=q.vh*d;q.vh-=260*d;q.l-=d}dust=dust.filter(q=>q.l>0);
+  if(keys.l)me.tx-=1.9*d;if(keys.r)me.tx+=1.9*d;me.tx=clamp(me.tx,-.86,.86);
+  const m=(me.tx-me.x)*Math.min(1,d*11);me.x+=m;me.lean+=(clamp(m*5,-.25,.25)-me.lean)*Math.min(1,d*10);
+  if(state==='start'||state==='edit'){if(!calm)dist+=d*.35;me.tx=0;return}
+  if(state==='shoot'){if(!shot){keeper.x=Math.sin(t*1.5)*.42;keeper.hop=calm?0:Math.abs(Math.sin(t*6))}else{shot.k+=d*1.9;keeper.x=shot.kx+(shot.to-shot.kx)*Math.min(1,shot.k);keeper.hop=Math.sin(Math.min(1,shot.k)*3.1)*1.6;if(shot.k>1.5)scored()}return}
+  if(state!=='play')return;
+  const v=(.5+n*.03)*+$('tempo').value;dist+=v*d;nextRow-=v*d;if(nextRow<=0){spawn(2.5);nextRow+=ROW}
+  for(const o of obs){const was=o.z;o.z-=v*d;if(o.slide&&o.z<1.25)o.x+=o.dir*o.v*v*d*1.7;
+    if(!o.gone&&was>0&&o.z<=0&&Math.abs(o.x-me.x)<(o.foe?.24:.28)&&(safe<=0||o.l===game[n].w[pos])){take(o);if(state!=='play')return}}
+  obs=obs.filter(o=>!o.gone&&o.z>-.4);fill()}
+function draw(){c.save();if(shake>0&&!calm)c.translate((R()-.5)*9,(R()-.5)*9);scene();
+  if(state==='shoot'||state==='find'||(state==='pause'&&back==='shoot'))goal();
+  const on=state==='play'||(state==='pause'&&back==='play'),z=[...obs].sort((a,b)=>b.z-a.z),th=o=>o.foe?mole(o):jersey(o);
+  if(on)z.filter(o=>o.z>0).forEach(th);momo();if(on)z.filter(o=>o.z<=0).forEach(th);
+  for(const q of dust){const p=P(q.x,q.z);c.globalAlpha=Math.min(1,q.l*2);el(p.x,p.y-q.h,6,6,q.col)}c.globalAlpha=1;c.restore()}
+let last=0;function frame(now){const d=Math.min(.05,(now-last)/1000||0);last=now;if(state!=='pause')step(d);draw();requestAnimationFrame(frame)}
+
+// ---------- Bedienung ----------
+const fx=e=>(e.clientX-W/2)/half();
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);if(state==='play')me.tx=fx(e);else if(state==='shoot')shoot((e.clientX-W/2)/(half()*P(0,KEEPZ).f))});
+cv.addEventListener('pointermove',e=>{if(state==='play'&&(e.pointerType==='mouse'||e.buttons))me.tx=fx(e)});
+const KEY={ArrowLeft:'l',ArrowRight:'r',a:'l',d:'r'};
+const pause=()=>{if(live()){back=state;show('pause')}},on=()=>show(back);
+addEventListener('keydown',e=>{if(!live()){if(e.key==='Escape'&&state==='pause')on();return}const k=KEY[e.key];if(k){keys[k]=1;e.preventDefault()}else if(e.key==='Escape')pause();else if(state==='shoot'&&!e.repeat&&(e.key===' '||e.key==='ArrowUp')&&!e.target.closest('button')){e.preventDefault();shoot(me.x)}});
+addEventListener('keyup',e=>{const k=KEY[e.key];if(k)keys[k]=0});
+addEventListener('resize',size);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+$('bGo').onclick=$('bAgain').onclick=begin;$('bReady').onclick=play;$('bNext').onclick=next;$('bHear').onclick=$('bHear2').onclick=say;
+$('bPause').onclick=pause;$('bOn').onclick=on;$('bQuit').onclick=$('bHome').onclick=()=>show('start');
+$('bShow').onclick=()=>memo('Schau noch einmal genau hin.');
+$('bEdit').onclick=()=>{$('own').value=words.map(w=>(w.a+' '+w.w).trim()).join('\n');$('own-info').textContent='';show('edit')};
+$('bReset').onclick=()=>{$('own').value=SAMPLE.join('\n')};
+$('bSave').onclick=()=>{const lines=$('own').value.split('\n').filter(s=>s.trim()),p=parse($('own').value);if(!p.length||p.length<lines.length){const bad=lines.find(l=>!parse(l).length);$('own-info').textContent=bad?`„${bad.trim()}“ geht nicht. Bitte nur ein Wort mit 2 bis 12 Buchstaben.`:'Bitte mindestens ein Wort eintragen.';return}words=p;save('fussball-words',$('own').value);show('start')};
+$('tempo').value=load('fussball-tempo','1');if(!$('tempo').value)$('tempo').value='1';$('tempo').onchange=()=>save('fussball-tempo',$('tempo').value);
+const boot=d=>{size();if(d?.game?.length===5){game=d.game;n=d.n;goals=d.goals|0;memo(`Wort ${n+1} von 5`)}else if(d?.own!=null){$('bEdit').click();$('own').value=d.own}requestAnimationFrame(frame)};
+const hot=window.claude?.hot;hot?.snapshot(()=>['memo','play','shoot','pause','find'].includes(state)?{game,n,goals}:state==='edit'?{own:$('own').value}:{});
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script></body></html>
