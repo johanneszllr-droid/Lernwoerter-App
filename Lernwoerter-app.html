@@ -536,6 +536,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .papagei-plaene { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
 .papagei-plaene li { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; padding: 10px; border-radius: 14px; background: #fffaf0; color: #3b2a14; }
 .papagei-plaene b { font-size: 22px; color: #92400e; }
+.papagei-wozu { flex-basis: 100%; margin: 4px 0 0; font-size: 16px; line-height: 1.4; text-align: center; }
 .papagei-plaene:empty { display: none; }
 .papagei-plaene-knopf { display: block; margin: 0 auto 14px; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 12px; background: #fffaf0; color: #78350f; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
 .papagei-plaene-knopf[hidden] { display: none; }
@@ -9921,12 +9922,14 @@ function revealWord() {
     return Object.keys(bauplanDaten()).filter(name => !besitz.has(name) && GegenstandModule.rezeptVon(name));
   }
   // Baupläne als Liste „Zutaten + … = Ergebnis“ (das Ergebnis ist auf der Schatzkarte mit ✕ markiert)
-  function bauplanListeHtml(namen) {
+  // mitWozu: darunter steht, wozu man den Gegenstand braucht (beim Papagei)
+  function bauplanListeHtml(namen, mitWozu = false) {
     const teil = name => `<span class="papagei-teil"><span class="bau-bild">${gegenstandBildHtml(name)}</span>${escapeHtml(name)}</span>`;
     return namen.map(name => {
       const r = GegenstandModule.rezeptVon(name);
       return `<li>${r.zutaten.map(teil).join('<b aria-hidden="true">+</b>')}<b aria-hidden="true">=</b>`
-        + `<span class="schatz-ziel">${GegenstandModule.ergebnisse(r).map(teil).join('<b aria-hidden="true">+</b>')}</span></li>`;
+        + `<span class="schatz-ziel">${GegenstandModule.ergebnisse(r).map(teil).join('<b aria-hidden="true">+</b>')}</span>`
+        + (mitWozu && gegenstandWozu(name) ? `<p class="papagei-wozu">${escapeHtml(gegenstandWozu(name))}</p>` : '') + '</li>';
     }).join('');
   }
   let postTab = null;
@@ -9995,12 +9998,115 @@ function revealWord() {
     return true;
   }
   // mit Artikel im Akkusativ: „für den Kompass“, „für das Glas“ (Artikel aus dem Wort oder aus dem Feld artikel)
+  const AKKUSATIV = { 'Stiefel': 'die Stiefel', 'Doppelter Blasebalg': 'den doppelten Blasebalg', 'Kleinkrake': 'den Kleinkraken' };
   const mitArtikel = name => {
+    if (AKKUSATIV[name]) return AKKUSATIV[name];
     const s = (GegenstandModule.wortVon(name, state.words) || GegenstandModule.neuesWort(name))?.stammdaten;
     const wort = s?.wort || name;
     const artikel = !/^(der|die|das) /.test(wort) && ['der', 'die', 'das'].includes(s?.artikel) ? `${s.artikel} ` : '';
     return (artikel + wort).replace(/^der /, 'den ');
   };
+  // Wozu braucht man diesen Gegenstand? Ein kurzer Satz in der Sprache des Papageis: Schiffe, Schiffsteile,
+  // Ausrüstung und Rang-Gegenstände. Zutaten stehen hier nicht, ihr Zweck ergibt sich aus den Rezepten (gegenstandWozu).
+  const GEGENSTAND_WOZU = {
+    // Schiffe
+    'Ruderboot': 'Mit dem Ruderboot verlässt du den Hafen. Es reicht für das flache Wasser an der Küste.',
+    'Küstensegler': 'Der Küstensegler hat ein Segel. Der Wind schiebt dich so weit, wie du nie rudern könntest.',
+    'Sturmsegler': 'Der Sturmsegler kippt auch im Wirbelsturm nicht um.',
+    'Fregatte': 'Die Fregatte ist so groß, dass ihr haushohe Wellen nichts ausmachen.',
+    'Expeditionsschiff': 'Das Expeditionsschiff hat Panzerung und Kanonen. Damit traust du dich zu den fremden Piraten und noch weiter.',
+    'U-Boot': 'Das U-Boot taucht dorthin, wo kein anderes Schiff hinkommt: tief unter das Meer!',
+    // Schiffsteile
+    'Paddel': 'Ohne Paddel treibt dein Boot nur herum. Damit bestimmst du, wohin es fährt.',
+    'Segel': 'Das Segel fängt den Wind ein. So musst du nicht mehr rudern.',
+    'Steuerrad': 'Mit dem Steuerrad lenkst du ein großes Schiff. Ein Steuermann braucht es natürlich auch!',
+    'Sturmsegel': 'Das Sturmsegel ist besonders fest. Ein normales Segel reißt im Sturm.',
+    'Kiel': 'Der Kiel sitzt schwer unten am Schiff. Er hält den Sturmsegler aufrecht.',
+    'Schiffsglocke': 'Die Schiffsglocke warnt andere Schiffe im Nebel. Ohne sie wird keine Fregatte fertig.',
+    'Galionsfigur': 'Die Galionsfigur sitzt vorn an der Fregatte. Sie soll dem Schiff Glück bringen!',
+    'Achterdeck': 'Das Achterdeck liegt hinten auf der Fregatte. Von dort oben hast du alles im Blick.',
+    'Anker': 'Der Anker hält die Fregatte fest. Sonst treibt sie davon, während du schläfst!',
+    'Mast': 'Am Mast hängen die Segel. Ohne ihn gibt es keine Takelage für die Fregatte.',
+    'Takelage': 'Die Takelage hält Mast und Segel der Fregatte fest.',
+    'Krähennest': 'Das Krähennest ist der Ausguck der Fregatte. Von ganz oben siehst du Land zuerst. Mein Lieblingsplatz!',
+    'Panzerung': 'Die Panzerung schützt dein Expeditionsschiff vor Kanonenkugeln.',
+    'Kanone': 'Mit der Kanone verteidigst du dein Expeditionsschiff gegen fremde Piraten.',
+    'Enterhaken': 'Mit dem Enterhaken ziehst du vom Expeditionsschiff aus ein anderes Schiff heran.',
+    'Teleskop': 'Mit dem Teleskop schaust du vom Expeditionsschiff aus zu den Sternen.',
+    'Sternwarte': 'In der Sternwarte auf dem Expeditionsschiff liest du den Weg an den Sternen ab.',
+    'Bullauge': 'Das Bullauge ist ein dichtes, rundes Fenster. So siehst du im U-Boot die Fische!',
+    'Periskop': 'Mit dem Periskop schaust du aus dem U-Boot über das Wasser, ohne aufzutauchen.',
+    // Ausrüstung für die Meeresgebiete
+    'Schaufel': 'Mit der Schaufel gräbst du Schätze aus dem Sand.',
+    'Kerze': 'Die Kerze leuchtet dir in finsteren Höhlen.',
+    'Laterne': 'Die Laterne leuchtet dir, und der Wind pustet sie nicht aus.',
+    'Spitzhacke': 'Mit der Spitzhacke klopfst du Schätze aus hartem Fels.',
+    'Medizin': 'Die Medizin hilft, wenn auf der langen Reise jemand krank wird.',
+    'Zitrone': 'Die Zitrone schützt dich auf langen Reisen vor Skorbut. So heißt eine Krankheit, die man ohne frisches Obst bekommt.',
+    'Rettungsring': 'Den Rettungsring wirfst du jedem zu, der über Bord geht.',
+    'Sturmlaterne': 'Die Sturmlaterne leuchtet sogar bei Blitz und Donner weiter.',
+    'Goldlaterne': 'Die Goldlaterne strahlt so hell, dass du auch in der finsteren Tiefsee etwas siehst.',
+    'Fackel': 'Die Fackel nimmst du mit in die dunklen Höhlen der Tiefsee-Inseln.',
+    'Sprengladung': 'Die Sprengladung räumt riesige Felsbrocken vor den Höhlen weg. KAWUMM!',
+    'Harpune': 'Mit der Harpune hältst du den Riesenkraken auf Abstand.',
+    'Scheinwerfer': 'Der Scheinwerfer leuchtet ins dunkle Wasser. So siehst du die Fangarme des Kraken rechtzeitig.',
+    'Kanonenkugel': 'Ohne Kanonenkugel nützt dir die beste Kanone nichts.',
+    // Gegenstände für die Ränge
+    'Piratenhemd': 'Im Piratenhemd sieht jeder: Du gehörst zur Mannschaft!',
+    'Stiefel': 'Mit Stiefeln rutschst du auf dem nassen Deck nicht aus.',
+    'Kompass': 'Der Kompass zeigt dir, wo Norden ist. So verfährst du dich nicht.',
+    'Fernrohr': 'Mit dem Fernrohr siehst du Inseln, die noch weit weg sind.',
+    'Hartkeks': 'Der Hartkeks wird auf langen Reisen nicht schlecht. Ein Smutje hat ihn immer dabei!',
+    'Gewürzbeutel': 'Mit dem Gewürzbeutel macht der Smutje das Essen lecker. Smutje heißt der Koch auf dem Schiff.',
+    'Salz': 'Mit Salz bleiben Fisch und Fleisch lange haltbar.',
+    'Sanduhr': 'An der Sanduhr sieht der Smutje, wann das Essen fertig ist.',
+    'Kupferkessel': 'Im Kupferkessel kocht der Smutje Suppe für die ganze Mannschaft.',
+    'Sextant': 'Mit dem Sextanten misst du, wie hoch die Sonne steht. So weiß der Navigator, wo das Schiff ist.',
+    'Seekarte': 'Auf der Seekarte plant der Navigator den Weg.',
+    'Logbuch': 'Ins Logbuch schreibst du jeden Tag, was auf der Reise passiert ist.',
+    'Kapitänskajüte': 'Die Kapitänskajüte ist dein eigenes Zimmer an Bord. Dort planst du die Reise.',
+    'Piratenkodex': 'Im Piratenkodex stehen die Regeln, an die sich alle an Bord halten.',
+    'Goldkompass': 'Der Goldkompass zeigt: Hier führt ein Admiral viele Schiffe!',
+    'Admiralssäbel': 'Der Admiralssäbel gehört zur Uniform. Daran erkennt man den Admiral.',
+    'Pistole': 'Mit einem Schuss aus der Pistole in die Luft gibt der Admiral das Zeichen zum Start.',
+    'Meerwasseraquarium': 'Im Meerwasseraquarium erforschst du die Tiere aus dem Meer.',
+    'Dreispitz': 'Der Dreispitz ist ein Hut mit drei Ecken. Den trägt ein echter Admiral!',
+    'Schiffschronometer': 'Das Schiffschronometer ist eine sehr genaue Uhr. Damit berechnest du auf hoher See, wo du bist.',
+    'Parfüm': 'Nach Wochen auf See müffelt jeder. Mit Parfüm duftet der Admiral trotzdem fein!',
+    'Globus': 'Auf dem Globus siehst du die ganze Erde. So findest du Orte, an denen noch keiner war.',
+    'Astrolabium': 'Mit dem Astrolabium findest du heraus, welcher Stern gerade wo steht.',
+    'Stechzirkel': 'Mit dem Stechzirkel misst du auf der Karte, wie weit ein Weg ist.',
+    'Schatzkarte': 'Auf der Schatzkarte zeigt ein Kreuz, wo du graben musst.',
+    'Kraken-Ei': 'Das Kraken-Ei beweist: Du warst im Krakengebiet und hast dich getraut!',
+    'Kristallschädel': 'Der Kristallschädel ist ein rätselhafter Fund. So etwas bringt nur ein echter Entdecker mit!',
+    'Walskelett': 'Am Walskelett erforschst du, wie ein Wal gebaut ist.',
+    'Lupe': 'Mit der Lupe entdeckst du winzige Spuren, die sonst keiner sieht.'
+  };
+  const grossAnfang = text => text.charAt(0).toUpperCase() + text.slice(1);
+  // Zutaten erklären sich über die Rezepte: „Den Nagel brauchst du für das Boot und später für das Ruderboot.“
+  // Es zählt, was dem Kind noch fehlt und im Spiel zuerst drankommt (Reihenfolge in namen).
+  // Leer, wenn der Gegenstand nirgends mehr gebraucht wird.
+  function gegenstandWozu(name) {
+    if (GEGENSTAND_WOZU[name]) return GEGENSTAND_WOZU[name];
+    const besitz = new Set(ladeGegenstaende().map(g => g.name));
+    const wege = [[name]]; // wächst beim Durchlaufen: jeder Weg führt über Rezepte zu einem Ziel
+    const gesehen = new Set([name]);
+    const ziele = [];
+    for (const weg of wege) {
+      GEGENSTAND_DATEN.rezepte.filter(r => r.zutaten.includes(weg.at(-1)) && !besitz.has(r.ergebnis) && !gesehen.has(r.ergebnis)).forEach(({ ergebnis }) => {
+        gesehen.add(ergebnis);
+        (GEGENSTAND_WOZU[ergebnis] ? ziele : wege).push([...weg, ergebnis]);
+      });
+    }
+    if (!ziele.length) return '';
+    const rang = weg => GEGENSTAND_DATEN.namen.indexOf(weg.at(-1));
+    const weg = ziele.reduce((a, b) => rang(b) < rang(a) ? b : a);
+    const ziel = weg.at(-1);
+    const spaeter = weg.length > 2 ? ` und später für ${mitArtikel(ziel)}` : '';
+    return `${grossAnfang(mitArtikel(name))} brauchst du für ${mitArtikel(weg[1])}${spaeter}. ${GEGENSTAND_WOZU[ziel]}`;
+  }
+  // Mehrere Gegenstände erklären, je einer pro Zeile; höchstens zwei, sonst wird die Nachricht zu lang
+  const wozuZeilen = namen => namen.map(gegenstandWozu).filter(Boolean).slice(0, 2).map(t => `\n👉 ${t}`).join('');
   const undListe = namen => namen.length > 1 ? `${namen.slice(0, -1).join(', ')} und ${namen.at(-1)}` : namen[0];
   // Erklärungen zum Spiel, der Reihe nach (Funktion, weil die Dublonen-Werte erst weiter unten stehen)
   const papageiErklaerungen = () => [
@@ -10010,6 +10116,8 @@ function revealWord() {
     `Dublonen gibt es fürs Dranbleiben: ${DUBLONEN_TAGESZIEL} für dein Tagesziel, ${DUBLONEN_EXTRA} extra, wenn du danach noch ${DailyLearningModule.EXTRA_KARTEN} Wörter schaffst, ${DUBLONEN_DECK} für jedes richtige Wort auf dem Übungsdeck, ${DUBLONEN_STREAK} für ${STREAK_BONUS_TAGE} Tage am Stück und ${DUBLONEN_RANG} für jeden neuen Rang.`,
     'Dein Rang geht nie verloren, auch wenn mal ein paar Sterne fehlen.',
     'In der Werkstatt in der Schatztruhe baust du neue Gegenstände. Die Zutaten bleiben dir dabei erhalten!',
+    'Wozu brauchst du Gegenstände? Für drei Dinge:\n1. Für deinen nächsten Rang.\n2. Als Ausrüstung für gefährliche Meeresgebiete.\n3. Um daraus Schiffe und andere Dinge zu bauen.',
+    'Warum brauchst du immer neue Schiffe? Je weiter du hinausfährst, desto wilder wird das Meer. Ein Ruderboot schafft nur die Küste. Für Sturm, hohe Wellen und fremde Piraten brauchst du größere Schiffe!',
     'Ein Gegenstand mit ❓ gehört dir erst, wenn du sein Wort einmal richtig geschrieben hast. So wie ich!',
     'Mit Dublonen kaufst du beim Piraten Seekarten. So entdeckst du neue Inseln. Je weiter draußen eine Insel liegt, desto teurer ist die Karte.',
     'Der Pirat kommt nur, wenn zwei Dinge stimmen:\n1. Du hast genug Dublonen.\n2. Du hast auf allen entdeckten Inseln Bronze, Silber und Gold erobert.\nSchickst du ihn weg, kommt er am nächsten Tag wieder.',
@@ -10050,7 +10158,8 @@ function revealWord() {
     const exp = ladeExpeditionen().laufend[insel];
     if (!exp) {
       const fehlt = ExpeditionModule.fehlende(state.words, insel, rangIndex(), muenze);
-      if (fehlt.length) return `Für die Fahrt ${InselName.zu(insel)} brauchst du noch: ${undListe(fehlt.map(f => f.text))}.`;
+      if (fehlt.length) return `Für die Fahrt ${InselName.zu(insel)} brauchst du noch: ${undListe(fehlt.map(f => f.text))}.`
+        + wozuZeilen(fehlt.filter(f => f.art === 'schiff' || f.art === 'gegenstand').map(f => f.name));
     }
     const tage = exp ? expeditionWeiterIn(exp) : 0;
     return tage ? `${InselName.titel(insel)}: Weiter geht es ${weiterText(tage)}.` : 'Tipp die Insel auf der Schatzkarte im Hafen an!';
@@ -10071,15 +10180,26 @@ function revealWord() {
     else if (status.extraOffen > 0 && !extraBonusHeute()) tipps.push(`Dein Tagesziel hast du geschafft! Schaffst du noch ${status.extraOffen} ${status.extraOffen === 1 ? 'Wort' : 'Wörter'}, bekommst du ${DUBLONEN_EXTRA} Dublonen extra.`);
     const neu = ladeGegenstaende().filter(g => g.name !== PAPAGEI && !istVorhanden(g.name)).map(g => g.name);
     if (neu.length) tipps.push(neu.length > 1
-      ? `In Box 1 warten ${neu.length > 3 ? `${neu.slice(0, 3).join(', ')} und noch mehr` : undListe(neu)} mit Fragezeichen. Schreib die Wörter einmal richtig, dann gehören sie dir!`
-      : `In Box 1 wartet ${neu[0]} mit Fragezeichen. Schreib das Wort einmal richtig, dann gehört es dir!`);
+      ? `In Box 1 warten ${neu.length > 3 ? `${neu.slice(0, 3).join(', ')} und noch mehr` : undListe(neu)} mit Fragezeichen. Schreib die Wörter einmal richtig, dann gehören sie dir!${wozuZeilen(neu)}`
+      : `In Box 1 wartet ${neu[0]} mit Fragezeichen. Schreib das Wort einmal richtig, dann gehört es dir!${wozuZeilen(neu)}`);
     const naechster = RangModule.RAENGE[rangIndex() + 1];
     if (naechster) {
       const fehlt = naechster.ab - (StorageModule.getProfilDaten('hoechststand') || 0);
       const dinge = fehlendeGegenstaende(naechster.name);
       if (fehlt > 0) tipps.push(`Bis zum nächsten Rang (${naechster.name}) fehlen dir noch ${fehlt.toLocaleString('de-DE')} ⭐.`
-        + (dinge.length ? ` Außerdem brauchst du: ${undListe(dinge)}.` : ''));
-      else if (dinge.length) tipps.push(`Die Sterne für den Rang ${naechster.name} hast du schon! Es fehlt nur noch: ${undListe(dinge)}.`);
+        + (dinge.length ? ` Außerdem brauchst du: ${undListe(dinge)}.${wozuZeilen(dinge)}` : ''));
+      else if (dinge.length) tipps.push(`Die Sterne für den Rang ${naechster.name} hast du schon! Es fehlt nur noch: ${undListe(dinge)}.${wozuZeilen(dinge)}`);
+    }
+    // Nächstes Schiff der Leiter: wozu es gut ist und wozu die fehlenden Teile da sind
+    const schiffe = GegenstandModule.SCHIFFE;
+    const schiffZiel = schiffe[schiffe.findLastIndex(istVorhanden) + 1];
+    if (schiffZiel) {
+      const teile = GegenstandModule.rezeptVon(schiffZiel).zutaten.filter(n => !istVorhanden(n));
+      const gebaut = ladeGegenstaende().some(g => g.name === schiffZiel);
+      tipps.push(`Dein nächstes Schiff ist ${mitArtikel(schiffZiel).replace(/^den /, 'der ')}. ${gegenstandWozu(schiffZiel)}`
+        + (gebaut ? ' Gebaut ist es schon! Schreib nur noch seinen Namen richtig.'
+          : teile.length ? ` Dafür ${teile.length > 1 ? 'fehlen' : 'fehlt'} dir noch: ${undListe(teile)}.${wozuZeilen(teile.filter(n => GEGENSTAND_WOZU[n]))}`
+          : ' Du hast alles beisammen. Ab in die Werkstatt!'));
     }
     const daten = ladeExpeditionen();
     const insel = entdeckteInseln().map(x => x.insel).find(i => {
@@ -10195,7 +10315,7 @@ function revealWord() {
   function papageiAnzeigen(eintrag) {
     document.getElementById('papagei-text').textContent = eintrag.text;
     document.getElementById('papagei-gross').innerHTML = eintrag.bild;
-    document.getElementById('papagei-plaene').innerHTML = bauplanListeHtml(eintrag.plaene || []);
+    document.getElementById('papagei-plaene').innerHTML = bauplanListeHtml(eintrag.plaene || [], true);
     const plaene = eintrag.plaene ? 0 : papageiListe[0]?.plaene?.length || 0;
     const knopf = document.getElementById('papagei-plaene-knopf');
     knopf.hidden = !plaene;
