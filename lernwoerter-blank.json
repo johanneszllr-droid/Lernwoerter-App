@@ -135,6 +135,7 @@
         "Natur"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -347,6 +348,7 @@
         "Wüste"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -674,6 +676,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -967,6 +970,7 @@
         "Essen&Trinken"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -1008,6 +1012,7 @@
         "Meer"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -1453,6 +1458,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -1834,6 +1840,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -2400,6 +2407,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -2438,6 +2446,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -3432,6 +3441,7 @@
         "Sport"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -3975,6 +3985,7 @@
         "Weltall"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -4114,6 +4125,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -4429,6 +4441,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -4545,6 +4558,7 @@
         "Essen&Trinken"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -4624,6 +4638,7 @@
         "Urlaub"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -4684,6 +4699,7 @@
         "Essen&Trinken"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -4705,6 +4721,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -4822,6 +4839,7 @@
         "Natur"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -4963,6 +4981,7 @@
         "Urlaub"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -5215,6 +5234,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -5530,6 +5550,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -5668,6 +5689,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -6227,6 +6249,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -6346,6 +6369,7 @@
         "Weltall"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -6407,6 +6431,7 @@
         "Tiere"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -6504,6 +6529,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -6736,6 +6762,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -7049,6 +7076,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -7483,6 +7511,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -7580,6 +7609,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -7967,6 +7997,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -8207,6 +8238,7 @@
         "Meer"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -8345,6 +8377,7 @@
         "Tiere"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -8445,6 +8478,7 @@
         "Essen&Trinken"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -8564,6 +8598,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -8584,6 +8619,7 @@
         "Essen&Trinken"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -8884,6 +8920,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -9521,6 +9558,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -9599,6 +9637,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -9619,6 +9658,7 @@
         "Sommer"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -9701,6 +9741,7 @@
         "Sport"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -9742,6 +9783,7 @@
         "Körper"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -9842,6 +9884,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -9921,6 +9964,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -10299,6 +10343,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -10376,6 +10421,7 @@
         "Meer"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -10479,6 +10525,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -10955,6 +11002,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -11013,6 +11061,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -11206,6 +11255,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -11417,6 +11467,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -11851,6 +11902,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -12272,6 +12324,7 @@
         "Tiere"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -12409,6 +12462,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -12470,6 +12524,7 @@
         "Natur"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -12766,6 +12821,7 @@
         "Natur"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -12961,6 +13017,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -13038,6 +13095,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -13140,6 +13198,7 @@
         "Sport"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -13416,6 +13475,7 @@
         "Länder"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -13456,6 +13516,7 @@
         "Zeit"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -13575,6 +13636,7 @@
         "Urlaub"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -13757,6 +13819,7 @@
         "Tiere"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -13841,6 +13904,7 @@
         "Meer"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -13921,6 +13985,7 @@
         "Weltall"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -13978,6 +14043,7 @@
         "Schrift"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -14387,6 +14453,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -14861,6 +14928,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -14880,6 +14948,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -14979,6 +15048,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -15156,6 +15226,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -15235,6 +15306,7 @@
         "Zeit"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -15297,6 +15369,7 @@
         "Meer"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -15358,6 +15431,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -15458,6 +15532,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -15672,6 +15747,7 @@
         "Tiere"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -16409,6 +16485,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -16427,6 +16504,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -16470,6 +16548,7 @@
         "Sport"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -16527,6 +16606,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -16548,6 +16628,7 @@
         "Sport"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -16665,6 +16746,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -16705,6 +16787,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -16727,6 +16810,7 @@
         "Wald"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -16848,6 +16932,7 @@
         "Technik"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -16866,6 +16951,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -16942,6 +17028,7 @@
         "Autos"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -16964,6 +17051,7 @@
         "Wald"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -16984,6 +17072,7 @@
         "Körper"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -17102,6 +17191,7 @@
         "Weltall"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -17160,6 +17250,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -17178,6 +17269,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -17196,6 +17288,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -17237,6 +17330,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -17255,6 +17349,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -17493,6 +17588,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -17532,6 +17628,7 @@
         "Technik"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -17611,6 +17708,7 @@
         "Länder"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -17670,6 +17768,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -17690,6 +17789,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -17811,6 +17911,7 @@
         "Schrift"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -17832,6 +17933,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -18090,6 +18192,7 @@
         "Zeit"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -18189,6 +18292,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -18400,6 +18504,7 @@
         "Essen&Trinken"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -18438,6 +18543,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -18494,6 +18600,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -18569,6 +18676,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -18629,6 +18737,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -18650,6 +18759,7 @@
         "Schrift"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -18869,6 +18979,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -19031,6 +19142,7 @@
         "Weltall"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -19052,6 +19164,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -19090,6 +19203,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -19209,6 +19323,7 @@
         "Sommer"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -19251,6 +19366,7 @@
         "Zeit"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -19272,6 +19388,7 @@
         "Zeit"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -19293,6 +19410,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -19333,6 +19451,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -19411,6 +19530,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -19510,6 +19630,7 @@
         "Technik"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -19806,6 +19927,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -19927,6 +20049,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -19945,6 +20068,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -19988,6 +20112,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -20107,6 +20232,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -20125,6 +20251,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -20166,6 +20293,7 @@
         "Länder"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -20268,6 +20396,7 @@
         "Tiere"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -20307,6 +20436,7 @@
         "Essen&Trinken"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -20428,6 +20558,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -20468,6 +20599,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -20542,6 +20674,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -20660,6 +20793,7 @@
         "Fremdwörter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -20742,6 +20876,7 @@
         "Meer"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -20783,6 +20918,7 @@
         "Meer"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -20801,6 +20937,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -20842,6 +20979,7 @@
         "Essen&Trinken"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -20862,6 +21000,7 @@
         "Essen&Trinken"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -20945,6 +21084,7 @@
         "Fremdwörter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -20983,6 +21123,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -21082,6 +21223,7 @@
         "Fremdwörter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -21147,6 +21289,7 @@
         "Wald"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -21187,6 +21330,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -21208,6 +21352,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -21270,6 +21415,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -21333,6 +21479,7 @@
         "Autos"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -21376,6 +21523,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -21434,6 +21582,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -21455,6 +21604,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -21474,6 +21624,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -21493,6 +21644,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -21570,6 +21722,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -21632,6 +21785,7 @@
         "Halloween"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -22174,6 +22328,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -22194,6 +22349,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -22212,6 +22368,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -22233,6 +22390,7 @@
         "Autos"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -22253,6 +22411,7 @@
         "Fremdwörter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -22271,6 +22430,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -22289,6 +22449,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -22307,6 +22468,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -22325,6 +22487,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -22344,6 +22507,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -22364,6 +22528,7 @@
         "Zeit"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -22385,6 +22550,7 @@
         "Herbst"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -22406,6 +22572,7 @@
         "Winter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -22426,6 +22593,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -22446,6 +22614,7 @@
         "Tiere"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -22464,6 +22633,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -22482,6 +22652,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -22502,6 +22673,7 @@
         "Schrift"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -22520,6 +22692,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -22538,6 +22711,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -22558,6 +22732,7 @@
         "Essen&Trinken"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -22577,6 +22752,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -22595,6 +22771,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -22615,6 +22792,7 @@
         "Zeit"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -22636,6 +22814,7 @@
         "Fasching"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -22654,6 +22833,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -22674,6 +22854,7 @@
         "Herbst"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -22692,6 +22873,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -22710,6 +22892,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -22728,6 +22911,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -22747,6 +22931,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -22765,6 +22950,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -22783,6 +22969,7 @@
       ],
       "tags": [],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -22804,6 +22991,7 @@
         "Fremdwörter"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -22824,6 +23012,7 @@
         "Weltall"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -22905,6 +23094,7 @@
         "Körper"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -22927,6 +23117,7 @@
         "Meer"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -22947,6 +23138,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -22967,6 +23159,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -22988,6 +23181,7 @@
         "Tiere"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23009,6 +23203,7 @@
         "Tiere"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23030,6 +23225,7 @@
         "Wald"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23050,6 +23246,7 @@
         "Herbst"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23073,6 +23270,7 @@
         "Wald"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23093,6 +23291,7 @@
         "Wald"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23114,6 +23313,7 @@
         "Natur"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23136,6 +23336,7 @@
         "Sport"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23158,6 +23359,7 @@
         "Sport"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23178,6 +23380,7 @@
         "Körper"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23199,6 +23402,7 @@
         "Körper"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23219,6 +23423,7 @@
         "Körper"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23240,6 +23445,7 @@
         "Natur"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23261,6 +23467,7 @@
         "Frühling"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23282,6 +23489,7 @@
         "Sommer"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23303,6 +23511,7 @@
         "Natur"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23325,6 +23534,7 @@
         "Natur"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23347,6 +23557,7 @@
         "Sommer"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23368,6 +23579,7 @@
         "Sommer"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23389,6 +23601,7 @@
         "Herbst"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23410,6 +23623,7 @@
         "Herbst"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23432,6 +23646,7 @@
         "Herbst"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23453,6 +23668,7 @@
         "Wüste"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23473,6 +23689,7 @@
         "Weltall"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23493,6 +23710,7 @@
         "Weltall"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23513,6 +23731,7 @@
         "Technik"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -23533,6 +23752,7 @@
         "Technik"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -23554,6 +23774,7 @@
         "Technik"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23575,6 +23796,7 @@
         "Technik"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -23596,6 +23818,7 @@
         "Technik"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -23616,6 +23839,7 @@
         "Technik"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -23636,6 +23860,7 @@
         "Technik"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -23657,6 +23882,7 @@
         "Natur"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -23678,6 +23904,7 @@
         "Natur"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -23699,6 +23926,7 @@
         "Natur"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
@@ -23719,6 +23947,7 @@
         "Autos"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -23739,6 +23968,7 @@
         "Autos"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -23759,6 +23989,7 @@
         "Autos"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -23779,6 +24010,7 @@
         "Autos"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -23799,6 +24031,7 @@
         "Autos"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -23820,6 +24053,7 @@
         "Autos"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23840,6 +24074,7 @@
         "Zeit"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -23862,6 +24097,7 @@
         "Zeit"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23883,6 +24119,7 @@
         "Zeit"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -23903,6 +24140,7 @@
         "Zeit"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -24462,6 +24700,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24482,6 +24721,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24503,6 +24743,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24523,6 +24764,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24544,6 +24786,7 @@
         "Tiere"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24565,6 +24808,7 @@
         "Tiere"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24586,6 +24830,7 @@
         "Tiere"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24608,6 +24853,7 @@
         "Natur"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24629,6 +24875,7 @@
         "Tiere"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24650,6 +24897,7 @@
         "Tiere"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24671,6 +24919,7 @@
         "Tiere"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24691,6 +24940,7 @@
         "Körper"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24712,6 +24962,7 @@
         "Körper"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24732,6 +24983,7 @@
         "Körper"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24753,6 +25005,7 @@
         "Körper"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24774,6 +25027,7 @@
         "Körper"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24794,6 +25048,7 @@
         "Körper"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24814,6 +25069,7 @@
         "Körper"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24834,6 +25090,7 @@
         "Essen&Trinken"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24855,6 +25112,7 @@
         "Essen&Trinken"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24876,6 +25134,7 @@
         "Essen&Trinken"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
@@ -24896,6 +25155,7 @@
         "Essen&Trinken"
       ],
       "grundwortschatz": null,
+      "klasseErsatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }

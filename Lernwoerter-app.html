@@ -6141,15 +6141,17 @@ const UIController = (() => {
   }
 
   // Klassenstufe (F-64), je Profil im Profil-Formular. Sie bestimmt nur, welche NEUEN Wörter nachrücken; Wörter, die
-  // das Kind schon übt, bleiben. Maßgeblich ist allein der Grundwortschatz, nicht die Schwierigkeit: Schwere, aber
-  // wichtige Wörter gehören auch zu Klasse 1/2. „3/4“ enthält 1/2 mit. Immer dabei: selbst eingetragene Wörter
+  // das Kind schon übt, bleiben. Maßgeblich ist der Grundwortschatz, nicht die Schwierigkeit: Schwere, aber wichtige
+  // Wörter gehören auch zu Klasse 1/2. Steht ein Wort nicht darin (null), gilt klasseErsatz aus der Wortliste (F-94:
+  // Liste eines anderen Bundeslands, sonst nach der Schwierigkeit). „3/4“ enthält 1/2 mit. Immer dabei: selbst eingetragene Wörter
   // (sie haben kein Feld grundwortschatz) und Gegenstände (die regelt gegenstandGesperrt).
   const klassenstufe = () => StorageModule.getKlassenstufe();
+  const klasseVon = sd => sd.grundwortschatz || sd.klasseErsatz || null;
   function klassePasst(stufe = klassenstufe()) {
     return word => {
       const sd = word?.stammdaten || {};
       return stufe === 'alle' || (word?.userdaten?.box ?? 0) > 0 || !('grundwortschatz' in sd)
-        || sd.grundwortschatz === '1/2' || sd.grundwortschatz === stufe || GegenstandModule.istGegenstand(sd.wort);
+        || klasseVon(sd) === '1/2' || klasseVon(sd) === stufe || GegenstandModule.istGegenstand(sd.wort);
     };
   }
   // Prüft für das Nachrücken nach Box 1: Gegenstand noch nicht im Besitz oder Wort nicht in der Klassenstufe
@@ -6164,7 +6166,7 @@ const UIController = (() => {
     const passt = klassePasst(stufe);
     const anzahl = state.words.filter(w => !GegenstandModule.istGegenstand(w.stammdaten?.wort) && passt({ stammdaten: w.stammdaten })).length;
     document.getElementById('klassenstufe-hinweis').textContent = `${anzahl} ${anzahl === 1 ? 'Wort' : 'Wörter'}`
-      + ({ '1/2': ' aus dem Grundwortschatz für Klasse 1 und 2.', '3/4': ' aus dem Grundwortschatz für Klasse 1 bis 4.' }[stufe] || ', die ganze Wortliste.')
+      + ({ '1/2': ' für Klasse 1 und 2.', '3/4': ' für Klasse 1 bis 4.' }[stufe] || ', die ganze Wortliste.')
       + ' Gilt für neue Wörter; was schon geübt wird, bleibt.';
   }
 
@@ -7453,7 +7455,7 @@ function revealWord() {
   // Export / Import: 1. Wortliste  2. Lernstand des aktiven Profils  3. Komplettsicherung
   // ---------------------------------------------------------------------------
   const DEFAULT_USERDATEN = { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false };
-  const VERGLEICHSFELDER = { wort: 'Schreibweise', artikel: 'Artikel', wortart: 'Wortart', plural: 'Mehrzahl', emoji: 'Bild', beispielsatz: 'Beispielsatz', strategie: 'Lernregel', tags: 'Themen', schwierigkeit: 'Schwierigkeit', schwierigkeitManuell: 'Schwierigkeit (manuell)', grundwortschatz: 'Klassenstufe' };
+  const VERGLEICHSFELDER = { wort: 'Schreibweise', artikel: 'Artikel', wortart: 'Wortart', plural: 'Mehrzahl', emoji: 'Bild', beispielsatz: 'Beispielsatz', strategie: 'Lernregel', tags: 'Themen', schwierigkeit: 'Schwierigkeit', schwierigkeitManuell: 'Schwierigkeit (manuell)', grundwortschatz: 'Klassenstufe', klasseErsatz: 'Klassenstufe (geschätzt)' };
 
   const heuteText = () => DailyLearningModule.getLocalDate();
   const dateiName = text => String(text || '').replace(/[^0-9A-Za-zÄÖÜäöüß_-]+/g, '_').slice(0, 30) || 'Profil';
@@ -8014,7 +8016,7 @@ function revealWord() {
     ul.innerHTML = visibleWords.map(({ word, index }) => {
       const wordText = escapeHtml(word.stammdaten.wort)
         + (gesperrt(word) ? ' <span class="speicher-gegenstand" title="Gegenstand: rückt erst nach Box 1, wenn das Kind ihn findet, tauscht oder baut">🔒 Gegenstand</span>' : '')
-        + (passt(word) ? '' : ` <span class="speicher-gegenstand" title="Rückt nicht nach, weil im Profil eine Klassenstufe gewählt ist">⏸️ ${word.stammdaten.grundwortschatz === '3/4' ? 'Klasse 3/4' : 'ohne Klasse'}</span>`);
+        + (passt(word) ? '' : ` <span class="speicher-gegenstand" title="Rückt nicht nach, weil im Profil eine Klassenstufe gewählt ist">⏸️ ${klasseVon(word.stammdaten) === '3/4' ? 'Klasse 3/4' : 'ohne Klasse'}</span>`);
       return `
       <li class="word-list-entry">
        <span class="word-list-emoji" aria-hidden="true">${wortBildHtml(word)}</span>
