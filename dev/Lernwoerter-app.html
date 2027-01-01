@@ -3010,7 +3010,9 @@ const ExpeditionModule = (() => {
   // Truhen-Wörter (B6) nur zum Auffüllen (F-17).
   // passt(word): Klassenstufe (F-64). Bei Bronze, Silber und Gold kommen passende Wörter zuerst, andere nur bei Mangel;
   // Kristall und Rubin verlangen schwere Wörter und bleiben unverändert.
-  function auswahl(words, daten, insel, muenze, passt) {
+  // gesperrt(word): Gegenstands-Wort, dessen Gegenstand das Kind noch nicht hat (F-32). Sonst gälte der Gegenstand nach
+  // der Expedition als vorhanden, ohne gefunden zu sein. Solche Wörter kommen nur, wenn die Münze sonst nicht voll wird (F-83).
+  function auswahl(words, daten, insel, muenze, passt, gesperrt) {
     const schonDran = new Set(daten.verdient.filter(v => v.insel === insel).flatMap(v => v.woerter || []).map(String));
     const ws = inselWoerter(words, insel);
     // Vorrang innerhalb einer Gruppe: heute fällige Wörter zuerst (sonst ist die Expedition sofort blockiert),
@@ -3035,13 +3037,13 @@ const ExpeditionModule = (() => {
     const vorgemerkt = ws.filter(w => merkliste.has(String(w.id)) && (dWert(w) === 4 || platz-- > 0));
     const rest = ws.filter(w => !vorgemerkt.includes(w));
     const reihenfolge = [...vorgemerkt, ...nachKlasse(rest.filter(w => box(w) !== 6)), ...ordne(rest.filter(w => box(w) === 6))];
-    return reihenfolge.slice(0, muenze.woerter).map(w => w.id);
+    return [...reihenfolge.filter(w => !gesperrt(w)), ...reihenfolge.filter(gesperrt)].slice(0, muenze.woerter).map(w => w.id);
   }
 
-  function starte(words, daten, insel, rangNr, passt = () => true) {
+  function starte(words, daten, insel, rangNr, passt = () => true, gesperrt = () => false) {
     const muenze = naechsteMuenze(daten, insel);
     if (!muenze || fehlende(words, insel, rangNr, muenze).length) return null;
-    const woerter = auswahl(words, daten, insel, muenze, passt);
+    const woerter = auswahl(words, daten, insel, muenze, passt, gesperrt);
     // Truhen-Wörter zählen sofort als geschafft (F-17)
     const geschafft = woerter.filter(id => box(words.find(w => String(w.id) === String(id)) || {}) === 6);
     const dabei = new Set(woerter.map(String));
@@ -3050,6 +3052,27 @@ const ExpeditionModule = (() => {
       nachholen: vorgemerkt.filter(id => dabei.has(id)) };
     daten.vorgemerkt = { ...daten.vorgemerkt, [insel]: vorgemerkt.filter(id => !dabei.has(id)) };
     return daten.laufend[insel];
+  }
+
+  // Schon laufende Expeditionen: gesperrte Wörter, die noch offen sind, gegen andere Wörter der Insel tauschen (F-83).
+  // Gibt es keinen Ersatz, bleibt das Wort. Gibt true zurück, wenn sich etwas geändert hat.
+  function tauscheGesperrte(words, daten, gesperrt, passt = () => true) {
+    let geaendert = false;
+    Object.entries(daten.laufend).forEach(([insel, exp]) => {
+      const muenze = muenzeInfo(exp?.muenze);
+      if (!muenze || !Array.isArray(exp.woerter) || !Array.isArray(exp.geschafft)) return;
+      const drin = new Set([...exp.woerter, ...(daten.vorgemerkt?.[insel] || [])].map(String));
+      const raus = new Set(offen(words, exp).filter(gesperrt).map(w => String(w.id)));
+      if (!raus.size) return;
+      const frei = words.filter(w => !drin.has(String(w.id)) && !gesperrt(w) && box(w) !== 6);
+      const ersatz = auswahl(frei, daten, insel, { ...muenze, woerter: raus.size }, passt, gesperrt);
+      if (!ersatz.length) return;
+      exp.woerter = exp.woerter.map(id => raus.has(String(id)) && ersatz.length ? ersatz.shift() : id);
+      const dabei = new Set(exp.woerter.map(String));
+      if (exp.nachholen) exp.nachholen = exp.nachholen.filter(id => dabei.has(String(id)));
+      geaendert = true;
+    });
+    return geaendert;
   }
 
   // Fortschritt; Wörter, die es nicht mehr gibt, zählen als geschafft
@@ -3077,8 +3100,8 @@ const ExpeditionModule = (() => {
 
   // Falsche Antwort oder Tipp: In jeder laufenden Expedition mit diesem Wort rückt ein anderes, heute fälliges Wort der
   // Insel nach, gleich schwer oder schwerer (möglichst gleich schwer). Das Fehlerwort wandert in die nächste Expedition
-  // der Insel. Gibt es keinen Ersatz, bleibt es und ist morgen wieder dran.
-  function falsch(words, daten, wortId, passt = () => true) {
+  // der Insel. Wörter noch fehlender Gegenstände (ohneGegenstand) sind kein Ersatz (F-83). Gibt es keinen Ersatz, bleibt es und ist morgen wieder dran.
+  function falsch(words, daten, wortId, passt = () => true, ohneGegenstand = () => false) {
     const id = String(wortId);
     const wort = words.find(w => String(w.id) === id);
     if (!wort) return;
@@ -3092,7 +3115,7 @@ const ExpeditionModule = (() => {
       const strengeKlasse = !muenzeInfo(exp.muenze)?.pflicht4; // Kristall und Rubin: Klassenstufe gilt nicht (F-64)
       const rang = w => (strengeKlasse && !passt(w) ? 100 : 0) + dWert(w) * 10 + (schonDran.has(String(w.id)) ? 1 : 0);
       const ersatz = mische(inselWoerter(words, insel))
-        .filter(w => !gesperrt.has(String(w.id)) && box(w) !== 6 && dWert(w) >= dWert(wort) && LeitnerModule.isDue(w))
+        .filter(w => !gesperrt.has(String(w.id)) && !ohneGegenstand(w) && box(w) !== 6 && dWert(w) >= dWert(wort) && LeitnerModule.isDue(w))
         .sort((a, b) => rang(a) - rang(b))[0];
       const nachholen = (exp.nachholen || []).map(String).filter(x => x !== id);
       if (!ersatz) { exp.nachholen = [...nachholen, id]; return; }
@@ -3121,7 +3144,7 @@ const ExpeditionModule = (() => {
 
   const wertDerMuenzen = daten => daten.verdient.reduce((s, v) => s + (muenzeInfo(v.muenze)?.wert || 0), 0);
 
-  return { LEITER, wertDerMuenzen, leer, normalisiere, nachfolger, inseln, inselWoerter, muenzeInfo, naechsteMuenze, angebot, ausruestungFehlt, rangFehlt, fehlende, starte, fortschritt, offen, istDran, falsch, richtig };
+  return { LEITER, wertDerMuenzen, leer, normalisiere, nachfolger, inseln, inselWoerter, muenzeInfo, naechsteMuenze, angebot, ausruestungFehlt, rangFehlt, fehlende, starte, tauscheGesperrte, fortschritt, offen, istDran, falsch, richtig };
 })();
 
 // ============================================================================
@@ -5357,6 +5380,7 @@ const UIController = (() => {
     if (artefakteAusgraben().length) await StorageModule.save(state.words);
     if (gegenstandeVerteilen()) await StorageModule.save(state.words);
     if (papageiZufliegen()) await StorageModule.save(state.words);
+    expeditionenOhneGesperrte();
     updateSoundControls(AudioModule.isEnabled());
     renderSaisonSkin();
     renderSatzVorlesen();
@@ -7161,7 +7185,7 @@ function revealWord() {
       // Fehler oder Tipp: Ersatzwort rückt nach, das Fehlerwort kommt in die nächste Expedition der Insel
       if (!inTraining && !serverMode) {
         const daten = ladeExpeditionen();
-        if (hadError || state.helpUsed) ExpeditionModule.falsch(state.words, daten, answeredWord.id, klassePasst());
+        if (hadError || state.helpUsed) ExpeditionModule.falsch(state.words, daten, answeredWord.id, klassePasst(), gegenstandGesperrt());
         else gewonnen = ExpeditionModule.richtig(state.words, daten, answeredWord.id);
         if (!speichereExpeditionen(daten)) alert('Der Expeditions-Fortschritt konnte nicht gespeichert werden.');
       }
@@ -10421,7 +10445,7 @@ function revealWord() {
       if (!await expeditionFenster({ insel, muenze: muenze.key, frage: true, titel: `Expedition ${InselName.zu(insel)}`,
         text: `Schreibe ${muenze.woerter} Wörter richtig und erobere die ${muenze.name}-Münze!`, knopf: '⛵ Leinen los!' })) return;
       daten = ladeExpeditionen(); // das Fenster war offen: aktuellen Stand nehmen
-      if (!ExpeditionModule.starte(state.words, daten, insel, rangIndex(), klassePasst())) return;
+      if (!ExpeditionModule.starte(state.words, daten, insel, rangIndex(), klassePasst(), gegenstandGesperrt())) return;
       if (!speichereExpeditionen(daten)) {
         alert('Die Expedition konnte nicht gespeichert werden.');
         return;
@@ -10741,6 +10765,12 @@ function revealWord() {
     if (serverMode) return () => false;
     const besitz = new Set(ladeGegenstaende().map(g => g.name));
     return word => GegenstandModule.gesperrt(word, besitz);
+  }
+  // Laufende Expeditionen aus früheren Fassungen: Wörter noch nicht gefundener Gegenstände austauschen (F-83)
+  function expeditionenOhneGesperrte() {
+    if (serverMode) return;
+    const daten = ladeExpeditionen();
+    if (ExpeditionModule.tauscheGesperrte(state.words, daten, gegenstandGesperrt(), klassePasst())) speichereExpeditionen(daten);
   }
   const istVorhanden = name => GegenstandModule.vorhanden(name, state.words);
   // Prüffunktion für Wörter von Gegenständen mit ❓ (gehören dem Kind, Wort noch in Box 1)
