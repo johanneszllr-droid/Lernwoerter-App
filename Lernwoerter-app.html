@@ -5,7 +5,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Lernwörter-App</title>
  <!-- Manuelle Versionsnummer, wird unter „Settings“ angezeigt. -->
- <meta name="app-version" content="1.7.1">
+ <meta name="app-version" content="1.8.0">
  <meta name="theme-color" content="#f8fafc">
  <link rel="icon" type="image/png" href="./Momo_Maus.png">
  <link rel="apple-touch-icon" href="./Momo_Maus.png">
@@ -8598,7 +8598,7 @@ function revealWord() {
   // KLIPP (22.12.2026, Umbau 29.12.2026): ein uralter Mäuserich hinten im Hafenlokal, ab Rang Schiffsjunge.
   // Bis er vorgestellt ist, wackelt er dort deutlich. Danach erzählt er jeden Tag nach dem Tagesziel eine kurze
   // Geschichte, immer als Dialog. Wer ihn im Hafenlokal antippt, hört vorher den Piraten lästern.
-  // Reihen (KLIPP_REIHEN: 'sage', 'baum', 'grumak'): der Reihe nach, höchstens bis zum aktuellen Gebiet. Dazu 'fund' (Artefakt gehört dem Kind),
+  // Reihen (KLIPP_REIHEN: 'sage', 'baum', 'grumak'): der Reihe nach, höchstens bis zum Gebiet der entdeckten Inseln (klippKapitelGebiet). Dazu 'fund' (Artefakt gehört dem Kind),
   // 'insel' (Insel ist entdeckt). Sie wechseln sich ab, jede kommt einmal, höchstens an jedem zweiten Tag.
   // Dazwischen reagiert er auf den Tag ('schiff', 'serie', 'muenze', 'ding' = Gegenstand, 'lage') oder plaudert ('plausch').
   // Aufbau wie beim Piraten, nur ohne Gesicht: Schritt: [Satz, [Antwort, nächster Schritt], …]. Beginn ist „a“.
@@ -9395,7 +9395,14 @@ function revealWord() {
   const klippMerken = neu => StorageModule.setProfilDaten({ klipp: { ...klippDaten(), ...neu } });
   // Vorgestellt ist er, sobald das Kind ihn im Hafenlokal gesehen hat (oder dort früher schon einmal war)
   const klippVorgestellt = () => { const k = klippDaten(); return Boolean(k.vorgestellt || k.besuche || k.kapitel); };
-  // Gebiet des Kindes (Index in KLIPP_GEBIETE): das letzte, dessen Rang erreicht ist; -1 = noch keins (blinder Passagier)
+  // Bis zu welchem Gebiet darf Klipp erzählen? Das letzte, in dem das Kind schon eine Insel entdeckt hat, ohne Lücke
+  // davor (Index in KLIPP_GEBIETE, -1 = noch keins). Der Rang zählt nur indirekt: Ohne ihn geht es nicht zur nächsten Insel.
+  function klippKapitelGebiet() {
+    const da = new Set(entdeckteInseln().map(e => GEGENSTAND_DATEN.gebietJeInsel?.[e.insel]));
+    const luecke = KLIPP_GEBIETE.findIndex(name => !da.has(name));
+    return (luecke < 0 ? KLIPP_GEBIETE.length : luecke) - 1;
+  }
+  // Ist Klipp schon da? Gebiet des Kindes nach seinem Rang (Index in KLIPP_GEBIETE); -1 = noch keins (blinder Passagier)
   function klippGebiet() {
     const rangVon = {};
     Object.entries(GEGENSTAND_DATEN.gebietJeInsel || {}).forEach(([insel, g]) => {
@@ -9466,7 +9473,7 @@ function revealWord() {
     if (reihe) { // immer nur der nächste Teil
       const nr = reihe.teile.findIndex((_, i) => !erzaehlt.has(`${art}:${i + 1}`));
       const teil = reihe.teile[nr];
-      const passt = teil && teil.ab <= klippGebiet() && (!teil.nach || erzaehlt.has(teil.nach))
+      const passt = teil && teil.ab <= klippKapitelGebiet() && (!teil.nach || erzaehlt.has(teil.nach))
         && (!reihe.insel || entdeckteInseln().some(e => e.insel === reihe.insel));
       return passt ? [`${art}:${nr + 1}`] : [];
     }
