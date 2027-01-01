@@ -1355,17 +1355,19 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
    </article>
    <div class="data-grid">
     <article class="data-card">
-     <div><div class="data-card-icon">📚</div><h3>Wortliste</h3><p>Alle Wörter mit Bild, Beispielsatz und Lernregel – ohne Lernstand. Die Wortliste gilt für alle Profile. Neue Wörter aus der Startliste holen Sie im Wörterbuch.</p></div>
+     <div><div class="data-card-icon">📚</div><h3>Wortliste</h3><p>Alle Wörter mit Bild, Beispielsatz und Lernregel – ohne Lernstand. Die Wortliste gilt für alle Profile.</p></div>
      <div class="data-card-actions">
       <button class="btn-success" onclick="UIController.exportWortliste()">Wortliste herunterladen</button>
       <label class="btn file-button">Wortliste aus Datei importieren<input type="file" id="import-wortliste-file" accept=".json,application/json" onchange="UIController.importWortlisteDatei(event)"></label>
+      <button class="btn-danger" id="clear-local-dictionary-button" disabled onclick="UIController.clearLocalDictionary()">Wortliste löschen</button>
      </div>
     </article>
     <article class="data-card">
-     <div><div class="data-card-icon">📈</div><h3>Lernstand <span id="lernstand-profil-name"></span></h3><p id="lernstand-beschreibung">Boxen, Fehlerzähler, Wörter auf dem Übungsdeck, Tagesziel und Tagesprotokoll des aktiven Profils.</p></div>
+     <div><div class="data-card-icon">📈</div><h3>Lernstand <span id="lernstand-profil-name"></span></h3><p id="lernstand-beschreibung">Persönliche Daten wie Lernfortschritt und Belohnungen.</p></div>
      <div class="data-card-actions">
       <button class="btn-success" onclick="UIController.exportLernstand()">Lernstand herunterladen</button>
       <label class="btn file-button">Lernstand importieren<input type="file" id="import-lernstand-file" accept=".json,application/json" onchange="UIController.importLernstandDatei(event)"></label>
+      <button class="btn-danger" onclick="UIController.resetLearningProgress()">Lernfortschritt zurücksetzen</button>
      </div>
     </article>
     <article class="data-card" id="update-card" hidden>
@@ -1380,18 +1382,6 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
      <div class="data-card-actions">
       <button class="btn-success" onclick="UIController.exportKomplett()">Sicherung herunterladen</button>
       <label class="btn file-button">Sicherung wiederherstellen<input type="file" id="import-komplett-file" accept=".json,application/json" onchange="UIController.importKomplettDatei(event)"></label>
-     </div>
-    </article>
-    <article class="data-card">
-     <div>
-      <div class="data-card-icon">🗑️</div>
-      <h3>Lernstände &amp; Wörterbuch löschen</h3>
-      <p>Lernstände: Boxen, Prüfungsdaten und Fehlerzähler des aktiven Profils werden zurückgesetzt. Andere Profile bleiben unverändert. Im Server-Modus gilt das für alle Geräte.</p>
-      <p>Wörterbuch: Die Wortliste wird in diesem Browser für alle Profile geleert. Die Lernstände bleiben gespeichert und sind wieder da, wenn die Wörter erneut importiert werden. Im Server-Modus ist diese Funktion deaktiviert.</p>
-     </div>
-     <div class="data-card-actions">
-      <button class="btn-danger" onclick="UIController.resetLearningProgress()">Lernstände zurücksetzen</button>
-      <button class="btn-danger" id="clear-local-dictionary-button" disabled onclick="UIController.clearLocalDictionary()">Lokales Wörterbuch leeren</button>
      </div>
     </article>
    </div>
@@ -5331,7 +5321,7 @@ const UIController = (() => {
     document.getElementById('komplett-card').hidden = serverMode;
     const aktivesProfil = serverMode ? null : StorageModule.getAktivesProfil();
     document.getElementById('lernstand-profil-name').textContent = aktivesProfil ? `von ${aktivesProfil.avatar} ${aktivesProfil.name}` : '';
-    if (serverMode) document.getElementById('lernstand-beschreibung').textContent = 'Boxen, Fehlerzähler und Wörter auf dem Übungsdeck auf dem Server (für alle Geräte).';
+    if (serverMode) document.getElementById('lernstand-beschreibung').textContent = 'Lernfortschritt auf dem Server (für alle Geräte).';
     document.getElementById('nav-profiles').hidden = serverMode;
     // Der Chip öffnet immer das Blatt (Profilwahl und Elternbereich); im Server-Modus heißt er „Menü“
     chip.hidden = false;
