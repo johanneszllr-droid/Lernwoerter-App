@@ -24899,5 +24899,65 @@
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
+  },
+  {
+    "id": 1795762240306,
+    "stammdaten": {
+      "wort": "Eichelbecher",
+      "beispielsatz": "Aus dem winzigen Eichelbecher trinkt die Maus einen Schluck Beerensaft.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Eichelbecher",
+      "emoji": "🌰",
+      "strategie": [
+        "Zerlegen: Eichel + Becher"
+      ],
+      "tags": [
+        "Essen&Trinken"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240307,
+    "stammdaten": {
+      "wort": "Lederball",
+      "beispielsatz": "Momo spielt mit dem alten Lederball, bis die Sonne untergeht.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Lederbälle",
+      "emoji": "⚽",
+      "strategie": [
+        "Zerlegen: Leder + Ball",
+        "Verlängern: die Lederbälle"
+      ],
+      "tags": [
+        "Sport"
+      ],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240308,
+    "stammdaten": {
+      "wort": "Mäuseschwert",
+      "beispielsatz": "Das Mäuseschwert ist so klein, dass es in eine Hosentasche passt.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Mäuseschwerter",
+      "emoji": "🗡️",
+      "strategie": [
+        "Ableiten: die Maus",
+        "Verlängern: die Mäuseschwerter"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
   }
 ]
