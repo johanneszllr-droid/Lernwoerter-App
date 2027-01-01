@@ -314,7 +314,7 @@ Unter **☰** → **⚙️ Settings**:
 | **Saison-Skin** | Vom 1. Dezember bis 6. Januar zeigt die App einen verschneiten Hafen, und Momo und der Papagei tragen Weihnachtsmützen. Freigeschaltet wird der Skin jedes Jahr neu: Das Kind schreibt in dieser Zeit **4 verschiedene Weihnachtswörter** im ersten Versuch und ohne Tipp richtig. Im **Hafen** gibt es dafür die Karte „Weihnachts-Skin“. Wörter, die eigentlich noch nicht dran sind, bleiben dabei in ihrer Box. Zuerst eingeschaltet, gilt je Profil. |
 | **Tägliche Lerneinheit** | Anzahl der Karten pro Tag (Standard: 5). |
 | **Nach einem Fehler** | **Zurück in Box 1** (Standard) oder **Eine Box zurück**. Gilt je Profil, siehe „Die Regeln“ unten. |
-| **📚 Wortliste** | **herunterladen** oder **aus Datei importieren**. Neue Wörter aus der Startliste holen Sie im Wörterbuch. Enthält nur die Wörter (mit Bild, Beispielsatz, Lernregel), keinen Lernstand. |
+| **📚 Wortliste** | **herunterladen** oder **aus Datei importieren**. Enthält nur die Wörter (mit Bild, Beispielsatz, Lernregel), keinen Lernstand. |
 | **📈 Lernstand** | Lernstand des **aktiven Profils** herunterladen oder importieren (ersetzt dessen bisherigen Lernstand, andere Profile bleiben unverändert). |
 | **🛟 Komplettsicherung** | Wortliste und **alle** Profile in einer Datei herunterladen bzw. wiederherstellen (siehe unten). |
 | **Lernstände zurücksetzen** | Alle Wörter des aktiven Profils fangen wieder von vorn an (die ersten 10 in Box 1, der Rest im Wörterspeicher). Die Wörter selbst und das Übungsdeck bleiben erhalten. |
