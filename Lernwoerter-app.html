@@ -1431,7 +1431,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
     <h3>Nutzungsbedingungen &amp; Lizenz:</h3>
     <p>Die Lernwörter-App ist ein kostenloses, nicht-kommerzielles Lernprojekt. Die Nutzung ist ausschließlich für private und bildungsbezogene Zwecke gestattet. Jegliche kommerzielle Nutzung, der gewerbliche Weiterverkauf oder die ungenehmigte Weiterverbreitung des Codes oder veränderter Versionen sind untersagt.</p>
     <h3>Haftungsausschluss (Disclaimer):</h3>
-    <p>Die Software wird im Ist-Zustand („as is“) und ohne jegliche ausdrückliche oder implizierte Gewährleistung bereitgestellt. Die Nutzung erfolgt vollständig auf eigene Gefahr. Der Autor übernimmt keinerlei Haftung für direkte oder indirekte Schäden, Datenverluste, Funktionsfehler oder sonstige Folgeschäden, die durch die Ausführung oder Nutzung der Software entstehen.</p>
+    <p>Die Software wird im Ist-Zustand („as is“) und ohne jegliche ausdrückliche oder implizierte Gewährleistung bereitgestellt. Die Nutzung erfolgt vollständig auf eigene Gefahr. Soweit gesetzlich zulässig, übernimmt der Autor keine Haftung für direkte oder indirekte Schäden, Datenverluste, Funktionsfehler oder sonstige Folgeschäden, die durch die Ausführung oder Nutzung der Software entstehen.</p>
    </article>
   </section>
  </div>
@@ -2701,17 +2701,16 @@ const LeitnerModule = (() => {
     return auswahl[Math.floor(Math.random() * auswahl.length)].idx;
   }
 
+  // Wörter, die als Nächstes aus dem Hafen in die freien Plätze von Box 1 rücken würden (ändert nichts)
   // gesperrt(word): Wort darf (noch) nicht nachrücken, z. B. Gegenstands-Wörter, die das Kind nicht hat
+  function nachrueckende(wordList, gesperrt = () => false) {
+    const frei = MAX_BOX_ONE_WORDS - wordList.filter(word => word.userdaten?.box === 1).length;
+    return frei > 0 ? wordList.filter(word => word.userdaten?.box === 0 && !gesperrt(word)).slice(0, frei) : [];
+  }
+
   function refillBoxOneFromStorage(wordList, gesperrt = () => false) {
-    const promotedWords = [];
-    let boxOneCount = wordList.filter(word => word.userdaten?.box === 1).length;
-    while (boxOneCount < MAX_BOX_ONE_WORDS) {
-      const waitingWord = wordList.find(word => word.userdaten?.box === 0 && !gesperrt(word));
-      if (!waitingWord) break;
-      waitingWord.userdaten.box = 1;
-      promotedWords.push(waitingWord);
-      boxOneCount++;
-    }
+    const promotedWords = nachrueckende(wordList, gesperrt);
+    promotedWords.forEach(word => { word.userdaten.box = 1; });
     return promotedWords;
   }
 
@@ -2750,7 +2749,7 @@ const LeitnerModule = (() => {
     return { total: wordList.length, counts };
   }
 
-  return { isDue, tageBisFaellig, pickNextIndex, evaluateAnswer, refillBoxOneFromStorage, getBoxLabel, getStats, MAX_BOX_ONE_WORDS };
+  return { isDue, tageBisFaellig, pickNextIndex, evaluateAnswer, nachrueckende, refillBoxOneFromStorage, getBoxLabel, getStats, MAX_BOX_ONE_WORDS };
 })();
 
 // ============================================================================
@@ -5375,8 +5374,9 @@ const UIController = (() => {
     // Bereits gespeicherte, fehlerhafte Daten (z. B. doppelte IDs aus früheren Importen) einmalig reparieren
     let changed = normalizeWords(state.words);
     // Box 1 einmal pro Tag auffüllen (beim Start, Profilwechsel und ersten Öffnen von „Entdecken“)
-    if (taeglichAuffuellen().length > 0) changed = true;
-    if (changed) await StorageModule.save(state.words);
+    const aufgefuellt = taeglichAuffuellen();
+    if (aufgefuellt.length > 0) changed = true;
+    if (changed && !await StorageModule.save(state.words)) auffuellenZuruecknehmen(aufgefuellt);
     aktualisiereHoechststand(); // Höchststand für den Rang beim Start festhalten (ohne Meldung)
     if (umbenennungUebernehmen()) await StorageModule.save(state.words);
     if (uebergangGrundstoffe()) await StorageModule.save(state.words);
@@ -5884,7 +5884,7 @@ const UIController = (() => {
       const promotedWords = taeglichAuffuellen();
       if (promotedWords.length > 0) {
         if (!await saveAndRefresh()) {
-          promotedWords.forEach(word => { word.userdaten.box = 0; });
+          auffuellenZuruecknehmen(promotedWords);
           updateStats();
           alert('Die Wörter konnten nicht aus dem Wörterspeicher nach Box 1 verschoben werden.');
         } else if (state.currentWordIndex === -1) {
@@ -6387,7 +6387,7 @@ const UIController = (() => {
     speakExampleSentence();
   }
 
-  // T-020 (F-25): Box 1 wird paketweise bis zur Grenze (T-019) aus dem Hafen aufgefüllt, nie nach jedem Wort.
+  // T-020 (F-27): Box 1 wird paketweise bis zur Grenze (T-019) aus dem Hafen aufgefüllt, nie nach jedem Wort.
   // Zeitpunkte: (1) Tagesziel erreicht, (2) erstes Öffnen von „Entdecken“ an einem Tag,
   // (3) Knopf „Neue Aufträge holen“, wenn nichts mehr fällig ist. Wartende Aufträge in Eltern-Reihenfolge.
   function box1Auffuellen() {
@@ -6403,18 +6403,25 @@ const UIController = (() => {
     StorageModule.setProfilDaten({ auffuellDatum: heute });
     return box1Auffuellen();
   }
-  // (3) Nichts mehr fällig, aber im Hafen warten noch Aufträge?
+  // Speichern fehlgeschlagen (T-024): Wörter zurück in den Speicher, nicht als „Neu entdeckt“ melden, heute nochmal versuchen
+  function auffuellenZuruecknehmen(neu) {
+    neu.forEach(word => { word.userdaten.box = 0; });
+    state.neuEntdeckt = state.neuEntdeckt.filter(word => !neu.includes(word));
+    StorageModule.setProfilDaten({ auffuellDatum: null });
+  }
+  // (3) Nichts mehr fällig, und der Knopf bringt wirklich eine neue Karte (T-022): In Box 1 ist Platz,
+  // und unter den Wörtern, die jetzt nachrücken würden, ist heute eins dran.
   function auftraegeHolenMoeglich() {
     return state.selectedBoxFilter === 'all'
       && LeitnerModule.pickNextIndex(state.words, 'all') === -1
-      && state.words.some((gesperrt => w => (w.userdaten?.box ?? 0) === 0 && !gesperrt(w))(rueckNichtNach()));
+      && LeitnerModule.nachrueckende(state.words, rueckNichtNach()).some(LeitnerModule.isDue);
   }
   async function auftraegeHolen() {
     const neu = box1Auffuellen();
     if (!neu.length) return;
     if (!await saveAndRefresh()) {
       neu.forEach(word => { word.userdaten.box = 0; });
-      state.neuEntdeckt.splice(-neu.length);
+      state.neuEntdeckt = state.neuEntdeckt.filter(word => !neu.includes(word));
       updateStats();
       alert('Die Wörter konnten nicht aus dem Wörterspeicher nach Box 1 verschoben werden.');
       return;
@@ -10346,7 +10353,7 @@ function revealWord() {
     const laufend = state.words.filter(w => box(w) >= 2 && box(w) <= 5);
     const teile = [];
 
-    // Neue Aufträge: die gerade entdeckten Wörter (B1, höchstens 15) als Pergament
+    // Neue Aufträge: die gerade entdeckten Wörter (B1, höchstens 10) als Pergament
     teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-aktiv-titel">
       <div class="schatzkarte">
         <h3 id="hafen-aktiv-titel">📜 Neue Aufträge</h3>

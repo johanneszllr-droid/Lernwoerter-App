@@ -192,7 +192,7 @@ Der Pirat meldet sich auch, wenn Ihr Kind ein neues Schiff hat oder etwas gefund
 
 Ist keine verborgene Insel mit genug Wörtern mehr übrig, kommt der Pirat nicht. Inseln mit weniger als 3 Wörtern werden übersprungen, weil dort noch keine Expedition möglich ist.
 
-**Neue Wörter** kommen paketweise aus dem Wörterspeicher, nicht nach jedem Wort. Box 1 wird jeweils bis auf 10 Wörter aufgefüllt, in Ihrer Reihenfolge, und nur zu drei Zeitpunkten: wenn das **Tagesziel erreicht** ist, **einmal am Tag** beim ersten Öffnen von „Entdecken“ und wenn Ihr Kind selbst auf **📜 Neue Aufträge holen** tippt. Diesen Knopf gibt es nur, wenn heute keine Karte mehr dran ist und im Wörterspeicher noch Wörter warten. Welche Wörter neu dazugekommen sind, erfährt Ihr Kind bei der nächsten Erfolgsmeldung auf einer kleinen Karte „🗺️ Neu entdeckt“ (beim Tagesziel als eigener Schritt, bei der Zwischenbilanz direkt in der Meldung). Bei vielen Wörtern zeigt sie die ersten 12 und „und … weitere – alle im Hafen“. Über **Expeditionen** (siehe unten) kommen außerdem Wörter einer bestimmten Insel dazu.
+**Neue Wörter** kommen paketweise aus dem Wörterspeicher, nicht nach jedem Wort. Box 1 wird jeweils bis auf 10 Wörter aufgefüllt, in Ihrer Reihenfolge, und nur zu drei Zeitpunkten: wenn das **Tagesziel erreicht** ist, **einmal am Tag** beim ersten Öffnen von „Entdecken“ und wenn Ihr Kind selbst auf **📜 Neue Aufträge holen** tippt. Diesen Knopf gibt es nur, wenn heute keine Karte mehr dran ist und wirklich neue dazukommen: In Box 1 ist noch Platz, und im Wörterspeicher warten Wörter, die heute noch nicht geübt wurden. Welche Wörter neu dazugekommen sind, erfährt Ihr Kind bei der nächsten Erfolgsmeldung auf einer kleinen Karte „🗺️ Neu entdeckt“ (beim Tagesziel als eigener Schritt, bei der Zwischenbilanz direkt in der Meldung). Bei vielen Wörtern zeigt sie die ersten 12 und „und … weitere – alle im Hafen“. Über **Expeditionen** (siehe unten) kommen außerdem Wörter einer bestimmten Insel dazu.
 
 #### 🏝️ Expeditionen (Münz-Challenges)
 
@@ -561,4 +561,4 @@ Kontakt: Johannes Zöllner, [lernwoerter-app@web.de](mailto:lernwoerter-app@web.
 
 Entwickelt von Johannes Zöllner. Die App ist ein kostenloses Lernprojekt für private und bildungsbezogene Zwecke. Kommerzielle Nutzung, gewerblicher Weiterverkauf oder ungenehmigte Weiterverbreitung des Codes beziehungsweise veränderter Versionen sind laut App-Lizenzhinweis nicht gestattet.
 
-Die Software wird ohne ausdrückliche oder stillschweigende Gewährleistung bereitgestellt. Die Nutzung erfolgt auf eigene Gefahr; der Entwickler übernimmt laut App-Hinweis keine Haftung für Schäden, Datenverluste oder Funktionsfehler.
+Die Software wird ohne ausdrückliche oder stillschweigende Gewährleistung bereitgestellt. Die Nutzung erfolgt auf eigene Gefahr; soweit gesetzlich zulässig, übernimmt der Entwickler laut App-Hinweis keine Haftung für Schäden, Datenverluste oder Funktionsfehler.
