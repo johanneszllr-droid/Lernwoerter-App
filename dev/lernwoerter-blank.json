@@ -25219,5 +25219,46 @@
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
+  },
+  {
+    "id": 1795762240309,
+    "stammdaten": {
+      "wort": "Ritterhelm",
+      "beispielsatz": "Momo setzt den Ritterhelm auf und sieht nur noch durch einen schmalen Schlitz.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Ritterhelme",
+      "emoji": "🪖",
+      "strategie": [
+        "Zerlegen: Ritter + Helm"
+      ],
+      "tags": [],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240310,
+    "stammdaten": {
+      "wort": "Flugmaschine",
+      "beispielsatz": "Mit der Flugmaschine aus Holz und Stoff möchte Momo bis zu den Wolken fliegen.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Flugmaschinen",
+      "emoji": "🦇",
+      "strategie": [
+        "Zerlegen: Flug + Maschine",
+        "Verlängern: die Flüge"
+      ],
+      "tags": [
+        "Technik"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
   }
 ]
