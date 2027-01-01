@@ -130,9 +130,11 @@ Das normale Lernen bleibt davon unberührt: Die Wörter behalten ihre Box und ih
   2. **Deine Belohnung** – neuer Stand der Erfahrungspunkte (⭐), verdiente Dublonen und ggf. Rang-Aufstieg.
   3. **Neu entdeckt** – eine kleine Karte mit den Wörtern, die seit der letzten Meldung neu in Box 1 gekommen sind. Ohne neue Wörter entfällt dieser Schritt.
   4. **Wie geht es weiter?**
+     Darüber steht der Hinweis auf den Extra-Bonus (siehe unten).
      - **Weiterlernen** – die Meldung verschwindet und die nächste Karte wird vorgelesen.
      - **Beenden** – die Meldung schließt sich, ohne dass etwas vorgelesen wird, und die App wechselt in den **Hafen**.
-- **Spätestens alle 10 Karten** kommt eine Erfolgsmeldung: Ist das Tagesziel noch nicht erreicht, eine **Zwischenbilanz** („Stark, weiter so! 💪 Schon 10 Karten geschafft. Noch 20 bis zu deinem Tagesziel.“), danach alle 10 Karten ein Lob fürs Weiterlernen („Wow, bist du fleißig! 🌟“). Gezählt wird ab der letzten Erfolgsmeldung. Beispiel Tagesziel 30: Meldungen nach 10, 20, 30 (Tagesziel), 40 … Karten; Tagesziel 5: nach 5 (Tagesziel), 15, 25 … Diese Meldungen bestehen aus einem einzigen Fenster; **Beenden** führt auch hier in den Hafen.
+- **Spätestens alle 10 Karten** kommt eine Erfolgsmeldung: Ist das Tagesziel noch nicht erreicht, eine **Zwischenbilanz** („Stark, weiter so! 💪 Schon 10 Karten geschafft. Noch 20 bis zu deinem Tagesziel.“), danach alle 10 Karten ein Lob fürs Weiterlernen („Wow, bist du fleißig! 🌟“). Gezählt wird ab der letzten Erfolgsmeldung. Beispiel Tagesziel 30: Meldungen nach 10, 20, 30 (Tagesziel), 35 (Extra-Bonus), 45 … Karten; Tagesziel 5: nach 5 (Tagesziel), 10 (Extra-Bonus), 20, 30 … Diese Meldungen bestehen aus einem einzigen Fenster; **Beenden** führt auch hier in den Hafen.
+- **Extra-Bonus:** Lernt Ihr Kind nach dem Tagesziel freiwillig weiter und schafft noch **5 Wörter**, bekommt es einmal am Tag **5 Dublonen extra**. Gezählt wird wie beim Tagesziel: Jede beantwortete Karte zählt, auch eine falsche; Karten vom Übungsdeck zählen nicht.
 - Am nächsten Tag beginnt der Zähler wieder bei null. Den Stand („Heute: 3 von 5“) sehen Sie in **⚙️ Settings**.
 
 ### Der Streak 🔥 (Tage am Stück)
@@ -279,6 +281,7 @@ Beispiel: 10 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 0 + 10 + 30
 | Wofür | Dublonen |
 |---|---|
 | Tagesziel erreicht (höchstens einmal am Tag) | 10 |
+| Extra-Bonus: nach dem Tagesziel noch 5 Wörter geschafft (höchstens einmal am Tag) | 5 |
 | Übungsdeck: je Wort, das beim ersten Versuch und ohne Tipp richtig ist (jedes Wort einmal am Tag) | 1 |
 | je 7 Tage am Stück geübt (Streak) | 20 |
 | Aufstieg in einen neuen Rang (einmalig je Rang) | 25 |
