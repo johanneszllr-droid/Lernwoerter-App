@@ -635,6 +635,16 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .insel-fehlt-dialog .fehlt-bild, .insel-fehlt-dialog li img { width: 56px; height: 56px; object-fit: contain; display: inline-flex; align-items: center; justify-content: center; font-size: 40px; }
 .insel-fehlt-dialog li small { font-size: 13px; }
 .insel-fehlt-dialog .rang-gegenstaende li.fehlt img { filter: none; opacity: 1; }
+/* Rückfrage vor einer Expedition (statt confirm/alert des Browsers) */
+.expedition-dialog { text-align: center; background: linear-gradient(#fdf3d9, #f6e3b4); animation: expedition-auf .25s ease-out; }
+.expedition-dialog h2 { font-family: Georgia, serif; font-size: 24px; line-height: 1.25; text-wrap: balance; }
+.expedition-dialog p { margin: 0 0 16px; font-size: 18px; line-height: 1.4; text-wrap: balance; }
+.expedition-muenze svg { display: block; width: 150px; height: 150px; margin: 10px auto; }
+.expedition-knoepfe { display: grid; gap: 10px; }
+.expedition-knoepfe .btn { width: 100%; min-height: 54px; }
+.expedition-dialog .btn[hidden] { display: none; }
+@keyframes expedition-auf { from { opacity: 0; transform: translateY(12px) scale(.97); } }
+@media (prefers-reduced-motion: reduce) { .expedition-dialog { animation: none; } }
 .bau-dialog .btn { display: block; margin: 0 auto; min-width: 160px; min-height: 48px; font-size: 18px; }
 .gegenstand.neu { cursor: pointer; background: #f8f5ee; }
 .gegenstand.in-werkstatt { border-color: #d97706; background: #fff7e0; }
@@ -1458,6 +1468,15 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
   <h2 id="insel-fehlt-titel"></h2>
   <div class="rang-gegenstaende"><ul id="insel-fehlt-liste"></ul></div>
   <form method="dialog"><button class="btn btn-success">Verstanden</button></form>
+ </dialog>
+ <dialog id="expedition-dialog" class="bau-dialog expedition-dialog" aria-labelledby="expedition-dialog-titel" aria-describedby="expedition-dialog-text">
+  <h2 id="expedition-dialog-titel"></h2>
+  <div id="expedition-dialog-muenze" class="expedition-muenze" aria-hidden="true"></div>
+  <p id="expedition-dialog-text"></p>
+  <form method="dialog" class="expedition-knoepfe">
+   <button id="expedition-dialog-ja" class="btn btn-success" value="ja"></button>
+   <button id="expedition-dialog-nein" class="btn btn-secondary" value="nein">Noch nicht</button>
+  </form>
  </dialog>
  <dialog id="bau-dialog" class="bau-dialog" aria-labelledby="bau-titel">
   <h2 id="bau-titel"></h2>
@@ -10186,12 +10205,33 @@ function revealWord() {
     }
     if (GegenstandModule.baubar(name)) zeigeBauplan(name);
   }
+  // Eigenes Fenster statt confirm/alert: Münze der Insel, Text und Knöpfe. Ohne frage gibt es nur einen Knopf zum Schließen.
+  // Liefert true, wenn das Kind auf den grünen Knopf tippt (Zurück-Taste und Esc zählen als Nein).
+  function expeditionFenster({ insel, muenze, titel, text, knopf, frage = false }) {
+    const dialog = document.getElementById('expedition-dialog');
+    if (dialog.open) return Promise.resolve(false);
+    document.getElementById('expedition-dialog-titel').textContent = titel;
+    document.getElementById('expedition-dialog-text').textContent = text;
+    document.getElementById('expedition-dialog-muenze').innerHTML = MuenzModule.svg(insel, muenze, 150);
+    document.getElementById('expedition-dialog-ja').textContent = knopf;
+    document.getElementById('expedition-dialog-nein').hidden = !frage;
+    dialog.returnValue = '';
+    dialog.showModal();
+    return new Promise(fertig => {
+      dialog.onclose = () => {
+        if (!dialog.open) fertig(dialog.returnValue === 'ja'); // offen: verspätetes Ereignis vom vorigen Fenster
+      };
+    });
+  }
   // Insel auf der Schatzkarte angetippt: Expedition fortsetzen oder starten, sonst die Voraussetzungen nennen.
   // Die Schatzkarte bleibt dabei offen; erst expeditionAntippen schließt sie, wenn es wirklich losgeht.
   function karteInselAntippen(insel) {
     const daten = ladeExpeditionen();
     const muenze = daten.laufend[insel] ? true : ExpeditionModule.naechsteMuenze(daten, insel);
-    if (!muenze) { alert(`Du hast ${InselName.wo(insel)} schon alle Münzen erobert! ✓`); return; }
+    if (!muenze) {
+      expeditionFenster({ insel, muenze: 'rubin', titel: InselName.titel(insel), text: `Du hast ${InselName.wo(insel)} schon alle Münzen erobert!`, knopf: 'Super!' });
+      return;
+    }
     if (!daten.laufend[insel] && ExpeditionModule.fehlende(state.words, insel, rangIndex(), muenze).length) expeditionVoraussetzungen(insel);
     else expeditionAntippen(insel);
   }
@@ -10233,7 +10273,7 @@ function revealWord() {
     if (!muenze) return;
     const fehlt = ExpeditionModule.fehlende(state.words, insel, rangIndex(), muenze);
     if (!fehlt.length) {
-      alert(`Die Expedition ${InselName.zu(insel)} kann starten. Tippe die Insel noch einmal an.`);
+      expeditionFenster({ insel, muenze: muenze.key, titel: InselName.titel(insel), text: `Die Expedition ${InselName.zu(insel)} kann starten. Tippe die Insel noch einmal an.`, knopf: 'Alles klar!' });
       return;
     }
     const status = f => f.art === 'rang' ? 'sammle ⭐ und steig auf'
@@ -10255,11 +10295,13 @@ function revealWord() {
 
   // Insel angetippt: laufende Expedition fortsetzen oder nach Rückfrage starten
   async function expeditionAntippen(insel) {
-    const daten = ladeExpeditionen();
+    let daten = ladeExpeditionen();
     if (!daten.laufend[insel]) {
       const muenze = ExpeditionModule.naechsteMuenze(daten, insel);
       if (!muenze) return;
-      if (!confirm(`Expedition ${InselName.zu(insel)} starten?\n\nZiel: ${muenze.name}-Münze\n${muenze.woerter} Wörter`)) return;
+      if (!await expeditionFenster({ insel, muenze: muenze.key, frage: true, titel: `Expedition ${InselName.zu(insel)}`,
+        text: `Schreibe ${muenze.woerter} Wörter richtig und erobere die ${muenze.name}-Münze!`, knopf: '⛵ Leinen los!' })) return;
+      daten = ladeExpeditionen(); // das Fenster war offen: aktuellen Stand nehmen
       if (!ExpeditionModule.starte(state.words, daten, insel, rangIndex(), klassePasst())) return;
       if (!speichereExpeditionen(daten)) {
         alert('Die Expedition konnte nicht gespeichert werden.');
