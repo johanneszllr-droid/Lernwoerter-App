@@ -5,7 +5,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Lernwörter-App</title>
  <!-- Manuelle Versionsnummer, wird unter „Settings“ angezeigt. -->
- <meta name="app-version" content="1.10.2">
+ <meta name="app-version" content="1.10.3">
  <meta name="theme-color" content="#f8fafc">
  <link rel="icon" type="image/png" href="./Momo_Maus.png">
  <link rel="apple-touch-icon" href="./Momo_Maus.png">
@@ -8063,19 +8063,26 @@ function revealWord() {
     flaeche.scrollLeft += neu.left + anker.x * neu.width - x;
     flaeche.scrollTop += neu.top + anker.y * neu.height - y;
   }
-  // Beim Öffnen ist etwa die halbe Karte zu sehen, also rund vier der acht Gebiete, mit der neuen Insel,
-  // dem Schiff oder der zuletzt entdeckten Insel in der Mitte (am Anfang unten links beim Hafen)
-  function karteAnfang(neu, zuletzt) {
+  // Beim Öffnen ist etwa die halbe Karte zu sehen, also rund vier der acht Gebiete. Die zuletzt eroberte Insel (mit Münze)
+  // ist immer ganz im Bild, die neueste (noch ohne Münze) möglichst auch. Ohne Insel: unten links beim Hafen.
+  function karteAnfang(erobert, neueste) {
     karteZoomen(1);
     const flaeche = document.getElementById('karte-flaeche'), f = flaeche.getBoundingClientRect();
     const karte = flaeche.querySelector('svg').getBoundingClientRect();
-    const anteil = zoom => Math.min(1, flaeche.clientWidth / (karte.width * zoom)) * Math.min(1, flaeche.clientHeight / (karte.height * zoom));
+    const sichtbar = zoom => ({ breite: Math.min(1, flaeche.clientWidth / (karte.width * zoom)), hoehe: Math.min(1, flaeche.clientHeight / (karte.height * zoom)) });
     let zoom = 1;
-    while (zoom < KARTE_ZOOM_MAX && anteil(zoom) > 0.5) zoom += 0.05;
-    const inselBild = insel => insel && flaeche.querySelector(`[data-insel="${CSS.escape(insel)}"]`);
-    const ziel = inselBild(neu) || flaeche.querySelector('.karte-schiff') || inselBild(zuletzt);
-    const z = ziel?.getBoundingClientRect();
-    karteZoomen(zoom, f.left + f.width / 2, f.top + f.height / 2, z ? karteAnker(z.left + z.width / 2, z.top + z.height / 2) : { x: 0, y: 1 });
+    while (zoom < KARTE_ZOOM_MAX && sichtbar(zoom).breite * sichtbar(zoom).hoehe > 0.5) zoom += 0.05;
+    // Rahmen um die Inseln samt Namen, als Anteil der Karte
+    const rahmen = inseln => {
+      const r = inseln.map(insel => insel && flaeche.querySelector(`[data-insel="${CSS.escape(insel)}"]`)?.getBoundingClientRect()).filter(Boolean);
+      if (!r.length) return null;
+      const a = karteAnker(Math.min(...r.map(k => k.left)), Math.min(...r.map(k => k.top)));
+      const b = karteAnker(Math.max(...r.map(k => k.right)), Math.max(...r.map(k => k.bottom)));
+      return { breite: b.x - a.x, hoehe: b.y - a.y, mitte: { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 } };
+    };
+    const beide = rahmen([erobert, neueste]), platz = sichtbar(zoom);
+    const ziel = beide && beide.breite < platz.breite && beide.hoehe < platz.hoehe ? beide : rahmen([erobert]) || beide;
+    karteZoomen(zoom, f.left + f.width / 2, f.top + f.height / 2, ziel ? ziel.mitte : { x: 0, y: 1 });
   }
   function karteBedienen() {
     const flaeche = document.getElementById('karte-flaeche');
@@ -8159,7 +8166,7 @@ function revealWord() {
     zeigeKartenMusik();
     if (kartenMusikAn()) AudioModule.playSchatzkarte();
     dialog.addEventListener('close', () => AudioModule.stopMusik(), { once: true });
-    karteAnfang(neu, stand.at(-1)?.insel);
+    karteAnfang(stand.findLast(i => i.stufe)?.insel, neu || stand.at(-1)?.insel);
   }
 
   // ---------------------------------------------------------------------------
