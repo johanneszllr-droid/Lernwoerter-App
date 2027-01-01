@@ -317,8 +317,8 @@ Unter **☰** → **⚙️ Settings**:
 | **📚 Wortliste** | **herunterladen** oder **aus Datei importieren**. Enthält nur die Wörter (mit Bild, Beispielsatz, Lernregel), keinen Lernstand. |
 | **📈 Lernstand** | Lernstand des **aktiven Profils** herunterladen oder importieren (ersetzt dessen bisherigen Lernstand, andere Profile bleiben unverändert). |
 | **🛟 Komplettsicherung** | Wortliste und **alle** Profile in einer Datei herunterladen bzw. wiederherstellen (siehe unten). |
-| **Lernstände zurücksetzen** | Alle Wörter des aktiven Profils fangen wieder von vorn an (die ersten 10 in Box 1, der Rest im Wörterspeicher). Die Wörter selbst und das Übungsdeck bleiben erhalten. |
-| **Lokales Wörterbuch leeren** | Leert die Wortliste in diesem Browser für alle Profile. Die Lernstände bleiben gespeichert und sind wieder da, wenn die Wörter erneut importiert werden. |
+| **📈 Lernfortschritt zurücksetzen** (Karte Lernstand) | Alle Wörter des aktiven Profils fangen wieder von vorn an (die ersten 10 in Box 1, der Rest im Wörterspeicher). Die Wörter selbst und das Übungsdeck bleiben erhalten. |
+| **📚 Wortliste löschen** (Karte Wortliste) | Leert die Wortliste in diesem Browser für alle Profile. Die Lernstände bleiben gespeichert und sind wieder da, wenn die Wörter erneut importiert werden. |
 
 Beim **Import einer Wortliste** (Datei oder Abgleich im Wörterbuch) vergleicht die App die Datei mit der vorhandenen Liste:
 

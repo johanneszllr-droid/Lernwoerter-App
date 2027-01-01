@@ -1359,6 +1359,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
      <div class="data-card-actions">
       <button class="btn-success" onclick="UIController.exportWortliste()">Wortliste herunterladen</button>
       <label class="btn file-button">Wortliste aus Datei importieren<input type="file" id="import-wortliste-file" accept=".json,application/json" onchange="UIController.importWortlisteDatei(event)"></label>
+      <button class="btn-danger" id="clear-local-dictionary-button" disabled onclick="UIController.clearLocalDictionary()">Wortliste löschen</button>
      </div>
     </article>
     <article class="data-card">
@@ -1366,6 +1367,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
      <div class="data-card-actions">
       <button class="btn-success" onclick="UIController.exportLernstand()">Lernstand herunterladen</button>
       <label class="btn file-button">Lernstand importieren<input type="file" id="import-lernstand-file" accept=".json,application/json" onchange="UIController.importLernstandDatei(event)"></label>
+      <button class="btn-danger" onclick="UIController.resetLearningProgress()">Lernfortschritt zurücksetzen</button>
      </div>
     </article>
     <article class="data-card" id="update-card" hidden>
@@ -1380,18 +1382,6 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
      <div class="data-card-actions">
       <button class="btn-success" onclick="UIController.exportKomplett()">Sicherung herunterladen</button>
       <label class="btn file-button">Sicherung wiederherstellen<input type="file" id="import-komplett-file" accept=".json,application/json" onchange="UIController.importKomplettDatei(event)"></label>
-     </div>
-    </article>
-    <article class="data-card">
-     <div>
-      <div class="data-card-icon">🗑️</div>
-      <h3>Lernstände &amp; Wörterbuch löschen</h3>
-      <p>Lernstände: Boxen, Prüfungsdaten und Fehlerzähler des aktiven Profils werden zurückgesetzt. Andere Profile bleiben unverändert. Im Server-Modus gilt das für alle Geräte.</p>
-      <p>Wörterbuch: Die Wortliste wird in diesem Browser für alle Profile geleert. Die Lernstände bleiben gespeichert und sind wieder da, wenn die Wörter erneut importiert werden. Im Server-Modus ist diese Funktion deaktiviert.</p>
-     </div>
-     <div class="data-card-actions">
-      <button class="btn-danger" onclick="UIController.resetLearningProgress()">Lernstände zurücksetzen</button>
-      <button class="btn-danger" id="clear-local-dictionary-button" disabled onclick="UIController.clearLocalDictionary()">Lokales Wörterbuch leeren</button>
      </div>
     </article>
    </div>
