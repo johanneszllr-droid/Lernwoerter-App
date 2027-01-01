@@ -5,7 +5,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Lernwörter-App</title>
  <!-- Manuelle Versionsnummer, wird unter „Settings“ angezeigt. -->
- <meta name="app-version" content="1.10.3">
+ <meta name="app-version" content="1.10.4">
  <meta name="theme-color" content="#f8fafc">
  <link rel="icon" type="image/png" href="./Momo_Maus.png">
  <link rel="apple-touch-icon" href="./Momo_Maus.png">
@@ -8585,9 +8585,9 @@ function revealWord() {
       const zeile = (titel, n) => `<div class="pirat-beutel-zeile"><span>${titel}: ${n.toLocaleString('de-DE')} Dublonen</span><span class="saecke" aria-hidden="true">${dublonenSaecke(n)}</span></div>`;
       beutel.innerHTML = zeile('Die Karte kostet', seekartenLage().preis) + zeile('In deinem Beutel', dublonenStand());
     }
-    // Klipp sitzt hinten, wenn er heute noch etwas zu erzählen hat und der Pirat nicht gerade über ihn redet
+    // Klipp sitzt hinten, wenn er heute noch etwas zu erzählen hat (erst nach dem Tagesziel) und der Pirat nicht gerade über ihn redet
     const klipp = document.getElementById('klipp-hinten');
-    klipp.hidden = Boolean(piratVorher) || klippGebiet() < 0 || klippHeuteErzaehlt();
+    klipp.hidden = Boolean(piratVorher) || !klippDa();
     klipp.classList.toggle('winkt', !klippVorgestellt() || piratGespraech.szene === PIRAT_ABSCHIED);
     antwortenZeigen('pirat-antworten', antworten);
     if (document.getElementById('pirat-dialog').open) document.getElementById('pirat-text').focus();
@@ -8603,10 +8603,10 @@ function revealWord() {
   }
   // Ende eines Gesprächs: erst zurück zur Stelle vor dem Abstecher zu Klipp, sonst verabschiedet sich der Pirat, und
   // das Kind kann noch zu Klipp gehen. Beim Vorstellen (PIRAT_STELLT_VOR) wurde das schon gefragt.
-  // Hat Klipp heute schon erzählt, verweist der Pirat nicht mehr auf ihn: Das Gespräch endet gleich (01.01.2027).
+  // Ist Klipp nicht da (vor dem Tagesziel oder heute schon erzählt), verweist der Pirat nicht mehr auf ihn: Das Gespräch endet gleich (01.01.2027).
   function piratAbschied() {
     if (piratVorher) { piratZurueck(); return; }
-    if (klippGebiet() < 0 || klippHeuteErzaehlt() || [PIRAT_ABSCHIED, PIRAT_STELLT_VOR].includes(piratGespraech.szene)) {
+    if (!klippDa() || [PIRAT_ABSCHIED, PIRAT_STELLT_VOR].includes(piratGespraech.szene)) {
       document.getElementById('pirat-dialog').close();
       return;
     }
@@ -9542,7 +9542,7 @@ function revealWord() {
     const k = klippDaten();
     if (!Number.isSafeInteger(k.funde)) klippMerken({ funde: fundZahl() }); // erste Zählung: alte Funde zählen nicht
     else if (fundZahl() > k.funde) return 'fund';
-    return klippVorgestellt() ? null : 'klipp';
+    return !klippVorgestellt() && klippDa() ? 'klipp' : null;
   }
   // Klipp antippen: der Pirat lästert über ihn, dann kann das Kind zu Klipp gehen
   function klippAntippen() {
@@ -9738,15 +9738,17 @@ function revealWord() {
   const klippHeuteErzaehlt = () => klippDaten().tag === DailyLearningModule.getLocalDate();
   // Zu Klipp gegangen: die Geschichte für heute. Hat er sie schon erzählt, ist er nicht mehr zu sehen.
   function klippOeffnen() {
-    if (klippGebiet() < 0 || klippHeuteErzaehlt()) return;
+    if (!klippDa()) return;
     klippStarten([klippHeute()]);
   }
-  // Wartet Klipp mit etwas Neuem? Das Kind kennt ihn, das Tagesziel ist erreicht und er hat heute noch nichts erzählt.
-  function klippWartet() {
-    if (serverMode || klippGebiet() < 0 || !klippVorgestellt() || klippHeuteErzaehlt()) return false;
+  // Hat Klipp heute noch etwas zu erzählen? Erst nach dem Tagesziel, im Hafen wie im Hafenlokal beim Piraten (01.01.2027)
+  function klippDa() {
+    if (serverMode || klippGebiet() < 0 || klippHeuteErzaehlt()) return false;
     const { count, goal } = DailyLearningModule.getStatus();
     return count >= goal;
   }
+  // Im Hafen wartet er erst, wenn das Kind ihn beim Piraten schon kennengelernt hat
+  const klippWartet = () => klippVorgestellt() && klippDa();
   // Jeden Tag einmal von selbst, sobald das Tagesziel erreicht ist. danach: läuft, sobald das Fenster zu ist.
   // Gibt false zurück, wenn Klipp heute nichts (mehr) erzählt.
   function klippTagZeigen(danach = null) {
@@ -9787,7 +9789,7 @@ function revealWord() {
     klippErinnern.uhr = setTimeout(() => wolke.classList.add('verblasst'), 3000);
   }
   document.getElementById('pirat-dialog').addEventListener('close', () => {
-    if (klippGebiet() >= 0 && !klippVorgestellt()) klippMerken({ vorgestellt: true }); // hat hinten gewackelt
+    if (!klippVorgestellt() && klippDa()) klippMerken({ vorgestellt: true }); // hat hinten gewackelt
     zeigePiratRolle();
   });
   // Auch beim Schließen mit Esc weitermachen (z. B. das nächste Wort vorlesen)
