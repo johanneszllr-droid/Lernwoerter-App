@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buchstaben im Sand</title>
+<meta name="claude:search" content="Wortgitter, auch Wörtersuche oder Suchsel genannt, für Grundschulkinder: Am Strand stehen Großbuchstaben im Sand, dazwischen sind Lernwörter versteckt. Das Kind wischt über ein Wort, und mit jedem Fund kommt eine Schatztruhe weiter aus dem Sand. Drei Größen, Wörter zum Lesen oder nur zum Hören, eigene Wörter möglich.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lilita+One&display=swap">
+<style>
+:root{--ink:#3a2410;--sand:#eccb87;--wet:#dcb46c;--foam:#fffaf0;--sea:#0f8fa8;--red:#d8261c}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;color-scheme:light;background:var(--sand);color:var(--ink);font:17px/1.45 Andika,Verdana,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Lilita One",Andika,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:700 17px Andika,Verdana,sans-serif;min-height:46px;padding:8px 18px;border:0;border-radius:12px;background:var(--foam);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button.main{background:var(--red);color:#fff;font-size:20px;min-height:54px;padding:10px 28px}
+button:focus-visible,textarea:focus-visible,select:focus-visible,#grid:focus-visible{outline:4px solid var(--sea);outline-offset:2px}
+[hidden]{display:none!important}
+/* Strand */
+#beach{position:relative;height:clamp(130px,23vh,220px);overflow:hidden;background:#8fd3ea}
+#beach svg{position:absolute;inset:0;width:100%;height:100%}
+#wave{animation:tide 6s ease-in-out infinite alternate}
+@keyframes tide{to{transform:translateY(7px)}}
+#hole{position:absolute;right:max(7%,calc(50% - 470px));bottom:12px;width:clamp(92px,17vh,150px);aspect-ratio:1;overflow:hidden}
+#chest{position:absolute;left:0;bottom:0;width:100%;transition:transform .9s cubic-bezier(.3,1.4,.5,1)}
+#mound{position:absolute;right:calc(max(7%,50% - 470px) - 18px);bottom:0;width:calc(clamp(92px,17vh,150px) + 36px);height:30px;border-radius:50% 50% 0 0;background:#dfb76c;box-shadow:inset 0 5px 0 #f4d99c}
+#count{position:absolute;left:max(16px,calc(50% - 490px));bottom:14px;font:clamp(23px,5vw,34px)/1.05 "Lilita One",sans-serif}
+/* Spielfläche */
+#play{max-width:1000px;margin:auto;padding:6px 12px 24px;display:grid;gap:14px;justify-items:center}
+#grid{--n:8;position:relative;width:min(100%,calc(100vh - 330px),600px);min-width:min(100%,330px);aspect-ratio:1;display:grid;grid-template:repeat(var(--n),minmax(0,1fr))/repeat(var(--n),minmax(0,1fr));background:var(--wet);border-radius:26px 20px 30px 18px;box-shadow:inset 0 4px 12px #8a5a1a88,0 2px 0 #fbe7b8;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer;container-type:size}
+#grid b{display:grid;place-items:center;position:relative;z-index:1;font-size:calc(66cqw/var(--n));line-height:1;color:#4a2b0c;text-shadow:0 1.5px 0 #fbe3ae;pointer-events:none}
+#grid b.in{color:#1d1206;text-shadow:none}
+#grid b.tip{animation:hop .7s ease-in-out infinite alternate;color:var(--red)}
+#grid b.cur{outline:3px solid var(--sea);outline-offset:-3px;border-radius:10px}
+@keyframes hop{to{transform:scale(1.35)}}
+#grid svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#grid line{stroke-width:.8;stroke-linecap:round}
+#grid.no{animation:no .3s}@keyframes no{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+#side{width:100%;display:grid;gap:12px;align-content:start}
+#words{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+#words button{padding:6px 12px;display:flex;gap:8px;align-items:center;font-size:19px;min-height:46px}
+#words small{font-weight:400;font-size:16px}
+#words i{font-style:normal;font-size:24px;line-height:1}
+#words .hid{letter-spacing:3px;color:#8a6a3a}
+#msg{min-height:1.5em;margin:0;text-align:center;font-weight:700}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+@media(min-width:800px){#play{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);padding-top:14px;gap:28px;align-items:start}#grid{width:min(100%,max(360px,calc(100vh - 260px)),600px);justify-self:end}#words{justify-content:start}#side .row,#msg{justify-content:start;text-align:start}}
+/* Karten */
+.card{position:fixed;inset:0;overflow:auto;display:grid;padding:16px;background:#0f6f8899;z-index:5}
+.card>div{margin:auto;width:min(100%,480px);background:var(--foam);border-radius:22px;padding:22px;text-align:center;box-shadow:0 10px 0 #3a241055}
+.card h1{font-size:clamp(34px,10vw,46px);color:var(--red)}.card h2{font-size:32px}.card p{margin:10px 0 16px}
+.card img{display:block;height:120px;margin:0 auto 8px}
+.card button:not(.main){background:#f3dba6}
+.pick{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 12px;text-align:start;align-items:center;margin:0 0 18px}
+select,textarea{font:17px Andika,Verdana,sans-serif;color:var(--ink);background:#fff;border:2px solid #b98a3f;border-radius:10px;padding:8px 10px;width:100%;min-height:46px}
+textarea{height:210px}
+#list{font-weight:700}#prize img{height:130px}
+#prize{display:flex;justify-content:center;align-items:end;gap:8px}#prize img{margin:0}
+@media(max-height:560px){.card img{height:70px}#prize img{height:80px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<header id="beach">
+  <svg viewBox="0 0 1000 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+    <rect width="1000" height="220" fill="#8fd3ea"/><circle cx="640" cy="42" r="26" fill="#fff3bd"/>
+    <g fill="#fff" opacity=".9"><ellipse cx="470" cy="44" rx="46" ry="11"/><ellipse cx="486" cy="35" rx="23" ry="14"/><ellipse cx="800" cy="60" rx="40" ry="9"/><ellipse cx="788" cy="52" rx="20" ry="12"/></g>
+    <rect y="92" width="1000" height="90" fill="#0f8fa8"/><path d="M0 108h1000v50H0z" fill="#22a9bb"/>
+    <path d="M330 92c20-26 70-30 98-10 16-8 40-4 50 10z" fill="#4f9a55"/>
+    <path d="M392 78l5-44h14l5 44z" fill="#fffaf0"/><path d="M394.500 60l1.700-13h15.600l1.700 13z" fill="#d8261c"/><path d="M394 34h20l-10-12z" fill="#d8261c"/>
+    <path d="M590 104h56l-9 13h-37z" fill="#7b4a22"/><path d="M617 102V66l24 32zM613 102V74l-17 24z" fill="#fffaf0"/>
+    <g id="wave"><path d="M0 136q62-16 125 0t125 0 125 0 125 0 125 0 125 0 125 0 125 0v30H0z" fill="#fffaf0"/><path d="M0 145q62-16 125 0t125 0 125 0 125 0 125 0 125 0 125 0 125 0v60H0z" fill="#dcb46c"/></g>
+    <path d="M0 164q250-14 500-2t500-4v70H0z" fill="#eccb87"/>
+  </svg>
+  <div id="hole"><img id="chest" src="truhe.webp" alt=""></div><div id="mound"></div>
+  <div id="count" role="status"></div>
+</header>
+<main id="play">
+  <div id="grid" tabindex="0" role="application" aria-label="Buchstabengitter. Pfeiltasten bewegen, Eingabe setzt Anfang und Ende eines Wortes."></div>
+  <div id="side">
+    <p id="msg" role="status"></p>
+    <div class="row"><button id="bTip">Tipp</button><button id="bQuit">Zum Anfang</button></div>
+    <ul id="words"></ul>
+  </div>
+</main>
+
+<section class="card" id="start"><div>
+  <img src="momo-tipp.webp" alt="Momo hat eine Idee">
+  <h1>Buchstaben im Sand</h1>
+  <p>Wische über die versteckten Wörter. Mit jedem Wort gräbt Momo die Schatztruhe weiter aus.</p>
+  <div class="pick">
+    <label for="topic">Wörter</label><select id="topic"><option value="strand">Strand und Boote</option><option value="fuchs">Fuchsfelsen (Tiere)</option><option value="feuer">Lagerfeuerbucht (Zuhause)</option><option value="own">Eigene Wörter</option></select>
+    <label for="level">Größe</label><select id="level"><option value="0">klein: 5 Wörter, → ↓</option><option value="1">mittel: 7 Wörter, auch schräg</option><option value="2">groß: 9 Wörter, auch rückwärts</option></select>
+    <label for="mode">Hilfe</label><select id="mode"><option value="read">Wörter lesen</option><option value="hear">nur Bild und hören</option></select>
+  </div>
+  <div class="row"><button class="main" id="bGo">Los geht's</button><button id="bEdit">Eigene Wörter</button></div>
+</div></section>
+<section class="card" id="edit" hidden><div>
+  <h2>Eigene Wörter</h2>
+  <p>Ein Wort pro Zeile, gern mit Artikel. 3 bis 10 Buchstaben, mindestens 3 Wörter.</p>
+  <textarea id="own" aria-label="Eigene Wörter" spellcheck="false"></textarea>
+  <p id="own-info" role="status"></p>
+  <div class="row"><button class="main" id="bSave">Speichern</button><button id="bBack">Zurück</button></div>
+</div></section>
+<section class="card" id="end" hidden><div>
+  <div id="prize"><img src="momo-richtig.webp" alt="Momo jubelt"><img id="find" alt=""></div>
+  <h2>Ausgegraben!</h2>
+  <p id="end-p"></p>
+  <p>Diese Wörter hast du gefunden:<br><span id="list"></span></p>
+  <div class="row"><button class="main" id="bAgain">Neues Rätsel</button><button id="bHome">Zum Anfang</button></div>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.random,NS='http://www.w3.org/2000/svg';
+const load=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=R()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+// ---------- Wörter: aus lernwoerter-blank.json, hier später die Wortliste der App anschließen ----------
+const WORDS={
+strand:'der Anker ⚓|die Angel 🎣|das Boot 🛶|der Fisch 🐟|die Insel 🏝️|die Krabbe 🦀|der Mast ⛵|das Meer 🌊|die Muschel 🐚|das Paddel 🛶|die Planke 🪵|der Sand 🏖️|der Schatz 💰|das Schiff ⛵|das Segel ⛵|der Strand 🏖️|der Sturm 🌪️|das Tau 🪢|die Koralle 🪸|der Seestern ⭐|der Hai 🦈|die Flosse 🐠|der Seehund 🦭|tauchen 🤿|die Seekarte 🗺️|das Logbuch 📖',
+fuchs:'der Fuchs 🦊|die Katze 🐱|der Biber 🦫|das Schaf 🐑|die Spinne 🕸️|der Esel 🫏|der Hamster 🐹|die Biene 🐝|der Dachs 🦡|der Hund 🐕|die Eule 🦉|das Nest 🪺|der Wurm 🪱|der Hase 🐇|der Tiger 🐅|die Feder 🪶|der Käfer 🐞|das Huhn 🐔|die Schnecke 🐌|die Ente 🦆|die Maus 🐭|die Schlange 🐍|der Frosch 🐸|der Löwe 🦁|der Bär 🐻|die Ameise 🐜|der Igel 🦔|der Hirsch 🦌|die Kuh 🐄|die Pfote 🐾|der Pinguin 🐧',
+feuer:'die Vase 💐|die Küche 🍳|die Dusche 🚿|das Geschenk 🎁|die Tasche 👜|der Füller 🖋️|die Schule 🏫|der Stift 🖍️|die Schere ✂️|der Tisch 🪵|die Decke 🛌|der Besen 🧹|die Puppe 🪆|die Treppe 🪜|die Socke 🧦|die Kerze 🕯️|das Bett 🛏️|das Haus 🏠|der Stuhl 🪑|das Heft 📓|das Bad 🛁|der Müll 🗑️|die Wäsche 🧺|der Pinsel 🖌️|der Spiegel 🪞|das Kissen 🛏️'};
+const parse=s=>{const m=s.trim().match(/^(?:(der|die|das)\s+)?([A-Za-zÄÖÜäöüß]{3,10})(?:\s+(\S+))?$/);return m&&{a:m[1]||'',w:m[2],e:m[3]||''}};
+// eigene Zeilen haben kein Bild: nur Artikel und ein Wort
+const mine=s=>{const p=parse(s);return p&&!p.e?p:null};
+const big=w=>w.replace(/ß/g,'ẞ').toUpperCase(),back=s=>[...s].reverse().join('');
+const pool=()=>$('topic').value==='own'?load('sand-own','').split('\n').map(mine).filter(Boolean):WORDS[$('topic').value].split('|').map(parse);
+
+// ---------- Gitter bauen ----------
+const LEVEL=[{n:7,k:5,max:6,d:[[1,0],[0,1]]},{n:9,k:7,max:8,d:[[1,0],[0,1],[1,1],[1,-1]]},{n:10,k:9,max:10,d:[[1,0],[0,1],[1,1],[1,-1],[-1,0],[0,-1],[-1,-1],[-1,1]]}];
+const COL=['#ff8f70','#6fc6d6','#ffd23f','#9ccc65','#f48fb1','#b39ddb','#ffb74d','#80cbc4','#90b8f8'];
+// Zufallsbuchstaben dürfen kein Schimpfwort ergeben
+const BAD=/ARSCH|FICK|FOTZ|HURE|NUTTE|PENIS|SEX|PIMMEL|SCHEI|KACK|PISS|TITTE|WICHS|NAZI|HITLER|DEPP|IDIOT|MIST|DOOF|TOD|PORNO|MORD|SAU|KOTZ|DUMM|SCHWUL|FUCK|SHIT|NEGER/;
+const choose=()=>{const L=LEVEL[$('level').value],own=$('topic').value==='own',out=[];
+  for(const w of mix(pool())){const t=big(w.w);if(out.length===L.k)break;if(!own&&t.length>L.max)continue;
+    if(out.some(o=>{const u=big(o.w);return u.includes(t)||t.includes(u)||u.includes(back(t))||t.includes(back(u))||(w.e&&o.e===w.e)}))continue;out.push(w)}
+  return out};
+function build(ws){const L=LEVEL[$('level').value];let n=Math.max(L.n,...ws.map(w=>w.w.length));
+  for(let go=0;;go++){if(go>80){go=0;n++}
+    const g=Array(n*n).fill(''),put=[];
+    const ok=[...ws].sort((a,b)=>b.w.length-a.w.length).every(w=>{const t=[...big(w.w)],spots=[];
+      for(const[dx,dy]of L.d)for(let y=0;y<n;y++)for(let x=0;x<n;x++){const ex=x+dx*(t.length-1),ey=y+dy*(t.length-1);if(ex<0||ey<0||ex>=n||ey>=n)continue;
+        let hit=0;if(t.every((c,i)=>{const q=g[(y+dy*i)*n+x+dx*i];if(q===c)hit++;return!q||q===c})&&hit<t.length)spots.push({x,y,dx,dy,hit})}
+      if(!spots.length)return false;
+      // erst die Richtung würfeln, damit alle vorkommen; Kreuzungen ab und zu bevorzugen
+      const s0=spots[R()*spots.length|0],same=spots.filter(s=>s.dx===s0.dx&&s.dy===s0.dy),cross=spots.filter(s=>s.hit),s=cross.length&&R()<.45?cross[R()*cross.length|0]:same[R()*same.length|0];
+      t.forEach((c,i)=>g[(s.y+s.dy*i)*n+s.x+s.dx*i]=c);put.push({...w,t:t.join(''),x:s.x,y:s.y,dx:s.dx,dy:s.dy});return true});
+    if(!ok)continue;
+    const extra=ws.map(w=>big(w.w)).join('').replace(/[^ÄÖÜẞ]/g,''),abc='EEEEENNNNIIISSSRRRAAATTTDDHHUULLCGGMOBWFKZPV'+extra;
+    for(let f=0;f<60;f++){const h=g.map(c=>c||abc[R()*abc.length|0]),ls=lines(h,n);
+      if(ls.some(l=>BAD.test(l)))continue;
+      // jedes Wort soll genau einmal vorkommen
+      if(put.every(p=>ls.reduce((s,l)=>s+l.split(p.t).length-1,0)===(p.t===back(p.t)?2:1)))return{n,g:h,put:mix(put),found:[],seen:{}}}}}
+const lines=(g,n)=>{const o=[];const run=(x,y,dx,dy)=>{let s='';for(;x>=0&&y>=0&&x<n&&y<n;x+=dx,y+=dy)s+=g[y*n+x];o.push(s,back(s))};
+  for(let i=0;i<n;i++){run(0,i,1,0);run(i,0,0,1);run(i,0,1,1);run(i,0,-1,1);if(i){run(0,i,1,1);run(n-1,i,-1,1)}}return o};
+
+// ---------- Ton ----------
+let ac;const tone=(f,d=.2,v=.1)=>{try{ac??=new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),q=ac.createGain(),t=ac.currentTime;o.frequency.value=f;q.gain.setValueAtTime(v,t);q.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(q).connect(ac.destination);o.start();o.stop(t+d)}catch{}};
+const tune=a=>a.forEach((f,i)=>setTimeout(()=>tone(f,.3),i*110));
+const say=w=>{if(!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance((w.a+' '+w.w).trim());u.lang='de-DE';u.rate=.8;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('de'));if(v)u.voice=v;speechSynthesis.speak(u)}catch{}};
+
+// ---------- Anzeige ----------
+let G=null,view='start',from=null,drag=false,cur=0,sel=null,kbd=false;
+const show=v=>{view=v;for(const i of['start','edit','end'])$(i).hidden=i!==v;$('play').inert=v!=='play'};
+const ln=(s,e,c,o=.9)=>{const l=document.createElementNS(NS,'line'),n=G.n,p=(k,i)=>i?(k/n|0)+.5:k%n+.5;for(const[a,b]of[['x1',p(s,0)],['y1',p(s,1)],['x2',p(e,0)+.001],['y2',p(e,1)]])l.setAttribute(a,b);l.style.stroke=c;l.style.opacity=o;return l};
+const cells=p=>[...p.t].map((_,i)=>(p.y+p.dy*i)*G.n+p.x+p.dx*i);
+function draw(){const n=G.n,hear=$('mode').value==='hear';$('grid').style.setProperty('--n',n);
+  const svg=document.createElementNS(NS,'svg');svg.setAttribute('viewBox',`0 0 ${n} ${n}`);
+  G.found.forEach(i=>{const c=cells(G.put[i]);svg.append(ln(c[0],c.at(-1),COL[i%9]))});
+  const box=[...G.g].map(c=>{const b=document.createElement('b');b.textContent=c;return b});
+  G.found.forEach(i=>cells(G.put[i]).forEach(k=>box[k].classList.add('in')));
+  $('grid').replaceChildren(svg,...box);mark();
+  $('words').replaceChildren(...G.put.map((p,i)=>{const li=document.createElement('li'),b=document.createElement('button'),on=G.found.includes(i),s=document.createElement('span');
+    if(p.e){const e=document.createElement('i');e.textContent=p.e;b.append(e)}
+    if(hear&&!on){s.className='hid';s.textContent='•'.repeat(p.w.length);b.setAttribute('aria-label',`Wort ${i+1} anhören, ${p.w.length} Buchstaben`)}
+    else{if(p.a){const a=document.createElement('small');a.textContent=p.a+' ';s.append(a)}s.append(p.w)}
+    b.append(s);if(on){b.style.background=COL[i%9];b.append('✓')}b.onclick=()=>say(p);li.append(b);return li}));
+  const k=G.found.length,m=G.put.length;$('count').textContent=`${k} von ${m} Wörtern`;
+  $('chest').style.transform=`translateY(${82-82*k/m}%)`}
+// laufende Auswahl einzeichnen
+function mark(){const g=$('grid'),svg=g.firstChild;if(!svg)return;svg.querySelector('.sel')?.remove();g.querySelectorAll('.cur').forEach(b=>b.classList.remove('cur'));
+  if(from!=null){const l=ln(from,sel??from,'#fffaf0',.95);l.classList.add('sel');svg.append(l)}
+  if(kbd&&document.activeElement===g)g.children[cur+1].classList.add('cur')}
+// Ende auf die nächste der acht Richtungen einrasten
+function snap(a,x,y){const n=G.n,ax=a%n,ay=a/n|0,vx=x-ax-.5,vy=y-ay-.5;if(Math.hypot(vx,vy)<.5)return a;
+  const w=Math.round(Math.atan2(vy,vx)/(Math.PI/4))*Math.PI/4,dx=Math.round(Math.cos(w)),dy=Math.round(Math.sin(w));
+  let k=Math.round((vx*dx+vy*dy)/(dx*dx+dy*dy));while(k>0&&(ax+dx*k<0||ay+dy*k<0||ax+dx*k>=n||ay+dy*k>=n))k--;return(ay+dy*k)*n+ax+dx*k}
+const text=s=>$('msg').textContent=s;
+function check(a,b){const n=G.n,X=b%n-a%n,Y=(b/n|0)-(a/n|0),len=Math.max(Math.abs(X),Math.abs(Y));let s='';for(let i=0;i<=len;i++)s+=G.g[a+Math.sign(Y)*i*n+Math.sign(X)*i];
+  const i=G.put.findIndex(p=>p.t===s||p.t===back(s));from=sel=null;
+  if(i<0||G.found.includes(i)){text(i<0?`${s} steht nicht auf der Liste.`:'Das Wort hast du schon.');tone(170,.2);const g=$('grid');g.classList.remove('no');void g.offsetWidth;g.classList.add('no');mark();return}
+  G.found.push(i);const p=G.put[i];text(`Gefunden: ${(p.a+' '+p.w).trim()}!`);tune([523,659,784]);say(p);draw();
+  if(G.found.length===G.put.length){const now=G;setTimeout(()=>{if(G===now&&view==='play')finish()},1600)}}
+const FIND=[['anker','einen alten Anker'],['koralle','eine rote Koralle'],['krabbe','eine freche Krabbe'],['muschel','eine schöne Muschel'],['schiffsglocke','eine goldene Schiffsglocke'],['seestern','einen Seestern']];
+function finish(){const[f,t]=FIND[G.prize??=R()*FIND.length|0];$('find').src=`fund-${f}.webp`;$('find').alt='';$('end-p').textContent=`In der Truhe findet Momo ${t}.`;
+  $('list').textContent=G.put.map(p=>(p.a+' '+p.w).trim()).join(', ');tune([523,659,784,1047]);show('end');$('bAgain').focus()}
+
+// ---------- Bedienung ----------
+const at=e=>{const r=$('grid').getBoundingClientRect(),f=(v,a,w)=>Math.max(0,Math.min(G.n-.01,(v-a)/w*G.n));return[f(e.clientX,r.left,r.width),f(e.clientY,r.top,r.height)]};
+const grid=$('grid');let moved=false;
+grid.addEventListener('pointerdown',e=>{if(!G||!e.isPrimary)return;grid.setPointerCapture(e.pointerId);kbd=false;drag=true;moved=false;const[x,y]=at(e),k=(y|0)*G.n+(x|0);
+  if(from==null){from=k;sel=null}else{sel=snap(from,x,y);moved=true;if(sel!==k){from=k;sel=null;moved=false}}tone(330,.06,.05);mark()});
+grid.addEventListener('pointermove',e=>{if(!drag)return;const[x,y]=at(e),s=snap(from,x,y);if(s!==(sel??from)){sel=s;if(s!==from)moved=true;mark()}});
+// Wischen oder erst den ersten, dann den letzten Buchstaben antippen
+grid.addEventListener('pointerup',()=>{if(!drag)return;drag=false;if(moved&&sel!=null&&sel!==from)check(from,sel);else if(moved){from=sel=null;mark()}else text('Jetzt bis zum letzten Buchstaben wischen oder ihn antippen.')});
+grid.addEventListener('pointercancel',()=>{drag=false;from=sel=null;mark()});
+grid.addEventListener('keydown',e=>{if(!G)return;const n=G.n,x=cur%n,y=cur/n|0,d={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]}[e.key];
+  if(d){cur=Math.max(0,Math.min(n-1,y+d[1]))*n+Math.max(0,Math.min(n-1,x+d[0]));text(G.g[cur])}
+  else if(e.key==='Enter'||e.key===' '){if(from==null)from=cur;else if(sel!=null&&sel!==from){check(from,sel);e.preventDefault();return}else from=sel=null}
+  else if(e.key==='Escape')from=sel=null;else return;
+  e.preventDefault();kbd=true;if(from!=null)sel=snap(from,cur%n+.5,(cur/n|0)+.5);mark()});
+grid.addEventListener('blur',()=>mark());
+// Tipp: erst der Anfangsbuchstabe, beim nächsten Mal auch der zweite
+$('bTip').onclick=()=>{const i=G.put.findIndex((_,i)=>!G.found.includes(i)&&G.seen[i]===1),j=i>=0?i:G.put.findIndex((_,i)=>!G.found.includes(i));if(j<0)return;
+  const p=G.put[j];G.seen[j]=Math.min(2,(G.seen[j]||0)+1);grid.querySelectorAll('.tip').forEach(b=>b.classList.remove('tip'));
+  cells(p).slice(0,G.seen[j]).forEach(k=>grid.children[k+1].classList.add('tip'));
+  text($('mode').value==='hear'?(G.seen[j]===1?'Hier fängt das Wort an, das du hörst.':'In diese Richtung geht es weiter.'):G.seen[j]===1?`Hier fängt „${p.w}“ an.`:`In diese Richtung geht „${p.w}“ weiter.`);say(p)};
+const begin=()=>{const ws=choose();if(ws.length<3){openEdit('Bitte zuerst mindestens 3 verschiedene Wörter eintragen.');return}
+  G=build(ws);from=sel=null;cur=0;text($('mode').value==='hear'?'Tippe auf ein Bild und hör dir das Wort an.':'Wische über ein Wort.');draw();show('play');scrollTo(0,0)};
+const openEdit=t=>{$('own').value=load('sand-own','der Strand\nder Eimer\ndie Schaufel\ndas Wasser\nbaden\ngraben\nspielen');$('own-info').textContent=t||'';show('edit')};
+$('bGo').onclick=$('bAgain').onclick=begin;$('bQuit').onclick=$('bHome').onclick=$('bBack').onclick=()=>show('start');$('bEdit').onclick=()=>openEdit();
+$('bSave').onclick=()=>{const l=$('own').value.split('\n').map(s=>s.trim()).filter(Boolean),bad=l.find(s=>!mine(s));
+  if(bad){$('own-info').textContent=`„${bad}“ geht nicht. Bitte nur ein Wort mit 3 bis 10 Buchstaben.`;return}
+  if(new Set(l.map(s=>big(parse(s).w))).size<3){$('own-info').textContent='Bitte mindestens 3 verschiedene Wörter eintragen.';return}
+  save('sand-own',l.join('\n'));$('topic').value='own';save('sand-topic','own');show('start')};
+for(const k of['topic','level','mode']){const s=$(k),d=s.value;s.value=load('sand-'+k,d);if(!s.value)s.value=d;s.onchange=()=>save('sand-'+k,s.value)}
+const boot=d=>{if(d?.G){G=d.G;draw();if(G.found.length===G.put.length)finish();else show('play')}else{G=build(choose().length>2?choose():WORDS.strand.split('|').slice(0,5).map(parse));draw();$('count').textContent='';if(d?.own!=null){openEdit();$('own').value=d.own}else show('start')}};
+const hot=window.claude?.hot;hot?.snapshot(()=>view==='play'||view==='end'?{G}:view==='edit'?{own:$('own').value}:{});
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script></body></html>
