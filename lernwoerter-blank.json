@@ -24951,12 +24951,12 @@
       "plural": "Mäuseschwerter",
       "emoji": "🗡️",
       "strategie": [
-        "Ableiten: Maus → Mäuse",
+        "Ableiten: die Maus",
         "Verlängern: die Mäuseschwerter"
       ],
       "tags": [],
       "grundwortschatz": null,
-      "schwierigkeit": 4,
+      "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
   }
