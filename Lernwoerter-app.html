@@ -5,7 +5,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Lernwörter-App</title>
  <!-- Manuelle Versionsnummer, wird unter „Settings“ angezeigt. -->
- <meta name="app-version" content="1.10.0">
+ <meta name="app-version" content="1.10.1">
  <meta name="theme-color" content="#f8fafc">
  <link rel="icon" type="image/png" href="./Momo_Maus.png">
  <link rel="apple-touch-icon" href="./Momo_Maus.png">
@@ -10381,7 +10381,7 @@ function revealWord() {
     return `<span class="fehlt-bild">${gegenstandBildHtml(f.name)}</span>`;
   }
 
-  // Insel angetippt: laufende Expedition fortsetzen oder nach Rückfrage starten
+  // Insel angetippt: nach Rückfrage die Expedition starten oder fortsetzen
   async function expeditionAntippen(insel) {
     let daten = ladeExpeditionen();
     if (!daten.laufend[insel]) {
@@ -10395,14 +10395,14 @@ function revealWord() {
         alert('Die Expedition konnte nicht gespeichert werden.');
         return;
       }
-    } else if (inselFunde(insel).length) {
-      // Läuft schon: Das Fenster kommt nur, wenn es dort auch einen Fund zu sehen gibt
+    } else {
+      // Läuft schon: Auch dann fragt das Fenster jedes Mal, niemand landet ungefragt bei den Lernwörtern (01.01.2027)
       const exp = daten.laufend[insel];
       const { fertig, gesamt } = ExpeditionModule.fortschritt(state.words, exp);
       const name = ExpeditionModule.muenzeInfo(exp.muenze)?.name || '';
       const rest = gesamt - fertig;
       if (!await expeditionFenster({ insel, muenze: exp.muenze, frage: true, titel: `Expedition ${InselName.zu(insel)}`,
-        text: `Noch ${rest} ${rest === 1 ? 'Wort' : 'Wörter'} bis zur ${name}-Münze!`, knopf: '⛵ Weitersegeln' })) return;
+        text: `Noch ${rest} ${rest === 1 ? 'Wort' : 'Wörter'} bis zur ${name}-Münze!`, knopf: '⛵ Leinen los!' })) return;
     }
     document.getElementById('karte-dialog').close();
     state.expeditionInsel = insel;
