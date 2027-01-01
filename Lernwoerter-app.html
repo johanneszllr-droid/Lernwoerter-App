@@ -5,7 +5,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Lernwörter-App</title>
  <!-- Manuelle Versionsnummer, wird unter „Settings“ angezeigt. -->
- <meta name="app-version" content="1.10.4">
+ <meta name="app-version" content="1.11.0">
  <meta name="theme-color" content="#f8fafc">
  <link rel="icon" type="image/png" href="./Momo_Maus.png">
  <link rel="apple-touch-icon" href="./Momo_Maus.png">
@@ -536,6 +536,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .papagei-plaene { margin: 0 0 16px; padding: 0; list-style: none; display: grid; gap: 10px; }
 .papagei-plaene li { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; padding: 10px; border-radius: 14px; background: #fffaf0; color: #3b2a14; }
 .papagei-plaene b { font-size: 22px; color: #92400e; }
+.papagei-wozu { flex-basis: 100%; margin: 4px 0 0; font-size: 16px; line-height: 1.4; text-align: center; }
 .papagei-plaene:empty { display: none; }
 .papagei-plaene-knopf { display: block; margin: 0 auto 14px; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 12px; background: #fffaf0; color: #78350f; font: inherit; font-size: 16px; font-weight: 700; cursor: pointer; }
 .papagei-plaene-knopf[hidden] { display: none; }
@@ -1430,7 +1431,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
     <h3>Nutzungsbedingungen &amp; Lizenz:</h3>
     <p>Die Lernwörter-App ist ein kostenloses, nicht-kommerzielles Lernprojekt. Die Nutzung ist ausschließlich für private und bildungsbezogene Zwecke gestattet. Jegliche kommerzielle Nutzung, der gewerbliche Weiterverkauf oder die ungenehmigte Weiterverbreitung des Codes oder veränderter Versionen sind untersagt.</p>
     <h3>Haftungsausschluss (Disclaimer):</h3>
-    <p>Die Software wird im Ist-Zustand („as is“) und ohne jegliche ausdrückliche oder implizierte Gewährleistung bereitgestellt. Die Nutzung erfolgt vollständig auf eigene Gefahr. Der Autor übernimmt keinerlei Haftung für direkte oder indirekte Schäden, Datenverluste, Funktionsfehler oder sonstige Folgeschäden, die durch die Ausführung oder Nutzung der Software entstehen.</p>
+    <p>Die Software wird im Ist-Zustand („as is“) und ohne jegliche ausdrückliche oder implizierte Gewährleistung bereitgestellt. Die Nutzung erfolgt vollständig auf eigene Gefahr. Soweit gesetzlich zulässig, übernimmt der Autor keine Haftung für direkte oder indirekte Schäden, Datenverluste, Funktionsfehler oder sonstige Folgeschäden, die durch die Ausführung oder Nutzung der Software entstehen.</p>
    </article>
   </section>
  </div>
@@ -2700,17 +2701,16 @@ const LeitnerModule = (() => {
     return auswahl[Math.floor(Math.random() * auswahl.length)].idx;
   }
 
+  // Wörter, die als Nächstes aus dem Hafen in die freien Plätze von Box 1 rücken würden (ändert nichts)
   // gesperrt(word): Wort darf (noch) nicht nachrücken, z. B. Gegenstands-Wörter, die das Kind nicht hat
+  function nachrueckende(wordList, gesperrt = () => false) {
+    const frei = MAX_BOX_ONE_WORDS - wordList.filter(word => word.userdaten?.box === 1).length;
+    return frei > 0 ? wordList.filter(word => word.userdaten?.box === 0 && !gesperrt(word)).slice(0, frei) : [];
+  }
+
   function refillBoxOneFromStorage(wordList, gesperrt = () => false) {
-    const promotedWords = [];
-    let boxOneCount = wordList.filter(word => word.userdaten?.box === 1).length;
-    while (boxOneCount < MAX_BOX_ONE_WORDS) {
-      const waitingWord = wordList.find(word => word.userdaten?.box === 0 && !gesperrt(word));
-      if (!waitingWord) break;
-      waitingWord.userdaten.box = 1;
-      promotedWords.push(waitingWord);
-      boxOneCount++;
-    }
+    const promotedWords = nachrueckende(wordList, gesperrt);
+    promotedWords.forEach(word => { word.userdaten.box = 1; });
     return promotedWords;
   }
 
@@ -2749,7 +2749,7 @@ const LeitnerModule = (() => {
     return { total: wordList.length, counts };
   }
 
-  return { isDue, tageBisFaellig, pickNextIndex, evaluateAnswer, refillBoxOneFromStorage, getBoxLabel, getStats, MAX_BOX_ONE_WORDS };
+  return { isDue, tageBisFaellig, pickNextIndex, evaluateAnswer, nachrueckende, refillBoxOneFromStorage, getBoxLabel, getStats, MAX_BOX_ONE_WORDS };
 })();
 
 // ============================================================================
@@ -3432,7 +3432,7 @@ const RangModule = (() => {
 const GEGENSTAND_DATEN = {
   stand: "01.01.2027",
   // alle Gegenstände der ersten Fassung in Board-Reihenfolge (F-38)
-  namen: ["Stoff", "Schnur", "Piratenhemd", "Leder", "Nagel", "Hammer", "Stiefel", "Treibholz", "Säge", "Planke", "Teer", "Boot", "Hobel", "Brett", "Paddel", "Ruderboot", "Schaufel", "Wabe", "Wachs", "Honig", "Kerze", "Kompassgehäuse", "Kompassnadel", "Kompass", "Pottasche", "Muschel", "Stein", "Mörser", "Kalk", "Quarzsand", "Lehm", "Lehmofen", "Kohle", "Glas", "Fernrohr", "Steuerrad", "Segeltuch", "Segel", "Seil", "Küstensegler", "Laterne", "Spitzhacke", "Hartkeks", "Gewürzbeutel", "Salz", "Sanduhr", "Kupfererz", "Kupfer", "Kupferkessel", "Medizin", "Zitrone", "Sextant", "Seekarte", "Zink", "Messing", "Sturmsegel", "Kiel", "Sturmsegler", "Kork", "Rettungsring", "Öl", "Sturmlaterne", "Logbuch", "Zinn", "Ziegel", "Blasebalg", "Schmelzofen", "Bronze", "Schiffsglocke", "Gold", "Galionsfigur", "Achterdeck", "Anker", "Mast", "Takelage", "Krähennest", "Fregatte", "Goldlaterne", "Fackel", "Fass", "Salpeter", "Schwefel", "Schwarzpulver", "Zündschnur", "Sprengladung", "Kapitänskajüte", "Piratenkodex", "Eisenerz", "Schamottstein", "Doppelter Blasebalg", "Hochofen", "Eisen", "Stahl", "Harpune", "Blei", "Linse", "Scheinwerfer", "Goldkompass", "Admiralssäbel", "Pistole", "Aquarium", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Angelhaken", "Angel", "Wurm", "Fisch", "Goldfisch", "Meerwasseraquarium", "Dreispitz", "Taschenuhr", "Schiffschronometer", "Ambra", "Süßholz", "Duftöl", "Flakon", "Parfüm", "Panzerung", "Kanone", "Enterhaken", "Teleskop", "Sternwarte", "Expeditionsschiff", "Kanonenkugel", "Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett", "Lupe", "Bullauge", "Spiegel", "Periskop", "U-Boot", "Papagei", "Faustkeil", "Höhlenbild", "Holzfigur", "Eichelbecher", "Lederball", "Knochenflöte", "Himmelsscheibe", "Mäuseschwert", "Sphinx", "Steintafel", "Zahnrad", "Schachfigur", "Sternkarte", "Siegelring", "Goldkäse", "Muschelhorn", "Tonkrug", "Wasseruhr", "Kristallauge", "Sonnenscheibe"],
+  namen: ["Stoff", "Schnur", "Piratenhemd", "Leder", "Nagel", "Hammer", "Stiefel", "Treibholz", "Säge", "Planke", "Teer", "Boot", "Hobel", "Brett", "Paddel", "Ruderboot", "Schaufel", "Wabe", "Wachs", "Honig", "Kerze", "Kompassgehäuse", "Kompassnadel", "Kompass", "Pottasche", "Muschel", "Stein", "Mörser", "Kalk", "Quarzsand", "Lehm", "Lehmofen", "Kohle", "Glas", "Fernrohr", "Steuerrad", "Segeltuch", "Segel", "Seil", "Küstensegler", "Laterne", "Spitzhacke", "Hartkeks", "Gewürzbeutel", "Salz", "Sanduhr", "Kupfererz", "Kupfer", "Kupferkessel", "Medizin", "Zitrone", "Sextant", "Seekarte", "Zink", "Messing", "Sturmsegel", "Kiel", "Sturmsegler", "Kork", "Rettungsring", "Öl", "Sturmlaterne", "Logbuch", "Zinn", "Ziegel", "Blasebalg", "Schmelzofen", "Bronze", "Schiffsglocke", "Gold", "Galionsfigur", "Achterdeck", "Anker", "Mast", "Takelage", "Krähennest", "Fregatte", "Goldlaterne", "Fackel", "Fass", "Salpeter", "Schwefel", "Schwarzpulver", "Zündschnur", "Sprengladung", "Kapitänskajüte", "Piratenkodex", "Eisenerz", "Schamottstein", "Doppelter Blasebalg", "Hochofen", "Eisen", "Stahl", "Harpune", "Blei", "Linse", "Scheinwerfer", "Goldkompass", "Admiralssäbel", "Pistole", "Aquarium", "Krabbe", "Kleinkrake", "Seestern", "Koralle", "Angelhaken", "Angel", "Wurm", "Fisch", "Goldfisch", "Meerwasseraquarium", "Dreispitz", "Taschenuhr", "Schiffschronometer", "Ambra", "Süßholz", "Duftöl", "Flakon", "Parfüm", "Panzerung", "Kanone", "Enterhaken", "Teleskop", "Sternwarte", "Expeditionsschiff", "Kanonenkugel", "Globus", "Astrolabium", "Stechzirkel", "Schatzkarte", "Kraken-Ei", "Kristallschädel", "Walskelett", "Lupe", "Bullauge", "Spiegel", "Periskop", "U-Boot", "Papagei", "Faustkeil", "Höhlenbild", "Holzfigur", "Eichelbecher", "Lederball", "Knochenflöte", "Himmelsscheibe", "Ritterhelm", "Sphinx", "Steintafel", "Zahnrad", "Schachfigur", "Sternkarte", "Flugmaschine", "Goldkäse", "Muschelhorn", "Tonkrug", "Wasseruhr", "Kristallauge", "Sonnenscheibe", "Mäuseschwert", "Siegelring"],
   // Rezepte: Zutaten werden nicht verbraucht (F-33); schiff = Schiffs-Rezept
   rezepte: [
     {"ergebnis": "Piratenhemd", "zutaten": ["Stoff", "Schnur"]},
@@ -3525,11 +3525,11 @@ const GEGENSTAND_DATEN = {
   // Begleiter (F-47): Name → Rang, bei dessen Erreichen er zufliegt (Wort in Box 1, ab Box 2 Gefährte)
   begleiter: {"Papagei": "Schiffsjunge"},
   // Artefakte je Insel (F-55): ausgegraben, sobald die Münze der Insel erobert ist
-  artefakteJeInsel: {"Gemeinschaft": [{"name": "Faustkeil", "muenze": "gold", "klipp": "Mit so einem Stein hat alles angefangen! In der Steinzeit war das Messer und Werkzeug zugleich. Nimm ihn mal in die Hand. Viel zu klein für dich! Er passt nur in eine Mäusepfote. Unsere Urahnen haben ihn mit viel Geduld zurechtgeschlagen."}], "Tiere": [{"name": "Höhlenbild", "muenze": "gold", "klipp": "Das haben unsere Urahnen gemalt, vor vielen tausend Jahren in der Steinzeit. Schreiben konnte damals noch keine Maus. Also haben sie ihre Geschichten an die Wand gemalt!"}], "Wald": [{"name": "Holzfigur", "muenze": "gold", "klipp": "Die haben unsere Urahnen geschnitzt, als sie noch in Höhlen wohnten. Da gab es noch keinen König und kein einziges Schiff. Älter als jeder Käse, hehe!"}], "Essen&Trinken": [{"name": "Eichelbecher", "muenze": "gold", "klipp": "Ein Becher, geschnitzt wie eine Eichel! Da passt nur ein einziger Schluck hinein. So kleine Becher sind nur für Mäuse! Und schau, wie fein er gearbeitet ist: jede Schuppe am Rand, jedes Blatt! Daraus haben unsere Urahnen in ihren ersten Dörfern Beerensaft getrunken. Prost!"}], "Sport": [{"name": "Lederball", "muenze": "gold", "klipp": "Ein Ball aus Leder! Damit haben die Mäuse schon vor über zweitausend Jahren gespielt. Und gestritten, ob der Ball im Tor war, hehe!"}], "Körper": [{"name": "Knochenflöte", "muenze": "gold", "klipp": "Flöten aus Knochen gab es schon in der Steinzeit. Sie gehören zu den ältesten Instrumenten der Welt! Sieh dir die Löcher an. Dein Finger deckt gleich drei auf einmal zu! Darauf können nur Mäusepfoten spielen. Damit haben unsere Urahnen am Feuer Musik gemacht."}], "Herbst": [{"name": "Himmelsscheibe", "muenze": "gold", "klipp": "Sonne, Mond und Sterne auf Bronze! Die ist aus der Bronzezeit, gleich nach der Steinzeit. Sie ist so klein wie ein Knopf, und doch sitzt jeder Stern an seinem Platz. So fein arbeiten nur Mäusepfoten! Kalender aus Papier gab es nicht. Die Mäuse haben in den Himmel geschaut, um die Jahreszeiten zu erkennen."}], "Winter": [{"name": "Mäuseschwert", "muenze": "gold", "klipp": "Ein Mäuseschwert aus der Bronzezeit! Damit haben unsere Wachen das Reich beschützt. Sogar die Katzen hatten Respekt!"}], "Sommer": [{"name": "Sphinx", "muenze": "gold", "klipp": "Halb Löwe, halb Maus! Solche Figuren haben im alten Ägypten Tempel und Gräber bewacht. Unsere Seefahrer waren bestimmt dort zu Besuch. Ganz echt!"}], "Fremdwörter": [{"name": "Steintafel", "muenze": "gold", "klipp": "Das ist die alte Mäuseschrift! Papier gab es noch nicht, darum haben sie die Zeichen in Stein geritzt. Lesen kann ich sie nicht. Das konnte nur noch meine Großmutter."}], "Wüste": [{"name": "Zahnrad", "muenze": "gold", "klipp": "Ein Zahnrad! Mäuse und Zähne, das passt. Es ist kleiner als dein Fingernagel, und doch ist jeder Zahn gleich groß. Das hat eine Maus gefeilt, mit ganz ruhiger Pfote! Es steckte in einer Maschine unserer Erfinder. Dreht sich ein Rad, dreht sich das nächste mit. Da staunst du!"}], "Länder": [{"name": "Schachfigur", "muenze": "gold", "klipp": "Ein Mäusekönig aus einem Schachspiel! Im Mittelalter hat man an vielen Königshöfen Schach gespielt. Ich verliere ja immer. Aber nur, weil ich die Figuren anknabbere!"}], "Zeit": [{"name": "Sternkarte", "muenze": "gold", "klipp": "Eine Sternkarte! Siehst du, wie fein die Linien sind? Die hat eine Maus mit einem Schnurrhaar gezeichnet. Du brauchst fast eine Lupe dafür! Nach den Sternen haben unsere Seefahrer nachts den Weg gefunden, ganz ohne Kompass. Schlaue Mäuse waren das!"}], "Technik": [{"name": "Siegelring", "muenze": "gold", "klipp": "Ein Siegelring! Damit hat König Pakuzuma Beschlüsse besiegelt: ein Klecks Wachs, Ring drauf, fertig. Dann galt es für alle Mäuse im ganzen Reich!"}], "Weltall": [{"name": "Goldkäse", "muenze": "gold", "klipp": "Ein Goldkäse aus der Zeit von König Pakuzuma! Den hat er nur an Festtagen gezeigt. Menschen machen aus Gold Kronen. Nur Mäuse kommen auf die Idee, daraus einen Käse zu machen! Schmeckt nach nichts, glänzt aber herrlich!"}], "Meer": [{"name": "Muschelhorn", "muenze": "gold", "klipp": "Tuuut! Mit dem Horn haben sich die Mäuse auf ihren Schiffen im Nebel gerufen. Man sagt, damit kann man Geister verscheuchen. Oder rufen! Also blas lieber nicht um Mitternacht hinein."}]},
+  artefakteJeInsel: {"Gemeinschaft": [{"name": "Faustkeil", "muenze": "gold", "klipp": "Mit so einem Stein hat alles angefangen! In der Steinzeit war das Messer und Werkzeug zugleich. Nimm ihn mal in die Hand. Viel zu klein für dich! Er passt nur in eine Mäusepfote. Unsere Urahnen haben ihn mit viel Geduld zurechtgeschlagen."}], "Tiere": [{"name": "Höhlenbild", "muenze": "gold", "klipp": "Das haben unsere Urahnen gemalt, vor vielen tausend Jahren in der Steinzeit. Schreiben konnte damals noch keine Maus. Also haben sie ihre Geschichten an die Wand gemalt!"}], "Wald": [{"name": "Holzfigur", "muenze": "gold", "klipp": "Die haben unsere Urahnen geschnitzt, als sie noch in Höhlen wohnten. Da gab es noch keinen König und kein einziges Schiff. Älter als jeder Käse, hehe!"}], "Essen&Trinken": [{"name": "Eichelbecher", "muenze": "gold", "klipp": "Ein Becher, geschnitzt wie eine Eichel! Da passt nur ein einziger Schluck hinein. So kleine Becher sind nur für Mäuse! Und schau, wie fein er gearbeitet ist: jede Schuppe am Rand, jedes Blatt! Daraus haben unsere Urahnen in ihren ersten Dörfern Beerensaft getrunken. Prost!"}], "Sport": [{"name": "Lederball", "muenze": "gold", "klipp": "Ein Ball aus Leder! Damit haben die Mäuse schon vor über zweitausend Jahren gespielt. Und gestritten, ob der Ball im Tor war, hehe!"}], "Körper": [{"name": "Knochenflöte", "muenze": "gold", "klipp": "Flöten aus Knochen gab es schon in der Steinzeit. Sie gehören zu den ältesten Instrumenten der Welt! Sieh dir die Löcher an. Dein Finger deckt gleich drei auf einmal zu! Darauf können nur Mäusepfoten spielen. Damit haben unsere Urahnen am Feuer Musik gemacht."}], "Herbst": [{"name": "Himmelsscheibe", "muenze": "gold", "klipp": "Sonne, Mond und Sterne auf Bronze! Die ist aus der Bronzezeit, gleich nach der Steinzeit. Sie ist so klein wie ein Knopf, und doch sitzt jeder Stern an seinem Platz. So fein arbeiten nur Mäusepfoten! Kalender aus Papier gab es nicht. Die Mäuse haben in den Himmel geschaut, um die Jahreszeiten zu erkennen."}], "Winter": [{"name": "Ritterhelm", "muenze": "gold", "klipp": "Ein Ritterhelm mit Platz für zwei große Ohren! Den hat ganz sicher kein Mensch getragen. Unsere Ritter haben damit die Burg beschützt. Nur schnell essen konnten sie darin nicht. Erst Klappe hoch, dann Käse rein!"}], "Sommer": [{"name": "Sphinx", "muenze": "gold", "klipp": "Halb Löwe, halb Maus! Solche Figuren haben im alten Ägypten Tempel und Gräber bewacht. Unsere Seefahrer waren bestimmt dort zu Besuch. Ganz echt!"}], "Fremdwörter": [{"name": "Steintafel", "muenze": "gold", "klipp": "Das ist die alte Mäuseschrift! Papier gab es noch nicht, darum haben sie die Zeichen in Stein geritzt. Lesen kann ich sie nicht. Das konnte nur noch meine Großmutter."}], "Wüste": [{"name": "Zahnrad", "muenze": "gold", "klipp": "Ein Zahnrad! Mäuse und Zähne, das passt. Es ist kleiner als dein Fingernagel, und doch ist jeder Zahn gleich groß. Das hat eine Maus gefeilt, mit ganz ruhiger Pfote! Es steckte in einer Maschine unserer Erfinder. Dreht sich ein Rad, dreht sich das nächste mit. Da staunst du!"}], "Länder": [{"name": "Schachfigur", "muenze": "gold", "klipp": "Ein Mäusekönig aus einem Schachspiel! Im Mittelalter hat man an vielen Königshöfen Schach gespielt. Ich verliere ja immer. Aber nur, weil ich die Figuren anknabbere!"}], "Zeit": [{"name": "Sternkarte", "muenze": "gold", "klipp": "Eine Sternkarte! Siehst du, wie fein die Linien sind? Die hat eine Maus mit einem Schnurrhaar gezeichnet. Du brauchst fast eine Lupe dafür! Nach den Sternen haben unsere Seefahrer nachts den Weg gefunden, ganz ohne Kompass. Schlaue Mäuse waren das!"}], "Technik": [{"name": "Flugmaschine", "muenze": "gold", "klipp": "Eine Flugmaschine! Die Flügel hat sich ein Erfinder von den Fledermäusen abgeguckt. Vor ungefähr fünfhundert Jahren hat auch ein Mensch so etwas gezeichnet: Leonardo da Vinci. Ob unsere damit geflogen sind? Na ja … runter ging es immer, hehe!"}], "Weltall": [{"name": "Goldkäse", "muenze": "gold", "klipp": "Ein Goldkäse aus der Zeit von König Pakuzuma! Den hat er nur an Festtagen gezeigt. Menschen machen aus Gold Kronen. Nur Mäuse kommen auf die Idee, daraus einen Käse zu machen! Schmeckt nach nichts, glänzt aber herrlich!"}], "Meer": [{"name": "Muschelhorn", "muenze": "gold", "klipp": "Tuuut! Mit dem Horn haben sich die Mäuse auf ihren Schiffen im Nebel gerufen. Man sagt, damit kann man Geister verscheuchen. Oder rufen! Also blas lieber nicht um Mitternacht hinein."}]},
   // Früher auffindbare Artefakte: kein neuer Fund mehr, bleiben aber in der Sammlung
-  alteArtefakte: ["Tonkrug", "Wasseruhr", "Kristallauge", "Sonnenscheibe"],
+  alteArtefakte: ["Tonkrug", "Wasseruhr", "Kristallauge", "Sonnenscheibe", "Mäuseschwert", "Siegelring"],
   // Bilddatei in images/items/ (ohne .webp); fehlt ein Eintrag, zeigt die App einen Platzhalter
-  bilder: {"Stoff": "Stoff", "Schnur": "Schnur", "Piratenhemd": "Kleidung", "Leder": "Leder", "Nagel": "Nägel", "Hammer": "Hammer", "Stiefel": "Stiefel", "Treibholz": "Treibholz", "Säge": "Säge", "Planke": "Planke", "Teer": "Teer", "Boot": "Boot", "Hobel": "Hobel", "Brett": "Brett", "Paddel": "Paddel", "Ruderboot": "Ruderboot", "Schaufel": "Schaufel", "Wabe": "Wabe", "Wachs": "Wachs", "Honig": "Honig", "Kerze": "Kerze", "Kompassgehäuse": "Kompassgehäuse", "Kompassnadel": "Kompassnadel", "Kompass": "Kompass", "Pottasche": "Pottasche", "Muschel": "Muschel", "Stein": "Stein", "Mörser": "Mörser", "Kalk": "Kalk", "Quarzsand": "Quarz", "Lehm": "Lehm", "Lehmofen": "Lehmofen", "Kohle": "Kohle", "Glas": "Glas", "Fernrohr": "Fernrohr", "Steuerrad": "Steuerrad", "Segeltuch": "Segeltuch", "Segel": "Segel", "Seil": "Tau", "Küstensegler": "Küstenseegler", "Laterne": "Laterne", "Spitzhacke": "Spitzhake", "Hartkeks": "Hartkeks", "Gewürzbeutel": "Gewürzbeutel", "Salz": "Salz", "Sanduhr": "Sanduhr", "Kupfererz": "Kupfererz", "Kupfer": "Kupferblech", "Kupferkessel": "Kupferkessel", "Medizin": "Medizin", "Zitrone": "Zitrusfrüchte", "Sextant": "Sextant", "Seekarte": "Karte", "Zink": "Zink", "Messing": "Messing", "Sturmsegel": "Sturmseegel", "Kiel": "Kiel", "Sturmsegler": "Sturmsegler", "Kork": "Kork", "Rettungsring": "Rettungsring", "Öl": "Öl", "Sturmlaterne": "Sturmlampe", "Logbuch": "Buch", "Zinn": "Zinn", "Ziegel": "Ziegel", "Blasebalg": "Blasebalg", "Schmelzofen": "Schmelzofen_1", "Bronze": "Bronze", "Schiffsglocke": "Schiffsglocke", "Gold": "Gold", "Galionsfigur": "Galleonsfigur", "Achterdeck": "Achterdeck", "Anker": "Anker", "Mast": "Mast", "Takelage": "Takelage", "Krähennest": "Krähennest", "Fregatte": "Fregatte", "Goldlaterne": "Goldlaterne", "Fackel": "Fackel", "Fass": "Fass", "Salpeter": "Salpeter", "Schwefel": "Schwefel", "Schwarzpulver": "Schwarzpulver", "Zündschnur": "Zündschnur", "Sprengladung": "Sprengladung", "Kapitänskajüte": "Kapitänskajüte", "Piratenkodex": "Piratenkodex", "Eisenerz": "Eisenerz", "Schamottstein": "Schamotten", "Doppelter Blasebalg": "doppelter_Blasebalg", "Hochofen": "Hochofen", "Eisen": "Eisen", "Stahl": "Stahl_1", "Harpune": "Harpune", "Blei": "Blei", "Linse": "Linse", "Scheinwerfer": "Scheinwerfer", "Goldkompass": "Kompass_gold", "Admiralssäbel": "Säbel", "Pistole": "Pistole", "Aquarium": "Aquarium_leer", "Krabbe": "Krabbe", "Kleinkrake": "Krake_mini", "Seestern": "Seestern2", "Koralle": "Koralle", "Angelhaken": "Angelhaken", "Angel": "Angel", "Wurm": "Wurm", "Fisch": "Fisch", "Goldfisch": "Goldfisch", "Meerwasseraquarium": "Meerwasseraquarium", "Dreispitz": "Hut", "Taschenuhr": "Taschenuhr", "Schiffschronometer": "Schiffschronometer", "Ambra": "Ambra", "Süßholz": "Süßholz", "Duftöl": "Duftöl", "Flakon": "Flakon", "Parfüm": "Parfüm", "Panzerung": "Panzerung", "Kanone": "Kanone", "Enterhaken": "Enterhaken", "Teleskop": "Teleskop", "Sternwarte": "Sternwarte", "Expeditionsschiff": "Expeditionsschiff", "Kanonenkugel": "Kanonenkugel", "Globus": "Globus", "Astrolabium": "Astrolabium", "Stechzirkel": "Stechzirkel", "Schatzkarte": "Schatzkarte", "Kraken-Ei": "Kraken-Ei", "Kristallschädel": "Kristallschädel", "Walskelett": "Walskelett", "Lupe": "Lupe", "Bullauge": "Bullauge", "Spiegel": "Spiegel", "Periskop": "Periskop", "U-Boot": "Uboot", "Papagei": "Papagei", "Faustkeil": "Faustkeil", "Höhlenbild": "Höhlenbild", "Holzfigur": "Holzfigur", "Eichelbecher": "Eichelbecher", "Lederball": "Spielkugel", "Knochenflöte": "Knochenflöte", "Himmelsscheibe": "Himmelsscheibe", "Mäuseschwert": "Mäuseschwert", "Sphinx": "Sphinx", "Steintafel": "Steintafel", "Zahnrad": "Zahnrad", "Schachfigur": "Schachfigur", "Sternkarte": "Sternkarte", "Siegelring": "Siegelring", "Goldkäse": "Goldkäse", "Muschelhorn": "Muschelhorn", "Tonkrug": "Tonkrug", "Wasseruhr": "Wasseruhr", "Kristallauge": "Kristallauge", "Sonnenscheibe": "Sonnenscheibe"},
+  bilder: {"Stoff": "Stoff", "Schnur": "Schnur", "Piratenhemd": "Kleidung", "Leder": "Leder", "Nagel": "Nägel", "Hammer": "Hammer", "Stiefel": "Stiefel", "Treibholz": "Treibholz", "Säge": "Säge", "Planke": "Planke", "Teer": "Teer", "Boot": "Boot", "Hobel": "Hobel", "Brett": "Brett", "Paddel": "Paddel", "Ruderboot": "Ruderboot", "Schaufel": "Schaufel", "Wabe": "Wabe", "Wachs": "Wachs", "Honig": "Honig", "Kerze": "Kerze", "Kompassgehäuse": "Kompassgehäuse", "Kompassnadel": "Kompassnadel", "Kompass": "Kompass", "Pottasche": "Pottasche", "Muschel": "Muschel", "Stein": "Stein", "Mörser": "Mörser", "Kalk": "Kalk", "Quarzsand": "Quarz", "Lehm": "Lehm", "Lehmofen": "Lehmofen", "Kohle": "Kohle", "Glas": "Glas", "Fernrohr": "Fernrohr", "Steuerrad": "Steuerrad", "Segeltuch": "Segeltuch", "Segel": "Segel", "Seil": "Tau", "Küstensegler": "Küstenseegler", "Laterne": "Laterne", "Spitzhacke": "Spitzhake", "Hartkeks": "Hartkeks", "Gewürzbeutel": "Gewürzbeutel", "Salz": "Salz", "Sanduhr": "Sanduhr", "Kupfererz": "Kupfererz", "Kupfer": "Kupferblech", "Kupferkessel": "Kupferkessel", "Medizin": "Medizin", "Zitrone": "Zitrusfrüchte", "Sextant": "Sextant", "Seekarte": "Karte", "Zink": "Zink", "Messing": "Messing", "Sturmsegel": "Sturmseegel", "Kiel": "Kiel", "Sturmsegler": "Sturmsegler", "Kork": "Kork", "Rettungsring": "Rettungsring", "Öl": "Öl", "Sturmlaterne": "Sturmlampe", "Logbuch": "Buch", "Zinn": "Zinn", "Ziegel": "Ziegel", "Blasebalg": "Blasebalg", "Schmelzofen": "Schmelzofen_1", "Bronze": "Bronze", "Schiffsglocke": "Schiffsglocke", "Gold": "Gold", "Galionsfigur": "Galleonsfigur", "Achterdeck": "Achterdeck", "Anker": "Anker", "Mast": "Mast", "Takelage": "Takelage", "Krähennest": "Krähennest", "Fregatte": "Fregatte", "Goldlaterne": "Goldlaterne", "Fackel": "Fackel", "Fass": "Fass", "Salpeter": "Salpeter", "Schwefel": "Schwefel", "Schwarzpulver": "Schwarzpulver", "Zündschnur": "Zündschnur", "Sprengladung": "Sprengladung", "Kapitänskajüte": "Kapitänskajüte", "Piratenkodex": "Piratenkodex", "Eisenerz": "Eisenerz", "Schamottstein": "Schamotten", "Doppelter Blasebalg": "doppelter_Blasebalg", "Hochofen": "Hochofen", "Eisen": "Eisen", "Stahl": "Stahl_1", "Harpune": "Harpune", "Blei": "Blei", "Linse": "Linse", "Scheinwerfer": "Scheinwerfer", "Goldkompass": "Kompass_gold", "Admiralssäbel": "Säbel", "Pistole": "Pistole", "Aquarium": "Aquarium_leer", "Krabbe": "Krabbe", "Kleinkrake": "Krake_mini", "Seestern": "Seestern2", "Koralle": "Koralle", "Angelhaken": "Angelhaken", "Angel": "Angel", "Wurm": "Wurm", "Fisch": "Fisch", "Goldfisch": "Goldfisch", "Meerwasseraquarium": "Meerwasseraquarium", "Dreispitz": "Hut", "Taschenuhr": "Taschenuhr", "Schiffschronometer": "Schiffschronometer", "Ambra": "Ambra", "Süßholz": "Süßholz", "Duftöl": "Duftöl", "Flakon": "Flakon", "Parfüm": "Parfüm", "Panzerung": "Panzerung", "Kanone": "Kanone", "Enterhaken": "Enterhaken", "Teleskop": "Teleskop", "Sternwarte": "Sternwarte", "Expeditionsschiff": "Expeditionsschiff", "Kanonenkugel": "Kanonenkugel", "Globus": "Globus", "Astrolabium": "Astrolabium", "Stechzirkel": "Stechzirkel", "Schatzkarte": "Schatzkarte", "Kraken-Ei": "Kraken-Ei", "Kristallschädel": "Kristallschädel", "Walskelett": "Walskelett", "Lupe": "Lupe", "Bullauge": "Bullauge", "Spiegel": "Spiegel", "Periskop": "Periskop", "U-Boot": "Uboot", "Papagei": "Papagei", "Faustkeil": "Faustkeil", "Höhlenbild": "Höhlenbild", "Holzfigur": "Holzfigur", "Eichelbecher": "Eichelbecher", "Lederball": "Spielkugel", "Knochenflöte": "Knochenflöte", "Himmelsscheibe": "Himmelsscheibe", "Ritterhelm": "Ritterhelm", "Sphinx": "Sphinx", "Steintafel": "Steintafel", "Zahnrad": "Zahnrad", "Schachfigur": "Schachfigur", "Sternkarte": "Sternkarte", "Flugmaschine": "Flugmaschine", "Goldkäse": "Goldkäse", "Muschelhorn": "Muschelhorn", "Tonkrug": "Tonkrug", "Wasseruhr": "Wasseruhr", "Kristallauge": "Kristallauge", "Sonnenscheibe": "Sonnenscheibe", "Mäuseschwert": "Mäuseschwert", "Siegelring": "Siegelring"},
   // Wortdaten aus lernwoerter-blank.json: so kommt ein fehlendes Gegenstands-Wort in die Wörterliste
   woerter: {
     "Stoff": {"id": 1795460510930, "stammdaten": {"wort": "Stoff", "beispielsatz": "Aus Stoff und Schnur näht der Pirat ein einfaches Piratenhemd.", "artikel": "der", "wortart": "Substantiv", "plural": "Stoffe", "emoji": "🧵", "strategie": ["Verlängern: die Stoffe"], "tags": [], "grundwortschatz": "3/4", "schwierigkeit": 2, "schwierigkeitManuell": null}},
@@ -3635,11 +3635,11 @@ const GEGENSTAND_DATEN = {
     "Aquarium": {"id": 1795460510952, "stammdaten": {"wort": "Aquarium", "beispielsatz": "Ein Aquarium baut man aus einer Wabe, Messing und Glas.", "artikel": "das", "wortart": "Substantiv", "plural": "Aquarien", "emoji": "🫧", "strategie": ["Merkwort: Aquarium schreibt man mit qu", "Schwingen: A-qua-ri-um"], "tags": ["Tiere", "Meer"], "grundwortschatz": "3/4", "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Krabbe": {"id": 1795460510953, "stammdaten": {"wort": "Krabbe", "beispielsatz": "Die Krabbe läuft am Strand seitwärts zurück ins Wasser.", "artikel": "die", "wortart": "Substantiv", "plural": "Krabben", "emoji": "🦀", "strategie": ["Schwingen: Krab-be"], "tags": ["Tiere", "Meer"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Kleinkrake": {"id": 1795460510954, "stammdaten": {"wort": "Kleinkrake", "beispielsatz": "Ein Kleinkrake ist ein winziger Krake mit acht weichen Armen.", "artikel": "der", "wortart": "Substantiv", "plural": "Kleinkraken", "emoji": "🐙", "strategie": ["Zerlegen: klein + Krake"], "tags": ["Tiere", "Meer"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
-    "Seestern": {"id": 1795460510956, "stammdaten": {"wort": "Seestern", "beispielsatz": "Ein Seestern hat fünf Arme und lebt auf dem Meeresboden.", "artikel": "der", "wortart": "Substantiv", "plural": "Seesterne", "emoji": "⭐", "strategie": ["Zerlegen: See + Stern", "Merkwort: See schreibt man mit ee"], "tags": ["Tiere", "Sommer", "Meer"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
+    "Seestern": {"id": 1795460510956, "stammdaten": {"wort": "Seestern", "beispielsatz": "Verliert der Seestern einen Arm, wächst ihm einfach ein neuer.", "artikel": "der", "wortart": "Substantiv", "plural": "Seesterne", "emoji": "⭐", "strategie": ["Zerlegen: See + Stern", "Merkwort: See schreibt man mit ee"], "tags": ["Tiere", "Sommer", "Meer"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Koralle": {"id": 1795460510957, "stammdaten": {"wort": "Koralle", "beispielsatz": "Eine Koralle sieht aus wie eine bunte Pflanze, ist aber ein Tier.", "artikel": "die", "wortart": "Substantiv", "plural": "Korallen", "emoji": "🪸", "strategie": ["Schwingen: Ko-ral-le"], "tags": ["Tiere", "Meer"], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Angelhaken": {"id": 1795762240265, "stammdaten": {"wort": "Angelhaken", "beispielsatz": "Papa knotet den kleinen Angelhaken vorsichtig an die dünne Schnur.", "artikel": "der", "wortart": "Substantiv", "plural": "Angelhaken", "emoji": "🪝", "strategie": ["Zerlegen: Angel + Haken"], "tags": ["Meer"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Angel": {"id": 1795762240264, "stammdaten": {"wort": "Angel", "beispielsatz": "Momo sitzt mit seiner Angel am Steg und wartet auf einen Fisch.", "artikel": "die", "wortart": "Substantiv", "plural": "Angeln", "emoji": "🎣", "strategie": ["Schwingen: An-gel"], "tags": ["Meer"], "grundwortschatz": null, "schwierigkeit": 1, "schwierigkeitManuell": null}},
-    "Wurm": {"id": 1795460511276, "stammdaten": {"wort": "Wurm", "beispielsatz": "Nach dem Regen kriecht ein Wurm langsam über den Weg.", "artikel": "der", "wortart": "Substantiv", "plural": "Würmer", "emoji": "🪱", "strategie": ["Verlängern: die Würmer"], "tags": ["Tiere", "Natur"], "grundwortschatz": "1/2", "schwierigkeit": 1, "schwierigkeitManuell": null}},
+    "Wurm": {"id": 1795460511276, "stammdaten": {"wort": "Wurm", "beispielsatz": "Oma freut sich über jeden Wurm im Beet, denn er lockert die Erde.", "artikel": "der", "wortart": "Substantiv", "plural": "Würmer", "emoji": "🪱", "strategie": ["Verlängern: die Würmer"], "tags": ["Tiere", "Natur"], "grundwortschatz": "1/2", "schwierigkeit": 1, "schwierigkeitManuell": null}},
     "Fisch": {"id": 1795460510958, "stammdaten": {"wort": "Fisch", "beispielsatz": "Der Schiffskoch brät einen frischen Fisch für die hungrigen Piraten.", "artikel": "der", "wortart": "Substantiv", "plural": "Fische", "emoji": "🐟", "strategie": ["Verlängern: die Fische"], "tags": ["Essen&Trinken", "Tiere", "Meer"], "grundwortschatz": "1/2", "schwierigkeit": 1, "schwierigkeitManuell": null}},
     "Goldfisch": {"id": 1795460510959, "stammdaten": {"wort": "Goldfisch", "beispielsatz": "Einen Goldfisch bekommt man aus Gold und einem Fisch.", "artikel": "der", "wortart": "Substantiv", "plural": "Goldfische", "emoji": "🐠", "strategie": ["Zerlegen: Gold + Fisch"], "tags": ["Tiere", "Meer"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Meerwasseraquarium": {"id": 1795460510960, "stammdaten": {"wort": "Meerwasseraquarium", "beispielsatz": "In ein Meerwasseraquarium kommen Krabbe, Kleinkrake, Muschel, Seestern, Koralle und Goldfisch.", "artikel": "das", "wortart": "Substantiv", "plural": "Meerwasseraquarien", "emoji": "🌊", "strategie": ["Zerlegen: Meer + Wasser + Aquarium", "Merkwort: Meer schreibt man mit ee"], "tags": ["Meer"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
@@ -3678,19 +3678,21 @@ const GEGENSTAND_DATEN = {
     "Lederball": {"id": 1795762240307, "stammdaten": {"wort": "Lederball", "beispielsatz": "Momo spielt mit dem alten Lederball, bis die Sonne untergeht.", "artikel": "der", "wortart": "Substantiv", "plural": "Lederbälle", "emoji": "⚽", "strategie": ["Zerlegen: Leder + Ball", "Verlängern: die Lederbälle"], "tags": ["Sport"], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Knochenflöte": {"id": 1795762240273, "stammdaten": {"wort": "Knochenflöte", "beispielsatz": "Schon vor langer Zeit spielten Menschen Musik auf einer Knochenflöte.", "artikel": "die", "wortart": "Substantiv", "plural": "Knochenflöten", "emoji": "🦴", "strategie": ["Zerlegen: Knochen + Flöte"], "tags": ["Zeit"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Himmelsscheibe": {"id": 1795762240274, "stammdaten": {"wort": "Himmelsscheibe", "beispielsatz": "Auf der Himmelsscheibe leuchten ein goldener Mond und viele Sterne.", "artikel": "die", "wortart": "Substantiv", "plural": "Himmelsscheiben", "emoji": "🌙", "strategie": ["Zerlegen: Himmel + Scheibe", "Merkwort: Himmelsscheibe hat in der Mitte zwei s"], "tags": ["Weltall"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
-    "Mäuseschwert": {"id": 1795762240308, "stammdaten": {"wort": "Mäuseschwert", "beispielsatz": "Das Mäuseschwert ist so klein, dass es in eine Hosentasche passt.", "artikel": "das", "wortart": "Substantiv", "plural": "Mäuseschwerter", "emoji": "🗡️", "strategie": ["Ableiten: die Maus", "Verlängern: die Mäuseschwerter"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Ritterhelm": {"id": 1795762240309, "stammdaten": {"wort": "Ritterhelm", "beispielsatz": "Momo setzt den Ritterhelm auf und sieht nur noch durch einen schmalen Schlitz.", "artikel": "der", "wortart": "Substantiv", "plural": "Ritterhelme", "emoji": "🪖", "strategie": ["Zerlegen: Ritter + Helm"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Sphinx": {"id": 1795762240278, "stammdaten": {"wort": "Sphinx", "beispielsatz": "Die Sphinx hat den Körper eines Löwen und liegt im Wüstensand.", "artikel": "die", "wortart": "Substantiv", "plural": "Sphinxe", "emoji": "🦁", "strategie": ["Merkwort: Sphinx schreibt man mit ph und x"], "tags": ["Fremdwörter", "Länder", "Wüste"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Steintafel": {"id": 1795762240277, "stammdaten": {"wort": "Steintafel", "beispielsatz": "Auf der Steintafel stehen geheimnisvolle Zeichen aus einer alten Zeit.", "artikel": "die", "wortart": "Substantiv", "plural": "Steintafeln", "emoji": "📜", "strategie": ["Zerlegen: Stein + Tafel"], "tags": ["Schrift"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Zahnrad": {"id": 1795762240281, "stammdaten": {"wort": "Zahnrad", "beispielsatz": "Ein kleines Zahnrad dreht sich und treibt die ganze Maschine an.", "artikel": "das", "wortart": "Substantiv", "plural": "Zahnräder", "emoji": "⚙️", "strategie": ["Zerlegen: Zahn + Rad", "Verlängern: die Zahnräder"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Schachfigur": {"id": 1795762240279, "stammdaten": {"wort": "Schachfigur", "beispielsatz": "Momo zieht seine Schachfigur ein Feld nach vorne und lächelt.", "artikel": "die", "wortart": "Substantiv", "plural": "Schachfiguren", "emoji": "♟️", "strategie": ["Zerlegen: Schach + Figur"], "tags": [], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Sternkarte": {"id": 1795762240282, "stammdaten": {"wort": "Sternkarte", "beispielsatz": "Mit der Sternkarte findet Momo nachts den Großen Wagen am Himmel.", "artikel": "die", "wortart": "Substantiv", "plural": "Sternkarten", "emoji": "🌌", "strategie": ["Zerlegen: Stern + Karte"], "tags": ["Weltall"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
-    "Siegelring": {"id": 1795762240267, "stammdaten": {"wort": "Siegelring", "beispielsatz": "Mit dem Siegelring drückt der Mäusekönig sein Zeichen in das weiche Wachs.", "artikel": "der", "wortart": "Substantiv", "plural": "Siegelringe", "emoji": "💍", "strategie": ["Zerlegen: Siegel + Ring"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Flugmaschine": {"id": 1795762240310, "stammdaten": {"wort": "Flugmaschine", "beispielsatz": "Mit der Flugmaschine aus Holz und Stoff möchte Momo bis zu den Wolken fliegen.", "artikel": "die", "wortart": "Substantiv", "plural": "Flugmaschinen", "emoji": "🦇", "strategie": ["Zerlegen: Flug + Maschine", "Verlängern: die Flüge"], "tags": ["Technik"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Goldkäse": {"id": 1795762240270, "stammdaten": {"wort": "Goldkäse", "beispielsatz": "Der Goldkäse glänzt herrlich, aber hineinbeißen kann Momo leider nicht.", "artikel": "der", "wortart": "Substantiv", "plural": "", "emoji": "🧀", "strategie": ["Zerlegen: Gold + Käse"], "tags": ["Essen&Trinken"], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Muschelhorn": {"id": 1795762240271, "stammdaten": {"wort": "Muschelhorn", "beispielsatz": "Momo bläst in das Muschelhorn, und am Strand hören es alle.", "artikel": "das", "wortart": "Substantiv", "plural": "Muschelhörner", "emoji": "🐚", "strategie": ["Zerlegen: Muschel + Horn"], "tags": ["Meer"], "grundwortschatz": null, "schwierigkeit": 2, "schwierigkeitManuell": null}},
     "Tonkrug": {"id": 1795762240272, "stammdaten": {"wort": "Tonkrug", "beispielsatz": "Im alten Tonkrug bleibt das Wasser auch im Sommer schön kühl.", "artikel": "der", "wortart": "Substantiv", "plural": "Tonkrüge", "emoji": "🏺", "strategie": ["Zerlegen: Ton + Krug", "Verlängern: die Tonkrüge"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
     "Wasseruhr": {"id": 1795762240280, "stammdaten": {"wort": "Wasseruhr", "beispielsatz": "In der Wasseruhr tropft das Wasser langsam und zeigt die Zeit.", "artikel": "die", "wortart": "Substantiv", "plural": "Wasseruhren", "emoji": "💧", "strategie": ["Zerlegen: Wasser + Uhr"], "tags": ["Technik", "Zeit"], "grundwortschatz": null, "schwierigkeit": 4, "schwierigkeitManuell": null}},
     "Kristallauge": {"id": 1795762240283, "stammdaten": {"wort": "Kristallauge", "beispielsatz": "Das Kristallauge funkelt blau, sobald ein Sonnenstrahl darauf fällt.", "artikel": "das", "wortart": "Substantiv", "plural": "Kristallaugen", "emoji": "👁️", "strategie": ["Zerlegen: Kristall + Auge"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
-    "Sonnenscheibe": {"id": 1795762240276, "stammdaten": {"wort": "Sonnenscheibe", "beispielsatz": "Die goldene Sonnenscheibe zeigt den Mäusen, wann der Sommer beginnt.", "artikel": "die", "wortart": "Substantiv", "plural": "Sonnenscheiben", "emoji": "☀️", "strategie": ["Zerlegen: Sonne + Scheibe"], "tags": ["Sommer"], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}}
+    "Sonnenscheibe": {"id": 1795762240276, "stammdaten": {"wort": "Sonnenscheibe", "beispielsatz": "Die goldene Sonnenscheibe zeigt den Mäusen, wann der Sommer beginnt.", "artikel": "die", "wortart": "Substantiv", "plural": "Sonnenscheiben", "emoji": "☀️", "strategie": ["Zerlegen: Sonne + Scheibe"], "tags": ["Sommer"], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Mäuseschwert": {"id": 1795762240308, "stammdaten": {"wort": "Mäuseschwert", "beispielsatz": "Das Mäuseschwert ist so klein, dass es in eine Hosentasche passt.", "artikel": "das", "wortart": "Substantiv", "plural": "Mäuseschwerter", "emoji": "🗡️", "strategie": ["Ableiten: die Maus", "Verlängern: die Mäuseschwerter"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}},
+    "Siegelring": {"id": 1795762240267, "stammdaten": {"wort": "Siegelring", "beispielsatz": "Mit dem Siegelring drückt der Mäusekönig sein Zeichen in das weiche Wachs.", "artikel": "der", "wortart": "Substantiv", "plural": "Siegelringe", "emoji": "💍", "strategie": ["Zerlegen: Siegel + Ring"], "tags": [], "grundwortschatz": null, "schwierigkeit": 3, "schwierigkeitManuell": null}}
   }
 };
 // <<< GEGENSTAND-DATEN
@@ -5372,8 +5374,9 @@ const UIController = (() => {
     // Bereits gespeicherte, fehlerhafte Daten (z. B. doppelte IDs aus früheren Importen) einmalig reparieren
     let changed = normalizeWords(state.words);
     // Box 1 einmal pro Tag auffüllen (beim Start, Profilwechsel und ersten Öffnen von „Entdecken“)
-    if (taeglichAuffuellen().length > 0) changed = true;
-    if (changed) await StorageModule.save(state.words);
+    const aufgefuellt = taeglichAuffuellen();
+    if (aufgefuellt.length > 0) changed = true;
+    if (changed && !await StorageModule.save(state.words)) auffuellenZuruecknehmen(aufgefuellt);
     aktualisiereHoechststand(); // Höchststand für den Rang beim Start festhalten (ohne Meldung)
     if (umbenennungUebernehmen()) await StorageModule.save(state.words);
     if (uebergangGrundstoffe()) await StorageModule.save(state.words);
@@ -5881,7 +5884,7 @@ const UIController = (() => {
       const promotedWords = taeglichAuffuellen();
       if (promotedWords.length > 0) {
         if (!await saveAndRefresh()) {
-          promotedWords.forEach(word => { word.userdaten.box = 0; });
+          auffuellenZuruecknehmen(promotedWords);
           updateStats();
           alert('Die Wörter konnten nicht aus dem Wörterspeicher nach Box 1 verschoben werden.');
         } else if (state.currentWordIndex === -1) {
@@ -6141,15 +6144,17 @@ const UIController = (() => {
   }
 
   // Klassenstufe (F-64), je Profil im Profil-Formular. Sie bestimmt nur, welche NEUEN Wörter nachrücken; Wörter, die
-  // das Kind schon übt, bleiben. Maßgeblich ist allein der Grundwortschatz, nicht die Schwierigkeit: Schwere, aber
-  // wichtige Wörter gehören auch zu Klasse 1/2. „3/4“ enthält 1/2 mit. Immer dabei: selbst eingetragene Wörter
+  // das Kind schon übt, bleiben. Maßgeblich ist der Grundwortschatz, nicht die Schwierigkeit: Schwere, aber wichtige
+  // Wörter gehören auch zu Klasse 1/2. Steht ein Wort nicht darin (null), gilt klasseErsatz aus der Wortliste (F-94:
+  // Liste eines anderen Bundeslands, sonst nach der Schwierigkeit). „3/4“ enthält 1/2 mit. Immer dabei: selbst eingetragene Wörter
   // (sie haben kein Feld grundwortschatz) und Gegenstände (die regelt gegenstandGesperrt).
   const klassenstufe = () => StorageModule.getKlassenstufe();
+  const klasseVon = sd => sd.grundwortschatz || sd.klasseErsatz || null;
   function klassePasst(stufe = klassenstufe()) {
     return word => {
       const sd = word?.stammdaten || {};
       return stufe === 'alle' || (word?.userdaten?.box ?? 0) > 0 || !('grundwortschatz' in sd)
-        || sd.grundwortschatz === '1/2' || sd.grundwortschatz === stufe || GegenstandModule.istGegenstand(sd.wort);
+        || klasseVon(sd) === '1/2' || klasseVon(sd) === stufe || GegenstandModule.istGegenstand(sd.wort);
     };
   }
   // Prüft für das Nachrücken nach Box 1: Gegenstand noch nicht im Besitz oder Wort nicht in der Klassenstufe
@@ -6164,7 +6169,7 @@ const UIController = (() => {
     const passt = klassePasst(stufe);
     const anzahl = state.words.filter(w => !GegenstandModule.istGegenstand(w.stammdaten?.wort) && passt({ stammdaten: w.stammdaten })).length;
     document.getElementById('klassenstufe-hinweis').textContent = `${anzahl} ${anzahl === 1 ? 'Wort' : 'Wörter'}`
-      + ({ '1/2': ' aus dem Grundwortschatz für Klasse 1 und 2.', '3/4': ' aus dem Grundwortschatz für Klasse 1 bis 4.' }[stufe] || ', die ganze Wortliste.')
+      + ({ '1/2': ' für Klasse 1 und 2.', '3/4': ' für Klasse 1 bis 4.' }[stufe] || ', die ganze Wortliste.')
       + ' Gilt für neue Wörter; was schon geübt wird, bleibt.';
   }
 
@@ -6382,7 +6387,7 @@ const UIController = (() => {
     speakExampleSentence();
   }
 
-  // T-020 (F-25): Box 1 wird paketweise bis zur Grenze (T-019) aus dem Hafen aufgefüllt, nie nach jedem Wort.
+  // T-020 (F-27): Box 1 wird paketweise bis zur Grenze (T-019) aus dem Hafen aufgefüllt, nie nach jedem Wort.
   // Zeitpunkte: (1) Tagesziel erreicht, (2) erstes Öffnen von „Entdecken“ an einem Tag,
   // (3) Knopf „Neue Aufträge holen“, wenn nichts mehr fällig ist. Wartende Aufträge in Eltern-Reihenfolge.
   function box1Auffuellen() {
@@ -6398,18 +6403,25 @@ const UIController = (() => {
     StorageModule.setProfilDaten({ auffuellDatum: heute });
     return box1Auffuellen();
   }
-  // (3) Nichts mehr fällig, aber im Hafen warten noch Aufträge?
+  // Speichern fehlgeschlagen (T-024): Wörter zurück in den Speicher, nicht als „Neu entdeckt“ melden, heute nochmal versuchen
+  function auffuellenZuruecknehmen(neu) {
+    neu.forEach(word => { word.userdaten.box = 0; });
+    state.neuEntdeckt = state.neuEntdeckt.filter(word => !neu.includes(word));
+    StorageModule.setProfilDaten({ auffuellDatum: null });
+  }
+  // (3) Nichts mehr fällig, und der Knopf bringt wirklich eine neue Karte (T-022): In Box 1 ist Platz,
+  // und unter den Wörtern, die jetzt nachrücken würden, ist heute eins dran.
   function auftraegeHolenMoeglich() {
     return state.selectedBoxFilter === 'all'
       && LeitnerModule.pickNextIndex(state.words, 'all') === -1
-      && state.words.some((gesperrt => w => (w.userdaten?.box ?? 0) === 0 && !gesperrt(w))(rueckNichtNach()));
+      && LeitnerModule.nachrueckende(state.words, rueckNichtNach()).some(LeitnerModule.isDue);
   }
   async function auftraegeHolen() {
     const neu = box1Auffuellen();
     if (!neu.length) return;
     if (!await saveAndRefresh()) {
       neu.forEach(word => { word.userdaten.box = 0; });
-      state.neuEntdeckt.splice(-neu.length);
+      state.neuEntdeckt = state.neuEntdeckt.filter(word => !neu.includes(word));
       updateStats();
       alert('Die Wörter konnten nicht aus dem Wörterspeicher nach Box 1 verschoben werden.');
       return;
@@ -7453,7 +7465,7 @@ function revealWord() {
   // Export / Import: 1. Wortliste  2. Lernstand des aktiven Profils  3. Komplettsicherung
   // ---------------------------------------------------------------------------
   const DEFAULT_USERDATEN = { box: 0, letztePruefung: null, fehlerZaehler: 0, intensiv: false };
-  const VERGLEICHSFELDER = { wort: 'Schreibweise', artikel: 'Artikel', wortart: 'Wortart', plural: 'Mehrzahl', emoji: 'Bild', beispielsatz: 'Beispielsatz', strategie: 'Lernregel', tags: 'Themen', schwierigkeit: 'Schwierigkeit', schwierigkeitManuell: 'Schwierigkeit (manuell)', grundwortschatz: 'Klassenstufe' };
+  const VERGLEICHSFELDER = { wort: 'Schreibweise', artikel: 'Artikel', wortart: 'Wortart', plural: 'Mehrzahl', emoji: 'Bild', beispielsatz: 'Beispielsatz', strategie: 'Lernregel', tags: 'Themen', schwierigkeit: 'Schwierigkeit', schwierigkeitManuell: 'Schwierigkeit (manuell)', grundwortschatz: 'Klassenstufe', klasseErsatz: 'Klassenstufe (geschätzt)' };
 
   const heuteText = () => DailyLearningModule.getLocalDate();
   const dateiName = text => String(text || '').replace(/[^0-9A-Za-zÄÖÜäöüß_-]+/g, '_').slice(0, 30) || 'Profil';
@@ -8014,7 +8026,7 @@ function revealWord() {
     ul.innerHTML = visibleWords.map(({ word, index }) => {
       const wordText = escapeHtml(word.stammdaten.wort)
         + (gesperrt(word) ? ' <span class="speicher-gegenstand" title="Gegenstand: rückt erst nach Box 1, wenn das Kind ihn findet, tauscht oder baut">🔒 Gegenstand</span>' : '')
-        + (passt(word) ? '' : ` <span class="speicher-gegenstand" title="Rückt nicht nach, weil im Profil eine Klassenstufe gewählt ist">⏸️ ${word.stammdaten.grundwortschatz === '3/4' ? 'Klasse 3/4' : 'ohne Klasse'}</span>`);
+        + (passt(word) ? '' : ` <span class="speicher-gegenstand" title="Rückt nicht nach, weil im Profil eine Klassenstufe gewählt ist">⏸️ ${klasseVon(word.stammdaten) === '3/4' ? 'Klasse 3/4' : 'ohne Klasse'}</span>`);
       return `
       <li class="word-list-entry">
        <span class="word-list-emoji" aria-hidden="true">${wortBildHtml(word)}</span>
@@ -9097,6 +9109,13 @@ function revealWord() {
       zeit: ['Sie war wie ein Kalender. Die Mäuse wussten: Wann säen wir, wann ernten wir?', ['Ohne Papier?', 'himmel'], ['Sehr praktisch!', 'himmel']],
       himmel: ['Der Himmel war ihr Buch. Und das konnte kein Nebel leer fressen!', ['Schlau!', '!ende'], ['Heute gucke ich in die Sterne.', '!ende']]
     },
+    'Ritterhelm': {
+      a: ['Klong! Ich habe deinen Ritterhelm aufgesetzt. Hörst du das Echo?', ['Echo … Echo …', 'echo'], ['Passt er dir?', 'passt']],
+      echo: ['Haha! Da drin klingt sogar ein Piepsen wie Löwengebrüll.', ['Brüll mal!', 'bruell'], ['Und wie ist die Luft?', 'passt']],
+      bruell: ['Piiieps! … Siehst du? Gleich haben alle Angst.', ['Ich zittere schon!', 'passt'], ['Hihi!', 'passt']],
+      passt: ['Die Ohren passen genau. Aber meine Nase juckt, und ich komme nicht dran!', ['Nimm ihn doch ab!', 'ritter'], ['Arme Nase!', 'ritter']],
+      ritter: ['So ging es den Rittern auch. Mutig sein heißt: weitermachen, auch wenn die Nase juckt!', ['Das merke ich mir.', '!ende'], ['Ich bin auch mutig!', '!ende']]
+    },
     'Mäuseschwert': {
       a: ['Hab acht! Ich habe mit deinem Mäuseschwert geübt.', ['Gegen wen?', 'wen'], ['Bist du ein Ritter?', 'ritter']],
       ritter: ['Fast! Mir fehlen nur das Pferd, die Burg und der Mut.', ['Mut hast du doch!', 'wen'], ['Und gegen wen hast du geübt?', 'wen']],
@@ -9141,6 +9160,13 @@ function revealWord() {
       nord: ['Er zeigt immer nach Norden. Er bleibt stehen, und alle anderen Sterne wandern um ihn herum.', ['Praktisch!', 'verirrt'], ['Bist du damit gesegelt?', 'verirrt']],
       verirrt: ['Einmal bin ich die ganze Nacht einem Licht gefolgt. Es war eine Laterne!', ['Haha! Welche denn?', 'schiff'], ['Oje!', 'schiff']],
       schiff: ['Die an meinem eigenen Schiff. Ich bin mir selbst hinterhergesegelt!', ['Hahaha!', '!ende'], ['Nimm nächstes Mal die Karte!', '!ende']]
+    },
+    'Flugmaschine': {
+      a: ['Ich habe von deiner Flugmaschine geträumt. Ich bin über die Insel geflogen!', ['Wie hoch?', 'hoch'], ['Hattest du Angst?', 'hoch']],
+      hoch: ['So hoch wie ein Kirschkern spucken kann. Dann bin ich aus dem Bett gefallen.', ['Autsch!', 'bau'], ['Hahaha!', 'bau']],
+      bau: ['Der Erfinder hat viele Flügel gebaut. Der erste ist zerbrochen, der zweite auch.', ['Hat er aufgegeben?', 'weiter'], ['Und der dritte?', 'dritte']],
+      dritte: ['Der ist im Apfelbaum gelandet. Immerhin gab es dann Apfelkuchen!', ['Lecker!', 'weiter'], ['Und danach?', 'weiter']],
+      weiter: ['Er hat es immer wieder versucht. Aus jedem Fehler hat er etwas gelernt. So wie du beim Schreiben!', ['Ich gebe auch nicht auf!', '!ende'], ['Guten Flug, Klipp!', '!ende']]
     },
     'Siegelring': {
       a: ['Oh, ich verneige mich! Du hast den Ring des Königs.', ['Bin ich jetzt König?', 'brief'], ['Danke, danke!', 'brief']],
@@ -9903,12 +9929,14 @@ function revealWord() {
     return Object.keys(bauplanDaten()).filter(name => !besitz.has(name) && GegenstandModule.rezeptVon(name));
   }
   // Baupläne als Liste „Zutaten + … = Ergebnis“ (das Ergebnis ist auf der Schatzkarte mit ✕ markiert)
-  function bauplanListeHtml(namen) {
+  // mitWozu: darunter steht, wozu man den Gegenstand braucht (beim Papagei)
+  function bauplanListeHtml(namen, mitWozu = false) {
     const teil = name => `<span class="papagei-teil"><span class="bau-bild">${gegenstandBildHtml(name)}</span>${escapeHtml(name)}</span>`;
     return namen.map(name => {
       const r = GegenstandModule.rezeptVon(name);
       return `<li>${r.zutaten.map(teil).join('<b aria-hidden="true">+</b>')}<b aria-hidden="true">=</b>`
-        + `<span class="schatz-ziel">${GegenstandModule.ergebnisse(r).map(teil).join('<b aria-hidden="true">+</b>')}</span></li>`;
+        + `<span class="schatz-ziel">${GegenstandModule.ergebnisse(r).map(teil).join('<b aria-hidden="true">+</b>')}</span>`
+        + (mitWozu && gegenstandWozu(name) ? `<p class="papagei-wozu">${escapeHtml(gegenstandWozu(name))}</p>` : '') + '</li>';
     }).join('');
   }
   let postTab = null;
@@ -9977,12 +10005,115 @@ function revealWord() {
     return true;
   }
   // mit Artikel im Akkusativ: „für den Kompass“, „für das Glas“ (Artikel aus dem Wort oder aus dem Feld artikel)
+  const AKKUSATIV = { 'Stiefel': 'die Stiefel', 'Doppelter Blasebalg': 'den doppelten Blasebalg', 'Kleinkrake': 'den Kleinkraken' };
   const mitArtikel = name => {
+    if (AKKUSATIV[name]) return AKKUSATIV[name];
     const s = (GegenstandModule.wortVon(name, state.words) || GegenstandModule.neuesWort(name))?.stammdaten;
     const wort = s?.wort || name;
     const artikel = !/^(der|die|das) /.test(wort) && ['der', 'die', 'das'].includes(s?.artikel) ? `${s.artikel} ` : '';
     return (artikel + wort).replace(/^der /, 'den ');
   };
+  // Wozu braucht man diesen Gegenstand? Ein kurzer Satz in der Sprache des Papageis: Schiffe, Schiffsteile,
+  // Ausrüstung und Rang-Gegenstände. Zutaten stehen hier nicht, ihr Zweck ergibt sich aus den Rezepten (gegenstandWozu).
+  const GEGENSTAND_WOZU = {
+    // Schiffe
+    'Ruderboot': 'Mit dem Ruderboot verlässt du den Hafen. Es reicht für das flache Wasser an der Küste.',
+    'Küstensegler': 'Der Küstensegler hat ein Segel. Der Wind schiebt dich so weit, wie du nie rudern könntest.',
+    'Sturmsegler': 'Der Sturmsegler kippt auch im Wirbelsturm nicht um.',
+    'Fregatte': 'Die Fregatte ist so groß, dass ihr haushohe Wellen nichts ausmachen.',
+    'Expeditionsschiff': 'Das Expeditionsschiff hat Panzerung und Kanonen. Damit traust du dich zu den fremden Piraten und noch weiter.',
+    'U-Boot': 'Das U-Boot taucht dorthin, wo kein anderes Schiff hinkommt: tief unter das Meer!',
+    // Schiffsteile
+    'Paddel': 'Ohne Paddel treibt dein Boot nur herum. Damit bestimmst du, wohin es fährt.',
+    'Segel': 'Das Segel fängt den Wind ein. So musst du nicht mehr rudern.',
+    'Steuerrad': 'Mit dem Steuerrad lenkst du ein großes Schiff. Ein Steuermann braucht es natürlich auch!',
+    'Sturmsegel': 'Das Sturmsegel ist besonders fest. Ein normales Segel reißt im Sturm.',
+    'Kiel': 'Der Kiel sitzt schwer unten am Schiff. Er hält den Sturmsegler aufrecht.',
+    'Schiffsglocke': 'Die Schiffsglocke warnt andere Schiffe im Nebel. Ohne sie wird keine Fregatte fertig.',
+    'Galionsfigur': 'Die Galionsfigur sitzt vorn an der Fregatte. Sie soll dem Schiff Glück bringen!',
+    'Achterdeck': 'Das Achterdeck liegt hinten auf der Fregatte. Von dort oben hast du alles im Blick.',
+    'Anker': 'Der Anker hält die Fregatte fest. Sonst treibt sie davon, während du schläfst!',
+    'Mast': 'Am Mast hängen die Segel. Ohne ihn gibt es keine Takelage für die Fregatte.',
+    'Takelage': 'Die Takelage hält Mast und Segel der Fregatte fest.',
+    'Krähennest': 'Das Krähennest ist der Ausguck der Fregatte. Von ganz oben siehst du Land zuerst. Mein Lieblingsplatz!',
+    'Panzerung': 'Die Panzerung schützt dein Expeditionsschiff vor Kanonenkugeln.',
+    'Kanone': 'Mit der Kanone verteidigst du dein Expeditionsschiff gegen fremde Piraten.',
+    'Enterhaken': 'Mit dem Enterhaken ziehst du vom Expeditionsschiff aus ein anderes Schiff heran.',
+    'Teleskop': 'Mit dem Teleskop schaust du vom Expeditionsschiff aus zu den Sternen.',
+    'Sternwarte': 'In der Sternwarte auf dem Expeditionsschiff liest du den Weg an den Sternen ab.',
+    'Bullauge': 'Das Bullauge ist ein dichtes, rundes Fenster. So siehst du im U-Boot die Fische!',
+    'Periskop': 'Mit dem Periskop schaust du aus dem U-Boot über das Wasser, ohne aufzutauchen.',
+    // Ausrüstung für die Meeresgebiete
+    'Schaufel': 'Mit der Schaufel gräbst du Schätze aus dem Sand.',
+    'Kerze': 'Die Kerze leuchtet dir in finsteren Höhlen.',
+    'Laterne': 'Die Laterne leuchtet dir, und der Wind pustet sie nicht aus.',
+    'Spitzhacke': 'Mit der Spitzhacke klopfst du Schätze aus hartem Fels.',
+    'Medizin': 'Die Medizin hilft, wenn auf der langen Reise jemand krank wird.',
+    'Zitrone': 'Die Zitrone schützt dich auf langen Reisen vor Skorbut. So heißt eine Krankheit, die man ohne frisches Obst bekommt.',
+    'Rettungsring': 'Den Rettungsring wirfst du jedem zu, der über Bord geht.',
+    'Sturmlaterne': 'Die Sturmlaterne leuchtet sogar bei Blitz und Donner weiter.',
+    'Goldlaterne': 'Die Goldlaterne strahlt so hell, dass du auch in der finsteren Tiefsee etwas siehst.',
+    'Fackel': 'Die Fackel nimmst du mit in die dunklen Höhlen der Tiefsee-Inseln.',
+    'Sprengladung': 'Die Sprengladung räumt riesige Felsbrocken vor den Höhlen weg. KAWUMM!',
+    'Harpune': 'Mit der Harpune hältst du den Riesenkraken auf Abstand.',
+    'Scheinwerfer': 'Der Scheinwerfer leuchtet ins dunkle Wasser. So siehst du die Fangarme des Kraken rechtzeitig.',
+    'Kanonenkugel': 'Ohne Kanonenkugel nützt dir die beste Kanone nichts.',
+    // Gegenstände für die Ränge
+    'Piratenhemd': 'Im Piratenhemd sieht jeder: Du gehörst zur Mannschaft!',
+    'Stiefel': 'Mit Stiefeln rutschst du auf dem nassen Deck nicht aus.',
+    'Kompass': 'Der Kompass zeigt dir, wo Norden ist. So verfährst du dich nicht.',
+    'Fernrohr': 'Mit dem Fernrohr siehst du Inseln, die noch weit weg sind.',
+    'Hartkeks': 'Der Hartkeks wird auf langen Reisen nicht schlecht. Ein Smutje hat ihn immer dabei!',
+    'Gewürzbeutel': 'Mit dem Gewürzbeutel macht der Smutje das Essen lecker. Smutje heißt der Koch auf dem Schiff.',
+    'Salz': 'Mit Salz bleiben Fisch und Fleisch lange haltbar.',
+    'Sanduhr': 'An der Sanduhr sieht der Smutje, wann das Essen fertig ist.',
+    'Kupferkessel': 'Im Kupferkessel kocht der Smutje Suppe für die ganze Mannschaft.',
+    'Sextant': 'Mit dem Sextanten misst du, wie hoch die Sonne steht. So weiß der Navigator, wo das Schiff ist.',
+    'Seekarte': 'Auf der Seekarte plant der Navigator den Weg.',
+    'Logbuch': 'Ins Logbuch schreibst du jeden Tag, was auf der Reise passiert ist.',
+    'Kapitänskajüte': 'Die Kapitänskajüte ist dein eigenes Zimmer an Bord. Dort planst du die Reise.',
+    'Piratenkodex': 'Im Piratenkodex stehen die Regeln, an die sich alle an Bord halten.',
+    'Goldkompass': 'Der Goldkompass zeigt: Hier führt ein Admiral viele Schiffe!',
+    'Admiralssäbel': 'Der Admiralssäbel gehört zur Uniform. Daran erkennt man den Admiral.',
+    'Pistole': 'Mit einem Schuss aus der Pistole in die Luft gibt der Admiral das Zeichen zum Start.',
+    'Meerwasseraquarium': 'Im Meerwasseraquarium erforschst du die Tiere aus dem Meer.',
+    'Dreispitz': 'Der Dreispitz ist ein Hut mit drei Ecken. Den trägt ein echter Admiral!',
+    'Schiffschronometer': 'Das Schiffschronometer ist eine sehr genaue Uhr. Damit berechnest du auf hoher See, wo du bist.',
+    'Parfüm': 'Nach Wochen auf See müffelt jeder. Mit Parfüm duftet der Admiral trotzdem fein!',
+    'Globus': 'Auf dem Globus siehst du die ganze Erde. So findest du Orte, an denen noch keiner war.',
+    'Astrolabium': 'Mit dem Astrolabium findest du heraus, welcher Stern gerade wo steht.',
+    'Stechzirkel': 'Mit dem Stechzirkel misst du auf der Karte, wie weit ein Weg ist.',
+    'Schatzkarte': 'Auf der Schatzkarte zeigt ein Kreuz, wo du graben musst.',
+    'Kraken-Ei': 'Das Kraken-Ei beweist: Du warst im Krakengebiet und hast dich getraut!',
+    'Kristallschädel': 'Der Kristallschädel ist ein rätselhafter Fund. So etwas bringt nur ein echter Entdecker mit!',
+    'Walskelett': 'Am Walskelett erforschst du, wie ein Wal gebaut ist.',
+    'Lupe': 'Mit der Lupe entdeckst du winzige Spuren, die sonst keiner sieht.'
+  };
+  const grossAnfang = text => text.charAt(0).toUpperCase() + text.slice(1);
+  // Zutaten erklären sich über die Rezepte: „Den Nagel brauchst du für das Boot und später für das Ruderboot.“
+  // Es zählt, was dem Kind noch fehlt und im Spiel zuerst drankommt (Reihenfolge in namen).
+  // Leer, wenn der Gegenstand nirgends mehr gebraucht wird.
+  function gegenstandWozu(name) {
+    if (GEGENSTAND_WOZU[name]) return GEGENSTAND_WOZU[name];
+    const besitz = new Set(ladeGegenstaende().map(g => g.name));
+    const wege = [[name]]; // wächst beim Durchlaufen: jeder Weg führt über Rezepte zu einem Ziel
+    const gesehen = new Set([name]);
+    const ziele = [];
+    for (const weg of wege) {
+      GEGENSTAND_DATEN.rezepte.filter(r => r.zutaten.includes(weg.at(-1)) && !besitz.has(r.ergebnis) && !gesehen.has(r.ergebnis)).forEach(({ ergebnis }) => {
+        gesehen.add(ergebnis);
+        (GEGENSTAND_WOZU[ergebnis] ? ziele : wege).push([...weg, ergebnis]);
+      });
+    }
+    if (!ziele.length) return '';
+    const rang = weg => GEGENSTAND_DATEN.namen.indexOf(weg.at(-1));
+    const weg = ziele.reduce((a, b) => rang(b) < rang(a) ? b : a);
+    const ziel = weg.at(-1);
+    const spaeter = weg.length > 2 ? ` und später für ${mitArtikel(ziel)}` : '';
+    return `${grossAnfang(mitArtikel(name))} brauchst du für ${mitArtikel(weg[1])}${spaeter}. ${GEGENSTAND_WOZU[ziel]}`;
+  }
+  // Mehrere Gegenstände erklären, je einer pro Zeile; höchstens zwei, sonst wird die Nachricht zu lang
+  const wozuZeilen = namen => namen.map(gegenstandWozu).filter(Boolean).slice(0, 2).map(t => `\n👉 ${t}`).join('');
   const undListe = namen => namen.length > 1 ? `${namen.slice(0, -1).join(', ')} und ${namen.at(-1)}` : namen[0];
   // Erklärungen zum Spiel, der Reihe nach (Funktion, weil die Dublonen-Werte erst weiter unten stehen)
   const papageiErklaerungen = () => [
@@ -9992,6 +10123,8 @@ function revealWord() {
     `Dublonen gibt es fürs Dranbleiben: ${DUBLONEN_TAGESZIEL} für dein Tagesziel, ${DUBLONEN_EXTRA} extra, wenn du danach noch ${DailyLearningModule.EXTRA_KARTEN} Wörter schaffst, ${DUBLONEN_DECK} für jedes richtige Wort auf dem Übungsdeck, ${DUBLONEN_STREAK} für ${STREAK_BONUS_TAGE} Tage am Stück und ${DUBLONEN_RANG} für jeden neuen Rang.`,
     'Dein Rang geht nie verloren, auch wenn mal ein paar Sterne fehlen.',
     'In der Werkstatt in der Schatztruhe baust du neue Gegenstände. Die Zutaten bleiben dir dabei erhalten!',
+    'Wozu brauchst du Gegenstände? Für drei Dinge:\n1. Für deinen nächsten Rang.\n2. Als Ausrüstung für gefährliche Meeresgebiete.\n3. Um daraus Schiffe und andere Dinge zu bauen.',
+    'Warum brauchst du immer neue Schiffe? Je weiter du hinausfährst, desto wilder wird das Meer. Ein Ruderboot schafft nur die Küste. Für Sturm, hohe Wellen und fremde Piraten brauchst du größere Schiffe!',
     'Ein Gegenstand mit ❓ gehört dir erst, wenn du sein Wort einmal richtig geschrieben hast. So wie ich!',
     'Mit Dublonen kaufst du beim Piraten Seekarten. So entdeckst du neue Inseln. Je weiter draußen eine Insel liegt, desto teurer ist die Karte.',
     'Der Pirat kommt nur, wenn zwei Dinge stimmen:\n1. Du hast genug Dublonen.\n2. Du hast auf allen entdeckten Inseln Bronze, Silber und Gold erobert.\nSchickst du ihn weg, kommt er am nächsten Tag wieder.',
@@ -10032,7 +10165,8 @@ function revealWord() {
     const exp = ladeExpeditionen().laufend[insel];
     if (!exp) {
       const fehlt = ExpeditionModule.fehlende(state.words, insel, rangIndex(), muenze);
-      if (fehlt.length) return `Für die Fahrt ${InselName.zu(insel)} brauchst du noch: ${undListe(fehlt.map(f => f.text))}.`;
+      if (fehlt.length) return `Für die Fahrt ${InselName.zu(insel)} brauchst du noch: ${undListe(fehlt.map(f => f.text))}.`
+        + wozuZeilen(fehlt.filter(f => f.art === 'schiff' || f.art === 'gegenstand').map(f => f.name));
     }
     const tage = exp ? expeditionWeiterIn(exp) : 0;
     return tage ? `${InselName.titel(insel)}: Weiter geht es ${weiterText(tage)}.` : 'Tipp die Insel auf der Schatzkarte im Hafen an!';
@@ -10053,15 +10187,26 @@ function revealWord() {
     else if (status.extraOffen > 0 && !extraBonusHeute()) tipps.push(`Dein Tagesziel hast du geschafft! Schaffst du noch ${status.extraOffen} ${status.extraOffen === 1 ? 'Wort' : 'Wörter'}, bekommst du ${DUBLONEN_EXTRA} Dublonen extra.`);
     const neu = ladeGegenstaende().filter(g => g.name !== PAPAGEI && !istVorhanden(g.name)).map(g => g.name);
     if (neu.length) tipps.push(neu.length > 1
-      ? `In Box 1 warten ${neu.length > 3 ? `${neu.slice(0, 3).join(', ')} und noch mehr` : undListe(neu)} mit Fragezeichen. Schreib die Wörter einmal richtig, dann gehören sie dir!`
-      : `In Box 1 wartet ${neu[0]} mit Fragezeichen. Schreib das Wort einmal richtig, dann gehört es dir!`);
+      ? `In Box 1 warten ${neu.length > 3 ? `${neu.slice(0, 3).join(', ')} und noch mehr` : undListe(neu)} mit Fragezeichen. Schreib die Wörter einmal richtig, dann gehören sie dir!${wozuZeilen(neu)}`
+      : `In Box 1 wartet ${neu[0]} mit Fragezeichen. Schreib das Wort einmal richtig, dann gehört es dir!${wozuZeilen(neu)}`);
     const naechster = RangModule.RAENGE[rangIndex() + 1];
     if (naechster) {
       const fehlt = naechster.ab - (StorageModule.getProfilDaten('hoechststand') || 0);
       const dinge = fehlendeGegenstaende(naechster.name);
       if (fehlt > 0) tipps.push(`Bis zum nächsten Rang (${naechster.name}) fehlen dir noch ${fehlt.toLocaleString('de-DE')} ⭐.`
-        + (dinge.length ? ` Außerdem brauchst du: ${undListe(dinge)}.` : ''));
-      else if (dinge.length) tipps.push(`Die Sterne für den Rang ${naechster.name} hast du schon! Es fehlt nur noch: ${undListe(dinge)}.`);
+        + (dinge.length ? ` Außerdem brauchst du: ${undListe(dinge)}.${wozuZeilen(dinge)}` : ''));
+      else if (dinge.length) tipps.push(`Die Sterne für den Rang ${naechster.name} hast du schon! Es fehlt nur noch: ${undListe(dinge)}.${wozuZeilen(dinge)}`);
+    }
+    // Nächstes Schiff der Leiter: wozu es gut ist und wozu die fehlenden Teile da sind
+    const schiffe = GegenstandModule.SCHIFFE;
+    const schiffZiel = schiffe[schiffe.findLastIndex(istVorhanden) + 1];
+    if (schiffZiel) {
+      const teile = GegenstandModule.rezeptVon(schiffZiel).zutaten.filter(n => !istVorhanden(n));
+      const gebaut = ladeGegenstaende().some(g => g.name === schiffZiel);
+      tipps.push(`Dein nächstes Schiff ist ${mitArtikel(schiffZiel).replace(/^den /, 'der ')}. ${gegenstandWozu(schiffZiel)}`
+        + (gebaut ? ' Gebaut ist es schon! Schreib nur noch seinen Namen richtig.'
+          : teile.length ? ` Dafür ${teile.length > 1 ? 'fehlen' : 'fehlt'} dir noch: ${undListe(teile)}.${wozuZeilen(teile.filter(n => GEGENSTAND_WOZU[n]))}`
+          : ' Du hast alles beisammen. Ab in die Werkstatt!'));
     }
     const daten = ladeExpeditionen();
     const insel = entdeckteInseln().map(x => x.insel).find(i => {
@@ -10177,7 +10322,7 @@ function revealWord() {
   function papageiAnzeigen(eintrag) {
     document.getElementById('papagei-text').textContent = eintrag.text;
     document.getElementById('papagei-gross').innerHTML = eintrag.bild;
-    document.getElementById('papagei-plaene').innerHTML = bauplanListeHtml(eintrag.plaene || []);
+    document.getElementById('papagei-plaene').innerHTML = bauplanListeHtml(eintrag.plaene || [], true);
     const plaene = eintrag.plaene ? 0 : papageiListe[0]?.plaene?.length || 0;
     const knopf = document.getElementById('papagei-plaene-knopf');
     knopf.hidden = !plaene;
@@ -10208,7 +10353,7 @@ function revealWord() {
     const laufend = state.words.filter(w => box(w) >= 2 && box(w) <= 5);
     const teile = [];
 
-    // Neue Aufträge: die gerade entdeckten Wörter (B1, höchstens 15) als Pergament
+    // Neue Aufträge: die gerade entdeckten Wörter (B1, höchstens 10) als Pergament
     teile.push(`<section class="hafen-bereich" aria-labelledby="hafen-aktiv-titel">
       <div class="schatzkarte">
         <h3 id="hafen-aktiv-titel">📜 Neue Aufträge</h3>
