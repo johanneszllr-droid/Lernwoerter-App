@@ -226,10 +226,11 @@ Für jüngere Kinder ist die ganze Wortliste zu viel. Unter **☰** → **👤 P
 | Auswahl | Diese neuen Wörter rücken nach |
 | --- | --- |
 | **Alle Wörter** | die ganze Wortliste (Standard) |
-| **Klasse 1 und 2** | Wörter aus dem Grundwortschatz für Klasse 1 und 2 |
-| **Klasse 3 und 4** | Grundwortschatz für Klasse 3 und 4, dazu die Wörter aus Klasse 1 und 2 |
+| **Klasse 1 und 2** | Wörter für Klasse 1 und 2 |
+| **Klasse 3 und 4** | Wörter für Klasse 3 und 4, dazu die Wörter aus Klasse 1 und 2 |
 
 - **Maßgeblich ist der Grundwortschatz** (Baden-Württemberg), nicht wie schwer ein Wort ist. Wichtige Wörter wie „Montag“ oder „Baby“ gehören also schon zu Klasse 1 und 2, auch wenn sie schwieriger zu schreiben sind.
+- **Wörter außerhalb des Grundwortschatzes** bekommen ihre Klasse aus den Listen anderer Bundesländer. Steht ein Wort auch dort nicht, wird sie nach der Schwierigkeit geschätzt: Leichte Wörter wie „Nest“ gehören zu Klasse 1 und 2, schwierigere wie „Krokodil“ zu Klasse 3 und 4.
 - **Nichts geht verloren:** Wörter, die Ihr Kind schon übt, bleiben in ihrer Box. Sie können die Stufe jederzeit wechseln.
 - **Immer dabei** sind Wörter, die Sie selbst eingetragen haben, und die Gegenstände aus dem Piratenspiel.
 - **Expeditionen und „Gezielt üben“** nehmen zuerst passende Wörter und füllen nur auf, wenn es zu wenige sind. Für die Münzen **Kristall und Rubin** sind schwere Wörter nötig; dort gilt die Klassenstufe nicht.
