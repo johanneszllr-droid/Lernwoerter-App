@@ -5,7 +5,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Lernwörter-App</title>
  <!-- Manuelle Versionsnummer, wird unter „Settings“ angezeigt. -->
- <meta name="app-version" content="1.10.1">
+ <meta name="app-version" content="1.10.2">
  <meta name="theme-color" content="#f8fafc">
  <link rel="icon" type="image/png" href="./Momo_Maus.png">
  <link rel="apple-touch-icon" href="./Momo_Maus.png">
@@ -8063,6 +8063,20 @@ function revealWord() {
     flaeche.scrollLeft += neu.left + anker.x * neu.width - x;
     flaeche.scrollTop += neu.top + anker.y * neu.height - y;
   }
+  // Beim Öffnen ist etwa die halbe Karte zu sehen, also rund vier der acht Gebiete, mit der neuen Insel,
+  // dem Schiff oder der zuletzt entdeckten Insel in der Mitte (am Anfang unten links beim Hafen)
+  function karteAnfang(neu, zuletzt) {
+    karteZoomen(1);
+    const flaeche = document.getElementById('karte-flaeche'), f = flaeche.getBoundingClientRect();
+    const karte = flaeche.querySelector('svg').getBoundingClientRect();
+    const anteil = zoom => Math.min(1, flaeche.clientWidth / (karte.width * zoom)) * Math.min(1, flaeche.clientHeight / (karte.height * zoom));
+    let zoom = 1;
+    while (zoom < KARTE_ZOOM_MAX && anteil(zoom) > 0.5) zoom += 0.05;
+    const inselBild = insel => insel && flaeche.querySelector(`[data-insel="${CSS.escape(insel)}"]`);
+    const ziel = inselBild(neu) || flaeche.querySelector('.karte-schiff') || inselBild(zuletzt);
+    const z = ziel?.getBoundingClientRect();
+    karteZoomen(zoom, f.left + f.width / 2, f.top + f.height / 2, z ? karteAnker(z.left + z.width / 2, z.top + z.height / 2) : { x: 0, y: 1 });
+  }
   function karteBedienen() {
     const flaeche = document.getElementById('karte-flaeche');
     const finger = new Map();
@@ -8145,7 +8159,7 @@ function revealWord() {
     zeigeKartenMusik();
     if (kartenMusikAn()) AudioModule.playSchatzkarte();
     dialog.addEventListener('close', () => AudioModule.stopMusik(), { once: true });
-    karteZoomen(1); // immer mit der ganzen Karte beginnen
+    karteAnfang(neu, stand.at(-1)?.insel);
   }
 
   // ---------------------------------------------------------------------------
