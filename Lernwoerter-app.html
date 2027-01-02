@@ -10605,7 +10605,8 @@ function revealWord() {
   // Das Spiel ist eine eigene Seite in einem Rahmen und spricht mit der App nur über postMessage (Ablauf steht dort).
   // ---------------------------------------------------------------------------
   const SPIEL_PREIS = 20;
-  // wort: welche Wörter das Spiel verwenden kann, mindestens: so viele geübte braucht es, sonst kommen alle Wörter der Insel dran
+  // wort: welche Wörter das Spiel verwenden kann, mindestens: so viele geübte braucht es, sonst kommen alle Wörter der Insel dran.
+  // Ohne wort ist es ein reines Geschicklichkeitsspiel und bekommt keine Wörter.
   const SPIELE = {
     'Gemeinschaft': { key: 'lagerfeuer', name: 'Klipps verlorene Wörter', emoji: '🔥', seite: './spiel/lagerfeuerspiel/index.html?app=1',
       farbe: '#1c1838', wort: /^[A-Za-zÄÖÜäöüß]{2,12}$/, mindestens: 5 },
@@ -10614,7 +10615,9 @@ function revealWord() {
     'Wald': { key: 'bogen', name: 'Momos Pfeil und Bogen', emoji: '🏹', seite: './spiel/bogenspiel/index.html?app=1',
       farbe: '#3b7a36', wort: /^[A-Za-zÄÖÜäöüß]{2,12}$/, mindestens: 5 },
     'Sport': { key: 'dribbeln', name: 'Wörter dribbeln', emoji: '⚽', seite: './spiel/fussballspiel/index.html?app=1',
-      farbe: '#3f9a3c', wort: /^[A-Za-zÄÖÜäöüß]{2,12}$/, mindestens: 5 }
+      farbe: '#3f9a3c', wort: /^[A-Za-zÄÖÜäöüß]{2,12}$/, mindestens: 5 },
+    'Wüste': { key: 'krakenkampf', name: 'Momo vs. Riesenkrake', emoji: '🐙', seite: './spiel/krakenkampf/index.html?app=1', farbe: '#0c262d' },
+    'Länder': { key: 'krakenbaby', name: 'Krakenbaby will heim', emoji: '🐙', seite: './spiel/krakenspiel/index.html?app=1', farbe: '#0b3046' }
   };
   let spielNachMuenze = null; // Insel, deren Spiel nach der Erfolgsmeldung von selbst startet
   const spielFrei = insel => !serverMode && Object.hasOwn(SPIELE, insel)
@@ -10622,7 +10625,9 @@ function revealWord() {
   const spielPreis = insel => dublonenListe().some(b => b.art === 'spiel' && b.spiel === SPIELE[insel].key) ? SPIEL_PREIS : 0;
   // Wörter aus den Expeditionen der Insel, die das Kind also schon richtig geschrieben hat; sonst andere Wörter der Insel
   function spielWoerter(insel) {
-    const gesperrt = gegenstandGesperrt(), { wort, mindestens } = SPIELE[insel];
+    const { wort, mindestens } = SPIELE[insel];
+    if (!wort) return [];
+    const gesperrt = gegenstandGesperrt();
     const passend = liste => liste.filter(w => wort.test(WortIdModule.ohneArtikel(w.stammdaten.wort)) && !gesperrt(w));
     const ids = new Set(ladeExpeditionen().verdient.filter(v => v.insel === insel).flatMap(v => v.woerter || []).map(String));
     const geuebt = passend(state.words.filter(w => ids.has(String(w.id))));
