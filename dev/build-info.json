@@ -1,5 +1,5 @@
 {
-  "commitName": "Strudel der Zeit: 16 allgemeine Zeitwörter von der Insel genommen, damit Uhren im Mittelpunkt stehen",
-  "commitHash": "8595519f6db2",
-  "builtAt": "2027-01-02T12:08:40Z"
+  "commitName": "Fix: Expeditionen nehmen vor allem Wörter, die heute dran sind, und tauschen wartende Wörter aus",
+  "commitHash": "958ea1fb1285",
+  "builtAt": "2027-01-02T12:26:39Z"
 }
