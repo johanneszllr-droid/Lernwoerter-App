@@ -397,7 +397,14 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .karte-oeffnen { display: block; box-sizing: border-box; width: min(100%, 380px); margin: 16px auto 22px; padding: 8px 8px 0; border: 2px solid #b98f4a; border-radius: 16px; background: #f6e6bf; color: #5b3a12; font: inherit; cursor: pointer; box-shadow: 0 3px 8px rgba(90,61,28,.25); }
 .karte-oeffnen:hover { filter: brightness(1.04); }
 .karte-oeffnen:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2px; }
-.karte-oeffnen-bild { display: block; overflow: hidden; border-radius: 10px; pointer-events: none; }
+.karte-oeffnen-bild { position: relative; display: block; overflow: hidden; border-radius: 10px; }
+/* 3 × 3 Felder über der kleinen Karte: Antippen öffnet die große Karte an dieser Stelle */
+.karte-felder { position: absolute; inset: 0; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); }
+.karte-felder span { border: 0 dashed rgba(91,58,18,.45); }
+.karte-felder span:not(:nth-child(3n)) { border-right-width: 1.5px; }
+.karte-felder span:nth-child(-n+6) { border-bottom-width: 1.5px; }
+.karte-felder span:active { background: rgba(255,255,255,.4); }
+@media (hover: hover) { .karte-felder span:hover { background: rgba(255,255,255,.28); } }
 .karte-oeffnen-bild svg { display: block; width: 100%; height: auto; }
 .karte-oeffnen-bild .karte-insel-emoji { font-size: 40px; }
 .karte-oeffnen-text { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 18px; font-weight: 800; }
@@ -8128,6 +8135,20 @@ function revealWord() {
     const ziel = beide && beide.breite < platz.breite && beide.hoehe < platz.hoehe ? beide : rahmen([erobert]) || beide;
     karteZoomen(zoom, f.left + f.width / 2, f.top + f.height / 2, ziel ? ziel.mitte : { x: 0, y: 1 });
   }
+  // Feld der kleinen Karte im Hafen (3 × 3), auf das getippt wurde; null neben dem Bild oder mit der Tastatur
+  function karteFeld(e) {
+    const r = e.currentTarget.querySelector('.karte-oeffnen-bild').getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    if (!e.detail || x < 0 || x >= 1 || y < 0 || y >= 1) return null;
+    return { spalte: Math.floor(x * 3), zeile: Math.floor(y * 3) };
+  }
+  // Das Feld füllt das Fenster, mit etwas Rand, damit Inseln an der Grenze nicht abgeschnitten sind
+  const KARTE_ZOOM_FELD = 2.6;
+  function karteFeldZeigen({ spalte, zeile }) {
+    karteZoomen(1);
+    const f = document.getElementById('karte-flaeche').getBoundingClientRect();
+    karteZoomen(KARTE_ZOOM_FELD, f.left + f.width / 2, f.top + f.height / 2, { x: (spalte + 0.5) / 3, y: (zeile + 0.5) / 3 });
+  }
   function karteBedienen() {
     const flaeche = document.getElementById('karte-flaeche');
     const finger = new Map();
@@ -8196,7 +8217,8 @@ function revealWord() {
     if (kartenMusikAn()) AudioModule.playSchatzkarte(); else AudioModule.stopMusik();
     zeigeKartenMusik();
   }
-  function schatzkarteOeffnen(neu = null) {
+  // feld: angetipptes Feld der kleinen Karte, sonst öffnet die Karte bei den letzten Inseln
+  function schatzkarteOeffnen(neu = null, feld = null) {
     const stand = kartenStand();
     document.getElementById('karte-text').textContent = neu
       ? `Land in Sicht! Du hast ${InselName.wen(neu)} entdeckt. Tipp sie an, starte eine Expedition und finde heraus, ob es den Schatz wirklich gibt!`
@@ -8210,7 +8232,8 @@ function revealWord() {
     zeigeKartenMusik();
     if (kartenMusikAn()) AudioModule.playSchatzkarte();
     dialog.addEventListener('close', () => AudioModule.stopMusik(), { once: true });
-    karteAnfang(stand.findLast(i => i.stufe)?.insel, neu || stand.at(-1)?.insel);
+    if (feld) karteFeldZeigen(feld);
+    else karteAnfang(stand.findLast(i => i.stufe)?.insel, neu || stand.at(-1)?.insel);
   }
 
   // ---------------------------------------------------------------------------
@@ -10363,8 +10386,8 @@ function revealWord() {
       </div>
     </section>`);
     // Schatzkarte als kleines Bild: der Weg zu den Inseln und Expeditionen
-    if (!serverMode) teile.push(`<button type="button" class="karte-oeffnen" onclick="UIController.schatzkarteOeffnen()">
-      <span class="karte-oeffnen-bild" aria-hidden="true">${SchatzkarteModule.svg(kartenStand(), besitztSchiff(), null, true)}</span>
+    if (!serverMode) teile.push(`<button type="button" class="karte-oeffnen" onclick="UIController.schatzkarteOeffnen(null, UIController.karteFeld(event))">
+      <span class="karte-oeffnen-bild" aria-hidden="true">${SchatzkarteModule.svg(kartenStand(), besitztSchiff(), null, true)}<span class="karte-felder">${'<span></span>'.repeat(9)}</span></span>
       <span class="karte-oeffnen-text">🗺️ Schatzkarte öffnen</span></button>`);
     const schiff = schiffHtml();
     if (schiff) teile.push(schiff);
@@ -11565,6 +11588,7 @@ function revealWord() {
     continueLearning,
     auftraegeHolen,
     schatzkarteOeffnen,
+    karteFeld,
     kartenMusikUmschalten,
     schaetzeKlappen,
     piratOeffnen,
