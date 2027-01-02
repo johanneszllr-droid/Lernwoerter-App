@@ -5,7 +5,7 @@
  <meta name="viewport" content="width=device-width, initial-scale=1.0">
  <title>Lernwörter-App</title>
  <!-- Manuelle Versionsnummer, wird unter „Settings“ angezeigt. -->
- <meta name="app-version" content="1.11.0">
+ <meta name="app-version" content="1.12.0">
  <meta name="theme-color" content="#f8fafc">
  <link rel="icon" type="image/png" href="./Momo_Maus.png">
  <link rel="apple-touch-icon" href="./Momo_Maus.png">
@@ -660,6 +660,10 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .expedition-knoepfe { display: grid; gap: 10px; }
 .expedition-knoepfe .btn { width: 100%; min-height: 54px; }
 .expedition-dialog .btn[hidden] { display: none; }
+.expedition-dialog .btn:disabled { opacity: .5; cursor: default; }
+/* Minispiel über der ganzen App */
+.spiel-dialog { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #3f9a3c; }
+.spiel-dialog iframe { display: block; width: 100%; height: 100%; border: 0; }
 @keyframes expedition-auf { from { opacity: 0; transform: translateY(12px) scale(.97); } }
 @media (prefers-reduced-motion: reduce) { .expedition-dialog { animation: none; } }
 .bau-dialog .btn { display: block; margin: 0 auto; min-width: 160px; min-height: 48px; font-size: 18px; }
@@ -1500,6 +1504,7 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
    <button id="expedition-dialog-nein" class="btn btn-secondary" value="nein">Noch nicht</button>
   </form>
  </dialog>
+ <dialog id="spiel-dialog" class="spiel-dialog" aria-label="Minispiel"></dialog>
  <dialog id="bau-dialog" class="bau-dialog" aria-labelledby="bau-titel">
   <h2 id="bau-titel"></h2>
   <ul id="bau-baum" class="bau-baum"></ul>
@@ -1786,7 +1791,7 @@ const StorageModule = (() => {
       hoechststand: null,     // höchster je erreichter Gesamtwert, sinkt nie
       rang: null,             // erreichter Rang (Index in RangModule.RAENGE), F-34: Sterne und Gegenstände; fehlt er, gilt der Rang des Höchststands
       bonus: [],             // frühere Streak-Boni in Erfahrungspunkten (bis 06.12.2026), bleiben erhalten: [{ art: 'streak', datum, tage, taler }]
-      dublonen: [],           // Geldbeutel, jede Buchung einzeln: [{ art: 'tagesziel' | 'extra' | 'intensiv' | 'training' | 'streak' | 'rang' | 'seekarte', datum, betrag, tage?, rang?, insel? }]
+      dublonen: [],           // Geldbeutel, jede Buchung einzeln: [{ art: 'tagesziel' | 'extra' | 'intensiv' | 'training' | 'streak' | 'rang' | 'seekarte' | 'spiel', datum, betrag, tage?, rang?, insel?, spiel? }]
       pirat: { pause: null }, // Pirat: Tag der letzten Ablehnung
       gegenstaende: [],       // Gegenstände (F-32): [{ name, quelle, datum, box, letztePruefung, fehlerZaehler }], siehe GegenstandModule
       uebergang: null         // Datum, an dem der Übergang (F-34) die Grundstoffe bis zum Rang verteilt hat; danach nie wieder
@@ -5780,7 +5785,11 @@ const UIController = (() => {
     document.getElementById('celebration-confetti').replaceChildren();
     // F-89: Nach einem Artefakt-Fund erzählt erst Klipp etwas dazu, danach geht es weiter
     // Nach dem Tagesziel gibt es die Klipp-Geschichte des Tages
-    if (!klippFundZeigen(aktuellesWortVorlesen) && !klippTagZeigen(aktuellesWortVorlesen)) aktuellesWortVorlesen();
+    // Nach der Rubin-Münze startet das Spiel der Insel, auch das erst nach Klipp
+    const insel = spielNachMuenze;
+    spielNachMuenze = null;
+    const weiter = insel ? () => spielOeffnen(insel, aktuellesWortVorlesen) : aktuellesWortVorlesen;
+    if (!klippFundZeigen(weiter) && !klippTagZeigen(weiter)) weiter();
   }
   function aktuellesWortVorlesen() {
     const learnTabVisible = document.getElementById('learn-tab').style.display !== 'none';
@@ -7237,6 +7246,11 @@ function revealWord() {
         nextWord(false);
         AudioModule.playDailyGoalSuccess();
         showMuenzGewinn(ziel.insel, ziel.muenze, artefakte);
+        spielNachMuenze = gewonnen.find(g => g.muenze?.key === 'rubin' && spielFrei(g.insel))?.insel || null;
+        if (spielNachMuenze) {
+          document.getElementById('celebration-text').textContent += ` Und jetzt wartet ein Spiel auf dich: ${SPIELE[spielNachMuenze].name}!`;
+          document.getElementById('celebration-continue-btn').textContent = `${SPIELE[spielNachMuenze].emoji} Zum Spiel`;
+        }
         if (saisonNeu) document.getElementById('celebration-text').textContent += ` ${saisonNeu.emoji} ${saisonText(saisonNeu)}`;
         if (aufstieg) zeigeAufstiegZeile(aufstieg);
         zeigeDublonenZeile(dublonenNeu);
@@ -10491,7 +10505,7 @@ function revealWord() {
     + `<span>Dein Fund: ${escapeHtml(a.name)}<small>👂 Was sagt Klipp dazu?</small></span></button>`).join('');
   // Eigenes Fenster statt confirm/alert: Münze der Insel, Text und Knöpfe. Ohne frage gibt es nur einen Knopf zum Schließen.
   // Liefert true, wenn das Kind auf den grünen Knopf tippt (Zurück-Taste und Esc zählen als Nein).
-  function expeditionFenster({ insel, muenze, titel, text, knopf, frage = false }) {
+  function expeditionFenster({ insel, muenze, titel, text, knopf, frage = false, nein = 'Noch nicht', gesperrt = false }) {
     const dialog = document.getElementById('expedition-dialog');
     if (dialog.open) return Promise.resolve(false);
     document.getElementById('expedition-dialog-titel').textContent = titel;
@@ -10501,6 +10515,8 @@ function revealWord() {
     document.getElementById('expedition-dialog-funde').innerHTML = funde;
     dialog.classList.toggle('mit-fund', Boolean(funde));
     document.getElementById('expedition-dialog-ja').textContent = knopf;
+    document.getElementById('expedition-dialog-ja').disabled = gesperrt;
+    document.getElementById('expedition-dialog-nein').textContent = nein;
     document.getElementById('expedition-dialog-nein').hidden = !frage;
     dialog.returnValue = '';
     dialog.showModal();
@@ -10516,11 +10532,83 @@ function revealWord() {
     const daten = ladeExpeditionen();
     const muenze = daten.laufend[insel] ? true : ExpeditionModule.naechsteMuenze(daten, insel);
     if (!muenze) {
+      if (spielFrei(insel)) { inselmenueMitSpiel(insel); return; }
       expeditionFenster({ insel, muenze: 'rubin', titel: InselName.titel(insel), text: `Du hast ${InselName.wo(insel)} schon alle Münzen erobert!`, knopf: 'Super!' });
       return;
     }
     if (!daten.laufend[insel] && ExpeditionModule.fehlende(state.words, insel, rangIndex(), muenze).length) expeditionVoraussetzungen(insel);
     else expeditionAntippen(insel);
+  }
+  // ---------------------------------------------------------------------------
+  // MINISPIELE (02.01.2027): Die Rubin-Münze einer Insel schaltet ihr Spiel frei. Es startet einmal von selbst nach der
+  // Münz-Meldung, danach über das Fenster der Insel auf der Schatzkarte. Das erste Spiel ist frei, jedes weitere kostet
+  // Dublonen. Abgebucht wird erst beim Anpfiff; die Buchung mit Betrag 0 merkt sich das Freispiel.
+  // Das Spiel ist eine eigene Seite in einem Rahmen und spricht mit der App nur über postMessage (Ablauf steht dort).
+  // ---------------------------------------------------------------------------
+  const SPIEL_PREIS = 20;
+  const SPIELE = { 'Sport': { key: 'dribbeln', name: 'Wörter dribbeln', emoji: '⚽', seite: './spiel/fussballspiel/index.html?app=1' } };
+  const SPIEL_WORT = /^[A-Za-zÄÖÜäöüß]{2,12}$/;
+  let spielNachMuenze = null; // Insel, deren Spiel nach der Erfolgsmeldung von selbst startet
+  const spielFrei = insel => !serverMode && Object.hasOwn(SPIELE, insel)
+    && ladeExpeditionen().verdient.some(v => v.insel === insel && v.muenze === 'rubin');
+  const spielPreis = insel => dublonenListe().some(b => b.art === 'spiel' && b.spiel === SPIELE[insel].key) ? SPIEL_PREIS : 0;
+  // Wörter aus den Expeditionen der Insel, die das Kind also schon richtig geschrieben hat; sonst andere Wörter der Insel
+  function spielWoerter(insel) {
+    const gesperrt = gegenstandGesperrt();
+    const passend = liste => liste.filter(w => SPIEL_WORT.test(WortIdModule.ohneArtikel(w.stammdaten.wort)) && !gesperrt(w));
+    const ids = new Set(ladeExpeditionen().verdient.filter(v => v.insel === insel).flatMap(v => v.woerter || []).map(String));
+    const geuebt = passend(state.words.filter(w => ids.has(String(w.id))));
+    const liste = geuebt.length >= 5 ? geuebt : passend(ExpeditionModule.inselWoerter(state.words, insel));
+    return liste.map(w => ({ a: w.stammdaten.artikel || '', w: WortIdModule.ohneArtikel(w.stammdaten.wort) }));
+  }
+  async function inselmenueMitSpiel(insel) {
+    const spiel = SPIELE[insel], preis = spielPreis(insel), fehlt = Math.max(0, preis - dublonenStand());
+    const text = `Du hast ${InselName.wo(insel)} schon alle Münzen erobert! ` + (!preis ? 'Dafür wartet hier ein Spiel auf dich. Das erste ist geschenkt!'
+      : fehlt ? `Ein Spiel kostet ${preis} Dublonen. Dir fehlen noch ${fehlt}.` : `Ein Spiel kostet ${preis} Dublonen. Im Beutel: ${dublonenStand().toLocaleString('de-DE')}.`);
+    if (await expeditionFenster({ insel, muenze: 'rubin', titel: InselName.titel(insel), text, frage: true, nein: 'Zurück', gesperrt: fehlt > 0,
+      knopf: `${spiel.emoji} ${spiel.name}` })) spielOeffnen(insel);
+  }
+  // danach: läuft, sobald das Spiel zu ist
+  function spielOeffnen(insel, danach = null) {
+    const dialog = document.getElementById('spiel-dialog'), spiel = SPIELE[insel];
+    if (dialog.open) return;
+    const rahmen = document.createElement('iframe');
+    rahmen.title = spiel.name;
+    rahmen.src = spiel.seite;
+    const sende = (lw, mehr = {}) => rahmen.contentWindow?.postMessage({ lw, preis: spielPreis(insel), beutel: dublonenStand(), ...mehr }, '*');
+    const hoere = event => {
+      if (event.source !== rahmen.contentWindow) return;
+      if (event.data?.lw === 'bereit') {
+        const { stimme, tempo } = GeraetModule.einstellung();
+        sende('daten', { woerter: spielWoerter(insel), ton: AudioModule.isEnabled(), stimme, tempo });
+      } else if (event.data?.lw === 'start') sende(spielBezahlen(insel) ? 'los' : 'nein');
+      else if (event.data?.lw === 'zu') dialog.close();
+    };
+    // Zurück-Taste: erst Pause, aus der Pause heraus entscheidet das Kind
+    dialog.oncancel = event => { event.preventDefault(); sende('pause'); };
+    dialog.onclose = () => {
+      window.removeEventListener('message', hoere);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      dialog.replaceChildren();
+      renderTreasureList();
+      renderHafen();
+      danach?.();
+    };
+    clearTimeout(speakTimeout);
+    AudioModule.stopMusik();
+    window.addEventListener('message', hoere);
+    dialog.replaceChildren(rahmen);
+    dialog.showModal();
+    rahmen.onload = () => rahmen.focus();
+  }
+  function spielBezahlen(insel) {
+    const preis = spielPreis(insel), vorher = dublonenListe();
+    if (preis > dublonenStand()) return false;
+    const buchung = { art: 'spiel', spiel: SPIELE[insel].key, datum: DailyLearningModule.getLocalDate(), betrag: -preis };
+    if (StorageModule.setProfilDaten({ dublonen: [...vorher, buchung] })) return true;
+    StorageModule.setProfilDaten({ dublonen: vorher });
+    alert('Das Spiel konnte nicht gespeichert werden. Deine Dublonen sind noch da.');
+    return false;
   }
   // Gebiet auf der Schatzkarte angetippt: was dort los ist, dazu Rang, Schiff und Ausrüstung mit Stand (F-37)
   function gebietErklaeren(gebiet) {
