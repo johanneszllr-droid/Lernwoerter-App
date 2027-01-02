@@ -1,5 +1,5 @@
 {
-  "commitName": "Fix: Expeditionen nehmen vor allem Wörter, die heute dran sind, und tauschen wartende Wörter aus",
-  "commitHash": "958ea1fb1285",
-  "builtAt": "2027-01-02T12:26:39Z"
+  "commitName": "Fix: Kristall und Rubin bleiben nicht mehr an wartenden schweren Wörtern hängen; Wartezeit auf der Karte ganz lesbar",
+  "commitHash": "678c0e2e11c5",
+  "builtAt": "2027-01-02T13:44:19Z"
 }
