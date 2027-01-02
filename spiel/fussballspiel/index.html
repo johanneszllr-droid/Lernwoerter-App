@@ -200,19 +200,23 @@ function scene(){const h=hz(),far=P(0,7).y;let g=c.createLinearGradient(0,0,0,h*
     if(id%3){for(const[a,b,f]of[[0,0,'#fffdf2'],[16,6,'#ffd04a'],[-14,7,'#fffdf2']]){el(p.x+a*s,p.y+b*s,5*s,5*s,f);el(p.x+a*s,p.y+b*s,2*s,2*s,'#e0762a')}}
     else{el(p.x,p.y,34*s,15*s,'#6f4526');el(p.x-5*s,p.y-6*s,24*s,13*s,'#8f5c34')}}}
 const FACE=Object.fromEntries(['genervt','lacht','erschrocken'].map(k=>{const i=new Image();i.src=`pirat-${k}.webp`;return[k,i]}));
-// Hafenpirat als Torwart: Kopf aus der App, Trikot, Handschuhe und Holzbein gezeichnet. (0,0) liegt zwischen den Füßen, Höhe etwa 400
+// Hafenpirat als Torwart: Kopf aus der App, Trikot, Handschuh, Haken und Holzbein gezeichnet. (0,0) liegt zwischen den Füßen, Höhe etwa 400
 function pirat(x,y,s,face,up=0,tilt=0,ball=false){c.save();c.translate(x,y);c.scale(s,s);c.translate(0,-120);c.rotate(tilt);c.translate(0,-95);c.lineJoin='round';const K='#1c1512',sh=(w,f,d)=>{line(w+9,K,d);line(w,f,d)},box=(f,d)=>{c.beginPath();d();c.closePath();c.fillStyle=f;c.fill();c.strokeStyle=K;c.lineWidth=5;c.stroke()};
   // Bein mit Stutzen und Schuh, Holzbein
   sh(27,'#f0b93a',()=>{c.moveTo(-30,150);c.lineTo(-38,196)});box('#2b2b33',()=>c.roundRect(-72,190,50,23,11));
   box('#b9793d',()=>{c.moveTo(20,140);c.lineTo(50,140);c.lineTo(43,212);c.lineTo(31,212)});line(4,'#7d4c20',()=>{c.moveTo(24,160);c.lineTo(48,160)});
   box('#2b2b33',()=>{c.moveTo(-52,98);c.lineTo(52,98);c.lineTo(60,154);c.lineTo(6,156);c.lineTo(0,132);c.lineTo(-6,156);c.lineTo(-60,154)});
-  // Arme mit Handschuhen: up 0 breit und bereit, 1 gestreckt
+  // Arme, links mit Handschuh: up 0 breit und bereit, 1 gestreckt
   for(const d of[-1,1]){const gx=d*(112-46*up),gy=12-150*up,ex=d*(92-8*up),ey=44-76*up;sh(30,'#ffc91f',()=>{c.moveTo(d*44,2);c.quadraticCurveTo(ex,ey,gx,gy)});line(30,'#2b2b33',()=>{c.moveTo(gx-d*3,gy+5);c.lineTo(gx,gy)});
-    if(!(ball&&d>0)){c.save();c.translate(gx+d*5,gy-16);c.rotate(d*.25);for(const i of[-1.5,-.5,.5,1.5])sh(8,'#fffdf2',()=>{c.moveTo(i*10,0);c.lineTo(i*12,-17+Math.abs(i)*3)});sh(9,'#fffdf2',()=>{c.moveTo(-d*14,8);c.lineTo(-d*25,-2)});box('#fffdf2',()=>c.ellipse(0,4,21,18,0,0,TAU));el(0,5,10,8,'#d8261c');c.restore()}}
+    if(d<0){c.save();c.translate(gx+d*5,gy-16);c.rotate(d*.25);for(const i of[-1.5,-.5,.5,1.5])sh(8,'#fffdf2',()=>{c.moveTo(i*10,0);c.lineTo(i*12,-17+Math.abs(i)*3)});sh(9,'#fffdf2',()=>{c.moveTo(-d*14,8);c.lineTo(-d*25,-2)});box('#fffdf2',()=>c.ellipse(0,4,21,18,0,0,TAU));el(0,5,10,8,'#d8261c');c.restore()}}
   box('#ffc91f',()=>{c.moveTo(-50,-18);c.quadraticCurveTo(0,-36,50,-18);c.quadraticCurveTo(58,40,54,106);c.lineTo(-54,106);c.quadraticCurveTo(-58,40,-50,-18)});
   c.fillStyle='#e0a410';c.beginPath();c.moveTo(34,-20);c.lineTo(48,-16);c.quadraticCurveTo(55,40,51,103);c.lineTo(28,103);c.fill();c.fillStyle='#2b2b33';c.fillRect(-52,86,105,9);c.textAlign='center';c.textBaseline='middle';c.font='58px "Lilita One",Andika,sans-serif';c.fillText('1',0,52);
   const i=FACE[face];if(i.complete&&i.naturalWidth)c.drawImage(i,-150,-238);
-  if(ball){const gx=117-46*up,gy=-6-150*up;nut(gx,gy-12,1.9,t*2);el(gx-17,gy,10,13,'#fffdf2',.4);el(gx+17,gy,10,13,'#fffdf2',-.4)}c.restore()}
+  // Haken statt rechter Hand; eine gehaltene Nuss steckt auf der Spitze
+  const hook=()=>{c.moveTo(0,-8);c.lineTo(0,-26);c.bezierCurveTo(0,-44,34,-50,38,-28);c.bezierCurveTo(40,-14,26,-8,18,-16)};
+  c.save();c.translate(114-46*up,10-150*up);c.rotate(.12);line(17,K,hook);line(9,'#c3ccd2',hook);line(3,'#ffffff',()=>{c.moveTo(-2,-12);c.lineTo(-2,-27);c.quadraticCurveTo(1,-39,14,-41)});
+  box('#6a4224',()=>c.roundRect(-19,-13,38,27,7));c.fillStyle='#d9a441';c.fillRect(-17,-9,34,6);if(ball){nut(22,-24,1.7,.4);line(9,K,()=>{c.moveTo(30,-40);c.quadraticCurveTo(39,-36,38,-26)});line(5,'#c3ccd2',()=>{c.moveTo(30,-40);c.quadraticCurveTo(39,-36,38,-26)})}c.restore();
+  c.restore()}
 const mouse=(x,y,r,f,up)=>{line(r*.55,f,()=>{if(up){c.moveTo(x-r*.8,y+r*1.5);c.lineTo(x-r*1.35,y-r*.5);c.moveTo(x+r*.8,y+r*1.5);c.lineTo(x+r*1.35,y-r*.5)}});el(x,y+r*1.9,r*1.15,r*1.3,f);el(x-r*.8,y-r*.8,r*.55,r*.55,f);el(x+r*.8,y-r*.8,r*.55,r*.55,f);el(x-r*.8,y-r*.8,r*.32,r*.32,'#e9b3a5');el(x+r*.8,y-r*.8,r*.32,r*.32,'#e9b3a5');el(x,y,r,r,f);el(x-r*.35,y-r*.1,r*.13,r*.17,'#1b1b22');el(x+r*.35,y-r*.1,r*.13,r*.17,'#1b1b22');el(x,y+r*.3,r*.2,r*.15,'#1b1b22')};
 function penalty(){const g=G(),{gw,gh,gy,bx,by}=g,l=W/2-gw/2,rr=W/2+gw/2,bh=gh*.34,bt=gy-gh*.2-bh;
   // Tribüne, Bande, Rasen
