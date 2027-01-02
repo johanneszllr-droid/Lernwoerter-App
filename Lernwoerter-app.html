@@ -662,7 +662,7 @@ img.rang-mini { width: 24px; height: 24px; vertical-align: -6px; object-fit: con
 .expedition-dialog .btn[hidden] { display: none; }
 .expedition-dialog .btn:disabled { opacity: .5; cursor: default; }
 /* Minispiel über der ganzen App */
-.spiel-dialog { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; background: #3f9a3c; }
+.spiel-dialog { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; overflow: hidden; }
 .spiel-dialog iframe { display: block; width: 100%; height: 100%; border: 0; }
 @keyframes expedition-auf { from { opacity: 0; transform: translateY(12px) scale(.97); } }
 @media (prefers-reduced-motion: reduce) { .expedition-dialog { animation: none; } }
@@ -10542,11 +10542,14 @@ function revealWord() {
   // ---------------------------------------------------------------------------
   // MINISPIELE (02.01.2027): Die Rubin-Münze einer Insel schaltet ihr Spiel frei. Es startet einmal von selbst nach der
   // Münz-Meldung, danach über das Fenster der Insel auf der Schatzkarte. Das erste Spiel ist frei, jedes weitere kostet
-  // Dublonen. Abgebucht wird erst beim Anpfiff; die Buchung mit Betrag 0 merkt sich das Freispiel.
+  // Dublonen. Abgebucht wird erst beim Start im Spiel; die Buchung mit Betrag 0 merkt sich das Freispiel.
   // Das Spiel ist eine eigene Seite in einem Rahmen und spricht mit der App nur über postMessage (Ablauf steht dort).
   // ---------------------------------------------------------------------------
   const SPIEL_PREIS = 20;
-  const SPIELE = { 'Sport': { key: 'dribbeln', name: 'Wörter dribbeln', emoji: '⚽', seite: './spiel/fussballspiel/index.html?app=1' } };
+  const SPIELE = {
+    'Gemeinschaft': { key: 'lagerfeuer', name: 'Klipps verlorene Wörter', emoji: '🔥', seite: './spiel/lagerfeuerspiel/index.html?app=1', farbe: '#1c1838' },
+    'Sport': { key: 'dribbeln', name: 'Wörter dribbeln', emoji: '⚽', seite: './spiel/fussballspiel/index.html?app=1', farbe: '#3f9a3c' }
+  };
   const SPIEL_WORT = /^[A-Za-zÄÖÜäöüß]{2,12}$/;
   let spielNachMuenze = null; // Insel, deren Spiel nach der Erfolgsmeldung von selbst startet
   const spielFrei = insel => !serverMode && Object.hasOwn(SPIELE, insel)
@@ -10559,7 +10562,7 @@ function revealWord() {
     const ids = new Set(ladeExpeditionen().verdient.filter(v => v.insel === insel).flatMap(v => v.woerter || []).map(String));
     const geuebt = passend(state.words.filter(w => ids.has(String(w.id))));
     const liste = geuebt.length >= 5 ? geuebt : passend(ExpeditionModule.inselWoerter(state.words, insel));
-    return liste.map(w => ({ a: w.stammdaten.artikel || '', w: WortIdModule.ohneArtikel(w.stammdaten.wort) }));
+    return liste.map(w => ({ a: w.stammdaten.artikel || '', w: WortIdModule.ohneArtikel(w.stammdaten.wort), s: w.stammdaten.beispielsatz || '' }));
   }
   async function inselmenueMitSpiel(insel) {
     const spiel = SPIELE[insel], preis = spielPreis(insel), fehlt = Math.max(0, preis - dublonenStand());
@@ -10575,6 +10578,7 @@ function revealWord() {
     const rahmen = document.createElement('iframe');
     rahmen.title = spiel.name;
     rahmen.src = spiel.seite;
+    dialog.style.background = spiel.farbe;
     const sende = (lw, mehr = {}) => rahmen.contentWindow?.postMessage({ lw, preis: spielPreis(insel), beutel: dublonenStand(), ...mehr }, '*');
     const hoere = event => {
       if (event.source !== rahmen.contentWindow) return;
