@@ -10720,10 +10720,16 @@ function revealWord() {
       expeditionFenster({ insel, muenze: muenze.key, titel: InselName.titel(insel), text: `Die Expedition ${InselName.zu(insel)} kann starten. Tippe die Insel noch einmal an.`, knopf: 'Alles klar!' });
       return;
     }
-    const status = f => f.art === 'rang' ? 'sammle ⭐ und steig auf'
-      : f.art === 'woerter' ? 'die Insel braucht mehr Wörter' : gegenstandStatus(f.name);
-    document.getElementById('insel-fehlt-titel').textContent = `🏝️ Für ${InselName.wen(insel)} fehlt noch:`;
-    document.getElementById('insel-fehlt-liste').innerHTML = fehlt.map(f =>
+    const status = f => f.art === 'rang' ? 'sammle ⭐ und steig auf' : gegenstandStatus(f.name);
+    // Zu wenige Wörter in der Wortliste: Daran kann das Kind nichts ändern, darum eine eigene Karte ohne Zahlen (02.01.2027)
+    const ausruestung = fehlt.filter(f => f.art !== 'woerter');
+    const wenigWoerter = ausruestung.length < fehlt.length;
+    document.getElementById('insel-fehlt-titel').textContent = ausruestung.length
+      ? `🏝️ Für ${InselName.wen(insel)} fehlt noch:` : `🏝️ ${InselName.titel(insel)}: Hier geht es bald weiter!`;
+    const woerterKarte = wenigWoerter ? `<li class="fehlt"><span class="fehlt-bild" aria-hidden="true">📖</span>`
+      + `<span>Für die ${escapeHtml(muenze.name)}-Münze gibt es hier noch nicht genug Wörter.`
+      + `<small>Du hast nichts falsch gemacht! Frag deine Eltern: Sie können im Menü ☰ unter „Wörterbuch“ nachsehen, ob es neue Wörter gibt.</small></span></li>` : '';
+    document.getElementById('insel-fehlt-liste').innerHTML = woerterKarte + ausruestung.map(f =>
       `<li class="fehlt">${fehltBildHtml(f)}<span>${escapeHtml(f.text)}<small>${escapeHtml(status(f))}</small></span></li>`).join('');
     document.getElementById('insel-fehlt-funde').innerHTML = inselFundeHtml(insel);
     document.getElementById('insel-fehlt-dialog').showModal();
@@ -10734,7 +10740,6 @@ function revealWord() {
       const rang = RangModule.RAENGE.find(r => r.name === f.name);
       return rang ? RangModule.symbolHtml(rang, 'fehlt-bild') : '';
     }
-    if (f.art === 'woerter') return '<span class="fehlt-bild" aria-hidden="true">📝</span>';
     return `<span class="fehlt-bild">${gegenstandBildHtml(f.name)}</span>`;
   }
 
