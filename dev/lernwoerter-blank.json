@@ -2927,6 +2927,7 @@
       ],
       "tags": [
         "Länder",
+        "Wüste",
         "Schrift"
       ],
       "grundwortschatz": "3/4",
@@ -26837,6 +26838,752 @@
       "grundwortschatz": null,
       "klasseErsatz": "1/2",
       "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240386,
+    "stammdaten": {
+      "wort": "Skorpion",
+      "beispielsatz": "Der Skorpion hat am Ende seines Schwanzes einen giftigen Stachel.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Skorpione",
+      "emoji": "🦂",
+      "strategie": [
+        "Schwingen: Skor-pi-on"
+      ],
+      "tags": [
+        "Tiere",
+        "Fremdwörter",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240387,
+    "stammdaten": {
+      "wort": "Karawane",
+      "beispielsatz": "Eine Karawane zieht mit vielen Kamelen langsam durch die Wüste.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Karawanen",
+      "emoji": "🐫",
+      "strategie": [
+        "Schwingen: Ka-ra-wa-ne"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240388,
+    "stammdaten": {
+      "wort": "Oase",
+      "beispielsatz": "In der Oase gibt es Wasser, deshalb wachsen dort Palmen.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Oasen",
+      "emoji": "🏝️",
+      "strategie": [
+        "Schwingen: O-a-se"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240389,
+    "stammdaten": {
+      "wort": "Nomade",
+      "beispielsatz": "Ein Nomade zieht mit seinen Tieren von einem Ort zum nächsten.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Nomaden",
+      "emoji": "⛺",
+      "strategie": [
+        "Schwingen: No-ma-de"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240390,
+    "stammdaten": {
+      "wort": "Hieroglyphen",
+      "beispielsatz": "Die alten Ägypter schrieben mit Hieroglyphen, das sind Zeichen aus Bildern.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Hieroglyphen",
+      "emoji": "📜",
+      "strategie": [
+        "Merkwort: Hieroglyphen schreibt man mit y und ph",
+        "Schwingen: Hi-e-ro-gly-phen"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240391,
+    "stammdaten": {
+      "wort": "Mumie",
+      "beispielsatz": "Im Museum liegt eine Mumie, die über dreitausend Jahre alt ist.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Mumien",
+      "emoji": "🏛️",
+      "strategie": [
+        "Merkwort: Mumie endet mit ie"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240392,
+    "stammdaten": {
+      "wort": "Pharao",
+      "beispielsatz": "Der Pharao war im alten Ägypten der König.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Pharaonen",
+      "emoji": "👑",
+      "strategie": [
+        "Merkwort: Pharao schreibt man mit Ph"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240393,
+    "stammdaten": {
+      "wort": "Kaktus",
+      "beispielsatz": "Der Kaktus speichert Wasser und schützt sich mit spitzen Stacheln.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Kakteen",
+      "emoji": "🌵",
+      "strategie": [
+        "Schwingen: Kak-tus"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240394,
+    "stammdaten": {
+      "wort": "Turban",
+      "beispielsatz": "Ein Turban ist ein langes Tuch, das man um den Kopf wickelt.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Turbane",
+      "emoji": "👳",
+      "strategie": [
+        "Schwingen: Tur-ban"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240395,
+    "stammdaten": {
+      "wort": "Kamel",
+      "beispielsatz": "Das Kamel kann viele Tage ohne Wasser auskommen.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Kamele",
+      "emoji": "🐫",
+      "strategie": [
+        "Schwingen: Ka-mel"
+      ],
+      "tags": [
+        "Tiere",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240396,
+    "stammdaten": {
+      "wort": "Düne",
+      "beispielsatz": "Der Wind türmt den Sand zu einer hohen Düne auf.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Dünen",
+      "emoji": "🏜️",
+      "strategie": [
+        "Schwingen: Dü-ne"
+      ],
+      "tags": [
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240397,
+    "stammdaten": {
+      "wort": "Dattel",
+      "beispielsatz": "Eine Dattel schmeckt süß und wächst an einer Palme.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Datteln",
+      "emoji": "🌴",
+      "strategie": [
+        "Schwingen: Dat-tel"
+      ],
+      "tags": [
+        "Essen&Trinken",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240398,
+    "stammdaten": {
+      "wort": "Sandsturm",
+      "beispielsatz": "Im Sandsturm sieht Momo kaum die eigene Pfote vor Augen.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Sandstürme",
+      "emoji": "🌪️",
+      "strategie": [
+        "Zerlegen: Sand + Sturm"
+      ],
+      "tags": [
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240399,
+    "stammdaten": {
+      "wort": "Teppich",
+      "beispielsatz": "Auf dem Boden liegt ein weicher Teppich, auf dem alle zusammen essen.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Teppiche",
+      "emoji": "🧶",
+      "strategie": [
+        "Schwingen: Tep-pich"
+      ],
+      "tags": [
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240400,
+    "stammdaten": {
+      "wort": "Basar",
+      "beispielsatz": "Auf dem Basar verkaufen Händler bunte Stoffe, Tee und frisches Obst.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Basare",
+      "emoji": "🛍️",
+      "strategie": [
+        "Schwingen: Ba-sar"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240401,
+    "stammdaten": {
+      "wort": "Gewürz",
+      "beispielsatz": "Zimt ist ein Gewürz, das aus der Rinde eines Baumes kommt.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Gewürze",
+      "emoji": "🌶️",
+      "strategie": [
+        "Schwingen: Ge-würz",
+        "Merkwort: Gewürz endet nur mit z"
+      ],
+      "tags": [
+        "Essen&Trinken",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240402,
+    "stammdaten": {
+      "wort": "Tempel",
+      "beispielsatz": "In einem Tempel beten Menschen zu ihren Göttern.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Tempel",
+      "emoji": "🛕",
+      "strategie": [
+        "Schwingen: Tem-pel"
+      ],
+      "tags": [
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240403,
+    "stammdaten": {
+      "wort": "Moschee",
+      "beispielsatz": "In der Moschee ziehen alle vor dem Beten ihre Schuhe aus.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Moscheen",
+      "emoji": "🕌",
+      "strategie": [
+        "Merkwort: Moschee endet mit ee"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240404,
+    "stammdaten": {
+      "wort": "Tradition",
+      "beispielsatz": "Bei uns ist es Tradition, am Sonntag zusammen zu kochen.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Traditionen",
+      "emoji": "🎎",
+      "strategie": [
+        "Merkwort: Tradition endet mit tion"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Wüste",
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240405,
+    "stammdaten": {
+      "wort": "Heimat",
+      "beispielsatz": "Meine Heimat ist da, wo ich mich zu Hause fühle.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🏡",
+      "strategie": [
+        "Schwingen: Hei-mat"
+      ],
+      "tags": [
+        "Wüste",
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240406,
+    "stammdaten": {
+      "wort": "fremd",
+      "beispielsatz": "Am ersten Schultag ist Lina noch alles fremd.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "🧳",
+      "strategie": [
+        "Verlängern: das fremde Kind"
+      ],
+      "tags": [
+        "Wüste",
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240407,
+    "stammdaten": {
+      "wort": "Kultur",
+      "beispielsatz": "Zu einer Kultur gehören Musik, Essen, Feste und Geschichten.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Kulturen",
+      "emoji": "🎭",
+      "strategie": [
+        "Schwingen: Kul-tur"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Wüste",
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240408,
+    "stammdaten": {
+      "wort": "Flucht",
+      "beispielsatz": "Auf der Flucht vor dem Krieg sucht die Familie Schutz.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🎒",
+      "strategie": [
+        "Ableiten: flüchten"
+      ],
+      "tags": [
+        "Wüste",
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240409,
+    "stammdaten": {
+      "wort": "Ägypten",
+      "beispielsatz": "Durch Ägypten fließt der Nil, ein sehr langer Fluss.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🇪🇬",
+      "strategie": [
+        "Merkwort: Ägypten schreibt man mit Ä und y"
+      ],
+      "tags": [
+        "Länder",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240410,
+    "stammdaten": {
+      "wort": "Astronaut",
+      "beispielsatz": "Der Astronaut schwebt in der Raumstation, weil alles schwerelos ist.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Astronauten",
+      "emoji": "👨‍🚀",
+      "strategie": [
+        "Schwingen: As-tro-naut"
+      ],
+      "tags": [
+        "Weltall",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240411,
+    "stammdaten": {
+      "wort": "Rakete",
+      "beispielsatz": "Die Rakete startet mit viel Feuer und fliegt ins All.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Raketen",
+      "emoji": "🚀",
+      "strategie": [
+        "Schwingen: Ra-ke-te"
+      ],
+      "tags": [
+        "Weltall",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240412,
+    "stammdaten": {
+      "wort": "Planet",
+      "beispielsatz": "Der Jupiter ist der größte Planet in unserem Sonnensystem.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Planeten",
+      "emoji": "🪐",
+      "strategie": [
+        "Schwingen: Pla-net"
+      ],
+      "tags": [
+        "Weltall",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240413,
+    "stammdaten": {
+      "wort": "Komet",
+      "beispielsatz": "Ein Komet besteht aus Eis und Staub und zieht einen hellen Schweif.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Kometen",
+      "emoji": "☄️",
+      "strategie": [
+        "Schwingen: Ko-met"
+      ],
+      "tags": [
+        "Weltall",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240414,
+    "stammdaten": {
+      "wort": "Satellit",
+      "beispielsatz": "Ein Satellit kreist um die Erde und hilft beim Wetterbericht.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Satelliten",
+      "emoji": "🛰️",
+      "strategie": [
+        "Merkwort: Satellit schreibt man mit ll"
+      ],
+      "tags": [
+        "Weltall",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240415,
+    "stammdaten": {
+      "wort": "Galaxie",
+      "beispielsatz": "Die Milchstraße ist eine Galaxie mit vielen Milliarden Sternen.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Galaxien",
+      "emoji": "🌌",
+      "strategie": [
+        "Merkwort: Galaxie schreibt man mit x und ie"
+      ],
+      "tags": [
+        "Weltall",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240416,
+    "stammdaten": {
+      "wort": "Vollmond",
+      "beispielsatz": "Bei Vollmond ist es nachts draußen viel heller als sonst.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Vollmonde",
+      "emoji": "🌕",
+      "strategie": [
+        "Zerlegen: voll + Mond",
+        "Verlängern: die Vollmonde"
+      ],
+      "tags": [
+        "Weltall"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240417,
+    "stammdaten": {
+      "wort": "Weltall",
+      "beispielsatz": "Im Weltall gibt es keine Luft, darum ist es dort still.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🌌",
+      "strategie": [
+        "Zerlegen: Welt + All"
+      ],
+      "tags": [
+        "Weltall"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240418,
+    "stammdaten": {
+      "wort": "Raumschiff",
+      "beispielsatz": "In seinem Traum fliegt Momo mit einem Raumschiff zum Mars.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Raumschiffe",
+      "emoji": "🛸",
+      "strategie": [
+        "Zerlegen: Raum + Schiff"
+      ],
+      "tags": [
+        "Weltall"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240419,
+    "stammdaten": {
+      "wort": "Sternschnuppe",
+      "beispielsatz": "Momo sieht eine Sternschnuppe und wünscht sich ganz viel Käse.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Sternschnuppen",
+      "emoji": "🌠",
+      "strategie": [
+        "Zerlegen: Stern + Schnuppe"
+      ],
+      "tags": [
+        "Weltall"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
   }
