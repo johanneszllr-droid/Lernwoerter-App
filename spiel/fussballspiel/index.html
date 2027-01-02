@@ -126,32 +126,41 @@ const take=o=>{o.gone=true;
   else lose(o.l.toLowerCase()===need.toLowerCase()?'Groß oder klein? Schau genau.':`${o.l} passt hier nicht.`)};
 // ---------- Elfmeter: Richtung, Länge, Tempo und Trefferpunkt des Wischers zählen ----------
 // x am Tor in Torbreiten (-.5 bis .5), h in Torhöhen (1 ist die Latte)
-// Torwart: Das Tor hat sechs Felder (drei Spalten, unten und oben). Bei schnellen Schüssen rät er eines, das sind 1/6 Chance.
-// Je langsamer der Schuss, desto öfter ahnt er das richtige Feld, bei langsamen Schüssen 1/2. Dazwischen gleitend.
-const FAST=.5,SLOW=1.05,HOLD=T=>1/6+clamp((T-FAST)/(SLOW-FAST),0,1)/3;
+// Torwart: Feste Schüsse hält er zu 1/3, mittelfeste zu 1/2, leichte zu 2/3. Mit Effet fallen 15 Prozentpunkte mehr Tore.
+// T ist die Flugzeit in Sekunden. Das Tor hat sechs Felder (drei Spalten, unten und oben), beim Halten hechtet er ins richtige, sonst in ein anderes.
+const EFFET=.15,HOLD=(T,bend)=>(T<.72?1/3:T<1.03?1/2:2/3)-(bend?EFFET:0);
 const FIELDS=[-.33,0,.33].flatMap(x=>[{x,h:.25},{x,h:.75}]);
 // Haltung, mit der die Hände bei (x,h) ankommen: zur Seite hechten, unten flach, in der Mitte stehen oder springen
 const reach=(x,h)=>{const side=Math.abs(x)>1/6?Math.sign(x):0,tilt=side*(h>=.5?.7:1.25),up=side?1:clamp((h*.93-.44)/.33,0,1);
   return{tilt,up,x:x-Math.sin(tilt)*.2,hop:side?clamp(h*.93-.26-.5*Math.cos(tilt),-.13,.35):Math.max(0,h*.93-.77)}};
-const G=()=>{const gw=Math.min(W*.84,H*.9,760),gh=gw*.4,gy=Math.max(74+gh,H*.4),s=U()*(H<520?.8:1.25),by=H-(H<520?100:140);return{gw,gh,gy,s,mx:W/2,bx:W/2+56*s,by,br:21*s}};
+const PENX=28;// Ball am Elfmeterpunkt: Momo verdeckt etwa die Hälfte
+const G=()=>{const gw=Math.min(W*.84,H*.9,760),gh=gw*.4,gy=Math.max(74+gh,H*.4),s=U()*(H<520?.8:1.25),by=H-(H<520?100:140);return{gw,gh,gy,s,mx:W/2,bx:W/2+PENX*s,by,br:21*s}};
 // Länge des Wischers = Höhe (kurz flach, lang hoch), Tempo = Schussstärke, also wie schnell der Ball am Tor ist.
-// off: wo der Wisch den Ball trifft (-1 links, 1 rechts), dreht ihn in die Gegenrichtung. v: Bildhöhen pro Sekunde (mindestens 600 Pixel gerechnet)
+// off: wo der Wisch den Ball trifft (-1 links, 1 rechts), schiebt ihn etwas zur Gegenseite. v: Bildhöhen pro Sekunde (mindestens 600 Pixel gerechnet)
+// bend: Bogen des Wischers, Bauchhöhe geteilt durch Länge, rechts positiv. Der Ball fliegt denselben Kreisbogen.
+const BEND=.06;
+const bow=p=>{let A=0;for(let i=0;i<p.length;i++){const a=p[i],b=p[(i+1)%p.length];A+=a.x*b.y-b.x*a.y}const a=p[0],z=p[p.length-1],q=-.75*A/((z.x-a.x)**2+(z.y-a.y)**2);return Math.abs(q)<BEND?0:clamp(q,-.3,.3)};
+// Abstand des Kreisbogens von der geraden Linie, u von 0 bis 1
+const arc=(b,u)=>{if(!b)return 0;const m=Math.abs(b),q=(.25+m*m)/(2*m);return Math.sign(b)*(Math.sqrt(Math.max(0,q*q-(u-.5)**2))-q+m)};
 const height=len=>Math.max(.04,(len/clamp(H*.45,200,380)-.2)/1.15);
-const shoot=(dx,dy,v,off,h)=>{if(shot)return;const g=G(),x0=g.bx+dx/-dy*(g.by-g.gy),curl=-off*.16*g.gw,x=(x0+curl-W/2)/g.gw,T=clamp(1.4-v*.27,.42,1.3);
+const shoot=(dx,dy,v,off,h,bend=0)=>{if(shot)return;const g=G(),x0=g.bx+dx/-dy*(g.by-g.gy)-off*.06*g.gw,x=(x0-W/2)/g.gw,T=clamp(1.4-v*.27,.42,1.3);
   msg('');tone(200,.12,'triangle',.2);
-  const wide=Math.abs(x)>.5,over=h>1,held=!wide&&!over&&R()<HOLD(T);
+  const wide=Math.abs(x)>.5,over=h>1,held=!wide&&!over&&R()<HOLD(T,bend);
   // Liegt er falsch, hechtet er in ein Feld, das sichtbar woanders ist
-  const f=held?{x,h}:pick(FIELDS.filter(f=>wide||over||Math.abs(f.x-x)>.25));
-  shot={x0,curl,x,h,T,k:0,kx:keeper.x,to:reach(f.x,f.h),out:wide?'side':over?'over':held?'held':'goal',end:0}};
+  // Bei Effet fällt er auf die Seite herein, zu der der Ball erst fliegt
+  const no=FIELDS.filter(f=>wide||over||Math.abs(f.x-x)>.25),fool=no.filter(f=>(f.x-x)*bend>0),f=held?{x,h}:pick(fool.length?fool:no);
+  shot={x0,bend,x,h,T,k:0,kx:keeper.x,to:reach(f.x,f.h),out:wide?'side':over?'over':held?'held':'goal',end:0}};
 const swiped=w=>{const g=G(),a=w.p[0],z=w.p[w.p.length-1],dx=z.x-a.x,dy=z.y-a.y;if(-dy<30||Math.abs(dx)>-dy*3)return msg('Wisch nach oben, zum Tor!',0);
   // Trefferpunkt: seitlicher Abstand der Wischlinie von der Mitte des Balls
-  const L=Math.hypot(dx,dy),off=((g.bx-a.x)*dy-(g.by-a.y)*dx)/L;if(Math.abs(off)>g.br*2.4)return msg('Wisch über den Ball!',0);
+  // Nächster Punkt des Wischwegs am Ball, auch bei gebogenen Wischern
+  const L=Math.hypot(dx,dy);let off=1e9;for(let i=1;i<w.p.length;i++){const a=w.p[i-1],b=w.p[i],ux=b.x-a.x,uy=b.y-a.y,l=ux*ux+uy*uy||1,k=clamp(((g.bx-a.x)*ux+(g.by-a.y)*uy)/l,0,1),qx=a.x+ux*k-g.bx,qy=a.y+uy*k-g.by,d=Math.hypot(qx,qy);if(d<Math.abs(off))off=d*(qx*-dy+qy*dx<0?-1:1)}
+  if(Math.abs(off)>g.br*2.4)return msg('Wisch über den Ball!',0);
   // Tempo nur aus dem letzten Stück, damit Zögern am Anfang nicht stört
   const q=w.p.find(o=>z.t-o.t<160)||a,f=q===z?w.p[w.p.length-2]:q,v=Math.hypot(z.x-f.x,z.y-f.y)/Math.max(16,z.t-f.t)*1000/Math.max(H,600);
-  shoot(dx,dy,v,clamp(off/(g.br*1.3),-1,1),height(L))};
+  shoot(dx,dy,v,clamp(off/(g.br*1.3),-1,1),height(L),bow(w.p))};
 const OUT={goal:['Tor!'],held:['Gehalten!'],side:['Daneben!'],over:['Drüber! Wisch etwas kürzer.']};
 const portrait=()=>{const k=document.createElement('canvas'),old=c;k.width=300;k.height=390;c=k.getContext('2d');pirat(140,380,.88,'lacht',.15,0,true);c=old;return k.toDataURL()};
-const scored=()=>{const o=OUT[shot.out],ok=shot.out==='goal';res.push(ok);if(ok)goals++;hud();const left=SHOTS-res.length;
+const scored=()=>{const ok=shot.out==='goal',o=ok&&shot.bend?['Tor mit Effet!']:OUT[shot.out];res.push(ok);if(ok)goals++;hud();const left=SHOTS-res.length;
   if(left){shot=null;return msg(`${o[0]} ${left===1?'Noch ein Schuss.':`Noch ${left} Schüsse.`}`,0)}
   const k=res.filter(Boolean).length;$('find-pic').src=k?'momo-richtig.webp':portrait();$('find-t').textContent=k?k===1?'Ein Tor!':k===SHOTS?'Drei Tore!':`${k} Tore!`:'Kein Tor!';
   $('find-p').textContent=`${k===SHOTS?'Der Hafenpirat ist sprachlos.':k?'Der Hafenpirat ärgert sich.':'„Arrr! Hier kommt kein Ball durch!“, lacht der Hafenpirat.'} Dein Wort „${game[n].w}“ ist richtig geschrieben.`;
@@ -257,14 +266,14 @@ function penalty(){const g=G(),{gw,gh,gy,bx,by}=g,l=W/2-gw/2,rr=W/2+gw/2,bh=gh*.
   const e=gh*.13;c.fillStyle='#14301f38';c.beginPath();c.moveTo(l,gy);c.lineTo(l,gy-gh);c.lineTo(rr,gy-gh);c.lineTo(rr,gy);c.lineTo(rr-e,gy-e*1.1);c.lineTo(l+e,gy-e*1.1);c.fill();
   line(1.3,'#ffffffb5',()=>{const a=26,b=10;for(let i=0;i<=a;i++){const k=i/a,x=l+gw*k,u=l+e+(gw-2*e)*k;c.moveTo(x,gy-gh);c.lineTo(u,gy-gh+e*.7);c.lineTo(u,gy-e*1.1)}for(let i=0;i<=b;i++){const k=i/b,q=gy-gh+e*.7+(gh-e*1.8)*k;c.moveTo(l,gy-gh*(1-k));c.lineTo(l+e,q);c.lineTo(rr-e,q);c.lineTo(rr,gy-gh*(1-k))}});
   // Ball: fliegt ins Tor oder dahinter, gehalten bleibt er beim Hafenpiraten
-  const ball=()=>{if(!shot)return leder(bx,by,g.s*1.35,.3);const k=Math.min(1,shot.k),f=1-Math.pow(1-k,1.35),x=bx+(shot.x0-bx)*f+shot.curl*f*f,hp=shot.h*gh*.93,a=shot.end,drop=shot.out==='goal'?Math.min(1,a*2.2)**2*Math.max(0,hp-e):0;
-    if(shot.out==='held'&&a>0)return;el(x,by+(gy-by)*f+6,15*g.s*(1.2-f*.7),4*g.s*(1.2-f*.7),'#14301f44');leder(x,by+(gy-by)*f-hp*f-Math.sin(k*Math.PI)*hp*.45*Math.max(0,shot.T-.5)-(shot.out==='over'?a*gh*.8:0)+drop,g.s*(1.35-.85*f)*(shot.out==='goal'?1:1-Math.min(.5,a*.6)),t*13)};
+  const ball=()=>{if(!shot)return leder(bx,by,g.s*1.35,.3);const k=Math.min(1,shot.k),f=1-Math.pow(1-k,1.35),w=arc(shot.bend,f),x=bx+(shot.x0-bx)*f+(by-gy)*w,gr=by+(gy-by)*f+(shot.x0-bx)*w,hp=shot.h*gh*.93,a=shot.end,drop=shot.out==='goal'?Math.min(1,a*2.2)**2*Math.max(0,hp-e):0;
+    if(shot.out==='held'&&a>0)return;el(x,gr+6,15*g.s*(1.2-f*.7),4*g.s*(1.2-f*.7),'#14301f44');leder(x,gr-hp*f-Math.sin(k*Math.PI)*hp*.45*Math.max(0,shot.T-.5)-(shot.out==='over'?a*gh*.8:0)+drop,g.s*(1.35-.85*f)*(shot.out==='goal'?1:1-Math.min(.5,a*.6)),t*(shot.bend?Math.sign(shot.bend)*-24:13))};
   const wart=()=>{const sc=gh*.9/410,x=W/2+keeper.x*gw,e=shot&&shot.k>=1,held=e&&shot.out==='held',up=shot?keeper.up||0:.12+(calm?0:Math.sin(t*4)*.06);el(x,gy+2,gh*.2,gh*.035,'#14301f55');
     pirat(x,gy+gh*.03-keeper.hop*gh,sc,held||e&&shot.out!=='goal'?'lacht':e?'erschrocken':'genervt',up,keeper.tilt||0,held)};
   const behind=shot&&shot.k>=1&&shot.out!=='held';if(behind)ball();wart();
   line(Math.max(5,gh*.05),'#c9d2cf',()=>{c.moveTo(l+2,gy);c.lineTo(l+2,gy-gh+2);c.lineTo(rr+2,gy-gh+2);c.lineTo(rr+2,gy)});line(Math.max(4,gh*.036),'#fffdf2',()=>{c.moveTo(l,gy);c.lineTo(l,gy-gh);c.lineTo(rr,gy-gh);c.lineTo(rr,gy)});
   if(kb!==null&&!shot){const x=W/2+kb*gw,q=gy-gh*.45;el(x,q,gh*.11,gh*.11,'#d8261c');el(x,q,gh*.08,gh*.08,'#ffd04a');el(x,q,gh*.045,gh*.045,'#d8261c')}
-  el(bx,by+15*g.s,20*g.s,5*g.s,'#fffdf2cc');momo(g);if(!behind)ball()}
+  el(bx,by+15*g.s,20*g.s,5*g.s,'#fffdf2cc');if(!behind)ball();momo(g)}
 
 // ---------- Spiel ----------
 function wrong(need,not){const lo=need.toLowerCase(),up=need!==lo;let l,i=0;do{const z=R();
