@@ -11210,7 +11210,7 @@
       "artikel": "das",
       "wortart": "Substantiv",
       "plural": "Bänder",
-      "emoji": "🎀",
+      "emoji": "🎩",
       "strategie": [
         "Verlängern: die Bänder"
       ],
@@ -12088,16 +12088,16 @@
     "id": 1795460511355,
     "stammdaten": {
       "wort": "Freiheit",
-      "beispielsatz": "Der gesunde Igel darf im Garten zurück in die Freiheit.",
+      "beispielsatz": "Zur Freiheit gehört, dass jeder seine Meinung sagen darf.",
       "artikel": "die",
       "wortart": "Substantiv",
       "plural": "Freiheiten",
-      "emoji": "🦔",
+      "emoji": "🗽",
       "strategie": [
         "Zerlegen: frei + heit"
       ],
       "tags": [
-        "Tiere"
+        "Gemeinschaft"
       ],
       "grundwortschatz": "3/4",
       "schwierigkeit": 2,
@@ -19397,7 +19397,7 @@
     "id": 1794430423351,
     "stammdaten": {
       "wort": "wählen",
-      "beispielsatz": "In der Klasse wählen die Kinder heute ihren neuen Klassensprecher.",
+      "beispielsatz": "Mit 18 Jahren darf man in Deutschland den Bundestag wählen.",
       "artikel": "",
       "wortart": "Verb",
       "plural": "",
@@ -25279,6 +25279,395 @@
       "grundwortschatz": null,
       "klasseErsatz": "3/4",
       "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240312,
+    "stammdaten": {
+      "wort": "Demokratie",
+      "beispielsatz": "Das Wort Demokratie ist griechisch und bedeutet: Das Volk herrscht.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Demokratien",
+      "emoji": "🗳️",
+      "strategie": [
+        "Schwingen: De-mo-kra-tie",
+        "Merkwort: Demokratie endet mit ie"
+      ],
+      "tags": [
+        "Gemeinschaft",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240313,
+    "stammdaten": {
+      "wort": "Politik",
+      "beispielsatz": "In der Politik geht es darum, wie alle gut zusammenleben können.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🏛️",
+      "strategie": [
+        "Schwingen: Po-li-tik"
+      ],
+      "tags": [
+        "Gemeinschaft",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240314,
+    "stammdaten": {
+      "wort": "Monarchie",
+      "beispielsatz": "In einer Monarchie steht ein König oder eine Königin an der Spitze.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Monarchien",
+      "emoji": "👑",
+      "strategie": [
+        "Schwingen: Mo-nar-chie",
+        "Merkwort: Monarchie schreibt man mit ch und ie"
+      ],
+      "tags": [
+        "Gemeinschaft",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240315,
+    "stammdaten": {
+      "wort": "Tyrann",
+      "beispielsatz": "Ein Tyrann herrscht allein und fragt niemanden nach seiner Meinung.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Tyrannen",
+      "emoji": "😠",
+      "strategie": [
+        "Merkwort: Tyrann schreibt man mit y",
+        "Verlängern: die Tyrannen"
+      ],
+      "tags": [
+        "Gemeinschaft",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240316,
+    "stammdaten": {
+      "wort": "Philosoph",
+      "beispielsatz": "Der Philosoph Sokrates stellte den Menschen in Athen knifflige Fragen.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Philosophen",
+      "emoji": "🤔",
+      "strategie": [
+        "Merkwort: Philosoph schreibt man zweimal mit ph"
+      ],
+      "tags": [
+        "Gemeinschaft",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240317,
+    "stammdaten": {
+      "wort": "Akropolis",
+      "beispielsatz": "Hoch über der Stadt Athen stehen die Tempel der Akropolis.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Akropolen",
+      "emoji": "🏛️",
+      "strategie": [
+        "Schwingen: Ak-ro-po-lis"
+      ],
+      "tags": [
+        "Gemeinschaft",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240318,
+    "stammdaten": {
+      "wort": "Chaos",
+      "beispielsatz": "Ohne Regeln gibt es beim Spielen schnell ein großes Chaos.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🌪️",
+      "strategie": [
+        "Merkwort: Chaos schreibt man mit Ch"
+      ],
+      "tags": [
+        "Gemeinschaft",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240319,
+    "stammdaten": {
+      "wort": "Wahl",
+      "beispielsatz": "Bei der Wahl macht jeder sein Kreuz geheim auf einem Zettel.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Wahlen",
+      "emoji": "🗳️",
+      "strategie": [
+        "Merkwort: Wahl schreibt man mit ah"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240320,
+    "stammdaten": {
+      "wort": "Stimme",
+      "beispielsatz": "Jedes Kind hat bei der Abstimmung genau eine Stimme.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Stimmen",
+      "emoji": "✋",
+      "strategie": [
+        "Schwingen: Stim-me"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240321,
+    "stammdaten": {
+      "wort": "abstimmen",
+      "beispielsatz": "Die Kinder wollen darüber abstimmen, wohin der Ausflug geht.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🙋",
+      "strategie": [
+        "Zerlegen: ab + stimmen",
+        "Schwingen: ab-stim-men"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240322,
+    "stammdaten": {
+      "wort": "Mehrheit",
+      "beispielsatz": "Die Mehrheit der Klasse möchte lieber ins Museum als in den Zoo.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Mehrheiten",
+      "emoji": "👥",
+      "strategie": [
+        "Zerlegen: mehr + heit"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240323,
+    "stammdaten": {
+      "wort": "Wahlrecht",
+      "beispielsatz": "Im alten Athen hatten Frauen und Sklaven kein Wahlrecht.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "📜",
+      "strategie": [
+        "Zerlegen: Wahl + Recht"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240324,
+    "stammdaten": {
+      "wort": "Scherbe",
+      "beispielsatz": "In Athen ritzte man Namen in eine Scherbe, um jemanden zu verbannen.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Scherben",
+      "emoji": "🏺",
+      "strategie": [
+        "Schwingen: Scher-be"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240325,
+    "stammdaten": {
+      "wort": "Regel",
+      "beispielsatz": "Beim Klassenrat gilt die Regel: Nur einer spricht, alle hören zu.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Regeln",
+      "emoji": "☝️",
+      "strategie": [
+        "Schwingen: Re-gel"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240326,
+    "stammdaten": {
+      "wort": "Gesetz",
+      "beispielsatz": "Ein Gesetz gilt für alle, auch für den Bürgermeister.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Gesetze",
+      "emoji": "⚖️",
+      "strategie": [
+        "Verlängern: die Gesetze"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240327,
+    "stammdaten": {
+      "wort": "Bürgermeister",
+      "beispielsatz": "Der Bürgermeister eröffnet den neuen Spielplatz neben dem Rathaus.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Bürgermeister",
+      "emoji": "🎩",
+      "strategie": [
+        "Zerlegen: Bürger + Meister"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240328,
+    "stammdaten": {
+      "wort": "gerecht",
+      "beispielsatz": "Momo teilt den Käse gerecht, damit jeder gleich viel bekommt.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "🧀",
+      "strategie": [
+        "Ableiten: das Recht"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240329,
+    "stammdaten": {
+      "wort": "Frieden",
+      "beispielsatz": "Nach dem langen Krieg wünschen sich alle Menschen Frieden.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🕊️",
+      "strategie": [
+        "Schwingen: Frie-den"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
   }
