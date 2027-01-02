@@ -3003,7 +3003,12 @@ const ExpeditionModule = (() => {
     for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
     return a;
   }
-  // Wörter für die Münze auswählen (beim Start festgelegt):
+  // Darf das Wort heute abgefragt werden? (fällig laut Lernbox und heute auf keiner Insel falsch)
+  const istFrei = w => LeitnerModule.isDue(w) && w.userdaten?.inselFehler !== DailyLearningModule.getLocalDate();
+
+  // Wörter für die Münze auswählen (beim Start festgelegt; läuft nichts mehr, tauscht tauschePausierende):
+  // Vor allem anderen zählt, ob ein Wort heute dran ist: freie Wörter kommen vor pausierenden, auch wenn sie schwerer oder
+  // leichter sind oder nicht zur Klassenstufe passen (02.01.2027). Sonst steckt die Expedition sofort fest. Darin gilt:
   // Bronze/Silber (Stufe 1): erst Stufe-1-Wörter, nur bei Mangel aufwärts (2, 3, 4).
   // Gold/Kristall/Rubin: erst Wörter ab der bevorzugten Stufe (schwerere immer erlaubt), dann von oben nach unten auffüllen;
   // innerhalb einer Gruppe heute fällige zuerst, dann noch nicht in früheren Münzen gewesene (O-24), sonst zufällig;
@@ -3037,7 +3042,12 @@ const ExpeditionModule = (() => {
     const vorgemerkt = ws.filter(w => merkliste.has(String(w.id)) && (dWert(w) === 4 || platz-- > 0));
     const rest = ws.filter(w => !vorgemerkt.includes(w));
     const reihenfolge = [...vorgemerkt, ...nachKlasse(rest.filter(w => box(w) !== 6)), ...ordne(rest.filter(w => box(w) === 6))];
-    return [...reihenfolge.filter(w => !gesperrt(w)), ...reihenfolge.filter(gesperrt)].slice(0, muenze.woerter).map(w => w.id);
+    // Fehlerwörter, dann freie, dann pausierende, dann Truhen-Wörter; gesperrte ganz hinten (sort behält sonst die Reihenfolge)
+    const rang = w => (gesperrt(w) ? 10 : 0) + (vorgemerkt.includes(w) ? 0 : istFrei(w) ? 1 : box(w) !== 6 ? 2 : 3);
+    const reihe = reihenfolge.sort((x, y) => rang(x) - rang(y));
+    // Kristall und Rubin: erst die schweren Pflichtwörter sichern, dann auffüllen
+    const pflicht = new Set(reihe.filter(w => dWert(w) === 4).slice(0, Math.min(muenze.pflicht4, muenze.woerter)));
+    return [...pflicht, ...reihe.filter(w => !pflicht.has(w))].slice(0, muenze.woerter).map(w => w.id);
   }
 
   function starte(words, daten, insel, rangNr, passt = () => true, gesperrt = () => false) {
@@ -3070,6 +3080,37 @@ const ExpeditionModule = (() => {
       exp.woerter = exp.woerter.map(id => raus.has(String(id)) && ersatz.length ? ersatz.shift() : id);
       const dabei = new Set(exp.woerter.map(String));
       if (exp.nachholen) exp.nachholen = exp.nachholen.filter(id => dabei.has(String(id)));
+      geaendert = true;
+    });
+    return geaendert;
+  }
+
+  // Ist in der laufenden Expedition heute nichts mehr dran, werden pausierende Wörter gegen freie Wörter der Insel getauscht
+  // (02.01.2027). An Box und Termin ändert sich nichts. Möglichst gleich schwer oder schwerer, sonst leichter; Fehlerwörter
+  // (nachholen) bleiben, sie sind morgen dran. Die Pflichtzahl schwerer Wörter (Kristall, Rubin) bleibt erhalten.
+  // Gibt true zurück, wenn sich etwas geändert hat.
+  function tauschePausierende(words, daten, insel, passt = () => true, gesperrt = () => false) {
+    const exp = daten.laufend[insel], muenze = muenzeInfo(exp?.muenze);
+    if (!muenze || !Array.isArray(exp.woerter) || !Array.isArray(exp.geschafft)) return false;
+    const offene = offen(words, exp);
+    if (offene.some(w => istDran(exp, w))) return false;
+    const nachholen = new Set((exp.nachholen || []).map(String));
+    const drin = new Set([...exp.woerter, ...(daten.vorgemerkt?.[insel] || [])].map(String));
+    const schonDran = new Set(daten.verdient.filter(v => v.insel === insel).flatMap(v => v.woerter || []).map(String));
+    const inExp = new Set(exp.woerter.map(String));
+    let schwere = words.filter(w => inExp.has(String(w.id)) && dWert(w) === 4).length;
+    let frei = mische(inselWoerter(words, insel)).filter(w => !drin.has(String(w.id)) && !gesperrt(w) && box(w) !== 6 && istFrei(w));
+    let geaendert = false;
+    offene.filter(w => !nachholen.has(String(w.id))).forEach(alt => {
+      const d = dWert(alt);
+      const nurSchwer = d === 4 && schwere <= muenze.pflicht4;
+      const rang = w => (!muenze.pflicht4 && !passt(w) ? 100 : 0) + (dWert(w) < d ? 10 : 0) + Math.abs(dWert(w) - d) * 2
+        + (schonDran.has(String(w.id)) ? 1 : 0);
+      const neu = frei.filter(w => !nurSchwer || dWert(w) === 4).sort((a, b) => rang(a) - rang(b))[0];
+      if (!neu) return;
+      frei = frei.filter(w => w !== neu);
+      schwere += (dWert(neu) === 4 ? 1 : 0) - (d === 4 ? 1 : 0);
+      exp.woerter = exp.woerter.map(id => String(id) === String(alt.id) ? neu.id : id);
       geaendert = true;
     });
     return geaendert;
@@ -3144,7 +3185,7 @@ const ExpeditionModule = (() => {
 
   const wertDerMuenzen = daten => daten.verdient.reduce((s, v) => s + (muenzeInfo(v.muenze)?.wert || 0), 0);
 
-  return { LEITER, wertDerMuenzen, leer, normalisiere, nachfolger, inseln, inselWoerter, muenzeInfo, naechsteMuenze, angebot, ausruestungFehlt, rangFehlt, fehlende, starte, tauscheGesperrte, fortschritt, offen, istDran, falsch, richtig };
+  return { LEITER, wertDerMuenzen, leer, normalisiere, nachfolger, inseln, inselWoerter, muenzeInfo, naechsteMuenze, angebot, ausruestungFehlt, rangFehlt, fehlende, starte, tauscheGesperrte, tauschePausierende, fortschritt, offen, istDran, falsch, richtig };
 })();
 
 // ============================================================================
@@ -6259,8 +6300,12 @@ const UIController = (() => {
     if (imTraining()) return trainingWortIndex();
     if (state.selectedBoxFilter === 'expedition') {
       // Nur fällige, noch nicht geschaffte Expeditionswörter; Wörterspeicher-Wörter gelten als fällig (F-06)
-      const exp = ladeExpeditionen().laufend[state.expeditionInsel];
-      if (!exp) return -1;
+      // Ist nichts mehr dran, rücken freie Wörter der Insel für pausierende nach
+      const daten = ladeExpeditionen();
+      if (!daten.laufend[state.expeditionInsel]) return -1;
+      if (ExpeditionModule.tauschePausierende(state.words, daten, state.expeditionInsel, klassePasst(), gegenstandGesperrt())
+        && !speichereExpeditionen(daten)) return -1;
+      const exp = daten.laufend[state.expeditionInsel];
       const kandidaten = ExpeditionModule.offen(state.words, exp).filter(w => ExpeditionModule.istDran(exp, w));
       if (!kandidaten.length) return -1;
       const ohneLetztes = kandidaten.filter(w => w.id !== state.lastExpeditionWordId);
@@ -10177,13 +10222,15 @@ function revealWord() {
   }
   // Wie geht es auf dieser Insel weiter? (fehlende Ausrüstung, Wartezeit oder: gleich lossegeln)
   function papageiInselHilfe(insel, muenze) {
-    const exp = ladeExpeditionen().laufend[insel];
+    const daten = ladeExpeditionen(), exp = daten.laufend[insel];
     if (!exp) {
       const fehlt = ExpeditionModule.fehlende(state.words, insel, rangIndex(), muenze);
       if (fehlt.length) return `Für die Fahrt ${InselName.zu(insel)} brauchst du noch: ${undListe(fehlt.map(f => f.text))}.`
         + wozuZeilen(fehlt.filter(f => f.art === 'schiff' || f.art === 'gegenstand').map(f => f.name));
     }
-    const tage = exp ? expeditionWeiterIn(exp) : 0;
+    // Nur nachsehen (Kopie): Kann beim Antippen ein freies Wort nachrücken, geht es heute weiter
+    const probe = exp ? structuredClone(daten) : null;
+    const tage = exp && !ExpeditionModule.tauschePausierende(state.words, probe, insel, klassePasst(), gegenstandGesperrt()) ? expeditionWeiterIn(exp) : 0;
     return tage ? `${InselName.titel(insel)}: Weiter geht es ${weiterText(tage)}.` : 'Tipp die Insel auf der Schatzkarte im Hafen an!';
   }
   // Genug Dublonen, aber der Pirat kommt nicht: Das kann das Kind nicht sehen, darum ruft der Papagei von selbst.
