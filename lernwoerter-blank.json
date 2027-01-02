@@ -2927,6 +2927,7 @@
       ],
       "tags": [
         "Länder",
+        "Wüste",
         "Schrift"
       ],
       "grundwortschatz": "3/4",
@@ -27043,49 +27044,6 @@
   {
     "id": 1795762240395,
     "stammdaten": {
-      "wort": "Hitzewelle",
-      "beispielsatz": "Bei einer Hitzewelle ist es viele Tage lang sehr heiß.",
-      "artikel": "die",
-      "wortart": "Substantiv",
-      "plural": "Hitzewellen",
-      "emoji": "🥵",
-      "strategie": [
-        "Zerlegen: Hitze + Welle"
-      ],
-      "tags": [
-        "Sommer",
-        "Wüste"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 4,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240396,
-    "stammdaten": {
-      "wort": "Wasserflasche",
-      "beispielsatz": "Momo nimmt auf jede Wanderung seine volle Wasserflasche mit.",
-      "artikel": "die",
-      "wortart": "Substantiv",
-      "plural": "Wasserflaschen",
-      "emoji": "💧",
-      "strategie": [
-        "Zerlegen: Wasser + Flasche"
-      ],
-      "tags": [
-        "Wüste"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 4,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240397,
-    "stammdaten": {
       "wort": "Kamel",
       "beispielsatz": "Das Kamel kann viele Tage ohne Wasser auskommen.",
       "artikel": "das",
@@ -27106,7 +27064,7 @@
     }
   },
   {
-    "id": 1795762240398,
+    "id": 1795762240396,
     "stammdaten": {
       "wort": "Düne",
       "beispielsatz": "Der Wind türmt den Sand zu einer hohen Düne auf.",
@@ -27127,29 +27085,7 @@
     }
   },
   {
-    "id": 1795762240399,
-    "stammdaten": {
-      "wort": "Palme",
-      "beispielsatz": "Oben in der hohen Palme hängen reife Kokosnüsse.",
-      "artikel": "die",
-      "wortart": "Substantiv",
-      "plural": "Palmen",
-      "emoji": "🌴",
-      "strategie": [
-        "Schwingen: Pal-me"
-      ],
-      "tags": [
-        "Sommer",
-        "Wüste"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "1/2",
-      "schwierigkeit": 1,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240400,
+    "id": 1795762240397,
     "stammdaten": {
       "wort": "Dattel",
       "beispielsatz": "Eine Dattel schmeckt süß und wächst an einer Palme.",
@@ -27171,7 +27107,7 @@
     }
   },
   {
-    "id": 1795762240401,
+    "id": 1795762240398,
     "stammdaten": {
       "wort": "Sandsturm",
       "beispielsatz": "Im Sandsturm sieht Momo kaum die eigene Pfote vor Augen.",
@@ -27192,64 +27128,130 @@
     }
   },
   {
-    "id": 1795762240402,
+    "id": 1795762240399,
     "stammdaten": {
-      "wort": "Klapperschlange",
-      "beispielsatz": "Die Klapperschlange warnt mit ihrer Rassel, bevor sie beißt.",
-      "artikel": "die",
+      "wort": "Teppich",
+      "beispielsatz": "Auf dem Boden liegt ein weicher Teppich, auf dem alle zusammen essen.",
+      "artikel": "der",
       "wortart": "Substantiv",
-      "plural": "Klapperschlangen",
-      "emoji": "🐍",
+      "plural": "Teppiche",
+      "emoji": "🧶",
       "strategie": [
-        "Zerlegen: klappern + Schlange"
+        "Schwingen: Tep-pich"
       ],
       "tags": [
-        "Tiere",
         "Wüste"
       ],
       "grundwortschatz": null,
       "klasseErsatz": "3/4",
-      "schwierigkeit": 3,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240400,
+    "stammdaten": {
+      "wort": "Basar",
+      "beispielsatz": "Auf dem Basar verkaufen Händler bunte Stoffe, Tee und frisches Obst.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Basare",
+      "emoji": "🛍️",
+      "strategie": [
+        "Schwingen: Ba-sar"
+      ],
+      "tags": [
+        "Fremdwörter",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240401,
+    "stammdaten": {
+      "wort": "Gewürz",
+      "beispielsatz": "Zimt ist ein Gewürz, das aus der Rinde eines Baumes kommt.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Gewürze",
+      "emoji": "🌶️",
+      "strategie": [
+        "Schwingen: Ge-würz",
+        "Merkwort: Gewürz endet nur mit z"
+      ],
+      "tags": [
+        "Essen&Trinken",
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240402,
+    "stammdaten": {
+      "wort": "Tempel",
+      "beispielsatz": "In einem Tempel beten Menschen zu ihren Göttern.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Tempel",
+      "emoji": "🛕",
+      "strategie": [
+        "Schwingen: Tem-pel"
+      ],
+      "tags": [
+        "Wüste"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
   },
   {
     "id": 1795762240403,
     "stammdaten": {
-      "wort": "Wüstenfuchs",
-      "beispielsatz": "Der Wüstenfuchs kühlt sich mit seinen riesigen Ohren ab.",
-      "artikel": "der",
+      "wort": "Moschee",
+      "beispielsatz": "In der Moschee ziehen alle vor dem Beten ihre Schuhe aus.",
+      "artikel": "die",
       "wortart": "Substantiv",
-      "plural": "Wüstenfüchse",
-      "emoji": "🦊",
+      "plural": "Moscheen",
+      "emoji": "🕌",
       "strategie": [
-        "Zerlegen: Wüste + Fuchs"
+        "Merkwort: Moschee endet mit ee"
       ],
       "tags": [
-        "Tiere",
+        "Fremdwörter",
         "Wüste"
       ],
       "grundwortschatz": null,
       "klasseErsatz": "3/4",
-      "schwierigkeit": 3,
+      "schwierigkeit": 4,
       "schwierigkeitManuell": null
     }
   },
   {
     "id": 1795762240404,
     "stammdaten": {
-      "wort": "Spätsommer",
-      "beispielsatz": "Im Spätsommer sind die Tage noch warm, aber schon kürzer.",
-      "artikel": "der",
+      "wort": "Tradition",
+      "beispielsatz": "Bei uns ist es Tradition, am Sonntag zusammen zu kochen.",
+      "artikel": "die",
       "wortart": "Substantiv",
-      "plural": "Spätsommer",
-      "emoji": "🌻",
+      "plural": "Traditionen",
+      "emoji": "🎎",
       "strategie": [
-        "Zerlegen: spät + Sommer"
+        "Merkwort: Tradition endet mit tion"
       ],
       "tags": [
-        "Sommer",
-        "Herbst"
+        "Fremdwörter",
+        "Wüste",
+        "Gemeinschaft"
       ],
       "grundwortschatz": null,
       "klasseErsatz": "3/4",
@@ -27260,63 +27262,63 @@
   {
     "id": 1795762240405,
     "stammdaten": {
-      "wort": "Herbstblätter",
-      "beispielsatz": "Momo klebt bunte Herbstblätter auf ein großes Blatt Papier.",
+      "wort": "Heimat",
+      "beispielsatz": "Meine Heimat ist da, wo ich mich zu Hause fühle.",
       "artikel": "die",
       "wortart": "Substantiv",
-      "plural": "Herbstblätter",
-      "emoji": "🍁",
+      "plural": "",
+      "emoji": "🏡",
       "strategie": [
-        "Zerlegen: Herbst + Blätter",
-        "Ableiten: das Blatt"
+        "Schwingen: Hei-mat"
       ],
       "tags": [
-        "Herbst"
+        "Wüste",
+        "Gemeinschaft"
       ],
       "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 4,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
   },
   {
     "id": 1795762240406,
     "stammdaten": {
-      "wort": "Blätterdach",
-      "beispielsatz": "Durch das dichte Blätterdach fällt kaum Licht auf den Waldboden.",
-      "artikel": "das",
-      "wortart": "Substantiv",
-      "plural": "Blätterdächer",
-      "emoji": "🌳",
+      "wort": "fremd",
+      "beispielsatz": "Am ersten Schultag ist Lina noch alles fremd.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "🧳",
       "strategie": [
-        "Zerlegen: Blätter + Dach",
-        "Ableiten: das Blatt"
+        "Verlängern: das fremde Kind"
       ],
       "tags": [
-        "Herbst",
-        "Wald"
+        "Wüste",
+        "Gemeinschaft"
       ],
       "grundwortschatz": null,
       "klasseErsatz": "3/4",
-      "schwierigkeit": 4,
+      "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
   },
   {
     "id": 1795762240407,
     "stammdaten": {
-      "wort": "Kürbissuppe",
-      "beispielsatz": "Oma kocht im Oktober eine leckere Kürbissuppe für alle.",
+      "wort": "Kultur",
+      "beispielsatz": "Zu einer Kultur gehören Musik, Essen, Feste und Geschichten.",
       "artikel": "die",
       "wortart": "Substantiv",
-      "plural": "Kürbissuppen",
-      "emoji": "🍲",
+      "plural": "Kulturen",
+      "emoji": "🎭",
       "strategie": [
-        "Zerlegen: Kürbis + Suppe"
+        "Schwingen: Kul-tur"
       ],
       "tags": [
-        "Essen&Trinken",
-        "Herbst"
+        "Fremdwörter",
+        "Wüste",
+        "Gemeinschaft"
       ],
       "grundwortschatz": null,
       "klasseErsatz": "3/4",
@@ -27327,418 +27329,49 @@
   {
     "id": 1795762240408,
     "stammdaten": {
-      "wort": "Nussschale",
-      "beispielsatz": "Das Eichhörnchen knackt die harte Nussschale mit seinen scharfen Zähnen.",
+      "wort": "Flucht",
+      "beispielsatz": "Auf der Flucht vor dem Krieg sucht die Familie Schutz.",
       "artikel": "die",
       "wortart": "Substantiv",
-      "plural": "Nussschalen",
-      "emoji": "🐿️",
+      "plural": "",
+      "emoji": "🎒",
       "strategie": [
-        "Zerlegen: Nuss + Schale",
-        "Merkwort: Nussschale hat in der Mitte drei s"
+        "Ableiten: flüchten"
       ],
       "tags": [
-        "Herbst"
+        "Wüste",
+        "Gemeinschaft"
       ],
       "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 4,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
   },
   {
     "id": 1795762240409,
     "stammdaten": {
-      "wort": "Wetterhahn",
-      "beispielsatz": "Der Wetterhahn auf dem Kirchturm zeigt, woher der Wind weht.",
-      "artikel": "der",
+      "wort": "Ägypten",
+      "beispielsatz": "Durch Ägypten fließt der Nil, ein sehr langer Fluss.",
+      "artikel": "das",
       "wortart": "Substantiv",
-      "plural": "Wetterhähne",
-      "emoji": "🐓",
+      "plural": "",
+      "emoji": "🇪🇬",
       "strategie": [
-        "Zerlegen: Wetter + Hahn"
+        "Merkwort: Ägypten schreibt man mit Ä und y"
       ],
       "tags": [
-        "Herbst"
+        "Länder",
+        "Wüste"
       ],
       "grundwortschatz": null,
       "klasseErsatz": "3/4",
-      "schwierigkeit": 4,
+      "schwierigkeit": 3,
       "schwierigkeitManuell": null
     }
   },
   {
     "id": 1795762240410,
-    "stammdaten": {
-      "wort": "Wassermelone",
-      "beispielsatz": "An heißen Tagen schmeckt kalte Wassermelone besonders gut.",
-      "artikel": "die",
-      "wortart": "Substantiv",
-      "plural": "Wassermelonen",
-      "emoji": "🍉",
-      "strategie": [
-        "Zerlegen: Wasser + Melone"
-      ],
-      "tags": [
-        "Essen&Trinken",
-        "Sommer"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 4,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240411,
-    "stammdaten": {
-      "wort": "Hängematte",
-      "beispielsatz": "Momo schaukelt in der Hängematte zwischen zwei Bäumen.",
-      "artikel": "die",
-      "wortart": "Substantiv",
-      "plural": "Hängematten",
-      "emoji": "🌳",
-      "strategie": [
-        "Zerlegen: hängen + Matte"
-      ],
-      "tags": [
-        "Sommer"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 4,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240412,
-    "stammdaten": {
-      "wort": "Wasserrutsche",
-      "beispielsatz": "Im Freibad saust Momo die lange Wasserrutsche hinunter.",
-      "artikel": "die",
-      "wortart": "Substantiv",
-      "plural": "Wasserrutschen",
-      "emoji": "🛝",
-      "strategie": [
-        "Zerlegen: Wasser + Rutsche"
-      ],
-      "tags": [
-        "Sommer"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 4,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240413,
-    "stammdaten": {
-      "wort": "Liegestuhl",
-      "beispielsatz": "Papa macht im Liegestuhl unter dem Sonnenschirm ein Nickerchen.",
-      "artikel": "der",
-      "wortart": "Substantiv",
-      "plural": "Liegestühle",
-      "emoji": "⛱️",
-      "strategie": [
-        "Zerlegen: liegen + Stuhl"
-      ],
-      "tags": [
-        "Sommer"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 4,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240414,
-    "stammdaten": {
-      "wort": "Sommerferien",
-      "beispielsatz": "In den Sommerferien haben alle Kinder sechs Wochen schulfrei.",
-      "artikel": "die",
-      "wortart": "Substantiv",
-      "plural": "",
-      "emoji": "🏖️",
-      "strategie": [
-        "Zerlegen: Sommer + Ferien"
-      ],
-      "tags": [
-        "Sommer",
-        "Urlaub"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 4,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240415,
-    "stammdaten": {
-      "wort": "Sonnenblume",
-      "beispielsatz": "Die Sonnenblume ist viel größer als Momo und blüht gelb.",
-      "artikel": "die",
-      "wortart": "Substantiv",
-      "plural": "Sonnenblumen",
-      "emoji": "🌻",
-      "strategie": [
-        "Zerlegen: Sonne + Blume"
-      ],
-      "tags": [
-        "Sommer"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 3,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240416,
-    "stammdaten": {
-      "wort": "Sonnenbrille",
-      "beispielsatz": "Bei hellem Licht schützt die Sonnenbrille Momos Augen.",
-      "artikel": "die",
-      "wortart": "Substantiv",
-      "plural": "Sonnenbrillen",
-      "emoji": "🕶️",
-      "strategie": [
-        "Zerlegen: Sonne + Brille"
-      ],
-      "tags": [
-        "Sommer"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 3,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240417,
-    "stammdaten": {
-      "wort": "Schmetterling",
-      "beispielsatz": "Aus der Raupe wird später ein bunter Schmetterling.",
-      "artikel": "der",
-      "wortart": "Substantiv",
-      "plural": "Schmetterlinge",
-      "emoji": "🦋",
-      "strategie": [
-        "Schwingen: Schmet-ter-ling"
-      ],
-      "tags": [
-        "Tiere",
-        "Sommer"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 3,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240418,
-    "stammdaten": {
-      "wort": "Siegerehrung",
-      "beispielsatz": "Bei der Siegerehrung bekommt die beste Mannschaft einen Pokal.",
-      "artikel": "die",
-      "wortart": "Substantiv",
-      "plural": "Siegerehrungen",
-      "emoji": "🏆",
-      "strategie": [
-        "Zerlegen: Sieger + Ehrung"
-      ],
-      "tags": [
-        "Sport"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 4,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240419,
-    "stammdaten": {
-      "wort": "Mittelfeldspieler",
-      "beispielsatz": "Der Mittelfeldspieler passt den Ball nach vorne zum Stürmer.",
-      "artikel": "der",
-      "wortart": "Substantiv",
-      "plural": "Mittelfeldspieler",
-      "emoji": "⚽",
-      "strategie": [
-        "Zerlegen: Mittelfeld + Spieler"
-      ],
-      "tags": [
-        "Fußball",
-        "Sport"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 4,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240420,
-    "stammdaten": {
-      "wort": "Schwimmflosse",
-      "beispielsatz": "Momo verliert beim Schnorcheln im See die linke Schwimmflosse.",
-      "artikel": "die",
-      "wortart": "Substantiv",
-      "plural": "Schwimmflossen",
-      "emoji": "🤿",
-      "strategie": [
-        "Zerlegen: schwimmen + Flosse"
-      ],
-      "tags": [
-        "Sport",
-        "Sommer"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 4,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240421,
-    "stammdaten": {
-      "wort": "Spielfeld",
-      "beispielsatz": "Zum Anpfiff laufen beide Mannschaften auf das grüne Spielfeld.",
-      "artikel": "das",
-      "wortart": "Substantiv",
-      "plural": "Spielfelder",
-      "emoji": "🏟️",
-      "strategie": [
-        "Zerlegen: Spiel + Feld",
-        "Verlängern: die Spielfelder"
-      ],
-      "tags": [
-        "Fußball",
-        "Sport"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 4,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240422,
-    "stammdaten": {
-      "wort": "Stadion",
-      "beispielsatz": "Im Stadion jubeln tausend Menschen, als das Tor fällt.",
-      "artikel": "das",
-      "wortart": "Substantiv",
-      "plural": "Stadien",
-      "emoji": "🏟️",
-      "strategie": [
-        "Schwingen: Sta-di-on"
-      ],
-      "tags": [
-        "Fußball",
-        "Sport",
-        "Fremdwörter"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 4,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240423,
-    "stammdaten": {
-      "wort": "Basketball",
-      "beispielsatz": "Beim Basketball wirft man den Ball von oben in einen Korb.",
-      "artikel": "der",
-      "wortart": "Substantiv",
-      "plural": "Basketbälle",
-      "emoji": "🏀",
-      "strategie": [
-        "Merkwort: Basketball kommt aus dem Englischen und endet mit ll"
-      ],
-      "tags": [
-        "Sport",
-        "Fremdwörter"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 4,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240424,
-    "stammdaten": {
-      "wort": "Schiedsrichter",
-      "beispielsatz": "Der Schiedsrichter pfeift und zeigt dem Spieler die Gelbe Karte.",
-      "artikel": "der",
-      "wortart": "Substantiv",
-      "plural": "Schiedsrichter",
-      "emoji": "🟨",
-      "strategie": [
-        "Zerlegen: Schieds + Richter",
-        "Merkwort: Schiedsrichter schreibt man mit ie und ds"
-      ],
-      "tags": [
-        "Fußball",
-        "Sport"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 3,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240425,
-    "stammdaten": {
-      "wort": "Torschütze",
-      "beispielsatz": "Der Torschütze rennt jubelnd zu seiner Mannschaft an den Spielfeldrand.",
-      "artikel": "der",
-      "wortart": "Substantiv",
-      "plural": "Torschützen",
-      "emoji": "🥅",
-      "strategie": [
-        "Zerlegen: Tor + Schütze"
-      ],
-      "tags": [
-        "Fußball",
-        "Sport"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 3,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240426,
-    "stammdaten": {
-      "wort": "Turnhalle",
-      "beispielsatz": "Bei Regen findet der Sportunterricht in der Turnhalle statt.",
-      "artikel": "die",
-      "wortart": "Substantiv",
-      "plural": "Turnhallen",
-      "emoji": "🤸",
-      "strategie": [
-        "Zerlegen: turnen + Halle"
-      ],
-      "tags": [
-        "Sport"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 3,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
-    "id": 1795762240427,
     "stammdaten": {
       "wort": "Astronaut",
       "beispielsatz": "Der Astronaut schwebt in der Raumstation, weil alles schwerelos ist.",
@@ -27760,7 +27393,7 @@
     }
   },
   {
-    "id": 1795762240428,
+    "id": 1795762240411,
     "stammdaten": {
       "wort": "Rakete",
       "beispielsatz": "Die Rakete startet mit viel Feuer und fliegt ins All.",
@@ -27782,7 +27415,7 @@
     }
   },
   {
-    "id": 1795762240429,
+    "id": 1795762240412,
     "stammdaten": {
       "wort": "Planet",
       "beispielsatz": "Der Jupiter ist der größte Planet in unserem Sonnensystem.",
@@ -27804,7 +27437,7 @@
     }
   },
   {
-    "id": 1795762240430,
+    "id": 1795762240413,
     "stammdaten": {
       "wort": "Komet",
       "beispielsatz": "Ein Komet besteht aus Eis und Staub und zieht einen hellen Schweif.",
@@ -27826,7 +27459,7 @@
     }
   },
   {
-    "id": 1795762240431,
+    "id": 1795762240414,
     "stammdaten": {
       "wort": "Satellit",
       "beispielsatz": "Ein Satellit kreist um die Erde und hilft beim Wetterbericht.",
@@ -27848,7 +27481,7 @@
     }
   },
   {
-    "id": 1795762240432,
+    "id": 1795762240415,
     "stammdaten": {
       "wort": "Galaxie",
       "beispielsatz": "Die Milchstraße ist eine Galaxie mit vielen Milliarden Sternen.",
@@ -27870,7 +27503,7 @@
     }
   },
   {
-    "id": 1795762240433,
+    "id": 1795762240416,
     "stammdaten": {
       "wort": "Vollmond",
       "beispielsatz": "Bei Vollmond ist es nachts draußen viel heller als sonst.",
@@ -27892,7 +27525,7 @@
     }
   },
   {
-    "id": 1795762240434,
+    "id": 1795762240417,
     "stammdaten": {
       "wort": "Weltall",
       "beispielsatz": "Im Weltall gibt es keine Luft, darum ist es dort still.",
@@ -27913,7 +27546,7 @@
     }
   },
   {
-    "id": 1795762240435,
+    "id": 1795762240418,
     "stammdaten": {
       "wort": "Raumschiff",
       "beispielsatz": "In seinem Traum fliegt Momo mit einem Raumschiff zum Mars.",
@@ -27934,7 +27567,7 @@
     }
   },
   {
-    "id": 1795762240436,
+    "id": 1795762240419,
     "stammdaten": {
       "wort": "Sternschnuppe",
       "beispielsatz": "Momo sieht eine Sternschnuppe und wünscht sich ganz viel Käse.",
