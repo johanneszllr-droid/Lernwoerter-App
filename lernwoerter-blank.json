@@ -24496,6 +24496,7 @@
         "Merkwort: Himmelsscheibe hat in der Mitte zwei s"
       ],
       "tags": [
+        "Herbst",
         "Weltall"
       ],
       "grundwortschatz": null,
@@ -25454,7 +25455,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
-      "klasseErsatz": "3/4",
+      "klasseErsatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
@@ -25539,7 +25540,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
-      "klasseErsatz": "3/4",
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -25560,7 +25561,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
-      "klasseErsatz": "3/4",
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -25623,7 +25624,7 @@
         "Gemeinschaft"
       ],
       "grundwortschatz": null,
-      "klasseErsatz": "3/4",
+      "klasseErsatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
     }
@@ -25642,6 +25643,450 @@
       ],
       "tags": [
         "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240330,
+    "stammdaten": {
+      "wort": "Jahreszeit",
+      "beispielsatz": "Der Herbst ist die Jahreszeit zwischen Sommer und Winter.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Jahreszeiten",
+      "emoji": "🍁",
+      "strategie": [
+        "Zerlegen: Jahr + Zeit"
+      ],
+      "tags": [
+        "Herbst",
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240331,
+    "stammdaten": {
+      "wort": "Monat",
+      "beispielsatz": "Der Oktober ist ein Monat im Herbst und hat 31 Tage.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Monate",
+      "emoji": "📅",
+      "strategie": [
+        "Verlängern: die Monate"
+      ],
+      "tags": [
+        "Herbst",
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240332,
+    "stammdaten": {
+      "wort": "Sternbild",
+      "beispielsatz": "Am Sternbild Orion erkennt man, dass der Winter kommt.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Sternbilder",
+      "emoji": "✨",
+      "strategie": [
+        "Zerlegen: Stern + Bild",
+        "Verlängern: die Sternbilder"
+      ],
+      "tags": [
+        "Herbst",
+        "Weltall"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240333,
+    "stammdaten": {
+      "wort": "Bronzezeit",
+      "beispielsatz": "In der Bronzezeit lasen die Menschen die Jahreszeiten am Himmel ab.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🏺",
+      "strategie": [
+        "Zerlegen: Bronze + Zeit"
+      ],
+      "tags": [
+        "Herbst",
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240334,
+    "stammdaten": {
+      "wort": "Dämmerung",
+      "beispielsatz": "Im Herbst beginnt die Dämmerung jeden Tag ein bisschen früher.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Dämmerungen",
+      "emoji": "🌆",
+      "strategie": [
+        "Schwingen: Däm-me-rung",
+        "Merkwort: Dämmerung schreibt man mit ä"
+      ],
+      "tags": [
+        "Herbst",
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240335,
+    "stammdaten": {
+      "wort": "Zugvogel",
+      "beispielsatz": "Der Storch ist ein Zugvogel und fliegt im Herbst nach Afrika.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Zugvögel",
+      "emoji": "🦢",
+      "strategie": [
+        "Zerlegen: Zug + Vogel"
+      ],
+      "tags": [
+        "Tiere",
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240336,
+    "stammdaten": {
+      "wort": "Winterschlaf",
+      "beispielsatz": "Der Igel hält Winterschlaf, bis es im Frühling wieder warm wird.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🦔",
+      "strategie": [
+        "Zerlegen: Winter + Schlaf"
+      ],
+      "tags": [
+        "Tiere",
+        "Winter",
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240337,
+    "stammdaten": {
+      "wort": "Laub",
+      "beispielsatz": "Unter dem trockenen Laub versteckt sich ein kleiner Käfer.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🍂",
+      "strategie": [
+        "Merkwort: Laub schreibt man mit b"
+      ],
+      "tags": [
+        "Herbst",
+        "Natur",
+        "Wald"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240338,
+    "stammdaten": {
+      "wort": "rascheln",
+      "beispielsatz": "Im Wald rascheln die trockenen Blätter bei jedem Schritt.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "👂",
+      "strategie": [
+        "Schwingen: ra-scheln"
+      ],
+      "tags": [
+        "Herbst",
+        "Wald"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240339,
+    "stammdaten": {
+      "wort": "Kastanie",
+      "beispielsatz": "Aus der stacheligen Hülle fällt eine glänzende braune Kastanie.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Kastanien",
+      "emoji": "🌰",
+      "strategie": [
+        "Schwingen: Kas-ta-ni-e"
+      ],
+      "tags": [
+        "Herbst",
+        "Natur",
+        "Wald"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240340,
+    "stammdaten": {
+      "wort": "Pilz",
+      "beispielsatz": "Diesen Pilz darf man nicht essen, denn er ist giftig.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Pilze",
+      "emoji": "🍄",
+      "strategie": [
+        "Verlängern: die Pilze"
+      ],
+      "tags": [
+        "Herbst",
+        "Natur",
+        "Wald"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240341,
+    "stammdaten": {
+      "wort": "Eichhörnchen",
+      "beispielsatz": "Das Eichhörnchen versteckt im Herbst Nüsse für den Winter.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Eichhörnchen",
+      "emoji": "🐿️",
+      "strategie": [
+        "Zerlegen: Eich + Hörnchen",
+        "Ableiten: das Horn"
+      ],
+      "tags": [
+        "Tiere",
+        "Herbst",
+        "Wald"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240342,
+    "stammdaten": {
+      "wort": "Ernte",
+      "beispielsatz": "Nach der Ernte sind die Felder leer und die Scheunen voll.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Ernten",
+      "emoji": "🌾",
+      "strategie": [
+        "Schwingen: Ern-te"
+      ],
+      "tags": [
+        "Essen&Trinken",
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240343,
+    "stammdaten": {
+      "wort": "Vogelscheuche",
+      "beispielsatz": "Die Vogelscheuche soll die Krähen vom Feld fernhalten.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Vogelscheuchen",
+      "emoji": "🐦‍⬛",
+      "strategie": [
+        "Zerlegen: Vogel + Scheuche"
+      ],
+      "tags": [
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240344,
+    "stammdaten": {
+      "wort": "Drachenschnur",
+      "beispielsatz": "Momo hält die Drachenschnur mit beiden Händen ganz fest.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Drachenschnüre",
+      "emoji": "🪁",
+      "strategie": [
+        "Zerlegen: Drachen + Schnur"
+      ],
+      "tags": [
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240345,
+    "stammdaten": {
+      "wort": "Wind",
+      "beispielsatz": "Der Wind pustet Momo fast die Mütze vom Kopf.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Winde",
+      "emoji": "🌬️",
+      "strategie": [
+        "Verlängern: die Winde"
+      ],
+      "tags": [
+        "Herbst",
+        "Natur"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240346,
+    "stammdaten": {
+      "wort": "wehen",
+      "beispielsatz": "Im Herbst wehen die Blätter quer über den Schulhof.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🍃",
+      "strategie": [
+        "Merkwort: wehen schreibt man mit h"
+      ],
+      "tags": [
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240347,
+    "stammdaten": {
+      "wort": "stürmisch",
+      "beispielsatz": "Heute ist es so stürmisch, dass die Äste knacken.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "💨",
+      "strategie": [
+        "Ableiten: der Sturm"
+      ],
+      "tags": [
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240348,
+    "stammdaten": {
+      "wort": "Windstoß",
+      "beispielsatz": "Ein kräftiger Windstoß klappt auf dem Schulweg Momos Regenschirm um.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Windstöße",
+      "emoji": "☂️",
+      "strategie": [
+        "Zerlegen: Wind + Stoß",
+        "Verlängern: die Windstöße"
+      ],
+      "tags": [
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240349,
+    "stammdaten": {
+      "wort": "Wirbelsturm",
+      "beispielsatz": "Ein Wirbelsturm dreht sich rasend schnell im Kreis.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Wirbelstürme",
+      "emoji": "🌪️",
+      "strategie": [
+        "Zerlegen: Wirbel + Sturm"
+      ],
+      "tags": [
+        "Herbst",
+        "Natur"
       ],
       "grundwortschatz": null,
       "klasseErsatz": "3/4",
