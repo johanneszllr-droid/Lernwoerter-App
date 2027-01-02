@@ -136,9 +136,10 @@ const take=o=>{o.gone=true;
   else lose(o.l.toLowerCase()===need.toLowerCase()?'Groß oder klein? Schau genau.':o.l===game[n].w[pos+1]?'Noch nicht! Da fehlt noch ein Buchstabe.':`${o.l} passt hier nicht.`)};
 // ---------- Elfmeter: Richtung, Länge, Tempo und Trefferpunkt des Wischers zählen ----------
 // x am Tor in Torbreiten (-.5 bis .5), h in Torhöhen (1 ist die Latte)
-// Torwart: Feste Schüsse hält er zu 1/3, mittelfeste zu 1/2, leichte zu 2/3. Mit Effet fallen 15 Prozentpunkte mehr Tore.
+// Torwart: Feste Schüsse hält er zu 1/3, mittelfeste zu 1/2, leichte zu 2/3. Mit Effet fallen 15 Prozentpunkte mehr Tore,
+// bei Schüssen ins mittlere Drittel 20 weniger.
 // T ist die Flugzeit in Sekunden. Das Tor hat sechs Felder (drei Spalten, unten und oben), beim Halten hechtet er ins richtige, sonst in ein anderes.
-const EFFET=.15,HOLD=(T,bend)=>(T<.72?1/3:T<1.03?1/2:2/3)-(bend?EFFET:0);
+const EFFET=.15,MITTE=.2,HOLD=(T,bend,x)=>(T<.72?1/3:T<1.03?1/2:2/3)-(bend?EFFET:0)+(Math.abs(x)<1/6?MITTE:0);
 const FIELDS=[-.33,0,.33].flatMap(x=>[{x,h:.25},{x,h:.75}]);
 // Haltung, mit der die Hände bei (x,h) ankommen: zur Seite hechten, unten flach, in der Mitte stehen oder springen
 const reach=(x,h)=>{const side=Math.abs(x)>1/6?Math.sign(x):0,tilt=side*(h>=.5?.7:1.25),up=side?1:clamp((h*.93-.44)/.33,0,1);
@@ -155,7 +156,7 @@ const arc=(b,u)=>{if(!b)return 0;const m=Math.abs(b),q=(.25+m*m)/(2*m);return Ma
 const height=len=>Math.max(.04,(len/clamp(H*.45,200,380)-.2)/1.15);
 const shoot=(dx,dy,v,off,h,bend=0)=>{if(shot)return;const g=G(),x0=g.bx+dx/-dy*(g.by-g.gy)-off*.06*g.gw,x=(x0-W/2)/g.gw,T=clamp(1.4-v*.27,.42,1.3);
   msg('');tone(200,.12,'triangle',.2);
-  const wide=Math.abs(x)>.5,over=h>1,held=!wide&&!over&&R()<HOLD(T,bend);
+  const wide=Math.abs(x)>.5,over=h>1,held=!wide&&!over&&R()<HOLD(T,bend,x);
   // Liegt er falsch, hechtet er in ein Feld, das sichtbar woanders ist
   // Bei Effet fällt er auf die Seite herein, zu der der Ball erst fliegt
   const no=FIELDS.filter(f=>wide||over||Math.abs(f.x-x)>.25),fool=no.filter(f=>(f.x-x)*bend>0),f=held?{x,h}:pick(fool.length?fool:no);
