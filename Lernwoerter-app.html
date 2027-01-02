@@ -10542,11 +10542,14 @@ function revealWord() {
   // ---------------------------------------------------------------------------
   // MINISPIELE (02.01.2027): Die Rubin-Münze einer Insel schaltet ihr Spiel frei. Es startet einmal von selbst nach der
   // Münz-Meldung, danach über das Fenster der Insel auf der Schatzkarte. Das erste Spiel ist frei, jedes weitere kostet
-  // Dublonen. Abgebucht wird erst beim Anpfiff; die Buchung mit Betrag 0 merkt sich das Freispiel.
+  // Dublonen. Abgebucht wird erst beim Start im Spiel; die Buchung mit Betrag 0 merkt sich das Freispiel.
   // Das Spiel ist eine eigene Seite in einem Rahmen und spricht mit der App nur über postMessage (Ablauf steht dort).
   // ---------------------------------------------------------------------------
   const SPIEL_PREIS = 20;
-  const SPIELE = { 'Sport': { key: 'dribbeln', name: 'Wörter dribbeln', emoji: '⚽', seite: './spiel/fussballspiel/index.html?app=1' } };
+  const SPIELE = {
+    'Sport': { key: 'dribbeln', name: 'Wörter dribbeln', emoji: '⚽', seite: './spiel/fussballspiel/index.html?app=1' },
+    'Wald': { key: 'bogen', name: 'Momos Pfeil und Bogen', emoji: '🏹', seite: './spiel/bogenspiel/index.html?app=1' }
+  };
   const SPIEL_WORT = /^[A-Za-zÄÖÜäöüß]{2,12}$/;
   let spielNachMuenze = null; // Insel, deren Spiel nach der Erfolgsmeldung von selbst startet
   const spielFrei = insel => !serverMode && Object.hasOwn(SPIELE, insel)
