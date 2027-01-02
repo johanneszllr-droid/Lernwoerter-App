@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Momos Wörtersuppe</title>
+<meta name="claude:search" content="Lernspiel für Grundschulkinder: Auf dem Hungerfelsen kocht die Maus Momo eine Wörtersuppe. Das Kind schneidet jede Zutat mit dem Messer in Silben und fischt die Silben danach in der richtigen Reihenfolge aus dem Topf. Falsch geschriebene Silben schwimmen mit. Eigene Wörter lassen sich eintragen. Silbenspiel, Kochspiel, Rechtschreibspiel.">
+<style>
+@font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(andika-400.woff2) format('woff2')}
+@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(andika-700.woff2) format('woff2')}
+@font-face{font-family:"Lilita One";font-weight:400;font-display:swap;src:url(lilita-one.woff2) format('woff2')}
+:root{--ink:#17343b;--paper:#fffaf0;--rot:#d33a22;--holz:#d9a066;--suppe:#8fc7d6}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#74cfd2;color:var(--ink);font:17px/1.4 Andika,Verdana,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+h1,h2{font-family:"Lilita One",Andika,sans-serif;font-weight:400;line-height:1.05;margin:0;color:var(--rot)}
+button{font:700 17px Andika,Verdana,sans-serif;min-height:46px;padding:8px 18px;border:0;border-radius:12px;background:#ffdc8f;color:var(--ink);cursor:pointer;touch-action:manipulation}
+button.main{background:var(--rot);color:#fff;font-size:20px;min-height:54px;padding:10px 28px}button:disabled{opacity:.45;cursor:default}
+button:focus-visible,textarea:focus-visible{outline:4px solid #17343b;outline-offset:2px}
+[hidden]{display:none!important}
+#bg{position:fixed;inset:0;width:100%;height:100%}
+#spiel{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:10px 10px 0;overflow:hidden}
+#hud{display:flex;gap:8px;width:100%;max-width:760px;align-items:center}
+#rezept{display:flex;gap:5px;background:var(--paper);border-radius:12px;padding:5px 8px;margin-right:auto;min-height:46px;align-items:center}
+#rezept i{font-style:normal;width:30px;height:30px;display:grid;place-items:center;font-size:21px;border-radius:50%;border:2px dashed #b9a98c}#rezept i.ok{border:0}#rezept i.jetzt{border:3px solid var(--rot)}
+#sagt{position:relative;display:flex;align-items:center;gap:10px;background:var(--paper);border-radius:18px;padding:8px 14px 8px 6px;width:100%;max-width:640px;font-size:18px;line-height:1.3;min-height:76px}
+#sagt img{width:72px;height:62px;object-fit:contain;flex:none}#sagt p{margin:0}
+#brett{position:relative;z-index:1;width:100%;max-width:640px;background:var(--holz);border-radius:20px;padding:10px;box-shadow:0 7px 0 #a96f3c;min-height:118px;display:grid;justify-items:center;align-content:center;gap:4px}
+#brett .kopf{font-size:20px;line-height:1.2}#brett .kopf span{font-size:30px;vertical-align:middle}
+#wort{display:flex;justify-content:center;max-width:100%}
+#wort b{font-size:clamp(25px,min(8.4vw,8vh),50px);line-height:1;padding:8px 0;text-align:center;width:1.08em;flex:0 1 auto;background:var(--paper)}
+#wort b:first-child,#wort .ab+b{border-radius:10px 0 0 10px}#wort b.e{border-radius:0 10px 10px 0}#wort b.e:first-child,#wort .ab+b.e{border-radius:10px}
+#wort button{position:relative;width:2px;margin:0 -1px;min-height:0;padding:0;background:none;border-radius:0;z-index:1;flex:none;transition:width .25s}
+#wort button::before{content:'';position:absolute;inset:-10px -15px;}#wort button::after{content:'';position:absolute;inset:4px 0;border-left:2px dashed #c9a06b}
+#wort button.ab{width:14px;pointer-events:none}#wort button.ab::after{display:none}#wort button:hover::after{border-left:4px solid var(--rot)}
+#wort.nein{animation:nein .35s}@keyframes nein{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+#teller{display:flex;gap:8px;justify-content:center;max-width:100%}
+#teller b{min-width:58px;height:56px;padding:0 10px;border-radius:12px;border:3px dashed #7d4f27;display:grid;place-items:center;font-size:clamp(22px,7vw,32px);line-height:1}
+#teller b.on{background:var(--paper);border:3px solid var(--paper);animation:plopp .3s}@keyframes plopp{from{transform:scale(1.35)}}
+#herd{position:relative;flex:1 1 0;min-height:0;width:100%;display:flex;justify-content:center;align-items:end}
+#topf{position:relative;aspect-ratio:700/470;height:min(100%,460px);max-width:100%;flex:none}
+@supports(height:1cqh){#herd{container-type:size}#topf{height:auto;width:min(100cqw,149cqh,700px)}}
+#topf>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#fl{fill:var(--suppe);transition:fill 1.2s}
+#kelle{transform-origin:350px 130px}.ruehrt #kelle{animation:ruehr 1.1s linear 2}@keyframes ruehr{0%,100%{transform:translate(0,0)}25%{transform:translate(70px,22px)}50%{transform:translate(0,40px)}75%{transform:translate(-90px,20px)}}
+.blub{fill:#fff;opacity:0;animation:blub 2.6s infinite;transform-box:fill-box;transform-origin:center}@keyframes blub{20%{opacity:.5}60%{opacity:.55;transform:scale(1.4)}70%,100%{opacity:0;transform:scale(1.9)}}
+.flamme{transform-box:fill-box;transform-origin:50% 100%;animation:fl .4s ease-in-out infinite alternate}.flamme:nth-child(even){animation-duration:.55s}@keyframes fl{to{transform:scale(.92,1.15)}}
+.stueck{position:absolute;transform:translate(-50%,-50%)}
+.stueck button{min-width:58px;min-height:48px;padding:4px 12px;border-radius:24px;background:var(--paper);font-size:clamp(21px,6vw,29px);line-height:1;box-shadow:0 5px 0 #0002,0 0 0 5px #ffffff55;animation:treib 3s ease-in-out infinite alternate}
+.stueck.neu{animation:rein .5s backwards}@keyframes rein{from{transform:translate(-50%,-260px) rotate(-30deg);opacity:0}}@keyframes treib{from{transform:translate(-5px,-4px) rotate(-4deg)}to{transform:translate(6px,5px) rotate(4deg)}}
+.stueck button.pfui{background:#5f6d70;color:#fff;animation:nein .35s;box-shadow:none}
+.card{position:fixed;z-index:5;inset:0;overflow:auto;display:grid;padding:16px}
+.card>div{margin:4vh auto auto;width:min(100%,480px);background:var(--paper);border-radius:22px;padding:18px 20px 20px;text-align:center}
+.card h1{font-size:42px}.card h2{font-size:31px;overflow-wrap:anywhere}.card p{margin:10px 0 14px}.card img{height:110px;display:block;margin:0 auto 6px}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+textarea{width:100%;height:200px;font:18px Andika,Verdana,sans-serif;color:var(--ink);background:#fff;border:2px solid #b98a55;border-radius:10px;padding:8px 10px;user-select:text;-webkit-user-select:text}
+@media(min-width:900px){#start>div,#ende>div{margin:auto 4vw auto auto;width:400px}}
+@media(max-height:520px){#spiel{display:grid;grid-template:auto auto minmax(0,1fr)/minmax(0,1fr) minmax(0,1fr);gap:8px 12px}#herd{grid-area:1/2/4/3;align-self:stretch;justify-self:stretch}#sagt{min-height:60px;font-size:16px}#sagt img{width:54px}#brett{align-self:start}#wort b{font-size:min(4.2vw,40px)}.card img{display:none}.card>div{margin-top:0}.card h1{font-size:32px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<svg id="bg" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+ <rect width="1000" height="800" fill="#74cfd2"/><circle cx="235" cy="170" r="62" fill="#ffe08a"/>
+ <path fill="#fffaf0" d="M560 130C560 100 600 92 614 112C630 86 676 92 680 120C706 116 716 146 694 154H570C546 152 544 134 560 130Z"/>
+ <rect y="430" width="1000" height="370" fill="#2f9aa8"/><path stroke="#a5e3e0" stroke-width="6" stroke-linecap="round" d="M40 470H130M200 500H270M820 470H930M60 540H120M860 530H960"/>
+ <!-- Hungerfelsen: ein Felsen mit hungrigem Maul -->
+ <path fill="#c96a45" d="M300 520C330 420 306 340 350 250C390 190 440 220 480 170C540 130 620 190 640 250C700 300 680 420 730 520Z"/><path fill="#a94f33" d="M600 210C620 300 590 420 620 520H730C680 420 700 300 640 250Z"/>
+ <path fill="#4a2030" d="M390 350C440 310 560 306 618 346C610 420 560 440 500 440C440 440 400 420 390 350Z"/><path fill="#fff3d9" d="M410 338L424 372L446 324ZM470 318L484 356L504 314ZM536 314L552 356L572 322ZM440 430L456 400L476 438ZM528 438L544 402L562 430Z"/>
+ <circle cx="440" cy="268" r="17" fill="#4a2030"/><circle cx="548" cy="258" r="19" fill="#4a2030"/><circle cx="445" cy="262" r="5" fill="#fff"/><circle cx="554" cy="251" r="6" fill="#fff"/>
+ <path fill="#f2c98a" d="M0 570C200 520 380 500 520 510S860 530 1000 560V800H0Z"/><path fill="#e0ae6b" d="M0 680C260 640 700 640 1000 690V800H0Z"/>
+</svg>
+<div id="spiel" hidden>
+ <div id="hud"><div id="rezept" role="img"></div><button id="bHoer">Hören</button><button id="bSchau">Zeigen</button><button id="bPause">Pause</button></div>
+ <div id="sagt"><img id="momo" src="momo-tipp_1.webp" alt=""><p id="text" role="status"></p></div>
+ <div id="brett"><div class="kopf" id="kopf"></div><div id="wort"></div><div id="teller" role="img"></div><button class="main" id="bRein" hidden>Ab in den Topf!</button></div>
+ <div id="herd"><div id="topf">
+  <svg viewBox="0 0 700 470" aria-hidden="true">
+   <g><path class="flamme" fill="#e4421b" d="M150 470C130 420 170 410 176 360C210 400 220 430 210 470Z"/><path class="flamme" fill="#ff9d2e" d="M220 470C210 430 250 420 250 380C290 410 300 440 290 470Z"/><path class="flamme" fill="#e4421b" d="M310 470C290 430 340 410 342 370C390 410 400 440 380 470Z"/><path class="flamme" fill="#ff9d2e" d="M400 470C390 430 430 420 434 380C470 410 480 440 470 470Z"/><path class="flamme" fill="#e4421b" d="M480 470C470 430 510 410 520 360C560 410 570 440 550 470Z"/></g>
+   <g stroke="#17272f" stroke-width="6" stroke-linejoin="round"><path fill="none" stroke-width="20" d="M44 190C-8 190-8 270 62 268M656 190C708 190 708 270 638 268"/>
+   <path fill="#3b5260" d="M30 130C30 300 90 420 200 440H500C610 420 670 300 670 130Z"/><path fill="#2b3e4a" stroke="none" d="M560 240C540 350 500 410 440 437H500C610 420 664 300 667 180Z"/><path fill="none" stroke="#7d96a3" stroke-width="10" stroke-linecap="round" d="M74 270C88 320 110 360 136 384"/>
+   <ellipse cx="350" cy="130" rx="330" ry="122" fill="#55707f"/><ellipse id="fl" cx="350" cy="140" rx="296" ry="100"/></g>
+   <ellipse cx="350" cy="140" rx="230" ry="70" fill="none" stroke="#fff" stroke-width="5" opacity=".28" stroke-dasharray="120 60"/>
+   <g id="blubs"></g>
+   <g id="kelle" stroke="#17272f" stroke-width="5" stroke-linejoin="round"><path fill="#b07a46" d="M520 90L586-22L606-10L545 108Z"/><path fill="#c98f57" d="M508 92C520 78 556 96 552 114C546 132 496 124 508 92Z"/></g>
+  </svg><div id="stuecke"></div></div></div>
+</div>
+
+<section class="card" id="start"><div><img src="momo-richtig.webp" alt="Momo freut sich"><h1>Momos Wörtersuppe</h1>
+ <p>Auf dem Hungerfelsen knurrt der Magen! Schneide jede Zutat in Silben. Dann fischst du sie in der richtigen Reihenfolge aus dem Topf.</p>
+ <div class="row"><button class="main" id="bLos">Schürze an!</button><button id="bZu" hidden>Zurück zur Insel</button><button id="bEigene">Eigene Wörter</button></div><p id="preis" role="status" hidden></p></div></section>
+<section class="card" id="eigene" hidden><div><h2>Eigene Wörter</h2><p>Ein Wort pro Zeile, mit Strichen zwischen den Silben, zum Beispiel: die To-ma-te</p>
+ <textarea id="own" aria-label="Eigene Wörter" spellcheck="false"></textarea><p id="ownInfo" role="status"></p><div class="row"><button class="main" id="bSpeichern">Speichern</button><button id="bBeispiele">Beispielwörter</button></div></div></section>
+<section class="card" id="pause" hidden><div><h2>Pause</h2><p>Die Suppe köchelt leise weiter.</p><div class="row"><button class="main" id="bAn">Weiter</button><button id="bEnde">Spiel beenden</button></div></div></section>
+<section class="card" id="ende" hidden><div><img src="momo-richtig.webp" alt=""><p>Guten Appetit! Heute gibt es</p><h2 id="suppe"></h2><p id="liste"></p><p id="preis2" role="status" hidden></p><div class="row"><button class="main" id="bNochmal">Neue Suppe</button><button id="bHeim">Zum Anfang</button></div></div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[R()*a.length|0],misch=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ---------- Zutaten: Artikel, Silben, Bild, Suppenfarbe. Nur Wörter mit eindeutiger Trennung ----------
+const ZUTATEN=[['die','Kar-tof-fel','🥔','#e9cf83'],['die','Ka-rot-te','🥕','#f2994a'],['die','To-ma-te','🍅','#e2553d'],['die','Zwie-bel','🧅','#e6c98f'],['die','Nu-del','🍝','#f0cf7a'],['die','Gur-ke','🥒','#9cc46a'],['die','Pe-ter-si-lie','🌿','#82b558'],['die','But-ter','🧈','#f6dd80'],['das','Was-ser','💧','#8fc7d6'],['die','Boh-ne','🫘','#b9744e'],['der','Brok-ko-li','🥦','#7fb35b'],['die','Ba-na-ne','🍌','#f5d867'],['die','Kir-sche','🍒','#cf3f56'],['die','Man-da-ri-ne','🍊','#f5a13c'],['der','Ho-nig','🍯','#eeb13f'],['die','Me-lo-ne','🍉','#ec7a78']];
+const laden=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},merken=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const beispielText=ZUTATEN.map(z=>z[0]+' '+z[1]).join('\n');
+const mach=(a,t,bild)=>{const silben=String(t).split('-');if(silben.length<2||silben.length>5||!silben.every(s=>/^[A-Za-zÄÖÜäöüß]+$/.test(s))||silben.join('').length>12)return null;const z=ZUTATEN.find(z=>z[1]===t);return{a,silben,w:silben.join(''),bild:z?.[2]||bild||'🥣',farbe:z?.[3]||pick(ZUTATEN)[3]}};
+const lesen=t=>t.split('\n').map(z=>{const m=z.trim().match(/^(?:(der|die|das)\s+)?(\S+)$/);return m&&mach(m[1]||'',m[2])}).filter(Boolean);
+let woerter=lesen(laden('suppe-woerter',beispielText));if(!woerter.length)woerter=lesen(beispielText);
+// Falsche Silben: typische Rechtschreibfallen, nie eine echte Silbe des Worts
+const PAAR={b:'p',p:'b',d:'t',t:'d',g:'k',k:'g',f:'v',v:'f',s:'z',z:'s',m:'n',n:'m',e:'ä',ä:'e',ö:'o',ü:'u',ß:'s',o:'u',u:'o',i:'ie',a:'e',l:'r',r:'l'};
+const falsche=w=>{const echt=new Set(w.silben.map(s=>s.toLowerCase())),q=new Set;
+ for(const s of w.silben){const l=s.toLowerCase(),gross=x=>s[0]!==l[0]?x[0].toUpperCase()+x.slice(1):x,add=x=>{if(!echt.has(x)&&x.length>1)q.add(gross(x))};
+  [...l].forEach((c,i)=>{if(PAAR[c]&&!(c==='i'&&l[i+1]==='e')&&!(c==='e'&&l[i-1]==='i')&&!/s?ch|ck/.test(l.slice(Math.max(0,i-1),i+2)))add(l.slice(0,i)+PAAR[c]+l.slice(i+1))});
+  if(l.includes('ie'))add(l.replace('ie','i'));if(/[aeiouäöü]h/.test(l))add(l.replace(/([aeiouäöü])h/,'$1'));if(l.includes('ck'))add(l.replace('ck','k'))}
+ return misch([...q])};
+
+const RUNDE=5;let zustand='start',phase='',runde=[],n=0,cuts=new Set,pos=0,fehler=0,gesperrt=false;
+
+// ---------- In der Lernwörter-App ----------
+// Gleiche Nachrichten wie bei „Wörter dribbeln“. Neu: woerter[].t sind die Silben (Kar-tof-fel, aus der Strategie „Schwingen“), woerter[].e das Emoji.
+// Wörter ohne Silben lässt das Spiel weg.
+const IN_APP=parent!==window&&new URLSearchParams(location.search).has('app');let app=null,wartet=false;
+const anApp=lw=>parent.postMessage({lw},'*');
+const preisZeigen=()=>{const d=n=>n+(n===1?' Dublone':' Dublonen'),fehlt=Math.max(0,app.preis-app.beutel),t=!app.preis?'Dieses Spiel ist ein Geschenk.':fehlt?`Ein Spiel kostet ${d(app.preis)}. Dir fehlen noch ${fehlt}.`:`Ein Spiel kostet ${d(app.preis)}. Du hast ${app.beutel}.`;
+ for(const i of['preis','preis2']){$(i).hidden=false;$(i).textContent=t}$('bLos').disabled=$('bNochmal').disabled=fehlt>0};
+const los=()=>{if(!IN_APP)return beginnen();if(!app||wartet)return;wartet=true;anApp('start')};
+if(IN_APP){$('bEigene').hidden=true;$('bZu').hidden=false;$('bHeim').textContent='Zurück zur Insel';$('bLos').disabled=true;woerter=lesen(beispielText);
+ addEventListener('message',e=>{if(e.source!==parent)return;const m=e.data||{};
+  if(m.lw==='pause'){if(zustand==='kochen')zeig('pause');else if(zustand!=='pause')anApp('zu');return}
+  if(!['daten','los','nein'].includes(m.lw))return;wartet=false;app={...app,...m};
+  if(Array.isArray(m.woerter)){const w=m.woerter.filter(o=>o?.t).map(o=>mach(/^(der|die|das)$/.test(o.a)?o.a:'',o.t,o.e)).filter(Boolean);if(w.length)woerter=w}
+  preisZeigen();if(m.lw==='los')beginnen()});
+ anApp('bereit')}
+
+// ---------- Ton ----------
+let ac;const ton=(f,d=.15,type='sine',v=.1)=>{if(app?.ton===false)return;try{ac??=new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),q=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,q);o.frequency.exponentialRampToValueAtTime(f*.7,q+d);g.gain.setValueAtTime(v,q);g.gain.exponentialRampToValueAtTime(.001,q+d);o.connect(g).connect(ac.destination);o.start();o.stop(q+d)}catch{}};
+const melodie=a=>a.forEach((f,i)=>setTimeout(()=>ton(f,.3),i*120));
+const sag=(s,langsam)=>{if(!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='de-DE';u.rate=(app?.tempo||.85)*(langsam?.75:1);const vs=speechSynthesis.getVoices(),v=vs.find(v=>v.voiceURI===app?.stimme)||(app?null:vs.find(v=>v.lang.startsWith('de')));if(v)u.voice=v;speechSynthesis.speak(u)}catch{}};
+
+// ---------- Anzeige ----------
+const wort=()=>runde[n],voll=w=>(w.a+' '+w.w).trim();
+const zeig=z=>{zustand=z;for(const i of['start','eigene','pause','ende'])$(i).hidden=i!==z;$('spiel').hidden=!['kochen','pause'].includes(z);if(z!=='kochen')try{speechSynthesis.cancel()}catch{}};
+const momo=(t,bild='tipp_1')=>{$('text').textContent=t;$('momo').src=`momo-${bild}.webp`};
+const grenzen=w=>{let k=0;return w.silben.slice(0,-1).map(s=>k+=s.length)};
+const rezept=()=>{$('rezept').replaceChildren(...runde.map((w,i)=>Object.assign(document.createElement('i'),{textContent:i<n||zustand==='ende'?w.bild:'',className:i<n?'ok':i===n?'jetzt':''})));$('rezept').setAttribute('aria-label',`Zutat ${n+1} von ${runde.length}`)};
+const kopf=()=>{const w=wort(),s=document.createElement('span');s.textContent=w.bild;$('kopf').replaceChildren(s,' '+(phase==='fischen'?w.a+' …':w.a))};
+const brett=()=>{kopf();const w=wort(),t=phase!=='fischen';$('wort').hidden=!t;$('teller').hidden=t;$('bSchau').hidden=t;
+ if(t){const g=new Set(grenzen(w)),k=[];[...w.w].forEach((l,i)=>{if(i){const b=document.createElement('button');b.setAttribute('aria-label',`Zwischen ${w.w[i-1]} und ${l} schneiden`);b.className=cuts.has(i)?'ab':'';b.disabled=phase!=='schneiden'||cuts.has(i);b.onclick=()=>schneide(i,g);k.push(b)}const b=document.createElement('b');b.textContent=l;if(cuts.has(i+1)||i===w.w.length-1)b.className='e';k.push(b)});$('wort').replaceChildren(...k)}
+ else{$('teller').replaceChildren(...w.silben.map((s,i)=>{const b=document.createElement('b');if(i<pos){b.textContent=s;b.className='on'}return b}));$('teller').setAttribute('aria-label',w.silben.slice(0,pos).join('-')||'Noch leer')}};
+
+// ---------- Ablauf ----------
+const neueZutat=()=>{phase='schneiden';cuts=new Set;pos=fehler=0;gesperrt=false;$('stuecke').replaceChildren();$('bRein').hidden=true;zeig('kochen');rezept();brett();momo(n?'Nächste Zutat! Wo trennst du die Silben? Tipp auf die Linie.':'Sprich das Wort langsam und klatsch dazu. Dann schneide zwischen den Silben!');sag(voll(wort()))};
+const beginnen=()=>{const t=misch(woerter);runde=t.slice(0,RUNDE);n=0;document.documentElement.style.setProperty('--suppe','#8fc7d6');neueZutat()};
+const fertigGeschnitten=t=>{phase='merken';brett();$('bRein').hidden=false;momo(t);sag(wort().silben.join(', '),true)};
+const schneide=(i,g)=>{if(phase!=='schneiden')return;
+ if(!g.has(i)){ton(150,.2,'triangle',.15);const e=$('wort');e.className='';void e.offsetWidth;e.className='nein';momo('Hier nicht. Hör noch einmal genau hin!','fehler-1');sag(wort().silben.join(', '),true);return}
+ cuts.add(i);ton(700,.08,'square',.06);if(cuts.size===g.size)fertigGeschnitten('Gut geschnitten! Merk dir das Wort genau.');else{brett();momo('Zack! Und wo noch?')}};
+const PLAETZE=[[22,24],[42,20],[62,21],[80,26],[28,40],[49,38],[70,41],[50,29]];
+const rein=()=>{phase='fischen';pos=fehler=0;$('bRein').hidden=true;brett();momo('Fisch die Silben der Reihe nach heraus. Vorsicht, falsche schwimmen mit!');
+ const w=wort(),f=[];for(const x of falsche(w)){if(f.length<Math.min(3,7-w.silben.length))f.push(x)}const pl=misch(PLAETZE.slice(0,7));
+ $('topf').classList.remove('ruehrt');void $('topf').offsetWidth;$('topf').classList.add('ruehrt');for(let i=0;i<3;i++)setTimeout(()=>ton(260+i*50,.2),150+i*160);
+ $('stuecke').replaceChildren(...misch([...w.silben,...f]).map((s,i)=>{const d=document.createElement('div'),b=document.createElement('button');d.className='stueck neu';d.style.cssText=`left:${pl[i][0]}%;top:${pl[i][1]}%;animation-delay:${i*70}ms`;b.textContent=s;b.style.animationDelay=-i*.7+'s';b.onclick=()=>fische(d,b,s);d.append(b);return d}))};
+const fische=(d,b,s)=>{if(phase!=='fischen'||gesperrt||b.disabled)return;const w=wort();
+ if(s===w.silben[pos]){const a=b.getBoundingClientRect();d.remove();pos++;ton(440+pos*80,.2);brett();
+  const z=$('teller').children[pos-1].getBoundingClientRect();if(!calm)$('teller').children[pos-1].animate([{transform:`translate(${a.left-z.left}px,${a.top-z.top}px)`},{transform:`translate(${(a.left-z.left)/2}px,${Math.min(0,a.top-z.top)/2-50}px) scale(1.2)`},{transform:'none'}],{duration:420,easing:'ease-out'});
+  if(pos===w.silben.length){phase='fertig';gesperrt=true;$('bSchau').hidden=true;document.documentElement.style.setProperty('--suppe',w.farbe);momo(pick(['Mmh, das duftet!','Lecker! Genau richtig!','Das gibt Geschmack!']),'richtig');melodie([523,659,784]);sag(voll(w));$('stuecke').replaceChildren();const r=runde;setTimeout(()=>{if(runde===r&&phase==='fertig'){if(zustand==='kochen')naechste();else phase='wartet'}},1900)}
+  else momo(pick(['Ja! Und weiter?','Genau! Was kommt dann?','Platsch, erwischt!']));return}
+ fehler++;ton(140,.3,'triangle',.15);const spaeter=w.silben.includes(s);
+ if(!spaeter){b.disabled=true;b.className='pfui'}else{b.style.animation='none';void b.offsetWidth;b.style.animation='nein .35s';setTimeout(()=>b.style.animation='',400)}
+ if(fehler>=3){gesperrt=true;momo('Ups, die Suppe kocht über! Schau dir das Wort noch einmal an.','fehler-1');const r=wort();setTimeout(()=>{if(wort()===r&&phase==='fischen')schau()},1500)}
+ else momo(spaeter?'Die kommt erst später. Was steht davor?':`Pfui! „${s}“ ist falsch geschrieben.`,'fehler-1')};
+const schau=()=>{if(phase!=='fischen')return;gesperrt=false;$('stuecke').replaceChildren();fertigGeschnitten('Merk dir das Wort genau. Dann geht es weiter.')};
+const naechste=()=>{if(++n<runde.length)return neueZutat();$('suppe').textContent=runde.map(w=>w.w).join('-')+'-Suppe!';$('liste').textContent=runde.map(w=>w.bild+' '+voll(w)).join('   ');melodie([523,659,784,1047]);zeig('ende')};
+
+// ---------- Bedienung ----------
+$('bLos').onclick=$('bNochmal').onclick=los;$('bRein').onclick=rein;$('bSchau').onclick=()=>{if(!gesperrt)schau()};$('bZu').onclick=()=>anApp('zu');
+$('bHoer').onclick=()=>sag(voll(wort()));$('bPause').onclick=()=>zeig('pause');$('bAn').onclick=()=>{zeig('kochen');if(phase==='wartet')naechste()};
+$('bEnde').onclick=$('bHeim').onclick=()=>{phase='';runde=[];if(IN_APP)anApp('zu');else zeig('start')};
+$('bEigene').onclick=()=>{$('own').value=laden('suppe-woerter',beispielText);$('ownInfo').textContent='';zeig('eigene')};$('bBeispiele').onclick=()=>{$('own').value=beispielText};
+$('bSpeichern').onclick=()=>{const z=$('own').value.split('\n').filter(s=>s.trim()).length,w=lesen($('own').value);if(!w.length||w.length<z){$('ownInfo').textContent=`${z?z-w.length+' Zeile(n) passen nicht. ':''}Jedes Wort braucht mindestens zwei Silben mit Strich und höchstens 12 Buchstaben.`;return}woerter=w;merken('suppe-woerter',$('own').value);zeig('start')};
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(zustand==='kochen')zeig('pause');else if(zustand==='pause')$('bAn').click()}});
+$('blubs').innerHTML=[[180,120],[300,90],[420,170],[530,130],[250,190],[460,100]].map(([x,y],i)=>`<circle class="blub" cx="${x}" cy="${y}" r="${9+i%3*4}" style="animation-delay:${i*.45}s"/>`).join('');
+}
+</script></body></html>
