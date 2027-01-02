@@ -1300,7 +1300,9 @@
       "strategie": [
         "Merkwort: sechs schreibt man mit chs"
       ],
-      "tags": [],
+      "tags": [
+        "Zeit"
+      ],
       "grundwortschatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
@@ -3279,7 +3281,9 @@
       "strategie": [
         "Merkwort: acht schreibt man mit ch und t"
       ],
-      "tags": [],
+      "tags": [
+        "Zeit"
+      ],
       "grundwortschatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
@@ -3691,7 +3695,9 @@
       "strategie": [
         "Merkwort: drei schreibt man mit ei"
       ],
-      "tags": [],
+      "tags": [
+        "Zeit"
+      ],
       "grundwortschatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
@@ -13093,7 +13099,9 @@
       "strategie": [
         "Schwingen: elf"
       ],
-      "tags": [],
+      "tags": [
+        "Zeit"
+      ],
       "grundwortschatz": null,
       "klasseErsatz": "1/2",
       "schwierigkeit": 1,
@@ -16502,7 +16510,9 @@
       "strategie": [
         "Schwingen: zwölf"
       ],
-      "tags": [],
+      "tags": [
+        "Zeit"
+      ],
       "grundwortschatz": null,
       "klasseErsatz": "1/2",
       "schwierigkeit": 1,
@@ -16986,7 +16996,9 @@
       "strategie": [
         "Merkwort: vier schreibt man mit v und ie"
       ],
-      "tags": [],
+      "tags": [
+        "Zeit"
+      ],
       "grundwortschatz": "1/2",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
@@ -23771,7 +23783,8 @@
       ],
       "tags": [
         "Fremdwörter",
-        "Technik"
+        "Technik",
+        "Zeit"
       ],
       "grundwortschatz": null,
       "klasseErsatz": "3/4",
@@ -24639,7 +24652,8 @@
         "Verlängern: die Zahnräder"
       ],
       "tags": [
-        "Technik"
+        "Technik",
+        "Zeit"
       ],
       "grundwortschatz": null,
       "schwierigkeit": 4,
@@ -26090,6 +26104,770 @@
       ],
       "grundwortschatz": null,
       "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240350,
+    "stammdaten": {
+      "wort": "eins",
+      "beispielsatz": "Um eins ist die Schule aus und alle gehen nach Hause.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕐",
+      "strategie": [
+        "Merkwort: eins schreibt man mit ei"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240351,
+    "stammdaten": {
+      "wort": "zwei",
+      "beispielsatz": "Um zwei Uhr macht Momo am Tisch seine Hausaufgaben.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕑",
+      "strategie": [
+        "Merkwort: zwei schreibt man mit ei"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240352,
+    "stammdaten": {
+      "wort": "fünf",
+      "beispielsatz": "In fünf Minuten fährt der Bus, also beeilt euch!",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🚌",
+      "strategie": [
+        "Merkwort: fünf schreibt man am Ende mit f"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240353,
+    "stammdaten": {
+      "wort": "sieben",
+      "beispielsatz": "Um sieben Uhr klingelt der Wecker und Momo gähnt.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕖",
+      "strategie": [
+        "Schwingen: sie-ben"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240354,
+    "stammdaten": {
+      "wort": "neun",
+      "beispielsatz": "Um neun Uhr abends schläft Momo schon tief und fest.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕘",
+      "strategie": [
+        "Merkwort: neun schreibt man mit eu"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240355,
+    "stammdaten": {
+      "wort": "zehn",
+      "beispielsatz": "Um zehn Uhr beginnt die große Pause auf dem Schulhof.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕙",
+      "strategie": [
+        "Merkwort: zehn schreibt man mit h"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240356,
+    "stammdaten": {
+      "wort": "dreizehn",
+      "beispielsatz": "Ein Uhr mittags nennt man auch dreizehn Uhr.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕐",
+      "strategie": [
+        "Zerlegen: drei + zehn"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240357,
+    "stammdaten": {
+      "wort": "vierzehn",
+      "beispielsatz": "Um vierzehn Uhr trifft sich Momo mit Ben zum Spielen.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕑",
+      "strategie": [
+        "Zerlegen: vier + zehn"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240358,
+    "stammdaten": {
+      "wort": "fünfzehn",
+      "beispielsatz": "Eine Viertelstunde hat genau fünfzehn Minuten, so lang ist die Pause.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "⏸️",
+      "strategie": [
+        "Zerlegen: fünf + zehn"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240359,
+    "stammdaten": {
+      "wort": "sechzehn",
+      "beispielsatz": "Das Fußballtraining beginnt heute pünktlich um sechzehn Uhr.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕓",
+      "strategie": [
+        "Merkwort: sechzehn hat in der Mitte kein s"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240360,
+    "stammdaten": {
+      "wort": "siebzehn",
+      "beispielsatz": "Um siebzehn Uhr ist es fünf Uhr am Nachmittag.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕔",
+      "strategie": [
+        "Merkwort: siebzehn schreibt man mit b und ohne en"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240361,
+    "stammdaten": {
+      "wort": "achtzehn",
+      "beispielsatz": "Wenn es achtzehn Uhr ist, steht der kleine Zeiger auf der Sechs.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕕",
+      "strategie": [
+        "Zerlegen: acht + zehn"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240362,
+    "stammdaten": {
+      "wort": "neunzehn",
+      "beispielsatz": "Um neunzehn Uhr gibt es bei Momo Abendbrot mit Käse.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕖",
+      "strategie": [
+        "Zerlegen: neun + zehn"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240363,
+    "stammdaten": {
+      "wort": "zwanzig",
+      "beispielsatz": "Um zwanzig Uhr putzt Momo die Zähne und geht ins Bett.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕗",
+      "strategie": [
+        "Merkwort: zwanzig endet mit ig"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240364,
+    "stammdaten": {
+      "wort": "einundzwanzig",
+      "beispielsatz": "Im Sommer ist es um einundzwanzig Uhr draußen noch hell.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕘",
+      "strategie": [
+        "Zerlegen: ein + und + zwanzig"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240365,
+    "stammdaten": {
+      "wort": "zweiundzwanzig",
+      "beispielsatz": "Um zweiundzwanzig Uhr ist es im Haus schon ganz still.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕙",
+      "strategie": [
+        "Zerlegen: zwei + und + zwanzig"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240366,
+    "stammdaten": {
+      "wort": "dreiundzwanzig",
+      "beispielsatz": "Eine Stunde vor Mitternacht ist es dreiundzwanzig Uhr.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕚",
+      "strategie": [
+        "Zerlegen: drei + und + zwanzig"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240367,
+    "stammdaten": {
+      "wort": "vierundzwanzig",
+      "beispielsatz": "Ein ganzer Tag hat vierundzwanzig Stunden, auch am Wochenende.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🌗",
+      "strategie": [
+        "Zerlegen: vier + und + zwanzig"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240368,
+    "stammdaten": {
+      "wort": "Viertel",
+      "beispielsatz": "Um Viertel nach acht beginnt der Unterricht in der Schule.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Viertel",
+      "emoji": "🏫",
+      "strategie": [
+        "Merkwort: Viertel schreibt man mit V und ie"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240369,
+    "stammdaten": {
+      "wort": "halb",
+      "beispielsatz": "Um halb acht geht Momo zur Schule, also um sieben Uhr dreißig.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "🕢",
+      "strategie": [
+        "Verlängern: die halbe Stunde"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240370,
+    "stammdaten": {
+      "wort": "Dreiviertelstunde",
+      "beispielsatz": "Eine Dreiviertelstunde hat 45 Minuten und ist so lang wie eine Schulstunde.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Dreiviertelstunden",
+      "emoji": "⏲️",
+      "strategie": [
+        "Zerlegen: drei + Viertel + Stunde"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240371,
+    "stammdaten": {
+      "wort": "Uhrwerk",
+      "beispielsatz": "Im Uhrwerk greifen viele kleine Zahnräder ineinander und drehen die Zeiger.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Uhrwerke",
+      "emoji": "⚙️",
+      "strategie": [
+        "Zerlegen: Uhr + Werk"
+      ],
+      "tags": [
+        "Technik",
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240372,
+    "stammdaten": {
+      "wort": "Kuckucksuhr",
+      "beispielsatz": "Zu jeder vollen Stunde ruft der Vogel aus der Kuckucksuhr.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Kuckucksuhren",
+      "emoji": "🐦",
+      "strategie": [
+        "Zerlegen: Kuckuck + Uhr",
+        "Merkwort: Kuckuck hat zweimal ck"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240373,
+    "stammdaten": {
+      "wort": "Digitalanzeige",
+      "beispielsatz": "Auf der Digitalanzeige stehen nur Zahlen und keine Zeiger.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Digitalanzeigen",
+      "emoji": "📟",
+      "strategie": [
+        "Zerlegen: digital + Anzeige"
+      ],
+      "tags": [
+        "Technik",
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240374,
+    "stammdaten": {
+      "wort": "Armbanduhr",
+      "beispielsatz": "Momo schaut auf seine Armbanduhr, weil der Bus gleich kommt.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Armbanduhren",
+      "emoji": "⌚",
+      "strategie": [
+        "Zerlegen: Armband + Uhr"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240375,
+    "stammdaten": {
+      "wort": "Sonnenuhr",
+      "beispielsatz": "Bei der Sonnenuhr zeigt der Schatten an, wie spät es ist.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Sonnenuhren",
+      "emoji": "☀️",
+      "strategie": [
+        "Zerlegen: Sonne + Uhr"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240376,
+    "stammdaten": {
+      "wort": "Zeiger",
+      "beispielsatz": "Der große Zeiger zeigt die Minuten an, der kleine die Stunden.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Zeiger",
+      "emoji": "🕰️",
+      "strategie": [
+        "Ableiten: zeigen"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240377,
+    "stammdaten": {
+      "wort": "Unruhe",
+      "beispielsatz": "Im Uhrwerk schwingt die Unruhe ganz schnell hin und her.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Unruhen",
+      "emoji": "⌚",
+      "strategie": [
+        "Zerlegen: un + Ruhe",
+        "Merkwort: Unruhe schreibt man mit h"
+      ],
+      "tags": [
+        "Technik",
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240378,
+    "stammdaten": {
+      "wort": "Vergangenheit",
+      "beispielsatz": "Die Ritter lebten in der Vergangenheit, also vor sehr langer Zeit.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🏰",
+      "strategie": [
+        "Zerlegen: vergangen + heit",
+        "Merkwort: Vergangenheit schreibt man mit V"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240379,
+    "stammdaten": {
+      "wort": "später",
+      "beispielsatz": "Heute ist Samstag, deshalb steht Momo eine Stunde später auf.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "😴",
+      "strategie": [
+        "Merkwort: später schreibt man mit ä"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240380,
+    "stammdaten": {
+      "wort": "Glockenspiel",
+      "beispielsatz": "Am Rathaus erklingt jeden Mittag um zwölf das Glockenspiel.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Glockenspiele",
+      "emoji": "🔔",
+      "strategie": [
+        "Zerlegen: Glocken + Spiel"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240381,
+    "stammdaten": {
+      "wort": "Kirchturm",
+      "beispielsatz": "Die Glocken im Kirchturm läuten zu jeder vollen Stunde.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Kirchtürme",
+      "emoji": "⛪",
+      "strategie": [
+        "Zerlegen: Kirche + Turm"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240382,
+    "stammdaten": {
+      "wort": "Pendel",
+      "beispielsatz": "Das Pendel der alten Standuhr schwingt langsam hin und her.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Pendel",
+      "emoji": "🕰️",
+      "strategie": [
+        "Schwingen: Pen-del"
+      ],
+      "tags": [
+        "Technik",
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240383,
+    "stammdaten": {
+      "wort": "Zifferblatt",
+      "beispielsatz": "Auf dem Zifferblatt der Uhr stehen die Zahlen von eins bis zwölf.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Zifferblätter",
+      "emoji": "🕛",
+      "strategie": [
+        "Zerlegen: Ziffer + Blatt",
+        "Verlängern: die Zifferblätter"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240384,
+    "stammdaten": {
+      "wort": "Sekunde",
+      "beispielsatz": "Eine Sekunde ist ungefähr so lang wie ein Herzschlag.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Sekunden",
+      "emoji": "💓",
+      "strategie": [
+        "Schwingen: Se-kun-de"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240385,
+    "stammdaten": {
+      "wort": "Minute",
+      "beispielsatz": "Eine Minute lang hüpft Momo auf einem Bein, ohne umzufallen.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Minuten",
+      "emoji": "⏱️",
+      "strategie": [
+        "Schwingen: Mi-nu-te"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
