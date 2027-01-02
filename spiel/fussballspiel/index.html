@@ -3,8 +3,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Wörter dribbeln</title>
 <meta name="claude:search" content="Lernspiel für Grundschulkinder: Die Maus Momo dribbelt mit einem alten Lederball über den Fußballplatz Grätschenacker und sammelt Trikots mit Buchstaben, bis das gemerkte Lernwort richtig geschrieben ist. Maulwürfe grätschen dazwischen. Nach jedem Wort folgen drei Elfmeter gegen den Hafenpiraten im Torwarttrikot, geschossen durch Wischen. Eigene Wörter lassen sich eintragen. Rechtschreibspiel, Buchstabenjagd, Fußballspiel, Ausweichspiel.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lilita+One&display=swap">
 <style>
+@font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(andika-400.woff2) format('woff2')}
+@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(andika-700.woff2) format('woff2')}
+@font-face{font-family:"Lilita One";font-weight:400;font-display:swap;src:url(lilita-one.woff2) format('woff2')}
 :root{--ink:#17351f;--chalk:#fffdf2;--red:#d8261c;--sun:#ffd04a}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
@@ -12,6 +14,7 @@ body{margin:0;color-scheme:light;background:#3f9a3c;color:var(--ink);font:17px/1
 h1,h2{font-family:"Lilita One",Andika,sans-serif;font-weight:400;line-height:1.05;margin:0}
 button{font:700 17px Andika,Verdana,sans-serif;min-height:46px;padding:8px 18px;border:0;border-radius:12px;background:var(--chalk);color:var(--ink);cursor:pointer;touch-action:manipulation}
 button.main{background:var(--red);color:#fff;font-size:20px;min-height:54px;padding:10px 28px}
+button:disabled{opacity:.45;cursor:default}
 button:focus-visible,textarea:focus-visible,select:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
 [hidden]{display:none!important}
 #field{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
@@ -53,7 +56,8 @@ textarea{width:100%;height:220px;user-select:text;-webkit-user-select:text}
 <section class="card" id="start"><div>
   <h1>Wörter dribbeln</h1>
   <p>Merk dir das Wort. Dribble über den Grätschenacker und hol dir die Trikots mit den richtigen Buchstaben. Um die Maulwürfe musst du herum!</p>
-  <div class="row"><button class="main" id="bGo">Anpfiff</button></div>
+  <div class="row"><button class="main" id="bGo">Anpfiff</button><button id="bBack" hidden>Zurück zur Insel</button></div>
+  <p id="preis" role="status" hidden></p>
   <div class="row" style="margin-top:14px"><label for="tempo">Tempo</label><select id="tempo"><option value=".75">ruhig</option><option value="1" selected>normal</option><option value="1.35">flott</option></select><button id="bEdit">Eigene Wörter</button></div>
 </div></section>
 <section class="card" id="edit" hidden><div>
@@ -80,6 +84,7 @@ textarea{width:100%;height:220px;user-select:text;-webkit-user-select:text}
   <h2>Der Pokal gehört dir!</h2>
   <p id="end-r"></p>
   <p>Diese Wörter hast du geschafft:<br><span id="list"></span></p>
+  <p id="preis2" role="status" hidden></p>
   <div class="row"><button class="main" id="bAgain">Neues Spiel</button><button id="bHome">Zum Anfang</button></div>
 </div></section>
 
@@ -114,9 +119,25 @@ const hz=()=>H*.24,base=()=>H-(H<520?86:155),half=()=>Math.min(W*.47,340),U=()=>
 const P=(x,z)=>{const f=1/(1+Math.max(z,-.45)*1.05);return{x:W/2+x*half()*f,y:hz()+(base()-hz())*f,f}};
 
 // ---------- Ton ----------
-let ac;const tone=(f,d=.15,type='sine',v=.12)=>{try{ac??=new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),q=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,q);g.gain.exponentialRampToValueAtTime(.001,q+d);o.connect(g).connect(ac.destination);o.start();o.stop(q+d)}catch{}};
+// ---------- In der Lernwörter-App ----------
+// Die App öffnet das Spiel mit ?app in einem Rahmen. Sie schickt Wörter, Ton, Stimme und Preis und bucht beim Anpfiff die Dublonen ab.
+// Nachrichten: Spiel → App: bereit, start, zu · App → Spiel: daten, los, nein, pause
+const IN_APP=parent!==window&&new URLSearchParams(location.search).has('app');let app=null,wartet=false;
+const anApp=lw=>parent.postMessage({lw},'*');
+const preisZeigen=()=>{const d=n=>n+(n===1?' Dublone':' Dublonen'),fehlt=Math.max(0,app.preis-app.beutel),t=!app.preis?'Dieses Spiel ist ein Geschenk.':fehlt?`Ein Spiel kostet ${d(app.preis)}. Dir fehlen noch ${fehlt}.`:`Ein Spiel kostet ${d(app.preis)}. Du hast ${app.beutel}.`;
+  for(const i of['preis','preis2']){$(i).hidden=false;$(i).textContent=t}$('bGo').disabled=$('bAgain').disabled=fehlt>0};
+const anpfiff=()=>{if(!IN_APP)return begin();if(!app||wartet)return;wartet=true;anApp('start')};
+if(IN_APP){$('bEdit').hidden=true;$('bBack').hidden=false;$('bHome').textContent='Zurück zur Insel';$('bGo').disabled=true;
+  addEventListener('message',e=>{if(e.source!==parent)return;const m=e.data||{};
+    if(m.lw==='pause'){if(state==='play'||state==='shoot')pause();else if(['start','end'].includes(state))anApp('zu');return}
+    if(!['daten','los','nein'].includes(m.lw))return;wartet=false;app={...app,...m};
+    if(Array.isArray(m.woerter)){const w=m.woerter.filter(o=>/^[A-Za-zÄÖÜäöüß]{2,12}$/.test(o?.w)).map(o=>({a:/^(der|die|das)$/.test(o.a)?o.a:'',w:o.w}));if(w.length)words=w}
+    preisZeigen();if(m.lw==='los')begin()});
+  anApp('bereit')}
+
+let ac;const tone=(f,d=.15,type='sine',v=.12)=>{if(app?.ton===false)return;try{ac??=new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),q=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,q);g.gain.exponentialRampToValueAtTime(.001,q+d);o.connect(g).connect(ac.destination);o.start();o.stop(q+d)}catch{}};
 const tune=a=>a.forEach((f,i)=>setTimeout(()=>tone(f,.3),i*110));
-const say=()=>{const w=game[n];if(!w||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance((w.a+' '+w.w).trim());u.lang='de-DE';u.rate=.8;const v=speechSynthesis.getVoices().find(v=>v.lang.startsWith('de'));if(v)u.voice=v;speechSynthesis.speak(u)}catch{}};
+const say=()=>{const w=game[n];if(!w||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance((w.a+' '+w.w).trim());u.lang='de-DE';u.rate=app?.tempo||.8;const vs=speechSynthesis.getVoices(),v=vs.find(v=>v.voiceURI===app?.stimme)||(app?null:vs.find(v=>v.lang.startsWith('de')));if(v)u.voice=v;speechSynthesis.speak(u)}catch{}};
 let msgT;const msg=(s,ms=1800)=>{$('msg').firstChild.textContent=s;clearTimeout(msgT);if(ms)msgT=setTimeout(()=>$('msg').firstChild.textContent='',ms)};
 
 // ---------- Ablauf ----------
@@ -355,8 +376,8 @@ const pause=()=>{if(live()){back=state;show('pause')}},on=()=>show(back);
 addEventListener('keydown',e=>{if(!live()){if(e.key==='Escape'&&state==='pause')on();return}const k=KEY[e.key];if(k){keys[k]=1;if(state==='shoot'&&!shot)kb??=0;e.preventDefault()}else if(e.key==='Escape')pause();else if(state==='shoot'&&!e.repeat&&(e.key===' '||e.key==='ArrowUp')&&!e.target.closest('button')){e.preventDefault();const g=G();shoot(W/2+(kb||0)*g.gw-g.bx,g.gy-g.by,2.4,0,.45)}});
 addEventListener('keyup',e=>{const k=KEY[e.key];if(k)keys[k]=0});
 addEventListener('resize',size);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
-$('bGo').onclick=$('bAgain').onclick=begin;$('bReady').onclick=play;$('bNext').onclick=next;$('bHear').onclick=$('bHear2').onclick=say;
-$('bPause').onclick=pause;$('bOn').onclick=on;$('bQuit').onclick=$('bHome').onclick=()=>show('start');
+$('bGo').onclick=$('bAgain').onclick=anpfiff;$('bBack').onclick=()=>anApp('zu');$('bReady').onclick=play;$('bNext').onclick=next;$('bHear').onclick=$('bHear2').onclick=say;
+$('bPause').onclick=pause;$('bOn').onclick=on;$('bQuit').onclick=$('bHome').onclick=()=>IN_APP?anApp('zu'):show('start');
 $('bShow').onclick=()=>memo('Schau noch einmal genau hin.');
 $('bEdit').onclick=()=>{$('own').value=words.map(w=>(w.a+' '+w.w).trim()).join('\n');$('own-info').textContent='';show('edit')};
 $('bReset').onclick=()=>{$('own').value=SAMPLE.join('\n')};
