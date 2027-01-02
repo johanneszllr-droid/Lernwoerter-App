@@ -4799,6 +4799,28 @@ const SchatzkarteModule = (() => {
     <rect x="-6.5" y="-60" width="13" height="15" fill="#ffe97a"/><path d="M0 -60 V-45" stroke-width="1"/>
     <path d="M-12 -45 H12 V-41 H-12 Z" fill="#7a4a24"/>
     <path d="M-9.5 -60 Q-6 -70 0 -71 Q6 -70 9.5 -60 Z" fill="#cf3a2b"/><path d="M0 -71 V-76"/></g>`;
+  // Halb gesunkenes Schiffswrack statt einer Insel: Station 16 „Geisterriff“ (Etikett Meer). Nullpunkt = Mitte der Station.
+  // m = Münzfarbe (null = noch keine Münze), sie färbt Schimmer und Fläche hinter dem Schiff; das Schiff bleibt braun. Gleiche Zeichnung in App und dashboard/schatzkarte.html.
+  const wrack = (x, y, stufe, m, bewegt) => `<g class="karte-wrack" transform="translate(${x} ${y})" fill="none" stroke="#5a3d1c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round">
+    ${m ? `<ellipse cy="2" rx="62" ry="39" fill="${m.farbe}" stroke="none" opacity=".5" filter="url(#karte-weich)">${stufe === 5 && bewegt ? '<animate attributeName="opacity" values=".25;.7;.25" dur="1.8s" repeatCount="indefinite"/>' : ''}</ellipse><ellipse cy="2" rx="55" ry="33" fill="url(#karte-mat${stufe})" stroke-width="1.8"/><ellipse cy="2" rx="55" ry="33" fill="url(#karte-glanz)" stroke="none"/>` : ''}
+    <ellipse cy="18" rx="50" ry="13" fill="#b9c9bd" stroke-width="1" opacity=".85"/><ellipse cy="18" rx="58" ry="18" stroke-width="1" opacity=".3"/>
+    <g transform="translate(0 4) rotate(-13 0 10)"><path d="M1 6 L-10 -33 L-7 -31 L-6 -36 L-3 -33 L7 3 Z M22 -7 L17 -25 L20 -24 L22 -28 L27 -10 Z M42 -24 L54 -33" fill="#8a6238"/>
+    <path d="M-25 -17 L13 -28" stroke-width="2.6"/>
+    <path d="M-22 -17 L10 -26 Q15 -15 12 -6 L7 -11 L4 -3 L-2 -9 L-6 1 L-11 -6 L-17 0 Q-16 -9 -22 -17 Z" fill="#fffaf0"/><path d="M-9 -14 l4 5 l3 -7 Z" fill="#8a7a5c" stroke-width="1"/>
+    <path d="M-4 -33 Q12 -36 43 -25" stroke-width=".9"/>
+    <path d="M-38 11 L-39 1 L-27 -1 L-25 7 Q-4 5 13 -5 Q28 -13 43 -25 Q43 2 24 26 L-30 13 Z" fill="#a87b48"/>
+    <path d="M-38 9 Q-2 15 41 -14 M-22 15 Q12 14 37 -3" stroke-width="1" opacity=".7"/>
+    <path d="M12 4 L17 -2 L20 1 L26 -4 L27 4 L23 6 L24 11 L17 9 L13 11 Z" fill="#2f1f0e" stroke-width="1"/><path d="M-36 4 h5 v4 h-5 Z" fill="#2f1f0e" stroke="none"/></g>
+    <path d="M-49 17 q6 -5 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 Q40 31 0 31 Q-40 31 -49 17 Z" fill="#b9c9bd" stroke="none"/>
+    <path d="M-49 17 q6 -5 12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 t12 0 M-30 24 q5 -4 10 0 t10 0 M8 25 q5 -4 10 0 t10 0" stroke-width="1.2"/></g>`;
+  // Sanddünen auf der Insel „Dünenkap“ (Etikett Wüste), das Kamel steht dazwischen. Nullpunkt = Inselmitte.
+  // Je Düne: helle Sonnenseite, dunkle Schattenseite. Gleiche Zeichnung in App und dashboard/schatzkarte.html.
+  const duenen = (x, y, emoji) => `<g class="karte-duenen" transform="translate(${x} ${y})" stroke="#5a3d1c" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+    <path d="M-45 9 C-35 7 -32 -11 -19 -13 C-7 -14 -3 5 13 9 Z" fill="#f6dc98"/><path d="M-19 -13 C-7 -14 -3 5 13 9 H-12 C-3 3 -22 -3 -19 -13 Z" fill="#dfb261" stroke-width=".9"/>
+    <path d="M4 9 C14 7 19 -5 29 -6 C37 -6 39 6 47 9 Z" fill="#f6dc98"/><path d="M29 -6 C37 -6 39 6 47 9 H31 C37 4 26 1 29 -6 Z" fill="#dfb261" stroke-width=".9"/>
+    <text x="9" y="5" text-anchor="middle" class="karte-insel-emoji" style="font-size:25px" stroke="none">${emoji}</text>
+    <path d="M-38 20 C-26 18 -21 6 -7 5 C7 5 13 17 37 20 Q0 28 -38 20 Z" fill="#fbe6ae"/><path d="M-7 5 C7 5 13 17 37 20 Q20 24 2 24 C13 17 -11 13 -7 5 Z" fill="#e3b96b" stroke-width=".9"/>
+    <path d="M-25 19 q5 -3 10 -1 t9 -1 M-18 14 q4 -2 8 -1 M-36 5 q5 -3 9 -2 M-29 0 q4 -2 7 -1 M15 5 q4 -2 8 -1" fill="none" stroke-width=".9" opacity=".55"/></g>`;
   // Tuschezeichnung je Gebiet (statt Farbflächen): Platz auf der Karte + Zeichnung um den Nullpunkt
   function gebietsBilder(versatzY) {
     const T = '#5a3d1c', P = '#f3e6c6';
@@ -4980,18 +5002,21 @@ const SchatzkarteModule = (() => {
       const seed = seedVon(name);
       const stufe = stand[i].stufe;            // höchste eroberte Münze (0 = keine)
       const m = stufe ? MATERIAL[stufe - 1] : null;
-      const aussen = umriss(x, y, 42, seed), innen = umriss(x, y - 2, 42, seed, .72);
-      // Schimmer rund um die Insel in der Münzfarbe (Rubin pulsiert)
-      if (m) s += `<path d="${umriss(x, y, 42, seed, 1.15)}" fill="${m.farbe}" opacity=".45" filter="url(#karte-weich)">${stufe === 5 && bewegt ? '<animate attributeName="opacity" values=".25;.7;.25" dur="1.8s" repeatCount="indefinite"/>' : ''}</path>`;
-      s += kueste(x, y, 42, seed);
-      s += m
-        ? `<path d="${aussen}" fill="url(#karte-mat${stufe})" stroke="#5a3d1c" stroke-width="1.8"/>
-           <path d="${innen}" fill="${m.hell}" opacity=".35"/>
-           <path d="${aussen}" fill="url(#karte-glanz)"/>`
-        : `<path d="${aussen}" fill="url(#seekarte-land)" stroke="#5a3d1c" stroke-width="1.8"/>
-           <path d="${innen}" fill="none" stroke="#5a3d1c" stroke-width=".9" stroke-dasharray="2 4" opacity=".55"/>`;
+      if (name === 'Meer') s += wrack(x, y, stufe, m, bewegt);
+      else {
+        const aussen = umriss(x, y, 42, seed), innen = umriss(x, y - 2, 42, seed, .72);
+        // Schimmer rund um die Insel in der Münzfarbe (Rubin pulsiert)
+        if (m) s += `<path d="${umriss(x, y, 42, seed, 1.15)}" fill="${m.farbe}" opacity=".45" filter="url(#karte-weich)">${stufe === 5 && bewegt ? '<animate attributeName="opacity" values=".25;.7;.25" dur="1.8s" repeatCount="indefinite"/>' : ''}</path>`;
+        s += kueste(x, y, 42, seed);
+        s += m
+          ? `<path d="${aussen}" fill="url(#karte-mat${stufe})" stroke="#5a3d1c" stroke-width="1.8"/>
+             <path d="${innen}" fill="${m.hell}" opacity=".35"/>
+             <path d="${aussen}" fill="url(#karte-glanz)"/>`
+          : `<path d="${aussen}" fill="url(#seekarte-land)" stroke="#5a3d1c" stroke-width="1.8"/>
+             <path d="${innen}" fill="none" stroke="#5a3d1c" stroke-width=".9" stroke-dasharray="2 4" opacity=".55"/>`;
+      }
       const { ziel, gesperrt } = stand[i];
-      s += `${name === 'Technik' ? leuchtturm(x, y, bewegt) : `<text x="${x}" y="${y + 10}" text-anchor="middle" class="karte-insel-emoji">${emoji}</text>`}
+      s += `${name === 'Meer' ? '' : name === 'Wüste' ? duenen(x, y, emoji) : name === 'Technik' ? leuchtturm(x, y, bewegt) : `<text x="${x}" y="${y + 10}" text-anchor="middle" class="karte-insel-emoji">${emoji}</text>`}
         ${mini ? '' : `<text x="${x}" y="${y + 52}" text-anchor="middle" class="karte-insel-name">${InselName.zeilen(name).map((zeile, k) => `<tspan x="${x}" dy="${k * 16}">${esc(zeile)}</tspan>`).join('')}</text>`}
         ${inselNummer(name, x, y, '#a3361f')}`;
       if (mini) return;
