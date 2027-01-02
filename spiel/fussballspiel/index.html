@@ -126,16 +126,23 @@ const take=o=>{o.gone=true;
   else lose(o.l.toLowerCase()===need.toLowerCase()?'Groß oder klein? Schau genau.':`${o.l} passt hier nicht.`)};
 // ---------- Elfmeter: Richtung, Länge, Tempo und Trefferpunkt des Wischers zählen ----------
 // x am Tor in Torbreiten (-.5 bis .5), h in Torhöhen (1 ist die Latte)
-const KEEPER={speed:.3,more:.025,wait:.18,reach:.115};
+// Torwart: Das Tor hat sechs Felder (drei Spalten, unten und oben). Bei schnellen Schüssen rät er eines, das sind 1/6 Chance.
+// Je langsamer der Schuss, desto öfter ahnt er das richtige Feld, bei langsamen Schüssen 1/2. Dazwischen gleitend.
+const FAST=.5,SLOW=1.05,HOLD=T=>1/6+clamp((T-FAST)/(SLOW-FAST),0,1)/3;
+const FIELDS=[-.33,0,.33].flatMap(x=>[{x,h:.25},{x,h:.75}]);
+// Haltung, mit der die Hände bei (x,h) ankommen: zur Seite hechten, unten flach, in der Mitte stehen oder springen
+const reach=(x,h)=>{const side=Math.abs(x)>1/6?Math.sign(x):0,tilt=side*(h>=.5?.7:1.25),up=side?1:clamp((h*.93-.44)/.33,0,1);
+  return{tilt,up,x:x-Math.sin(tilt)*.2,hop:side?clamp(h*.93-.26-.5*Math.cos(tilt),-.13,.35):Math.max(0,h*.93-.77)}};
 const G=()=>{const gw=Math.min(W*.84,H*.9,760),gh=gw*.4,gy=Math.max(74+gh,H*.4),s=U()*(H<520?.8:1.25),by=H-(H<520?100:140);return{gw,gh,gy,s,mx:W/2,bx:W/2+56*s,by,br:21*s}};
 // Länge des Wischers = Höhe (kurz flach, lang hoch), Tempo = Schussstärke, also wie schnell der Ball am Tor ist.
 // off: wo der Wisch den Ball trifft (-1 links, 1 rechts), dreht ihn in die Gegenrichtung. v: Bildhöhen pro Sekunde (mindestens 600 Pixel gerechnet)
 const height=len=>Math.max(.04,(len/clamp(H*.45,200,380)-.2)/1.15);
 const shoot=(dx,dy,v,off,h)=>{if(shot)return;const g=G(),x0=g.bx+dx/-dy*(g.by-g.gy),curl=-off*.16*g.gw,x=(x0+curl-W/2)/g.gw,T=clamp(1.4-v*.27,.42,1.3);
   msg('');tone(200,.12,'triangle',.2);
-  const way=(KEEPER.speed+n*KEEPER.more)*Math.max(0,T-KEEPER.wait),to=clamp(keeper.x+clamp(x-keeper.x,-way,way),-.42,.42);
-  const out=Math.abs(x)>.5?'side':h>1?'over':Math.abs(x-to)<KEEPER.reach*(h>.8?.6:1)?'held':'goal';
-  shot={x0,curl,x,h,T,k:0,kx:keeper.x,to,out,end:0}};
+  const wide=Math.abs(x)>.5,over=h>1,held=!wide&&!over&&R()<HOLD(T);
+  // Liegt er falsch, hechtet er in ein Feld, das sichtbar woanders ist
+  const f=held?{x,h}:pick(FIELDS.filter(f=>wide||over||Math.abs(f.x-x)>.25));
+  shot={x0,curl,x,h,T,k:0,kx:keeper.x,to:reach(f.x,f.h),out:wide?'side':over?'over':held?'held':'goal',end:0}};
 const swiped=w=>{const g=G(),a=w.p[0],z=w.p[w.p.length-1],dx=z.x-a.x,dy=z.y-a.y;if(-dy<30||Math.abs(dx)>-dy*3)return msg('Wisch nach oben, zum Tor!',0);
   // Trefferpunkt: seitlicher Abstand der Wischlinie von der Mitte des Balls
   const L=Math.hypot(dx,dy),off=((g.bx-a.x)*dy-(g.by-a.y)*dx)/L;if(Math.abs(off)>g.br*2.4)return msg('Wisch über den Ball!',0);
@@ -173,10 +180,11 @@ function mole(o){const p=P(o.x,o.z),s=p.f*U()*1.05;c.save();c.translate(p.x,p.y)
   el(-14,-2,11,7,'#f0a79a');el(14,-2,11,7,'#f0a79a');el(0,-34,30,36,'#3a3040');c.save();c.beginPath();c.ellipse(0,-34,30,36,0,0,TAU);c.clip();c.fillStyle='#2f6fd0';c.fillRect(-32,-34,64,40);c.fillStyle='#ffd04a';c.fillRect(-7,-34,14,40);c.restore();
   el(-32,-32,11,8,'#f0a79a',.6);el(32,-32,11,8,'#f0a79a',-.6);el(0,-56,24,20,'#4a3f52');el(-9,-61,6,7,'#fff');el(9,-61,6,7,'#fff');el(-8,-60,2.6,3.4,'#17202a');el(8,-60,2.6,3.4,'#17202a');line(3,'#2a2230',()=>{c.moveTo(-15,-71);c.lineTo(-4,-67);c.moveTo(15,-71);c.lineTo(4,-67)});
   el(0,-49,9,7,'#f0a79a');line(2,'#2a2230',()=>{c.moveTo(-8,-40);c.quadraticCurveTo(0,-37,8,-40)});c.restore()}
+const BALLX=22;
 // Momo von hinten: vom Halstuch sieht man nur das Band, das Dreieck hängt vorne
 function momo(pen){const p=pen?{x:pen.mx,y:pen.by+8}:P(me.x,0),s=pen?pen.s:U()*1.05,run=pen?(shot?-clamp(1-shot.k*2,0,1)*2:0):calm||state==='pause'?0:Math.sin(t*13);
-  // Beim Dribbeln rollt der Ball vor Momo her, also weiter weg von uns: zuerst zeichnen, etwas über Fußhöhe und neben dem Körper
-  if(!pen&&state!=='start'){const w=calm?0:Math.sin(t*6.5),x=p.x+(60*me.side+w*3)*s,y=p.y-(5+w*4)*s,b=s*.92;el(x,y+1,15*b,4.5*b,'#14301f55');leder(x,y-14*b,b,dist*9)}
+  // Beim Dribbeln rollt der Ball vor Momo her, also weiter weg von uns: zuerst zeichnen, Momo verdeckt etwa 70 % davon
+  if(!pen&&state!=='start'){const w=calm?0:Math.sin(t*6.5),x=p.x+(BALLX*me.side+w*1.5)*s,y=p.y-(8+w*2)*s,b=s*.95;el(x,y+1,15*b,4.5*b,'#14301f55');leder(x,y-14*b,b,dist*9)}
   c.save();c.translate(p.x,p.y);c.scale(s,s);if(safe>0&&!calm&&Math.sin(t*26)>0)c.globalAlpha=.5;
   el(0,8,36,9,'#17351f55');c.rotate(pen?0:me.lean);if(!calm)c.translate(0,-Math.abs(run)*5);
   line(5,'#a98f8c',()=>{c.moveTo(0,-12);c.bezierCurveTo(30,4,48,-6,44,-30+run*6)});
@@ -251,7 +259,7 @@ function penalty(){const g=G(),{gw,gh,gy,bx,by}=g,l=W/2-gw/2,rr=W/2+gw/2,bh=gh*.
   // Ball: fliegt ins Tor oder dahinter, gehalten bleibt er beim Hafenpiraten
   const ball=()=>{if(!shot)return leder(bx,by,g.s*1.35,.3);const k=Math.min(1,shot.k),f=1-Math.pow(1-k,1.35),x=bx+(shot.x0-bx)*f+shot.curl*f*f,hp=shot.h*gh*.93,a=shot.end,drop=shot.out==='goal'?Math.min(1,a*2.2)**2*Math.max(0,hp-e):0;
     if(shot.out==='held'&&a>0)return;el(x,by+(gy-by)*f+6,15*g.s*(1.2-f*.7),4*g.s*(1.2-f*.7),'#14301f44');leder(x,by+(gy-by)*f-hp*f-Math.sin(k*Math.PI)*hp*.45*Math.max(0,shot.T-.5)-(shot.out==='over'?a*gh*.8:0)+drop,g.s*(1.35-.85*f)*(shot.out==='goal'?1:1-Math.min(.5,a*.6)),t*13)};
-  const wart=()=>{const sc=gh*.9/410,x=W/2+keeper.x*gw,e=shot&&shot.k>=1,held=e&&shot.out==='held',up=shot?clamp((shot.k*shot.T-KEEPER.wait)*5,0,1)*(held&&shot.end>.4?.4:1):.12+(calm?0:Math.sin(t*4)*.06);el(x,gy+2,gh*.2,gh*.035,'#14301f55');
+  const wart=()=>{const sc=gh*.9/410,x=W/2+keeper.x*gw,e=shot&&shot.k>=1,held=e&&shot.out==='held',up=shot?keeper.up||0:.12+(calm?0:Math.sin(t*4)*.06);el(x,gy+2,gh*.2,gh*.035,'#14301f55');
     pirat(x,gy+gh*.03-keeper.hop*gh,sc,held||e&&shot.out!=='goal'?'lacht':e?'erschrocken':'genervt',up,keeper.tilt||0,held)};
   const behind=shot&&shot.k>=1&&shot.out!=='held';if(behind)ball();wart();
   line(Math.max(5,gh*.05),'#c9d2cf',()=>{c.moveTo(l+2,gy);c.lineTo(l+2,gy-gh+2);c.lineTo(rr+2,gy-gh+2);c.lineTo(rr+2,gy)});line(Math.max(4,gh*.036),'#fffdf2',()=>{c.moveTo(l,gy);c.lineTo(l,gy-gh);c.lineTo(rr,gy-gh);c.lineTo(rr,gy)});
@@ -276,9 +284,9 @@ function step(d){t+=d;shake=Math.max(0,shake-d);safe=Math.max(0,safe-d);
   if(Math.abs(me.x)>.5)me.to=me.x>0?-1:1;me.side+=((me.to||1)-me.side)*Math.min(1,d*8);const m=(me.tx-me.x)*Math.min(1,d*11);me.x+=m;me.lean+=(clamp(m*5,-.25,.25)-me.lean)*Math.min(1,d*10);
   if(state==='start'||state==='edit'){if(!calm)dist+=d*.35;me.tx=0;return}
   if(state==='shoot'){if(!shot){if(kb!==null){if(keys.l)kb-=.6*d;if(keys.r)kb+=.6*d;kb=clamp(kb,-.47,.47)}keeper.x+=(Math.sin(t*1.3)*.13-keeper.x)*Math.min(1,d*6);keeper.hop=calm?0:Math.abs(Math.sin(t*5))*.035;keeper.tilt=0}
-    else if(shot.k<1){shot.k+=d/shot.T;const k=clamp((shot.k*shot.T-KEEPER.wait)/Math.max(.05,shot.T-KEEPER.wait),0,1),s=Math.sign(shot.x-shot.kx);keeper.x=shot.kx+(shot.to-shot.kx)*k;keeper.hop=Math.sin(k*Math.PI*.6)*Math.min(.3,shot.h*.35);keeper.tilt=s*k*Math.min(.9,Math.abs(shot.to-shot.kx)*5);
+    else if(shot.k<1){shot.k+=d/shot.T;const k=clamp((shot.k*shot.T-.06)/(Math.min(shot.T,.75)-.06)-Math.max(0,shot.T-.75)/.69,0,1),e=k*k*(3-2*k),q=shot.to;keeper.x=shot.kx+(q.x-shot.kx)*e;keeper.tilt=q.tilt*e;keeper.up=q.up*e;keeper.hop=q.hop*e+Math.sin(e*Math.PI)*.08;
       if(shot.k>=1){if(shot.out==='goal')tune([523,659,784,1047]);else tone(160,.4,'triangle',.12)}}
-    else{shot.end+=d;keeper.hop=Math.max(0,keeper.hop-d*.7);if(shot.end>.85)scored()}return}
+    else{shot.end+=d;if(keeper.hop>0)keeper.hop=Math.max(0,keeper.hop-d*.7);if(shot.end>.85)scored()}return}
   if(state!=='play')return;
   const v=(.5+n*.03)*+$('tempo').value;dist+=v*d;nextRow-=v*d;if(nextRow<=0){spawn(2.5);nextRow+=ROW}
   for(const o of obs){const was=o.z;o.z-=v*d;if(o.slide&&o.z<1.25)o.x+=o.dir*o.v*v*d*1.7;
