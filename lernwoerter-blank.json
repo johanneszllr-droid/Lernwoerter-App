@@ -25396,28 +25396,6 @@
     }
   },
   {
-    "id": 1795762240317,
-    "stammdaten": {
-      "wort": "Akropolis",
-      "beispielsatz": "Hoch über der Stadt Athen stehen die Tempel der Akropolis.",
-      "artikel": "die",
-      "wortart": "Substantiv",
-      "plural": "Akropolen",
-      "emoji": "🏛️",
-      "strategie": [
-        "Schwingen: Ak-ro-po-lis"
-      ],
-      "tags": [
-        "Gemeinschaft",
-        "Fremdwörter"
-      ],
-      "grundwortschatz": null,
-      "klasseErsatz": "3/4",
-      "schwierigkeit": 4,
-      "schwierigkeitManuell": null
-    }
-  },
-  {
     "id": 1795762240318,
     "stammdaten": {
       "wort": "Chaos",
