@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Klipps verlorene Wörter</title>
+<meta name="claude:search" content="Lernspiel für Grundschulkinder: Am nächtlichen Lagerfeuer erzählt der alte Mäuserich Klipp und vergisst dabei ein Wort. Das Kind rät Buchstaben, bevor das Feuer herunterbrennt und der Nebel das Wort holt. Ein Glühwürmchen verrät einen Buchstaben. Eigene Wörter lassen sich eintragen. Wörterraten wie Galgenmännchen oder Hangman, ohne Galgen.">
+<style>
+@font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(andika-400.woff2) format('woff2')}
+@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(andika-700.woff2) format('woff2')}
+@font-face{font-family:"Lilita One";font-weight:400;font-display:swap;src:url(lilita-one.woff2) format('woff2')}
+:root{--ink:#2c1a2e;--paper:#fff1d6;--fire:#ff9d2e;--ember:#c93a17;--teal:#8fe0cf;--glut:1;--nebel:0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#1c1838;color:var(--ink);font:17px/1.45 Andika,Verdana,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+h1,h2{font-family:"Lilita One",Andika,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:700 17px Andika,Verdana,sans-serif;min-height:46px;padding:8px 18px;border:0;border-radius:12px;background:#f3d7a8;color:var(--ink);cursor:pointer;touch-action:manipulation}
+button.main{background:var(--ember);color:#fff;font-size:20px;min-height:54px;padding:10px 28px}
+button:disabled{cursor:default}button.main:disabled{opacity:.45}
+button:focus-visible,textarea:focus-visible{outline:4px solid var(--teal);outline-offset:2px}
+[hidden]{display:none!important}
+#spiel{position:fixed;inset:0;display:grid;grid-template:minmax(0,1fr) auto/minmax(0,1fr);overflow:hidden}
+#buehne{position:relative}
+#szene{position:absolute;inset:0;width:100%;height:100%;overflow:visible;display:block}
+#tafel{position:relative;padding:0 10px 12px;width:min(100%,640px);margin:auto}
+#hud{position:absolute;z-index:3;inset:10px 10px auto;display:flex;gap:8px;justify-content:space-between;align-items:center}
+#stand{display:flex;gap:6px;background:#0e0b24b3;border-radius:12px;padding:9px 11px}
+#stand i{width:18px;height:18px;border-radius:50%;border:3px solid #a79bc9}#stand i.jetzt{border-color:#fff}#stand i.ok{background:var(--fire);border-color:#ffd98a;box-shadow:0 0 10px var(--fire)}#stand i.weg{background:#6d6a85;border-color:#6d6a85}
+#blase{position:relative;background:var(--paper);border-radius:18px;padding:10px 60px 10px 16px;min-height:74px;display:grid;align-items:center;font-size:18px;line-height:1.35}
+#blase::before{content:'';position:absolute;left:24%;top:-17px;border:10px solid transparent;border-bottom-color:var(--paper);border-top:0;border-width:0 6px 18px 20px}
+#blase p{margin:0}#blase u{text-decoration:none;display:inline-block;width:3.4em;border-bottom:3px dashed var(--ember);height:.9em}#blase b{color:var(--ember)}
+#bHoer{position:absolute;right:8px;top:calc(50% - 23px);width:46px;padding:0;display:grid;place-items:center}#bHoer svg{width:26px}
+#platz{display:flex;justify-content:center;align-items:end;gap:5px;margin:12px 0;height:58px;color:#fff}
+#platz em{flex:none;font-style:normal;font-size:22px;margin-right:6px;align-self:center}
+#platz b{flex:0 1 46px;height:54px;border-radius:9px;background:#0e0b2499;border:2px solid #a79bc9;display:grid;place-items:center;font-size:clamp(20px,7vw,31px);line-height:1}
+#platz b.on{background:#ffd98a;border-color:#ffd98a;color:var(--ink);animation:auf .35s}#platz b.fehlt{background:var(--teal);border-color:var(--teal);color:var(--ink)}
+@keyframes auf{from{transform:scale(1.45) rotate(-8deg)}}
+#tasten{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+#tasten button{padding:0;font-size:23px;line-height:1;min-height:46px;border-radius:10px;background:var(--paper)}
+#tasten button.ja{background:var(--fire);opacity:1}#tasten button.nein{background:#4b456b;color:#aaa3c6;text-decoration:line-through}
+#tasten #bTipp{grid-column:span 2;background:var(--teal);font-size:16px}#tasten #bTipp:disabled{background:#4b456b;color:#aaa3c6}
+#weiter{display:grid;place-items:center;min-height:120px}
+.nebel{position:absolute;pointer-events:none;width:max(900px,80vw);height:620px;bottom:-60px;transition:transform 1.4s ease-out,opacity 1.4s;opacity:calc(.25 + var(--nebel)*.75);background:radial-gradient(closest-side,#c3c9de 0,#a9b0cbe0 35%,#8f97b880 65%,#8f97b800)}
+#nl{right:50%;transform:translateX(calc(-55% + var(--nebel)*65%))}#nr{left:50%;transform:translateX(calc(55% - var(--nebel)*65%))}
+.nebel::after{content:'';position:absolute;inset:-60px 40px 180px;background:inherit;animation:wabern 9s ease-in-out infinite alternate}
+@keyframes wabern{from{transform:translate(-50px,20px) scale(.9)}to{transform:translate(50px,-20px) scale(1.1)}}
+.figuren{filter:brightness(calc(.5 + var(--glut)*.5));transition:filter .8s}
+#flammen{transform-origin:600px 596px;transform:scale(calc(.25 + var(--glut)*.75));transition:transform .7s cubic-bezier(.3,1.6,.5,1)}
+#flammen path{transform-origin:600px 596px;animation:zuengeln .5s ease-in-out infinite alternate}#flammen path:nth-child(2){animation-duration:.37s}#flammen path:nth-child(3){animation-duration:.29s}
+@keyframes zuengeln{from{transform:scale(1,.94) skewX(-3deg)}to{transform:scale(.95,1.06) skewX(3deg)}}
+#schein{opacity:calc(.15 + var(--glut)*.85);transition:opacity .8s}
+.aus #flammen{transform:scale(0)}.aus #schein{opacity:.05}
+#rauch{opacity:0;transition:opacity 1s}.aus #rauch{opacity:.8}
+.funke{position:fixed;z-index:9;width:16px;height:16px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 16px 6px var(--fire);pointer-events:none}
+.card{position:fixed;z-index:5;inset:0;overflow:auto;display:grid;padding:16px}
+.card>div{margin:auto;width:min(100%,460px);background:var(--paper);border-radius:22px;padding:20px;text-align:center}
+.card h1{font-size:40px;color:var(--ember)}.card h2{font-size:32px;color:var(--ember)}.card p{margin:10px 0 14px}
+#start>div{margin-top:4vh;margin-bottom:auto}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+textarea{width:100%;height:220px;font:18px Andika,Verdana,sans-serif;color:var(--ink);background:#fff;border:2px solid #a8744a;border-radius:10px;padding:8px 10px;user-select:text;-webkit-user-select:text}
+#liste{font-weight:700;font-size:19px}
+@media(min-aspect-ratio:11/10){#spiel{grid-template:minmax(0,1fr)/minmax(0,1.15fr) minmax(0,1fr)}#tafel{z-index:2;padding-right:18px}#blase::before{left:-20px;top:28px;border-width:6px 20px 16px 0;border-color:transparent var(--paper) transparent transparent}#hud{right:48%}#start>div{margin:auto 3vw auto auto;width:min(44%,460px)}.nebel{bottom:-120px}#nl{transform:translateX(calc(-75% + var(--nebel)*60%))}#nr{transform:translateX(calc(75% - var(--nebel)*60%))}}
+@media(max-height:700px){#tasten button{min-height:42px}#platz{margin:8px 0}}
+@media(max-height:480px){#tasten button{min-height:38px}#platz{height:46px}#platz b{height:44px}#blase{font-size:16px;min-height:60px}.card h1{font-size:30px}.card>div{padding:12px}}
+@media(prefers-reduced-motion:reduce){*,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<div id="spiel">
+ <div id="buehne">
+  <svg id="szene" viewBox="0 0 900 650" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+   <defs>
+    <linearGradient id="himmel" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#14112e"/><stop offset=".55" stop-color="#2c2457"/><stop offset="1" stop-color="#7a3f6b"/></linearGradient>
+    <linearGradient id="sand" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#80536a"/><stop offset=".25" stop-color="#5a3a5c"/><stop offset="1" stop-color="#2b2046"/></linearGradient>
+    <radialGradient id="warm"><stop stop-color="#ffc14d" stop-opacity=".85"/><stop offset=".35" stop-color="#ff8a2e" stop-opacity=".42"/><stop offset="1" stop-color="#ff6a1e" stop-opacity="0"/></radialGradient>
+   </defs>
+   <rect x="-3000" y="-2400" width="7000" height="2900" fill="url(#himmel)"/>
+   <g id="sterne" fill="#fff3cf"></g>
+   <circle cx="690" cy="80" r="52" fill="#ffe9b8"/><circle cx="672" cy="66" r="9" fill="#ecce92"/><circle cx="706" cy="98" r="13" fill="#ecce92"/><circle cx="712" cy="58" r="6" fill="#ecce92"/>
+   <path fill="#211a45" d="M-3000 420H-260C-200 330-120 380-60 330C0 290 40 380 120 420H780C840 350 880 370 930 300C990 260 1060 340 1100 420H4000V500H-3000Z"/>
+   <rect x="-3000" y="418" width="7000" height="90" fill="#3b3a78"/><path stroke="#ffe0a3" stroke-width="5" stroke-linecap="round" opacity=".7" d="M650 434H730M630 452H750M668 470H724M655 486H742"/>
+   <path fill="url(#sand)" d="M-3000 500C-1000 470 200 486 450 496S2000 470 4000 500V2400H-3000Z"/>
+   <ellipse id="schein" cx="600" cy="520" rx="560" ry="400" fill="url(#warm)"/>
+   <g class="figuren">
+    <svg id="klipp" x="6" y="50" width="503" height="577" viewBox="0 0 680 780" overflow="visible" data-mood="ruhig">
+<style>
+#klipp{--o:#2b1d18}
+#klipp .l{stroke:var(--o);stroke-width:5;stroke-linejoin:round;stroke-linecap:round}
+#klipp .n{fill:none;stroke:var(--o);stroke-linecap:round;stroke-linejoin:round;stroke-width:3}
+#klipp .f{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#klipp g{transform-box:view-box}
+#klipp .kopf{transform-origin:290px 320px;transition:transform .45s}
+#klipp .kiefer{transform-origin:296px 248px;transform:rotate(-15deg);transition:transform .25s}
+#klipp .arm{transform-origin:392px 365px;transform:rotate(24deg);transition:transform .45s cubic-bezier(.3,1.5,.5,1)}
+#klipp .braue-l{transform-origin:300px 155px;transition:transform .3s}
+#klipp .braue-r{transform-origin:402px 140px;transition:transform .3s}
+#klipp .blick{transition:transform .3s}
+#klipp .augen{transform-origin:350px 184px;animation:k-blinzeln 5s infinite}
+#klipp .ohr-l{transform-origin:220px 190px;transition:transform .35s;animation:k-ohr 7s infinite}
+#klipp .ohr-r{transform-origin:400px 130px;transition:transform .35s}
+#klipp .atem{transform-origin:240px 640px;animation:k-atem 4s ease-in-out infinite}
+#klipp .schwanz{transform-origin:120px 620px;animation:k-schwanz 5s ease-in-out infinite}
+#klipp[data-mood=erzaehlt] .kiefer{animation:k-reden .42s ease-in-out infinite alternate}
+#klipp[data-mood=erzaehlt] .arm{transform:rotate(10deg)}
+#klipp[data-mood=froh] .kiefer,#klipp[data-mood=jubel] .kiefer{transform:rotate(3deg)}
+#klipp[data-mood=froh] .arm{transform:rotate(0)}
+#klipp[data-mood=jubel] .arm{animation:k-wink .35s ease-in-out infinite alternate}
+#klipp[data-mood=jubel] .kopf{transform:rotate(-7deg)}
+#klipp[data-mood=froh] .braue-r,#klipp[data-mood=jubel] .braue-r,#klipp[data-mood=jubel] .braue-l{transform:translateY(-9px)}
+#klipp[data-mood=sorge] .kiefer{transform:rotate(-20deg)}
+#klipp[data-mood=sorge] .kopf{transform:rotate(6deg)}
+#klipp[data-mood=sorge] .arm{transform:rotate(44deg)}
+#klipp[data-mood=sorge] .braue-l{transform:rotate(-20deg)}
+#klipp[data-mood=sorge] .braue-r{transform:rotate(24deg) translateY(-4px)}
+#klipp[data-mood=sorge] .ohr-l{animation:none;transform:rotate(-16deg)}
+#klipp[data-mood=sorge] .ohr-r{transform:rotate(16deg)}
+#klipp[data-mood=schreck] .kiefer{transform:rotate(6deg)}
+#klipp[data-mood=schreck] .braue-l,#klipp[data-mood=schreck] .braue-r{transform:translateY(-15px)}
+#klipp[data-mood=schreck] .arm{transform:rotate(-8deg)}
+@keyframes k-blinzeln{0%,94%,100%{transform:scaleY(1)}97%{transform:scaleY(.08)}}
+@keyframes k-ohr{0%,80%,88%,100%{transform:rotate(0)}84%{transform:rotate(-9deg)}}
+@keyframes k-atem{50%{transform:scaleY(1.012)}}
+@keyframes k-schwanz{50%{transform:rotate(-5deg)}}
+@keyframes k-reden{from{transform:rotate(-16deg)}to{transform:rotate(-2deg)}}
+@keyframes k-wink{from{transform:rotate(-8deg)}to{transform:rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){#klipp *{animation:none!important;transition:none!important}}
+</style>
+<defs>
+<linearGradient id="kHaut" x1="0" y1="0" x2="1" y2=".5"><stop stop-color="#a8968f"/><stop offset=".55" stop-color="#d3bdb3"/><stop offset="1" stop-color="#ecc9b4"/></linearGradient>
+<linearGradient id="kJacke" x1="0" y1="0" x2="1" y2=".2"><stop stop-color="#2b4059"/><stop offset=".7" stop-color="#456484"/><stop offset="1" stop-color="#5f7c96"/></linearGradient>
+<radialGradient id="kOhr" cx=".6" cy=".6"><stop stop-color="#b56a60"/><stop offset=".55" stop-color="#dd9884"/><stop offset="1" stop-color="#edb39b"/></radialGradient>
+<linearGradient id="kHolz" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#a98a6a"/><stop offset="1" stop-color="#5d4533"/></linearGradient>
+</defs>
+<!-- Baumstamm -->
+<g><path class="l" fill="url(#kHolz)" d="M40 612C130 600 400 604 540 610C560 640 560 700 540 728C400 738 150 738 42 730C18 700 18 640 40 612Z"/>
+<ellipse class="l" cx="541" cy="669" rx="27" ry="59" fill="#d2b084"/><ellipse class="n" cx="542" cy="670" rx="16" ry="38"/><ellipse class="n" cx="543" cy="671" rx="6" ry="16"/>
+<path class="n" opacity=".55" d="M48 648C90 642 110 650 150 646M60 690C120 682 170 696 240 690M400 640C440 634 470 644 500 640M380 712C420 706 460 714 505 708M60 714C80 712 96 716 110 714"/></g>
+<!-- Schwanz -->
+<g class="schwanz"><path class="f" stroke="#2b1d18" stroke-width="23" d="M122 622C40 622 18 668 46 704C70 734 130 742 196 752"/><path class="f" stroke="#cf9285" stroke-width="14" d="M122 622C40 622 18 668 46 704C70 734 130 742 196 752"/><path class="f" stroke="#a5665c" stroke-width="14" stroke-dasharray="2 13" stroke-linecap="butt" d="M122 622C40 622 18 668 46 704C70 734 130 742 196 752"/></g>
+<!-- Beine -->
+<g><path class="l" fill="#cf9f92" d="M398 682L392 722C392 738 410 742 424 742L474 744C486 743 484 731 472 730L436 722L434 682Z"/><path class="n" d="M452 731L460 743M436 728L443 741"/>
+<path class="l" fill="#3c4653" d="M270 590C330 560 420 562 444 592C454 620 448 662 444 698L430 688L422 704L408 690L394 702L386 690C392 660 384 640 372 632L270 640Z"/>
+<path class="l" fill="#ddae9f" d="M288 690L280 728C280 746 300 750 314 750L372 752C386 750 383 737 370 736L330 728L330 690Z"/><path class="n" d="M348 737L357 751M330 734L338 749"/>
+<path class="l" fill="#4d5967" d="M130 604C190 560 310 560 338 594C352 624 346 668 342 706L328 694L318 710L304 696L290 710L276 694C284 664 276 648 262 640L140 644Z"/>
+<path class="l" stroke-width="3" fill="#a8574a" d="M296 604L328 612L322 644L292 636Z"/><path class="n" stroke-width="2.5" d="M290 612l11 3M288 626l11 3M322 620l10 2M319 634l10 2M304 600l-2 11M318 603l-2 11"/></g>
+<g class="atem">
+<!-- erhobener Arm -->
+<g class="arm"><path class="l" fill="#d9a899" d="M502 292L512 246C500 232 500 206 516 198C522 180 532 140 544 108C548 98 561 102 560 114C558 140 550 168 548 188C566 182 586 192 588 208C594 226 584 254 562 262L548 308Z"/>
+<path class="n" d="M548 188C540 200 528 204 520 204M588 208C574 204 560 208 554 218M586 228C574 224 562 226 556 234M578 246C568 242 560 244 556 250M526 262C534 266 540 276 540 286"/><path fill="#f3dcc9" d="M545 108C549 101 558 104 558 113L555 124L543 118Z"/>
+<path class="l" fill="url(#kJacke)" d="M372 322C410 322 432 350 458 352C472 334 482 310 490 290L556 312C552 356 528 408 496 424C456 436 404 420 372 410Z"/>
+<path class="l" fill="#54718f" d="M484 276C510 274 540 284 564 300L552 346C528 330 502 322 474 320Z"/><circle class="l" stroke-width="3" cx="536" cy="318" r="7" fill="#e0b043"/>
+<path class="l" stroke-width="3" fill="#8b7a66" d="M452 384L492 374L502 404L466 416Z"/><path class="n" stroke-width="2.5" d="M448 392l11-1M470 374l3 11M486 410l-4-10M496 386l-9 4"/>
+<path class="f" stroke="#2b1d18" stroke-width="15" d="M424 346C414 372 432 388 422 412C414 434 428 448 420 472M436 350C444 380 434 398 442 424"/><path class="f" stroke="#64843f" stroke-width="9" d="M424 346C414 372 432 388 422 412C414 434 428 448 420 472M436 350C444 380 434 398 442 424"/></g>
+<!-- Jacke -->
+<path class="l" fill="url(#kJacke)" d="M212 296C150 306 118 346 106 404C90 474 82 560 78 634L104 626L122 642L150 628L176 644L204 630L232 640L262 624L360 632L392 610C404 540 394 470 402 400C406 350 384 312 340 300Z"/>
+<path class="l" stroke-width="4" fill="#ead9b3" d="M252 300L352 306C364 380 362 500 356 604L296 606C300 500 280 400 252 300Z"/>
+<path class="n" stroke="#a78c62" d="M318 420C322 480 320 540 318 596M336 440C338 490 338 530 334 570M302 440C308 470 310 500 310 530"/>
+<path class="l" stroke-width="4" fill="#54718f" d="M222 288L264 300C270 360 290 400 300 440L268 424L266 448L212 392L232 370L206 352Z"/>
+<path class="l" stroke-width="4" fill="#6b88a3" d="M350 302L386 318L396 372L376 382L386 402L354 438C360 390 358 350 350 302Z"/>
+<path class="l" stroke-width="3" fill="#f0c7b2" d="M240 372C232 356 248 344 258 352C270 350 276 366 262 378L250 382Z"/><path class="n" stroke-width="2" d="M250 380L244 360M251 380L254 354M253 380L266 362"/>
+<g class="l" stroke-width="3" fill="#e0b043"><circle cx="278" cy="470" r="10"/><circle cx="288" cy="540" r="10"/></g>
+<path class="l" stroke-width="3" fill="#a5b7b0" d="M98 560L142 556L146 600L96 602Z"/><path class="n" stroke-width="2.5" stroke="#54718f" d="M112 560L112 600M128 558L130 600M98 574L144 571M98 588L146 586"/>
+<!-- Halstuch -->
+<path class="l" stroke-width="4" fill="#cdb78a" d="M294 356C270 400 276 440 262 470L282 462L290 480L302 452C310 420 312 390 310 360Z"/><path class="l" stroke-width="4" fill="#e2cfa3" d="M308 356C330 390 330 420 348 446L330 446L326 462C306 430 300 400 298 362Z"/>
+<path class="l" stroke-width="4" fill="#e2cfa3" d="M236 286C258 330 292 350 312 350C340 346 358 330 366 306L350 290Z"/><path class="l" stroke-width="4" fill="#d6c293" d="M290 336C302 328 322 332 324 346C326 364 312 374 300 370C286 366 282 346 290 336Z"/>
+<!-- Kopf -->
+<g class="kopf">
+<g class="ohr-r"><path class="l" fill="url(#kHaut)" d="M378 104C388 50 414 18 440 20C470 24 474 62 468 86L456 92L468 102C464 136 444 168 420 176Z"/><path fill="url(#kOhr)" d="M396 108C404 64 422 36 440 36C458 40 460 64 455 82L442 92L456 106C450 130 438 148 424 154Z"/><path class="n" stroke="#a5665c" d="M412 110C416 84 428 66 438 62M420 128C428 120 434 108 436 100"/></g>
+<g class="ohr-l"><path class="l" fill="url(#kHaut)" d="M240 138C226 84 184 44 146 46C106 50 92 92 98 118L120 124L102 138C106 180 140 212 176 212C200 212 222 204 232 190Z"/><path fill="url(#kOhr)" d="M222 138C208 96 178 64 150 64C122 66 110 92 114 108L140 124L118 142C124 172 148 194 176 195C196 195 214 186 220 174Z"/><path class="n" stroke="#a5665c" d="M152 92C178 96 196 120 198 146M150 158C166 170 184 170 196 160M176 120C188 132 190 146 184 156"/></g>
+<!-- Haare, mit der Kringellocke -->
+<g class="f" stroke="#2b1d18" stroke-width="9"><path d="M276 100C262 84 262 70 252 60M292 94C286 76 288 62 280 48M372 96C380 78 392 74 394 58M356 90C366 74 364 62 374 50M262 108C248 100 240 92 230 92"/></g><g class="f" stroke="#c9c6c0" stroke-width="4.5"><path d="M276 100C262 84 262 70 252 60M292 94C286 76 288 62 280 48M372 96C380 78 392 74 394 58M356 90C366 74 364 62 374 50M262 108C248 100 240 92 230 92"/></g>
+<path class="f" stroke="#2b1d18" stroke-width="18" d="M326 96C306 74 292 50 304 28C318 4 356 10 356 36C356 58 326 62 322 44C320 34 330 28 337 33"/><path class="f" stroke="#e4e1da" stroke-width="10" d="M326 96C306 74 292 50 304 28C318 4 356 10 356 36C356 58 326 62 322 44C320 34 330 28 337 33"/>
+<!-- Unterkiefer -->
+<path class="l" stroke-width="4" fill="#fbf0cd" d="M396 262L394 302C402 308 410 306 412 300L414 264Z"/><path class="l" stroke-width="4" fill="#f3e3b4" d="M412 262L414 298C422 302 428 298 429 292L430 262Z"/>
+<g class="kiefer"><path class="l" fill="#d8d5cf" d="M306 290L304 322L318 314L322 344L336 328L346 358L356 332L372 346L374 322Z"/><path class="l" fill="url(#kHaut)" d="M288 244C294 292 322 326 358 330C384 332 394 314 391 294L388 250Z"/><path class="l" stroke-width="4" fill="#5b1f1f" d="M300 250C308 284 332 310 358 312C374 312 380 300 378 284L376 250Z"/><path fill="#cf6f68" d="M322 288C332 270 356 272 370 290C370 304 364 310 356 310C342 309 330 300 322 288Z"/><path class="l" stroke-width="3" fill="#f3e3b4" d="M358 312L356 296L368 294L371 308ZM338 306L334 294L344 292L348 309Z"/></g>
+<!-- Gesicht -->
+<path class="l" fill="url(#kHaut)" d="M222 150C235 104 288 84 335 86C386 90 420 120 427 162C430 184 442 202 454 222C466 246 454 270 426 274C396 279 372 270 350 261C330 253 314 250 298 246C292 264 284 284 272 302L260 288L250 308L238 286L224 300L220 274L202 280L209 252L190 252L205 226L191 216L212 200C210 180 214 166 222 150Z"/>
+<path fill="#8f7c76" opacity=".35" d="M222 150C214 166 210 180 212 200L191 216L205 226L190 252L209 252L202 280L220 274L224 300L238 286L250 308L260 288C244 240 240 190 262 120C242 128 228 134 222 150Z"/>
+<path class="n" stroke="#8b6c64" d="M288 112C310 104 340 104 364 112M276 124C300 116 346 116 372 126M352 146C358 152 358 160 354 168M366 146C364 154 366 160 370 166M340 226C330 222 324 214 322 208M232 236C238 244 246 248 252 248M238 222C246 230 254 234 262 232M378 214C370 216 364 222 362 230"/>
+<path class="n" stroke="#7a5a52" stroke-width="5" stroke-dasharray="0 10" d="M382 250L404 258M388 240L410 248"/>
+<path class="f" stroke="#b9605a" stroke-width="7" d="M318 112C312 128 304 140 302 156M292 216C286 230 290 240 284 252"/><path class="f" stroke="#e9a79c" stroke-width="2.5" d="M318 112C312 128 304 140 302 156M292 216C286 230 290 240 284 252"/>
+<ellipse cx="300" cy="187" rx="37" ry="31" fill="#93736f"/><ellipse cx="400" cy="178" rx="24" ry="27" fill="#a98479"/>
+<g class="augen"><ellipse class="l" stroke-width="4" cx="301" cy="187" rx="27" ry="22" fill="#e9eef0"/><circle cx="304" cy="188" r="11" fill="#cbd6dc"/><ellipse cx="294" cy="180" rx="8" ry="5" fill="#fff"/>
+<ellipse class="l" stroke-width="4" cx="401" cy="179" rx="18" ry="22" fill="#fff8e0"/><g class="blick"><circle cx="404" cy="183" r="10" fill="#33231a"/><circle cx="401" cy="178" r="3.5" fill="#fff"/></g></g>
+<path class="n" stroke="#7a5a52" d="M272 210C286 222 312 222 328 210M388 206C396 212 408 212 416 206"/>
+<g class="braue-l"><path class="l" stroke-width="4" fill="#d5d4ce" d="M252 168L262 146L266 152L280 138L284 144L300 140L304 146L322 146L340 164L324 160L316 164L296 156L286 160L272 158L266 166Z"/></g>
+<g class="braue-r"><path class="l" stroke-width="4" fill="#d5d4ce" d="M374 156L382 136L388 140L396 128L402 134L416 128L418 136L430 142L424 148L410 146L400 150L390 150Z"/></g>
+<path class="l" stroke-width="4" fill="#d9766c" d="M430 232C434 216 456 214 466 228C474 244 464 262 448 260C436 258 428 246 430 232Z"/><path fill="#f5b3a4" d="M440 228C446 221 454 222 458 227C452 229 446 231 441 235Z"/><ellipse cx="446" cy="250" rx="6" ry="4" fill="#6e2d2a"/>
+<g class="f" stroke="#f1ece4" stroke-width="2.6"><path d="M392 256C350 268 290 300 236 340M396 262C356 286 320 318 296 362M386 248C340 250 282 256 222 286M436 266C470 270 490 290 498 318M442 258C476 256 498 266 520 282M446 246C478 236 500 240 524 244"/></g>
+</g>
+<!-- Arm mit Gehstock -->
+<path class="l" fill="#8b6844" d="M258 506C252 494 262 480 276 484L352 498C366 502 368 512 362 522L362 746C360 758 344 758 342 746L336 524Z"/><path class="n" stroke="#553c26" d="M350 560L352 620M347 650L351 710M276 496L320 504"/>
+<path class="l" fill="url(#kJacke)" d="M128 352C96 392 82 470 92 520C100 556 130 560 160 556L268 546L258 466L186 474C196 440 206 410 204 376C196 346 150 330 128 352Z"/>
+<path class="l" fill="#54718f" d="M222 458L274 454C284 486 284 524 278 556L226 560C234 526 232 492 222 458Z"/><g class="l" stroke-width="3" fill="#e0b043"><circle cx="246" cy="534" r="6.5"/><circle cx="264" cy="532" r="6.5"/></g>
+<path class="l" stroke-width="3" fill="#a8574a" d="M112 470L146 484L158 530L124 524Z"/><path class="n" stroke-width="2.5" d="M108 484l12 3M114 508l12 2M150 498l10-3M132 472l-4 11M140 532l-1-11"/>
+<path class="l" fill="#ddae9f" d="M278 476C300 462 334 462 352 478C366 490 368 514 362 530C356 538 348 532 348 522L344 504C346 520 344 534 336 538C326 540 324 530 326 520L322 506C322 520 318 532 308 532C298 532 298 520 300 512L278 520Z"/><path class="n" d="M322 506C320 496 314 490 308 488M344 504C342 494 336 488 330 486"/>
+<!-- Schulterklappe -->
+<path class="f" stroke="#2b1d18" stroke-width="13" d="M92 388L82 426M106 394L98 434M122 398L116 440M138 398L136 440M154 396L156 436M170 388L176 426"/><path class="f" stroke="#e0b043" stroke-width="7" d="M92 388L82 426M106 394L98 434M122 398L116 440M138 398L136 440M154 396L156 436M170 388L176 426"/>
+<path class="l" fill="#e0b043" d="M206 312L190 300C150 306 104 340 88 372C84 392 104 402 130 402C160 402 184 394 184 376C184 352 196 336 210 326Z"/><path class="n" stroke="#8a6117" d="M104 374C116 386 156 388 168 374C166 350 180 334 192 320M110 366C124 346 150 328 178 318"/>
+</g></svg>
+    <g stroke="#2b1d18" stroke-width="4" stroke-linejoin="round"><g fill="#8d8794"><ellipse cx="520" cy="608" rx="24" ry="15"/><ellipse cx="682" cy="606" rx="25" ry="16"/></g><path fill="#7a4f31" d="M528 590L662 566L668 584L534 610ZM538 566L672 592L666 610L532 584Z"/></g>
+    <g id="flammen"><path fill="#e4421b" d="M600 604C530 604 512 552 536 504C546 530 556 530 558 510C562 466 590 450 596 398C626 434 634 466 634 492C644 486 648 472 648 460C684 506 690 604 600 604Z"/><path fill="#ff9d2e" d="M600 604C552 604 540 566 558 530C566 548 576 544 578 528C582 498 600 486 604 456C624 486 622 508 630 528C636 524 640 518 641 510C664 552 650 604 600 604Z"/><path fill="#ffe27a" d="M600 604C574 604 566 580 578 558C584 566 590 562 592 552C596 536 604 528 606 514C620 538 634 556 630 578C627 596 616 604 600 604Z"/></g>
+    <path id="rauch" fill="none" stroke="#b9bdd2" stroke-width="12" stroke-linecap="round" d="M600 570C570 530 630 500 600 460S630 400 604 360"/>
+    <g stroke="#2b1d18" stroke-width="4" stroke-linejoin="round" stroke-linecap="round" fill="#837c83"><ellipse cx="540" cy="622" rx="24" ry="14"/><ellipse cx="602" cy="630" rx="27" ry="15"/><ellipse cx="662" cy="622" rx="24" ry="14"/></g>
+    <!-- Momo von hinten, mit Käse am Stock -->
+    <g stroke="#2b1d18" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round">
+     <path fill="none" stroke-width="13" d="M850 628C900 640 930 612 906 586"/><path fill="none" stroke="#9a8f92" stroke-width="6" d="M850 628C900 640 930 612 906 586"/>
+     <path fill="none" stroke-width="10" d="M748 562L652 500"/><path fill="none" stroke="#a87b4e" stroke-width="5" d="M748 562L652 500"/>
+     <path id="kaese" fill="#ffd75e" d="M630 478L672 482L668 520L632 514Z"/><g fill="#d79a25" stroke="none"><circle cx="643" cy="492" r="4"/><circle cx="657" cy="503" r="5"/></g>
+     <path fill="#918689" d="M778 534C750 534 742 548 734 556C726 566 738 580 750 574L786 568Z"/>
+     <path fill="#9c9194" d="M756 640C738 560 764 500 808 500S880 560 862 640Z"/>
+     <circle cx="752" cy="390" r="34" fill="#9c9194"/><circle cx="866" cy="390" r="34" fill="#9c9194"/>
+     <ellipse cx="808" cy="446" rx="66" ry="62" fill="#a79c9f"/>
+     <path fill="#d4241f" d="M758 492C780 512 838 512 860 492L862 510C838 530 780 530 756 510Z"/>
+     <path fill="none" stroke="#ffb65c" stroke-width="5" opacity=".75" d="M744 430C740 460 750 480 764 490M760 540C752 570 752 600 758 630"/>
+    </g>
+   </g>
+  </svg>
+  <div class="nebel" id="nl"></div><div class="nebel" id="nr"></div>
+ </div>
+ <div id="tafel" hidden>
+  <div id="blase"><p id="satz" aria-live="polite"></p><button id="bHoer" aria-label="Vorlesen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path fill="currentColor" d="M3 9h4l5-4v14l-5-4H3z"/><path d="M16 9c1.5 2 1.5 4 0 6M19 6c3.300 4 3.300 8 0 12"/></svg></button></div>
+  <div id="platz" role="img"></div>
+  <div id="tasten"></div>
+  <div id="weiter" hidden><button class="main" id="bWeiter">Weiter</button></div>
+ </div>
+ <div id="hud" hidden><div id="stand" role="img"></div><button id="bPause">Pause</button></div>
+</div>
+
+<section class="card" id="start"><div>
+ <h1>Klipps verlorene Wörter</h1>
+ <p>Klipp erzählt am Lagerfeuer. Aber der Nebel klaut ihm ein Wort! Rate die Buchstaben, bevor das Feuer ausgeht.</p>
+ <div class="row"><button class="main" id="bLos">Ans Feuer setzen</button><button id="bZu" hidden>Zurück zur Insel</button><button id="bEigene">Eigene Wörter</button></div>
+ <p id="preis" role="status" hidden></p>
+</div></section>
+<section class="card" id="eigene" hidden><div>
+ <h2>Eigene Wörter</h2><p>Ein Wort pro Zeile, gern mit Artikel. Höchstens 12 Buchstaben.</p>
+ <textarea id="own" aria-label="Eigene Wörter" spellcheck="false"></textarea><p id="ownInfo" role="status"></p>
+ <div class="row"><button class="main" id="bSpeichern">Speichern</button><button id="bBeispiele">Beispielwörter</button></div>
+</div></section>
+<section class="card" id="pause" hidden><div><h2>Pause</h2><p>Klipp legt solange Holz nach.</p><div class="row"><button class="main" id="bAn">Weiter</button><button id="bEnde">Spiel beenden</button></div></div></section>
+<section class="card" id="ende" hidden><div><h2 id="endeT"></h2><p id="endeP"></p><p id="liste"></p><p id="preis2" role="status" hidden></p><div class="row"><button class="main" id="bNochmal">Neues Spiel</button><button id="bHeim">Zum Anfang</button></div></div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),R=Math.random,pick=a=>a[R()*a.length|0],calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// ---------- Wörter: Artikel, Wort, Klipps Satz mit Lücke (_) ----------
+const BEISPIELE=[
+['der','Freund','Ein guter _ teilt sogar seinen letzten Käse mit dir.'],
+['die','Familie','In meiner _ gab es dreiundvierzig Kinder. Beim Essen war es immer laut!'],
+['der','Bruder','Mein kleiner _ schnarchte so laut, dass die Möwen vom Mast fielen.'],
+['die','Schwester','Meine große _ ist älter als ich. Und ich bin schon uralt!'],
+['die','Schule','In der _ habe ich das Lesen gelernt. Und das Kleckern mit Tinte!'],
+['der','Lehrer','Unser _ schrieb mit Kreide auf ein altes Segel.'],
+['das','Geschenk','Zum Geburtstag bekam ich ein _. Es war eine einzelne Socke!'],
+['das','Lagerfeuer','Setz dich zu mir ans _. Hier ist es schön warm.'],
+['das','Geheimnis','Psst! Ich verrate dir ein _. Aber sag es nicht dem Hafenpiraten!'],
+['die','Geschichte','Soll ich dir eine _ erzählen? Sie ist fast ganz wahr!'],
+['der','Geburtstag','An meinem _ puste ich hundert Kerzen aus. Ungefähr!'],
+['der','Nachbar','Mein _ ist eine Krabbe. Sie zwickt, wenn ich zu laut bin.'],
+['die','Klasse','In meiner _ saßen zwölf Mäuse auf einer einzigen Bank.'],
+['','helfen','Wenn der Sturm kommt, müssen alle an Bord _.'],
+['','teilen','Einen Käse kann man _. Dann werden zwei Mäuse satt.'],
+['','singen','Am Feuer wollen wir alte Lieder _. Ich bin immer am lautesten!'],
+['','erzählen','Komm näher! Ich will dir von einem alten Schatz _.'],
+['','zusammen','Allein bin ich stark. Aber _ sind wir stärker!'],
+['','streiten','Zwei Möwen _ sich um einen Fisch. Den Fisch frisst die dritte!'],
+].map(([a,w,s])=>({a,w,s}));
+const OHNE=['Mir liegt das Wort auf der Zunge! Es heißt … _ …','Eben wusste ich es noch! Das Wort war … _ …','Der Nebel hat mir ein Wort geklaut: _. Hilfst du mir?'];
+const GUT=['Ja, genau! Das war dabei!','Hehe! Du hast gute Ohren!','Richtig! Das Feuer knistert vor Freude!','Oho! Weiter so!'],
+ SCHLECHT=['Hm, nein. Das war es nicht.','Brrr! Das Feuer wird kleiner.','Nein, nein. Der Nebel kichert schon!','Das kommt nicht vor. Denk in Ruhe nach!'],
+ JUBEL=['Ja! Das war das Wort!','Hehehe! Dem Nebel haben wir es gezeigt!','Da ist es wieder! Danke, mein Kind!'];
+const laden=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},merken=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const beispielText=BEISPIELE.map(o=>(o.a+' '+o.w).trim()).join('\n'),OK=/^[A-Za-zÄÖÜäöüß]{2,12}$/;
+// Satz der App (Beispielsatz) nur nehmen, wenn das Wort genau so darin steht und der Rest es nicht verrät
+const luecke=(w,s)=>{const m=typeof s==='string'&&s.match(new RegExp('(^|[^A-Za-zÄÖÜäöüß])'+w+'(?![A-Za-zÄÖÜäöüß])'));if(!m)return'';const a=s.slice(0,m.index+m[1].length),b=s.slice(m.index+m[0].length);return(a+' '+b).toLowerCase().includes(w.toLowerCase())?'':a+'_'+b};
+const mach=(a,w,s)=>({a,w,s:BEISPIELE.find(b=>b.w===w)?.s||luecke(w,s)});
+const lesen=t=>t.split('\n').map(z=>{const m=z.trim().match(/^(?:(der|die|das)\s+)?(\S+)$/);return m&&OK.test(m[2])?mach(m[1]||'',m[2]):null}).filter(Boolean);
+let woerter=lesen(laden('lagerfeuer-woerter',beispielText));if(!woerter.length)woerter=BEISPIELE;
+
+const HOLZ=6,RUNDE=5,ABC=[...'abcdefghijklmnopqrstuvwxyzäöüß'];
+let zustand='start',runde=[],n=0,auf=new Set,falsch=0,tippWeg=false,fertig=false,text='',stimmeText='',moodT;
+
+// ---------- In der Lernwörter-App ----------
+// Gleiche Nachrichten wie bei „Wörter dribbeln“: Spiel → App: bereit, start, zu · App → Spiel: daten, los, nein, pause
+// Neu und freiwillig: woerter[].s ist ein Beispielsatz. Daraus wird Klipps Lückensatz.
+const IN_APP=parent!==window&&new URLSearchParams(location.search).has('app');let app=null,wartet=false;
+const anApp=lw=>parent.postMessage({lw},'*');
+const preisZeigen=()=>{const d=n=>n+(n===1?' Dublone':' Dublonen'),fehlt=Math.max(0,app.preis-app.beutel),t=!app.preis?'Dieses Spiel ist ein Geschenk.':fehlt?`Ein Spiel kostet ${d(app.preis)}. Dir fehlen noch ${fehlt}.`:`Ein Spiel kostet ${d(app.preis)}. Du hast ${app.beutel}.`;
+ for(const i of['preis','preis2']){$(i).hidden=false;$(i).textContent=t}$('bLos').disabled=$('bNochmal').disabled=fehlt>0};
+const los=()=>{if(!IN_APP)return beginnen();if(!app||wartet)return;wartet=true;anApp('start')};
+if(IN_APP){$('bEigene').hidden=true;$('bZu').hidden=false;$('bHeim').textContent='Zurück zur Insel';$('bLos').disabled=true;
+ addEventListener('message',e=>{if(e.source!==parent)return;const m=e.data||{};
+  if(m.lw==='pause'){if(zustand==='raten')zeig('pause');else if(zustand!=='pause')anApp('zu');return}
+  if(!['daten','los','nein'].includes(m.lw))return;wartet=false;app={...app,...m};
+  if(Array.isArray(m.woerter)){const w=m.woerter.filter(o=>OK.test(o?.w)).map(o=>mach(/^(der|die|das)$/.test(o.a)?o.a:'',o.w,o.s));if(w.length)woerter=w}
+  preisZeigen();if(m.lw==='los')beginnen()});
+ anApp('bereit')}
+
+// ---------- Ton ----------
+let ac;const ton=(f,d=.15,type='sine',v=.1)=>{if(app?.ton===false)return;try{ac??=new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),q=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,q);g.gain.exponentialRampToValueAtTime(.001,q+d);o.connect(g).connect(ac.destination);o.start();o.stop(q+d)}catch{}};
+const melodie=a=>a.forEach((f,i)=>setTimeout(()=>ton(f,.35),i*130));
+const sag=s=>{if(!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.lang='de-DE';u.rate=app?.tempo||.85;u.pitch=.8;const vs=speechSynthesis.getVoices(),v=vs.find(v=>v.voiceURI===app?.stimme)||(app?null:vs.find(v=>v.lang.startsWith('de')));if(v)u.voice=v;speechSynthesis.speak(u)}catch{}};
+const stumm=()=>{try{speechSynthesis.cancel()}catch{}};
+
+// ---------- Anzeige ----------
+const mood=(m,ms)=>{$('klipp').dataset.mood=m;clearTimeout(moodT);if(ms)moodT=setTimeout(()=>$('klipp').dataset.mood=falsch>=HOLZ-2&&!fertig?'sorge':'ruhig',ms)};
+const wort=()=>runde[n],passt=l=>l.toLowerCase();
+const zeig=z=>{zustand=z;for(const i of['start','eigene','pause','ende'])$(i).hidden=i!==z;const s=z==='raten'||z==='pause';$('tafel').hidden=!s;$('hud').hidden=!s;if(z!=='raten')stumm()};
+const feuer=()=>{const r=document.documentElement.style;r.setProperty('--glut',1-falsch/HOLZ);r.setProperty('--nebel',falsch/HOLZ);$('spiel').classList.toggle('aus',falsch>=HOLZ)};
+const satz=(vor,ganz)=>{const p=$('satz'),[a,b='']=(ganz&&!wort().s?'Es heißt _.':text).split('_');p.replaceChildren(...(vor?[vor+' ']:[]),a,Object.assign(document.createElement(ganz?'b':'u'),{textContent:ganz?wort().w:''}),b)};
+const platz=()=>{const w=wort();$('platz').replaceChildren(...(w.a?[Object.assign(document.createElement('em'),{textContent:w.a})]:[]),...[...w.w].map(l=>{const b=document.createElement('b'),o=auf.has(passt(l));if(o||fertig)b.textContent=l;b.className=o?'on':fertig?'fehlt':'';return b}));
+ $('platz').setAttribute('aria-label',(w.a+' '+[...w.w].map(l=>auf.has(passt(l))||fertig?l:'Lücke').join(' ')).trim())};
+const stand=()=>{$('stand').replaceChildren(...runde.map((w,i)=>Object.assign(document.createElement('i'),{className:w.ok?'ok':w.ok===false?'weg':i===n?'jetzt':''})));$('stand').setAttribute('aria-label',`Wort ${n+1} von ${runde.length}, ${runde.filter(w=>w.ok).length} gerettet`)};
+const tasten=()=>{$('tasten').replaceChildren(...ABC.map(l=>{const b=document.createElement('button');b.textContent=l;b.dataset.l=l;b.onclick=()=>rate(l);return b}),Object.assign(document.createElement('button'),{id:'bTipp',textContent:'Tipp',onclick:tipp}));$('bTipp').setAttribute('aria-label','Tipp: Das Glühwürmchen verrät einen Buchstaben')};
+const funken=(von,ziel)=>{if(calm)return;const a=von.getBoundingClientRect(),z=ziel.getBoundingClientRect(),f=document.createElement('i');f.className='funke';document.body.append(f);const x=a.left+a.width/2-8,y=a.top+a.height/2-8,X=z.left+z.width/2-8,Y=z.top+z.height/2-8;
+ f.animate([{transform:`translate(${x}px,${y}px) scale(.4)`},{transform:`translate(${(x+X)/2}px,${Math.min(y,Y)-90}px) scale(1.2)`,offset:.5},{transform:`translate(${X}px,${Y}px) scale(.8)`}],{duration:480,easing:'ease-in-out'}).onfinish=()=>f.remove();f.style.left=f.style.top=0};
+
+// ---------- Ablauf ----------
+const neuesWort=()=>{const w=wort();auf=new Set;falsch=0;tippWeg=fertig=false;text=w.s||pick(OHNE);tasten();$('tasten').hidden=false;$('weiter').hidden=true;feuer();platz();stand();satz(w.noch?'Noch einmal!':'');
+ zeig('raten');mood('erzaehlt',3200);sag(text.replace('_','hm hm hm'))};
+const beginnen=()=>{const topf=[...woerter];runde=[];while(runde.length<RUNDE&&topf.length)runde.push({...topf.splice(R()*topf.length|0,1)[0]});n=0;neuesWort()};
+const schluss=()=>{fertig=true;$('tasten').hidden=true;$('weiter').hidden=false;platz();stand();$('bWeiter').focus({preventScroll:true})};
+const auflegen=(l,von)=>{auf.add(l);const t=document.querySelector(`[data-l="${l}"]`);if(t){t.className='ja';t.disabled=true}platz();[...wort().w].forEach((x,i)=>{if(passt(x)===l)funken(von,$('platz').querySelectorAll('b')[i])});
+ if([...wort().w].every(x=>auf.has(passt(x)))){const w=wort();w.ok=true;falsch=0;feuer();schluss();satz(pick(JUBEL),true);mood('jubel',2600);melodie([523,659,784,1047]);setTimeout(()=>{if(fertig&&zustand==='raten'&&wort()===w)sag((w.a+' '+w.w).trim())},600);return true}};
+const PUNKTE={a:'ä',o:'ö',u:'ü'};
+const rate=l=>{if(zustand!=='raten'||fertig||auf.has(l))return;const t=document.querySelector(`[data-l="${l}"]`);if(!t||t.disabled)return;stumm();const w=wort().w.toLowerCase();
+ if(w.includes(l)){ton(440+auf.size*50,.25);if(!auflegen(l,$('flammen'))){satz(pick(GUT));mood('froh',1500)}return}
+ t.className='nein';t.disabled=true;
+ // Umlaut verwechselt: Hinweis statt Strafe
+ if(PUNKTE[l]&&w.includes(PUNKTE[l])&&!auf.has(PUNKTE[l])){satz(`Fast! Auf dem ${l} sitzen zwei Pünktchen.`);mood('froh',1800);ton(330,.2);return}
+ falsch++;ton(140,.35,'triangle',.16);feuer();
+ if(falsch>=HOLZ){const w=wort();w.ok=false;if(!w.noch)runde.push({a:w.a,w:w.w,s:w.s,noch:true});schluss();satz(w.noch?'Weg ist es! Aber ich habe es mir aufgeschrieben:':'Das Feuer ist aus! Merk dir das Wort, es kommt noch einmal.',true);mood('schreck');melodie([330,262,196]);return}
+ satz(falsch===HOLZ-1?'Achtung, nur noch Glut! Ein Fehler, dann ist das Feuer aus.':pick(SCHLECHT));mood('sorge',falsch>=HOLZ-2?0:1800)};
+const tipp=()=>{if(tippWeg||fertig||zustand!=='raten')return;tippWeg=true;$('bTipp').disabled=true;const l=passt(pick([...wort().w].filter(x=>!auf.has(passt(x)))));ton(880,.3);if(!auflegen(l,$('bTipp'))){satz('Ein Glühwürmchen hat uns geholfen!');mood('froh',1500)}};
+const weiter=()=>{if(!fertig)return;if(++n<runde.length)return neuesWort();
+ const ok=new Set(runde.filter(w=>w.ok).map(w=>w.w)),alle=[...new Map(runde.map(w=>[w.w,w])).values()];
+ falsch=0;feuer();mood(ok.size?'jubel':'ruhig',4000);$('endeT').textContent=ok.size===alle.length?'Alle Wörter gerettet!':ok.size?`${ok.size} von ${alle.length} Wörtern gerettet!`:'Der Nebel war heute stark';
+ $('endeP').textContent=ok.size===alle.length?'Klipp kann seine Geschichten wieder erzählen.':'Klipp hat sich alle Wörter für dich gemerkt:';$('liste').textContent=alle.map(w=>(w.a+' '+w.w).trim()).join(', ');zeig('ende')};
+
+// ---------- Bedienung ----------
+$('bLos').onclick=$('bNochmal').onclick=los;$('bWeiter').onclick=weiter;$('bZu').onclick=()=>anApp('zu');
+$('bHoer').onclick=()=>{const w=wort();mood('erzaehlt',2600);sag(fertig?(w.a+' '+w.w).trim():text.replace('_','hm hm hm'));satz('',fertig)};
+$('bPause').onclick=()=>zeig('pause');$('bAn').onclick=()=>zeig('raten');
+$('bEnde').onclick=$('bHeim').onclick=()=>{if(IN_APP)return anApp('zu');falsch=0;feuer();mood('ruhig');zeig('start')};
+$('bEigene').onclick=()=>{$('own').value=woerter.map(o=>(o.a+' '+o.w).trim()).join('\n');$('ownInfo').textContent='';zeig('eigene')};
+$('bBeispiele').onclick=()=>{$('own').value=beispielText};
+$('bSpeichern').onclick=()=>{const z=$('own').value.split('\n').filter(s=>s.trim()).length,w=lesen($('own').value);if(!w.length||w.length<z){$('ownInfo').textContent=w.length?`${z-w.length} Zeile(n) passen nicht: nur ein Wort pro Zeile, höchstens 12 Buchstaben.`:'Trag mindestens ein Wort ein.';return}woerter=w;merken('lagerfeuer-woerter',$('own').value);zeig('start')};
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==='Escape'){if(zustand==='raten')zeig('pause');else if(zustand==='pause')zeig('raten');return}const l=e.key.toLowerCase();if(zustand==='raten'&&ABC.includes(l))rate(l)});
+// Sterne
+let st='';for(let i=0;i<240;i++)st+=`<circle cx="${-1400+(i*977)%3700}" cy="${380-(i*613)%1500}" r="${1.2+i%4*.7}" opacity="${.35+i%5*.13}"/>`;$('sterne').innerHTML=st;
+}
+</script></body></html>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Momos Pfeil und Bogen</title>
+<meta name="claude:search" content="Lernspiel für Grundschulkinder: Die Maus Momo schießt im Eichelwald mit Pfeil und Bogen auf schaukelnde und wandernde Zielscheiben mit Buchstaben, bis das gemerkte Lernwort richtig geschrieben ist. Bei falschen Buchstaben wirft ein Eichhörnchen mit Eicheln. Nach jedem Wort fliegt eine goldene Eichel. Eigene Wörter lassen sich eintragen. Rechtschreibspiel, Buchstabenjagd, Zielschießen, Bogenspiel.">
+<style>
+@font-face{font-family:Andika;font-weight:400;font-display:swap;src:url(andika-400.woff2) format('woff2')}
+@font-face{font-family:Andika;font-weight:700;font-display:swap;src:url(andika-700.woff2) format('woff2')}
+@font-face{font-family:"Lilita One";font-weight:400;font-display:swap;src:url(lilita-one.woff2) format('woff2')}
+:root{--ink:#14301f;--chalk:#fffdf2;--red:#c93a1e;--sun:#ffd04a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;color-scheme:light;background:#3b7a36;color:var(--ink);font:17px/1.5 Andika,Verdana,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+h1,h2{font-family:"Lilita One",Andika,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button{font:700 17px Andika,Verdana,sans-serif;min-height:46px;padding:8px 18px;border:0;border-radius:12px;background:var(--chalk);color:var(--ink);cursor:pointer;touch-action:manipulation}
+button.main{background:var(--red);color:#fff;font-size:20px;min-height:54px;padding:10px 28px}
+button:disabled{opacity:.45;cursor:default}
+button:focus-visible,textarea:focus-visible,select:focus-visible{outline:4px solid var(--sun);outline-offset:2px}
+[hidden]{display:none!important}
+#field{position:fixed;inset:0;width:100%;height:100%;touch-action:none;display:block}
+#hud{position:fixed;inset:10px 10px auto;display:flex;gap:8px;align-items:center;pointer-events:none}
+#hud button{pointer-events:auto}
+#nuts,#goals{background:var(--chalk);border-radius:12px;min-height:46px;padding:0 9px;align-items:center}#nuts{display:flex;gap:3px}
+#nuts i{width:22px;height:20px;border-radius:0;clip-path:path('M11 20 L2 10 A5.5 5.5 0 0 1 11 3 A5.5 5.5 0 0 1 20 10 Z');background:#d8261c}
+#nuts i.off{background:var(--ink);opacity:.35}
+#goals{display:flex;font:20px "Lilita One",sans-serif;margin-right:auto;white-space:nowrap}
+#slots{position:fixed;inset:auto 0 14px;display:flex;justify-content:center;gap:5px;padding:0 10px;pointer-events:none}
+#slots b{flex:0 1 48px;height:54px;border-radius:8px;background:#17351fb8;border:2px solid #fffdf299;display:grid;place-items:center;font-size:29px;line-height:1}
+#slots b.on{background:var(--chalk);border-color:var(--chalk)}
+#slots b.next{border:4px solid var(--sun)}
+#msg{position:fixed;inset:auto 0 78px;text-align:center;pointer-events:none}
+#msg span{display:inline-block;background:var(--ink);color:var(--chalk);font-weight:700;border-radius:10px;padding:4px 14px}
+#msg span:empty{display:none}
+.card{position:fixed;inset:0;overflow:auto;display:grid;padding:16px}
+.card>div{margin:auto;width:min(100%,460px);background:var(--chalk);border-radius:22px;padding:22px;text-align:center;box-shadow:0 10px 0 #17351f55}
+.card h1{font-size:38px;color:var(--red)}.card h2{font-size:32px}.card p{margin:10px 0 16px}
+.card img{display:block;height:130px;margin:0 auto 8px}
+#start{align-items:end}#start>div{margin-bottom:2vh}
+.row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;align-items:center}
+.card button:not(.main){background:#d6ecc6}
+#word{font-size:clamp(32px,11vw,56px);font-weight:700;line-height:1.2;margin:4px 0 16px}
+#word small{display:block;font-size:22px;font-weight:400}
+textarea,select{font:18px Andika,Verdana,sans-serif;color:var(--ink);background:#fff;border:2px solid #5d8a5b;border-radius:10px;padding:8px 10px}
+textarea{width:100%;height:220px;user-select:text;-webkit-user-select:text}
+#cup{width:130px}#list{font-weight:700}
+@media(max-width:480px){#hud{gap:5px}#hud button{padding:8px 9px;font-size:15px}#nuts{gap:2px}#goals{font-size:16px}#nuts,#goals{padding:0 6px}#nuts i{margin:0 -2px}}
+@media(max-height:560px){.card img{height:80px}}
+</style></head><body>
+<canvas id="field" aria-label="Spielfeld: Momo zielt im Eichelwald auf Scheiben mit Buchstaben"></canvas>
+<div id="hud" hidden>
+  <div id="nuts" role="img"></div><div id="goals"></div>
+  <button id="bHear">Hören</button><button id="bShow">Zeigen</button><button id="bPause">Pause</button>
+</div>
+<div id="slots" hidden></div><div id="msg" role="status"><span></span></div>
+
+<section class="card" id="start"><div>
+  <h1>Momos Pfeil und Bogen</h1>
+  <p>Merk dir das Wort. Triff im Eichelwald die Buchstaben in der richtigen Reihenfolge: zielen, loslassen, Schuss!</p>
+  <div class="row"><button class="main" id="bGo">Los geht’s</button><button id="bBack" hidden>Zurück zur Insel</button></div>
+  <p id="preis" role="status" hidden></p>
+  <div class="row" style="margin-top:14px"><label for="tempo">Tempo</label><select id="tempo"><option value=".75">ruhig</option><option value="1" selected>normal</option><option value="1.35">flott</option></select><button id="bEdit">Eigene Wörter</button></div>
+</div></section>
+<section class="card" id="edit" hidden><div>
+  <h2>Eigene Wörter</h2>
+  <p>Ein Wort pro Zeile, gern mit Artikel. Höchstens 12 Buchstaben.</p>
+  <textarea id="own" aria-label="Eigene Wörter" spellcheck="false"></textarea>
+  <p id="own-info"></p>
+  <div class="row"><button class="main" id="bSave">Speichern</button><button id="bReset">Beispielwörter</button></div>
+</div></section>
+<section class="card" id="memo" hidden><div>
+  <img src="momo-tipp_1.webp" alt="Momo hat einen Tipp"><p id="memo-top"></p><div id="word"></div>
+  <div class="row"><button id="bHear2">Hören</button><button class="main" id="bReady">Gemerkt!</button></div>
+</div></section>
+<section class="card" id="find" hidden><div>
+  <img id="find-pic" src="momo-richtig.webp" alt=""><h2 id="find-t"></h2><p id="find-p"></p>
+  <button class="main" id="bNext">Weiter</button>
+</div></section>
+<section class="card" id="pause" hidden><div>
+  <h2>Pause</h2><p>Das Eichhörnchen wartet auch.</p>
+  <div class="row"><button class="main" id="bOn">Weiter</button><button id="bQuit">Spiel beenden</button></div>
+</div></section>
+<section class="card" id="end" hidden><div>
+  <canvas id="cup" width="260" height="260" role="img" aria-label="Ein hohler Baum voller goldener Eicheln"></canvas>
+  <h2>Der hohle Baum!</h2>
+  <p id="end-r"></p>
+  <p>Diese Wörter hast du geschafft:<br><span id="list"></span></p>
+  <p id="preis2" role="status" hidden></p>
+  <div class="row"><button class="main" id="bAgain">Neues Spiel</button><button id="bHome">Zum Anfang</button></div>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('field'),c=cv.getContext('2d'),R=Math.random,TAU=Math.PI*2;
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=s=>s[R()*s.length|0];
+// ---------- Wörter: hier später die Wortliste der App anschließen ----------
+const SAMPLE=['der Ast','der Baum','der Fuchs','der Luchs','der Hirsch','der Igel','der Vogel','die Eule','die Höhle','die Nuss','die Beere','die Spinne','die Schnecke','die Ameise','die Haselnuss'];
+// Verwechslungen: ähnlicher Klang oder ähnliche Form
+const MIX={b:'dp',d:'bt',p:'bq',t:'dt',g:'kq',k:'gc',v:'fw',f:'vw',w:'vf',s:'ßz',ß:'sz',z:'sß',i:'jel',e:'äi',ä:'ea',ö:'oü',ü:'uö',o:'öu',u:'üo',a:'äo',m:'nw',n:'mu',h:'nk',c:'ks',l:'it',r:'nl'};
+const load=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const parse=t=>t.split('\n').map(s=>{const m=s.trim().match(/^(?:(der|die|das)\s+)?([A-Za-zÄÖÜäöüß]{2,12})$/);return m&&{a:m[1]||'',w:m[2]}}).filter(Boolean);
+let words=parse(load('bogen-words',SAMPLE.join('\n')));if(!words.length)words=parse(SAMPLE.join('\n'));
+
+const LIVES=4;
+let finger=false,W,H,state='start',back='play',game=[],n=0,pos=0,gold=0,lives=LIVES,t=0,shake=0,bonk=0,wait=0,tries=0;
+let aim={x:0,y:0},hold=null,keys={},tg=[],arrow=null,stuck=[],nutfly=null,bonus=null,dust=[],leaves=[],throwT=0;
+const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0);if(!aim.x||aim.x>W||aim.y>H)aim={x:W/2,y:H*.4}};
+const U=()=>clamp(Math.min(W/460,H/720),.62,1.3),GY=()=>H-150*U()-40,top=()=>70+46*U();
+const me=()=>({x:W/2,y:H-96}),sq=()=>({x:W-Math.max(48*U(),W*.12),y:H-118});
+// Bäume, hinter denen Scheiben verschwinden
+const trunks=()=>(W<620?[.05,.5,.95]:[.07,.34,.66,.93]).map(x=>({x:x*W,w:(W<620?25:34)*U()}));
+
+// ---------- In der Lernwörter-App ----------
+// Die App öffnet das Spiel mit ?app in einem Rahmen. Sie schickt Wörter, Ton, Stimme und Preis und bucht beim Start die Dublonen ab.
+// Nachrichten: Spiel → App: bereit, start, zu · App → Spiel: daten, los, nein, pause
+const IN_APP=parent!==window&&new URLSearchParams(location.search).has('app');let app=null,wartet=false;
+const anApp=lw=>parent.postMessage({lw},'*');
+const preisZeigen=()=>{const d=n=>n+(n===1?' Dublone':' Dublonen'),fehlt=Math.max(0,app.preis-app.beutel),t=!app.preis?'Dieses Spiel ist ein Geschenk.':fehlt?`Ein Spiel kostet ${d(app.preis)}. Dir fehlen noch ${fehlt}.`:`Ein Spiel kostet ${d(app.preis)}. Du hast ${app.beutel}.`;
+  for(const i of['preis','preis2']){$(i).hidden=false;$(i).textContent=t}$('bGo').disabled=$('bAgain').disabled=fehlt>0};
+const starten=()=>{if(!IN_APP)return begin();if(!app||wartet)return;wartet=true;anApp('start')};
+if(IN_APP){$('bEdit').hidden=true;$('bBack').hidden=false;$('bHome').textContent='Zurück zur Insel';$('bGo').disabled=true;
+  addEventListener('message',e=>{if(e.source!==parent)return;const m=e.data||{};
+    if(m.lw==='pause'){if(state==='play'||state==='bonus')pause();else if(['start','end'].includes(state))anApp('zu');return}
+    if(!['daten','los','nein'].includes(m.lw))return;wartet=false;app={...app,...m};
+    if(Array.isArray(m.woerter)){const w=m.woerter.filter(o=>/^[A-Za-zÄÖÜäöüß]{2,12}$/.test(o?.w)).map(o=>({a:/^(der|die|das)$/.test(o.a)?o.a:'',w:o.w}));if(w.length)words=w}
+    preisZeigen();if(m.lw==='los')begin()});
+  anApp('bereit')}
+
+// ---------- Ton ----------
+let ac;const tone=(f,d=.15,type='sine',v=.12)=>{if(app?.ton===false)return;try{ac??=new(window.AudioContext||webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),q=ac.currentTime;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,q);g.gain.exponentialRampToValueAtTime(.001,q+d);o.connect(g).connect(ac.destination);o.start();o.stop(q+d)}catch{}};
+const tune=a=>a.forEach((f,i)=>setTimeout(()=>tone(f,.3),i*110));
+const say=()=>{const w=game[n];if(!w||!('speechSynthesis'in window))return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance((w.a+' '+w.w).trim());u.lang='de-DE';u.rate=app?.tempo||.8;const vs=speechSynthesis.getVoices(),v=vs.find(v=>v.voiceURI===app?.stimme)||(app?null:vs.find(v=>v.lang.startsWith('de')));if(v)u.voice=v;speechSynthesis.speak(u)}catch{}};
+let msgT;const msg=(s,ms=1800)=>{$('msg').firstChild.textContent=s;clearTimeout(msgT);if(ms)msgT=setTimeout(()=>$('msg').firstChild.textContent='',ms)};
+
+
+// ---------- Ablauf ----------
+const live=()=>state==='play'||state==='bonus';
+const show=s=>{state=s;for(const i of['start','edit','memo','find','pause','end'])$(i).hidden=i!==s;const g=live()||s==='pause';$('hud').hidden=$('slots').hidden=!g;$('bShow').hidden=s!=='play';if(!g)msg('');keys={};hold=null};
+const hud=()=>{$('nuts').innerHTML=Array.from({length:LIVES},(_,i)=>`<i class="${i<lives?'':'off'}"></i>`).join('');$('nuts').setAttribute('aria-label',`Noch ${lives} von ${LIVES} Herzen`);$('goals').textContent=gold+' Gold';$('goals').setAttribute('aria-label',`${gold} goldene Eicheln`);
+  $('slots').replaceChildren(...[...game[n].w].map((l,i)=>{const b=document.createElement('b');if(i<pos){b.textContent=l;b.className='on'}else if(i===pos)b.className='next';return b}))};
+const clear=()=>{tg=[];arrow=null;stuck=[];nutfly=null;bonus=null;wait=.3};
+const memo=s=>{pos=0;lives=LIVES;clear();$('memo-top').textContent=s;const w=game[n],a=document.createElement('small');a.textContent=w.a;$('word').replaceChildren(a,w.w);show('memo');say()};
+const begin=()=>{const pool=[...words];game=[];while(game.length<5){if(!pool.length)pool.push(...words);game.push(pool.splice(R()*pool.length|0,1)[0])}n=0;gold=0;memo('Wort 1 von 5')};
+const play=()=>{clear();show('play');hud();if(n===0)msg('Ziel auf den ersten Buchstaben!',2600)};
+const puff=(x,y,k,col)=>{for(let i=0;i<k;i++)dust.push({x,y,vx:(R()-.5)*240,vy:-R()*200,l:.7,col})};
+const finish=hit=>{$('find-t').textContent=hit?'Goldene Eichel!':'Wort geschafft!';$('find-p').textContent=`Dein Wort „${game[n].w}“ ist richtig geschrieben.${hit?' Und getroffen hast du auch noch!':' Die goldene Eichel holt sich das Eichhörnchen zurück.'}`;$('bNext').textContent=n<4?'Nächstes Wort':'Zum hohlen Baum';show('find')};
+const next=()=>{if(n<4){n++;memo(`Wort ${n+1} von 5`)}else{
+  $('list').textContent=game.map(w=>w.w).join(', ');$('end-r').textContent=`Das Gold darin sind lauter goldene Eicheln! ${gold?`${gold===1?'Eine davon hast':gold+' davon hast'} du getroffen.`:'Das Eichhörnchen hat sie alle selbst gesammelt.'}`;
+  oak($('cup').getContext('2d'));show('end')}};
+
+// ---------- Zeichnen ----------
+const el=(x,y,a,b,f,r=0,g=c)=>{g.fillStyle=f;g.beginPath();g.ellipse(x,y,a,b,r,0,TAU);g.fill()};
+const poly=(p,f)=>{c.fillStyle=f;c.beginPath();p.forEach(([x,y],i)=>i?c.lineTo(x,y):c.moveTo(x,y));c.closePath();c.fill()};
+const line=(w,col,f,g=c)=>{g.strokeStyle=col;g.lineWidth=w;g.lineCap='round';g.beginPath();f(g);g.stroke()};
+function acorn(x,y,s,r,au,g=c){g.save();g.translate(x,y);g.rotate(r);g.scale(s,s);const[a,b,k,m]=au?['#e9a81e','#ffd75a','#b87a12','#fff3b8']:['#8a5220','#c07a34','#5a3a1e','#e5ae6c'];
+  el(0,6,13,18,a,0,g);el(-1,5,11,16,b,0,g);el(-5,2,3,8,m,.15,g);g.fillStyle=k;g.beginPath();g.ellipse(0,-6,16,11,0,Math.PI,0);g.quadraticCurveTo(0,4,-16,-6);g.fill();line(4,k,g=>{g.moveTo(0,-15);g.lineTo(2,-22)},g);g.restore()}
+function oak(g){g.clearRect(0,0,260,260);el(130,240,104,14,'#14301f33',0,g);for(const[x,y,r]of[[60,62,48],[200,62,48],[130,44,58],[95,84,40],[168,84,40]])el(x,y,r,r*.8,'#3f7a35',0,g);for(const[x,y,r]of[[52,48,28],[120,28,34],[192,46,28]])el(x,y,r,r*.7,'#63a047',0,g);
+  g.fillStyle='#6a4224';g.beginPath();g.moveTo(40,242);g.quadraticCurveTo(84,220,82,90);g.lineTo(178,90);g.quadraticCurveTo(176,220,220,242);g.fill();line(4,'#8b5c34',g=>{for(const x of[94,166]){g.moveTo(x,100);g.quadraticCurveTo(x+(x<130?2:-2),180,x+(x<130?-14:14),226)}},g);
+  el(130,168,37,48,'#4a2b14',0,g);el(130,170,31,42,'#22130a',0,g);g.save();g.beginPath();g.ellipse(130,170,31,42,0,0,TAU);g.clip();let i=0;for(let r=0;r<5;r++)for(let k=-2;k<3;k++)acorn(130+k*15+(r%2)*7,212-r*12,.62,(i++*1.7)%1-.5,true,g);g.restore()}
+function forest(){const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#cfe08a');g.addColorStop(.5,'#8fbf62');g.addColorStop(1,'#3d7a3a');c.fillStyle=g;c.fillRect(0,0,W,H);const gy=GY(),u=U();
+  el(W*.6,H*.25,W*.3+60,H*.2,'#f6f0b455');
+  for(const[k,f,w]of[[13,'#93b866',12],[9,'#6f9c50',19]])for(let i=0;i<k;i++){const x=W*(i+.5+Math.sin(i*7.3+k)*.3)/k;c.fillStyle=f;c.beginPath();c.moveTo(x-w*u*1.4,gy);c.quadraticCurveTo(x-w*u*.6,gy-60,x-w*u*.6,0);c.lineTo(x+w*u*.6,0);c.quadraticCurveTo(x+w*u*.6,gy-60,x+w*u*1.4,gy);c.fill()}
+  c.fillStyle='#fffbd01f';for(let i=0;i<4;i++){const x=W*(.25+i*.26)+(calm?0:Math.sin(t*.25+i)*18);c.beginPath();c.moveTo(x,0);c.lineTo(x+46,0);c.lineTo(x-90,gy+40);c.lineTo(x-190,gy+40);c.fill()}
+  c.fillStyle='#4f8a41';c.beginPath();c.moveTo(0,H);for(let x=0;x<=W+20;x+=20)c.lineTo(x,gy-8-Math.sin(x*.02+1)*7);c.lineTo(W,H);c.fill()}
+function front(){const u=U(),gy=GY();for(const q of trunks()){const w=q.w;el(q.x,gy+20,w*2,9*u,'#14301f44');c.fillStyle='#6a4224';c.beginPath();c.moveTo(q.x-w*1.7,gy+22);c.quadraticCurveTo(q.x-w,gy-20,q.x-w,gy-90);c.lineTo(q.x-w,0);c.lineTo(q.x+w,0);c.lineTo(q.x+w,gy-90);c.quadraticCurveTo(q.x+w,gy-20,q.x+w*1.7,gy+22);c.fill();
+    c.fillStyle='#53321a';c.fillRect(q.x+w*.35,0,w*.65,gy-50);line(3,'#8b5c34',()=>{for(let y=40;y<gy-40;y+=74){c.moveTo(q.x-w*.6,y);c.lineTo(q.x-w*.55,y+38);c.moveTo(q.x-w*.05,y+30);c.lineTo(q.x-w*.1,y+62)}})}
+  for(let i=0;i<W/70+1;i++){const x=i*74+12,y=gy+12+(i%2)*9;el(x,y,46,22,'#35702f');el(x-12,y-7,24,13,'#4c8f3d')}
+  c.fillStyle='#35702f';c.fillRect(0,gy+22,W,H);const g=c.createLinearGradient(0,gy+22,0,H);g.addColorStop(0,'#5fa348');g.addColorStop(1,'#3b7a36');c.fillStyle=g;c.beginPath();c.moveTo(0,H);for(let x=0;x<=W+20;x+=20)c.lineTo(x,gy+34+Math.sin(x*.03)*5);c.lineTo(W,H);c.fill();
+  for(let i=0;i<W/34;i++){const x=i*34+(i*53%19),y=gy+56+i*67%Math.max(40,H-gy-70);el(x,y,6,3,['#c98a2e','#b5591f','#8fc05a'][i%3],i)}
+  // Steinpilz und Fliegenpilz
+  const mx=W*.13,my=H-112;el(mx,my+4,24*u,6*u,'#14301f44');c.fillStyle='#fff6df';c.fillRect(mx-7*u,my-22*u,14*u,26*u);c.fillStyle='#d8432a';c.beginPath();c.ellipse(mx,my-20*u,25*u,20*u,0,Math.PI,0);c.fill();for(const[a,b]of[[-12,-28],[3,-33],[13,-26]])el(mx+a*u,my+b*u,3.4*u,2.8*u,'#fff6df')}
+function crown(){for(let i=0;i<W/42+2;i++){const x=i*46-10,s=calm?0:Math.sin(t*.8+i)*3;el(x+s,-2+(i%3)*6,44,40,'#3c7a33');el(x+12+s,-12+(i%2)*6,34,32,'#559a41')}}
+function squirrel(){const p=sq(),s=U()*.95,thr=throwT>0;c.save();c.translate(p.x,p.y);c.scale(s,s);el(0,26,44,9,'#14301f44');c.fillStyle='#6a4224';c.fillRect(-30,0,60,26);el(0,26,30,8,'#6a4224');el(0,0,30,9,'#d9aa6e');line(2,'#a8763f',()=>c.ellipse(0,0,17,5,0,0,TAU));
+  c.translate(0,calm?0:Math.sin(t*3)*1.2);line(24,'#b5501c',()=>{c.moveTo(15,-8);c.bezierCurveTo(46,-10,44,-52,30,-60)});line(11,'#dd7a35',()=>{c.moveTo(20,-12);c.bezierCurveTo(44,-16,40,-48,32,-56)});
+  el(0,-22,18,22,'#c96226');el(-4,-19,11,15,'#f7dfbd');el(-7,-2,9,5,'#a8481a');el(9,-2,9,5,'#a8481a');
+  poly([[-16,-62],[-15,-78],[-5,-66]],'#c96226');poly([[2,-66],[10,-79],[13,-62]],'#c96226');el(-3,-52,18,16,'#d56b2b');el(-10,-46,9,7,'#f7dfbd');el(-8,-55,3.6,4.6,'#20140c');el(-9,-56.5,1.3,1.5,'#fff');el(-18,-48,3,2.4,'#20140c');
+  line(7,'#a8481a',()=>{c.moveTo(-8,-30);thr?c.lineTo(-26,-50):c.lineTo(-19,-22)});if(!thr&&!bonus)acorn(-21,-24,.5,.2,state==='bonus');c.restore()}
+const ang=()=>{const p=me();return clamp(Math.atan2(aim.x-p.x,p.y-70*U()-aim.y),-1.1,1.1)};
+function bow(){const u=U(),p=me(),a=ang(),pull=arrow?0:hold?1:.45;c.save();c.translate(p.x,p.y-58*u);c.rotate(a);c.scale(u,u);const y=-52;
+  line(2,'#fff6df',()=>{c.moveTo(-46,y+10);c.lineTo(0,y+10+pull*24);c.lineTo(46,y+10)});line(7,'#8a4b1f',()=>{c.moveTo(-46,y+10);c.quadraticCurveTo(-28,y-16,0,y-16);c.quadraticCurveTo(28,y-16,46,y+10)});line(7,'#d8432a',()=>{c.moveTo(-9,y-16);c.lineTo(9,y-16)});
+  if(!arrow&&state!=='start')shaft(0,y-34+pull*18,1,0);c.restore()}
+// Pfeil mit Saugnapf, Spitze bei (x,y)
+function shaft(x,y,s,r){c.save();c.translate(x,y);c.rotate(r);c.scale(s,s);line(4,'#e8c38a',()=>{c.moveTo(0,4);c.lineTo(0,54)});poly([[0,40],[-8,48],[-8,60],[0,54],[8,60],[8,48]],'#d8432a');c.fillStyle='#2b2b33';c.beginPath();c.moveTo(-8,-2);c.quadraticCurveTo(0,4,8,-2);c.lineTo(3,8);c.lineTo(-3,8);c.fill();c.restore()}
+function momo(){const p=me(),s=U()*1.05,a=ang();c.save();c.translate(p.x,p.y);c.scale(s,s);if(bonk>0&&!calm)c.translate(Math.sin(t*50)*2,2);el(0,8,40,9,'#14301f55');
+  line(5,'#a98f8c',()=>{c.moveTo(0,-12);c.bezierCurveTo(30,4,48,-6,44,-30+(calm?0:Math.sin(t*3)*4))});el(-13,2,11,8,'#6d6a70');el(13,2,11,8,'#6d6a70');
+  line(13,'#7f7c83',()=>{for(const d of[-1,1]){c.moveTo(d*24,-42);c.quadraticCurveTo(d*46,-58,d*36+Math.sin(a)*22,-84)}});
+  el(0,-28,28,31,'#77747b');el(-5,-31,21,25,'#8d8a91');
+  // Köcher
+  c.save();c.translate(8,-24);c.rotate(.35);for(const x of[-5,1,7]){line(3,'#e8c38a',()=>{c.moveTo(x,-18);c.lineTo(x,-34)});poly([[x,-40],[x-4,-34],[x,-28],[x+4,-34]],'#d8432a')}c.fillStyle='#7a4522';c.beginPath();c.roundRect(-11,-22,24,42,7);c.fill();c.fillStyle='#a8683a';c.fillRect(-11,-16,24,6);c.restore();
+  el(-30,-90,21,22,'#6d6a70');el(30,-90,21,22,'#6d6a70');el(-31,-91,16,17,'#85828a');el(29,-91,16,17,'#85828a');el(0,-70,31,27,'#7f7c83');el(-5,-74,23,19,'#96939a');
+  line(2,'#a5a2a9',()=>{for(let r=0;r<3;r++)for(let i=-2;i<3;i++){const x=i*9+(r%2)*4,y=-82+r*9;c.moveTo(x-3,y);c.lineTo(x,y+3);c.lineTo(x+3,y)}});
+  line(10,'#b51a12',()=>{c.moveTo(-25,-51);c.quadraticCurveTo(0,-42,25,-51)});line(6,'#d8261c',()=>{c.moveTo(-25,-52);c.quadraticCurveTo(0,-44,25,-52)});
+  if(bonk>0){c.fillStyle='#ffd75a';for(let i=0;i<3;i++){const q=t*5+i*2.1;el(Math.cos(q)*26,-104+Math.sin(q)*7,5,5,'#ffd75a')}}c.restore()}
+const tr=()=>37*U();
+const where=o=>{const u=U(),s=calm?.35:1;if(o.hang){const a=Math.sin(t*o.sp+o.ph)*o.amp*s,l=o.y+40;return{x:o.x*W+Math.sin(a)*l,y:-40+Math.cos(a)*l,a}}
+  const q=trunks()[0],r=q.x+q.w+tr()*1.1;return{x:W/2+Math.sin(t*o.sp+o.ph)*(W/2-r),y:o.y,a:0}};
+function disc(o){const p=where(o),r=tr()*(calm?1:Math.min(1,o.age*5));if(o.hang)line(4,'#c9a063',()=>{c.moveTo(o.x*W,-40);c.lineTo(p.x,p.y-r*.9)});else{line(9*U(),'#8a5a2e',()=>{c.moveTo(p.x,p.y+r*.8);c.lineTo(p.x,GY()+30)})}
+  const q=o.bad>0&&!calm?Math.sin(t*60)*4:0;c.save();c.translate(p.x+q,p.y);c.rotate(-p.a);el(3,5,r,r,'#14301f44');el(0,0,r,r,'#8a5a2e');el(0,0,r*.93,r*.93,'#d8432a');el(0,0,r*.76,r*.76,'#fffdf2');if(r>8){c.fillStyle='#14301f';c.font=`700 ${r*1.14}px Andika,Verdana,sans-serif`;c.textAlign='center';c.textBaseline='alphabetic';c.fillText(o.l,0,r*(/[gjpqy]/.test(o.l)?.24:.4))}c.restore()}
+function cross(){if(arrow&&!hold||!live()||(finger&&!hold))return;const r=(hold?17:20)*U();for(const[w,f]of[[7,'#14301fcc'],[3.5,'#ffd75a']])line(w,f,()=>{c.moveTo(aim.x+r,aim.y);c.arc(aim.x,aim.y,r,0,TAU);for(const[a,b]of[[1,0],[-1,0],[0,1],[0,-1]]){c.moveTo(aim.x+a*r*.6,aim.y+b*r*.6);c.lineTo(aim.x+a*r*1.5,aim.y+b*r*1.5)}})}
+
+// ---------- Spiel ----------
+function wrong(need,not){const lo=need.toLowerCase(),up=need!==lo;let l,i=0;do{const z=R();
+  if(z<.28&&lo!=='ß'&&(up||pos===0))l=up?lo:lo.toUpperCase();
+  else{l=pick(z<.75?MIX[lo]||'aeinrst':'aeinrstlhmu');if(up&&l!=='ß')l=l.toUpperCase()}
+  if(++i>40)l=pick('aeinrst')}while(l===need||not.includes(l));return l}
+function spawn(){const need=game[n].w[pos],k=n?4:3,used=[need],top0=top(),bot=GY()-tr()*1.5,ls=[need];while(ls.length<k){const l=wrong(need,used);used.push(l);ls.push(l)}
+  for(let i=ls.length-1;i>0;i--){const j=R()*(i+1)|0;[ls[i],ls[j]]=[ls[j],ls[i]]}
+  const y=f=>top0+tr()+(bot-top0-tr())*f,sp=+$('tempo').value*(1+n*.06),hang=(x,f,amp)=>({hang:true,x,y:y(f),amp,sp:sp*1.15,ph:R()*6}),slide=(f,ph)=>({y:y(f),sp:sp*.55,ph});
+  const a=R()*6,lay=n===0?[hang(.24,.2,.05),hang(.5,.72,.05),hang(.76,.34,.05)]:n===1?[hang(.2,.14,.12),hang(.42,.84,.1),hang(.64,.28,.12),hang(.82,.76,.07)]:n===2?[hang(.25,.08,.13),hang(.73,.16,.13),slide(.52,a),slide(.96,a+2.5)]:[hang(.5,.02,.28),slide(.34,a),slide(.66,a+2.2),slide(.98,a+4.1)];
+  tg=lay.map((o,i)=>({...o,l:ls[i],age:0,bad:0}))}
+const shoot=()=>{if(arrow||!live())return;const p=me(),u=U(),a=ang(),x0=p.x+Math.sin(a)*92*u,y0=p.y-58*u-Math.cos(a)*92*u;arrow={x0,y0,x:aim.x,y:aim.y,k:0,T:.16+Math.hypot(aim.x-x0,aim.y-y0)/2600};tone(300,.1,'triangle',.18);if(state==='play')msg('')};
+const apos=()=>{const k=Math.min(1,arrow.k);return{x:arrow.x0+(arrow.x-arrow.x0)*k,y:arrow.y0+(arrow.y-arrow.y0)*k-Math.sin(k*Math.PI)*26*U(),s:U()*(1-.4*k)}};
+function throwNut(){const p=sq(),q=me();throwT=.35;nutfly={x0:p.x-20,y0:p.y-50*U(),x:q.x,y:q.y-100*U(),k:0}}
+function land(){const x=arrow.x,y=arrow.y,r=Math.atan2(x-arrow.x0,arrow.y0-y);arrow=null;
+  if(state==='bonus'){if(bonus&&Math.hypot(bonus.x-x,bonus.y-y)<48*U()){gold++;hud();puff(x,y,16,'#ffd75a');tune([659,784,988,1319]);bonus.hit=true;wait=.5}return}
+  const inTrunk=trunks().some(q=>Math.abs(q.x-x)<q.w),hitO=tg.map(o=>({o,p:where(o)})).filter(({o,p})=>!o.bad&&(o.hang||!inTrunk)).map(h=>({...h,d:Math.hypot(h.p.x-x,h.p.y-y)})).filter(h=>h.d<tr()*1.12).sort((a,b)=>a.d-b.d)[0];
+  if(!hitO){stuck.push({x,y,r,l:1});tone(170,.08,'square',.05);return}
+  const{o,p}=hitO,need=game[n].w[pos];stuck.push({o,dx:x-p.x,dy:y-p.y,r,l:1});
+  if(o.l===need){pos++;puff(x,y,10,'#ffd75a');tone(420+pos*60,.2);hud();tg=[o];wait=.45;if(pos===game[n].w.length){tune([523,659,784]);wait=.6}}
+  else{o.bad=.8;tone(200,.15,'sawtooth',.05);throwNut();msg(o.l.toLowerCase()===need.toLowerCase()?'Groß oder klein? Schau genau.':`${o.l} passt hier nicht.`)}}
+function toss(){tries++;throwT=.4;const p=sq(),dir=-1;bonus={x:p.x-10,y:p.y-60*U(),x0:p.x-10,y0:p.y-60*U(),k:0,hi:H*.24};tone(500,.2,'sine',.08)}
+function step(d){t+=d;shake=Math.max(0,shake-d);bonk=Math.max(0,bonk-d);throwT=Math.max(0,throwT-d);wait=Math.max(0,wait-d);
+  for(const q of dust){q.x+=q.vx*d;q.y+=q.vy*d;q.vy+=420*d;q.l-=d}dust=dust.filter(q=>q.l>0);
+  if(!calm){if(leaves.length<7&&R()<d)leaves.push({x:R()*W,y:-10,a:R()*6,f:pick(['#c98a2e','#b5591f','#e0b040'])});for(const q of leaves){q.y+=32*d;q.x+=Math.sin(t*1.5+q.a)*26*d}leaves=leaves.filter(q=>q.y<H)}
+  if(!live())return;
+  const v=420*d;if(keys.l)aim.x-=v;if(keys.r)aim.x+=v;if(keys.u)aim.y-=v;if(keys.d)aim.y+=v;
+  // Beim Halten rückt das Zielkreuz über den Finger, beim kurzen Tippen bleibt es darunter
+  if(hold?.touch){hold.t+=d;const up=clamp((hold.t-.18)*4,0,1)*72;aim.x=hold.x;aim.y=hold.y-up}
+  aim.x=clamp(aim.x,6,W-6);aim.y=clamp(aim.y,50,GY()+10);
+  for(const q of stuck)q.l-=d*(q.o?1.6:.8);stuck=stuck.filter(q=>q.l>0&&(!q.o||tg.includes(q.o)));
+  for(const o of tg){o.age+=d;if(o.bad>0){o.bad-=d;if(o.bad<=0)o.out=true}}tg=tg.filter(o=>!o.out);
+  if(arrow){arrow.k+=d/arrow.T;if(arrow.k>=1)land()}
+  if(nutfly){nutfly.k+=d*2.1;if(nutfly.k>=1){nutfly=null;bonk=.9;shake=.25;lives--;tone(110,.25,'triangle',.2);if(lives<=0)return memo('Bonk! Schau dir das Wort noch einmal an.');hud();if(state==='play'&&pos<game[n].w.length){tg=[];wait=.25}}}
+  if(state==='play'){if(pos===game[n].w.length){if(wait<=0&&!nutfly){tg=[];arrow=null;stuck=[];tries=0;wait=.9;show('bonus');msg('Gleich fliegt eine goldene Eichel. Triff sie!',3200)}}
+    else if(wait<=0&&(!tg.length||!tg.some(o=>o.l===game[n].w[pos])))spawn()}
+  else if(bonus){if(bonus.hit){if(wait<=0)return finish(true)}else{bonus.k+=d/2.6;const k=bonus.k;bonus.x=bonus.x0-Math.min(W*.74,430)*k;bonus.y=bonus.y0-(bonus.y0-bonus.hi)*4*k*(1-k);if(k>=1){bonus=null;wait=.7;if(tries>=3)return finish(false);msg(tries===1?'Daneben! Noch zwei Versuche.':'Daneben! Noch ein Versuch.')}}}
+  else if(wait<=0)toss()}
+function draw(){c.save();if(shake>0&&!calm)c.translate((R()-.5)*8,(R()-.5)*8);forest();const on=live()||state==='pause',T=on?tg:[];
+  const arrows=f=>{for(const q of stuck)if(f(q)){const p=q.o?where(q.o):{x:0,y:0},x=q.o?p.x+q.dx:q.x,y=q.o?p.y+q.dy:q.y;c.globalAlpha=Math.min(1,q.l*3);shaft(x,y,U()*.6,q.r);c.globalAlpha=1}};
+  T.filter(o=>!o.hang).forEach(disc);arrows(q=>q.o&&!q.o.hang);front();for(const q of leaves)el(q.x,q.y,7,4,q.f,Math.sin(t*2+q.a)*1.4);T.filter(o=>o.hang).forEach(disc);arrows(q=>!q.o||q.o.hang);crown();
+  squirrel();if(bonus&&!bonus.hit&&on){el(bonus.x,bonus.y,34*U(),34*U(),'#fff3b866');acorn(bonus.x,bonus.y,1.25*U(),t*5,true)}
+  momo();bow();if(arrow){const p=apos();shaft(p.x,p.y,p.s,Math.atan2(arrow.x-arrow.x0,arrow.y0-arrow.y))}
+  if(nutfly){const k=nutfly.k;acorn(nutfly.x0+(nutfly.x-nutfly.x0)*k,nutfly.y0+(nutfly.y-nutfly.y0)*k-Math.sin(k*Math.PI)*90*U(),.9*U(),t*12)}
+  for(const q of dust){c.globalAlpha=Math.min(1,q.l*2);el(q.x,q.y,5,5,q.col)}c.globalAlpha=1;cross();c.restore()}
+let last=0;function frame(now){const d=Math.min(.05,(now-last)/1000||0);last=now;if(state!=='pause')step(d);draw();requestAnimationFrame(frame)}
+
+// ---------- Bedienung: zielen mit Finger oder Maus, loslassen schießt ----------
+cv.addEventListener('pointerdown',e=>{if(!live()||hold)return;try{cv.setPointerCapture(e.pointerId)}catch{}finger=e.pointerType==='touch';hold={id:e.pointerId,x:e.clientX,y:e.clientY,t:0,touch:e.pointerType!=='mouse'};aim={x:e.clientX,y:e.clientY}});
+cv.addEventListener('pointermove',e=>{if(!live())return;if(hold?.touch){if(e.pointerId===hold.id){hold.x=e.clientX;hold.y=e.clientY}}else if(e.pointerType==='mouse')aim={x:e.clientX,y:e.clientY}});
+cv.addEventListener('pointerup',e=>{if(hold?.id===e.pointerId){hold=null;shoot()}});cv.addEventListener('pointercancel',()=>hold=null);
+const KEY={ArrowLeft:'l',ArrowRight:'r',ArrowUp:'u',ArrowDown:'d',a:'l',d:'r',w:'u',s:'d'};
+const pause=()=>{if(live()){back=state;show('pause')}},on=()=>show(back);
+addEventListener('keydown',e=>{if(!live()){if(e.key==='Escape'&&state==='pause')on();return}const k=KEY[e.key];if(k){keys[k]=1;e.preventDefault()}else if(e.key==='Escape')pause();else if(e.key===' '&&!e.repeat&&!e.target.closest('button')){e.preventDefault();shoot()}});
+addEventListener('keyup',e=>{const k=KEY[e.key];if(k)keys[k]=0});
+addEventListener('resize',size);document.addEventListener('visibilitychange',()=>{if(document.hidden)pause()});
+$('bGo').onclick=$('bAgain').onclick=starten;$('bBack').onclick=()=>anApp('zu');$('bReady').onclick=play;$('bNext').onclick=next;$('bHear').onclick=$('bHear2').onclick=say;
+$('bPause').onclick=pause;$('bOn').onclick=on;$('bQuit').onclick=$('bHome').onclick=()=>IN_APP?anApp('zu'):show('start');
+$('bShow').onclick=()=>memo('Schau noch einmal genau hin.');
+$('bEdit').onclick=()=>{$('own').value=words.map(w=>(w.a+' '+w.w).trim()).join('\n');$('own-info').textContent='';show('edit')};
+$('bReset').onclick=()=>{$('own').value=SAMPLE.join('\n')};
+$('bSave').onclick=()=>{const lines=$('own').value.split('\n').filter(s=>s.trim()),p=parse($('own').value);if(!p.length||p.length<lines.length){const bad=lines.find(l=>!parse(l).length);$('own-info').textContent=bad?`„${bad.trim()}“ geht nicht. Bitte nur ein Wort mit 2 bis 12 Buchstaben.`:'Bitte mindestens ein Wort eintragen.';return}words=p;save('bogen-words',$('own').value);show('start')};
+$('tempo').value=load('bogen-tempo','1');if(!$('tempo').value)$('tempo').value='1';$('tempo').onchange=()=>save('bogen-tempo',$('tempo').value);
+const boot=d=>{size();if(d?.game?.length===5){game=d.game;n=d.n;gold=d.gold|0;memo(`Wort ${n+1} von 5`)}else if(d?.own!=null){$('bEdit').click();$('own').value=d.own}requestAnimationFrame(frame)};
+const hot=window.claude?.hot;hot?.snapshot(()=>['memo','play','bonus','pause','find'].includes(state)?{game,n,gold}:state==='edit'?{own:$('own').value}:{});
+hot?.ready?hot.ready(boot):boot(hot?.data??{});
+}
+</script></body></html>

@@ -212,6 +212,11 @@ Jede Insel gehört zu einem Thema (z. B. die Eisklippen zum Winter, die Lagerfeu
 - **Antippen** der Insel öffnet jedes Mal ein Fenster, auch wenn die Expedition schon läuft. Dort steht, um welche Münze es geht und wie viele Wörter noch fehlen. Erst **⛵ Leinen los!** startet die Expedition oder setzt sie fort und wechselt zu **Entdecken im Expeditions-Look** (Münzfarbe, Münzsymbol, Knopf *Beenden*). Mehrere Inseln dürfen gleichzeitig laufen.
 - Beim Start werden zuerst Wörter ausgelost, die heute dran sind. Abgefragt werden nur Wörter, die nach dem Leitner-System dran sind. Ein richtig geschriebenes Wort kommt in der Expedition nie wieder. Sind alle Wörter einmal richtig (ohne Tipp), gibt es die Münze – sie liegt dann in der Schatztruhe und bleibt für immer.
 - **Ein Fehler hält die Expedition nicht auf:** Schreibt Ihr Kind ein Wort falsch oder mit Tipp, kommt dafür hinten ein anderes Wort der Insel dazu, das heute dran ist und mindestens gleich schwer ist. Das Fehlerwort wandert in die nächste Expedition auf dieser Insel und kommt dort frühestens am nächsten Tag dran. Gibt es kein passendes Ersatzwort, bleibt das Fehlerwort in der Expedition und ist am nächsten Tag wieder dran, egal in welcher Box es liegt. Wird ein Fehlerwort so früher abgefragt, als die Lernbox es vorsieht, zählt das nur für die Münze: Box und Termin bleiben unverändert.
+- **🎮 Minispiele:** Mit der **Rubin-Münze** einer Insel wird ihr Minispiel freigeschaltet und startet gleich danach von selbst. Gespielt wird mit Wörtern aus den Expeditionen dieser Insel; sind das zu wenige, kommen andere Wörter der Insel dazu. Das erste Spiel ist je Insel geschenkt, jedes weitere kostet **20 Dublonen**, abgezogen beim Start des Spiels. Später startet es auf der Schatzkarte: Insel antippen, dann auf den Knopf mit dem Namen des Spiels. Die Spiele ändern weder Lernboxen noch Tagesziel. Im Server-Modus gibt es keine Expeditionen und darum auch keine Spiele.
+  - **🔥 Lagerfeuerbucht, *Klipps verlorene Wörter*:** Klipp erzählt am Lagerfeuer, aber der Nebel klaut ihm ein Wort. Ihr Kind liest oder hört den Satz mit der Lücke und rät die Buchstaben. Jeder falsche Buchstabe macht das Feuer kleiner, beim sechsten geht es aus. Dann zeigt Klipp das Wort, und es kommt am Ende noch einmal dran. Ein Glühwürmchen verrät je Wort einen Buchstaben. Wer *a* statt *ä* tippt, bekommt einen Hinweis statt eines Fehlers.
+  - **🏖️ Fuchsfelsen, *Buchstaben im Sand*:** Im Sand stehen Großbuchstaben, dazwischen sind Wörter versteckt. Ihr Kind wischt über ein Wort oder tippt den ersten und den letzten Buchstaben an. Mit jedem Fund kommt eine Schatztruhe weiter aus dem Sand. Es gibt drei Größen (5, 7 oder 9 Wörter), und die Wörter stehen zum Lesen daneben oder sind nur zu hören.
+  - **🏹 Eichelwald, *Momos Pfeil und Bogen*:** Ihr Kind merkt sich ein Wort und schießt mit Saugnapf-Pfeilen der Reihe nach auf die Zielscheiben mit seinen Buchstaben. Bei einem falschen Buchstaben wirft das Eichhörnchen eine Eichel. Nach jedem Wort fliegt eine goldene Eichel, drei Versuche hat Ihr Kind. Ein Spiel hat fünf Wörter.
+  - **⚽ Grätschenacker, *Wörter dribbeln*:** Ihr Kind merkt sich ein Wort, sammelt dribbelnd seine Buchstaben in der richtigen Reihenfolge ein und schießt dann drei Elfmeter gegen den Hafenpiraten. Ein Spiel hat fünf Wörter.
 - Wörter aus dem Wörterspeicher dürfen dabei sein: richtig → direkt Box 2. Wörter aus der Schatztruhe werden nur genommen, wenn sonst Wörter fehlen, und zählen sofort als geschafft.
 - Welche Wörter „schwer“ sind, berechnet die App aus den Rechtschreib-Stolpersteinen (Feld `schwierigkeit` in der Wortliste, D1–D4). Ihr Kind sieht diese Einstufung nicht; sie dient nur der Wortauswahl der Expeditionen.
 
@@ -291,7 +296,7 @@ Beispiel: 10 Wörter in Box 1, 5 in Box 2 und 6 in der Schatztruhe = 0 + 10 + 30
 
 **In Säcken:** Der Geldbeutel und der Pirat zeigen den Betrag zusätzlich in Bildern: Ein **kleiner Sack** sind 10 Dublonen, ein **großer Sack** 100 und eine **Truhe** 1.000. Der Rest liegt als einzelne Münzen daneben. Beispiel: 245 Dublonen = 2 große Säcke, 4 kleine Säcke und 5 Münzen. Umgetauscht wird von selbst.
 
-Fehler kosten keine Dublonen. Ausgeben kann Ihr Kind sie beim Piraten, siehe [Hafen](#-hafen). Den Streak-Bonus gab es früher in Erfahrungspunkten; bereits verdiente bleiben erhalten.
+Fehler kosten keine Dublonen. Ausgeben kann Ihr Kind sie beim Piraten, siehe [Hafen](#-hafen), und für die [Minispiele](#️-expeditionen-münz-challenges) auf den Inseln. Den Streak-Bonus gab es früher in Erfahrungspunkten; bereits verdiente bleiben erhalten.
 
 Bei jeder **Erfolgsmeldung** (Tagesziel, Zwischenbilanz, Streak) sieht Ihr Kind, wie sich der Stand seit der letzten Erfolgsmeldung verändert hat – bei der ersten Meldung des Tages seit Tagesbeginn: „+32 ⭐! Jetzt hast du 117 ⭐.“ Sind Wörter zurückgefallen, steht dort freundlich „6 ⭐ weniger (jetzt 111 ⭐). Übe die Wörter weiter, dann kommen sie zurück!“
 
@@ -531,8 +536,12 @@ Dann `http://localhost:8000/Lernwoerter-app.html` öffnen.
 - **`main`** enthält die veröffentlichte Version (GitHub Pages).
 - **`dev`** ist der Entwicklungsstand. Ein GitHub-Workflow kopiert jeden Push auf `dev` nach `main/dev/` – die Testversion ist unter `…/Lernwoerter-App/dev/Lernwoerter-app.html` erreichbar. Testversion und veröffentlichte Version liegen auf derselben Domain; die Testversion speichert aber nur unter Schlüsseln mit dem Präfix `dev_` und verändert den echten Lernstand deshalb nie.
 - Der Workflow erzeugt dabei `build-info.json` mit Commit-Titel, Kurz-Hash und Build-Zeit. Die App zeigt Version und Commit-Titel unter **Settings** an.
-- **Eigener Server:** Bietet der Server `/api/update` an, vergleicht die App beim Öffnen des Elternmenüs ihre `build-info.json` mit der Testversion. Gibt es etwas Neues, steht ein Hinweis bei **Settings**; dort lässt sich die neue Version holen oder die vorherige zurückholen. Beim Lernen erscheint keine Meldung.
+- **Eigener Server:** Bietet der Server `/api/update` an, vergleicht die App beim Öffnen des Elternmenüs ihre `build-info.json` mit der veröffentlichten Version (`main`). Gibt es etwas Neues, steht ein Hinweis bei **Settings**; dort lässt sich die neue Version holen oder die vorherige zurückholen. Beim Lernen erscheint keine Meldung.
 - Die Versionsnummer wird von Hand im Meta-Feld `app-version` am Anfang von `Lernwoerter-app.html` gepflegt: Fehlerkorrektur → letzte Zahl, neue Funktion → mittlere Zahl, inkompatible Änderung → erste Zahl.
+
+### Minispiele
+
+Jedes Minispiel ist eine eigene Seite unter `spiel/` und läuft in der App in einem Rahmen (`spielOeffnen`). Beide sprechen nur über `postMessage` miteinander. Ohne `?app=1` lässt sich die Seite auch allein öffnen, dann mit eigener Wortliste und ohne Dublonen. Die Schriften Andika und Lilita One (SIL Open Font License) liegen dabei, es wird nichts von fremden Servern geladen.
 
 ### Web-App / Startbildschirm
 
