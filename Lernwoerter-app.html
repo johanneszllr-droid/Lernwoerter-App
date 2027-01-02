@@ -742,12 +742,12 @@ button.schiff-teil:focus-visible { outline: 3px solid #a5b4fc; outline-offset: 2
 /* Kompakt in der Kopfzeile der Lernkarte, rechts neben „Lernbox“ und Boxbezeichnung */
 .expedition-fortschritt { flex: 1 1 0; min-width: 0; max-width: 300px; color: var(--mtext); }
 .expedition-fortschritt[hidden] { display: none; }
-.expedition-fortschritt-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; font-size: 12px; font-weight: 800; white-space: nowrap; overflow: hidden; }
-.expedition-fortschritt-kopf > span { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.expedition-fortschritt-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 0 6px; flex-wrap: wrap; font-size: 12px; font-weight: 800; line-height: 1.3; }
+.expedition-fortschritt-kopf > span { min-width: 0; }
 .expedition-fortschritt-kopf small { flex: 0 0 auto; font-size: 11px; font-weight: 700; opacity: .85; }
 .expedition-balken { height: 8px; margin-top: 4px; border-radius: 999px; background: rgba(51,65,85,.15); overflow: hidden; }
 .expedition-balken-fuell { height: 100%; width: var(--fortschritt, 0%); border-radius: inherit; background: linear-gradient(90deg, var(--m1), var(--m3)); transition: width .5s ease; }
-.expedition-fortschritt-weiter { display: block; margin-top: 2px; font-size: 11px; font-weight: 700; opacity: .85; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.expedition-fortschritt-weiter { display: block; margin-top: 2px; font-size: 11px; font-weight: 700; opacity: .85; line-height: 1.3; }
 .expedition-fortschritt-weiter[hidden] { display: none; }
 .muenz-symbol { width: 34px; height: 34px; flex: 0 0 auto; }
 /* T-001: Insel-Symbol blass in allen vier Ecken; liegt über allem, fängt aber keine Klicks ab */
@@ -3086,8 +3086,9 @@ const ExpeditionModule = (() => {
   }
 
   // Ist in der laufenden Expedition heute nichts mehr dran, werden pausierende Wörter gegen freie Wörter der Insel getauscht
-  // (02.01.2027). An Box und Termin ändert sich nichts. Möglichst gleich schwer oder schwerer, sonst leichter; Fehlerwörter
-  // (nachholen) bleiben, sie sind morgen dran. Die Pflichtzahl schwerer Wörter (Kristall, Rubin) bleibt erhalten.
+  // (02.01.2027). An Box und Termin ändert sich nichts. Möglichst gleich schwer oder schwerer, sonst das schwerste freie;
+  // Fehlerwörter (nachholen) bleiben, sie sind morgen dran. Die Pflichtzahl schwerer Wörter (Kristall, Rubin) gilt nur beim
+  // Start: Ist kein schweres Wort mehr frei, rückt auch dort ein leichteres nach (02.01.2027).
   // Gibt true zurück, wenn sich etwas geändert hat.
   function tauschePausierende(words, daten, insel, passt = () => true, gesperrt = () => false) {
     const exp = daten.laufend[insel], muenze = muenzeInfo(exp?.muenze);
@@ -3097,19 +3098,15 @@ const ExpeditionModule = (() => {
     const nachholen = new Set((exp.nachholen || []).map(String));
     const drin = new Set([...exp.woerter, ...(daten.vorgemerkt?.[insel] || [])].map(String));
     const schonDran = new Set(daten.verdient.filter(v => v.insel === insel).flatMap(v => v.woerter || []).map(String));
-    const inExp = new Set(exp.woerter.map(String));
-    let schwere = words.filter(w => inExp.has(String(w.id)) && dWert(w) === 4).length;
     let frei = mische(inselWoerter(words, insel)).filter(w => !drin.has(String(w.id)) && !gesperrt(w) && box(w) !== 6 && istFrei(w));
     let geaendert = false;
     offene.filter(w => !nachholen.has(String(w.id))).forEach(alt => {
       const d = dWert(alt);
-      const nurSchwer = d === 4 && schwere <= muenze.pflicht4;
       const rang = w => (!muenze.pflicht4 && !passt(w) ? 100 : 0) + (dWert(w) < d ? 10 : 0) + Math.abs(dWert(w) - d) * 2
         + (schonDran.has(String(w.id)) ? 1 : 0);
-      const neu = frei.filter(w => !nurSchwer || dWert(w) === 4).sort((a, b) => rang(a) - rang(b))[0];
+      const neu = frei.slice().sort((a, b) => rang(a) - rang(b))[0];
       if (!neu) return;
       frei = frei.filter(w => w !== neu);
-      schwere += (dWert(neu) === 4 ? 1 : 0) - (d === 4 ? 1 : 0);
       exp.woerter = exp.woerter.map(id => String(id) === String(alt.id) ? neu.id : id);
       geaendert = true;
     });
