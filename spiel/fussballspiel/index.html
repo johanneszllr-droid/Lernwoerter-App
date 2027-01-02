@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Momo am Ball</title>
+<title>Wörter dribbeln</title>
 <meta name="claude:search" content="Lernspiel für Grundschulkinder: Die Maus Momo dribbelt mit einem alten Lederball über den Fußballplatz Grätschenacker und sammelt Trikots mit Buchstaben, bis das gemerkte Lernwort richtig geschrieben ist. Maulwürfe grätschen dazwischen. Nach jedem Wort folgen drei Elfmeter gegen den Hafenpiraten im Torwarttrikot, geschossen durch Wischen. Eigene Wörter lassen sich eintragen. Rechtschreibspiel, Buchstabenjagd, Fußballspiel, Ausweichspiel.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Lilita+One&display=swap">
 <style>
@@ -51,8 +51,8 @@ textarea{width:100%;height:220px;user-select:text;-webkit-user-select:text}
 <div id="slots" hidden></div><div id="msg" role="status"><span></span></div>
 
 <section class="card" id="start"><div>
-  <h1>Momo am Ball</h1>
-  <p>Merk dir das Wort. Dribble über den Grätschenacker und hol dir die Trikots mit den richtigen Buchstaben.</p>
+  <h1>Wörter dribbeln</h1>
+  <p>Merk dir das Wort. Dribble über den Grätschenacker und hol dir die Trikots mit den richtigen Buchstaben. Um die Maulwürfe musst du herum!</p>
   <div class="row"><button class="main" id="bGo">Anpfiff</button></div>
   <div class="row" style="margin-top:14px"><label for="tempo">Tempo</label><select id="tempo"><option value=".75">ruhig</option><option value="1" selected>normal</option><option value="1.35">flott</option></select><button id="bEdit">Eigene Wörter</button></div>
 </div></section>
@@ -88,8 +88,18 @@ textarea{width:100%;height:220px;user-select:text;-webkit-user-select:text}
 const $=i=>document.getElementById(i),cv=$('field'),R=Math.random,TAU=Math.PI*2;let c=cv.getContext('2d');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),pick=s=>s[R()*s.length|0];
 // ---------- Wörter: hier später die Wortliste der App anschließen ----------
-const SAMPLE=['das Tor','der Ball','der Fuß','der Fußball','der Verein','das Abseits','das Ergebnis','der Elfmeter','die Mannschaft','der Lederball','gewinnen','rennen','laufen','spielen','kämpfen'];
-// Verwechslungen: ähnlicher Klang oder ähnliche Form
+const SAMPLE=['das Tor','der Gegner','das Trikot','der Pokal','der Sieg','die Abwehr','dribbeln','der Abstoß','der Ball','der Fuß','der Fußball','der Verein','das Abseits','das Ergebnis','der Elfmeter','die Mannschaft','der Lederball','gewinnen','rennen','laufen','spielen','kämpfen'];
+// Schwierige Paare wie im Übungsdeck der App (b/d, d/t, g/k, b/p, v/f/w, s/ß, ä/e); große Buchstaben sehen sich nicht ähnlich, da zählt nur der Klang
+const PAIR={b:'dp',d:'bt',t:'d',p:'b',g:'k',k:'g',v:'fw',f:'vw',w:'vf',s:'ßz',ß:'s',z:'s',ä:'e',e:'ä',m:'n',n:'m',B:'P',D:'T',T:'D',P:'B',G:'K',K:'G',V:'FW',F:'V',W:'V',S:'Z',Z:'S',Ä:'E',E:'Ä'};
+// Fallen an dieser Stelle im Wort: erst was vom Nachbarbuchstaben abhängt (doppelt oder einfach, ie/ei, h oder kein h, äu/eu, ck), dann die Paare
+const traps=(word,i)=>{const w=word.toLowerCase(),l=w[i],a=w[i-1]||'',b=w[i+1]||'',V='aeiouäöü',q=[];
+  if(b&&(l===a||l==='h'&&V.includes(a)||l==='e'&&a==='i'))q.push(b);
+  if(l==='i'&&b==='e')q.push('e');if(l==='e'&&b==='i')q.push('i');if(l==='c'&&b==='k')q.push('k');
+  if(i>1&&V.includes(l)&&'fklmnprst'.includes(a)&&V.includes(w[i-2]))q.push(a);
+  if(i>1&&'lmnr'.includes(l)&&V.includes(a)&&V.includes(b||'-'))q.push('h');
+  const up=word[i]!==l,end=!b&&{b:'pd',d:'tb'}[l];// am Wortende klingen b und d hart
+  return[...(up?[]:q),...(end||PAIR[word[i]]||'')].filter((x,k,z)=>x!==word[i]&&z.indexOf(x)===k)};
+// Verwechslungen für die übrigen Trikots: ähnlicher Klang oder ähnliche Form
 const MIX={b:'dp',d:'bt',p:'bq',t:'dt',g:'kq',k:'gc',v:'fw',f:'vw',w:'vf',s:'ßz',ß:'sz',z:'sß',i:'jel',e:'äi',ä:'ea',ö:'oü',ü:'uö',o:'öu',u:'üo',a:'äo',m:'nw',n:'mu',h:'nk',c:'ks',l:'it',r:'nl'};
 const load=(k,d)=>{try{return localStorage.getItem(k)??d}catch{return d}},save=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
 const parse=t=>t.split('\n').map(s=>{const m=s.trim().match(/^(?:(der|die|das)\s+)?([A-Za-zÄÖÜäöüß]{2,12})$/);return m&&{a:m[1]||'',w:m[2]}}).filter(Boolean);
@@ -100,7 +110,7 @@ let W,H,state='start',back='play',game=[],n=0,pos=0,goals=0,lives=LIVES,t=0,dist
 let me={x:0,tx:0,lean:0,side:1},obs=[],dust=[],keys={},shot=null,keeper={x:0,hop:0},swipe=null,res=[],kb=null;
 const size=()=>{const d=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;cv.width=W*d;cv.height=H*d;c.setTransform(d,0,0,d,0,0)};
 // Blick übers Feld: x von -1 bis 1, z=0 ist bei Momo, größeres z ist weiter weg
-const hz=()=>H*.24,base=()=>H-155,half=()=>Math.min(W*.47,340),U=()=>clamp(Math.min(W/460,H/720),.72,1.25);
+const hz=()=>H*.24,base=()=>H-(H<520?86:155),half=()=>Math.min(W*.47,340),U=()=>clamp(Math.min(W/460,H/720),.72,1.25);
 const P=(x,z)=>{const f=1/(1+Math.max(z,-.45)*1.05);return{x:W/2+x*half()*f,y:hz()+(base()-hz())*f,f}};
 
 // ---------- Ton ----------
@@ -120,10 +130,10 @@ const play=()=>{obs=[];nextRow=0;safe=0;me.x=me.tx=0;show('play');hud()};
 const lose=s=>{lives--;safe=.7;shake=.3;tone(130,.25,'sawtooth',.07);if(lives<=0)memo('Alle Bälle weg! Schau dir das Wort noch einmal an.');else{hud();msg(s)}};
 const puff=(x,z,k,col)=>{for(let i=0;i<k;i++)dust.push({x:x+(R()-.5)*.2,z,h:R()*30,vx:(R()-.5)*.7,vh:40+R()*90,l:.7,col})};
 const take=o=>{o.gone=true;
-  if(o.foe){puff(o.x,0,9,'#8a5a33');lose(o.slide?'Autsch, gegrätscht!':'Der Maulwurf hat den Ball!');return}
+  if(o.foe){puff(o.x,0,9,'#8a5a33');lose(o.slide?'Autsch, gegrätscht!':o.block?'Lauf um den Maulwurf herum!':'Der Maulwurf hat den Ball!');return}
   const need=game[n].w[pos];
   if(o.l===need){pos++;puff(o.x,0,8,'#ffd04a');tone(420+pos*60,.2);hud();if(pos===game[n].w.length){obs=[];tune([523,659,784]);show('shoot');keeper={x:0,hop:0};shot=swipe=kb=null;res=[];hud();msg('Elfmeter! Wisch über den Ball zum Tor.',0)}}
-  else lose(o.l.toLowerCase()===need.toLowerCase()?'Groß oder klein? Schau genau.':`${o.l} passt hier nicht.`)};
+  else lose(o.l.toLowerCase()===need.toLowerCase()?'Groß oder klein? Schau genau.':o.l===game[n].w[pos+1]?'Noch nicht! Da fehlt noch ein Buchstabe.':`${o.l} passt hier nicht.`)};
 // ---------- Elfmeter: Richtung, Länge, Tempo und Trefferpunkt des Wischers zählen ----------
 // x am Tor in Torbreiten (-.5 bis .5), h in Torhöhen (1 ist die Latte)
 // Torwart: Feste Schüsse hält er zu 1/3, mittelfeste zu 1/2, leichte zu 2/3. Mit Effet fallen 15 Prozentpunkte mehr Tore.
@@ -187,7 +197,7 @@ function jersey(o){const p=P(o.x,o.z),s=p.f*U(),y=p.y-34*s;el(p.x,p.y+6*s,34*s,8
 function mole(o){const p=P(o.x,o.z),s=p.f*U()*1.05;c.save();c.translate(p.x,p.y);c.scale(s,s);el(0,5,38,9,'#17351f55');
   if(o.slide){const d=o.dir;el(-d*44,0,16,9,'#a9713fcc');el(-d*62,3,10,6,'#a9713f99');c.scale(d,1);c.rotate(-.95)}else if(!calm)c.translate(0,-Math.abs(Math.sin(t*9+o.x))*6);
   el(-14,-2,11,7,'#f0a79a');el(14,-2,11,7,'#f0a79a');el(0,-34,30,36,'#3a3040');c.save();c.beginPath();c.ellipse(0,-34,30,36,0,0,TAU);c.clip();c.fillStyle='#2f6fd0';c.fillRect(-32,-34,64,40);c.fillStyle='#ffd04a';c.fillRect(-7,-34,14,40);c.restore();
-  el(-32,-32,11,8,'#f0a79a',.6);el(32,-32,11,8,'#f0a79a',-.6);el(0,-56,24,20,'#4a3f52');el(-9,-61,6,7,'#fff');el(9,-61,6,7,'#fff');el(-8,-60,2.6,3.4,'#17202a');el(8,-60,2.6,3.4,'#17202a');line(3,'#2a2230',()=>{c.moveTo(-15,-71);c.lineTo(-4,-67);c.moveTo(15,-71);c.lineTo(4,-67)});
+  if(o.block){el(-37,-36,16,8,'#f0a79a',.35);el(37,-36,16,8,'#f0a79a',-.35)}else{el(-32,-32,11,8,'#f0a79a',.6);el(32,-32,11,8,'#f0a79a',-.6)}el(0,-56,24,20,'#4a3f52');el(-9,-61,6,7,'#fff');el(9,-61,6,7,'#fff');el(-8,-60,2.6,3.4,'#17202a');el(8,-60,2.6,3.4,'#17202a');line(3,'#2a2230',()=>{c.moveTo(-15,-71);c.lineTo(-4,-67);c.moveTo(15,-71);c.lineTo(4,-67)});
   el(0,-49,9,7,'#f0a79a');line(2,'#2a2230',()=>{c.moveTo(-8,-40);c.quadraticCurveTo(0,-37,8,-40)});c.restore()}
 const BALLX=22;
 // Momo von hinten: vom Halstuch sieht man nur das Band, das Dreieck hängt vorne
@@ -276,17 +286,25 @@ function penalty(){const g=G(),{gw,gh,gy,bx,by}=g,l=W/2-gw/2,rr=W/2+gw/2,bh=gh*.
   el(bx,by+15*g.s,20*g.s,5*g.s,'#fffdf2cc');if(!behind)ball();momo(g)}
 
 // ---------- Spiel ----------
-function wrong(need,not){const lo=need.toLowerCase(),up=need!==lo;let l,i=0;do{const z=R();
+function wrong(need,not){const lo=need.toLowerCase(),up=need!==lo,trap=traps(game[n].w,pos).filter(l=>!not.includes(l));
+  // Meistens eine schwierige Verwechslung; die erste Falle ist die wichtigste
+  if(trap.length&&R()<(not.some(l=>l!==need)?.6:.85))return R()<.65?trap[0]:pick(trap);
+  let l,i=0;do{const z=R();
   if(z<.28&&lo!=='ß'&&(up||pos===0))l=up?lo:lo.toUpperCase();
   else{l=pick(z<.75?MIX[lo]||'aeinrst':'aeinrstlhmu');if(up&&l!=='ß')l=l.toUpperCase()}
   if(++i>40)l=pick('aeinrst')}while(l===need||not.includes(l));return l}
 // Eine Reihe: immer das richtige Trikot, dazu ein bis zwei falsche oder ein Maulwurf.
 // Die Trikots kommen leer an; Buchstaben gibt es erst in der vordersten Reihe, denn vorher steht nicht fest, welcher fehlt.
+let slid=false;
 function spawn(z){let lane;do lane=R()*3|0;while(lane===lastLane&&R()<.8);lastLane=lane;
-  for(let i=0;i<3;i++){const x=(i-1)*.66,r=R();if(i===lane)obs.push({x,z,l:'',ok:true});
-    else if(n>0&&r<.12+n*.04)obs.push({x,z,foe:true});else if(r<.82)obs.push({x,z,l:''})}
-  if(n>1&&R()<.3+n*.05){const d=pick([-1,1]);obs.push({foe:true,slide:true,dir:d,x:-d*1.25,z:z+ROW*.5,v:.5+R()*.6})}}
-function fill(){const need=game[n].w[pos],used=[];for(const o of obs)if(!o.foe&&!o.l&&o.z<ROW-.02){o.l=o.ok?need:wrong(need,used);used.push(o.l)}}
+  const row=[0,1,2].map(i=>{const r=R();return i===lane?'ok':n>0&&r<.1+n*.03?'foe':r<.85?'no':''});
+  // Ohne ein falsches Trikot gäbe es nichts zu entscheiden
+  if(!row.includes('no')&&R()<.85)row[pick([0,1,2].filter(i=>i!==lane))]='no';
+  row.forEach((k,i)=>{const x=(i-1)*.66;if(k==='foe')obs.push({x,z,foe:true});else if(k)obs.push({x,z,l:'',ok:k==='ok'})});
+  // Ein Gegenspieler steht vor einem Trikot, man muss um ihn herum. Er wählt zufällig irgendein Trikot, sonst verriete er das richtige.
+  if(!slid&&R()<.4+n*.05){const i=pick([0,1,2].filter(i=>i===lane||row[i]==='no'));obs.push({x:(i-1)*.66,z:z-.45,foe:true,block:true})}
+  slid=n>1&&R()<.3+n*.05;if(slid){const d=pick([-1,1]);obs.push({foe:true,slide:true,dir:d,x:-d*1.25,z:z+ROW*.5,v:.5+R()*.6})}}
+function fill(){const need=game[n].w[pos],used=[need];for(const o of obs)if(!o.foe&&!o.l&&o.z<ROW-.02){o.l=o.ok?need:wrong(need,used);used.push(o.l)}}
 function step(d){t+=d;shake=Math.max(0,shake-d);safe=Math.max(0,safe-d);
   for(const q of dust){q.x+=q.vx*d;q.h+=q.vh*d;q.vh-=260*d;q.l-=d}dust=dust.filter(q=>q.l>0);
   if(keys.l)me.tx-=1.9*d;if(keys.r)me.tx+=1.9*d;me.tx=clamp(me.tx,-.86,.86);
@@ -299,7 +317,7 @@ function step(d){t+=d;shake=Math.max(0,shake-d);safe=Math.max(0,safe-d);
   if(state!=='play')return;
   const v=(.5+n*.03)*+$('tempo').value;dist+=v*d;nextRow-=v*d;if(nextRow<=0){spawn(2.5);nextRow+=ROW}
   for(const o of obs){const was=o.z;o.z-=v*d;if(o.slide&&o.z<1.25)o.x+=o.dir*o.v*v*d*1.7;
-    if(!o.gone&&was>0&&o.z<=0&&Math.abs(o.x-me.x)<(o.foe?.24:.28)&&(safe<=0||o.l===game[n].w[pos])){take(o);if(state!=='play')return}}
+    if(!o.gone&&was>0&&o.z<=0&&Math.abs(o.x-me.x)<(o.block?.3:o.foe?.24:.28)&&(safe<=0||o.l===game[n].w[pos])){take(o);if(state!=='play')return}}
   obs=obs.filter(o=>!o.gone&&o.z>-.4);fill()}
 function draw(){if(state==='shoot'||state==='find'||(state==='pause'&&back==='shoot'))return penalty();
   c.save();if(shake>0&&!calm)c.translate((R()-.5)*9,(R()-.5)*9);scene();
