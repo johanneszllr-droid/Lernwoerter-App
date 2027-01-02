@@ -926,9 +926,7 @@
       "strategie": [
         "Merkwort: oft endet mit ft"
       ],
-      "tags": [
-        "Zeit"
-      ],
+      "tags": [],
       "grundwortschatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
@@ -1300,7 +1298,9 @@
       "strategie": [
         "Merkwort: sechs schreibt man mit chs"
       ],
-      "tags": [],
+      "tags": [
+        "Zeit"
+      ],
       "grundwortschatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
@@ -1705,9 +1705,7 @@
       "strategie": [
         "Schwingen: im-mer"
       ],
-      "tags": [
-        "Zeit"
-      ],
+      "tags": [],
       "grundwortschatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
@@ -3279,7 +3277,9 @@
       "strategie": [
         "Merkwort: acht schreibt man mit ch und t"
       ],
-      "tags": [],
+      "tags": [
+        "Zeit"
+      ],
       "grundwortschatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
@@ -3691,7 +3691,9 @@
       "strategie": [
         "Merkwort: drei schreibt man mit ei"
       ],
-      "tags": [],
+      "tags": [
+        "Zeit"
+      ],
       "grundwortschatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
@@ -4399,9 +4401,7 @@
       "strategie": [
         "Zerlegen: zu + erst"
       ],
-      "tags": [
-        "Zeit"
-      ],
+      "tags": [],
       "grundwortschatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
@@ -8034,9 +8034,7 @@
       "strategie": [
         "Schwingen: En-de"
       ],
-      "tags": [
-        "Zeit"
-      ],
+      "tags": [],
       "grundwortschatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
@@ -8295,9 +8293,7 @@
       "strategie": [
         "Ableiten: das Ende"
       ],
-      "tags": [
-        "Zeit"
-      ],
+      "tags": [],
       "grundwortschatz": "3/4",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
@@ -8394,9 +8390,7 @@
       "strategie": [
         "Merkwort: während schreibt man mit äh"
       ],
-      "tags": [
-        "Zeit"
-      ],
+      "tags": [],
       "grundwortschatz": "3/4",
       "schwierigkeit": 4,
       "schwierigkeitManuell": null
@@ -8838,9 +8832,7 @@
       "strategie": [
         "Merkwort: seit mit t wie bei der Zeit"
       ],
-      "tags": [
-        "Zeit"
-      ],
+      "tags": [],
       "grundwortschatz": "3/4",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
@@ -11919,9 +11911,7 @@
       "strategie": [
         "Merkwort: dann schreibt man mit nn"
       ],
-      "tags": [
-        "Zeit"
-      ],
+      "tags": [],
       "grundwortschatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
@@ -12088,16 +12078,16 @@
     "id": 1795460511355,
     "stammdaten": {
       "wort": "Freiheit",
-      "beispielsatz": "Der gesunde Igel darf im Garten zurück in die Freiheit.",
+      "beispielsatz": "Zur Freiheit gehört, dass jeder seine Meinung sagen darf.",
       "artikel": "die",
       "wortart": "Substantiv",
       "plural": "Freiheiten",
-      "emoji": "🦔",
+      "emoji": "🗽",
       "strategie": [
         "Zerlegen: frei + heit"
       ],
       "tags": [
-        "Tiere"
+        "Gemeinschaft"
       ],
       "grundwortschatz": "3/4",
       "schwierigkeit": 2,
@@ -13093,7 +13083,9 @@
       "strategie": [
         "Schwingen: elf"
       ],
-      "tags": [],
+      "tags": [
+        "Zeit"
+      ],
       "grundwortschatz": null,
       "klasseErsatz": "1/2",
       "schwierigkeit": 1,
@@ -13410,9 +13402,7 @@
       "strategie": [
         "Merkwort: nie schreibt man mit ie"
       ],
-      "tags": [
-        "Zeit"
-      ],
+      "tags": [],
       "grundwortschatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
@@ -14371,9 +14361,7 @@
       "strategie": [
         "Merkwort: niemals schreibt man mit ie"
       ],
-      "tags": [
-        "Zeit"
-      ],
+      "tags": [],
       "grundwortschatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
@@ -14726,9 +14714,7 @@
       "strategie": [
         "Ableiten: anfangen"
       ],
-      "tags": [
-        "Zeit"
-      ],
+      "tags": [],
       "grundwortschatz": "1/2",
       "schwierigkeit": 1,
       "schwierigkeitManuell": null
@@ -14767,9 +14753,7 @@
       "strategie": [
         "Schwingen: be-gin-nen"
       ],
-      "tags": [
-        "Zeit"
-      ],
+      "tags": [],
       "grundwortschatz": "3/4",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
@@ -16502,7 +16486,9 @@
       "strategie": [
         "Schwingen: zwölf"
       ],
-      "tags": [],
+      "tags": [
+        "Zeit"
+      ],
       "grundwortschatz": null,
       "klasseErsatz": "1/2",
       "schwierigkeit": 1,
@@ -16986,7 +16972,9 @@
       "strategie": [
         "Merkwort: vier schreibt man mit v und ie"
       ],
-      "tags": [],
+      "tags": [
+        "Zeit"
+      ],
       "grundwortschatz": "1/2",
       "schwierigkeit": 3,
       "schwierigkeitManuell": null
@@ -17089,9 +17077,7 @@
       "strategie": [
         "Zerlegen: nach + dem"
       ],
-      "tags": [
-        "Zeit"
-      ],
+      "tags": [],
       "grundwortschatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
@@ -18327,9 +18313,7 @@
       "strategie": [
         "Zerlegen: manch + mal"
       ],
-      "tags": [
-        "Zeit"
-      ],
+      "tags": [],
       "grundwortschatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
@@ -19397,7 +19381,7 @@
     "id": 1794430423351,
     "stammdaten": {
       "wort": "wählen",
-      "beispielsatz": "In der Klasse wählen die Kinder heute ihren neuen Klassensprecher.",
+      "beispielsatz": "Mit 18 Jahren darf man in Deutschland den Bundestag wählen.",
       "artikel": "",
       "wortart": "Verb",
       "plural": "",
@@ -19468,9 +19452,7 @@
       "strategie": [
         "Zerlegen: da + nach"
       ],
-      "tags": [
-        "Zeit"
-      ],
+      "tags": [],
       "grundwortschatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
@@ -19802,9 +19784,7 @@
       "strategie": [
         "Merkwort: plötzlich schreibt man mit tz"
       ],
-      "tags": [
-        "Zeit"
-      ],
+      "tags": [],
       "grundwortschatz": "3/4",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
@@ -23771,7 +23751,8 @@
       ],
       "tags": [
         "Fremdwörter",
-        "Technik"
+        "Technik",
+        "Zeit"
       ],
       "grundwortschatz": null,
       "klasseErsatz": "3/4",
@@ -24496,6 +24477,7 @@
         "Merkwort: Himmelsscheibe hat in der Mitte zwei s"
       ],
       "tags": [
+        "Herbst",
         "Weltall"
       ],
       "grundwortschatz": null,
@@ -24638,7 +24620,8 @@
         "Verlängern: die Zahnräder"
       ],
       "tags": [
-        "Technik"
+        "Technik",
+        "Zeit"
       ],
       "grundwortschatz": null,
       "schwierigkeit": 4,
@@ -25255,6 +25238,1604 @@
         "Technik"
       ],
       "grundwortschatz": null,
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240311,
+    "stammdaten": {
+      "wort": "Hattrick",
+      "beispielsatz": "Momo schießt drei Tore hintereinander und schafft damit einen Hattrick.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Hattricks",
+      "emoji": "⚽",
+      "strategie": [
+        "Merkwort: Hattrick kommt aus dem Englischen und hat tt und ck"
+      ],
+      "tags": [
+        "Fußball",
+        "Sport",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240312,
+    "stammdaten": {
+      "wort": "Demokratie",
+      "beispielsatz": "Das Wort Demokratie ist griechisch und bedeutet: Das Volk herrscht.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Demokratien",
+      "emoji": "🗳️",
+      "strategie": [
+        "Schwingen: De-mo-kra-tie",
+        "Merkwort: Demokratie endet mit ie"
+      ],
+      "tags": [
+        "Gemeinschaft",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240313,
+    "stammdaten": {
+      "wort": "Politik",
+      "beispielsatz": "In der Politik geht es darum, wie alle gut zusammenleben können.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🏛️",
+      "strategie": [
+        "Schwingen: Po-li-tik"
+      ],
+      "tags": [
+        "Gemeinschaft",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240314,
+    "stammdaten": {
+      "wort": "Monarchie",
+      "beispielsatz": "In einer Monarchie steht ein König oder eine Königin an der Spitze.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Monarchien",
+      "emoji": "👑",
+      "strategie": [
+        "Schwingen: Mo-nar-chie",
+        "Merkwort: Monarchie schreibt man mit ch und ie"
+      ],
+      "tags": [
+        "Gemeinschaft",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240315,
+    "stammdaten": {
+      "wort": "Tyrann",
+      "beispielsatz": "Ein Tyrann herrscht allein und fragt niemanden nach seiner Meinung.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Tyrannen",
+      "emoji": "😠",
+      "strategie": [
+        "Merkwort: Tyrann schreibt man mit y",
+        "Verlängern: die Tyrannen"
+      ],
+      "tags": [
+        "Gemeinschaft",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240316,
+    "stammdaten": {
+      "wort": "Philosoph",
+      "beispielsatz": "Der Philosoph Sokrates stellte den Menschen in Athen knifflige Fragen.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Philosophen",
+      "emoji": "🤔",
+      "strategie": [
+        "Merkwort: Philosoph schreibt man zweimal mit ph"
+      ],
+      "tags": [
+        "Gemeinschaft",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240318,
+    "stammdaten": {
+      "wort": "Chaos",
+      "beispielsatz": "Ohne Regeln gibt es beim Spielen schnell ein großes Chaos.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🌪️",
+      "strategie": [
+        "Merkwort: Chaos schreibt man mit Ch"
+      ],
+      "tags": [
+        "Gemeinschaft",
+        "Fremdwörter"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240319,
+    "stammdaten": {
+      "wort": "Wahl",
+      "beispielsatz": "Bei der Wahl macht jeder sein Kreuz geheim auf einem Zettel.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Wahlen",
+      "emoji": "🗳️",
+      "strategie": [
+        "Merkwort: Wahl schreibt man mit ah"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240320,
+    "stammdaten": {
+      "wort": "Stimme",
+      "beispielsatz": "Jedes Kind hat bei der Abstimmung genau eine Stimme.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Stimmen",
+      "emoji": "✋",
+      "strategie": [
+        "Schwingen: Stim-me"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240321,
+    "stammdaten": {
+      "wort": "abstimmen",
+      "beispielsatz": "Die Kinder wollen darüber abstimmen, wohin der Ausflug geht.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🙋",
+      "strategie": [
+        "Zerlegen: ab + stimmen",
+        "Schwingen: ab-stim-men"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240322,
+    "stammdaten": {
+      "wort": "Mehrheit",
+      "beispielsatz": "Die Mehrheit der Klasse möchte lieber ins Museum als in den Zoo.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Mehrheiten",
+      "emoji": "👥",
+      "strategie": [
+        "Zerlegen: mehr + heit"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240323,
+    "stammdaten": {
+      "wort": "Wahlrecht",
+      "beispielsatz": "Im alten Athen hatten Frauen und Sklaven kein Wahlrecht.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "📜",
+      "strategie": [
+        "Zerlegen: Wahl + Recht"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240324,
+    "stammdaten": {
+      "wort": "Scherbe",
+      "beispielsatz": "In Athen ritzte man Namen in eine Scherbe, um jemanden zu verbannen.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Scherben",
+      "emoji": "🏺",
+      "strategie": [
+        "Schwingen: Scher-be"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240325,
+    "stammdaten": {
+      "wort": "Regel",
+      "beispielsatz": "Beim Klassenrat gilt die Regel: Nur einer spricht, alle hören zu.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Regeln",
+      "emoji": "☝️",
+      "strategie": [
+        "Schwingen: Re-gel"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240326,
+    "stammdaten": {
+      "wort": "Gesetz",
+      "beispielsatz": "Ein Gesetz gilt für alle, auch für den Bürgermeister.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Gesetze",
+      "emoji": "⚖️",
+      "strategie": [
+        "Verlängern: die Gesetze"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240327,
+    "stammdaten": {
+      "wort": "Bürgermeister",
+      "beispielsatz": "Der Bürgermeister eröffnet den neuen Spielplatz neben dem Rathaus.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Bürgermeister",
+      "emoji": "🎩",
+      "strategie": [
+        "Zerlegen: Bürger + Meister"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240328,
+    "stammdaten": {
+      "wort": "gerecht",
+      "beispielsatz": "Momo teilt den Käse gerecht, damit jeder gleich viel bekommt.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "🧀",
+      "strategie": [
+        "Ableiten: das Recht"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240329,
+    "stammdaten": {
+      "wort": "Frieden",
+      "beispielsatz": "Nach dem langen Krieg wünschen sich alle Menschen Frieden.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🕊️",
+      "strategie": [
+        "Schwingen: Frie-den"
+      ],
+      "tags": [
+        "Gemeinschaft"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240330,
+    "stammdaten": {
+      "wort": "Jahreszeit",
+      "beispielsatz": "Der Herbst ist die Jahreszeit zwischen Sommer und Winter.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Jahreszeiten",
+      "emoji": "🍁",
+      "strategie": [
+        "Zerlegen: Jahr + Zeit"
+      ],
+      "tags": [
+        "Herbst",
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240331,
+    "stammdaten": {
+      "wort": "Monat",
+      "beispielsatz": "Der Oktober ist ein Monat im Herbst und hat 31 Tage.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Monate",
+      "emoji": "📅",
+      "strategie": [
+        "Verlängern: die Monate"
+      ],
+      "tags": [
+        "Herbst",
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240332,
+    "stammdaten": {
+      "wort": "Sternbild",
+      "beispielsatz": "Am Sternbild Orion erkennt man, dass der Winter kommt.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Sternbilder",
+      "emoji": "✨",
+      "strategie": [
+        "Zerlegen: Stern + Bild",
+        "Verlängern: die Sternbilder"
+      ],
+      "tags": [
+        "Herbst",
+        "Weltall"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240333,
+    "stammdaten": {
+      "wort": "Bronzezeit",
+      "beispielsatz": "In der Bronzezeit lasen die Menschen die Jahreszeiten am Himmel ab.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🏺",
+      "strategie": [
+        "Zerlegen: Bronze + Zeit"
+      ],
+      "tags": [
+        "Herbst",
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240334,
+    "stammdaten": {
+      "wort": "Dämmerung",
+      "beispielsatz": "Im Herbst beginnt die Dämmerung jeden Tag ein bisschen früher.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Dämmerungen",
+      "emoji": "🌆",
+      "strategie": [
+        "Schwingen: Däm-me-rung",
+        "Merkwort: Dämmerung schreibt man mit ä"
+      ],
+      "tags": [
+        "Herbst",
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240335,
+    "stammdaten": {
+      "wort": "Zugvogel",
+      "beispielsatz": "Der Storch ist ein Zugvogel und fliegt im Herbst nach Afrika.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Zugvögel",
+      "emoji": "🦢",
+      "strategie": [
+        "Zerlegen: Zug + Vogel"
+      ],
+      "tags": [
+        "Tiere",
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240336,
+    "stammdaten": {
+      "wort": "Winterschlaf",
+      "beispielsatz": "Der Igel hält Winterschlaf, bis es im Frühling wieder warm wird.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🦔",
+      "strategie": [
+        "Zerlegen: Winter + Schlaf"
+      ],
+      "tags": [
+        "Tiere",
+        "Winter",
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240337,
+    "stammdaten": {
+      "wort": "Laub",
+      "beispielsatz": "Unter dem trockenen Laub versteckt sich ein kleiner Käfer.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🍂",
+      "strategie": [
+        "Merkwort: Laub schreibt man mit b"
+      ],
+      "tags": [
+        "Herbst",
+        "Natur",
+        "Wald"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240338,
+    "stammdaten": {
+      "wort": "rascheln",
+      "beispielsatz": "Im Wald rascheln die trockenen Blätter bei jedem Schritt.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "👂",
+      "strategie": [
+        "Schwingen: ra-scheln"
+      ],
+      "tags": [
+        "Herbst",
+        "Wald"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240339,
+    "stammdaten": {
+      "wort": "Kastanie",
+      "beispielsatz": "Aus der stacheligen Hülle fällt eine glänzende braune Kastanie.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Kastanien",
+      "emoji": "🌰",
+      "strategie": [
+        "Schwingen: Kas-ta-ni-e"
+      ],
+      "tags": [
+        "Herbst",
+        "Natur",
+        "Wald"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240340,
+    "stammdaten": {
+      "wort": "Pilz",
+      "beispielsatz": "Diesen Pilz darf man nicht essen, denn er ist giftig.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Pilze",
+      "emoji": "🍄",
+      "strategie": [
+        "Verlängern: die Pilze"
+      ],
+      "tags": [
+        "Herbst",
+        "Natur",
+        "Wald"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240341,
+    "stammdaten": {
+      "wort": "Eichhörnchen",
+      "beispielsatz": "Das Eichhörnchen versteckt im Herbst Nüsse für den Winter.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Eichhörnchen",
+      "emoji": "🐿️",
+      "strategie": [
+        "Zerlegen: Eich + Hörnchen",
+        "Ableiten: das Horn"
+      ],
+      "tags": [
+        "Tiere",
+        "Herbst",
+        "Wald"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240342,
+    "stammdaten": {
+      "wort": "Ernte",
+      "beispielsatz": "Nach der Ernte sind die Felder leer und die Scheunen voll.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Ernten",
+      "emoji": "🌾",
+      "strategie": [
+        "Schwingen: Ern-te"
+      ],
+      "tags": [
+        "Essen&Trinken",
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240343,
+    "stammdaten": {
+      "wort": "Vogelscheuche",
+      "beispielsatz": "Die Vogelscheuche soll die Krähen vom Feld fernhalten.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Vogelscheuchen",
+      "emoji": "🐦‍⬛",
+      "strategie": [
+        "Zerlegen: Vogel + Scheuche"
+      ],
+      "tags": [
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240344,
+    "stammdaten": {
+      "wort": "Drachenschnur",
+      "beispielsatz": "Momo hält die Drachenschnur mit beiden Händen ganz fest.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Drachenschnüre",
+      "emoji": "🪁",
+      "strategie": [
+        "Zerlegen: Drachen + Schnur"
+      ],
+      "tags": [
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240345,
+    "stammdaten": {
+      "wort": "Wind",
+      "beispielsatz": "Der Wind pustet Momo fast die Mütze vom Kopf.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Winde",
+      "emoji": "🌬️",
+      "strategie": [
+        "Verlängern: die Winde"
+      ],
+      "tags": [
+        "Herbst",
+        "Natur"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240346,
+    "stammdaten": {
+      "wort": "wehen",
+      "beispielsatz": "Im Herbst wehen die Blätter quer über den Schulhof.",
+      "artikel": "",
+      "wortart": "Verb",
+      "plural": "",
+      "emoji": "🍃",
+      "strategie": [
+        "Merkwort: wehen schreibt man mit h"
+      ],
+      "tags": [
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240347,
+    "stammdaten": {
+      "wort": "stürmisch",
+      "beispielsatz": "Heute ist es so stürmisch, dass die Äste knacken.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "💨",
+      "strategie": [
+        "Ableiten: der Sturm"
+      ],
+      "tags": [
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240348,
+    "stammdaten": {
+      "wort": "Windstoß",
+      "beispielsatz": "Ein kräftiger Windstoß klappt auf dem Schulweg Momos Regenschirm um.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Windstöße",
+      "emoji": "☂️",
+      "strategie": [
+        "Zerlegen: Wind + Stoß",
+        "Verlängern: die Windstöße"
+      ],
+      "tags": [
+        "Herbst"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240349,
+    "stammdaten": {
+      "wort": "Wirbelsturm",
+      "beispielsatz": "Ein Wirbelsturm dreht sich rasend schnell im Kreis.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Wirbelstürme",
+      "emoji": "🌪️",
+      "strategie": [
+        "Zerlegen: Wirbel + Sturm"
+      ],
+      "tags": [
+        "Herbst",
+        "Natur"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240350,
+    "stammdaten": {
+      "wort": "eins",
+      "beispielsatz": "Um eins ist die Schule aus und alle gehen nach Hause.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕐",
+      "strategie": [
+        "Merkwort: eins schreibt man mit ei"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240351,
+    "stammdaten": {
+      "wort": "zwei",
+      "beispielsatz": "Um zwei Uhr macht Momo am Tisch seine Hausaufgaben.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕑",
+      "strategie": [
+        "Merkwort: zwei schreibt man mit ei"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240352,
+    "stammdaten": {
+      "wort": "fünf",
+      "beispielsatz": "In fünf Minuten fährt der Bus, also beeilt euch!",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🚌",
+      "strategie": [
+        "Merkwort: fünf schreibt man am Ende mit f"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240353,
+    "stammdaten": {
+      "wort": "sieben",
+      "beispielsatz": "Um sieben Uhr klingelt der Wecker und Momo gähnt.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕖",
+      "strategie": [
+        "Schwingen: sie-ben"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240354,
+    "stammdaten": {
+      "wort": "neun",
+      "beispielsatz": "Um neun Uhr abends schläft Momo schon tief und fest.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕘",
+      "strategie": [
+        "Merkwort: neun schreibt man mit eu"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240355,
+    "stammdaten": {
+      "wort": "zehn",
+      "beispielsatz": "Um zehn Uhr beginnt die große Pause auf dem Schulhof.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕙",
+      "strategie": [
+        "Merkwort: zehn schreibt man mit h"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240356,
+    "stammdaten": {
+      "wort": "dreizehn",
+      "beispielsatz": "Ein Uhr mittags nennt man auch dreizehn Uhr.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕐",
+      "strategie": [
+        "Zerlegen: drei + zehn"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240357,
+    "stammdaten": {
+      "wort": "vierzehn",
+      "beispielsatz": "Um vierzehn Uhr trifft sich Momo mit Ben zum Spielen.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕑",
+      "strategie": [
+        "Zerlegen: vier + zehn"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240358,
+    "stammdaten": {
+      "wort": "fünfzehn",
+      "beispielsatz": "Eine Viertelstunde hat genau fünfzehn Minuten, so lang ist die Pause.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "⏸️",
+      "strategie": [
+        "Zerlegen: fünf + zehn"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240359,
+    "stammdaten": {
+      "wort": "sechzehn",
+      "beispielsatz": "Das Fußballtraining beginnt heute pünktlich um sechzehn Uhr.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕓",
+      "strategie": [
+        "Merkwort: sechzehn hat in der Mitte kein s"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240360,
+    "stammdaten": {
+      "wort": "siebzehn",
+      "beispielsatz": "Um siebzehn Uhr ist es fünf Uhr am Nachmittag.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕔",
+      "strategie": [
+        "Merkwort: siebzehn schreibt man mit b und ohne en"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240361,
+    "stammdaten": {
+      "wort": "achtzehn",
+      "beispielsatz": "Wenn es achtzehn Uhr ist, steht der kleine Zeiger auf der Sechs.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕕",
+      "strategie": [
+        "Zerlegen: acht + zehn"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240362,
+    "stammdaten": {
+      "wort": "neunzehn",
+      "beispielsatz": "Um neunzehn Uhr gibt es bei Momo Abendbrot mit Käse.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕖",
+      "strategie": [
+        "Zerlegen: neun + zehn"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240363,
+    "stammdaten": {
+      "wort": "zwanzig",
+      "beispielsatz": "Um zwanzig Uhr putzt Momo die Zähne und geht ins Bett.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕗",
+      "strategie": [
+        "Merkwort: zwanzig endet mit ig"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240364,
+    "stammdaten": {
+      "wort": "einundzwanzig",
+      "beispielsatz": "Im Sommer ist es um einundzwanzig Uhr draußen noch hell.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕘",
+      "strategie": [
+        "Zerlegen: ein + und + zwanzig"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240365,
+    "stammdaten": {
+      "wort": "zweiundzwanzig",
+      "beispielsatz": "Um zweiundzwanzig Uhr ist es im Haus schon ganz still.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕙",
+      "strategie": [
+        "Zerlegen: zwei + und + zwanzig"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240366,
+    "stammdaten": {
+      "wort": "dreiundzwanzig",
+      "beispielsatz": "Eine Stunde vor Mitternacht ist es dreiundzwanzig Uhr.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🕚",
+      "strategie": [
+        "Zerlegen: drei + und + zwanzig"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240367,
+    "stammdaten": {
+      "wort": "vierundzwanzig",
+      "beispielsatz": "Ein ganzer Tag hat vierundzwanzig Stunden, auch am Wochenende.",
+      "artikel": "",
+      "wortart": "Zahlwort",
+      "plural": "",
+      "emoji": "🌗",
+      "strategie": [
+        "Zerlegen: vier + und + zwanzig"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240368,
+    "stammdaten": {
+      "wort": "Viertel",
+      "beispielsatz": "Um Viertel nach acht beginnt der Unterricht in der Schule.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Viertel",
+      "emoji": "🏫",
+      "strategie": [
+        "Merkwort: Viertel schreibt man mit V und ie"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240369,
+    "stammdaten": {
+      "wort": "halb",
+      "beispielsatz": "Um halb acht geht Momo zur Schule, also um sieben Uhr dreißig.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "🕢",
+      "strategie": [
+        "Verlängern: die halbe Stunde"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240370,
+    "stammdaten": {
+      "wort": "Dreiviertelstunde",
+      "beispielsatz": "Eine Dreiviertelstunde hat 45 Minuten und ist so lang wie eine Schulstunde.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Dreiviertelstunden",
+      "emoji": "⏲️",
+      "strategie": [
+        "Zerlegen: drei + Viertel + Stunde"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240371,
+    "stammdaten": {
+      "wort": "Uhrwerk",
+      "beispielsatz": "Im Uhrwerk greifen viele kleine Zahnräder ineinander und drehen die Zeiger.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Uhrwerke",
+      "emoji": "⚙️",
+      "strategie": [
+        "Zerlegen: Uhr + Werk"
+      ],
+      "tags": [
+        "Technik",
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240372,
+    "stammdaten": {
+      "wort": "Kuckucksuhr",
+      "beispielsatz": "Zu jeder vollen Stunde ruft der Vogel aus der Kuckucksuhr.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Kuckucksuhren",
+      "emoji": "🐦",
+      "strategie": [
+        "Zerlegen: Kuckuck + Uhr",
+        "Merkwort: Kuckuck hat zweimal ck"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240373,
+    "stammdaten": {
+      "wort": "Digitalanzeige",
+      "beispielsatz": "Auf der Digitalanzeige stehen nur Zahlen und keine Zeiger.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Digitalanzeigen",
+      "emoji": "📟",
+      "strategie": [
+        "Zerlegen: digital + Anzeige"
+      ],
+      "tags": [
+        "Technik",
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240374,
+    "stammdaten": {
+      "wort": "Armbanduhr",
+      "beispielsatz": "Momo schaut auf seine Armbanduhr, weil der Bus gleich kommt.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Armbanduhren",
+      "emoji": "⌚",
+      "strategie": [
+        "Zerlegen: Armband + Uhr"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240375,
+    "stammdaten": {
+      "wort": "Sonnenuhr",
+      "beispielsatz": "Bei der Sonnenuhr zeigt der Schatten an, wie spät es ist.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Sonnenuhren",
+      "emoji": "☀️",
+      "strategie": [
+        "Zerlegen: Sonne + Uhr"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240376,
+    "stammdaten": {
+      "wort": "Zeiger",
+      "beispielsatz": "Der große Zeiger zeigt die Minuten an, der kleine die Stunden.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Zeiger",
+      "emoji": "🕰️",
+      "strategie": [
+        "Ableiten: zeigen"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240377,
+    "stammdaten": {
+      "wort": "Unruhe",
+      "beispielsatz": "Im Uhrwerk schwingt die Unruhe ganz schnell hin und her.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Unruhen",
+      "emoji": "⌚",
+      "strategie": [
+        "Zerlegen: un + Ruhe",
+        "Merkwort: Unruhe schreibt man mit h"
+      ],
+      "tags": [
+        "Technik",
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240378,
+    "stammdaten": {
+      "wort": "Vergangenheit",
+      "beispielsatz": "Die Ritter lebten in der Vergangenheit, also vor sehr langer Zeit.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "",
+      "emoji": "🏰",
+      "strategie": [
+        "Zerlegen: vergangen + heit",
+        "Merkwort: Vergangenheit schreibt man mit V"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240379,
+    "stammdaten": {
+      "wort": "später",
+      "beispielsatz": "Heute ist Samstag, deshalb steht Momo eine Stunde später auf.",
+      "artikel": "",
+      "wortart": "Adjektiv",
+      "plural": "",
+      "emoji": "😴",
+      "strategie": [
+        "Merkwort: später schreibt man mit ä"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240380,
+    "stammdaten": {
+      "wort": "Glockenspiel",
+      "beispielsatz": "Am Rathaus erklingt jeden Mittag um zwölf das Glockenspiel.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Glockenspiele",
+      "emoji": "🔔",
+      "strategie": [
+        "Zerlegen: Glocken + Spiel"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 4,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240381,
+    "stammdaten": {
+      "wort": "Kirchturm",
+      "beispielsatz": "Die Glocken im Kirchturm läuten zu jeder vollen Stunde.",
+      "artikel": "der",
+      "wortart": "Substantiv",
+      "plural": "Kirchtürme",
+      "emoji": "⛪",
+      "strategie": [
+        "Zerlegen: Kirche + Turm"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240382,
+    "stammdaten": {
+      "wort": "Pendel",
+      "beispielsatz": "Das Pendel der alten Standuhr schwingt langsam hin und her.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Pendel",
+      "emoji": "🕰️",
+      "strategie": [
+        "Schwingen: Pen-del"
+      ],
+      "tags": [
+        "Technik",
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 1,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240383,
+    "stammdaten": {
+      "wort": "Zifferblatt",
+      "beispielsatz": "Auf dem Zifferblatt der Uhr stehen die Zahlen von eins bis zwölf.",
+      "artikel": "das",
+      "wortart": "Substantiv",
+      "plural": "Zifferblätter",
+      "emoji": "🕛",
+      "strategie": [
+        "Zerlegen: Ziffer + Blatt",
+        "Verlängern: die Zifferblätter"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "3/4",
+      "schwierigkeit": 3,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240384,
+    "stammdaten": {
+      "wort": "Sekunde",
+      "beispielsatz": "Eine Sekunde ist ungefähr so lang wie ein Herzschlag.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Sekunden",
+      "emoji": "💓",
+      "strategie": [
+        "Schwingen: Se-kun-de"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
+      "schwierigkeit": 2,
+      "schwierigkeitManuell": null
+    }
+  },
+  {
+    "id": 1795762240385,
+    "stammdaten": {
+      "wort": "Minute",
+      "beispielsatz": "Eine Minute lang hüpft Momo auf einem Bein, ohne umzufallen.",
+      "artikel": "die",
+      "wortart": "Substantiv",
+      "plural": "Minuten",
+      "emoji": "⏱️",
+      "strategie": [
+        "Schwingen: Mi-nu-te"
+      ],
+      "tags": [
+        "Zeit"
+      ],
+      "grundwortschatz": null,
+      "klasseErsatz": "1/2",
       "schwierigkeit": 2,
       "schwierigkeitManuell": null
     }
